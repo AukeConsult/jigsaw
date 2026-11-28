@@ -1,0 +1,29 @@
+<main class="container-fluid page-margin page-max" *transloco="let t">
+  @if (missing()) {
+    <div class="alert alert-warning" role="alert">{{ t('play.feed.notFound') || 'This does not exist, or it is not yours.' }}</div>
+    <a class="link-action" routerLink="/play/mine/packages"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.feed.back') || 'Back to the list' }}</a>
+  } @else {
+    <a class="link-action" routerLink="/play/mine/packages"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.feed.back') || 'Back to the list' }}</a>
+    <div class="d-flex flex-wrap align-items-center gap-2 my-2">
+      <h1 class="page-title mb-0 text-break"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ heading() || (id ? '' : (t('play.feed.newPackage') || 'New package')) }}</h1>
+      @if (page.item()) {
+        <span class="badge text-bg-light border">{{ price() || (t('play.feed.free') || 'Free') }}</span>
+      }
+    </div>
+    <!-- the two parts of a package, numbered in the order a new one is made -->
+    <nav class="nav nav-pills nav-fill gap-2 mb-3" [attr.aria-label]="t('play.feed.packageOne') || 'Package'">
+      <a class="nav-link border" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" [routerLink]="['/play/mine/packages', id ?? 'new']">
+        <span class="badge rounded-pill text-bg-light border me-2">1</span>{{ t('play.feed.tabAbout') || 'About the package' }}
+      </a>
+      @if (id) {
+        <a class="nav-link border" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLink]="['/play/mine/packages', id, 'pictures']">
+          <span class="badge rounded-pill text-bg-light border me-2">2</span>{{ t('play.feed.pictures') || 'Pictures' }}@if (page.pictureCount() !== null) { ({{ page.pictureCount() }})}
+        </a>
+      } @else {
+        <span class="nav-link border disabled" aria-disabled="true"><span class="badge rounded-pill text-bg-light border me-2">2</span>{{ t('play.feed.pictures') || 'Pictures' }}</span>
+      }
+    </nav>
+    <!-- the contents of the open tab -->
+    <router-outlet />
+  }
+</main>

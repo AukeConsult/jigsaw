@@ -1,0 +1,52 @@
+<ng-container *transloco="let t">
+  @if (arrived) {
+    <div class="alert alert-success py-2 small" role="status"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ t('play.feed.savedNowPictures') || 'Saved. Now add the pictures.' }}</div>
+  }
+  <p class="text-body-secondary">{{ t('play.feed.picturesIntro') || 'The pictures you add here belong to the package. They are public and are not in the general list.' }}</p>
+
+  <!-- the pictures that are in the package -->
+  @if (failed() === 'delete') {
+    <div class="alert alert-warning py-2 small" role="alert">{{ t('play.feed.deleteFailed') || 'Could not delete it: only the one who wrote it can.' }}</div>
+  }
+  @if (failed() === 'out') {
+    <div class="alert alert-warning py-2 small" role="alert">{{ t('play.feed.takeOutFailed') || 'Could not take it out: only the one who wrote the package can.' }}</div>
+  }
+  @if (pictures() === null) {
+    <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
+  } @else if (!pictures()!.length) {
+    <p class="text-body-secondary">{{ t('play.feed.noPictures') || 'No pictures in this package yet.' }}</p>
+  } @else {
+    <!-- what the two under each picture do, said once -->
+    <p class="text-body-secondary small">{{ t('play.feed.takeOutHint') || 'Take out: the picture leaves the package and is yours alone again (private), and those who have the package no longer get it. Delete erases it for good.' }}</p>
+    <!-- the pictures in their own shapes, in lines, each with Take out and Delete under it (the card takes what is left of the height, so they are never pushed under the next line) -->
+    <div class="tile-grid tile-rows mb-3">
+      @for (picture of pictures(); track picture.id) {
+        <div class="d-flex flex-column" [style.--app-tile-shape]="shapeOf(picture)">
+          <div class="flex-grow-1"><play-card [jigsaw]="picture" [editIn]="id" /></div>
+          <div class="toolbar justify-content-center mt-1">
+            @if (asked()?.id === picture.id) {
+              @if (asked()!.what === 'delete') {
+                <button type="button" class="link-action danger" (click)="confirm(picture)"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('jigsawUser.yesDelete') || 'Yes, delete' }}</button>
+              } @else {
+                <button type="button" class="link-action" (click)="confirm(picture)"><i class="bi bi-box-arrow-up" aria-hidden="true"></i>{{ t('play.feed.yesTakeOut') || 'Yes, take out' }}</button>
+              }
+              <button type="button" class="link-action" (click)="asked.set(null)">{{ t('jigsawUser.cancel') || 'Cancel' }}</button>
+            } @else {
+              <button type="button" class="link-action" (click)="asked.set({ id: picture.id, what: 'out' })"><i class="bi bi-box-arrow-up" aria-hidden="true"></i>{{ t('play.feed.takeOut') || 'Take out' }}</button>
+              <button type="button" class="link-action danger" (click)="asked.set({ id: picture.id, what: 'delete' })"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('jigsawUser.deleteRound') || 'Delete' }}</button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- many files at once: each is made into a picture of the package -->
+  <h2 class="form-section"><i class="bi bi-upload" aria-hidden="true"></i>{{ t('play.feed.addPictures') || 'Add pictures' }}</h2>
+  <!-- the two ways to add, side by side: upload new ones, or choose among pictures that are uploaded already -->
+  <app-jigsaw-batch [packageId]="id" (madeOne)="reload()">
+    <button beside type="button" class="btn btn-outline-primary btn-lg flex-fill" [attr.aria-expanded]="choose.open()" (click)="choose.openOrClose()"><i class="bi bi-check2-square me-2" aria-hidden="true"></i>{{ t('play.feed.chooseMine') || 'Choose from your pictures' }}</button>
+  </app-jigsaw-batch>
+  <!-- the choice itself opens under them (as wide as they are) -->
+  <play-choose-pictures #choose class="page-max mx-auto mt-3" [packageId]="id" (moved)="reload()" />
+</ng-container>

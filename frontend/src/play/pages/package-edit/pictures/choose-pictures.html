@@ -1,0 +1,50 @@
+<ng-container *transloco="let t">
+  @if (open()) {
+    <h3 class="subsection-title mb-1">{{ t('play.feed.chooseMine') || 'Choose from your pictures' }}</h3>
+    <!-- said before anything is done: the picture itself goes into the package -->
+    <p class="text-body-secondary small">{{ t('play.feed.chooseMoves') || 'A chosen picture moves into the package: it becomes public, leaves the general list, and only those who have the package can play it.' }}</p>
+    @if (loadFailed()) {
+      <div class="alert alert-warning py-2 small" role="alert">{{ t('play.feed.chooseLoadFailed') || 'Your pictures could not be read: try again.' }}</div>
+    }
+    @if (tiles(); as list) {
+      @if (list.length) {
+        <div class="tile-grid tile-rows mb-3">
+          @for (picture of list; track picture.id) {
+            <div [style.--app-tile-shape]="picture.shape">
+              <!-- the whole picture is the tick: its frame and the check say it is chosen -->
+              <button type="button" class="d-block w-100 p-0 border border-3 rounded bg-transparent position-relative" [class.border-primary]="chosen().has(picture.id)" [class.border-light-subtle]="!chosen().has(picture.id)" [attr.aria-pressed]="chosen().has(picture.id)" [title]="picture.name" [attr.aria-label]="picture.name" (click)="toggle(picture.id)">
+                <span class="tile-picture ratio ratio-4x3 d-block bg-body-secondary rounded overflow-hidden">
+                  <img appArriving class="object-fit-cover" [src]="picture.url" loading="lazy" decoding="async" alt="">
+                </span>
+                @if (chosen().has(picture.id)) {
+                  <span class="badge text-bg-primary position-absolute top-0 end-0 m-1"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+                }
+              </button>
+            </div>
+          }
+        </div>
+      } @else if (!hasMore()) {
+        <p class="text-body-secondary">{{ t('play.feed.chooseNone') || 'You have no pictures to choose: only pictures that are in no package can be chosen.' }}</p>
+      }
+    }
+    @if (loading()) {
+      <div class="text-center py-3"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
+    } @else if (hasMore()) {
+      <div class="text-center mb-3"><button type="button" class="link-action" (click)="more()">{{ t('play.feed.chooseMore') || 'Show more' }}</button></div>
+    }
+    @if (notMoved()) {
+      <div class="alert alert-warning py-2 small" role="alert">{{ t('play.feed.chooseFailed', { count: notMoved() }) || notMoved() + ' pictures could not be added: try again.' }}</div>
+    }
+    <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+      <button type="button" class="btn btn-primary" [disabled]="!chosen().size || moving()" (click)="add()">
+        @if (moving()) {
+          <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+        } @else {
+          <i class="bi bi-box-arrow-in-down me-1" aria-hidden="true"></i>
+        }
+        {{ t('play.feed.chooseAdd', { count: chosen().size }) || 'Add to the package (' + chosen().size + ')' }}
+      </button>
+      <button type="button" class="link-action" (click)="close()">{{ t('play.feed.chooseCancel') || 'Cancel' }}</button>
+    </div>
+  }
+</ng-container>

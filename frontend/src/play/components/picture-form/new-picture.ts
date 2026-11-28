@@ -23,6 +23,9 @@ import { PlayListFilter } from '../../play-list-filter';
 import { CutChoice } from './cut-choice';
 import { SIZE_PRESETS, nearestSize } from '../../../app/jigsaw/size-presets';
 
+/** how long after the last change a picture that is there is saved */
+const AUTOSAVE_PAUSE_MS = 800;
+
 /** The preview of the picture is small. */
 const PREVIEW_BYTES = 300 * 1024;
 
@@ -48,7 +51,7 @@ const isDefaults = (v: unknown): v is NewPictureDefaults | null => {
  * is chosen, and **one size for both** (`sizeKey`: the whole picture at its own size, `JigsawKinds.pictureSize`, or a standard size it is cut to), with one cut that the person may adjust, which stays when they change what is made.
  * For a picture the pieces and the difficulty are chosen in each round; a ready jigsaw has them here (`CutChoice`: pieces, difficulty, clock) and is cut into pieces that are kept. It gets a name, a description, a language, categories, a motive difficulty and who sees it, and it is
  * saved: the jigsaw document, then its picture. If a step fails what was made
- * is taken away again: nothing half made is left. **The AI looks at a new picture, and at one whose picture file was replaced, as it is saved** (there is nothing to press), and fills what is empty of the name, the categories and the motive difficulty (`fillByAi`; never the description). **The words are translated as the picture is saved** (`JigsawWords.saved`). **A picture that is there**: when rounds have been played of it, its owner can take them all away to change what the rounds share; a new size or number of pieces cuts the saved picture again. When it is saved its categories and who sees it (private to begin with) are added to the filter of the picture list (`PlayListFilter`), so the new picture is not left out of the list. The page (`add-picture`) provides a new one of these, so it starts empty each time.
+ * is taken away again: nothing half made is left. **The AI looks at a new picture, and at one whose picture file was replaced, as it is saved** (there is nothing to press), and fills what is empty of the name, the categories and the motive difficulty (`fillByAi`; never the description). **The words are translated as the picture is saved** (`JigsawWords.saved`). **A picture that is there saves itself** a pause after the last change (every field; `autoSave`): there is no Save to press. **A picture that is there**: when rounds have been played of it, its owner can take them all away to change what the rounds share; a new size or number of pieces cuts the saved picture again. When it is saved its categories and who sees it (private to begin with) are added to the filter of the picture list (`PlayListFilter`), so the new picture is not left out of the list. The page (`add-picture`) provides a new one of these, so it starts empty each time.
  */
 @Injectable()
 export class NewPicture {
@@ -132,9 +135,12 @@ export class NewPicture {
   /** what the person had chosen when the picture was read or last saved (null: a new picture, or not read yet) */
   private readonly kept = signal<string | null>(null);
   /** what the person has chosen now: all that a save would change (the size, the pieces and the cut as they are asked for, not as they are worked out) */
-  private readonly choices = computed(() =>
-    JSON.stringify([this.name().trim(), this.description().trim(), [...this.categories()].sort(), this.motive(), this.visibility(), this.sizeKey(), this.choice.pieceChoice(), this.choice.snapPercent(), this.choice.timed(), this.choice.cutShape(), this.replaced(), this.adjusted()]),
-  );
+  private readonly values = computed(() => [this.name().trim(), this.description().trim(), [...this.categories()].sort(), this.motive(), this.visibility(), this.sizeKey(), this.choice.pieceChoice(), this.choice.snapPercent(), this.choice.timed(), this.choice.cutShape()]);
+  private readonly choices = computed(() => JSON.stringify([...this.values(), this.replaced(), this.adjusted()]));
+  /** what is kept once these values are saved, with their picture file: nothing new is waiting then */
+  private static savedAs(values: readonly unknown[]): string {
+    return JSON.stringify([...values, false, false]);
+  }
   /** **there is something to save**: always for a new picture, and for one that is there only when something differs from what is saved */
   readonly changed = computed(() => !this.editId() || (this.kept() !== null && this.kept() !== this.choices()));
   /** the picture was saved here a moment ago */
@@ -172,6 +178,14 @@ export class NewPicture {
       if (this.editId()) return; // what a saved picture has is not what was chosen for a new one
       writePreference(DEFAULTS_KEY, { kind: this.kind(), pieces: this.choice.pieceChoice(), snapPercent: this.choice.snapPercent(), timed: this.choice.timed(), shape: this.sizeKey(), cutShape: this.choice.cutShape() } satisfies NewPictureDefaults);
     });
+    // a picture that is there is saved a pause after the last change; the pause starts again at each one, and waits while words are typed or the cut is adjusted
+    effect(() => {
+      this.choices();
+      const wait = this.typing() || this.cropping();
+      const due = this.due();
+      clearTimeout(this.timer);
+      if (due && !wait) this.timer = setTimeout(() => void this.autoSave(), AUTOSAVE_PAUSE_MS);
+    });
   }
 
   /**
@@ -207,6 +221,54 @@ export class NewPicture {
     }
   }
 
+  /** the name or the description is being typed: it is saved when the typing is done, not at each pause in it (the words are translated as they are saved) */
+  readonly typing = signal(false);
+  /** a change was saved by itself and nothing has been saved or has failed since */
+  readonly autoSaved = signal(false);
+  /** told after a save by itself (the page reads the picture again) */
+  onAutoSaved: () => unknown = () => undefined;
+  private timer: ReturnType<typeof setTimeout> | undefined;
+  /** the save that is going */
+  private running: Promise<unknown> = Promise.resolve();
+  /** what a save that failed was of: it is not tried again until something else changes (or the person asks) */
+  private failed: string | null = null;
+
+  /** there is a change of a picture that is there which can be saved now */
+  private due(): boolean {
+    return !!this.editId() && this.changed() && this.canSave() && this.choices() !== this.failed;
+  }
+
+  /** What is waiting is saved now (nothing waiting: nothing happens). */
+  async autoSave(): Promise<void> {
+    clearTimeout(this.timer);
+    if (!this.due()) return;
+    const of = this.choices();
+    const job = this.saveEdit().then((done) => {
+      this.failed = done ? null : of;
+      this.autoSaved.set(done);
+      if (done) this.onAutoSaved();
+    });
+    this.running = job;
+    await job;
+  }
+
+  /** The form is left: the save that is going is waited for, and what was changed meanwhile is saved too. */
+  async flush(): Promise<void> {
+    await this.running;
+    await this.autoSave();
+  }
+
+  /** "Save changes" after a save that did not go through. */
+  async retry(): Promise<void> {
+    this.failed = null;
+    await this.autoSave();
+  }
+
+  /** A picture that is there has a name: an empty field gets back the one that is saved. */
+  keepName(): void {
+    if (this.editId() && !this.name().trim()) this.name.set(this.original?.name ?? '');
+  }
+
   /** The form says what is saved now. */
   markSaved(filledByAi = this.filledByAi()): void {
     this.filledByAi.set(filledByAi);
@@ -218,6 +280,7 @@ export class NewPicture {
   private begin(): void {
     this.savedId.set(null);
     this.savedHere.set(false);
+    this.autoSaved.set(false);
     this.filledByAi.set(false);
     this.error.set('');
     this.saving.set(true);
@@ -318,21 +381,23 @@ export class NewPicture {
    * The AI looks at the picture that was just kept and fills what is empty (`Classifications.fill`): the name (in the base language of the picture), the categories and the motive difficulty; what the
    * person typed or chose stays, and when nothing is empty the AI is not asked. The picture is saved already, so when the AI (or keeping what it said) fails, nothing is said and the picture stays as it was saved.
    */
-  private async fillByAi(id: string, storeWidth?: number): Promise<void> {
+  private async fillByAi(id: string, storeWidth?: number): Promise<readonly unknown[] | null> {
     const motive = this.motive();
     const has = { name: this.name(), categories: this.categories(), motive: JigsawMotives.is(motive) ? (motive as MotiveLevel) : undefined };
-    if (!Classifications.lacks(has)) return;
+    if (!Classifications.lacks(has)) return null;
     this.analysing.set(true);
     try {
       const fill = Classifications.fill(has, await this.jigsaws.classify(id, false));
-      if (!Object.keys(fill).length) return;
+      if (!Object.keys(fill).length) return null;
       this.filledByAi.set(true);
       if (fill.name) this.name.set(fill.name);
       if (fill.categories) this.categories.set(fill.categories);
       if (fill.motive) this.motive.set(fill.motive);
+      const sent = this.values();
       await this.jigsaws.update(id, new JigsawSettings(this.settings(this.nameOrFile(), storeWidth)).stored());
+      return sent;
     } catch {
-      /* the picture is saved: only what the AI would have said is missing */
+      return null; // the picture is saved: only what the AI would have said is missing
     } finally {
       this.analysing.set(false);
     }
@@ -452,39 +517,47 @@ export class NewPicture {
    * Save a picture that is changed: its settings are saved (the whole document, so the picture is read first and sent with what changed); when a new picture file was chosen the picture is kept again and, for a ready jigsaw,
    * it is cut again and the pieces are kept again. Only for the owner, and the picture file only when nobody has played the picture.
    */
-  private async saveEdit(): Promise<void> {
+  private async saveEdit(): Promise<boolean> {
     const id = this.editId();
     const file = this.file();
     const cut = this.cut();
-    if (!id || !this.canSave()) return;
+    if (!id || !this.canSave()) return false;
     const cutting = file && cut && !this.isPicture() ? JigsawCut.cut(this.width(), this.height(), this.choice.gridSize(), Math.random, this.choice.cutShape()) : null;
     if (cutting && 'error' in cutting) {
       this.error.set(cutting.error);
-      return;
+      return false;
     }
     this.begin();
+    let sent: readonly unknown[] = this.values();
     try {
       await this.jigsaws.update(id, new JigsawSettings(this.settings(this.name().trim(), cutting?.storeWidth)).stored());
       if (file && cut) {
         const picture = await fitPicture(file, this.width(), this.height(), MAX_PICTURE_BYTES, cut);
         await this.images.upload(id, picture);
         if (cutting) await this.maker.keepPieces(id, cutting);
-        if (this.replaced()) await this.fillByAi(id, cutting?.storeWidth);
+        if (this.replaced()) sent = (await this.fillByAi(id, cutting?.storeWidth)) ?? sent;
       }
       void this.texts.saved(id); // translated while the person goes on
       // the form goes on from the picture as it is saved: no new file is waiting any more
       const saved = await this.jigsaws.get(id).catch(() => null);
       if (saved) {
         this.original = saved;
-        this.file.set(null);
-        this.cut.set(null);
-        this.replaced.set(false);
-        this.adjusted.set(false);
+        // (another file or cut chosen while this one was sent waits for the next save)
+        if (this.file() === file && this.cut() === cut) {
+          this.file.set(null);
+          this.cut.set(null);
+          this.replaced.set(false);
+          this.adjusted.set(false);
+        }
       }
-      this.markSaved();
+      // what was changed while it was sent differs from this, and is saved next
+      this.kept.set(NewPicture.savedAs(sent));
+      this.savedHere.set(this.filledByAi()); // the note on top is only for what the AI filled in: else a small "Saved" by the buttons says it
       this.savedId.set(id);
+      return true;
     } catch (err) {
       this.error.set(this.recommendedFull(err) || tr('play.picture.couldNotChange', 'Could not save the changes: only the owner can change a picture, and not its picture once rounds have been played.'));
+      return false;
     } finally {
       this.saving.set(false);
     }
@@ -492,7 +565,7 @@ export class NewPicture {
 
   /** Save: the picture is made and kept, and then the AI fills what is empty (`fillByAi`); when it cannot, the name of the picture file stands in for a missing name. */
   async save(): Promise<void> {
-    if (this.editId()) return this.saveEdit();
+    if (this.editId()) return; // a picture that is there saves itself
     const file = this.file();
     const cut = this.cut();
     if (!file || !cut || !this.canSave()) return;

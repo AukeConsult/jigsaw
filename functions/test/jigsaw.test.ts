@@ -1103,9 +1103,47 @@ describe("a piece goes to its own place only on the picture area", () => {
     expect(d.isFixed(["a"])).toBe(false); // off its place: it can still be moved
   });
 
+  it("on the picture area everything lies on the grid: a piece far from its own place goes to the middle of the cell it is over", () => {
+    const d = Puzzle.from([piece("a", 238, 214, 0, 0)], 800, 600).dropPieces(["a"], 5, picture); // however small the range of a click
+    expect(where(d, "a")).toEqual([225, 225]);
+    expect(d.isFixed(["a"])).toBe(false); // not its own cell: it can still be moved
+    const near = Puzzle.from([piece("a", 144, 63, 2, 1)], 800, 600).dropPieces(["a"], 5, picture);
+    expect(where(near, "a")).toEqual([125, 75]); // the cell it is over is its own
+  });
+
+  it("a group goes to the grid whole, and so does one that was left a little off when another piece is dropped", () => {
+    const pieces = [piece("a", 128, 72, 2, 1), piece("b", 178, 72, 3, 1), piece("c", 700, 500, 0, 4)];
+    const d = Puzzle.from(pieces, 800, 600).dropPieces(["c"], 5, picture);
+    expect([where(d, "a"), where(d, "b")]).toEqual([[125, 75], [175, 75]]);
+    expect(where(d, "c")).toEqual([700, 500]); // beside the picture: where it was dropped
+    expect(d.stuckGroup(["a"]).sort()).toEqual(["a", "b"]);
+    expect(Puzzle.from(pieces, 800, 600).dropPieces(["c"], 0, picture).get("a")!.centerX).toBe(128); // a range of 0: nothing clicks
+  });
+
+  it("a row dropped near its place is not dragged off the grid by a neighbour that is a little off", () => {
+    // the row of columns 1 to 3 is 3 px off, the piece of column 0 is 5 px off: the shortest step of the row is to that piece, and from there its own place is out of range
+    const pieces = [piece("n", 30, 30, 0, 0), piece("a", 78, 28, 1, 0), piece("b", 128, 28, 2, 0), piece("c", 178, 28, 3, 0)];
+    const clicksOnly = Puzzle.from(pieces, 800, 600).dropPieces(["b"], 5); // without a picture area there is no grid to put it on
+    expect([where(clicksOnly, "a"), where(clicksOnly, "c")]).toEqual([[80, 30], [180, 30]]); // the whole row followed the neighbour
+    const d = Puzzle.from(pieces, 800, 600).dropPieces(["b"], 5, picture);
+    expect(["n", "a", "b", "c"].map((id) => where(d, id))).toEqual([[25, 25], [75, 25], [125, 25], [175, 25]]);
+    expect(d.stuckGroup(["n"]).sort()).toEqual(["a", "b", "c", "n"]);
+  });
+
+  it("a piece half a pixel off its own place, which counts as on it, is put exactly there", () => {
+    const d = Puzzle.from([piece("a", 125.5, 75.5, 2, 1), piece("b", 175, 75, 3, 1)], 800, 600).dropPieces(["a"], 25, picture);
+    expect(where(d, "a")).toEqual([125, 75]);
+    expect(d.stuckGroup(["a"]).sort()).toEqual(["a", "b"]);
+  });
+
+  it("a group that hangs out to the left of the picture is not put out past the margin: it goes to the next cell in", () => {
+    const d = Puzzle.from([piece("a", -10, 100, 2, 1), piece("b", 40, 100, 3, 1)], 800, 600, 30).dropPieces(["b"], 25, picture);
+    expect([where(d, "a"), where(d, "b")]).toEqual([[25, 125], [75, 125]]);
+  });
+
   it("neighbours join across the edge of the picture area, and over its margin", () => {
     const across = Puzzle.from([piece("a", 390, 200, 2, 1), piece("b", 443, 198, 3, 1)], 800, 600).dropPieces(["b"], 25, picture);
-    expect(where(across, "b")).toEqual([440, 200]);
+    expect(where(across, "b")).toEqual([425, 225]); // joined, and as one of them is on the picture, both are on the grid
     const margin = Puzzle.from([piece("a", 10, 400, 2, 1), piece("b", 62, 402, 3, 1)], 800, 600, 30).dropPieces(["b"], 25, picture);
     expect(where(margin, "b")).toEqual([60, 400]);
   });

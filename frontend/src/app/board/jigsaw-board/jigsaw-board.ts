@@ -977,7 +977,8 @@ export class JigsawBoard {
     const rect = (this.canvas()?.nativeElement as HTMLElement).getBoundingClientRect();
     const area = this.root().nativeElement.getBoundingClientRect();
     const reach = store ? this.overlay().width - this.margin() - (piece ? this.gridSize() / 2 : 0) : this.width();
-    const lowest = Math.max(this.height(), (area.bottom - ROOT_PADDING_PX - rect.top) / this.scale() - this.margin());
+    // (`area.bottom` is already the bottom of what is shown, in these places: a piece, whose middle this is, stops half a piece above it, no further)
+    const lowest = Math.max(this.height(), (area.bottom - ROOT_PADDING_PX - rect.top) / this.scale() - (piece ? this.gridSize() / 2 : 0));
     return { x: Math.min(Math.max((event.clientX - rect.left) / this.scale(), -this.margin()), reach), y: Math.min(Math.max((event.clientY - rect.top) / this.scale(), -this.margin()), lowest) };
   }
 

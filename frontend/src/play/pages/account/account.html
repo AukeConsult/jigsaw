@@ -88,7 +88,7 @@
       @if (users.mayPublish()) {
         <!-- a publisher or an admin: that they can make packages for others, and the way there -->
         <div class="card card-body mt-2">
-          <h2 class="h6 d-flex align-items-center gap-2 mb-1"><i class="bi bi-box-seam" aria-hidden="true"></i>{{ t('play.makePackages') || 'Packages for the public' }}</h2>
+          <h2 class="h6 d-flex align-items-center gap-2 mb-1"><i class="bi bi-box-seam" aria-hidden="true"></i>{{ t('play.makePackages') || 'Publish packages' }}</h2>
           <p class="text-body-secondary mb-2">{{ t('play.packagesHelp.note') || 'You can put pictures together in packages that others get for free or buy.' }}</p>
           <a class="btn btn-sm btn-outline-primary align-self-start" routerLink="/play/mine/packages">{{ t('play.packagesHelp.toMine') || 'To my packages' }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>

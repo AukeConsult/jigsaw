@@ -1,6 +1,6 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
-import { JigsawIndex, JigsawSearch, JigsawSummary, JigsawVisibilities, SEARCH_MAX_READ, SUMMARY_FIELDS } from "../models";
+import { JigsawIndex, JigsawSearch, JigsawSummary, JigsawVisibilities, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
 import { filterAsync } from "../common/filter-async";
@@ -95,7 +95,8 @@ export function jigsawSearchRouter(
     if ("error" in parsed) return bad(res, parsed.error);
     const only = req.query.visibility;
     if (only !== undefined && only !== "" && only !== "everyone" && only !== "owner" && only !== "hidden" && only !== "recommended") return bad(res, "The visibility must be everyone, owner, hidden or recommended.");
-    const own = (await store.load([me], SEARCH_MAX_READ)).filter((j) => j.ownerUid === me);
+    // (`movable`: only the pictures that can be chosen for a package, `PackageMoves`)
+    const own = (await store.load([me], SEARCH_MAX_READ)).filter((j) => j.ownerUid === me && (!req.query.movable || PackageMoves.may(j, me)));
     const answer = JigsawSearch.mine(own, parsed.query, only === "everyone" || only === "owner" || only === "hidden" || only === "recommended" ? only : undefined);
     // with the descriptions: this list shows them, and changes them where they are read (a list without them would offer to write one over the one there is)
     res.json({ ...answer, items: await Promise.all(answer.items.map((summary) => keyed(summary))) });

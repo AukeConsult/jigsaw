@@ -20,7 +20,7 @@ import { PhotoShot } from '../../photo-shot';
  * **The form of a picture, a component that is framed into different pages**: `/play/mine/addpicture` (a new picture) and `/play/mine/picture/:id` (a picture that is there, with `pictureId`), so the person sees the same layout each time. It is made
  * of shared components (`app-jigsaw-header`, the picture card with the name and the description edited in place, `app-category-picker`, `app-visibility-choice`, the cropper), and its logic is `NewPicture`,
  * which it provides: a picture file or a photo taken there and then; a picture or a ready jigsaw (the kind, the size and the cut, and for a ready jigsaw the pieces, the difficulty and the clock), a name, a description, the categories and the motive difficulty (folded under "Advanced"),
- * who sees it, then Save (the AI then fills what is empty of a new picture, and of one whose picture file was replaced: a thin moving line shows it). **After Save the person stays on the picture** to look at what the AI filled in and change it: a note on top says it is saved, "Advanced" is opened when the AI filled something, **Save changes is there only when something differs from what is saved** (`NewPicture.changed`); while nothing does, Cancel reads Close. **There is no looking-only mode for the user's own picture: the form is open for changes at once.** **A picture that is changed has restrictions: only its owner changes it (an admin too), and its picture, size and cut can not be changed once rounds have been played of it**; the
+ * who sees it, then Save (the AI then fills what is empty of a new picture, and of one whose picture file was replaced: a thin moving line shows it). **After Save the person stays on the picture** to look at what the AI filled in and change it: a note on top says it is saved, and "Advanced" is opened when the AI filled something. **A picture that is there saves itself** a pause after each change (`NewPicture.autoSave`; the words when the typing is done): there is no Save and no Cancel, only a line that says how the saving stands, and Close (Save changes is there only after a save that did not go through). **There is no looking-only mode for the user's own picture: the form is open for changes at once.** **A picture that is changed has restrictions: only its owner changes it (an admin too), and its picture, size and cut can not be changed once rounds have been played of it**; the
  * name, the description, the categories and who sees it can, and **its owner can take all the rounds away** (asked first) to change the rest. Its texts are the scopes `jigsawNew` and `jigsawLevels`, in every language.
  */
 @Component({
@@ -37,9 +37,9 @@ export class PictureForm implements OnInit, OnDestroy {
   readonly pictureId = input<string | null>(null);
   /** the picture was saved a moment ago on the page of a new one, and this form is where the person looks it over (`ai`: the AI filled something in) */
   readonly cameSaved = input<{ ai: boolean } | null>(null);
-  /** the picture was saved: its id, and whether the AI filled something in. The person stays on the picture: a new one has to be opened by the page that frames the form */
+  /** the picture was saved (also by itself, after a change): its id, and whether the AI filled something in. The person stays on the picture: a new one has to be opened by the page that frames the form */
   readonly saved = output<{ id: string; ai: boolean }>();
-  /** Cancel, for a picture that is there: the changes are let go and the page that frames the form leaves */
+  /** Close, for a picture that is there: what was changed is saved and the page that frames the form leaves */
   readonly cancelled = output<void>();
   /** all the rounds of the picture were taken away */
   readonly roundsRemoved = output<void>();
@@ -75,6 +75,24 @@ export class PictureForm implements OnInit, OnDestroy {
     effect(() => {
       if (this.n.editId() && !this.n.loading() && !this.n.missing()) this.access.emit(this.n.mayChange());
     });
+    effect(() => this.n.typing.set(this.editingName() || this.editingDescription()));
+    this.n.onAutoSaved = () => {
+      if (this.n.filledByAi()) this.showFound.set(true);
+      this.saved.emit({ id: this.n.savedId()!, ai: this.n.filledByAi() });
+    };
+  }
+
+  /** The typing of the name is done. */
+  protected doneName(): void {
+    this.n.keepName();
+    this.editingName.set(false);
+  }
+
+  /** Close: what is waiting is saved first. After a save that did not go through the person stays to see why, and a second press leaves. */
+  protected async close(): Promise<void> {
+    const had = !!this.n.error();
+    await this.n.flush();
+    if (had || !this.n.error()) this.cancelled.emit();
   }
 
   async ngOnInit(): Promise<void> {
@@ -120,6 +138,9 @@ export class PictureForm implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    // left another way (the menu, Start playing) with a change waiting: it is saved all the same; there is nobody left to tell
+    this.n.onAutoSaved = () => undefined;
+    void this.n.flush();
     this.n.release();
   }
 }

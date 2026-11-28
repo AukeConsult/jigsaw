@@ -26,7 +26,7 @@
     }
     @if (n.justSaved()) {
       <!-- saved: the person stays, to look at it (and at what the AI filled in) and change it -->
-      <div class="alert alert-success py-2 small" role="status"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ n.filledByAi() ? (t('jigsawNew.savedAi') || 'Saved. The AI filled in what was empty: look it over, change what you like and save again.') : (t('jigsawNew.savedNote') || 'Saved.') }}</div>
+      <div class="alert alert-success py-2 small" role="status"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ n.filledByAi() ? (t('jigsawNew.savedAi') || 'Saved. The AI filled in what was empty: look it over and change what you like.') : (t('jigsawNew.savedNote') || 'Saved.') }}</div>
     }
     <!-- the top of the form (`app-jigsaw-header`): the picture, the name, the description and the details, as it will look, and under it what is chosen -->
     <app-jigsaw-header [jigsaw]="n.draft()" [showExample]="!n.isPicture() && !!n.preview()" [pictureSrc]="n.preview()"
@@ -53,7 +53,7 @@
       <div draft-title [attr.inert]="n.inert() ? '' : null">
         @if (editingName()) {
           <input id="play-picture-name" name="name" class="form-control form-control-lg text-input-name" type="text" [attr.maxlength]="maxName" required [attr.aria-label]="t('jigsawNew.name') || 'Name'"
-                 [attr.placeholder]="t('play.picture.namePlaceholder') || 'Name of the picture'" [value]="n.name()" (input)="n.name.set($any($event.target).value)" (blur)="editingName.set(false)" (keydown.enter)="$any($event.target).blur()">
+                 [attr.placeholder]="t('play.picture.namePlaceholder') || 'Name of the picture'" [value]="n.name()" (input)="n.name.set($any($event.target).value)" (blur)="doneName()" (keydown.enter)="$any($event.target).blur()">
         } @else {
           <h1 class="page-title mb-1"><button type="button" class="p-0 border-0 bg-transparent text-reset text-start text-break" [title]="t('jigsawNew.name') || 'Name'" (click)="edit('name')"><span class="text-name">{{ n.name() || (n.isPicture() ? (t('jigsawNew.newPictureTitle') || 'New picture') : (t('jigsawNew.newTitle') || 'New jigsaw')) }}</span><i class="bi bi-pencil icon-md ms-2 align-middle" aria-hidden="true"></i></button></h1>
         }
@@ -67,7 +67,7 @@
           <button type="button" class="description text-facts d-block w-100 p-0 border-0 bg-transparent text-start" [title]="t('jigsawNew.description') || 'Description'" (click)="edit('description')">{{ n.description() || (t('jigsawNew.descriptionPlaceholder') || 'A place, a day, a memory…') }}<i class="bi bi-pencil ms-2 text-primary" aria-hidden="true"></i></button>
         }
         <!-- the base language of the picture: the words are written in it, whatever language the app is shown in -->
-        <p class="form-text mt-1 mb-0"><img class="flag me-1" [src]="'flags/' + n.language() + '.svg'" alt="" width="24" height="16">{{ t('jigsawNew.writtenIn', { language: n.languageName() }) || 'Write the name and description in ' + n.languageName() + '. They are translated when you save.' }}</p>
+        <p class="form-text mt-1 mb-0"><img class="flag me-1" [src]="'flags/' + n.language() + '.svg'" alt="" width="24" height="16">{{ t('jigsawNew.writtenIn', { language: n.languageName() }) || 'Write the name and description in ' + n.languageName() + '. They are translated when saved.' }}</p>
       </div>
       <div draft-under-picture [attr.inert]="n.inert() ? '' : null">
         <!-- the size of the picture, under the picture it is about: one choice, the same for a picture and for a ready jigsaw -->
@@ -148,18 +148,31 @@
           </div>
         }
         @if (!n.readOnly()) {
-        <div class="d-flex flex-wrap justify-content-center gap-2">
-          @if (n.editId()) {
-            <button type="button" class="btn btn-outline-secondary" (click)="cancelled.emit()">{{ n.changed() ? (t('jigsawNew.cancel') || 'Cancel') : (t('play.close') || 'Close') }}</button>
-          } @else {
+        @if (n.editId()) {
+          <!-- a picture that is there saves itself: how that stands, and the way back -->
+          <p class="form-text text-center mt-0 mb-2" role="status">
+            @if (n.saving() || n.analysing()) {
+              <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>{{ t('jigsawNew.autoSaving') || 'Saving…' }}
+            } @else if (n.autoSaved()) {
+              <i class="bi bi-check-circle text-success me-1" aria-hidden="true"></i>{{ t('jigsawNew.savedNote') || 'Saved.' }}
+            } @else if (!n.error()) {
+              {{ t('jigsawNew.autoSaves') || 'Changes are saved by themselves.' }}
+            }
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <button type="button" class="btn btn-outline-secondary" (click)="close()">{{ t('play.close') || 'Close' }}</button>
+            @if (n.error() && n.changed() && !n.saving()) {
+              <button type="button" class="btn btn-primary" [disabled]="!n.canSave()" (click)="n.retry()"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawNew.saveChanges') || 'Save changes' }}</button>
+            }
+          </div>
+        } @else {
+          <div class="d-flex flex-wrap justify-content-center gap-2">
             <a class="btn btn-outline-secondary" routerLink="/">{{ t('jigsawNew.cancel') || 'Cancel' }}</a>
-          }
-          @if (n.changed() || n.saving() || n.analysing()) {
             <button type="button" class="btn btn-primary" [disabled]="!n.canSave() || limit.full()" (click)="save()">
-              @if (n.saving()) { {{ t('play.picture.saving') || 'Saving the picture…' }} } @else { <i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ n.editId() ? (t('jigsawNew.saveChanges') || 'Save changes') : (t('jigsawNew.saveNew') || 'Save') }} }
+              @if (n.saving()) { {{ t('play.picture.saving') || 'Saving the picture…' }} } @else { <i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawNew.saveNew') || 'Save' }} }
             </button>
-          }
-        </div>
+          </div>
+        }
         }
       </div>
       <app-visibility-choice draft [attr.inert]="n.inert() ? '' : null" [(visibility)]="n.visibility" [ownerKnown]="!!n.ownerUid()" />

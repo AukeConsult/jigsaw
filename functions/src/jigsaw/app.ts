@@ -16,7 +16,7 @@ import { sharePageRouter } from "./share-page";
 import { GuestStore, firestoreGuestStore, guestAccount, guestGate, guestsRouter, takeGuestRouter } from "./guests";
 import { ImageStore, JIGSAW_ROOT, firestoreJigsawExists, jigsawImageRouter, storageImageStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { AccountLimits, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, Popularity, UserLevels, JigsawInput, SHARE_PATH, Guests } from "../models";
+import { AccountLimits, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, Popularity, UserLevels, JigsawInput, SHARE_PATH, Guests, PackageMoves } from "../models";
 import { ImageAccess } from "./image-access";
 import { SecretSource, ViewKeys, firestoreSecret } from "./view-key";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
@@ -220,6 +220,34 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.use("/jigsaw-search", jigsawSearchRouter(search, (c, me) => canFind(c, me), () => (users.ids ? users.ids() : users.list().then((all) => all.map((u) => u.id))), (userId) => favorites.list(userId), (userId, among) => solvedBy(userId, among), imageAccess.keyed, (userId) => bought.ids(userId)));
   // a change of a picture, saved with the base language it got when it was made, and with its translations while its words are the same (`JigsawTexts.keptOver`): what the page sends of either is not used
   const saveChange = async (id: string, input: JigsawInput, before: JigsawSpec | null) => (search.forget(), imageAccess.forget(), jigsaw.update(id, before ? JigsawTexts.keptOver(before, input) : input));
+  // a picture that is uploaded already is chosen for a package and **moved** into it (`PackageMoves`): by somebody who may change the package, with a picture of their own. It is then public, as the pictures of a package are.
+  router.put("/jigsaw/:id/package", accountOnly, async (req, res) => {
+    const me = askerOf(req);
+    const picture = await jigsawById(req.params.id);
+    if (!picture) return bad(res, "No such jigsaw.", 404);
+    const packageId = (req.body as { packageId?: unknown } | undefined)?.packageId;
+    const pack = typeof packageId === "string" ? await packageById(packageId) : null;
+    if (!pack) return bad(res, "That package does not exist.");
+    if (!FeedItems.mayChange(pack, me, await isAdmin(me))) return bad(res, "Only the owner of a package can put pictures in it.", 403);
+    const into = PackageMoves.into(pack.id);
+    const refused = PackageMoves.error(picture, me) ?? UserLevels.publishError(await levels.of(me), into.visibility, picture);
+    if (refused) return bad(res, refused, 403);
+    await saveChange(picture.id, new JigsawSettings({ ...picture, ...into }).stored(), picture);
+    res.status(204).end();
+  });
+  // and **taken out** again: by somebody who may change the package (of a package that is gone: by the picture's owner, or an admin). It is then private, in no package.
+  router.delete("/jigsaw/:id/package", accountOnly, async (req, res) => {
+    const me = askerOf(req);
+    const picture = await jigsawById(req.params.id);
+    if (!picture) return bad(res, "No such jigsaw.", 404);
+    const refused = PackageMoves.outError(picture);
+    if (refused) return bad(res, refused);
+    const pack = await packageById(picture.packageId!);
+    const may = pack ? FeedItems.mayChange(pack, me, await isAdmin(me)) : isOwnerOf(picture, me) || (await isAdmin(me));
+    if (!may) return bad(res, "Only the owner of a package can take pictures out of it.", 403);
+    await saveChange(picture.id, new JigsawSettings({ ...picture, ...PackageMoves.out() }).stored(), picture);
+    res.status(204).end();
+  });
   // the name and the description of a picture in the other languages, made by the AI when the page asks (before the routes of one jigsaw)
   router.use(
     "/jigsaw/:id/translate",

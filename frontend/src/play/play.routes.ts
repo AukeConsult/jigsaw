@@ -7,7 +7,9 @@ import { PlayAddPicture } from './pages/add-picture/add-picture';
 import { PlayMany } from './pages/many/many';
 import { PlayPackage } from './pages/package/package';
 import { PlayPackages } from './pages/packages/packages';
-import { PlayPackagePictures } from './pages/package-pictures/package-pictures';
+import { PlayPackagePictures } from './pages/package-edit/pictures/package-pictures';
+import { PlayPackageEdit } from './pages/package-edit/package-edit';
+import { PlayPackageAbout } from './pages/package-edit/package-about';
 import { PlayFeedEdit } from './pages/feed/feed-edit';
 import { PlayFeedList } from './pages/feed/feed-list';
 import { PlayPicture } from './pages/picture/picture';
@@ -76,9 +78,17 @@ export const PLAY_ROUTES: Routes = [
           { path: 'offers/new', component: PlayFeedEdit, title: 'New offer', data: { kind: 'offer', menu: publishMenu }, canActivate: [publisherGuard] },
           { path: 'offers/:id', component: PlayFeedEdit, title: 'Offer', data: { kind: 'offer', menu: publishMenu }, canActivate: [publisherGuard] },
           { path: 'packages', component: PlayFeedList, title: 'Packages', data: { kind: 'package', menu: publishMenu }, canActivate: [publisherGuard] }, // the packages of the home page a publisher or an admin writes
-          { path: 'packages/new', component: PlayFeedEdit, title: 'New package', data: { kind: 'package', menu: publishMenu }, canActivate: [publisherGuard] },
-          { path: 'packages/:id/pictures', component: PlayPackagePictures, title: 'Pictures of the package', canActivate: [publisherGuard], data: { menu: publishMenu } }, // the detail of a package: its pictures and the upload of more
-          { path: 'packages/:id', component: PlayFeedEdit, title: 'Package', data: { kind: 'package', menu: publishMenu }, canActivate: [publisherGuard] },
+          // the page of a package: one page with its two tabs, each tab's contents a sub route with a component of its own
+          { path: 'packages/new', component: PlayPackageEdit, canActivate: [publisherGuard], children: [{ path: '', component: PlayPackageAbout, title: 'New package', data: { menu: publishMenu } }] },
+          {
+            path: 'packages/:id',
+            component: PlayPackageEdit,
+            canActivate: [publisherGuard],
+            children: [
+              { path: '', component: PlayPackageAbout, title: 'Package', data: { menu: publishMenu } }, // tab 1: the form
+              { path: 'pictures', component: PlayPackagePictures, title: 'Pictures of the package', data: { menu: publishMenu } }, // tab 2: its pictures and the upload of more
+            ],
+          },
           { path: 'picture/:id', component: PlayPicture, title: 'Picture', data: { menu: pictureMenu } }, // a picture that is there: the same form as Add picture, and its rounds
           { path: 'pictures', component: PlayMyPictures, title: 'My pictures' },
           { path: 'rounds', component: PlayMyRounds, title: 'My rounds' },

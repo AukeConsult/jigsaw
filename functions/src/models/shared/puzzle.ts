@@ -307,6 +307,7 @@ export class Puzzle {
    * they are moved. `range` 0 (or less) means nothing clicks. Nothing changes (the same puzzle) when nothing is near enough.
    * **Neighbours join anywhere on the board**; a group goes to **its own place only when the middle of one of its pieces is inside `within`** (the picture area). **Nothing clicks in the store** (the scroller), and
    * **no join is made to or from a piece that is not seen** (`unseen`: hidden by "only corner and edge pieces").
+   * Then **everything on the picture area is put on the grid** (`onGrid`), however far it was from a click.
    */
   dropPieces(ids: readonly string[], range: number, within?: Box, unseen: ReadonlySet<string> = new Set()): Puzzle {
     if (!(range > 0)) return this;
@@ -325,7 +326,38 @@ export class Puzzle {
         puzzle = puzzle.snapGroup(joined, range, within, unseen);
       }
     }
+    if (within) puzzle = puzzle.onGrid(within);
     return puzzle.settled(); // the pieces that are fixed now go to the bottom
+  }
+
+  /**
+   * **On the picture area every piece lies on the grid**, in the middle of a cell (its own or another): each group with the middle of a piece inside `within` (the picture area, from 0,0) is moved, whole, by the smallest step
+   * that does that for the piece, and so for all of the group, which are whole pieces apart. Where that would take a piece of the group out past the margin, it is the next cell in. Every such group is looked at, not only the one
+   * that was dropped, so a round saved with pieces a little off is put right; a piece that counted as on its own place half a pixel off is put exactly there.
+   */
+  private onGrid(within: Box): Puzzle {
+    const map = this.pieceMap();
+    const seen = new Set<string>();
+    const shifts = new Map<string, { dx: number; dy: number }>();
+    for (const item of this.items) {
+      if (!item.data.piece || seen.has(item.id)) continue;
+      const group = [...this.grown([item], [], map)].map((id) => this.get(id)).filter((f): f is PlacedFigure => !!f);
+      for (const f of group) seen.add(f.id);
+      const on = group.find((f) => f.centerX >= within.left && f.centerX <= within.left + within.width && f.centerY >= within.top && f.centerY <= within.top + within.height);
+      if (!on) continue;
+      const size = on.object.width;
+      const toCell = (center: number, length: number, first: number) => {
+        const cell = Math.min(Math.floor(center / size), Math.ceil(length / size) - 1);
+        let step = (Math.max(cell, 0) + 0.5) * size - center;
+        while (first + step < -this.margin) step += size;
+        return step;
+      };
+      const dx = toCell(on.centerX, within.width, Math.min(...group.map((f) => f.left)));
+      const dy = toCell(on.centerY, within.height, Math.min(...group.map((f) => f.top)));
+      if (dx || dy) for (const f of group) shifts.set(f.id, { dx, dy });
+    }
+    if (!shifts.size) return this;
+    return this.with(this.items.map((p) => (shifts.has(p.id) ? p.at(p.centerX + shifts.get(p.id)!.dx, p.centerY + shifts.get(p.id)!.dy) : p)));
   }
 
   /**

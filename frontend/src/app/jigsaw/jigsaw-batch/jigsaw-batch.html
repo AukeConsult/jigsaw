@@ -68,11 +68,17 @@
       <label class="form-check-label" for="batch-timed"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ t('jigsawBatch.timed') || 'Timed' }}</label>
     </div>
     }
+    @if (!packageId()) {
     <h2 class="form-section"><i class="bi bi-image" aria-hidden="true"></i>{{ t('jigsawBatch.sectionPictures') || 'Pictures' }}</h2>
+    }
     <div class="mb-3">
       <!-- the file field is never shown: the button opens it -->
       <input #batchFiles id="batch-files" type="file" class="d-none" accept="image/jpeg,image/png,image/webp" multiple [disabled]="running()" (change)="choose($event)">
-      <button type="button" class="btn btn-primary btn-lg w-100" [disabled]="running()" (click)="batchFiles.click()"><i class="bi bi-images me-2" aria-hidden="true"></i>{{ t('jigsawBatch.choose') || 'Choose pictures' }}</button>
+      <!-- the page that frames this may put another way to add pictures beside the button (`beside`: a package has the choice of pictures that are uploaded already) -->
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-primary btn-lg flex-fill" [disabled]="running()" (click)="batchFiles.click()"><i class="bi bi-images me-2" aria-hidden="true"></i>{{ packageId() ? (t('jigsawBatch.upload') || 'Upload new pictures') : (t('jigsawBatch.choose') || 'Choose pictures') }}</button>
+        <ng-content select="[beside]" />
+      </div>
       <div class="form-text">{{ t('jigsawBatch.chooseHelp', { max }) || 'Pick many at once: jpeg, png or webp, up to ' + max + ' pictures.' }}</div>
       @if (leftOut().notPictures || leftOut().tooMany) {
         <div class="alert alert-warning py-2 small mt-2" role="status">
@@ -88,9 +94,15 @@
       @for (item of items(); track item.id) {
         <li class="list-group-item">
           <div class="d-flex align-items-center gap-2">
-            <img class="rounded border object-fit-cover flex-shrink-0" [src]="item.preview" alt="" width="64" height="48">
+            <!-- (the name of the file says nothing to the person: it is only what a reader of the screen is told, to know the rows apart) -->
+            <img class="rounded border object-fit-cover flex-shrink-0" [src]="item.preview" [alt]="item.file.name" width="64" height="48">
             <div class="flex-grow-1 min-w-0">
-              <div class="fw-semibold text-break">{{ item.jigsaw?.name || item.file.name }}</div>
+              <!-- a picture that is chosen is ready: it only waits for the person to press the button that makes it. Its name is shown when it is made. -->
+              @if (item.state === 'waiting') {
+                <div class="fw-semibold text-success"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>{{ t('jigsawBatch.ready') || 'Ready to make' }}</div>
+              } @else if (item.state === 'done') {
+                <div class="fw-semibold text-break">{{ item.jigsaw?.name }}</div>
+              }
               @if (item.jigsaw?.categories?.length) {
                 <app-category-tags [keys]="item.jigsaw?.categories" />
               }
@@ -100,7 +112,6 @@
             </div>
             <div class="text-nowrap small flex-shrink-0 text-end">
               @switch (item.state) {
-                @case ('waiting') { <span class="text-body-secondary">{{ t('jigsawBatch.waiting') || 'Waiting' }}</span> }
                 @case ('cutting') { <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>{{ t('jigsawBatch.cutting') || 'Cutting…' }} }
                 @case ('uploading') { <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>{{ t('jigsawBatch.uploading') || 'Saving the picture…' }} }
                 @case ('keeping') { <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>{{ t('jigsawBatch.keeping') || 'Saving the pieces…' }} }
@@ -130,6 +141,12 @@
     </div>
   }
 
+  @if (waiting() && !running()) {
+    <p class="text-center fw-semibold mb-2" role="status">{{ t('jigsawBatch.pressToMake') || 'Nothing is made yet: press the button below.' }}</p>
+  }
+
+  <!-- (in a package there is nothing to make or to leave until pictures are chosen: the page has the other way to add them under this) -->
+  @if (!packageId() || items().length) {
   <div class="d-flex flex-wrap justify-content-center gap-2 align-items-center">
     @if (running()) {
       <button type="button" class="btn btn-outline-secondary" (click)="stop()"><i class="bi bi-stop-circle" aria-hidden="true"></i>{{ t('jigsawBatch.stop') || 'Stop after this one' }}</button>
@@ -145,6 +162,9 @@
         <button type="button" class="btn btn-outline-secondary" (click)="clear()">{{ t('jigsawBatch.clear') || 'Clear the list' }}</button>
       }
     }
+    @if (!packageId()) {
     <a class="link-action" routerLink="/play/mine/pictures">{{ t('jigsawBatch.back') || 'Back' }}</a>
+    }
   </div>
+  }
 </main>

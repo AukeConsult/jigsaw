@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
-import { FeedItemData, FeedItemInput, JigsawSettings, JigsawSpec, UserLevel } from "../src/models";
+import { FeedItemData, FeedItemInput, JigsawSettings, JigsawSpec, JigsawVisibilities, UserLevel } from "../src/models";
 import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // A package is like an offer, free or with a price, and it holds pictures. The pictures are ordinary pictures in the same collection as all the others, each linked to the package by `packageId`; they
@@ -124,6 +124,44 @@ describe("a package", () => {
     expect(new JigsawSettings({ ...settings(), packageId: 5 }).error()).toMatch(/package id/);
     expect(new JigsawSettings({ ...settings(), packageId: "ok_id-1" }).error()).toBe("");
     expect(JigsawSettings.fromStored("x", { ...settings(), packageId: "k1" } as never).packageId).toBe("k1");
+  });
+
+  it("takes in a picture that is uploaded already: it moves there and is public, and only one of the account's own that is in no package", async () => {
+    const { call, picture, jigsaws } = setup();
+    const id = (await call("post", "/jigsaw-packages", "pub").send(pack)).body.item.id as string;
+    const old = (await picture("pub", { visibility: "owner", description: "Boats", categories: ["nature"] })).body as JigsawSpec;
+    const theirs = (await picture("pub2", { visibility: "owner" })).body as JigsawSpec;
+    const choose = async () => ((await call("get", "/jigsaw-search/mine?movable=1", "pub")).body.items as JigsawSpec[]).map((j) => j.id);
+    expect(await choose()).toEqual([old.id]);
+    const move = (pictureId: string, as: string) => call("put", `/jigsaw/${pictureId}/package`, as).send({ packageId: id });
+    expect((await move(old.id, "pub2")).status).toBe(403); // not their package
+    expect((await move(theirs.id, "pub")).status).toBe(403); // not their picture
+    expect((await move(old.id, "pub")).status).toBe(204);
+    const moved = (await jigsaws.list()).find((j) => j.id === old.id) as JigsawSpec;
+    expect(JigsawVisibilities.restricted(moved.visibility)).toBe(false); // public: it was private
+    expect(moved).toMatchObject({ packageId: id, name: "Harbour", description: "Boats", categories: ["nature"], ownerUid: "pub", createdAt: old.createdAt });
+    expect(await choose()).toEqual([]);
+    expect((await move(old.id, "pub")).body.error).toMatch(/in a package already/);
+    expect((await call("put", `/jigsaw/nothing/package`, "pub").send({ packageId: id })).status).toBe(404);
+    expect((await call("put", `/jigsaw/${old.id}/package`, "pub").send({ packageId: "nothing" })).status).toBe(400);
+  });
+
+  it("gives a picture back when it is taken out: in no package and private, by somebody who may change the package", async () => {
+    const { call, picture, jigsaws } = setup();
+    const id = (await call("post", "/jigsaw-packages", "pub").send(pack)).body.item.id as string;
+    const inside = (await picture("pub", { packageId: id, visibility: undefined, description: "Boats" })).body as JigsawSpec;
+    const out = (as: string) => call("delete", `/jigsaw/${inside.id}/package`, as);
+    expect((await out("pub2")).status).toBe(403);
+    expect((await out("plain")).status).toBe(403);
+    expect((await out("pub")).status).toBe(204);
+    const free = (await jigsaws.list()).find((j) => j.id === inside.id) as JigsawSpec;
+    expect(free.packageId).toBeUndefined();
+    expect(free).toMatchObject({ visibility: "owner", name: "Harbour", description: "Boats", ownerUid: "pub", createdAt: inside.createdAt });
+    expect((await out("pub")).body.error).toMatch(/not in a package/);
+    expect((await call("delete", "/jigsaw/nothing/package", "pub")).status).toBe(404);
+    // it can be moved in again, and an admin may take it out
+    expect((await call("put", `/jigsaw/${inside.id}/package`, "pub").send({ packageId: id })).status).toBe(204);
+    expect((await out("boss")).status).toBe(204);
   });
 
   it("stamps its language on each new picture of it, whatever the page says, and the picture keeps it", async () => {

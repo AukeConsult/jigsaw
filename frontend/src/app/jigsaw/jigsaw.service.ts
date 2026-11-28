@@ -52,7 +52,7 @@ export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
    * A page of the jigsaws of one user, also the private and the hidden ones, for the page where the user looks after them: with words, who sees them, an order and the page asked for;
    * with how many there are for each choice of who sees them. Only the user can ask for their own (the header says who asks).
    */
-  async mineSearch(userId: string, query: { text?: string; sort: SearchSort; visibility?: MineShown; limit: number; page: number }): Promise<MineAnswer> {
+  async mineSearch(userId: string, query: { text?: string; sort: SearchSort; visibility?: MineShown; limit: number; page: number; movable?: 1 }): Promise<MineAnswer> {
     try {
       return await firstValueFrom(this.client.get<MineAnswer>(`${environment.jigsawApi}/jigsaw-search/mine`, { params: this.params(query as JigsawSearchRequest), headers: { 'X-Jigsaw-User': userId } }));
     } catch (err) {
@@ -97,5 +97,15 @@ export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
   /** Deletes a jigsaw for good, with its pieces, picture and all its rounds. Says who asks: only the owner of a jigsaw that has one may. */
   removeAs(id: string, userId: string): Promise<unknown> {
     return firstValueFrom(this.client.delete(`${environment.jigsawApi}/jigsaw/${encodeURIComponent(id)}`, { headers: { 'X-Jigsaw-User': userId } }));
+  }
+
+  /** A picture is taken out of its package: it is then in none, and private (`PackageMoves`). */
+  takeOutOfPackage(id: string, userId: string): Promise<unknown> {
+    return firstValueFrom(this.client.delete(`${environment.jigsawApi}/jigsaw/${encodeURIComponent(id)}/package`, { headers: { 'X-Jigsaw-User': userId } }));
+  }
+
+  /** A picture of the user's own that is in no package is moved into this one (`PackageMoves`). */
+  moveIntoPackage(id: string, packageId: string, userId: string): Promise<unknown> {
+    return firstValueFrom(this.client.put(`${environment.jigsawApi}/jigsaw/${encodeURIComponent(id)}/package`, { packageId }, { headers: { 'X-Jigsaw-User': userId } }));
   }
 }

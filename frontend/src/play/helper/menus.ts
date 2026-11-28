@@ -168,7 +168,7 @@ export const publishMenu: PlayMenu = (user) =>
     ? [
         BRAND,
         MY_STUFF,
-        { icon: 'bi-box-seam', route: '/play/mine/packages', key: 'play.makePackages', english: 'Packages for the public' },
+        { icon: 'bi-box-seam', route: '/play/mine/packages', key: 'play.makePackages', english: 'Publish packages' },
         { icon: 'bi-collection', route: '/play/mine/many', key: 'play.manyPictures', english: 'Many pictures' },
         { icon: 'bi-card-text', route: '/play/mine/info', key: 'play.feedInfo', english: 'Information' },
         { icon: 'bi-tag', route: '/play/mine/offers', key: 'play.feedOffers', english: 'Offers' },
