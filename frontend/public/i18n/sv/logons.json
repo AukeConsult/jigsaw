@@ -66,11 +66,11 @@
     "unauthorized-continue-uri": "Vi kan inte skicka en inloggningslänk från den här adressen. Prova ett annat sätt att logga in."
   },
   "userLogins": {
-    "title": "Inloggningar",
-    "openNoLogin": "Det här kontot är inte låst. Alla som väljer det kan spela med det.",
-    "signIn": "Lås det här kontot",
-    "openSignedIn": "Det här kontot är inte låst. Alla som väljer det kan spela med det. Lås det med din inloggning, så kan bara dina inloggningar använda det.",
-    "protect": "Lås det här kontot med min inloggning",
+    "title": "Skydda kontot med användarnamn och lösenord",
+    "openNoLogin": "Det här kontot är öppet för alla.",
+    "signIn": "Lås det här kontot med användarnamn och lösenord",
+    "openSignedIn": "Det här kontot är öppet för alla. Lås det med ditt användarnamn och lösenord, så kan bara du använda det.",
+    "protect": "Lås det här kontot med mitt användarnamn och lösenord",
     "onlyThese": "Det här kontot är låst. Bara de här inloggningarna kan använda det, en i taget.",
     "loading": "Letar efter inloggningarna…",
     "you": "Den här inloggningen",
@@ -91,7 +91,9 @@
   },
   "myUsers": {
     "wrong": "Det här kontot är låst till andra inloggningar. Logga in med en av dem, eller använd en länkkod.",
-    "signInLink": "Logga in med ett verifierat konto",
+    "loginTitle": "Logga in på ditt konto",
+    "loginHelp": "Med e-post och lösenord, eller med Google.",
+    "signInLink": "Logga in",
     "signedInAs": "Inloggad som",
     "yourUsers": "Konton med den här inloggningen",
     "playAs": "Spela",

@@ -56,8 +56,8 @@
   "kindJigsaw": "A ready jigsaw",
   "kindJigsawHelp": "You choose the number of pieces and the difficulty now.",
   "limitCount": "{{ count }} of {{ max }} pictures used.",
-  "limitFull": "You have {{ max }} pictures, the most an account that is not verified can have. Verify your account, or delete a picture.",
-  "limitVerify": "Verify your account",
+  "limitFull": "You have {{ max }} pictures, the most an account that is open to everyone can have. Lock it with user name and password, or delete a picture.",
+  "limitVerify": "Lock this account with user name and password",
   "privateCount": "{{ count }} of {{ max }} private pictures used.",
   "privateFull": "You have {{ max }} private pictures, the most you can have. Delete one to add another."
 }

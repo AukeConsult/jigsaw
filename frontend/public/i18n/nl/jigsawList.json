@@ -29,7 +29,8 @@
   "choosePiecesTitle": "Het aantal stukjes en de moeilijkheid kies je als je een ronde start",
   "noneMatchTitle": "Geen afbeelding past",
   "noneMatchHelp": "Probeer andere keuzes.",
+  "package": "Pakket",
   "private": "Privé",
-  "access": "Openbaar of privé",
+  "access": "Openbaar, privé of pakket",
   "public": "Openbaar"
 }

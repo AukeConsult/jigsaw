@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Kontonivåer",
-  "intro": "Välj vad varje konto får göra. En nivå gäller bara ett verifierat konto.",
+  "intro": "Välj vad varje konto får göra. En nivå gäller bara för ett låst konto.",
   "level": {
     "label": "Nivå",
     "user": "Användare",
@@ -13,7 +13,7 @@
     "publisher": "Gör också pussel offentliga.",
     "admin": "Ändrar och tar också bort allt, ser privata pussel och sätter nivåer."
   },
-  "needsLogin": "Kontot är inte verifierat: det kan bara vara användare.",
+  "needsLogin": "Kontot är öppet för alla: det kan bara vara användare.",
   "you": "Du",
   "couldNotSave": "Kunde inte spara nivån: försök igen.",
   "couldNotRead": "Kunde inte läsa kontona.",

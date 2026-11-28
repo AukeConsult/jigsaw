@@ -66,11 +66,11 @@
     "unauthorized-continue-uri": "Nous ne pouvons pas envoyer de lien de connexion depuis cette adresse. Essaie une autre façon de te connecter."
   },
   "userLogins": {
-    "title": "Connexions",
-    "openNoLogin": "Ce compte n'est pas verrouillé. Toute personne qui le choisit peut jouer avec.",
-    "signIn": "Verrouiller ce compte",
-    "openSignedIn": "Ce compte n'est pas verrouillé. Toute personne qui le choisit peut jouer avec. Verrouille-le avec ta connexion, et seules tes connexions pourront l'utiliser.",
-    "protect": "Verrouiller ce compte avec ma connexion",
+    "title": "Sécuriser le compte avec un identifiant et un mot de passe",
+    "openNoLogin": "Ce compte est ouvert à tous.",
+    "signIn": "Verrouiller ce compte avec un identifiant et un mot de passe",
+    "openSignedIn": "Ce compte est ouvert à tous. Verrouille-le avec ton identifiant et ton mot de passe, et toi seul pourras l’utiliser.",
+    "protect": "Verrouiller ce compte avec mon identifiant et mon mot de passe",
     "onlyThese": "Ce compte est verrouillé. Seules ces connexions peuvent l'utiliser, une à la fois.",
     "loading": "Recherche des connexions…",
     "you": "Cette connexion",
@@ -91,7 +91,9 @@
   },
   "myUsers": {
     "wrong": "Ce compte est verrouillé pour d'autres connexions. Connecte-toi avec l'une d'elles, ou utilise un code de liaison.",
-    "signInLink": "Connecte-toi avec un compte vérifié",
+    "loginTitle": "Connecte-toi à ton compte",
+    "loginHelp": "Avec ton e-mail et ton mot de passe, ou avec Google.",
+    "signInLink": "Se connecter",
     "signedInAs": "Connecté en tant que",
     "yourUsers": "Comptes de cette connexion",
     "playAs": "Jouer",

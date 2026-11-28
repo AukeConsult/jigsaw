@@ -99,7 +99,7 @@ export class JigsawFilterBar {
   }
 
   /** how many jigsaws a choice gives, as it is shown beside it (nothing until they are counted) */
-  protected count(field: Exclude<TickedField, 'owners' | 'visibilities'>, value: string): string {
+  protected count(field: Exclude<TickedField, 'owners'>, value: string): string {
     const facets = this.facets();
     return facets ? `(${facets[field]?.[value] ?? 0})` : ''; // a server older than the kinds sends no counts for them: none, not a crash
   }

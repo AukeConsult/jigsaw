@@ -29,7 +29,8 @@
   "choosePiecesTitle": "Antal bitar och svårighetsgrad väljs när du startar en rond",
   "noneMatchTitle": "Inga bilder passar",
   "noneMatchHelp": "Prova andra val.",
+  "package": "Paket",
   "private": "Privat",
-  "access": "Offentlig eller privat",
+  "access": "Offentligt, privat eller paket",
   "public": "Offentlig"
 }

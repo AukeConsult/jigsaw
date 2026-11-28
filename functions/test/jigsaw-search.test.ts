@@ -187,7 +187,7 @@ describe("the counts of a filter", () => {
     expect(f.total).toBe(2);
     expect(f.owners).toEqual([{ id: "u1", name: "Karin", count: 2 }]);
     expect("family" in f.categories).toBe(false);
-    expect(JigsawSearch.facets([], query())).toEqual({ total: 0, kinds: {}, categories: {}, sizes: {}, difficulties: {}, motives: {}, owners: [] });
+    expect(JigsawSearch.facets([], query())).toEqual({ total: 0, kinds: {}, categories: {}, sizes: {}, difficulties: {}, motives: {}, visibilities: {}, owners: [] });
   });
 });
 
@@ -555,12 +555,26 @@ describe("public and private: who sees the jigsaws that are looked for", () => {
     expect(found({ visibilities: ["private"] })).toEqual(["secret"]);
     expect(found({ visibilities: ["public"] })).toEqual(["open"]);
     expect(found({ visibilities: ["public", "private"] })).toEqual(["open", "secret"]);
+    // a picture of a package is public, by definition: it is among the public ones and the package ones
+    const inPackage = { packageId: "k1" };
+    expect(JigsawSearch.accessOf(inPackage)).toEqual(["public", "package"]);
+    expect(JigsawSearch.isAmong(inPackage, ["package"])).toBe(true);
+    expect(JigsawSearch.isAmong(inPackage, ["public"])).toBe(true);
+    expect(JigsawSearch.isAmong(inPackage, ["private"])).toBe(false);
+    expect(JigsawSearch.isAmong({ visibility: "everyone" }, ["package"])).toBe(false);
+    expect(JigsawSearch.accessOf({ visibility: "hidden" })).toEqual([]);
+    expect(JigsawSearch.parse({ visibilities: "package" })).toMatchObject({ query: { visibilities: ["package"] } });
     expect(found({ visibilities: ["private"], categories: ["family"] })).toEqual([]);
     expect(found({})).toEqual(["open", "secret", "tucked"]);
   });
 
   it("narrows the counts like the other choices: the total is the private ones that match", () => {
     expect(JigsawSearch.facets(some, query({ visibilities: ["private"] })).total).toBe(1);
+    // choosing Package counts the pictures of packages, and the count of each choice of access is told whatever is ticked there
+    const boxed = [...some, { ...some[0], id: "boxed", packageId: "k1", visibility: "everyone" as const }];
+    expect(JigsawSearch.facets(boxed, query({ visibilities: ["package"] })).total).toBe(1);
+    expect(JigsawSearch.facets(boxed, query({ visibilities: ["package"] })).visibilities).toMatchObject({ package: 1 });
+    expect(JigsawSearch.facets(boxed, query({ visibilities: ["public"] })).total).toBe(JigsawSearch.facets(some, query({ visibilities: ["public"] })).total + 1);
     expect(JigsawSearch.facets(some, query({ visibilities: ["private"] })).categories).toEqual({ nature: 1 });
     expect(JigsawSearch.facets(some, query()).total).toBe(3);
   });

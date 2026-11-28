@@ -66,11 +66,11 @@
     "unauthorized-continue-uri": "Vi kan ikke sende en innloggingslenke fra denne adressen. Prøv en annen måte å logge inn på."
   },
   "userLogins": {
-    "title": "Innlogginger",
-    "openNoLogin": "Denne kontoen er ikke låst. Alle som velger den kan spille med den.",
-    "signIn": "Lås denne kontoen",
-    "openSignedIn": "Denne kontoen er ikke låst. Alle som velger den kan spille med den. Lås den med innloggingen din, så er det bare dine innlogginger som kan bruke den.",
-    "protect": "Lås denne kontoen med innloggingen min",
+    "title": "Sikre kontoen med brukernavn og passord",
+    "openNoLogin": "Denne kontoen er åpen for alle.",
+    "signIn": "Lås denne kontoen med brukernavn og passord",
+    "openSignedIn": "Denne kontoen er åpen for alle. Lås den med brukernavnet og passordet ditt, så er det bare du som kan bruke den.",
+    "protect": "Lås denne kontoen med mitt brukernavn og passord",
     "onlyThese": "Denne kontoen er låst. Bare disse innloggingene kan bruke den, én om gangen.",
     "loading": "Leter etter innloggingene…",
     "you": "Denne innloggingen",
@@ -91,7 +91,9 @@
   },
   "myUsers": {
     "wrong": "Denne kontoen er låst til andre innlogginger. Logg inn med en av dem, eller bruk en koblingskode.",
-    "signInLink": "Logg inn med en bekreftet konto",
+    "loginTitle": "Logg inn på kontoen din",
+    "loginHelp": "Med e-post og passord, eller med Google.",
+    "signInLink": "Logg inn",
     "signedInAs": "Logget inn som",
     "yourUsers": "Kontoer med denne innloggingen",
     "playAs": "Spill",

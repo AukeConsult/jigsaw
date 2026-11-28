@@ -1,4 +1,5 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { AccountLimits } from '../../app/models/shared/account-limits';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter, map, tap } from 'rxjs';
@@ -67,7 +68,7 @@ export class PlayMain implements OnInit {
   private readonly known = signal(false);
 
   /** the menu of the helper now: none while main finds out, then the menu of the page that is open, for nobody or for the user who plays (it may be none: the helper is not shown) */
-  protected readonly menu = computed<readonly PlayMenuItem[] | null>(() => (this.known() ? this.pageMenu()(this.users.acting(), { levels: this.users.mayOpenLevels(), publish: this.users.mayPublish() }) : null));
+  protected readonly menu = computed<readonly PlayMenuItem[] | null>(() => (this.known() ? this.pageMenu()(this.users.acting(), { levels: this.users.mayOpenLevels(), publish: this.users.mayPublish(), packages: AccountLimits.verified(this.users.acting()) }) : null));
 
   async ngOnInit(): Promise<void> {
     await this.auth.ready; // the earlier login is restored first (an account that is locked needs it)

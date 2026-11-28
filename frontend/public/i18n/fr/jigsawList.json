@@ -29,7 +29,8 @@
   "choosePiecesTitle": "Le nombre de pièces et la difficulté se choisissent au début d’une manche",
   "noneMatchTitle": "Aucune image ne correspond",
   "noneMatchHelp": "Essayez d'autres choix.",
+  "package": "Pack",
   "private": "Privé",
-  "access": "Public ou privé",
+  "access": "Public, privé ou pack",
   "public": "Public"
 }

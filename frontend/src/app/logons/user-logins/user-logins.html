@@ -1,19 +1,19 @@
 <ng-container *transloco="let t">
   @let me = users.user();
   @if (me) {
-    <h2 class="form-section"><i class="bi bi-shield-lock" aria-hidden="true"></i>{{ t('logons.userLogins.title') || 'Sign-ins' }}</h2>
+    <h2 class="form-section"><i class="bi bi-shield-lock" aria-hidden="true"></i>{{ t('logons.userLogins.title') || 'Secure account with user name and password' }}</h2>
     @if (!auth.user()) {
-      <p class="alert alert-warning d-flex gap-2 py-2 " role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>{{ t('logons.userLogins.openNoLogin') || 'This account is not locked. Anyone who picks it can play with it.' }}</span></p>
-      <a class="btn btn-outline-primary" routerLink="/login" [queryParams]="{ next: landing.accountPage() }" (click)="landing.intend(me.id)"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>{{ t('logons.userLogins.signIn') || 'Lock this account' }}</a>
+      <p class="alert alert-warning d-flex gap-2 py-2 " role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>{{ t('logons.userLogins.openNoLogin') || 'This account is open to everyone.' }}</span></p>
+      <a class="btn btn-outline-primary" routerLink="/login" [queryParams]="{ next: landing.accountPage() }" (click)="landing.intend(me.id)"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('logons.userLogins.signIn') || 'Lock this account with user name and password' }}</a>
     } @else if (!me.protected) {
-      <p class="alert alert-warning d-flex gap-2 py-2 mb-3" role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>{{ t('logons.userLogins.openSignedIn') || 'This account is not locked. Anyone who picks it can play with it. Lock it with your sign-in, and only your sign-ins can use it.' }}</span></p>
+      <p class="alert alert-warning d-flex gap-2 py-2 mb-3" role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>{{ t('logons.userLogins.openSignedIn') || 'This account is open to everyone. Lock it with your user name and password, and only you can use it.' }}</span></p>
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
         <span><i class="bi bi-person-check me-1" aria-hidden="true"></i>{{ t('logons.myUsers.signedInAs') || 'Signed in as' }} <strong class="text-break">{{ who() }}</strong></span>
         <button type="button" class="link-action" [disabled]="busy()" (click)="signOut()"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>{{ t('logons.account.signOut') || 'Sign out' }}</button>
       </div>
       <!-- this user is not verified for any login: verify it with the login that is signed in, or sign in with another one -->
       <div class="d-flex flex-wrap gap-2">
-        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="protect()"><i class="bi bi-shield-check" aria-hidden="true"></i>{{ t('logons.userLogins.protect') || 'Lock this account with my sign-in' }}</button>
+        <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="protect()"><i class="bi bi-shield-check" aria-hidden="true"></i>{{ t('logons.userLogins.protect') || 'Lock this account with my user name and password' }}</button>
         <button type="button" class="btn btn-outline-primary" [disabled]="busy()" (click)="otherLogin()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{{ t('logons.userLogins.otherLogin') || 'Use another sign-in' }}</button>
       </div>
     } @else {

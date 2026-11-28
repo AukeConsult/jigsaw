@@ -51,7 +51,7 @@
     "notOnList": "Not on the list and have no account?",
     "makeMine": "Make my own account",
     "pressName": "Press your name to play as you.",
-    "chooseHelp": "Press your account to play. A lock means you must sign in first.",
+    "chooseHelp": "Or play with an account that has no password: press it.",
     "findUser": "Find an account",
     "needsLogin": "Locked",
     "nobodyFits": "Nobody fits that.",
@@ -219,7 +219,7 @@
     "publisher": "Publisher",
     "noPayment": "Payment is not set up yet: nothing is charged.",
     "noPackages": "There are no packages yet.",
-    "verifyToAdd": "Verify your account to add packages"
+    "verifyToAdd": "Lock your account with user name and password to add packages"
   },
   "allPackages": "Packages",
   "myPackages": "My packages",

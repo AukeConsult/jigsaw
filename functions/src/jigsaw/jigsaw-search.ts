@@ -1,6 +1,6 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
-import { JigsawIndex, JigsawSearch, JigsawSummary, JigsawVisibilities, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves } from "../models";
+import { JigsawIndex, JigsawSearch, JigsawSummary, JigsawVisibilities, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves, BoughtPackages } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
 import { filterAsync } from "../common/filter-async";
@@ -71,7 +71,7 @@ export function jigsawSearchRouter(
   solvedOf: (userId: string, among: readonly JigsawSummary[]) => Promise<string[]>,
   /** a jigsaw of the answer for somebody who may see it: with the key of its pictures when it is private or hidden */
   keyed: (jigsaw: JigsawSummary) => Promise<JigsawSummary>,
-  /** the packages the person has got or bought: their pictures are found by the person, and by nobody else */
+  /** the packages whose pictures the person finds: the ones they have got or bought, and the ones they made */
   packagesOf: (userId: string | undefined) => Promise<ReadonlySet<string>>,
 ): express.Router {
   const router = apiRouter();
@@ -81,7 +81,7 @@ export function jigsawSearchRouter(
     const [all, mine] = await Promise.all([owners().then((who) => store.load(who, SEARCH_MAX_READ)), only.favorites && me ? favorites(me) : Promise.resolve([] as string[])]);
     // what the person has got is asked only when there is a picture of a package to ask about
     const packages = all.some((j) => j.packageId) ? await packagesOf(me) : new Set<string>();
-    const seeable = await filterAsync(all, (j) => (!JigsawVisibilities.listed(j.visibility) || (j.packageId && !packages.has(j.packageId)) ? false : j.visibility !== "owner" ? true : me ? canFind(j, me) : false)); // a hidden one is never found; the private ones are asked about at the same time
+    const seeable = await filterAsync(all, (j) => (!JigsawVisibilities.listed(j.visibility) || !BoughtPackages.mayUse(j, me, packages) ? false : j.visibility !== "owner" ? true : me ? canFind(j, me) : false)); // a hidden one is never found; the private ones are asked about at the same time
     const favored = new Set(mine);
     const solved = new Set(only.solved && me ? await solvedOf(me, seeable) : []);
     return seeable.filter((j) => (!only.favorites || favored.has(j.id)) && (!only.solved || (!!me && solved.has(j.id))));

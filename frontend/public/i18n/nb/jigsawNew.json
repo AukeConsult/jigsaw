@@ -56,8 +56,8 @@
   "kindJigsaw": "Et ferdig puslespill",
   "kindJigsawHelp": "Du velger antall brikker og vanskelighetsgrad nå.",
   "limitCount": "{{ count }} av {{ max }} bilder brukt.",
-  "limitFull": "Du har {{ max }} bilder, det meste en konto som ikke er verifisert kan ha. Verifiser kontoen, eller slett et bilde.",
-  "limitVerify": "Verifiser kontoen",
+  "limitFull": "Du har {{ max }} bilder, det meste en konto som er åpen for alle kan ha. Lås den med brukernavn og passord, eller slett et bilde.",
+  "limitVerify": "Lås denne kontoen med brukernavn og passord",
   "privateCount": "{{ count }} av {{ max }} private bilder brukt.",
   "privateFull": "Du har {{ max }} private bilder, det meste du kan ha. Slett et for å legge til et nytt."
 }

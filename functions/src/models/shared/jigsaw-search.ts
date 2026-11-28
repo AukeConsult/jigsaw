@@ -119,8 +119,11 @@ export interface MineAnswer {
 /** what the list of the user's own pictures can be narrowed to: who sees them, or the recommended ones */
 export type MineShown = 'everyone' | 'owner' | 'hidden' | 'recommended' | 'package';
 
-/** Who sees a jigsaw, as a filter asks for it: public (everybody) or private (only the owner and the players). A hidden jigsaw is neither: it is only found when no choice is made. */
-export const FILTER_VISIBILITIES = ['public', 'private'] as const;
+/**
+ * What a filter asks for about access: public (everybody), private (only the owner and the players) and package (only the pictures of packages). **A picture of a package is public, by definition**, so it is among the
+ * public ones and among the package ones: ticking Package alone narrows to them. A hidden jigsaw is none of them: it is only found when no choice is made.
+ */
+export const FILTER_VISIBILITIES = ['public', 'private', 'package'] as const;
 export type FilterVisibility = (typeof FILTER_VISIBILITIES)[number];
 
 /** How many jigsaws there are for each choice a filter has, the way the person would see it with the other choices made: what to tick, and how many each tick would give. */
@@ -135,6 +138,8 @@ export interface JigsawFacets {
   kinds: Record<string, number>;
   /** by level of the motive difficulty (only the levels that jigsaws have are there) */
   motives: Record<string, number>;
+  /** by choice of access: public, private, package (only the ones that jigsaws have are there) */
+  visibilities: Record<string, number>;
   /** the users who made the jigsaws, by name, each with how many; the jigsaws from before owners are one more, with `NO_OWNER` as the id and no name, last */
   owners: { id: string; name: string; count: number }[];
 }
@@ -251,10 +256,16 @@ export class JigsawSearch {
     );
   }
 
-  /** Whether the jigsaw is one of these: public (everybody sees it) or private (only the owner and the players); a hidden jigsaw is neither. */
-  static isAmong(jigsaw: Pick<JigsawSummary, 'visibility'>, visibilities: readonly FilterVisibility[]): boolean {
+  /** The choices of access this jigsaw is among (see `FILTER_VISIBILITIES`): a picture of a package is public and a package picture. */
+  static accessOf(jigsaw: Pick<JigsawSummary, 'visibility' | 'packageId'>): FilterVisibility[] {
+    if (jigsaw.packageId) return ['public', 'package'];
     const seen = jigsaw.visibility ?? 'everyone';
-    return (seen === 'everyone' && visibilities.includes('public')) || (seen === 'owner' && visibilities.includes('private'));
+    return seen === 'everyone' ? ['public'] : seen === 'owner' ? ['private'] : [];
+  }
+
+  /** Whether the jigsaw is among any of these choices. */
+  static isAmong(jigsaw: Pick<JigsawSummary, 'visibility' | 'packageId'>, visibilities: readonly FilterVisibility[]): boolean {
+    return JigsawSearch.accessOf(jigsaw).some((choice) => visibilities.includes(choice));
   }
 
   /** Whether every word of the text is in the name, the author or the description of the jigsaw, in any language it has them in (a part of a word is enough, case does not matter); no text matches all. */
@@ -269,7 +280,7 @@ export class JigsawSearch {
    * (so ticking one more in the list is what the number says), and in all how many match everything. A choice that no jigsaw has is not there; the owners are by name.
    */
   static facets(items: readonly JigsawSummary[], query: JigsawQuery): JigsawFacets {
-    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }));
+    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners' | 'visibilities') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }));
     const count = (found: readonly JigsawSummary[], keysOf: (j: JigsawSummary) => string[]): Record<string, number> => {
       const counts: Record<string, number> = {};
       for (const j of found) for (const key of keysOf(j)) counts[key] = (counts[key] ?? 0) + 1;
@@ -289,6 +300,7 @@ export class JigsawSearch {
       sizes: count(without('sizes'), (j) => JigsawIndex.sizeClassesOf(j)),
       difficulties: count(without('difficulties'), (j) => JigsawIndex.levelsOf(j)),
       motives: count(without('motives'), (j) => (j.motive ? [j.motive] : [])),
+      visibilities: count(without('visibilities'), (j) => JigsawSearch.accessOf(j)),
       owners: [...owners.values()].sort((a, b) => (a.id === NO_OWNER ? 1 : 0) - (b.id === NO_OWNER ? 1 : 0) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })), // no owner last
     };
   }

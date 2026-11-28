@@ -217,7 +217,7 @@ export class NewPicture {
       this.sizeKey.set(JigsawKinds.isPicture(jigsaw) ? 'whole' : nearestSize(jigsaw.width, jigsaw.height));
       if (!JigsawKinds.isPicture(jigsaw)) this.choice.show(jigsaw);
       this.played.set(await this.plays.played(id).catch(() => false));
-      this.setPreview(this.images.url(jigsaw, 1));
+      this.setPreview(this.images.url(jigsaw));
       this.kept.set(this.choices());
     } catch {
       this.error.set(tr('play.picture.couldNotRead', 'Could not read the picture: try again.'));
@@ -363,7 +363,7 @@ export class NewPicture {
 
   /** the saved picture as it is */
   private async savedBlob(saved: JigsawSpec): Promise<Blob> {
-    const response = await fetch(this.images.url(saved, 1));
+    const response = await fetch(this.images.url(saved));
     if (!response.ok) throw new Error();
     return response.blob();
   }

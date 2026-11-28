@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Account levels",
-  "intro": "Choose what each account may do. A level counts only for a verified account.",
+  "intro": "Choose what each account may do. A level counts only for a locked account.",
   "level": {
     "label": "Level",
     "user": "User",
@@ -13,7 +13,7 @@
     "publisher": "Also makes jigsaws public.",
     "admin": "Also changes and deletes anything, sees private jigsaws and sets levels."
   },
-  "needsLogin": "Account is not verified: it can only be a user.",
+  "needsLogin": "The account is open to everyone: it can only be a user.",
   "you": "You",
   "couldNotSave": "Could not save the level: try again.",
   "couldNotRead": "Could not read the accounts.",

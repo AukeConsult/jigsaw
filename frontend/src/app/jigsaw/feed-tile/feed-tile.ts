@@ -45,7 +45,7 @@ export class FeedTile {
   /** A package: one picture of its collection, chosen at random (the answer names a few: a tile shows another one each time the page is opened), and its address. */
   protected readonly cover = computed(() => {
     const ids = this.pack()?.data.coverIds ?? [];
-    return ids.length ? this.images.url({ id: ids[Math.floor(Math.random() * ids.length)] }, 1) : null;
+    return ids.length ? this.images.url({ id: ids[Math.floor(Math.random() * ids.length)] }) : null;
   });
   /** the package has no picture, or the picture could not be read: the box is empty */
   protected readonly noCover = signal(false);

@@ -51,7 +51,7 @@
     "notOnList": "Inte med på listan och har inget konto?",
     "makeMine": "Skapa mitt eget konto",
     "pressName": "Tryck på ditt namn för att spela som du.",
-    "chooseHelp": "Tryck på ditt konto för att spela. Ett lås betyder att du måste logga in först.",
+    "chooseHelp": "Eller spela med ett konto utan lösenord: tryck på det.",
     "findUser": "Hitta ett konto",
     "needsLogin": "Låst",
     "nobodyFits": "Ingen passar.",
@@ -219,7 +219,7 @@
     "publisher": "Utgivare",
     "noPayment": "Betalning är inte inställd ännu: inget dras.",
     "noPackages": "Det finns inga paket ännu.",
-    "verifyToAdd": "Verifiera kontot för att lägga till paket"
+    "verifyToAdd": "Lås kontot med användarnamn och lösenord för att lägga till paket"
   },
   "allPackages": "Paket",
   "myPackages": "Mina paket",

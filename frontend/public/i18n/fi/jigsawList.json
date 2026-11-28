@@ -29,7 +29,8 @@
   "choosePiecesTitle": "Palojen määrä ja vaikeustaso valitaan kierrosta aloitettaessa",
   "noneMatchTitle": "Yksikään kuva ei täsmää",
   "noneMatchHelp": "Kokeile muita valintoja.",
+  "package": "Paketti",
   "private": "Yksityinen",
-  "access": "Julkinen vai yksityinen",
+  "access": "Julkinen, yksityinen tai paketti",
   "public": "Julkinen"
 }

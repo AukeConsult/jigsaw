@@ -17,7 +17,7 @@ import { AccountEdit } from '../../../app/jigsaw/account-edit';
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
  * login to one with a link code; `app-user-logins`, the logins verified for the account that plays; and `app-account-avatar`) An account that plays is shown
- * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. When nobody plays: a signed-in person has the box of their accounts, and anybody chooses an account from the list (a lock means it needs a sign-in first) or makes one by
+ * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. When nobody plays: a signed-in person has the box of their accounts, and anybody chooses an account from the list (only open ones are listed: for a locked one a person logs on first) or makes one by
  * saying their name (an account that is open to anyone).
  */
 @Component({
@@ -103,11 +103,19 @@ export class PlayAccount implements OnInit, OnDestroy {
     }
   }
 
-  /** the accounts that fit what is typed (the name or the alias); the ones the signed-in login is verified for are left out, they are in the box above the list */
+  /**
+   * The accounts that can be chosen: **only the open ones**. A locked account is not listed (one logs on to play with it, and then it is in the box above the list), and neither are the ones the signed-in login is
+   * verified for, which are in that box.
+   */
+  protected open(): JigsawUserSpec[] {
+    const mine = new Set(this.auth.linked().map((u) => u.id));
+    return (this.list() ?? []).filter((u) => !u.protected && !mine.has(u.id)).sort(JigsawUsers.byLastUsed);
+  }
+
+  /** the open accounts that fit what is typed (the name or the alias) */
   protected shown(): JigsawUserSpec[] {
     const text = this.filter().trim().toLowerCase();
-    const mine = new Set(this.auth.linked().map((u) => u.id));
-    return (this.list() ?? []).filter((u) => !mine.has(u.id)).sort(JigsawUsers.byLastUsed).filter((u) => !text || u.name.toLowerCase().includes(text) || u.username.includes(text));
+    return this.open().filter((u) => !text || u.name.toLowerCase().includes(text) || u.username.includes(text));
   }
 
   /**

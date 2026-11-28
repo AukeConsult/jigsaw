@@ -146,6 +146,18 @@ describe("a package", () => {
     expect((await call("put", `/jigsaw/${old.id}/package`, "pub").send({ packageId: "nothing" })).status).toBe(400);
   });
 
+  it("has its pictures in the search of who made it, under Package, and not in another's", async () => {
+    const { call, picture } = setup();
+    const id = (await call("post", "/jigsaw-packages", "pub").send(pack)).body.item.id as string;
+    const own = (await picture("pub", { packageId: id, visibility: undefined })).body as JigsawSpec;
+    const byAdmin = (await picture("boss", { packageId: id, visibility: undefined })).body as JigsawSpec;
+    const found = async (as?: string) => ((await call("get", "/jigsaw-search?visibilities=package", as)).body.items as JigsawSpec[]).map((j) => j.id).sort();
+    expect(await found("pub")).toEqual([own.id, byAdmin.id].sort()); // also the one an admin put in
+    expect(await found("pub2")).toEqual([]);
+    expect(await found()).toEqual([]);
+    expect((await call("get", "/jigsaw-search/facets", "pub")).body.visibilities).toMatchObject({ package: 2 });
+  });
+
   it("gives a picture back when it is taken out: in no package and private, by somebody who may change the package", async () => {
     const { call, picture, jigsaws } = setup();
     const id = (await call("post", "/jigsaw-packages", "pub").send(pack)).body.item.id as string;
@@ -199,14 +211,15 @@ describe("a package", () => {
     expect((await call("delete", `/jigsaw-packages/${id}`, "pub")).status).toBe(204);
   });
 
-  it("is not in the general list: its pictures are found only through it", async () => {
+  it("is not in the general list of others: its pictures are found through it, and by who made it", async () => {
     const { call, picture } = setup();
     const id = (await call("post", "/jigsaw-packages", "pub").send(pack)).body.item.id as string;
     const inside = (await picture("pub", { packageId: id, name: "Inside" })).body as JigsawSpec;
     const outside = (await picture("pub", { name: "Outside" })).body as JigsawSpec;
-    const found = (await call("get", "/jigsaw-search?limit=50", "pub")).body.items as JigsawSpec[];
-    expect(found.map((j) => j.id)).toContain(outside.id);
-    expect(found.map((j) => j.id)).not.toContain(inside.id);
+    const found = async (as: string) => ((await call("get", "/jigsaw-search?limit=50", as)).body.items as JigsawSpec[]).map((j) => j.id);
+    expect(await found("pub2")).toContain(outside.id);
+    expect(await found("pub2")).not.toContain(inside.id);
+    expect((await found("pub")).sort()).toEqual([inside.id, outside.id].sort());
   });
 });
 

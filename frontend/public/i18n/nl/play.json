@@ -51,7 +51,7 @@
     "notOnList": "Niet in de lijst en geen account?",
     "makeMine": "Mijn eigen account maken",
     "pressName": "Druk op je naam om als jezelf te spelen.",
-    "chooseHelp": "Druk op je account om te spelen. Een slotje betekent dat je eerst moet inloggen.",
+    "chooseHelp": "Of speel met een account zonder wachtwoord: tik erop.",
     "findUser": "Een account zoeken",
     "needsLogin": "Vergrendeld",
     "nobodyFits": "Niemand past.",
@@ -219,7 +219,7 @@
     "publisher": "Uitgever",
     "noPayment": "Betalen is nog niet ingesteld: er wordt niets in rekening gebracht.",
     "noPackages": "Er zijn nog geen pakketten.",
-    "verifyToAdd": "Verifieer je account om pakketten toe te voegen"
+    "verifyToAdd": "Vergrendel het account met gebruikersnaam en wachtwoord om pakketten toe te voegen"
   },
   "allPackages": "Pakketten",
   "myPackages": "Mijn pakketten",

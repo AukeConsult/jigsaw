@@ -51,7 +51,7 @@
     "notOnList": "¿No estás en la lista y no tienes cuenta?",
     "makeMine": "Crear mi propia cuenta",
     "pressName": "Pulsa tu nombre para jugar como tú.",
-    "chooseHelp": "Pulsa tu cuenta para jugar. Un candado significa que primero tienes que iniciar sesión.",
+    "chooseHelp": "O juega con una cuenta sin contraseña: púlsala.",
     "findUser": "Buscar una cuenta",
     "needsLogin": "Bloqueada",
     "nobodyFits": "Nadie coincide.",
@@ -219,7 +219,7 @@
     "publisher": "Editor",
     "noPayment": "El pago aún no está configurado: no se cobra nada.",
     "noPackages": "Todavía no hay paquetes.",
-    "verifyToAdd": "Verifica tu cuenta para añadir paquetes"
+    "verifyToAdd": "Bloquea la cuenta con usuario y contraseña para añadir paquetes"
   },
   "allPackages": "Paquetes",
   "myPackages": "Mis paquetes",

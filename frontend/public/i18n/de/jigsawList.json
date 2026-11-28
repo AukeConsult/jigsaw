@@ -29,7 +29,8 @@
   "choosePiecesTitle": "Anzahl der Teile und Schwierigkeit wählst du beim Start einer Runde",
   "noneMatchTitle": "Kein Bild passt",
   "noneMatchHelp": "Versuche andere Auswahlen.",
+  "package": "Paket",
   "private": "Privat",
-  "access": "Öffentlich oder privat",
+  "access": "Öffentlich, privat oder Paket",
   "public": "Öffentlich"
 }

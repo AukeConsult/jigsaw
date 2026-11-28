@@ -29,7 +29,8 @@
   "choosePiecesTitle": "Antall brikker og vanskelighetsgrad velges når du starter en runde",
   "noneMatchTitle": "Ingen bilder passer",
   "noneMatchHelp": "Prøv andre valg.",
+  "package": "Pakke",
   "private": "Privat",
-  "access": "Offentlig eller privat",
+  "access": "Offentlig, privat eller pakke",
   "public": "Offentlig"
 }

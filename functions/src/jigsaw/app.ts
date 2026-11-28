@@ -219,7 +219,11 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     ids: (me) => bought.ids(me),
     find: packageById,
   }));
-  router.use("/jigsaw-search", jigsawSearchRouter(search, (c, me) => canFind(c, me), () => (users.ids ? users.ids() : users.list().then((all) => all.map((u) => u.id))), (userId) => favorites.list(userId), (userId, among) => solvedBy(userId, among), imageAccess.keyed, (userId) => bought.ids(userId)));
+  router.use("/jigsaw-search", jigsawSearchRouter(search, (c, me) => canFind(c, me), () => (users.ids ? users.ids() : users.list().then((all) => all.map((u) => u.id))), (userId) => favorites.list(userId), (userId, among) => solvedBy(userId, among), imageAccess.keyed, async (userId) => {
+    // the pictures of a package are found by who has it, and by who made it (also the ones an admin put in it)
+    const [got, packages] = await Promise.all([bought.ids(userId), userId ? feedPackages.list() : Promise.resolve([])]);
+    return new Set([...got, ...packages.filter((p) => (p as { ownerUid?: string }).ownerUid === userId).map((p) => p.id)]);
+  }));
   // a change of a picture, saved with the base language it got when it was made, and with its translations while its words are the same (`JigsawTexts.keptOver`): what the page sends of either is not used
   const saveChange = async (id: string, input: JigsawInput, before: JigsawSpec | null) => (search.forget(), imageAccess.forget(), jigsaw.update(id, before ? JigsawTexts.keptOver(before, input) : input));
   // a picture that is uploaded already is chosen for a package and **moved** into it (`PackageMoves`): by somebody who may change the package, with a picture of their own. It is then public, as the pictures of a package are.

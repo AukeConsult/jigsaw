@@ -199,7 +199,7 @@ export class PuzzelRound {
       this.timeSaved = this.elapsedMs();
       this.lastTick = 0;
       this.status.set('ready');
-      this.picture.set((await this.images.has(jigsaw)) ? this.images.url(jigsaw, 1) : null);
+      this.picture.set((await this.images.has(jigsaw)) ? this.images.url(jigsaw) : null);
     } catch {
       this.status.set('failed');
     }

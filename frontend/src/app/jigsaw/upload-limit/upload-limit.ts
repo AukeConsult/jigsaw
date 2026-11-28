@@ -27,11 +27,11 @@ import { JigsawUserService } from '../jigsaw-user.service';
             }
           } @else {
             @if (full()) {
-              {{ t('jigsawNew.limitFull', { max: max() }) || 'You have ' + max() + ' pictures, the most an account that is not verified can have. Verify your account, or delete a picture.' }}
+              {{ t('jigsawNew.limitFull', { max: max() }) || 'You have ' + max() + ' pictures, the most an account that is open to everyone can have. Lock it with user name and password, or delete a picture.' }}
             } @else {
               {{ t('jigsawNew.limitCount', { count: count(), max: max() }) || count() + ' of ' + max() + ' pictures used.' }}
             }
-            <a class="alert-link ms-1" routerLink="/play/account">{{ t('jigsawNew.limitVerify') || 'Verify your account' }}</a>
+            <a class="alert-link ms-1" routerLink="/play/account">{{ t('jigsawNew.limitVerify') || 'Lock this account with user name and password' }}</a>
           }
         </div>
       }

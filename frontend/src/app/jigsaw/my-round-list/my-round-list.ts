@@ -80,7 +80,7 @@ export class MyRoundList {
   }
 
   protected pictureUrl(jigsaw: ImageOf): string {
-    return this.images.url(jigsaw, 1);
+    return this.images.url(jigsaw);
   }
 
   protected lacksPicture(jigsawId: string): void {

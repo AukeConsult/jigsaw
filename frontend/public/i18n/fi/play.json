@@ -51,7 +51,7 @@
     "notOnList": "Et ole listalla etkä omista tiliä?",
     "makeMine": "Luo oma tili",
     "pressName": "Paina nimeäsi pelataksesi omana itsenäsi.",
-    "chooseHelp": "Paina tiliäsi pelataksesi. Lukko tarkoittaa, että sinun on ensin kirjauduttava sisään.",
+    "chooseHelp": "Tai pelaa tilillä, jossa ei ole salasanaa: paina sitä.",
     "findUser": "Etsi tili",
     "needsLogin": "Lukittu",
     "nobodyFits": "Ei löydy.",
@@ -219,7 +219,7 @@
     "publisher": "Julkaisija",
     "noPayment": "Maksamista ei ole vielä otettu käyttöön: mitään ei veloiteta.",
     "noPackages": "Paketteja ei ole vielä.",
-    "verifyToAdd": "Vahvista tili lisätäksesi paketteja"
+    "verifyToAdd": "Lukitse tili käyttäjätunnuksella ja salasanalla lisätäksesi paketteja"
   },
   "allPackages": "Paketit",
   "myPackages": "Omat pakettini",

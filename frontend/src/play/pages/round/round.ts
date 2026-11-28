@@ -93,7 +93,7 @@ export class PlayRound implements OnInit {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly noPicture = signal(false);
-  protected readonly pictureUrl = computed(() => (this.jigsaw() ? this.images.url(this.jigsaw()!, 1) : ''));
+  protected readonly pictureUrl = computed(() => (this.jigsaw() ? this.images.url(this.jigsaw()!) : ''));
 
   async ngOnInit(): Promise<void> {
     // a link to a private picture: its key is kept for the picture, and taken out of the address (so it is not left to be seen or copied by chance)

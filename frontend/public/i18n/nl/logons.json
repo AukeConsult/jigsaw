@@ -66,11 +66,11 @@
     "unauthorized-continue-uri": "We kunnen geen inloglink vanaf dit adres versturen. Probeer een andere manier om in te loggen."
   },
   "userLogins": {
-    "title": "Logins",
-    "openNoLogin": "Dit account is niet vergrendeld. Iedereen die het kiest, kan ermee spelen.",
-    "signIn": "Dit account vergrendelen",
-    "openSignedIn": "Dit account is niet vergrendeld. Iedereen die het kiest, kan ermee spelen. Vergrendel het met je login, dan kunnen alleen jouw logins het gebruiken.",
-    "protect": "Vergrendel dit account met mijn login",
+    "title": "Account beveiligen met gebruikersnaam en wachtwoord",
+    "openNoLogin": "Dit account is open voor iedereen.",
+    "signIn": "Dit account vergrendelen met gebruikersnaam en wachtwoord",
+    "openSignedIn": "Dit account is open voor iedereen. Vergrendel het met je gebruikersnaam en wachtwoord, dan kun alleen jij het gebruiken.",
+    "protect": "Dit account vergrendelen met mijn gebruikersnaam en wachtwoord",
     "onlyThese": "Dit account is vergrendeld. Alleen deze logins kunnen het gebruiken, één tegelijk.",
     "loading": "De logins worden opgezocht…",
     "you": "Deze login",
@@ -91,7 +91,9 @@
   },
   "myUsers": {
     "wrong": "Dit account is vergrendeld voor andere logins. Log in met een ervan, of gebruik een koppelcode.",
-    "signInLink": "Log in met een geverifieerd account",
+    "loginTitle": "Meld je aan bij je account",
+    "loginHelp": "Met je e-mail en wachtwoord, of met Google.",
+    "signInLink": "Aanmelden",
     "signedInAs": "Ingelogd als",
     "yourUsers": "Accounts van deze login",
     "playAs": "Spelen",

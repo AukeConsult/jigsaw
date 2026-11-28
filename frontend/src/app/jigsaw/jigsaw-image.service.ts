@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 
@@ -16,17 +16,23 @@ export class JigsawImageService {
   }
 
   /**
-   * where the picture can be read (the number changes when the picture does, so the browser does not show an old one). A jigsaw that is private or hidden has an `imageKey`, which the API gave with
+   * when this page last sent a new picture of each jigsaw. **It is part of the picture's address**: a browser draws a picture it has drawn before under the same address again without asking the server,
+   * whatever its headers say, so a picture that was just cut anew would be shown as it was.
+   */
+  private readonly sentAt = signal<ReadonlyMap<string, number>>(new Map());
+
+  /**
+   * where the picture can be read. A jigsaw that is private or hidden has an `imageKey`, which the API gave with
    * the jigsaw to those who may see it: it goes on the address, since a picture is read with `<img src>`, which cannot say who asks. The key is only ever put on an address here, never kept.
    */
-  url(jigsaw: ImageOf, version: number): string {
-    return `${this.base(jigsaw.id)}?v=${version}${jigsaw.imageKey ? `&k=${encodeURIComponent(jigsaw.imageKey)}` : ''}`;
+  url(jigsaw: ImageOf): string {
+    return `${this.base(jigsaw.id)}?v=${this.sentAt().get(jigsaw.id) ?? 1}${jigsaw.imageKey ? `&k=${encodeURIComponent(jigsaw.imageKey)}` : ''}`;
   }
 
   /** whether the jigsaw has a picture */
   async has(jigsaw: ImageOf): Promise<boolean> {
     try {
-      await firstValueFrom(this.http.head(this.url(jigsaw, 1)));
+      await firstValueFrom(this.http.head(this.url(jigsaw)));
       return true;
     } catch {
       return false;
@@ -49,7 +55,9 @@ export class JigsawImageService {
   }
 
   /** sends the picture (the file itself is the request body; the API finds out what it is) */
-  upload(id: string, file: Blob): Promise<unknown> {
-    return firstValueFrom(this.http.put(this.base(id), file, { headers: { 'Content-Type': file.type || 'application/octet-stream' } }));
+  async upload(id: string, file: Blob): Promise<unknown> {
+    const answer = await firstValueFrom(this.http.put(this.base(id), file, { headers: { 'Content-Type': file.type || 'application/octet-stream' } }));
+    this.sentAt.update((now) => new Map(now).set(id, Date.now()));
+    return answer;
   }
 }

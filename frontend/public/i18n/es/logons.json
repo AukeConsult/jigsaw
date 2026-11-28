@@ -66,11 +66,11 @@
     "unauthorized-continue-uri": "No podemos enviar un enlace de inicio de sesión desde esta dirección. Prueba otra forma de iniciar sesión."
   },
   "userLogins": {
-    "title": "Inicios de sesión",
-    "openNoLogin": "Esta cuenta no está bloqueada. Cualquiera que la elija puede jugar con ella.",
-    "signIn": "Bloquear esta cuenta",
-    "openSignedIn": "Esta cuenta no está bloqueada. Cualquiera que la elija puede jugar con ella. Bloquéala con tu inicio de sesión y solo tus inicios de sesión podrán usarla.",
-    "protect": "Bloquear esta cuenta con mi inicio de sesión",
+    "title": "Proteger la cuenta con usuario y contraseña",
+    "openNoLogin": "Esta cuenta está abierta a todos.",
+    "signIn": "Bloquear esta cuenta con usuario y contraseña",
+    "openSignedIn": "Esta cuenta está abierta a todos. Bloquéala con tu usuario y contraseña, y solo tú podrás usarla.",
+    "protect": "Bloquear esta cuenta con mi usuario y contraseña",
     "onlyThese": "Esta cuenta está bloqueada. Solo estos inicios de sesión pueden usarla, uno cada vez.",
     "loading": "Buscando los inicios de sesión…",
     "you": "Este inicio de sesión",
@@ -91,7 +91,9 @@
   },
   "myUsers": {
     "wrong": "Esta cuenta está bloqueada para otros inicios de sesión. Inicia sesión con uno de ellos, o usa un código de enlace.",
-    "signInLink": "Inicia sesión con una cuenta verificada",
+    "loginTitle": "Inicia sesión en tu cuenta",
+    "loginHelp": "Con tu correo y contraseña, o con Google.",
+    "signInLink": "Iniciar sesión",
     "signedInAs": "Sesión iniciada como",
     "yourUsers": "Cuentas de este inicio de sesión",
     "playAs": "Jugar",

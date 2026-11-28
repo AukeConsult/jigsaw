@@ -66,11 +66,11 @@
     "unauthorized-continue-uri": "Emme voi lähettää kirjautumislinkkiä tästä osoitteesta. Kokeile toista tapaa kirjautua."
   },
   "userLogins": {
-    "title": "Kirjautumiset",
-    "openNoLogin": "Tämä tili ei ole lukittu. Kuka tahansa, joka valitsee sen, voi pelata sillä.",
-    "signIn": "Lukitse tämä tili",
-    "openSignedIn": "Tämä tili ei ole lukittu. Kuka tahansa, joka valitsee sen, voi pelata sillä. Lukitse se kirjautumisellasi, niin vain sinun kirjautumisesi voivat käyttää sitä.",
-    "protect": "Lukitse tämä tili kirjautumisellani",
+    "title": "Suojaa tili käyttäjätunnuksella ja salasanalla",
+    "openNoLogin": "Tämä tili on avoin kaikille.",
+    "signIn": "Lukitse tämä tili käyttäjätunnuksella ja salasanalla",
+    "openSignedIn": "Tämä tili on avoin kaikille. Lukitse se käyttäjätunnuksellasi ja salasanallasi, niin vain sinä voit käyttää sitä.",
+    "protect": "Lukitse tämä tili omalla käyttäjätunnuksellani ja salasanallani",
     "onlyThese": "Tämä tili on lukittu. Vain nämä kirjautumiset voivat käyttää sitä, yksi kerrallaan.",
     "loading": "Etsitään kirjautumisia…",
     "you": "Tämä kirjautuminen",
@@ -91,7 +91,9 @@
   },
   "myUsers": {
     "wrong": "Tämä tili on lukittu muille kirjautumisille. Kirjaudu sisään jollakin niistä tai käytä linkkikoodia.",
-    "signInLink": "Kirjaudu sisään vahvistetulla tilillä",
+    "loginTitle": "Kirjaudu tilillesi",
+    "loginHelp": "Sähköpostilla ja salasanalla tai Googlella.",
+    "signInLink": "Kirjaudu sisään",
     "signedInAs": "Kirjautuneena",
     "yourUsers": "Tämän kirjautumisen tilit",
     "playAs": "Pelaa",

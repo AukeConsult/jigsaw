@@ -56,8 +56,8 @@
   "kindJigsaw": "Un puzle listo",
   "kindJigsawHelp": "Eliges ahora el número de piezas y la dificultad.",
   "limitCount": "{{ count }} de {{ max }} imágenes usadas.",
-  "limitFull": "Tienes {{ max }} imágenes, el máximo para una cuenta sin verificar. Verifica tu cuenta o borra una imagen.",
-  "limitVerify": "Verificar la cuenta",
+  "limitFull": "Tienes {{ max }} imágenes, lo máximo para una cuenta abierta a todos. Bloquéala con usuario y contraseña, o elimina una imagen.",
+  "limitVerify": "Bloquear esta cuenta con usuario y contraseña",
   "privateCount": "{{ count }} de {{ max }} imágenes privadas usadas.",
   "privateFull": "Tienes {{ max }} imágenes privadas, el máximo. Borra una para añadir otra."
 }

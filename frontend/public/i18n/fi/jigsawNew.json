@@ -56,8 +56,8 @@
   "kindJigsaw": "Valmis palapeli",
   "kindJigsawHelp": "Valitset palojen määrän ja vaikeustason nyt.",
   "limitCount": "{{ count }}/{{ max }} kuvaa käytössä.",
-  "limitFull": "Sinulla on {{ max }} kuvaa, enimmäismäärä vahvistamattomalle tilille. Vahvista tili tai poista kuva.",
-  "limitVerify": "Vahvista tili",
+  "limitFull": "Sinulla on {{ max }} kuvaa, enempää ei kaikille avoimella tilillä voi olla. Lukitse tili käyttäjätunnuksella ja salasanalla tai poista kuva.",
+  "limitVerify": "Lukitse tämä tili käyttäjätunnuksella ja salasanalla",
   "privateCount": "{{ count }}/{{ max }} yksityistä kuvaa käytössä.",
   "privateFull": "Sinulla on {{ max }} yksityistä kuvaa, enempää ei voi olla. Poista yksi lisätäksesi uuden."
 }

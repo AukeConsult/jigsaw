@@ -66,11 +66,11 @@
     "unauthorized-continue-uri": "We cannot send a sign-in link from this address. Try another way to sign in."
   },
   "userLogins": {
-    "title": "Sign-ins",
-    "openNoLogin": "This account is not locked. Anyone who picks it can play with it.",
-    "signIn": "Lock this account",
-    "openSignedIn": "This account is not locked. Anyone who picks it can play with it. Lock it with your sign-in, and only your sign-ins can use it.",
-    "protect": "Lock this account with my sign-in",
+    "title": "Secure account with user name and password",
+    "openNoLogin": "This account is open to everyone.",
+    "signIn": "Lock this account with user name and password",
+    "openSignedIn": "This account is open to everyone. Lock it with your user name and password, and only you can use it.",
+    "protect": "Lock this account with my user name and password",
     "onlyThese": "This account is locked. Only these sign-ins can use it, one at a time.",
     "loading": "Looking for the sign-ins…",
     "you": "This sign-in",
@@ -91,7 +91,9 @@
   },
   "myUsers": {
     "wrong": "This account is locked to other sign-ins. Sign in with one of them, or use a link code.",
-    "signInLink": "Log on with a verified account",
+    "loginTitle": "Log in to your account",
+    "loginHelp": "With your email and password, or with Google.",
+    "signInLink": "Log in",
     "signedInAs": "Signed in as",
     "yourUsers": "Accounts of this sign-in",
     "playAs": "Play",

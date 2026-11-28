@@ -39,11 +39,11 @@ export class AccountLimits {
 
   /** The reason this account may not add a package, or ''. */
   static packageError(account: Verifiable | null | undefined): string {
-    return AccountLimits.verified(account) ? '' : 'Only a verified account can add packages: verify the account with a login first.';
+    return AccountLimits.verified(account) ? '' : 'Only a locked account can add packages: lock the account with user name and password first.';
   }
 
   /** The reason this account may not have one more uploaded picture when it has `has` of them, or ''. */
   static pictureError(account: Verifiable | null | undefined, has: number): string {
-    return AccountLimits.verified(account) || has < UNVERIFIED_PICTURES_MAX ? '' : `An account that is not verified can have ${UNVERIFIED_PICTURES_MAX} uploaded pictures: verify the account with a login, or delete one.`;
+    return AccountLimits.verified(account) || has < UNVERIFIED_PICTURES_MAX ? '' : `An account that is open to everyone can have ${UNVERIFIED_PICTURES_MAX} uploaded pictures: lock it with user name and password, or delete one.`;
   }
 }

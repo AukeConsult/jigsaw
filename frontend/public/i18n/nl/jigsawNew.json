@@ -56,8 +56,8 @@
   "kindJigsaw": "Een kant-en-klare puzzel",
   "kindJigsawHelp": "Je kiest nu het aantal stukjes en de moeilijkheid.",
   "limitCount": "{{ count }} van {{ max }} afbeeldingen gebruikt.",
-  "limitFull": "Je hebt {{ max }} afbeeldingen, het maximum voor een niet-geverifieerd account. Verifieer je account of verwijder een afbeelding.",
-  "limitVerify": "Account verifiëren",
+  "limitFull": "Je hebt {{ max }} afbeeldingen, meer kan een account dat open is voor iedereen niet hebben. Vergrendel het met gebruikersnaam en wachtwoord, of verwijder een afbeelding.",
+  "limitVerify": "Dit account vergrendelen met gebruikersnaam en wachtwoord",
   "privateCount": "{{ count }} van {{ max }} privéafbeeldingen gebruikt.",
   "privateFull": "Je hebt {{ max }} privéafbeeldingen, meer kan niet. Verwijder er een om een nieuwe toe te voegen."
 }

@@ -1,11 +1,11 @@
 <ng-container *transloco="let t">
   @if (shows('visibilities')) {
-    <!-- public and private, always there at the top (they do not depend on what pictures there are): one, both or none; none or both is every picture -->
+    <!-- public, private and package, always there at the top (they do not depend on what pictures there are): any of them; none or all is every picture -->
     <fieldset class="mb-2">
-      <legend class="form-label">{{ t('jigsawList.access') || 'Public or private' }}</legend>
+      <legend class="form-label">{{ t('jigsawList.access') || 'Public, private or package' }}</legend>
       <div class="choice-group">
         @for (v of visibilities; track v) {
-          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('visibilities', v)" [class.btn-outline-secondary]="!chosen('visibilities', v)" [attr.aria-pressed]="chosen('visibilities', v)" (click)="toggle('visibilities', v)"><i class="bi" [class]="v === 'private' ? 'bi-lock' : 'bi-globe2'" aria-hidden="true"></i> {{ t('jigsawList.' + v) || v }}</button>
+          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('visibilities', v)" [class.btn-outline-secondary]="!chosen('visibilities', v)" [attr.aria-pressed]="chosen('visibilities', v)" (click)="toggle('visibilities', v)"><i class="bi" [class]="v === 'private' ? 'bi-lock' : v === 'package' ? 'bi-box-seam' : 'bi-globe2'" aria-hidden="true"></i> {{ t('jigsawList.' + v) || v }}@if (chosen('visibilities', v)) {<span class="choice-count">{{ count('visibilities', v) }}</span>}</button>
         }
       </div>
     </fieldset>

@@ -51,7 +51,7 @@
     "notOnList": "Pas dans la liste et pas de compte ?",
     "makeMine": "Créer mon propre compte",
     "pressName": "Appuie sur ton nom pour jouer en ton nom.",
-    "chooseHelp": "Appuie sur ton compte pour jouer. Un cadenas signifie qu'il faut d'abord te connecter.",
+    "chooseHelp": "Ou joue avec un compte sans mot de passe : appuie dessus.",
     "findUser": "Trouver un compte",
     "needsLogin": "Verrouillé",
     "nobodyFits": "Personne ne correspond.",
@@ -219,7 +219,7 @@
     "publisher": "Éditeur",
     "noPayment": "Le paiement n'est pas encore en place : rien n'est débité.",
     "noPackages": "Il n'y a pas encore de paquets.",
-    "verifyToAdd": "Vérifie ton compte pour ajouter des paquets"
+    "verifyToAdd": "Verrouille le compte avec un identifiant et un mot de passe pour ajouter des packs"
   },
   "allPackages": "Packs",
   "myPackages": "Mes paquets",

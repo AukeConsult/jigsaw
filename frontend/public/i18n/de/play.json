@@ -51,7 +51,7 @@
     "notOnList": "Nicht in der Liste und kein Konto?",
     "makeMine": "Mein eigenes Konto erstellen",
     "pressName": "Drücke deinen Namen, um als du zu spielen.",
-    "chooseHelp": "Drücke dein Konto, um zu spielen. Ein Schloss bedeutet, dass du dich zuerst anmelden musst.",
+    "chooseHelp": "Oder spiele mit einem Konto ohne Passwort: tippe darauf.",
     "findUser": "Ein Konto suchen",
     "needsLogin": "Gesperrt",
     "nobodyFits": "Nichts passt.",
@@ -219,7 +219,7 @@
     "publisher": "Herausgeber",
     "noPayment": "Die Bezahlung ist noch nicht eingerichtet: Es wird nichts berechnet.",
     "noPackages": "Es gibt noch keine Pakete.",
-    "verifyToAdd": "Bestätige dein Konto, um Pakete hinzuzufügen"
+    "verifyToAdd": "Sperre das Konto mit Benutzername und Passwort, um Pakete hinzuzufügen"
   },
   "allPackages": "Pakete",
   "myPackages": "Meine Pakete",

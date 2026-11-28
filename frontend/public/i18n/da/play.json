@@ -51,7 +51,7 @@
     "notOnList": "Ikke på listen og har ingen konto?",
     "makeMine": "Opret min egen konto",
     "pressName": "Tryk på dit navn for at spille som dig.",
-    "chooseHelp": "Tryk på din konto for at spille. En lås betyder, at du først skal logge ind.",
+    "chooseHelp": "Eller spil med en konto uden adgangskode: tryk på den.",
     "findUser": "Find en konto",
     "needsLogin": "Låst",
     "nobodyFits": "Ingen passer.",
@@ -219,7 +219,7 @@
     "publisher": "Udgiver",
     "noPayment": "Betaling er ikke sat op endnu: intet trækkes.",
     "noPackages": "Der er ingen pakker endnu.",
-    "verifyToAdd": "Bekræft kontoen for at tilføje pakker"
+    "verifyToAdd": "Lås kontoen med brugernavn og adgangskode for at tilføje pakker"
   },
   "allPackages": "Pakker",
   "myPackages": "Mine pakker",

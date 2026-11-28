@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { publisherGuard } from '../app/jigsaw/publisher.guard';
+import { verifiedGuard } from '../app/jigsaw/verified.guard';
 import { accountMenu, infoMenu, pageMenu, jigsawMenu, listMenu, pictureMenu, roundMenu, mineMenu, packagesMenu, publishMenu } from './helper/menus';
 import { PlayAccount } from './pages/account/account';
 import { PlayAddPicture } from './pages/add-picture/add-picture';
@@ -92,7 +93,7 @@ export const PLAY_ROUTES: Routes = [
           },
           { path: 'picture/:id', component: PlayPicture, title: 'Picture', data: { menu: pictureMenu } }, // a picture that is there: the same form as Add picture, and its rounds
           { path: 'pictures', component: PlayMyPictures, title: 'My pictures' },
-          { path: 'my-packages', component: PlayMyPackages, title: 'My packages' }, // the packages the user has, and the ones a publisher has made, as tiles
+          { path: 'my-packages', component: PlayMyPackages, title: 'My packages', canActivate: [verifiedGuard] }, // the packages the user has, and the ones a publisher has made, as tiles
           { path: 'rounds', component: PlayMyRounds, title: 'My rounds' },
         ],
       },

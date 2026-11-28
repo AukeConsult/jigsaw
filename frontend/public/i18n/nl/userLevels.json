@@ -1,7 +1,7 @@
 {
   "menu": "Beheer",
   "title": "Accountniveaus",
-  "intro": "Kies wat elk account mag. Een niveau telt alleen voor een geverifieerd account.",
+  "intro": "Kies wat elk account mag. Een niveau telt alleen voor een vergrendeld account.",
   "level": {
     "label": "Niveau",
     "user": "Gebruiker",
@@ -13,7 +13,7 @@
     "publisher": "Maakt puzzels ook openbaar.",
     "admin": "Wijzigt en verwijdert ook alles, ziet privépuzzels en stelt niveaus in."
   },
-  "needsLogin": "Account is niet geverifieerd: het kan alleen gebruiker zijn.",
+  "needsLogin": "Het account is open voor iedereen: het kan alleen gebruiker zijn.",
   "you": "Jij",
   "couldNotSave": "Het niveau kon niet worden opgeslagen: probeer het opnieuw.",
   "couldNotRead": "De accounts konden niet worden gelezen.",

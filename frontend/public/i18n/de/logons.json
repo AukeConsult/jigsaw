@@ -66,11 +66,11 @@
     "unauthorized-continue-uri": "Von dieser Adresse können wir keinen Anmeldelink senden. Versuche eine andere Art der Anmeldung."
   },
   "userLogins": {
-    "title": "Anmeldungen",
-    "openNoLogin": "Dieses Konto ist nicht gesperrt. Wer es wählt, kann damit spielen.",
-    "signIn": "Dieses Konto sperren",
-    "openSignedIn": "Dieses Konto ist nicht gesperrt. Wer es wählt, kann damit spielen. Sperre es mit deiner Anmeldung, dann können nur deine Anmeldungen es benutzen.",
-    "protect": "Dieses Konto mit meiner Anmeldung sperren",
+    "title": "Konto mit Benutzername und Passwort sichern",
+    "openNoLogin": "Dieses Konto ist für alle offen.",
+    "signIn": "Dieses Konto mit Benutzername und Passwort sperren",
+    "openSignedIn": "Dieses Konto ist für alle offen. Sperre es mit deinem Benutzernamen und Passwort, dann kannst nur du es nutzen.",
+    "protect": "Dieses Konto mit meinem Benutzernamen und Passwort sperren",
     "onlyThese": "Dieses Konto ist gesperrt. Nur diese Anmeldungen können es benutzen, eine nach der anderen.",
     "loading": "Die Anmeldungen werden gesucht…",
     "you": "Diese Anmeldung",
@@ -91,7 +91,9 @@
   },
   "myUsers": {
     "wrong": "Dieses Konto ist für andere Anmeldungen gesperrt. Melde dich mit einer davon an oder benutze einen Verknüpfungscode.",
-    "signInLink": "Mit einem bestätigten Konto anmelden",
+    "loginTitle": "Melde dich bei deinem Konto an",
+    "loginHelp": "Mit E-Mail und Passwort oder mit Google.",
+    "signInLink": "Anmelden",
     "signedInAs": "Angemeldet als",
     "yourUsers": "Konten dieser Anmeldung",
     "playAs": "Spielen",

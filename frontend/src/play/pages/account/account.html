@@ -167,14 +167,14 @@
           <!-- somebody who is not on the list makes an account of their own: a clear choice of its own (a signed-in person does it in the box above) -->
           <div class="border-bottom pb-2">
             <p class="fw-semibold mb-2">{{ t('play.account.notOnList') || 'Not on the list and have no account?' }}</p>
-            <button type="button" class="btn btn-primary w-100" (click)="mode.set('start')"><i class="bi bi-plus-lg" aria-hidden="true"></i> {{ t('play.account.makeMine') || 'Make my own account' }}</button>
+            <button type="button" class="btn btn-outline-primary w-100" (click)="mode.set('start')"><i class="bi bi-plus-lg" aria-hidden="true"></i> {{ t('play.account.makeMine') || 'Make my own account' }}</button>
           </div>
         }
-        <p class="text-body-secondary mb-0">{{ auth.user() ? (t('play.account.pressName') || 'Press your name to play as you.') : (t('play.account.chooseHelp') || 'Press your account to play. A lock means you must sign in first.') }}</p>
+        <p class="text-body-secondary mb-0">{{ auth.user() ? (t('play.account.pressName') || 'Press your name to play as you.') : (t('play.account.chooseHelp') || 'Or play with an account that has no password: press it.') }}</p>
         @if (list() === null) {
           <div class="text-body-secondary" role="status">{{ t('play.account.lookingUsers') || 'Looking for the accounts…' }}</div>
         } @else {
-          @if (list()!.length > 8) {
+          @if (open().length > 8) {
             <input class="form-control" type="search" name="filter" [attr.placeholder]="t('play.account.findUser') || 'Find an account'" [attr.aria-label]="t('play.account.findUser') || 'Find an account'" [value]="filter()" (input)="filter.set($any($event.target).value)">
           }
           <div class="list-group">
@@ -182,9 +182,6 @@
               <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-2" (click)="pick(user)">
                 <app-account-avatar [id]="user.id" [at]="user.pictureAt" />
                 <span class="flex-grow-1"><strong>{{ user.name }}</strong><span class="text-body-secondary small ms-2">{{ user.username }}</span></span>
-                @if (user.protected) {
-                  <i class="bi bi-lock text-body-secondary" [title]="t('play.account.needsLogin') || 'Locked'" role="img" [attr.aria-label]="t('play.account.needsLogin') || 'Locked'"></i>
-                }
                 <i class="bi bi-chevron-right text-body-secondary" aria-hidden="true"></i>
               </button>
             } @empty {
