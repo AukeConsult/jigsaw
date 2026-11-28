@@ -68,6 +68,13 @@
           }
         },
         {
+          "source": "/s/**",
+          "function": {
+            "functionId": "jigsawApi",
+            "region": "europe-west1"
+          }
+        },
+        {
           "source": "**",
           "destination": "/index.html"
         }

@@ -2,7 +2,7 @@ import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
 import { documentExists } from "./jigsaw-image";
 import { PieceStore } from "./jigsaw-pieces";
-import { CutShapes, JIGSAW_MAX_SIDE, JigsawPiece, JigsawPieces, JigsawSpec, JigsawTexts, Translations, JIGSAW, PLAYS, PLAY_PIECES, PLAY_POSITIONS_DOC, PLAY_STATE, PieceMove, PlayChoice, PlayPositions, PlaySpec, Plays, PlayLookSetup } from "../models";
+import { CutShapes, Guests, JIGSAW_MAX_SIDE, JigsawPiece, JigsawPieces, JigsawSpec, JigsawTexts, Translations, JIGSAW, PLAYS, PLAY_PIECES, PLAY_POSITIONS_DOC, PLAY_STATE, PieceMove, PlayChoice, PlayPositions, PlaySpec, Plays, PlayLookSetup } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 
 // The plays of a jigsaw: one game each, `jigsaw/<id>/plays/<play id>`, with the positions of its pieces in one document under it, `state/positions`.
@@ -249,24 +249,39 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     res.json((await plays.list(idOf(req), userId)).filter((p) => !p.fresh && Plays.mayLookAt(p, me, admin)).map(Plays.publicOf)); // a round nobody has moved a piece in is not listed; a private one is its player's
   });
 
+  /**
+   * Why a guest cannot start a round of this picture, or '': only so many rounds can be going at the same time (`GUEST_ROUNDS_MAX`). The rounds of other pictures that nobody moved a piece in are taken away first, so
+   * only looking at many pictures counts for nothing; a picture the guest has a round going on is for the usual rules.
+   */
+  const guestFull = async (guestId: string, jigsawId: string, theirs: readonly PlaySpec[]): Promise<string> => {
+    if (theirs.some((p) => !p.fresh && p.status !== "solved")) return "";
+    const others = (await plays.listOfUser(guestId)).filter((r) => r.jigsawId !== jigsawId);
+    await Promise.all(others.filter((r) => r.play.fresh).map((r) => plays.remove(r.jigsawId, r.play.id)));
+    return Guests.roundsError(others.filter((r) => !r.play.fresh && r.play.status !== "solved").length);
+  };
+
   router.post("/", async (req, res) => {
     const jigsaw = await jigsawOf(req, res);
     if (!jigsaw) return;
     const userId = (req.body as { userId?: unknown } | undefined)?.userId;
     const error = Plays.userIdError(userId);
     if (error) return bad(res, error);
+    const guest = Guests.isId(userId);
+    if (guest && askerOf(req) !== userId) return bad(res, "A guest starts its own rounds only.", 403);
     const user = await deps.userOf(userId as string);
     if (!user) return bad(res, "No such account: choose an account first.", 404);
     // a round of a picture of a package is only for a player who has it: asked for the player of the round, not for who sends the request
     if (deps.mayStart && !(await deps.mayStart(jigsaw, user.id))) return bad(res, "This picture is in a package you do not have: add the package to your pictures first.", 403);
     // a picture is cut in the round: the person chooses the number of pieces and the difficulty (a ready jigsaw has its own and refuses a choice)
     const body = req.body as { columns?: unknown; rows?: unknown; snapPercent?: unknown; timed?: unknown; private?: unknown; cutShape?: unknown };
-    if (res.locals.privateRound) body.private = true; // started through a link to a private picture: nobody else looks at it
+    if (res.locals.privateRound || guest) body.private = true; // a guest's round, and one started through a link to a private picture: nobody else looks at it
     const asked = body.columns !== undefined || body.rows !== undefined || body.snapPercent !== undefined ? { columns: body.columns, rows: body.rows, snapPercent: body.snapPercent, ...(body.timed !== undefined ? { timed: body.timed } : {}), ...(body.private !== undefined ? { private: body.private } : {}), ...(body.cutShape !== undefined ? { cutShape: body.cutShape } : {}) } : undefined;
     const wrong = Plays.choiceError(jigsaw, asked) || Plays.privateError(body.private);
     if (wrong) return bad(res, wrong);
     // a jigsaw that the user has solved is not played again by them (it can be looked at, or the solved round deleted)
     const theirs = await plays.list(jigsaw.id, user.id);
+    const full = guest ? await guestFull(user.id, jigsaw.id, theirs) : "";
+    if (full) return bad(res, full, 409);
     if (asked) return startOfPicture(res, jigsaw, user, asked as PlayChoice, theirs);
     if (theirs.some((p) => p.status === "solved")) return bad(res, "You have solved this jigsaw: it cannot be played again.", 409);
     // opening a jigsaw again does not make another round: the player's round with no piece moved in it is the one to go on with

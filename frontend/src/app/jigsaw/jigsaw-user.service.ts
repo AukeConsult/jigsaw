@@ -9,6 +9,7 @@ import { JigsawUserSpec, JigsawUsers, UserEdit, UserSettings } from '../models/s
 import { UserLevel, UserLevels } from '../models/shared/user-level';
 import { apiError } from '../core/api-error';
 import { rememberUserId, storedUserId } from '../core/stored-user';
+import { GuestService } from './guest.service';
 
 /** Why a request about a user failed, in words for the person (the API says why when it can). */
 function reasonOf(err: unknown): string {
@@ -23,6 +24,7 @@ function reasonOf(err: unknown): string {
 export class JigsawUserService {
   private readonly http = inject(HttpClient);
   private readonly language = inject(LanguageService);
+  private readonly guests = inject(GuestService);
 
   /** the user who is playing now (null: none chosen yet) */
   readonly user = signal<JigsawUserSpec | null>(null);
@@ -35,6 +37,24 @@ export class JigsawUserService {
     const user = this.user();
     return user && (this.admin() || JigsawUsers.mayAct(user, this.auth.user()?.uid)) ? user : null; // an admin who has gone into the account acts as it with their own login
   });
+  /** No account is chosen on this device: rounds are played by its guest, who is made when a round is started. (A chosen account that needs a login it has not got is not a guest.) */
+  mayBeGuest(): boolean {
+    return !this.user() && !storedUserId();
+  }
+
+  /**
+   * Who rounds are played by: the account that acts, else, while no account is chosen, the guest of this device. Null: nobody (yet). **A guest is somebody only for rounds**: everything else that is a person's own goes
+   * by `acting`.
+   */
+  player(): string | null {
+    return this.acting()?.id ?? (this.mayBeGuest() ? this.guests.id() : null);
+  }
+
+  /** The same for a round that is started now: a guest is made when there is none. Null when a chosen account needs a login first. */
+  async playerForStart(): Promise<string | null> {
+    return this.mayBeGuest() ? this.guests.make() : this.player();
+  }
+
   /**
    * The account of the signed-in login that is a real admin (null: the login is no admin's, or nobody is signed in). The key of an admin is the login itself: the Bearer token that every call carries, and the server
    * sees from it that the login is verified for an admin account (`createGate`). The page knows the same from the session (`AuthService.linked`, each account with its level). Nothing is stored or cleaned up.
@@ -89,7 +109,10 @@ export class JigsawUserService {
       const noAdmin = this.readNoAdmin(); // asked at the same time as the user is read
       try {
         const id = storedUserId();
-        if (!id) return null;
+        if (!id) {
+          await this.guests.load(); // no account: a guest who has played here is still here
+          return null;
+        }
         try {
           const user = await this.read(id);
           this.user.set(user);
@@ -118,7 +141,9 @@ export class JigsawUserService {
       const error = JigsawUsers.error({ username, name, language });
       if (error) return { error, takenUsername: '' };
       try {
-        this.choose(await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users`, { username, name, ...(language ? { language } : {}), ...(linkLogon ? { linkLogon: true } : {}) }))); // `linkLogon`: the user is verified for the login that is signed in
+        const made = await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users`, { username, name, ...(language ? { language } : {}), ...(linkLogon ? { linkLogon: true } : {}) })); // `linkLogon`: the user is verified for the login that is signed in
+        await this.guests.moveTo(made.id); // what was played as a guest is the new account's, before the pages see the account
+        this.choose(made);
         return { error: '', takenUsername: '' };
       } catch (err) {
         if (!(err instanceof HttpErrorResponse && err.status === 409)) return { error: reasonOf(err), takenUsername: '' };

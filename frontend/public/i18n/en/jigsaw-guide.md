@@ -14,13 +14,14 @@ Scores will come later.
 * Press **My stuff** in the menu and then **Add picture**, give it a name, choose a picture (or take a photo) and press **Save**. The name, and a description if you write one, are translated into the other languages when you save. Write them in the language the form says.
 * A picture you add is **Private**: only you see it.
 * To make pictures **Public**, so that everybody can play them, you must be approved as **Publisher**: send an e-mail to [karinauke2@gmail.com](mailto:karinauke2@gmail.com) and ask.
-* You can also share a private picture with friends: press **Share** under it. Anybody who gets the link can play it.
+* You can also share a private picture with friends: press **Share** under it. Anybody who gets the link can play it. Where you post the link, the picture is shown.
 * **My stuff** in the menu has **My pictures**, where you change or delete a picture you have made.
 
 ## Rounds
 
 * One game is a round. **Continue** goes on with yours; **Look** shows the round of another player, which you cannot change.
 * **My rounds**, under **My stuff**, has the rounds you have played. Press your name in the menu to see your account or to choose another.
+* You can play without an account. Your rounds are then kept for that device only, at most 5 going at a time, and are removed after 90 days without use. Make your own account to keep them.
 
 ## Help
 

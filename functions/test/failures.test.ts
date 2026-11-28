@@ -28,7 +28,8 @@ describe("a call that fails", () => {
   });
 
   it("stops at a check that fails, before anything is changed", async () => {
-    const res = await request(app).put("/jigsaw/api/jigsaw/j1").send({ name: "x" });
+    const known = createJigsawApp({ jigsaw, users: memoryUsers("u1"), plays: memoryPlays(), viewKeySecret: TEST_KEY_SECRET }); // the account is there; the jigsaws are not
+    const res = await request(known).put("/jigsaw/api/jigsaw/j1").set("X-Jigsaw-User", "u1").send({ name: "x" });
     expect(res.status).toBe(503);
     expect(update).not.toHaveBeenCalled();
   });

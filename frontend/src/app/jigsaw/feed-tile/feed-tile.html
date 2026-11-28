@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
 <!-- (the heading of a tile is as big as the name on a picture card, `card-name`) one frame for every kind: the same look as a card (border, round corners), so a tile and a picture card sit in one grid; what is inside is the kind's own -->
-<div class="card h-100" [class.feed-private]="private()" [class.feed-pressable]="pressable()" [attr.role]="pressable() ? 'link' : null" [attr.tabindex]="pressable() ? 0 : null" (click)="pressable() && press()" (keydown.enter)="pressable() && press()">
+<div class="card h-100" [class.feed-package]="!!pack()" [class.feed-private]="private()" [class.feed-pressable]="pressable()" [attr.role]="pressable() ? 'link' : null" [attr.tabindex]="pressable() ? 0 : null" (click)="pressable() && press()" (keydown.enter)="pressable() && press()">
   @if (private()) {
     <!-- a private tile is shown to its owner only, to check how it looks: a clear banner, so it is not forgotten and left private -->
     <div class="card-header text-bg-warning text-center fw-semibold py-1" role="status"><i class="bi bi-lock-fill" aria-hidden="true"></i> {{ t('play.feed.privateBanner') || 'Private: only you see this. Make it public when it is ready.' }}</div>
@@ -25,7 +25,7 @@
       } @else {
         <i class="bi bi-box-seam icon-xl text-primary" aria-hidden="true"></i>
       }
-      <div class="subsection-title card-name">{{ k.titleFor(language()) }}</div>
+      <div class="subsection-title card-name text-break"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ k.titleFor(language()) }}</div>
       @if (k.textFor(language())) {
         <div class="small text-body-secondary">{{ k.textFor(language()) }}</div>
       }

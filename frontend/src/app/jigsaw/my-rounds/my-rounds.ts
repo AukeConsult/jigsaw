@@ -69,10 +69,10 @@ export class MyRounds {
   private async readRounds(): Promise<void> {
     await this.users.load();
     await this.auth.ready; // a sign-in of an earlier visit is restored first
-    const me = this.users.acting(); // nobody chosen, or one that needs a login and is not signed in: no rounds of one's own
+    const me = this.users.player(); // the account that acts, or the guest of this device; nobody: no rounds of one's own
     if (!me) return void this.going.set([]);
     try {
-      const open = (await this.plays.ofUser(me.id)).filter((g) => g.play.status !== 'solved');
+      const open = (await this.plays.ofUser(me)).filter((g) => g.play.status !== 'solved');
       // the jigsaws of the rounds are read one by one, each once (not the whole list of jigsaws); one that cannot be read leaves its round out
       const ids = [...new Set(open.map((g) => g.jigsaw.id))];
       const read = await Promise.all(ids.map((id) => this.jigsawService.get(id).catch(() => null)));

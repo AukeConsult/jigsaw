@@ -1,6 +1,8 @@
 // How a person likes the play area of a puzzle: the table the pieces lie on, how the pieces look, the effects, and what is heard. A preference of the account (`playLook` on it), kept on the device too, and a round can have its own.
 // It is only looks and sound: no rule of where a piece goes.
 
+import { DEFAULT_PREFERENCES } from './default-preferences';
+
 /** The surfaces the pieces can lie on: plain white, the app's own look (jigsaw), something like a table, the colours of a season, or of a mood. */
 export const TABLES = ['plain', 'jigsaw', 'felt', 'wood', 'linen', 'spring', 'summer', 'autumn', 'winter', 'calm', 'angry'] as const;
 export type Table = (typeof TABLES)[number];
@@ -31,9 +33,6 @@ export interface PlayLookSetup {
   effects: PieceEffect[];
   soundStyle: SoundStyle;
 }
-
-/** what a person has who has chosen nothing */
-export const DEFAULT_PLAY_LOOK: PlayLookSetup = { table: 'spring', sound: true, pieces: 'classic', effects: ['ring'], soundStyle: 'click' };
 
 export class PlayLooks {
   static isTable(value: unknown): value is Table {
@@ -67,13 +66,13 @@ export class PlayLooks {
 
   /** What is saved of it: only the known fields, whole (what was left out is the usual), each effect once and in the order of the list. */
   static stored(value: Pick<PlayLookSetup, 'table' | 'sound'> & Partial<PlayLookSetup>): PlayLookSetup {
-    const effects = value.effects ?? DEFAULT_PLAY_LOOK.effects;
+    const effects = value.effects ?? DEFAULT_PREFERENCES.playLook.effects;
     return {
       table: value.table,
       sound: value.sound,
-      pieces: value.pieces ?? DEFAULT_PLAY_LOOK.pieces,
+      pieces: value.pieces ?? DEFAULT_PREFERENCES.playLook.pieces,
       effects: PIECE_EFFECTS.filter((effect) => effects.includes(effect)),
-      soundStyle: value.soundStyle ?? DEFAULT_PLAY_LOOK.soundStyle,
+      soundStyle: value.soundStyle ?? DEFAULT_PREFERENCES.playLook.soundStyle,
     };
   }
 

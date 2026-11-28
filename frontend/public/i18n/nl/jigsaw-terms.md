@@ -27,6 +27,8 @@ Wij verkopen je foto's nooit zelf en gebruiken ze alleen om de app te laten werk
 - worden foto's opgeslagen bij onze hostingprovider (Google Firebase),
 - kan een foto die je toevoegt naar een AI-dienst (OpenAI) worden gestuurd die een naam en categorieën voorstelt, en de naam en beschrijving om ze naar de andere talen van de app te vertalen,
 - kan een foto die je openbaar maakt, deelt of in een pakket zet door anderen worden bekeken en gespeeld,
+- als je zonder account speelt, bewaren we je rondes onder een willekeurige id die op je apparaat staat; ze worden na 90 dagen zonder gebruik verwijderd,
+- een link die je met Delen maakt, toont de foto waar je hem plaatst, en die site bewaart een eigen kopie,
 - kunnen onze beheerders foto's bekijken, wijzigen of verwijderen wanneer dat nodig is om de dienst te draaien of klachten te behandelen.
 
 ## 5. Pakketten die uitgevers verkopen

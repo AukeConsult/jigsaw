@@ -27,6 +27,8 @@ Nunca vendemos tus imágenes por nuestra cuenta y solo las usamos para que la ap
 - las imágenes se guardan en nuestro proveedor de alojamiento (Google Firebase),
 - una imagen que añadas puede enviarse a un servicio de IA (OpenAI) que propone nombre y categorías, así como su nombre y descripción para traducirlos a los demás idiomas de la aplicación,
 - una imagen que hagas pública, compartas o pongas en un paquete puede ser vista y jugada por otros,
+- cuando juegas sin cuenta, guardamos tus partidas con un identificador aleatorio almacenado en tu dispositivo; se eliminan tras 90 días sin uso,
+- un enlace creado con Compartir muestra la imagen donde lo publiques, y ese sitio conserva su propia copia,
 - nuestros administradores pueden ver, cambiar o eliminar imágenes cuando sea necesario para prestar el servicio o atender quejas.
 
 ## 5. Paquetes vendidos por editores

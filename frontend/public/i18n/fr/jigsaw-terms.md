@@ -27,6 +27,8 @@ Nous ne vendons jamais vos images nous-mêmes et nous ne les utilisons que pour 
 - les images sont stockées chez notre hébergeur (Google Firebase),
 - une image ajoutée peut être envoyée à un service d’IA (OpenAI) qui propose un nom et des catégories, de même que son nom et sa description pour les traduire dans les autres langues de l’application,
 - une image que vous rendez publique, partagez ou placez dans un lot peut être vue et jouée par d’autres,
+- lorsque vous jouez sans compte, nous gardons vos parties sous un identifiant aléatoire enregistré sur votre appareil ; elles sont supprimées après 90 jours sans utilisation,
+- un lien créé avec Partager affiche l’image là où vous le publiez, et ce site en garde sa propre copie,
 - nos administrateurs peuvent consulter, modifier ou supprimer des images lorsque c’est nécessaire pour assurer le service ou traiter des plaintes.
 
 ## 5. Lots vendus par des éditeurs

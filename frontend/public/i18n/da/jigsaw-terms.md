@@ -27,6 +27,8 @@ Vi sælger aldrig selv dine billeder, og vi bruger dem kun til at drive appen. H
 - gemmes billederne hos vores driftsleverandør (Google Firebase),
 - kan et billede, du lægger ind, blive sendt til en AI-tjeneste (OpenAI), der foreslår navn og kategorier, og navnet og beskrivelsen for at oversætte dem til appens andre sprog,
 - kan et billede, du gør offentligt, deler eller lægger i en pakke, ses og spilles af andre,
+- når du spiller uden konto, gemmer vi dine runder under et tilfældigt id, der ligger på din enhed; de fjernes efter 90 dage uden brug,
+- et link lavet med Del viser billedet der, hvor du slår det op, og det websted beholder sin egen kopi,
 - kan vores administratorer se, ændre eller fjerne billeder, når det er nødvendigt for at drive tjenesten eller behandle klager.
 
 ## 5. Pakker, der sælges af udgivere

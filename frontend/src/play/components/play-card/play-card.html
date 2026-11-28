@@ -2,9 +2,10 @@
   @let item = jigsaw();
   @let name = words().name;
   @let description = words().description;
-  <div class="card h-100">
+  <!-- a private picture (only its owner sees it) has a border, so it is not forgotten and left private -->
+  <div class="card h-100" [class.card-private]="item.visibility === 'owner'" [title]="item.visibility === 'owner' ? (t('play.onlyYou') || 'Only you see it') : ''">
     <!-- the picture: pressed, it opens (as the name does) -->
-    <div class="position-relative">
+    <div class="position-relative tile-marks">
       <button type="button" class="d-block w-100 p-0 border-0 bg-transparent" (click)="show()" [title]="name" [attr.aria-label]="t('play.playName', { name: name }) || 'Show ' + name">
         <div class="tile-picture ratio ratio-4x3 bg-body-secondary rounded-top overflow-hidden">
           @if (!noPicture()) {
@@ -22,7 +23,7 @@
       }
       @if (favorites.available()) {
         <!-- a small heart over the top right corner of the picture: tick it to have the jigsaw as a favorite -->
-        <button type="button" class="btn btn-overlay position-absolute top-0 end-0 m-1" [class.is-favorite]="favorite()" [class.heart-pop]="popped() && favorite()" [attr.aria-pressed]="favorite()"
+        <button type="button" class="btn btn-overlay heart-mark position-absolute top-0 end-0 m-1" [class.is-favorite]="favorite()" [class.heart-pop]="popped() && favorite()" [attr.aria-pressed]="favorite()"
                 [title]="favorite() ? (t('play.removeFavorite') || 'Remove from favorites') : (t('play.addFavorite') || 'Add to favorites')"
                 [attr.aria-label]="favorite() ? (t('play.removeFavorite') || 'Remove from favorites') : (t('play.addFavorite') || 'Add to favorites')" (click)="toggleFavorite($event)">
           <i class="bi" [class.bi-heart]="!favorite()" [class.bi-heart-fill]="favorite()" aria-hidden="true"></i>

@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { isBoolean, readPreference, writePreference } from '../core/preferences';
-import { DEFAULT_PLAY_LOOK, PieceEffect, PieceStyle, PlayLookSetup, PlayLooks, SoundStyle, Table } from '../models/shared/play-look';
+import { DEFAULT_PREFERENCES } from '../models/shared/default-preferences';
+import { PieceEffect, PieceStyle, PlayLookSetup, PlayLooks, SoundStyle, Table } from '../models/shared/play-look';
 import { JigsawUserService } from './jigsaw-user.service';
 import { keptWithAccount } from './kept-with-account';
 
@@ -13,11 +14,11 @@ import { keptWithAccount } from './kept-with-account';
 export class PlayLook {
   private readonly users = inject(JigsawUserService);
 
-  readonly table = signal<Table>(readPreference<Table>('jigsaw.table', DEFAULT_PLAY_LOOK.table, PlayLooks.isTable));
-  readonly sound = signal(readPreference('jigsaw.sound', DEFAULT_PLAY_LOOK.sound, isBoolean));
-  private readonly pieces = signal(readPreference<PieceStyle>('jigsaw.pieces', DEFAULT_PLAY_LOOK.pieces, PlayLooks.isPieceStyle));
-  private readonly effects = signal(readPreference<PieceEffect[]>('jigsaw.effects', DEFAULT_PLAY_LOOK.effects, PlayLooks.isEffects));
-  private readonly soundStyle = signal(readPreference<SoundStyle>('jigsaw.soundStyle', DEFAULT_PLAY_LOOK.soundStyle, PlayLooks.isSoundStyle));
+  readonly table = signal<Table>(readPreference<Table>('jigsaw.table', DEFAULT_PREFERENCES.playLook.table, PlayLooks.isTable));
+  readonly sound = signal(readPreference('jigsaw.sound', DEFAULT_PREFERENCES.playLook.sound, isBoolean));
+  private readonly pieces = signal(readPreference<PieceStyle>('jigsaw.pieces', DEFAULT_PREFERENCES.playLook.pieces, PlayLooks.isPieceStyle));
+  private readonly effects = signal(readPreference<PieceEffect[]>('jigsaw.effects', DEFAULT_PREFERENCES.playLook.effects, PlayLooks.isEffects));
+  private readonly soundStyle = signal(readPreference<SoundStyle>('jigsaw.soundStyle', DEFAULT_PREFERENCES.playLook.soundStyle, PlayLooks.isSoundStyle));
 
   private readonly keep = keptWithAccount(this.users, (account) => account.playLook, (look) => this.show(look), () => void this.users.keep({ playLook: this.value() }));
 

@@ -27,6 +27,8 @@ Vi selger aldri bildene dine selv, og vi bruker dem bare til å drive appen. Hvi
 - lagres bildene hos vår driftsleverandør (Google Firebase),
 - kan et bilde du legger inn, bli sendt til en KI-tjeneste (OpenAI) som foreslår navn og kategorier, og navnet og beskrivelsen for å oversette dem til de andre språkene i appen,
 - kan et bilde du gjør offentlig, deler eller legger i en pakke, ses og spilles av andre,
+- når du spiller uten konto, lagrer vi rundene dine under en tilfeldig id som ligger på enheten din; de fjernes etter 90 dager uten bruk,
+- en lenke laget med Del viser bildet der du legger den ut, og det nettstedet beholder sin egen kopi,
 - kan våre administratorer se, endre eller fjerne bilder når det trengs for å drive tjenesten eller behandle klager.
 
 ## 5. Pakker som selges av utgivere

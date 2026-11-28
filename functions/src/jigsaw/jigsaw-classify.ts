@@ -21,7 +21,7 @@ export interface ClassifyDeps {
 /**
  * The classification of one jigsaw by its picture, `POST /jigsaw/:id/classify` (mounted at `/jigsaw/:id/classify`): the AI says the categories, the motive difficulty and the name the picture
  * suggests (in the base language of the picture; never a description), and the answer is given back. With `?apply=true` they are also put on the jigsaw: the categories (when it said some), the motive difficulty and the name;
- * nothing else of the jigsaw changes. Only its owner may (a jigsaw from before owners is anybody's; the header `X-Jigsaw-User` is the UID of who asks).
+ * nothing else of the jigsaw changes. Only its owner may (a jigsaw from before owners is any account's; the header `X-Jigsaw-User` is the UID of who asks).
  */
 export function jigsawClassifyRouter(deps: ClassifyDeps): express.Router {
   const router = apiRouter({ mergeParams: true });
@@ -35,7 +35,7 @@ export function jigsawClassifyRouter(deps: ClassifyDeps): express.Router {
     const picture = await deps.pictureOf(id);
     if (!picture) return bad(res, "This jigsaw has no picture to look at.", 409);
 
-    // the user who pays is the one who asks (the owner; a jigsaw from before owners has the header's user, or nobody)
+    // the user who pays is the one who asks (the owner; a jigsaw from before owners has the header's user, or nobody when an admin's login names none)
     const payer = askerOf(req) || jigsaw.ownerUid;
     const keep = async (usage: AiUsage | undefined, status: "ok" | "failed", applied: boolean) => {
       if (!usage || !payer || !deps.keepUsage) return;

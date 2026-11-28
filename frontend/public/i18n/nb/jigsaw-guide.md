@@ -14,13 +14,14 @@ Poeng kommer senere.
 * Trykk **Min side** i menyen og deretter **Legg til bilde**, gi det et navn, velg et bilde (eller ta et bilde) og trykk **Lagre**. Navnet, og en beskrivelse hvis du skriver en, oversettes til de andre språkene når du lagrer. Skriv på det språket skjemaet sier.
 * Et bilde du legger til er **Privat**: bare du ser det.
 * For å gjøre bilder **Offentlig**, slik at alle kan spille dem, må du godkjennes som **Utgiver**: send en e-post til [karinauke2@gmail.com](mailto:karinauke2@gmail.com) og be om det.
-* Du kan også dele et privat bilde med venner: trykk **Del** under det. Alle som får lenken, kan spille det.
+* Du kan også dele et privat bilde med venner: trykk **Del** under det. Alle som får lenken, kan spille det. Der du legger ut lenken, vises bildet.
 * **Min side** i menyen har **Mine bilder**, der du endrer eller sletter et bilde du har laget.
 
 ## Runder
 
 * Ett spill er en runde. **Fortsett** fortsetter på din egen; **Se** viser runden til en annen spiller, som du ikke kan endre.
 * **Mine runder**, under **Min side**, har rundene du har spilt. Trykk på navnet ditt i menyen for å se kontoen din eller velge en annen.
+* Du kan spille uten konto. Rundene lagres da bare for den enheten, høyst 5 i gang om gangen, og fjernes etter 90 dager uten bruk. Lag din egen konto for å beholde dem.
 
 ## Hjelp
 

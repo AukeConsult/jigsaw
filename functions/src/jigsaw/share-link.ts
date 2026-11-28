@@ -8,7 +8,8 @@ import { apiRouter, askerOf, bad } from "../common/http";
 
 // **A link to one picture that opens it for whoever gets it**: the owner of a private picture sends it, and the person who has it may see that picture and play it, and nothing else. The link carries a key, worked out
 // from the id of the picture and a number (how many times the owner has made a new link) with a secret only the server has: **the key itself is never kept**, only the number. Making a new link raises the number,
-// which stops every link sent before (a round that somebody has already started stays theirs). The page sends the key with what it asks about that picture (the header `X-Jigsaw-Share`), never in the address of a call.
+// which stops every link sent before (a round that somebody has already started stays theirs). The page sends the key with what it asks about that picture (the header `X-Jigsaw-Share`), never in the address of a call
+// to the API. **The link that is posted is the one exception** (`share-page.ts`): a social site has to read the picture for its preview, so that address carries the key (`?k=`).
 // It opens nothing of a package (those are got or bought) and nothing hidden.
 
 /** The header a call carries the key of a link in. */

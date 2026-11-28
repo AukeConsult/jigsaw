@@ -14,13 +14,14 @@ Punkte kommen später.
 * Tippe im Menü auf **Meins** und dann auf **Bild hinzufügen**, gib einen Namen ein, wähle ein Bild (oder nimm ein Foto auf) und tippe auf **Speichern**. Der Name und eine Beschreibung, wenn du eine schreibst, werden beim Speichern in die anderen Sprachen übersetzt. Schreibe in der Sprache, die das Formular nennt.
 * Ein Bild, das du hinzufügst, ist **Privat**: nur du siehst es.
 * Damit Bilder **Öffentlich** sind und alle sie spielen können, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum.
-* Du kannst ein privates Bild auch mit Freunden teilen: Tippe darunter auf **Teilen**. Jeder, der den Link bekommt, kann es spielen.
+* Du kannst ein privates Bild auch mit Freunden teilen: Tippe darunter auf **Teilen**. Jeder, der den Link bekommt, kann es spielen. Dort, wo du den Link veröffentlichst, wird das Bild gezeigt.
 * Unter **Meins** im Menü findest du **Meine Bilder**, wo du ein selbst gemachtes Bild änderst oder löschst.
 
 ## Runden
 
 * Ein Spiel ist eine Runde. **Fortsetzen** macht mit deiner weiter; **Ansehen** zeigt die Runde eines anderen Spielers, die du nicht ändern kannst.
 * **Meine Runden** unter **Meins** zeigt die Runden, die du gespielt hast. Tippe im Menü auf deinen Namen, um dein Konto zu sehen oder ein anderes zu wählen.
+* Du kannst ohne Konto spielen. Die Runden werden dann nur für dieses Gerät gespeichert, höchstens 5 laufende gleichzeitig, und nach 90 Tagen ohne Nutzung entfernt. Erstelle ein eigenes Konto, um sie zu behalten.
 
 ## Hilfe
 

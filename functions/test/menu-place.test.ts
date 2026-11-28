@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_MENU_PLACE, JigsawUsers, MENU_PLACES, MenuPlaces } from "../src/models";
+import { DEFAULT_PREFERENCES, JigsawUsers, MENU_PLACES, MenuPlaces } from "../src/models";
 
 // Where the menu is and whether the rounds that are going are on the home page are preferences of the account.
 
@@ -7,7 +7,7 @@ describe("the place of the menu as a preference of the account", () => {
   it("knows its places and nothing else, and starts on the left", () => {
     for (const place of MENU_PLACES) expect(MenuPlaces.is(place)).toBe(true);
     expect(MenuPlaces.is("middle")).toBe(false);
-    expect(DEFAULT_MENU_PLACE).toBe("left");
+    expect(DEFAULT_PREFERENCES.menuPlace).toBe("left");
   });
 
   it("takes and reads back a place, only when it is known", () => {

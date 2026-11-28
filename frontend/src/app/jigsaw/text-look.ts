@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { DEFAULT_TEXT_LOOK, TextLookSetup, TextLooks } from '../models/shared/text-look';
+import { DEFAULT_PREFERENCES } from '../models/shared/default-preferences';
+import { TextLookSetup, TextLooks } from '../models/shared/text-look';
 import { JigsawUserService } from './jigsaw-user.service';
 import { accountChoice } from './kept-with-account';
 
@@ -7,7 +8,7 @@ import { accountChoice } from './kept-with-account';
 @Injectable({ providedIn: 'root' })
 export class TextLook {
   private readonly users = inject(JigsawUserService);
-  private readonly choice = accountChoice<TextLookSetup>(this.users, { key: 'jigsaw.textLook', fallback: DEFAULT_TEXT_LOOK, valid: TextLooks.is, theirs: (account) => account.textLook, save: (textLook) => this.users.keep({ textLook }) });
+  private readonly choice = accountChoice<TextLookSetup>(this.users, { key: 'jigsaw.textLook', fallback: DEFAULT_PREFERENCES.textLook, valid: TextLooks.is, theirs: (account) => account.textLook, save: (textLook) => this.users.keep({ textLook }) });
 
   readonly value = this.choice.value;
 

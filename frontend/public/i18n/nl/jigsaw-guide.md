@@ -14,13 +14,14 @@ Scores komen later.
 * Tik in het menu op **Mijn spullen** en dan op **Afbeelding toevoegen**, geef een naam, kies een afbeelding (of maak een foto) en tik op **Opslaan**. De naam, en een beschrijving als je die schrijft, worden naar de andere talen vertaald als je opslaat. Schrijf in de taal die het formulier noemt.
 * Een afbeelding die je toevoegt is **Privé**: alleen jij ziet hem.
 * Om afbeeldingen **Openbaar** te maken, zodat iedereen ze kan spelen, moet je als **Uitgever** worden goedgekeurd: stuur een e-mail naar [karinauke2@gmail.com](mailto:karinauke2@gmail.com) en vraag erom.
-* Je kunt een privé-afbeelding ook met vrienden delen: tik eronder op **Delen**. Iedereen die de link krijgt, kan hem spelen.
+* Je kunt een privé-afbeelding ook met vrienden delen: tik eronder op **Delen**. Iedereen die de link krijgt, kan hem spelen. Waar je de link plaatst, is de afbeelding te zien.
 * **Mijn spullen** in het menu heeft **Mijn afbeeldingen**, waar je een zelfgemaakte afbeelding wijzigt of verwijdert.
 
 ## Rondes
 
 * Eén spel is een ronde. **Verder** gaat verder met de jouwe; **Kijken** toont de ronde van een andere speler, die je niet kunt veranderen.
 * **Mijn rondes**, onder **Mijn spullen**, toont de rondes die je hebt gespeeld. Tik in het menu op je naam om je account te zien of een ander te kiezen.
+* Je kunt zonder account spelen. De rondes worden dan alleen voor dat apparaat bewaard, hoogstens 5 tegelijk bezig, en na 90 dagen zonder gebruik verwijderd. Maak je eigen account om ze te houden.
 
 ## Help
 

@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
-import { DEFAULT_PART_SIZE, PartSizes } from '../models/shared/part-size';
+import { DEFAULT_PREFERENCES } from '../models/shared/default-preferences';
+import { PartSizes } from '../models/shared/part-size';
 import { JigsawUserService } from './jigsaw-user.service';
 import { accountChoice } from './kept-with-account';
 
@@ -8,5 +9,5 @@ import { accountChoice } from './kept-with-account';
 export class PartSizeChoice {
   private readonly users = inject(JigsawUserService);
 
-  readonly tileSize = accountChoice(this.users, { key: 'jigsaw.tileSize', fallback: DEFAULT_PART_SIZE, valid: PartSizes.is, theirs: (account) => account.tileSize, save: (tileSize) => this.users.keep({ tileSize }) });
+  readonly tileSize = accountChoice(this.users, { key: 'jigsaw.tileSize', fallback: DEFAULT_PREFERENCES.tileSize, valid: PartSizes.is, theirs: (account) => account.tileSize, save: (tileSize) => this.users.keep({ tileSize }) });
 }

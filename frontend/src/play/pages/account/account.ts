@@ -5,6 +5,7 @@ import { LanguageService } from '../../../app/core/language.service';
 import { preferenceSignal } from '../../../app/core/preferences';
 import { AccountAvatar } from '../../../app/jigsaw/account-avatar/account-avatar';
 import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
+import { GuestService } from '../../../app/jigsaw/guest.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { AuthService } from '../../../app/logons/auth.service';
 import { LogonLanding } from '../../../app/logons/logon-landing';
@@ -30,6 +31,7 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   private readonly landing = inject(LogonLanding);
   protected readonly users = inject(JigsawUserService);
+  protected readonly guests = inject(GuestService);
   private readonly language = inject(LanguageService);
   private readonly router = inject(Router);
   protected readonly edit = inject(AccountEdit);

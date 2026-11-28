@@ -14,13 +14,14 @@ Pisteet tulevat myöhemmin.
 * Paina valikossa **Omat** ja sitten **Lisää kuva**, anna nimi, valitse kuva (tai ota valokuva) ja paina **Tallenna**. Nimi ja mahdollinen kuvaus käännetään muille kielille, kun tallennat. Kirjoita ne lomakkeen ilmoittamalla kielellä.
 * Lisäämäsi kuva on **Yksityinen**: vain sinä näet sen.
 * Jotta kuvat olisivat **Julkinen** ja kaikki voisivat pelata niitä, tilisi tason pitää olla **Julkaisija**: lähetä sähköpostia osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com) ja pyydä sitä.
-* Voit jakaa yksityisen kuvan myös ystävien kanssa: paina sen alla **Jaa**. Jokainen, joka saa linkin, voi pelata sitä.
+* Voit jakaa yksityisen kuvan myös ystävien kanssa: paina sen alla **Jaa**. Jokainen, joka saa linkin, voi pelata sitä. Kuva näkyy siellä, minne julkaiset linkin.
 * Valikon kohdassa **Omat** on **Omat kuvani**, jossa muutat tai poistat tekemäsi kuvan.
 
 ## Kierrokset
 
 * Yksi peli on kierros. **Jatka** jatkaa omaasi; **Katso** näyttää toisen pelaajan kierroksen, jota et voi muuttaa.
 * **Omat kierrokseni** kohdassa **Omat** näyttää pelaamasi kierrokset. Paina nimeäsi valikossa nähdäksesi tilisi tai valitaksesi toisen.
+* Voit pelata ilman tiliä. Kierrokset tallennetaan silloin vain tälle laitteelle, enintään 5 kesken kerrallaan, ja poistetaan, kun niitä ei ole käytetty 90 päivään. Tee oma tili, niin ne säilyvät.
 
 ## Ohje
 

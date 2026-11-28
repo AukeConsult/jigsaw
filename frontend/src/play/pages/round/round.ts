@@ -36,7 +36,7 @@ import { ArrivingPicture } from '../../../app/core/arriving-picture';
  *   started and opened (`/play/jigsaw/:id`). A picture that the player has a round going of goes straight to it.
  * - A **ready jigsaw** (cut already) is looked at first: its picture, what is told about it, and a button that opens the puzzle: Start the round, Continue (a round is going) or Look (it is solved: a jigsaw is not played twice).
  * **The owner of the picture, and an admin, have Edit or delete on top**: the page of the picture (`/play/mine/picture/:id?from=round`), which comes back here.
- * **Anybody may look; starting a round is what asks for more.** A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). When nobody plays, the picture and what is told about it are shown, and in place of the start the way to log on.
+ * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and a start plays as the guest of the device (`JigsawUserService.playerForStart`), with the way to log on beside it. A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
  */
 @Component({
   selector: 'play-round',
@@ -59,10 +59,12 @@ export class PlayRound implements OnInit {
   private readonly location = inject(Location);
   private readonly address = inject(ActivatedRoute).snapshot;
   protected readonly id = this.address.paramMap.get('id') ?? '';
+  /** no account is chosen: a round started here is a guest's */
+  protected readonly asGuest = signal(false);
   /** a private picture of somebody else, opened with its link: a round of it is private */
   protected readonly byLink = computed(() => this.jigsaw()?.visibility === 'owner' && this.jigsaw()?.ownerUid !== this.users.acting()?.id);
 
-  /** what the page is: being opened, the choice of a round of a picture, the look at a ready jigsaw, a picture of a package the account has not got, the look of somebody who is not logged on, or there is no such jigsaw */
+  /** what the page is: being opened, the choice of a round of a picture, the look at a ready jigsaw, a picture of a package the account has not got, the look of somebody whose account needs a login, or there is no such jigsaw */
   protected readonly state = signal<'opening' | 'choose' | 'view' | 'package' | 'logon' | 'missing'>('opening');
   /** the owner of the picture, or an admin: they may change it and delete it */
   protected readonly mayChange = computed(() => {
@@ -108,12 +110,15 @@ export class PlayRound implements OnInit {
     this.jigsaw.set(jigsaw);
     if (jigsaw.packageId) void this.feed.package(jigsaw.packageId).then((found) => this.pack.set((found?.item as PackageItem | undefined) ?? null)); // only its name: the page does not wait for it
     void this.plays.summary(this.id).then((s) => this.crowd.set(s), () => undefined); // only information: the page does not wait for it
-    const me = this.users.acting();
-    if (!me) return this.state.set(jigsaw.packageId ? 'package' : 'logon'); // nobody plays: they may look
-    const rounds = await this.plays.list(this.id, me.id).catch(() => []);
+    const account = this.users.acting();
+    this.asGuest.set(!account && this.users.mayBeGuest());
+    // a chosen account that needs a login first, or a picture of a package and no account: they may look
+    if (!account && (!this.asGuest() || jigsaw.packageId)) return this.state.set(jigsaw.packageId ? 'package' : 'logon');
+    const me = this.users.player(); // (null: a guest who has not been made yet)
+    const rounds = me ? await this.plays.list(this.id, me).catch(() => []) : [];
     const going = rounds.some((r) => r.status !== 'solved');
     // a picture of a package the account has not got: nothing to start a round with (a round that is there already is not taken away)
-    if (!going && !(await this.mayStart(jigsaw, me.id))) return this.state.set('package');
+    if (!going && account && !(await this.mayStart(jigsaw, account.id))) return this.state.set('package');
     if (!JigsawKinds.isPicture(jigsaw)) {
       this.played.set(going ? 'going' : rounds.length ? 'solved' : 'new');
       return this.state.set('view');
@@ -130,8 +135,9 @@ export class PlayRound implements OnInit {
     return BoughtPackages.mayUse(jigsaw, me, new Set(), (found?.item as PackageItem | undefined)?.data.ownerUid);
   }
 
-  /** the ready jigsaw is opened: the puzzle starts a round, goes on with the one going, or shows the solved one */
+  /** the ready jigsaw is opened: the puzzle starts a round, goes on with the one going, or shows the solved one. A guest's round is started here, so that the guest is made only when it is asked for. */
   protected async openPuzzle(): Promise<void> {
+    if (this.asGuest() && this.played() === 'new') return this.start();
     await this.router.navigate(['/play/jigsaw', this.id], { replaceUrl: true });
   }
 
@@ -140,14 +146,15 @@ export class PlayRound implements OnInit {
     goBack(this.location, this.router);
   }
 
-  /** The player chose the number of pieces and the difficulty: the round is started, and opened. */
-  protected async start(choice: PlayChoice): Promise<void> {
-    const me = this.users.acting();
-    if (!me || this.busy()) return;
+  /** The round is started and opened: of a picture with the number of pieces and the difficulty the player chose. */
+  protected async start(choice?: PlayChoice): Promise<void> {
+    if (this.busy()) return;
     this.busy.set(true);
     this.error.set('');
     try {
-      const round = await this.plays.start(this.id, me.id, choice);
+      const me = await this.users.playerForStart();
+      if (!me) return void this.busy.set(false);
+      const round = await this.plays.start(this.id, me, choice);
       await this.router.navigate(['/play/jigsaw', this.id], { queryParams: { round: round.id }, replaceUrl: true }); // a round with no piece moved is not in the lists: the puzzle is told which one to open
     } catch (err) {
       this.error.set(apiError(err) ?? tr('jigsawPage.couldNotStart', 'Could not start a round: try again.'));

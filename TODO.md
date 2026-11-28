@@ -66,7 +66,9 @@ To do:
 
 Built (the rule is in `docs/guide/users-and-logon.md`). What is left:
 
-- [ ] An upload that names no account at all (no owner and no `X-Jigsaw-User`) is not counted: the pages never do that, but the API still takes it.
+- [ ] **The limits are a brake, not a lock**: anybody can make a new account (`POST /jigsaw-users`) and, for one with no verified login, act as it by its id.
+- [ ] **A picture and pieces are not checked for the owner**: `PUT /jigsaw-image/:id` and `PUT /jigsaw-pieces/:id` ask for an account, but any account can replace them on another's jigsaw that is not played.
+- [ ] A jigsaw can be given to another account (`ownerUid`) by whoever may write it, also a new one: it then counts against that account's limit, not the maker's.
 
 ## Levels (user, publisher, admin)
 

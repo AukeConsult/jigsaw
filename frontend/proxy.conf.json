@@ -5,5 +5,12 @@
     "pathRewrite": {
       "^/jigsaw/api": "/demo-canvas/europe-west1/jigsawApi/jigsaw/api"
     }
+  },
+  "^/s/": {
+    "target": "http://localhost:5011",
+    "secure": false,
+    "pathRewrite": {
+      "^/s/": "/demo-canvas/europe-west1/jigsawApi/s/"
+    }
   }
 }

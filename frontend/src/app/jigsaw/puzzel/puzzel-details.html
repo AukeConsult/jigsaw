@@ -31,7 +31,7 @@
     }
 
     <!-- who sees the round, for its player: public (others see it among the rounds of the picture) or private (only the player); saved at once -->
-    @if (!round.viewOnly() && round.play(); as play) {
+    @if (!round.viewOnly() && !round.guest() && round.play(); as play) {
       <fieldset class="mb-3">
         <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the round' }}</legend>
         <div class="d-flex flex-wrap gap-2">

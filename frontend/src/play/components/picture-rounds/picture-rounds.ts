@@ -46,8 +46,8 @@ export class PictureRounds implements OnInit {
     this.timed.set((await this.jigsaws.get(this.jigsawId()).catch(() => null))?.timed !== false);
     try {
       const all = await this.plays.list(this.jigsawId());
-      const me = this.users.acting();
-      this.games.set([...all.filter((g) => g.userId === me?.id), ...all.filter((g) => g.userId !== me?.id)]);
+      const me = this.users.player();
+      this.games.set([...all.filter((g) => g.userId === me), ...all.filter((g) => g.userId !== me)]);
       this.failed.set(false);
     } catch {
       this.failed.set(true);
@@ -56,7 +56,7 @@ export class PictureRounds implements OnInit {
   }
 
   protected isMine(game: PlaySpec): boolean {
-    return game.userId === this.users.acting()?.id;
+    return game.userId === this.users.player();
   }
 
   /** A round of the user's own is deleted for good (the picture and the other rounds stay). */

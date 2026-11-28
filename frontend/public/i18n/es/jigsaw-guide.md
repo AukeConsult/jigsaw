@@ -14,13 +14,14 @@ Las puntuaciones llegarán más adelante.
 * Pulsa **Lo mío** en el menú y después **Añadir imagen**, ponle un nombre, elige una imagen (o haz una foto) y pulsa **Guardar**. El nombre, y una descripción si la escribes, se traducen a los demás idiomas al guardar. Escribe en el idioma que indica el formulario.
 * Una imagen que añades es **Privado**: solo tú la ves.
 * Para hacer imágenes **Público**, de modo que todos puedan jugarlas, hace falta que te aprueben como **Editor**: envía un correo a [karinauke2@gmail.com](mailto:karinauke2@gmail.com) y pídelo.
-* También puedes compartir una imagen privada con amigos: pulsa **Compartir** debajo de ella. Cualquiera que reciba el enlace puede jugarla.
+* También puedes compartir una imagen privada con amigos: pulsa **Compartir** debajo de ella. Cualquiera que reciba el enlace puede jugarla. Donde publiques el enlace se muestra la imagen.
 * **Lo mío**, en el menú, tiene **Mis imágenes**, donde cambias o eliminas una imagen que has hecho.
 
 ## Partidas
 
 * Un juego es una partida. **Continuar** sigue con la tuya; **Ver** muestra la partida de otro jugador, que no puedes cambiar.
 * **Mis partidas**, en **Lo mío**, muestra las partidas que has jugado. Pulsa tu nombre en el menú para ver tu cuenta o elegir otra.
+* Puedes jugar sin cuenta. Las partidas se guardan entonces solo para ese dispositivo, como máximo 5 en curso a la vez, y se eliminan tras 90 días sin uso. Crea tu propia cuenta para conservarlas.
 
 ## Ayuda
 

@@ -1,6 +1,7 @@
 import { PlayLookSetup } from '../../models/shared/play-look';
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { tr, translationsLoaded } from '../../core/i18n';
+import { Guests } from '../../models/shared/guest';
 import { JigsawKinds } from '../../models/shared/jigsaw-kind';
 import { JigsawPieces, pieceGrid } from '../../models/shared/jigsaw';
 import { JigsawSettings, JigsawSpec } from '../../models/shared/jigsaw-settings';
@@ -43,9 +44,11 @@ export class PuzzelRound {
   /** the round is another player's: it can be looked at, never changed */
   readonly viewOnly = computed(() => {
     const play = this.play();
-    const me = this.users.user();
-    return !!play && play.userId !== me?.id;
+    const me = this.users.user()?.id ?? this.users.player();
+    return !!play && play.userId !== me;
   });
+  /** the round is a guest's: it is private, and there is no choice of who sees it */
+  readonly guest = computed(() => Guests.isId(this.play()?.userId));
   /** the pieces (and anything else that is placed) on the board, as this round has them */
   readonly placed = signal<PlacedObject[]>([]);
   /** the address of the picture (null: none) */
@@ -150,16 +153,18 @@ export class PuzzelRound {
         this.status.set('missing');
         return 'missing';
       }
-      const me = this.users.acting();
+      const me = this.users.player();
       if (!me) return 'logon';
-      const rounds = await this.plays.list(jigsawId, me.id); // the newest first
+      const rounds = await this.plays.list(jigsawId, me); // the newest first
       let round = rounds.find((r) => r.status !== 'solved') ?? rounds[0] ?? null;
       if (!round) {
         if (JigsawKinds.isPicture(jigsaw)) return 'choose';
         try {
-          round = await this.plays.start(jigsawId, me.id);
+          round = await this.plays.start(jigsawId, me);
         } catch (err) {
-          if ((err as { status?: number }).status === 403) return 'choose'; // a picture of a package the account has not got: the page before the puzzle says so
+          const status = (err as { status?: number }).status;
+          // a picture of a package the account has not got, or a guest with as many rounds going as it can have: the page before the puzzle says so
+          if (status === 403 || (status === 409 && Guests.isId(me))) return 'choose';
           throw err;
         }
       }
@@ -299,11 +304,11 @@ export class PuzzelRound {
 
   /** Looking at another player's round: the user's own round of this jigsaw is started, and given back (the page goes to it); null when it could not be started (the player is told). */
   async startOwn(): Promise<PlaySpec | null> {
-    const me = this.users.user();
-    if (!me) return null;
     this.pieceSync.leaving();
     try {
-      return await this.plays.start(this.jigsawId, me.id);
+      const me = this.users.user()?.id ?? (await this.users.playerForStart());
+      if (!me) return null;
+      return await this.plays.start(this.jigsawId, me);
     } catch {
       this.tell(tr('jigsawPage.couldNotStart', 'Could not start a round: try again.'));
       return null;

@@ -1,7 +1,7 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
-import { JigsawCut, JigsawPiece, JigsawPieces, Plays, DEFAULT_PLAY_LOOK } from "../src/models";
+import { JigsawCut, JigsawPiece, JigsawPieces, Plays, DEFAULT_PREFERENCES } from "../src/models";
 import type { JigsawSpec, PlaySpec } from "../src/models";
 import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
@@ -19,10 +19,11 @@ async function setup() {
   const plays = memoryPlays();
   const clock = { t: 1_000_000 }; // the list of rounds is kept 15 seconds for each person: a test moves the clock on to see a change
   const app = createJigsawApp({ now: () => clock.t, viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo") });
-  const picture = (await request(app).post("/jigsaw/api/jigsaw").send({ name: "Harbour picture", kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [] })).body as JigsawSpec;
+  const anna = () => request.agent(app).set("X-Jigsaw-User", "anna"); // making a jigsaw needs an account
+  const picture = (await anna().post("/jigsaw/api/jigsaw").send({ name: "Harbour picture", kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [] })).body as JigsawSpec;
   const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
   if ("error" in cut) throw new Error(cut.error);
-  const ready = (await request(app).post("/jigsaw/api/jigsaw").send({ name: "Ready", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25 })).body as JigsawSpec;
+  const ready = (await anna().post("/jigsaw/api/jigsaw").send({ name: "Ready", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25 })).body as JigsawSpec;
   await pieces.replaceAll(ready.id, cut.placed.flatMap((p) => JigsawPieces.of(p, cut.columns) ?? []), new Map());
   const base = (id: string) => `/jigsaw/api/jigsaw/${id}/plays`;
   /** a round as a player makes one: started, and a piece moved in it (a round nobody moved a piece in is not listed) */
@@ -121,9 +122,9 @@ describe("a round with its own table and sound", () => {
     expect((await patch("bo", { look: { table: "wood", sound: true } })).status).toBe(403);
     expect((await patch("anna", { look: { table: "marble", sound: true } })).status).toBe(400);
     expect((await patch("anna", {})).status).toBe(400);
-    expect((await patch("anna", { look: { table: "wood", sound: false, more: 1 } })).body.look).toEqual({ ...DEFAULT_PLAY_LOOK, table: "wood", sound: false });
+    expect((await patch("anna", { look: { table: "wood", sound: false, more: 1 } })).body.look).toEqual({ ...DEFAULT_PREFERENCES.playLook, table: "wood", sound: false });
     await request(app).post(`${base(picture.id)}/${round.id}/restart`).set("X-Jigsaw-User", "anna");
-    expect((await get(`${base(picture.id)}/${round.id}`, "anna")).body.play.look).toEqual({ ...DEFAULT_PLAY_LOOK, table: "wood", sound: false });
+    expect((await get(`${base(picture.id)}/${round.id}`, "anna")).body.play.look).toEqual({ ...DEFAULT_PREFERENCES.playLook, table: "wood", sound: false });
     expect((await patch("anna", { look: null })).body).not.toHaveProperty("look");
   });
 });

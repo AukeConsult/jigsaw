@@ -1,23 +1,10 @@
 <ng-container *transloco="let t">
   @let first = loading() && !items().length && !failed();
-  @if (first && !effects.on.value()) {
-    <!-- the first time, with the effects off: the wait is the page -->
-    <div class="d-flex flex-column align-items-center gap-2 py-5 text-body-secondary" role="status">
+  @if (first) {
+    <!-- the first time, with nothing to show yet: no empty tiles, only that the pictures are being read, in the middle -->
+    <div class="page-wait d-flex flex-column align-items-center justify-content-center gap-2 text-body-secondary" role="status">
       <span class="spinner-border" aria-hidden="true"></span>
-      <span>{{ t('play.loading') || 'Fetching the jigsaws…' }}</span>
-    </div>
-  } @else if (first) {
-    <!-- the first time, with nothing to show yet: grey tiles where the pictures will be, so nothing jumps when they come (the words are for a screen reader) -->
-    <span class="visually-hidden" role="status">{{ t('play.loading') || 'Fetching the jigsaws…' }}</span>
-    <div class="tile-grid tile-rows" aria-hidden="true">
-      @for (n of waiting; track n) {
-        <div [style.--app-tile-shape]="plainShape">
-          <div class="card placeholder-glow">
-            <div class="ratio ratio-4x3"><span class="placeholder rounded-top"></span></div>
-            <div class="card-body p-2"><span class="placeholder col-7"></span></div>
-          </div>
-        </div>
-      }
+      <span class="subsection-title">{{ t('play.loading') || 'Reading pictures…' }}</span>
     </div>
   }
 

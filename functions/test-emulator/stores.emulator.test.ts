@@ -9,7 +9,7 @@ import { firestorePieceStore } from "../src/jigsaw/jigsaw-pieces";
 import { firestorePlayStore } from "../src/jigsaw/plays";
 import { firestoreUserStore } from "../src/jigsaw/jigsaw-users";
 import { firestoreJigsawSearch } from "../src/jigsaw/jigsaw-search";
-import { DEFAULT_OBJECT, JIGSAW, JIGSAW_PIECES, JigsawCut, JigsawPieces, JigsawFilters, DEFAULT_PLAY_LOOK, DEFAULT_TEXT_LOOK } from "../src/models";
+import { DEFAULT_OBJECT, JIGSAW, JIGSAW_PIECES, JigsawCut, JigsawPieces, JigsawFilters, DEFAULT_PREFERENCES } from "../src/models";
 
 // The real stores on the real Firestore emulator (npm run test:emulator, which starts it). The other tests use a small fake collection.
 describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firestore emulator", () => {
@@ -122,7 +122,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
   it("writes every setting of a change of a user, and nothing it was not given", async () => {
     const users = firestoreUserStore();
     const made = await users.create({ username: "change-test", name: "Change", language: "en", createdAt: 1 });
-    const settings = { name: "Changed", username: "changed-test", language: "nb", listFilter: JigsawFilters.empty(), playLook: { ...DEFAULT_PLAY_LOOK, sound: false }, textLook: DEFAULT_TEXT_LOOK, tileSize: "large" as const, labelSize: "small" as const, tileDetails: false };
+    const settings = { name: "Changed", bio: "About me", username: "changed-test", language: "nb", listFilter: JigsawFilters.empty(), playLook: { ...DEFAULT_PREFERENCES.playLook, sound: false }, textLook: DEFAULT_PREFERENCES.textLook, tileSize: "large" as const, tileDetails: "details" as const, menuPlace: "top" as const, showOngoing: false, pictureEffects: false };
     const changed = await users.update(made!.id, { ...settings, lastUsedAt: 5, pictureAt: 7 });
     expect(changed).toMatchObject({ ...settings, lastUsedAt: 5, pictureAt: 7 });
     expect(await users.get(made!.id)).toEqual(changed);
@@ -226,12 +226,17 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const app = createJigsawApp({ levels: { of: async () => "publisher", forget() {} } }); // the real stores: Firestore and Storage on the emulators; the caller may make a public jigsaw (a rule of the levels, tested in `user-levels.test.ts`)
     const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(3000, 9)]);
 
+    // making a jigsaw needs an account: one is made first, and every write says it
+    const account = await request(app).post("/jigsaw/api/jigsaw-users").send({ username: `maker_${Date.now()}`, name: "Maker" });
+    expect(account.status).toBe(201);
+    const maker = request.agent(app).set("X-Jigsaw-User", account.body.id as string);
+
     // a jigsaw is made (its settings only), its picture is sent to the API as the request body
-    const made = await request(app).post("/jigsaw/api/jigsaw").send({ name: "Through the API", width: 200, height: 150, gridSize: 50, gridVisible: true, placed: [] });
+    const made = await maker.post("/jigsaw/api/jigsaw").send({ name: "Through the API", width: 200, height: 150, gridSize: 50, gridVisible: true, placed: [] });
     expect(made.status).toBe(201);
     const id = made.body.id as string;
-    expect((await request(app).put(`/jigsaw/api/jigsaw-image/${id}`).set("Content-Type", "image/png").send(jpeg)).body).toMatchObject({ mime: "image/jpeg" }); // the type is found from the bytes
-    expect((await request(app).put("/jigsaw/api/jigsaw-image/NoSuchJigsaw1").set("Content-Type", "image/jpeg").send(jpeg)).status).toBe(404);
+    expect((await maker.put(`/jigsaw/api/jigsaw-image/${id}`).set("Content-Type", "image/png").send(jpeg)).body).toMatchObject({ mime: "image/jpeg" }); // the type is found from the bytes
+    expect((await maker.put("/jigsaw/api/jigsaw-image/NoSuchJigsaw1").set("Content-Type", "image/jpeg").send(jpeg)).status).toBe(404);
 
     // cut: the pieces go to the API
     const cut = JigsawCut.cut(200, 150, 50, () => 0.4);
@@ -239,7 +244,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const pieces = cut.placed.map((p) => JigsawPieces.of(p, cut.columns)!);
     const own = pieces.find((p) => p.number === 6)!; // column 1, row 1: its place is 75, 75
     Object.assign(own, { centerX: 75, centerY: 75, layer: 50 }); // sent lying on its own place
-    const put = await request(app).put(`/jigsaw/api/jigsaw-pieces/${id}`).send({ pieces });
+    const put = await maker.put(`/jigsaw/api/jigsaw-pieces/${id}`).send({ pieces });
     expect(put.body).toEqual({ pieces: 12 });
 
     // reopen: the game is as it was left
@@ -250,7 +255,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     expect((await request(app).head(`/jigsaw/api/jigsaw-image/${id}`)).status).toBe(200);
 
     // delete the jigsaw: its pieces and its picture go with it
-    expect((await request(app).delete(`/jigsaw/api/jigsaw/${id}`)).status).toBe(204);
+    expect((await maker.delete(`/jigsaw/api/jigsaw/${id}`)).status).toBe(204);
     expect((await getFirestore().collection(JIGSAW).doc(id).collection(JIGSAW_PIECES).get()).size).toBe(0);
     expect((await request(app).get(`/jigsaw/api/jigsaw-image/${id}`)).status).toBe(404);
   });

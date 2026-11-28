@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { readPreference, writePreference } from '../core/preferences';
-import { DEFAULT_TILE_DETAIL, TileDetail, TileDetailLevels } from '../models/shared/tile-details';
+import { DEFAULT_PREFERENCES } from '../models/shared/default-preferences';
+import { TileDetail, TileDetailLevels } from '../models/shared/tile-details';
 import { JigsawUserService } from './jigsaw-user.service';
 import { accountChoice } from './kept-with-account';
 
@@ -18,7 +19,7 @@ export class TileDetails {
     // a device where an earlier version kept a yes or no is brought up to date first, so the choice is not lost
     const old = readPreference<unknown>(KEY, null, (v): v is unknown => true);
     if (typeof old === 'boolean') writePreference(KEY, TileDetailLevels.of(old));
-    this.choice = accountChoice<TileDetail>(this.users, { key: KEY, fallback: DEFAULT_TILE_DETAIL, valid: TileDetailLevels.is, theirs: (account) => TileDetailLevels.of(account.tileDetails), save: (tileDetails) => this.users.keep({ tileDetails }) });
+    this.choice = accountChoice<TileDetail>(this.users, { key: KEY, fallback: DEFAULT_PREFERENCES.tileDetails, valid: TileDetailLevels.is, theirs: (account) => TileDetailLevels.of(account.tileDetails), save: (tileDetails) => this.users.keep({ tileDetails }) });
     this.value = this.choice.value;
   }
 

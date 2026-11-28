@@ -1,4 +1,4 @@
-import { Injectable, effect, inject, signal, untracked } from '@angular/core';
+import { Injectable, computed, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
 import { JigsawUsers, UserEdit } from '../models/shared/jigsaw-user';
 import { pictureFromFile } from './account-picture';
 import { JigsawUserService } from './jigsaw-user.service';
@@ -23,7 +23,10 @@ export class AccountEdit {
   /** "Who am I": what the person writes about themselves */
   readonly bio = signal('');
   readonly username = signal('');
-  readonly language = signal('');
+  /** the language of the account, as the form shows it */
+  private readonly accountLanguage = computed(() => this.shownLanguage(this.users.user()?.language ?? ''));
+  /** the language in the form. **It follows the account when that gets another one elsewhere** (the menu of the page), or the form would save the old one back. */
+  readonly language = linkedSignal(() => this.accountLanguage());
   /** the picture in the form: undefined is the one the account has, null that it is taken away, a data address a new one that is chosen */
   readonly picture = signal<string | null | undefined>(undefined);
   readonly pictureFailed = signal(false);
@@ -110,12 +113,12 @@ export class AccountEdit {
     }
   }
 
-  /** What the form changes in the account: only what differs from it (nothing: an empty object). */
   /** the language the form shows for an account: its own, or the one the app is in (the browser's) when it has chosen none */
   private shownLanguage(own: string): string {
     return own || this.languages.lang();
   }
 
+  /** What the form changes in the account: only what differs from it (nothing: an empty object). */
   private change(): UserEdit {
     const me = this.users.user();
     const change: UserEdit = {};

@@ -27,6 +27,8 @@ Vi säljer aldrig dina bilder själva, och vi använder dem bara för att driva 
 - lagras bilderna hos vår driftsleverantör (Google Firebase),
 - kan en bild du lägger in skickas till en AI-tjänst (OpenAI) som föreslår namn och kategorier, och namnet och beskrivningen för att översätta dem till appens andra språk,
 - kan en bild du gör offentlig, delar eller lägger i ett paket ses och spelas av andra,
+- när du spelar utan konto sparar vi dina omgångar under ett slumpmässigt id som finns på din enhet; de tas bort efter 90 dagar utan användning,
+- en länk som görs med Dela visar bilden där du lägger ut den, och den webbplatsen behåller en egen kopia,
 - kan våra administratörer se, ändra eller ta bort bilder när det behövs för att driva tjänsten eller hantera klagomål.
 
 ## 5. Paket som säljs av utgivare

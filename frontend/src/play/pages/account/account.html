@@ -115,6 +115,11 @@
         </div>
       }
 
+      @if (guests.id()) {
+        <!-- somebody who has played with no account: an account made now takes those rounds over (`GuestService.moveTo`) -->
+        <div class="alert alert-info py-2 small mb-0" role="status"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ t('play.guestKeep') || 'You have played as a guest. Make your own account to keep those rounds: they move to it.' }}</div>
+      }
+
       <!-- signed in: the accounts the login is verified for (play as one, make a new one, delete one, add the login to one with a code); signed out: the way to log on with a verified account -->
       <app-my-logon-users />
 

@@ -10,9 +10,6 @@ const KEPT = 'jigsaw.shareKeys';
 const KEY = /^[A-Za-z0-9_-]{32}$/;
 const isKept = (value: unknown): value is Record<string, string> => !!value && typeof value === 'object' && Object.values(value as object).every((v) => typeof v === 'string' && KEY.test(v));
 
-/** The address of a picture that is sent to somebody: the page before the puzzle, and for a private one the key after `#`, which the browser never sends to a server. */
-export const pictureLink = (jigsawId: string, key?: string): string => `${window.location.origin}/play/round/${jigsawId}${key ? `#k=${key}` : ''}`;
-
 /** A link was opened: its key (the part of the address after `#`) is kept for that picture. Whether there was one. */
 export function keepShareKey(jigsawId: string, fragment: string | null): boolean {
   const key = /^k=([A-Za-z0-9_-]{32})$/.exec(fragment ?? '')?.[1];

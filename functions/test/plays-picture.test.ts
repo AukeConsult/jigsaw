@@ -19,10 +19,10 @@ async function setup() {
   const pieces = memoryPieces();
   const plays = memoryPlays();
   const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), random: seeded() });
-  const picture = (await request(app).post("/jigsaw/api/jigsaw").send({ name: "Harbour picture", kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [] })).body as JigsawSpec;
+  const picture = (await as(app, "anna").post("/jigsaw/api/jigsaw").send({ name: "Harbour picture", kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [] })).body as JigsawSpec;
   const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
   if ("error" in cut) throw new Error(cut.error);
-  const ready = (await request(app).post("/jigsaw/api/jigsaw").send({ name: "Ready", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25 })).body as JigsawSpec;
+  const ready = (await as(app, "anna").post("/jigsaw/api/jigsaw").send({ name: "Ready", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25 })).body as JigsawSpec;
   await pieces.replaceAll(ready.id, cut.placed.flatMap((p) => JigsawPieces.of(p, cut.columns) ?? []), new Map());
   return { app, jigsaws, pieces, plays, picture, ready };
 }
@@ -39,14 +39,14 @@ describe("a picture entry", () => {
 
   it("is refused a grid, a store or a difficulty", async () => {
     const { app } = await setup();
-    const res = await request(app).post("/jigsaw/api/jigsaw").send({ name: "P", kind: "picture", width: 1200, height: 800, gridSize: 50, gridVisible: false, placed: [] });
+    const res = await as(app, "anna").post("/jigsaw/api/jigsaw").send({ name: "P", kind: "picture", width: 1200, height: 800, gridSize: 50, gridVisible: false, placed: [] });
     expect(res.status).toBe(400);
   });
 
   it("has no cut of its own: no piece is put in for it", async () => {
     const { app, picture, pieces } = await setup();
     expect((await request(app).get(`/jigsaw/api/jigsaw-pieces/${picture.id}`)).body).toEqual({ pieces: [] });
-    const put = await request(app).put(`/jigsaw/api/jigsaw-pieces/${picture.id}`).send({ pieces: [] });
+    const put = await as(app, "anna").put(`/jigsaw/api/jigsaw-pieces/${picture.id}`).send({ pieces: [] });
     expect(put.status).toBe(409);
     expect(put.body.error).toMatch(/not cut/);
     expect(pieces.docs.has(picture.id)).toBe(false);
@@ -56,7 +56,7 @@ describe("a picture entry", () => {
     const { app, ready, pieces } = await setup();
     expect(pieces.docs.get(ready.id)!.length).toBeGreaterThan(0);
     const { id, createdAt, ...input } = ready;
-    const res = await request(app).put(`/jigsaw/api/jigsaw/${ready.id}`).send({ ...input, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, storeWidth: undefined, snapPercent: undefined, placed: [] });
+    const res = await as(app, "anna").put(`/jigsaw/api/jigsaw/${ready.id}`).send({ ...input, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, storeWidth: undefined, snapPercent: undefined, placed: [] });
     expect(res.status).toBe(200);
     expect(res.body.kind).toBe("picture");
     expect(pieces.docs.get(ready.id)).toEqual([]);
@@ -198,7 +198,7 @@ describe("the AI classification of a picture entry", () => {
     const images = { async put() {}, async get() { return { data: Buffer.from("x"), mime: "image/jpeg", etag: "e" }; }, async remove() {} };
     const classifier = { classify: async () => ({ categories: ["nature"], name: "River", description: "A river." }) };
     const app = createJigsawApp({ levels: PUBLISHER, jigsaw: store as never, jigsawImages: images, classifier, plays: memoryPlays(), users: memoryUsers("anna") });
-    const res = await request(app).post("/jigsaw/api/jigsaw/jigsaw-9/classify?apply=true").set("X-Jigsaw-User", "anna");
+    const res = await as(app, "anna").post("/jigsaw/api/jigsaw/jigsaw-9/classify?apply=true").set("X-Jigsaw-User", "anna");
     expect(res.status).toBe(200);
     expect(updates[0]).toMatchObject({ kind: "picture", name: "River", gridSize: 0, gridVisible: false, placed: [] });
     expect(updates[0]).not.toHaveProperty("snapPercent");

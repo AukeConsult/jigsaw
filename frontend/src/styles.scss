@@ -417,6 +417,11 @@ textarea { // (a button and a field do not take the spacing of the page by thems
 
 }
 
+// the wait for the first pictures of the home page: in the middle of what is seen
+.page-wait {
+  min-height: 55dvh;
+}
+
 // words that are changed where they are read (`app-edit-in-place`): a dashed line round them says so under the pointer; none yet is said faintly
 .edit-in-place {
   cursor: text;
@@ -574,13 +579,6 @@ $tiles-pressed: '.tile-grid play-card > .card', '.tile-grid .feed-pressable', '.
       display: inline-block;
       animation: heart-pop 0.45s ease;
     }
-  }
-}
-
-// (Bootstrap's grey tiles glow whatever the device asks)
-@media (prefers-reduced-motion: reduce) {
-  .tile-grid .placeholder-glow .placeholder {
-    animation: none;
   }
 }
 
@@ -818,20 +816,77 @@ small,
 }
 
 .solved-mark {
-  // a small green round mark with a check, in the top right corner of a card's picture (right: 0.25rem from the edge, or left of the heart)
+  // a small green round mark with a check, in the top right corner of a card's picture (right: 0.25rem from the edge, or left of the heart: its size and place are set with the other marks, `.tile-marks`)
   right: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.75em;
-  height: 1.75em;
   border-radius: 50%;
   background: var(--bs-success);
   color: var(--bs-white);
   box-shadow: var(--bs-box-shadow-sm);
+}
 
-  &.with-heart {
-    right: 2.25rem; // the heart is there: this one sits beside it
+// **The marks on a picture tile (the star, the check of a solved one, the heart, the lock) are as big as the mark of a package in the other corner** (a `.badge`: its width, from the badge's own size), all one box, and
+// follow the size of the text as it does. Where a narrow picture has no room side by side, the check goes under the heart.
+.tile-marks {
+  --app-mark-size: calc(var(--app-fs-tiny) * 0.85 * 2.1); // the badge: an icon of 1em and 0.55em of room on each side
+  container: tile-marks / inline-size;
+
+  // every mark is the same box, whatever is in it (a square button, or the round check)
+  .btn-overlay,
+  .solved-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--app-mark-size);
+    height: var(--app-mark-size);
+    font-size: calc(var(--app-mark-size) * 0.65); // what is in the box
+  }
+
+  .btn-overlay {
+    --bs-btn-padding-x: 0;
+    --bs-btn-padding-y: 0;
+
+    > .bi {
+      font-size: 1em;
+    }
+  }
+
+  // the heart is only a heart, with no box round it: it fills its place, and has a dark glow round its line, so it is seen on a light picture too. A finger has more to press than is seen
+  .heart-mark {
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-active-bg: transparent;
+
+    > .bi {
+      font-size: var(--app-mark-size);
+      filter: drop-shadow(0 0 1px var(--bs-black)) drop-shadow(0 0 2px color-mix(in srgb, var(--bs-black) 60%, transparent));
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -0.4rem;
+    }
+  }
+
+  .solved-mark.with-heart {
+    right: calc(var(--app-mark-size) + 0.25rem); // the heart is there: this one sits beside it
+  }
+}
+
+@container tile-marks (max-width: 4rem) {
+  .tile-marks .solved-mark.with-heart {
+    right: 0;
+    translate: 0 calc(var(--app-mark-size) + 0.25rem);
+  }
+}
+
+@container tile-marks (max-width: 5rem) {
+  .tile-marks .is-recommended ~ .solved-mark.with-heart {
+    right: 0;
+    translate: 0 calc(var(--app-mark-size) + 0.25rem);
   }
 }
 
@@ -1131,21 +1186,12 @@ small,
     }
   }
 
-  // across the top or the bottom of a window that is not wide there may not be room for every entry on one line: the bar takes a second line, so none is cut off (the page makes room for as high as it is), and the name of the app goes under the logo
+  // across the top or the bottom of a window that is not wide there may not be room for every entry on one line: the bar takes a second line, so none is cut off (the page makes room for as high as it is); the name of the app is a little smaller, and beside the logo as everywhere
   @include below($bp-lg) {
     &.docked-top,
     &.docked-bottom {
       .play-bar {
         flex-wrap: wrap;
-      }
-
-      app-home > a {
-        flex-direction: column;
-        gap: 0 !important;
-      }
-
-      app-home .brand-text {
-        align-items: center;
       }
 
       app-home .brand-name {
@@ -1154,7 +1200,7 @@ small,
     }
   }
 
-  // down a side of a narrow screen only the icons are shown (the words stay for a screen reader), so the page keeps its width; the name of the app, which always shows, goes under the logo
+  // down a side of a narrow screen only the icons are shown (the words stay for a screen reader), so the page keeps its width; the name of the app, which always shows, stays beside the logo, a little smaller
   @include below($bp-md) {
     &.docked-left,
     &.docked-right {
@@ -1169,15 +1215,6 @@ small,
 
       app-language-select .nav-link {
         padding-inline: 0;
-      }
-
-      app-home > a {
-        flex-direction: column;
-        gap: 0 !important;
-      }
-
-      app-home .brand-text {
-        align-items: center;
       }
 
       app-home .brand-name {
@@ -1349,10 +1386,27 @@ play-jigsaw .jigsaw-play {
   min-width: 12rem;
 }
 
+.feed-package {
+  // the tile of a package stands out among the pictures, in the colours of the theme: a wash of its colour, a frame of it and a deeper shadow
+  --bs-card-bg: color-mix(in srgb, var(--app-primary) 14%, var(--bs-body-bg));
+  --bs-card-border-color: color-mix(in srgb, var(--app-primary) 75%, transparent);
+  border-width: 3px;
+
+  &.card {
+    box-shadow: var(--app-lifted-shadow);
+  }
+}
+
 .feed-private {
   // a private tile (shown to its owner, to check how it looks): a border in the colour of the banner, so it stands out in the grid
   --bs-card-border-color: var(--bs-warning);
   border-width: 2px;
+}
+
+// a private picture among the others: the same colour as a private tile, a little wider, since there is no banner
+.card-private {
+  --bs-card-border-color: var(--bs-warning);
+  border-width: 3px;
 }
 
 .feed-cover {
@@ -1778,7 +1832,7 @@ app-my-rounds {
   position: sticky;
   top: 0.5rem; // a little below the top of the page, so the pattern shows above it
   z-index: var(--app-z-band);
-  margin: 1rem 0.75rem 0; // room round it, so the soft pattern of the page shows (it is a frame of its own, like the lists)
+  margin: calc(1rem + var(--app-page-top)) 0.75rem 0; // room round it, so the soft pattern of the page shows (it is a frame of its own, like the lists)
   // the cards have the same gap on all sides, the 1rem of `.band-inner` at the sides: here it is what the row's own room (`.card-row`, 0.375rem above and 0.5rem below, for a tile that lifts) does not give
   padding: 0.625rem 0 0.5rem;
   border-radius: var(--bs-border-radius-lg);
@@ -1794,6 +1848,7 @@ app-my-rounds {
 .page-margin {
   --app-page-gap: 1.75rem;
   padding: var(--app-page-gap);
+  padding-top: calc(var(--app-page-gap) + var(--app-page-top)); // a little more at the top, on every size
 
   // on a phone the gap is small, and the same at the top, the bottom and the sides
   @include below($bp-md) {
@@ -1940,6 +1995,7 @@ details[open] > summary .open-word > .when-open {
 :root {
   --app-raised-shadow: 0 0.125rem 0.25rem color-mix(in srgb, var(--bs-black) 24%, transparent), 0 0.25rem 0.875rem color-mix(in srgb, var(--bs-black) 20%, transparent);
   // a tile that is lifted (the pointer rests on it)
+  --app-page-top: 0.5rem; // what a page has more of at the top than at its sides
   --app-lifted-shadow: 0 0.25rem 0.5rem color-mix(in srgb, var(--bs-black) 24%, transparent), 0 0.625rem 1.5rem color-mix(in srgb, var(--bs-black) 24%, transparent);
 }
 
@@ -2011,6 +2067,8 @@ play-main .list-group {
   .brand-text {
     display: flex;
     flex-direction: column;
+    flex-shrink: 0; // the name is never broken and never squeezed, however little room there is
+    white-space: nowrap;
   }
 
   .brand-name {

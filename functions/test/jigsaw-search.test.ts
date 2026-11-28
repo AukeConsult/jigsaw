@@ -278,6 +278,9 @@ describe("the search in Firestore", () => {
   });
 });
 
+/** the calls of the account that makes the jigsaws: writing one needs an account */
+const u1 = (app: Parameters<typeof request>[0]) => request.agent(app).set("X-Jigsaw-User", "u1");
+
 describe("the route", () => {
   /** the search store of a small fake: what Firestore gives (the newest, and the jigsaws of each owner, each once, the newest first, at most the limit of each) */
   function fakeSearch(all: JigsawSpec[], calls: { owners: string[]; limit: number }[] = [], forgot: number[] = []): JigsawSearchStore {
@@ -446,9 +449,9 @@ describe("the route", () => {
     const users = memoryUsers("u1");
     const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all, [], forgot), plays: memoryPlays(), users, jigsaw: { list: async () => [], add: async (i) => ({ id: "n", ...i, createdAt: 1 }) as JigsawSpec, update: async (id, i) => ({ id, ...i, createdAt: 1 }) as JigsawSpec, remove: async () => true } });
     const body = { name: "x", width: 100, height: 100, gridSize: 50, gridVisible: false, placed: [] };
-    await request(app).post("/jigsaw/api/jigsaw").send(body);
-    await request(app).put("/jigsaw/api/jigsaw/n").send(body);
-    await request(app).delete("/jigsaw/api/jigsaw/n");
+    await u1(app).post("/jigsaw/api/jigsaw").send(body);
+    await u1(app).put("/jigsaw/api/jigsaw/n").send(body);
+    await u1(app).delete("/jigsaw/api/jigsaw/n");
     expect(forgot.length).toBeGreaterThanOrEqual(3);
   });
 });

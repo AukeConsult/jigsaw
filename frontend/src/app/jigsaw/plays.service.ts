@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { AuthService } from '../logons/auth.service';
 import { JigsawUserService } from './jigsaw-user.service';
+import { onItsWay } from './saves-in-flight';
 import { JigsawPiece, PieceMove } from '../models/shared/jigsaw';
 import { PlayChoice, PlaySettings, PlaySpec } from '../models/shared/play';
 
@@ -32,9 +33,9 @@ export class PlaysService {
   private readonly users = inject(JigsawUserService);
   private readonly auth = inject(AuthService);
 
-  /** Changing or deleting a round says who asks (the UID of the user who plays): only the player of a round may. */
+  /** Changing or deleting a round says who asks (the UID of the user who plays, or of the guest): only the player of a round may. */
   private whoAsks(): { 'X-Jigsaw-User': string } {
-    return { 'X-Jigsaw-User': this.users.user()?.id ?? '' };
+    return { 'X-Jigsaw-User': this.users.user()?.id ?? this.users.player() ?? '' };
   }
 
   private base(jigsawId: string): string {
@@ -91,12 +92,12 @@ export class PlaysService {
 
   /** where pieces are now (and how wide the store has grown to) */
   move(jigsawId: string, playId: string, moves: PieceMove[], storeWidth?: number): Promise<{ matched: number; total: number; status: string }> {
-    return firstValueFrom(this.http.patch<{ matched: number; total: number; status: string }>(`${this.one(jigsawId, playId)}/positions`, { moves, ...(storeWidth ? { storeWidth } : {}) }, { headers: this.whoAsks() }));
+    return onItsWay(firstValueFrom(this.http.patch<{ matched: number; total: number; status: string }>(`${this.one(jigsawId, playId)}/positions`, { moves, ...(storeWidth ? { storeWidth } : {}) }, { headers: this.whoAsks() })));
   }
 
   /** The same, for the moment the page is being closed (see `sendWhileLeaving`). */
   moveWhileLeaving(jigsawId: string, playId: string, moves: PieceMove[]): Promise<void> {
-    return this.sendWhileLeaving(jigsawId, playId, { moves });
+    return onItsWay(this.sendWhileLeaving(jigsawId, playId, { moves }));
   }
 
   /**
@@ -112,12 +113,12 @@ export class PlaysService {
 
   /** how long the round has been played, so far (it only grows on the server) */
   saveTime(jigsawId: string, playId: string, elapsedMs: number): Promise<unknown> {
-    return firstValueFrom(this.http.patch(`${this.one(jigsawId, playId)}/positions`, { moves: [], elapsedMs }, { headers: this.whoAsks() }));
+    return onItsWay(firstValueFrom(this.http.patch(`${this.one(jigsawId, playId)}/positions`, { moves: [], elapsedMs }, { headers: this.whoAsks() })));
   }
 
   /** The same, for the moment the page is being closed or hidden: the request goes on after the page is gone. */
   saveTimeWhileLeaving(jigsawId: string, playId: string, elapsedMs: number): Promise<void> {
-    return this.sendWhileLeaving(jigsawId, playId, { moves: [], elapsedMs });
+    return onItsWay(this.sendWhileLeaving(jigsawId, playId, { moves: [], elapsedMs }));
   }
 
   /** Takes away all the rounds of a jigsaw, also other players' (only its owner can): the jigsaw can then be changed again. */

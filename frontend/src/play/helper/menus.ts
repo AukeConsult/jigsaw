@@ -41,7 +41,7 @@ export interface MenuMay {
 }
 
 // **A menu is kept small**: it takes room from the page, so it has what is used where it is shown, six entries or so besides the name of the app. What is chosen once (the language, what the home page shows) is a preference. **The
-// last entry of every menu is Help** (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu). Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
+// last entry of every menu is Help** (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
 
 /** The first entry of every menu: the name of the app, "Karins jigsaw" with the logo, and it goes home (`/`, the list). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
@@ -64,7 +64,7 @@ const MY_STUFF: PlayMenuItem = { icon: 'bi-folder', route: '/play/mine', key: 'p
 /** The entry that chooses which pictures are listed; it has a dot while any choice is made. */
 const FILTER: PlayMenuItem = { icon: 'bi-funnel', route: '/play/prefs', key: 'play.picturePreferences', english: 'Filter', mark: 'filter' };
 
-/** The language, for nobody on the home page (a user has it in the preferences): the flag is seen by somebody who can not read the words. */
+/** The language, for nobody on the home page and in the account menu for everybody (a user also has it in the preferences): the flag is seen by somebody who can not read the words. */
 const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 
 /** The entry for all the packages there are to get. For everybody. */
@@ -126,9 +126,9 @@ export const infoMenu: PlayMenu = () => [
 
 /**
  * The menu of the account page, its sub page (the preferences) and the page of the levels: the way home (the brand), the account itself, **for an admin, Admin** (the levels of the accounts; also for every
- * account while there is no admin, so the first one can be made: `may.levels`), the preferences, Help and, last, the way to the user's own pages; for nobody only the way home and Help, since the page is the way in.
+ * account while there is no admin, so the first one can be made: `may.levels`), the preferences, Help, the way to the user's own pages and, last, the language; for nobody only the way home, Help and the language, since the page is the way in.
  */
-export const accountMenu: PlayMenu = (user, may) => (user ? [BRAND, { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Account' }, ...(may.levels ? [ADMIN] : []), PREFERENCES, HELP, MY_STUFF] : [BRAND, HELP]);
+export const accountMenu: PlayMenu = (user, may) => (user ? [BRAND, { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Account' }, ...(may.levels ? [ADMIN] : []), PREFERENCES, HELP, MY_STUFF, LANGUAGE] : [BRAND, HELP, LANGUAGE]);
 
 /** The menu of the puzzle: the way home (the brand), for a user, next to it, the way to their own pages, five switches, each on or off (the help picture, the details of the round, the border pieces: only the corner and edge pieces in the store, the table, and Full screen where the browser can: `FullScreen`), and Help. */
 export const jigsawMenu: PlayMenu = (user) => [

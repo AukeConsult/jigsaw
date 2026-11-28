@@ -27,6 +27,8 @@ Wir selbst verkaufen deine Bilder niemals und verwenden sie nur zum Betrieb der 
 - die Bilder werden bei unserem Hosting-Anbieter (Google Firebase) gespeichert,
 - ein hinzugefügtes Bild kann an einen KI-Dienst (OpenAI) gesendet werden, der Name und Kategorien vorschlägt, und Name und Beschreibung, um sie in die anderen Sprachen der App zu übersetzen,
 - ein Bild, das du öffentlich machst, teilst oder in ein Paket legst, kann von anderen gesehen und gespielt werden,
+- wenn du ohne Konto spielst, speichern wir deine Runden unter einer zufälligen Kennung, die auf deinem Gerät liegt; sie werden nach 90 Tagen ohne Nutzung entfernt,
+- ein mit Teilen erstellter Link zeigt das Bild dort, wo du ihn veröffentlichst, und diese Seite behält eine eigene Kopie,
 - unsere Administratoren können Bilder ansehen, ändern oder entfernen, wenn dies für den Betrieb oder die Bearbeitung von Beschwerden nötig ist.
 
 ## 5. Von Herausgebern verkaufte Pakete

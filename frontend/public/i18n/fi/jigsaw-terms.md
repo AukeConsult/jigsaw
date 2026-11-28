@@ -27,6 +27,8 @@ Emme koskaan itse myy kuviasi, ja käytämme niitä vain sovelluksen toimintaan.
 - kuvat tallennetaan palveluntarjoajallemme (Google Firebase),
 - lisäämäsi kuva voidaan lähettää tekoälypalveluun (OpenAI), joka ehdottaa nimeä ja luokkia, ja nimi ja kuvaus käännettäviksi sovelluksen muille kielille,
 - muut voivat nähdä ja pelata kuvaa, jonka teet julkiseksi, jaat tai lisäät pakettiin,
+- kun pelaat ilman tiliä, säilytämme kierroksesi satunnaisen tunnuksen alla, joka on tallennettu laitteellesi; ne poistetaan, kun niitä ei ole käytetty 90 päivään,
+- Jaa-toiminnolla tehty linkki näyttää kuvan siellä, minne julkaiset sen, ja se sivusto säilyttää oman kopionsa,
 - ylläpitäjämme voivat katsella, muuttaa tai poistaa kuvia, kun palvelun ylläpito tai valitusten käsittely sitä vaatii.
 
 ## 5. Julkaisijoiden myymät paketit

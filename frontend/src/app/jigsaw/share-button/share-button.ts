@@ -19,6 +19,10 @@ export class ShareButton {
 
   /** what is shared instead of the page the person is on (empty: the page) */
   readonly url = input('');
+  /** the name of what is shared (empty: the title of the page) */
+  readonly name = input('');
+  /** a few words sent with the address, where the way of sharing takes words (empty: none) */
+  readonly words = input('');
 
   protected readonly open = signal(false);
   protected readonly copied = signal(false);
@@ -28,14 +32,14 @@ export class ShareButton {
   protected services: ReturnType<typeof ShareLinks.services> = [];
 
   private page(): { url: string; title: string } {
-    return { url: this.url() || window.location.origin + this.router.url.split(/[?#]/)[0], title: document.title || 'Karins jigsaw' };
+    return { url: this.url() || window.location.origin + this.router.url.split(/[?#]/)[0], title: this.name() || document.title || 'Karins jigsaw' };
   }
 
   protected async press(event: MouseEvent): Promise<void> {
     const { url, title } = this.page();
     // the share dialog of the device is used wherever the browser has one (Android, iPhone and iPad, Mac with Safari, Windows with Edge or Chrome): the apps and the people the person
     // already shares with. Only a browser without it (for example Firefox on a computer) gets the short list below.
-    const data = { title, url };
+    const data = { title, url, ...(this.words() ? { text: this.words() } : {}) };
     if (typeof navigator.share === 'function' && (typeof navigator.canShare !== 'function' || navigator.canShare(data))) {
       try {
         await navigator.share(data);
@@ -49,7 +53,7 @@ export class ShareButton {
     const below = button.top < window.innerHeight / 2;
     this.listTop.set(below ? Math.round(button.bottom) + 4 : null);
     this.listBottom.set(below ? null : Math.round(window.innerHeight - button.top) + 4);
-    this.services = ShareLinks.services(url, title);
+    this.services = ShareLinks.services(url, this.words() || title);
     this.copied.set(false);
     this.open.update((now) => !now);
   }

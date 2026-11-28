@@ -11,10 +11,12 @@ import { Classifier, configuredClassifier } from "./classifier";
 import { jigsawClassifyRouter } from "./jigsaw-classify";
 import { jigsawTranslateRouter } from "./jigsaw-translate";
 import { TokenUsageStore, firestoreTokenUsageStore, tokenUsageRouter } from "./token-usage";
-import { ALLOWED_ORIGINS } from "../common/cors";
+import { ALLOWED_ORIGINS, SITE_ORIGIN } from "../common/cors";
+import { sharePageRouter } from "./share-page";
+import { GuestStore, firestoreGuestStore, guestAccount, guestGate, guestsRouter, takeGuestRouter } from "./guests";
 import { ImageStore, JIGSAW_ROOT, firestoreJigsawExists, jigsawImageRouter, storageImageStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { AccountLimits, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, Popularity, UserLevels, JigsawInput } from "../models";
+import { AccountLimits, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, Popularity, UserLevels, JigsawInput, SHARE_PATH, Guests } from "../models";
 import { ImageAccess } from "./image-access";
 import { SecretSource, ViewKeys, firestoreSecret } from "./view-key";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
@@ -29,7 +31,7 @@ import { filterAsync } from "../common/filter-async";
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; viewKeySecret?: SecretSource; shares?: ShareStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; viewKeySecret?: SecretSource; shares?: ShareStore; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   app.use(express.json({ limit: "600kb" }));
@@ -54,14 +56,20 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // a jigsaw user that has verified Firebase accounts is used only by somebody signed in with one of them: the gate looks at the token that comes with every call, and the user the call acts as decides
   // whether it is needed (`functions/src/logons/`); a user with none is used as before
   const logons = createLogons(users, { ...stores.logons, now: stores.now });
+  router.use(guestGate); // a call that says it is a guest's does only what a guest may: read and play (`guests.ts`)
   router.use(logons.gate);
   router.use(intoAccount); // an admin who is in an account has the rights of an admin for the call (see `intoAccount`)
   // the level of an account (user, publisher, admin): what it may do beyond playing; it counts only for an account that needs a login, which the gate has checked (`UserLevels.of`)
   const levels = stores.levels ?? userLevels(users, stores.now);
   const isAdmin = async (me: string | undefined) => UserLevels.isAdmin(await levels.of(me));
   router.use("/jigsaw-levels", userLevelRouter(users, levels, logons.forget));
+  // who plays a round: an account, or a guest (somebody with no account, who is in no list of accounts)
+  const guests = stores.guests ?? firestoreGuestStore();
+  const playerOf = async (userId: string) => (await users.get(userId)) ?? (await guestAccount(guests, userId));
+  router.use("/jigsaw-guests", guestsRouter(guests, plays, stores.now));
+  router.use("/jigsaw-users/:id/take-guest", logons.identify, takeGuestRouter(guests, plays, (userId) => users.get(userId)));
   // the games of a user over all the jigsaws (before the users, whose own routes would take the address first)
-  router.use("/jigsaw-users/:id/plays", userPlaysRouter(plays, { jigsaws: () => heads(), userOf: async (userId) => (await users.get(userId)) ?? null, imageKeyFor: (c, me) => keyIfSeen(c, me) }));
+  router.use("/jigsaw-users/:id/plays", userPlaysRouter(plays, { jigsaws: () => heads(), userOf: playerOf, imageKeyFor: (c, me) => keyIfSeen(c, me) }));
   // what the AI has used for a user, kept under the user (written by the classification, read here)
   const tokenUsage = stores.tokenUsage ?? firestoreTokenUsageStore();
   router.use("/jigsaw-users/:id/token-usage", tokenUsageRouter(tokenUsage));
@@ -131,7 +139,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     next();
   });
   router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById));
-  router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: async (userId) => (await users.get(userId)) ?? null, mayManage: isAdmin, mayStart: ownsOrHas, random: stores.random }));
+  router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: ownsOrHas, random: stores.random }));
   // the owner of a jigsaw is a user that exists (chosen from the users); the author of the jigsaw is then that user's name, put there here, not taken from the request
   const stampOwner: express.RequestHandler = async (req, res, next) => {
     const body = (req.body ?? {}) as { ownerUid?: unknown; author?: unknown };
@@ -143,7 +151,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   };
   // Who may change a jigsaw, said once and used by every route that changes it (the header `X-Jigsaw-User` is the UID of who asks; there is no sign-in yet, so this keeps the
   // app honest, it is not a lock):
-  //  - only its owner (or an admin) changes or deletes a jigsaw; one from before owners has none, and is anybody's;
+  //  - only its owner (or an admin) changes or deletes a jigsaw; one from before owners has none, and is any account's (`accountOnly`);
   //  - only a publisher (or an admin) makes a jigsaw public: an account makes private or hidden ones (`UserLevels.publishError`);
   //  - once somebody has started a round of it, nobody (the owner too) changes what every round shares: its size, pieces, picture, difficulty and clock.
   const ownerOnly = (what: string): express.RequestHandler => async (req, res, next) => {
@@ -163,6 +171,17 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     const counted = await Promise.all(visible.map(async (j) => ({ jigsaw: j, rounds: await plays.count(j.id) })));
     res.json(await Promise.all(Popularity.rank(counted, (stores.now ?? Date.now)()).map(imageAccess.keyed)));
   });
+  // making, changing and deleting a jigsaw, its picture, its pieces and what the AI says of it are for an account that exists (or an admin's login): a call that names none would be counted against no limit,
+  // and a guest could get past `guestGate` by not saying it is one. Before every route that writes these.
+  const accountOf = async (me: string | undefined) => (me && !JigsawUsers.idError(me) ? users.get(me) : null);
+  const accountOnly: express.RequestHandler = async (req, res, next) => {
+    const me = askerOf(req);
+    if ((await isAdmin(me)) || (await accountOf(me))) return next();
+    bad(res, "Only an account can do this: choose or make an account first.", 403);
+  };
+  router.post(["/jigsaw", "/jigsaw/:id/classify"], accountOnly);
+  router.put(["/jigsaw/:id", "/jigsaw-image/:id", "/jigsaw-pieces/:id"], accountOnly);
+  router.delete(["/jigsaw/:id", "/jigsaw/:id/plays"], accountOnly);
   // the favorites of the users: a jigsaw ticked with a heart, one document for each user and jigsaw in `jigsaw-favorites`; they go with a jigsaw that is deleted
   const favorites = stores.favorites ?? firestoreFavoriteStore();
   // looking for jigsaws by category, size, difficulty, language, owner and words, and the counts of each choice: over the newest jigsaws and up to 500 of each owner's, read at the same time
@@ -209,7 +228,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
       jigsawById,
       maySee: async (c, req) => (await byLink(c, req)) || (await mayLook(c, askerOf(req))),
       keep: async (id, translations) => (search.forget(), jigsaw.setTranslations?.(id, translations)),
-      keepUsage: (userId, usage) => tokenUsage.add(userId, usage),
+      keepUsage: async (userId, usage) => (Guests.isId(userId) ? undefined : tokenUsage.add(userId, usage)), // nothing is kept under a guest
       now: stores.now,
     }),
   );
@@ -288,7 +307,14 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     if (full) return bad(res, full, 403);
     next();
   };
-  router.post("/jigsaw", publishing, stampOwner, inPackage, pictureLimit, recommendedLimit);
+  // a new jigsaw has an owner, the one who asks when it names none: one with no owner is counted against no limit
+  const ownedByAsker: express.RequestHandler = async (req, _res, next) => {
+    const body = (req.body ?? {}) as { ownerUid?: unknown };
+    const me = askerOf(req);
+    if (body.ownerUid === undefined && (await accountOf(me))) req.body = { ...body, ownerUid: me };
+    next();
+  };
+  router.post("/jigsaw", publishing, ownedByAsker, stampOwner, inPackage, pictureLimit, recommendedLimit);
   router.put("/jigsaw/:id", stampOwner, inPackage);
   // a jigsaw only its owner sees can be changed by its owner only (for anyone else it is not there)
   router.put("/jigsaw/:id", async (req, res, next) => {
@@ -297,9 +323,12 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     next();
   });
   router.put("/jigsaw/:id", ownerOnly("change"), publishing, pictureLimit, recommendedLimit);
-  // a picture of a package stays in it: a change replaces the whole document, and the forms do not send `packageId`, so what the picture has is put back (a change does not move it to another package)
+  // a picture of a package stays in it: a change replaces the whole document, and the forms do not send `packageId`, so what the picture has is put back (a change does not move it to another package).
+  // So is the owner when a change names none: a jigsaw is not made nobody's, which would take it out of its owner's limits
   router.put("/jigsaw/:id", async (req, _res, next) => {
     const now = await jigsawById(req.params.id);
+    const body = (req.body ?? {}) as { ownerUid?: unknown };
+    if (now?.ownerUid && body.ownerUid === undefined) req.body = { ...body, ownerUid: now.ownerUid, author: now.author };
     if (now?.packageId) req.body = { ...(req.body as object), packageId: now.packageId };
     next();
   });
@@ -354,6 +383,9 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // signing in with Firebase, beside the users above (which are not changed): the account is shared with Seven Friends
   router.use("/session", logons.session);
   app.use(JIGSAW_API, router);
+  // the page behind a link that is posted on social media (`share-page.ts`): not part of the API, nobody acts as anybody there
+  const site = stores.site ?? (process.env.FUNCTIONS_EMULATOR === "true" ? "http://localhost:4210" : SITE_ORIGIN);
+  app.use(SHARE_PATH, sharePageRouter({ site, jigsawById, keys: shareKeys, pictures: images, card: stores.shareCard, now: stores.now }));
   app.use(answerFailure); // what nothing caught: the page is told at once, not left waiting
   return app;
 }

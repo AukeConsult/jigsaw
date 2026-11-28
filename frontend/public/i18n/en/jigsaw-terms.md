@@ -27,6 +27,8 @@ We never sell your pictures ourselves, and we use them only to run the app. If y
 - pictures are stored with our hosting provider (Google Firebase),
 - a picture you add may be sent to an AI service (OpenAI) to suggest a name and categories, and its name and description to translate them into the other languages of the app,
 - a picture you make public, share or put in a package can be seen and played by others,
+- when you play without an account, we keep your rounds under a random id that is stored on your device; they are removed after 90 days without use,
+- a link made with Share shows the picture where you post it, and that site keeps its own copy,
 - our administrators can view, change or remove pictures when needed to run the service or handle complaints.
 
 ## 5. Packages sold by publishers

@@ -57,6 +57,7 @@ describe("a round saved before pieces were saved where they are seen", () => {
 });
 
 describe("the API and a round saved before", () => {
+  const anna = (app: Parameters<typeof request>[0]) => request.agent(app).set("X-Jigsaw-User", "anna");
   const setup = async () => {
     const jigsaws = memoryJigsaws();
     const stores = memoryPieces();
@@ -64,7 +65,7 @@ describe("the API and a round saved before", () => {
     const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: stores, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna") });
     const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
     if ("error" in cut) throw new Error(cut.error);
-    const made = (await request(app).post("/jigsaw/api/jigsaw").send({ name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25 })).body as JigsawSpec;
+    const made = (await anna(app).post("/jigsaw/api/jigsaw").send({ name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25 })).body as JigsawSpec;
     await stores.replaceAll(made.id, JigsawPieces.ofCut(cut));
     // a round as it was saved: the store from 206 across, no mark of how places are written
     const positions: PlayPositions = Object.fromEntries(JigsawPieces.ofCut(cut).map((p, i) => [p.id, [231 + i * 5, 40 + i * 30, i + 1] as [number, number, number]]));

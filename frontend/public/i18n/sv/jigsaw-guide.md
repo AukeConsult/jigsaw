@@ -14,13 +14,14 @@ Poäng kommer senare.
 * Tryck på **Min sida** i menyn och sedan på **Lägg till bild**, ge det ett namn, välj en bild (eller ta ett foto) och tryck på **Spara**. Namnet, och en beskrivning om du skriver en, översätts till de andra språken när du sparar. Skriv på det språk formuläret anger.
 * En bild du lägger till är **Privat**: bara du ser den.
 * För att göra bilder **Offentlig**, så att alla kan spela dem, måste du godkännas som **Utgivare**: skicka ett e-postmeddelande till [karinauke2@gmail.com](mailto:karinauke2@gmail.com) och be om det.
-* Du kan också dela en privat bild med vänner: tryck på **Dela** under den. Alla som får länken kan spela den.
+* Du kan också dela en privat bild med vänner: tryck på **Dela** under den. Alla som får länken kan spela den. Där du lägger ut länken visas bilden.
 * **Min sida** i menyn har **Mina bilder**, där du ändrar eller tar bort en bild du har gjort.
 
 ## Omgångar
 
 * Ett spel är en omgång. **Fortsätt** fortsätter på din egen; **Titta** visar en annan spelares omgång, som du inte kan ändra.
 * **Mina omgångar**, under **Min sida**, har omgångarna du har spelat. Tryck på ditt namn i menyn för att se ditt konto eller välja ett annat.
+* Du kan spela utan konto. Omgångarna sparas då bara för den enheten, högst 5 pågående åt gången, och tas bort efter 90 dagar utan användning. Skapa ett eget konto för att behålla dem.
 
 ## Hjälp
 

@@ -2,7 +2,8 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { readPreference, writePreference } from '../../app/core/preferences';
 import { JigsawUserService } from '../../app/jigsaw/jigsaw-user.service';
 import { keptWithAccount } from '../../app/jigsaw/kept-with-account';
-import { DEFAULT_MENU_PLACE, MenuPlace } from '../../app/models/shared/menu-place';
+import { DEFAULT_PREFERENCES } from '../../app/models/shared/default-preferences';
+import { MenuPlace } from '../../app/models/shared/menu-place';
 import { SIDES, Side } from './menu-drag';
 
 /** Where the menu was put: its top left corner, in pixels of the window, or the edge it is stuck to (the corner then says nothing). */
@@ -26,7 +27,7 @@ const spotOf = (place: MenuPlace): Spot => (place === 'floating' ? { x: window.i
 export class MenuSpot {
   private readonly users = inject(JigsawUserService);
 
-  readonly spot = signal<Spot>(readPreference<Spot>(SPOT_KEY, spotOf(DEFAULT_MENU_PLACE), isSpot), { equal: sameSpot });
+  readonly spot = signal<Spot>(readPreference<Spot>(SPOT_KEY, spotOf(DEFAULT_PREFERENCES.menuPlace), isSpot), { equal: sameSpot });
   readonly place = computed<MenuPlace>(() => this.spot().side ?? 'floating');
   private readonly keepWithAccount = keptWithAccount(this.users, (account) => account.menuPlace, (place) => this.show(place), () => void this.users.keep({ menuPlace: this.place() }));
 
