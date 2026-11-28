@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -30,6 +30,21 @@ export class JigsawImageService {
       return true;
     } catch {
       return false;
+    }
+  }
+
+  /** sends the original, the whole picture it is cut from (`originalPicture`) */
+  uploadOriginal(id: string, file: Blob): Promise<unknown> {
+    return firstValueFrom(this.http.put(`${this.base(id)}/original`, file, { headers: { 'Content-Type': file.type || 'application/octet-stream' } }));
+  }
+
+  /** the original (its owner's and an admin's to read); null when there is none, as for a picture from before originals were kept. Any other failure is thrown: nothing is then written over. */
+  async original(id: string): Promise<Blob | null> {
+    try {
+      return await firstValueFrom(this.http.get(`${this.base(id)}/original`, { responseType: 'blob' }));
+    } catch (err) {
+      if (err instanceof HttpErrorResponse && err.status === 404) return null;
+      throw err;
     }
   }
 

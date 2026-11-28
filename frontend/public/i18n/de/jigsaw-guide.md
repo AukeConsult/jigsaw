@@ -11,7 +11,7 @@ Punkte kommen später.
 
 ## Mach dein eigenes
 
-* Tippe im Menü auf **Meins** und dann auf **Bild hinzufügen**, gib einen Namen ein, wähle ein Bild (oder nimm ein Foto auf) und tippe auf **Speichern**. Der Name und eine Beschreibung, wenn du eine schreibst, werden beim Speichern in die anderen Sprachen übersetzt. Schreibe in der Sprache, die das Formular nennt.
+* Tippe im Menü auf **Meins** und dann auf **Bild hinzufügen**, gib einen Namen ein, wähle ein Bild und tippe auf **Speichern**. Der Name und eine Beschreibung, wenn du eine schreibst, werden beim Speichern in die anderen Sprachen übersetzt. Schreibe in der Sprache, die das Formular nennt.
 * Ein Bild, das du hinzufügst, ist **Privat**: nur du siehst es.
 * Damit Bilder **Öffentlich** sind und alle sie spielen können, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum.
 * Du kannst ein privates Bild auch mit Freunden teilen: Tippe darunter auf **Teilen**. Jeder, der den Link bekommt, kann es spielen. Dort, wo du den Link veröffentlichst, wird das Bild gezeigt.

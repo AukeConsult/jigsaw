@@ -4,7 +4,7 @@ import { PlacedObject } from '../models/shared/placed';
 import { JIGSAW_MAX_PICTURE_NAME, JIGSAW_MAX_NAME, JIGSAW_MAX_SIDE, JIGSAW_MIN_SIDE, JigsawInput, JigsawSettings, JigsawSpec } from '../models/shared/jigsaw-settings';
 import { JigsawKind, JigsawKinds } from '../models/shared/jigsaw-kind';
 import { JigsawUserSpec } from '../models/shared/jigsaw-user';
-import { MAX_PICTURE_BYTES, fitPicture } from './fit-picture';
+import { MAX_PICTURE_BYTES, fitPicture, originalPicture } from './fit-picture';
 import { JigsawImageService } from './jigsaw-image.service';
 import { JigsawPiecesService } from './jigsaw-pieces.service';
 import { JigsawService } from './jigsaw.service';
@@ -80,7 +80,7 @@ export class JigsawMaker {
       storeWidth: cutting.storeWidth,
     };
     step('uploading');
-    return this.createWithPicture(input, picture, async (made) => {
+    return this.createWithPicture(input, picture, file, async (made) => {
       step('keeping');
       await this.keepPieces(made.id, cutting);
     });
@@ -88,12 +88,13 @@ export class JigsawMaker {
 
   /**
    * Saves a new jigsaw with its picture, and then does what else it needs (`then`: its pieces). When a step fails the jigsaw is taken away again, so nothing half made is left, and the error is thrown. What every
-   * way of making one shares: many at once (here) and the form of a picture.
+   * way of making one shares: many at once (here) and the form of a picture. **The original is kept** (`source`: the file the picture was cut from).
    */
-  async createWithPicture(input: JigsawInput, picture: Blob, then?: (made: JigsawSpec) => Promise<void>): Promise<JigsawSpec> {
+  async createWithPicture(input: JigsawInput, picture: Blob, source: Blob, then?: (made: JigsawSpec) => Promise<void>): Promise<JigsawSpec> {
     const made = await this.jigsaws.create(input);
     try {
       await this.images.upload(made.id, picture);
+      await this.images.uploadOriginal(made.id, await originalPicture(source));
       await then?.(made);
     } catch (err) {
       await this.jigsaws.remove(made.id).catch(() => undefined);
@@ -136,6 +137,6 @@ export class JigsawMaker {
       backColor: JigsawSettings.DEFAULT_BACK_COLOR,
     };
     step('uploading');
-    return this.createWithPicture(input, picture);
+    return this.createWithPicture(input, picture, file);
   }
 }

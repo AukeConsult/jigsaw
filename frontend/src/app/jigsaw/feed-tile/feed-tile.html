@@ -32,9 +32,15 @@
       <div class="d-flex flex-wrap align-items-center gap-2 mt-auto">
         <span class="badge" [class.text-bg-success]="k.isFree" [class.text-bg-warning]="!k.isFree">{{ k.isFree ? (t('play.feed.free') || 'Free') : price() }}</span>
         <span class="tiny text-body-secondary"><i class="bi bi-images" aria-hidden="true"></i> {{ k.data.pictureCount ?? 0 }}</span>
-        @if (had()) {
-          <span class="badge text-bg-primary text-wrap ms-auto"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('play.feed.yours') || 'In my pictures' }}</span>
-        }
+        <!-- to the right: that the account has it, and the alias of the account it is from, stamped as on a picture -->
+        <span class="d-flex align-items-center gap-2 ms-auto min-w-0">
+          @if (had()) {
+            <span class="badge text-bg-primary text-wrap"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('play.feed.yours') || 'In my pictures' }}</span>
+          }
+          @if (alias(); as from) {
+            <span class="stamp badge picture-mark text-truncate"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ from }}</span>
+          }
+        </span>
       </div>
     } @else if (info(); as i) {
       <!-- information: words to read; a small icon in the upper left corner and the title beside it -->

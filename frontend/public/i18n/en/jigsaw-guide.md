@@ -11,7 +11,7 @@ Scores will come later.
 
 ## Make your own
 
-* Press **My stuff** in the menu and then **Add picture**, give it a name, choose a picture (or take a photo) and press **Save**. The name, and a description if you write one, are translated into the other languages when you save. Write them in the language the form says.
+* Press **My stuff** in the menu and then **Add picture**, give it a name, choose a picture and press **Save**. The name, and a description if you write one, are translated into the other languages when you save. Write them in the language the form says.
 * A picture you add is **Private**: only you see it.
 * To make pictures **Public**, so that everybody can play them, you must be approved as **Publisher**: send an e-mail to [karinauke2@gmail.com](mailto:karinauke2@gmail.com) and ask.
 * You can also share a private picture with friends: press **Share** under it. Anybody who gets the link can play it. Where you post the link, the picture is shown.

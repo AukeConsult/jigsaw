@@ -2,6 +2,15 @@
 
 Things that are decided but not done yet. Each chapter says what is there now and what is left.
 
+## Take a photo (switched off)
+
+Taking a photo to make a picture of is switched off for now: nothing in the app offers it. Choosing a picture file works as before.
+
+- **The switch**: `cameraWay` (`frontend/src/app/core/platform.ts`) returns `null`; its earlier lines are there as comments. The menu entry, the camera button of the picture form and the camera window all ask it.
+- **Kept for later**: `PhotoShot`, `app-camera-capture`, the entry `TAKE_PHOTO` of the menu and the texts in the nine languages.
+- **The native apps ask for no camera** (commented out, each with a TODO): `NSCameraUsageDescription` in `Info.plist`, the camera app query in `AndroidManifest.xml`, and the camera in `PermissionRequested` of `MainWindow.xaml.cs`. They reach people with a new build.
+- **The help** (`jigsaw-guide.md`) no longer says "or take a photo".
+
 ## Future account settings
 
 The settings of how a round looks are not chosen in a round any more: they will be in the account settings (the preferences, `/play/account/preferences`, `frontend/src/play/pages/account-prefs/`), where the person chooses them once, for every round.

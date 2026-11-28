@@ -25,6 +25,7 @@ Vous êtes seul responsable des images que vous ajoutez. Si une image viole le d
 Nous ne vendons jamais vos images nous-mêmes et nous ne les utilisons que pour faire fonctionner l’application. Si vous êtes éditeur et les proposez dans un lot, elles sont vendues à votre demande et en votre nom. Pour faire fonctionner l’application :
 
 - les images sont stockées chez notre hébergeur (Google Firebase),
+- en plus du cadrage, nous conservons l’image entière que vous avez ajoutée, pour que vous puissiez la recadrer ; vous seul et nos administrateurs pouvez la voir en entier, ce que l’appareil photo a inscrit dans le fichier (comme le lieu de prise de vue) n’est pas gardé, et elle est supprimée quand vous supprimez l’image,
 - une image ajoutée peut être envoyée à un service d’IA (OpenAI) qui propose un nom et des catégories, de même que son nom et sa description pour les traduire dans les autres langues de l’application,
 - une image que vous rendez publique, partagez ou placez dans un lot peut être vue et jouée par d’autres,
 - lorsque vous jouez sans compte, nous gardons vos parties sous un identifiant aléatoire enregistré sur votre appareil ; elles sont supprimées après 90 jours sans utilisation,

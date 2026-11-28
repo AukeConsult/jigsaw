@@ -36,6 +36,7 @@
   "filterAll": "Alle",
   "filterVisibility": "Toon",
   "recommended": "Aanbevolen",
+  "inPackage": "In een pakket",
   "recommend": "Aanbevelen",
   "unrecommend": "Uit Aanbevolen halen",
   "recommendedFull": "Je kunt {{ max }} aanbevolen afbeeldingen hebben: haal eerst bij één het merkje weg.",

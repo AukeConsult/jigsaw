@@ -25,6 +25,7 @@ Du ensam ansvarar för bilderna du lägger in. Om en bild kränker någons uppho
 Vi säljer aldrig dina bilder själva, och vi använder dem bara för att driva appen. Om du är utgivare och erbjuder dem i ett paket säljs de på din begäran och för din räkning. För att driva appen:
 
 - lagras bilderna hos vår driftsleverantör (Google Firebase),
+- sparar vi förutom utsnittet hela bilden du lade in, så att du kan beskära den på nytt; bara du och våra administratörer kan se hela bilden, det kameran skrev in i filen (som var den togs) sparas inte, och den tas bort när du tar bort bilden,
 - kan en bild du lägger in skickas till en AI-tjänst (OpenAI) som föreslår namn och kategorier, och namnet och beskrivningen för att översätta dem till appens andra språk,
 - kan en bild du gör offentlig, delar eller lägger i ett paket ses och spelas av andra,
 - när du spelar utan konto sparar vi dina omgångar under ett slumpmässigt id som finns på din enhet; de tas bort efter 90 dagar utan användning,

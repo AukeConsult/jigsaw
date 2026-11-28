@@ -148,12 +148,13 @@ export const pictureMenu: PlayMenu = () => [BRAND, { icon: 'bi-images', route: '
 /** The menu of the page where a round of a picture is started: only the way home (the brand) and Help; the page is the choice of the pieces and the difficulty. */
 export const roundMenu: PlayMenu = () => [BRAND, HELP];
 
-/** The user menu, shown under the route `/play/mine`: the brand, the pictures the user made, the rounds the user played, for a publisher or an admin Publish, the ways to a new picture, Help and, last, the account (for nobody the user pages need an account). */
+/** The user menu, shown under the route `/play/mine`: the brand, the pictures the user made, the user's packages, the rounds the user played, for a publisher or an admin Publish, the ways to a new picture, Help and, last, the account (for nobody the user pages need an account). */
 export const mineMenu: PlayMenu = (user, may) =>
   user
     ? [
         BRAND,
         { icon: 'bi-images', route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' },
+        { icon: 'bi-box-seam', route: '/play/mine/my-packages', key: 'play.myPackages', english: 'My packages' },
         { icon: 'bi-play-circle', route: '/play/mine/rounds', key: 'play.myRounds', english: 'My rounds' },
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),

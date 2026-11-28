@@ -94,10 +94,11 @@ export function jigsawSearchRouter(
     const parsed = JigsawSearch.parse(req.query as Record<string, unknown>);
     if ("error" in parsed) return bad(res, parsed.error);
     const only = req.query.visibility;
-    if (only !== undefined && only !== "" && only !== "everyone" && only !== "owner" && only !== "hidden" && only !== "recommended") return bad(res, "The visibility must be everyone, owner, hidden or recommended.");
+    const shownOnly = (["everyone", "owner", "hidden", "recommended", "package"] as const).find((choice) => choice === only);
+    if (only !== undefined && only !== "" && !shownOnly) return bad(res, "The visibility must be everyone, owner, hidden, recommended or package.");
     // (`movable`: only the pictures that can be chosen for a package, `PackageMoves`)
     const own = (await store.load([me], SEARCH_MAX_READ)).filter((j) => j.ownerUid === me && (!req.query.movable || PackageMoves.may(j, me)));
-    const answer = JigsawSearch.mine(own, parsed.query, only === "everyone" || only === "owner" || only === "hidden" || only === "recommended" ? only : undefined);
+    const answer = JigsawSearch.mine(own, parsed.query, shownOnly);
     // with the descriptions: this list shows them, and changes them where they are read (a list without them would offer to write one over the one there is)
     res.json({ ...answer, items: await Promise.all(answer.items.map((summary) => keyed(summary))) });
   });

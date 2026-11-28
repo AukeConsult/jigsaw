@@ -2,13 +2,14 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../core/language.service';
+import { AccountAliases } from '../account-aliases';
 import { JigsawImageService } from '../jigsaw-image.service';
 import { FeedAction, FeedItem, InfoItem, KeptItem, OfferItem, PackageItem } from '../../models/shared/feed-item';
 import { ArrivingPicture } from '../../core/arriving-picture';
 
 /**
- * A tile of the home page that is not a picture: information, an offer or a package, each in its own form but in the same frame as a card, so the grid stays in line. It is shared by the list of the home page, My pictures
- * and the page of all the packages. The words are in the language that is chosen (`titleFor`, `textFor` and `labelFor`: the master's where a language has none). A press does what the tile's `action()` says (a page of the site, another site, or nothing); a tile with nothing to do is not pressed.
+ * A tile of the home page that is not a picture: information, an offer or a package, each in its own form but in the same frame as a card, so the grid stays in line. It is shared by the list of the home page, My packages
+ * and the page of all the packages. The words are in the language that is chosen (`titleFor`, `textFor` and `labelFor`: the master's where a language has none). **A package has the alias of the account it is from stamped on it.** A press does what the tile's `action()` says (a page of the site, another site, or nothing); a tile with nothing to do is not pressed.
  */
 @Component({
   selector: 'app-feed-tile',
@@ -23,6 +24,7 @@ export class FeedTile {
   protected readonly language = inject(LanguageService).lang;
 
   private readonly images = inject(JigsawImageService);
+  private readonly aliases = inject(AccountAliases);
 
   readonly item = input.required<FeedItem>();
   /** a package the account has got: the tile says so */
@@ -32,6 +34,8 @@ export class FeedTile {
   protected readonly offer = computed(() => (this.item() instanceof OfferItem ? (this.item() as OfferItem) : null));
   protected readonly pack = computed(() => (this.item() instanceof PackageItem ? (this.item() as PackageItem) : null));
   protected readonly action = computed<FeedAction>(() => this.item().action());
+  /** the alias of the account a package is from, or '' */
+  protected readonly alias = computed(() => this.aliases.of(this.pack()?.data.ownerUid));
   /** the tile is private: only its owner sees it, and a banner says so */
   protected readonly private = computed(() => {
     const item = this.item();

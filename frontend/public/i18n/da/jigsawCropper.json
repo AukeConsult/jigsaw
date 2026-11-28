@@ -1,5 +1,9 @@
 {
   "title": "Justér billedet",
+  "helpFree": "Træk i hjørnerne for at vælge, hvad der skal med, og træk indeni for at flytte. Originalbilledet bliver gemt.",
+  "rotateLeft": "Roter til venstre",
+  "rotateRight": "Roter til højre",
+  "straighten": "Ret op",
   "help": "Træk billedet inde i rammen for at finde udsnittet, og zoom med skyderen eller musehjulet. Rammen har samme form som billedfladen.",
   "unreadable": "Den fil kan ikke læses som et billede.",
   "frame": "Rammen",

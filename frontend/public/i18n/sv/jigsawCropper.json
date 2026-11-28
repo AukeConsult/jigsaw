@@ -1,5 +1,9 @@
 {
   "title": "Justera bilden",
+  "helpFree": "Dra i hörnen för att välja vad som ska med, och dra inuti för att flytta. Originalbilden sparas.",
+  "rotateLeft": "Rotera åt vänster",
+  "rotateRight": "Rotera åt höger",
+  "straighten": "Räta upp",
   "help": "Dra bilden inuti ramen för att hitta urklippet, och zooma med reglaget eller mushjulet. Ramen har samma form som bildytan.",
   "unreadable": "Den filen kan inte läsas som en bild.",
   "frame": "Ramen",

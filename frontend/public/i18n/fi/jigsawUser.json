@@ -36,6 +36,7 @@
   "filterAll": "Kaikki",
   "filterVisibility": "Näytä",
   "recommended": "Suositeltu",
+  "inPackage": "Paketissa",
   "recommend": "Suosittele",
   "unrecommend": "Poista suositelluista",
   "recommendedFull": "Sinulla voi olla {{ max }} suositeltua kuvaa: poista ensin yhden merkintä.",

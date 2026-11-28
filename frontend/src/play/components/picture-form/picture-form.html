@@ -32,7 +32,7 @@
     <app-jigsaw-header [jigsaw]="n.draft()" [showExample]="!n.isPicture() && !!n.preview()" [pictureSrc]="n.preview()"
                        [changeLabel]="n.canChangePicture() && n.preview() ? (t('jigsawNew.changePicture') || 'Change picture') : ''" [chooseLabel]="t('jigsawNew.pickPicture') || 'Choose a picture'" (choose)="pictureInput.click()"
                        [cameraLabel]="camera && n.canChangePicture() ? (t('jigsawNew.takePhoto') || 'Take a photo') : ''" (shoot)="camera === 'live' ? filming.set(true) : cameraInput.click()"
-                       [adjustLabel]="n.sizeKey() !== 'whole' && n.file() && n.canChangePicture() ? (t('jigsawNew.adjustCut') || 'Adjust the cut') : ''" (adjust)="n.cropping.set(true)">
+                       [adjustLabel]="n.preview() && n.canChangePicture() ? (t('jigsawNew.adjustCut') || 'Adjust the cut') : ''" (adjust)="n.startCrop()">
       <!-- a ready jigsaw: an example of it in place of the plain picture, the cut picture in pieces -->
       <div draft-picture>
         @if (n.preview(); as src) {
@@ -181,8 +181,8 @@
     </app-jigsaw-header>
     }
     <!-- the file fields themselves are never shown: the buttons in the empty picture at the top, and over the picture once there is one, open them -->
-    @if (n.cropping() && n.file(); as chosen) {
-      <app-picture-cropper [file]="chosen" [width]="n.width()" [height]="n.height()" (use)="n.adjustCut($event)" (cancel)="n.cropping.set(false)" />
+    @if (n.cropping() && n.cropFile(); as chosen) {
+      <app-picture-cropper [free]="n.isPicture()" [file]="chosen" [width]="n.width()" [height]="n.height()" (use)="n.adjustCut($event)" (cancel)="n.cropping.set(false)" />
     }
     <input #pictureInput id="play-new-picture" name="picture" type="file" class="d-none" [attr.aria-label]="t('jigsawNew.picture') || 'Picture'" accept="image/jpeg,image/png,image/webp" (change)="n.choose($event)">
     @if (filming()) {

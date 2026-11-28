@@ -42,7 +42,10 @@
   }
 
   <!-- many files at once: each is made into a picture of the package -->
-  <h2 class="form-section"><i class="bi bi-upload" aria-hidden="true"></i>{{ t('play.feed.addPictures') || 'Add pictures' }}</h2>
+  <!-- (the tab says Add pictures: a heading only sets the ways to add apart from the pictures that are there) -->
+  @if (pictures()?.length) {
+    <h2 class="form-section"><i class="bi bi-upload" aria-hidden="true"></i>{{ t('play.feed.addPictures') || 'Add pictures' }}</h2>
+  }
   <!-- the two ways to add, side by side: upload new ones, or choose among pictures that are uploaded already -->
   <app-jigsaw-batch [packageId]="id" (madeOne)="reload()">
     <button beside type="button" class="btn btn-outline-primary btn-lg flex-fill" [attr.aria-expanded]="choose.open()" (click)="choose.openOrClose()"><i class="bi bi-check2-square me-2" aria-hidden="true"></i>{{ t('play.feed.chooseMine') || 'Choose from your pictures' }}</button>

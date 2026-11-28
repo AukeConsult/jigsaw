@@ -1,5 +1,9 @@
 {
   "title": "Juster bildet",
+  "helpFree": "Dra i hjørnene for å velge hva som skal med, og dra inni for å flytte. Originalbildet blir tatt vare på.",
+  "rotateLeft": "Roter mot venstre",
+  "rotateRight": "Roter mot høyre",
+  "straighten": "Rett opp",
   "help": "Dra bildet inni rammen for å finne utsnittet, og zoom med glidebryteren eller musehjulet. Rammen har samme form som bildeflaten.",
   "unreadable": "Den filen kan ikke leses som et bilde.",
   "frame": "Rammen",

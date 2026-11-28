@@ -25,6 +25,7 @@ You alone are responsible for the pictures you add. If a picture violates someon
 We never sell your pictures ourselves, and we use them only to run the app. If you are a publisher and offer them in a package, they are sold at your request and on your behalf. To run the app:
 
 - pictures are stored with our hosting provider (Google Firebase),
+- besides the part you cut out, we keep the whole picture you added, so you can cut it again; only you and our administrators can see the whole picture, what the camera wrote into the file (such as where it was taken) is not kept, and it is removed when you delete the picture,
 - a picture you add may be sent to an AI service (OpenAI) to suggest a name and categories, and its name and description to translate them into the other languages of the app,
 - a picture you make public, share or put in a package can be seen and played by others,
 - when you play without an account, we keep your rounds under a random id that is stored on your device; they are removed after 90 days without use,

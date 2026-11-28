@@ -8,6 +8,8 @@ export class PackageInEdit {
   readonly item = signal<PackageItem | null>(null);
   /** how many pictures are in it (null: not read) */
   readonly pictureCount = signal<number | null>(null);
+  /** the form is being saved on the way to the pictures: the tab says so */
+  readonly moving = signal(false);
   /** the person comes straight from saving a new package: the pictures say it, once */
   arrived = false;
 

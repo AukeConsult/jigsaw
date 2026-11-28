@@ -1433,6 +1433,11 @@ play-jigsaw .jigsaw-play {
   }
 }
 
+// the name of the package on a card of one's own pictures, lower left: it leaves room for the mark of who sees it, lower right
+.package-mark {
+  max-width: calc(100% - 3rem);
+}
+
 // what is written on a picture itself, as a small label (a `.badge`) on the see-through shade of `.btn-overlay`: the stamp (who it is from, in the stamp's type) and the tiny mark of who sees a picture of the user's own
 .picture-corner > .stamp,
 .picture-mark {
@@ -3223,6 +3228,47 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 .crop-image {
   max-width: none;
   pointer-events: none;
+}
+
+// a cut of free shape: what is kept is a box with a bright edge, the rest of the picture is dimmed, and its corners are big enough for a finger
+.crop-free {
+  touch-action: none;
+  user-select: none;
+  clip-path: inset(-0.875rem); // the dimming stays round the picture; a handle on its edge is still whole
+  margin-block: 0.875rem;
+}
+
+.crop-box {
+  border: 2px solid var(--bs-white);
+  box-shadow: 0 0 0 100vmax rgba(var(--bs-black-rgb), 0.55);
+  cursor: move;
+}
+
+.crop-handle {
+  position: absolute;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background-color: var(--bs-white);
+  border: 2px solid var(--app-primary);
+
+  &[data-corner^='n'] {
+    top: -0.875rem;
+  }
+
+  &[data-corner^='s'] {
+    bottom: -0.875rem;
+  }
+
+  &[data-corner$='w'] {
+    left: -0.875rem;
+    cursor: nwse-resize;
+  }
+
+  &[data-corner$='e'] {
+    right: -0.875rem;
+    cursor: nesw-resize;
+  }
 }
 
 // ---- a piece of a jigsaw, and the shapes of the objects ----------------------------------------------------------------------------------------

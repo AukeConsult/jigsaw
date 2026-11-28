@@ -469,7 +469,7 @@ describe("the jigsaws of one user, a page at a time", () => {
     const first = JigsawSearch.mine(mine, q());
     expect(ids(first.items)).toEqual(["d", "c"]);
     expect([first.total, first.hasMore]).toEqual([4, true]);
-    expect(first.counts).toEqual({ all: 4, everyone: 2, owner: 1, hidden: 1, recommended: 0 }); // the hidden and the private ones are in it: they are the user's own
+    expect(first.counts).toEqual({ all: 4, everyone: 2, owner: 1, hidden: 1, recommended: 0, package: 0 }); // the hidden and the private ones are in it: they are the user's own
     expect(ids(JigsawSearch.mine(mine, q({ page: 2 })).items)).toEqual(["b", "a"]);
     expect(JigsawSearch.mine(mine, q({ page: 2 })).hasMore).toBe(false);
   });
@@ -477,7 +477,7 @@ describe("the jigsaws of one user, a page at a time", () => {
   it("looks for words, and the counts follow the words but not the choice of who sees them", () => {
     const found = JigsawSearch.mine(mine, q({ text: "harbour", limit: 10 }));
     expect(ids(found.items)).toEqual(["c", "a"]);
-    expect(found.counts).toEqual({ all: 2, everyone: 1, owner: 0, hidden: 1, recommended: 0 });
+    expect(found.counts).toEqual({ all: 2, everyone: 1, owner: 0, hidden: 1, recommended: 0, package: 0 });
     const hiddenOnly = JigsawSearch.mine(mine, q({ text: "harbour", limit: 10 }), "hidden");
     expect(ids(hiddenOnly.items)).toEqual(["c"]);
     expect(hiddenOnly.counts).toEqual(found.counts); // so the buttons still say what the other choices would give
@@ -512,7 +512,7 @@ describe("the route of one user's jigsaws", () => {
     const res = await mineOf("", "u1");
     expect(res.status).toBe(200);
     expect(ids(res.body.items)).toEqual(["d", "b", "a"]);
-    expect(res.body.counts).toEqual({ all: 3, everyone: 1, owner: 1, hidden: 1, recommended: 0 });
+    expect(res.body.counts).toEqual({ all: 3, everyone: 1, owner: 1, hidden: 1, recommended: 0, package: 0 });
     expect(ids((await mineOf("", "u2")).body.items)).toEqual(["c"]);
     expect((await mineOf("")).status).toBe(401);
   });

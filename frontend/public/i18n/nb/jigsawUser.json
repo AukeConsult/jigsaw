@@ -36,6 +36,7 @@
   "filterAll": "Alle",
   "filterVisibility": "Vis",
   "recommended": "Anbefalt",
+  "inPackage": "I en pakke",
   "recommend": "Anbefal",
   "unrecommend": "Fjern fra Anbefalt",
   "recommendedFull": "Du kan ha {{ max }} anbefalte bilder: fjern merket på ett først.",

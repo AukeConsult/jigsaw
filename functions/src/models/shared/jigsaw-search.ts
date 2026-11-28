@@ -113,11 +113,11 @@ export interface MineAnswer {
   items: JigsawSummary[];
   total: number;
   hasMore: boolean;
-  counts: { all: number; everyone: number; owner: number; hidden: number; recommended: number };
+  counts: { all: number; everyone: number; owner: number; hidden: number; recommended: number; package: number };
 }
 
 /** what the list of the user's own pictures can be narrowed to: who sees them, or the recommended ones */
-export type MineShown = 'everyone' | 'owner' | 'hidden' | 'recommended';
+export type MineShown = 'everyone' | 'owner' | 'hidden' | 'recommended' | 'package';
 
 /** Who sees a jigsaw, as a filter asks for it: public (everybody) or private (only the owner and the players). A hidden jigsaw is neither: it is only found when no choice is made. */
 export const FILTER_VISIBILITIES = ['public', 'private'] as const;
@@ -301,9 +301,10 @@ export class JigsawSearch {
   static mine(items: readonly JigsawSummary[], query: Pick<JigsawQuery, 'text' | 'sort' | 'limit' | 'page'>, only?: MineShown): MineAnswer {
     const withWords = items.filter((j) => JigsawSearch.hasWords(j, query.text));
     const recommended = (j: JigsawSummary) => !!j.categories?.includes('recommended');
-    const counts = { all: withWords.length, everyone: 0, owner: 0, hidden: 0, recommended: withWords.filter(recommended).length };
+    const inPackage = (j: JigsawSummary) => !!j.packageId;
+    const counts = { all: withWords.length, everyone: 0, owner: 0, hidden: 0, recommended: withWords.filter(recommended).length, package: withWords.filter(inPackage).length };
     for (const j of withWords) counts[j.visibility ?? 'everyone']++;
-    const shown = only === 'recommended' ? withWords.filter(recommended) : only ? withWords.filter((j) => (j.visibility ?? 'everyone') === only) : withWords;
+    const shown = only === 'recommended' ? withWords.filter(recommended) : only === 'package' ? withWords.filter(inPackage) : only ? withWords.filter((j) => (j.visibility ?? 'everyone') === only) : withWords;
     const page = JigsawSearch.page(shown, query as JigsawQuery);
     return { ...page, counts };
   }

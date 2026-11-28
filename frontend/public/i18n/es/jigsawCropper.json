@@ -1,5 +1,9 @@
 {
   "title": "Ajusta la imagen",
+  "helpFree": "Arrastra las esquinas para elegir qué se queda y arrastra dentro para moverlo. La imagen original se conserva.",
+  "rotateLeft": "Girar a la izquierda",
+  "rotateRight": "Girar a la derecha",
+  "straighten": "Enderezar",
   "help": "Arrastra la imagen dentro del marco para encontrar el recorte y haz zoom con el control deslizante o la rueda del ratón. El marco tiene la forma del área de la imagen.",
   "unreadable": "Ese archivo no se puede leer como imagen.",
   "frame": "El marco",

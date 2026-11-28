@@ -11,7 +11,7 @@ Poäng kommer senare.
 
 ## Gör ditt eget
 
-* Tryck på **Min sida** i menyn och sedan på **Lägg till bild**, ge det ett namn, välj en bild (eller ta ett foto) och tryck på **Spara**. Namnet, och en beskrivning om du skriver en, översätts till de andra språken när du sparar. Skriv på det språk formuläret anger.
+* Tryck på **Min sida** i menyn och sedan på **Lägg till bild**, ge det ett namn, välj en bild och tryck på **Spara**. Namnet, och en beskrivning om du skriver en, översätts till de andra språken när du sparar. Skriv på det språk formuläret anger.
 * En bild du lägger till är **Privat**: bara du ser den.
 * För att göra bilder **Offentlig**, så att alla kan spela dem, måste du godkännas som **Utgivare**: skicka ett e-postmeddelande till [karinauke2@gmail.com](mailto:karinauke2@gmail.com) och be om det.
 * Du kan också dela en privat bild med vänner: tryck på **Dela** under den. Alla som får länken kan spela den. Där du lägger ut länken visas bilden.

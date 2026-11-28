@@ -2,7 +2,7 @@ import { createHash } from "crypto";
 import { DocumentReference, getFirestore } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
 import express from "express";
-import { JIGSAW } from "../models";
+import { JIGSAW, MAX_ORIGINAL_BYTES } from "../models";
 import { apiRouter, bad } from "../common/http";
 
 // The file of a jigsaw: its background picture. It is kept in Firebase Storage under `jigsaw/<id of the
@@ -45,9 +45,9 @@ export function pictureType(b: Buffer): string | null {
 /** The tag of a file: it changes when the bytes do. */
 export const etagOf = (data: Buffer) => createHash("md5").update(data).digest("hex");
 
-/** The bucket of the project: a picture is the file `<root>/<id>/picture` (the background pictures of the jigsaws under `jigsaw/`, the pictures of the accounts under `jigsaw/accounts/`). */
-export function storageImageStore(root: string = JIGSAW_ROOT): ImageStore {
-  const file = (id: string) => getStorage().bucket().file(`${root}/${id}/picture`);
+/** The bucket of the project: a picture is the file `<root>/<id>/<name>` (the background pictures of the jigsaws under `jigsaw/`, with the picture they were cut from as `original` beside them; the pictures of the accounts under `jigsaw/accounts/`). */
+export function storageImageStore(root: string = JIGSAW_ROOT, name: "picture" | "original" = "picture"): ImageStore {
+  const file = (id: string) => getStorage().bucket().file(`${root}/${id}/${name}`);
   return {
     async put(id, data, mime) {
       await file(id).save(data, { contentType: mime, resumable: false, metadata: { cacheControl: "private, no-cache" } });
@@ -86,11 +86,11 @@ export const documentExists = async (ref: DocumentReference): Promise<boolean> =
 
 /**
  * PUT /jigsaw-image/:id: the picture of a jigsaw (the request body is the file, replacing one that is there; 404 when there is no such jigsaw).
- * GET (and HEAD): the file, or 404. (The picture goes when its jigsaw is deleted.)
+ * GET (and HEAD): the file, or 404. **`/jigsaw-image/:id/original`** is the same for the whole picture it was cut from, so the cut can be made anew: **only its owner (or an admin) reads it** (the app asks that before
+ * these routes), since it shows what was cut away. (Both go when the jigsaw is deleted.)
  */
-export function jigsawImageRouter(images: ImageStore, exists: (id: string) => Promise<boolean>): express.Router {
+export function jigsawImageRouter(images: ImageStore, originals: ImageStore, exists: (id: string) => Promise<boolean>): express.Router {
   const router = apiRouter();
-  const body = express.raw({ type: () => true, limit: MAX_PICTURE_BYTES });
 
   router.use("/:id", (req, res, next) => {
     if (!isPictureId(req.params.id)) {
@@ -100,7 +100,7 @@ export function jigsawImageRouter(images: ImageStore, exists: (id: string) => Pr
     next();
   });
 
-  router.put("/:id", body, async (req, res) => {
+  const keep = (store: ImageStore): express.RequestHandler => async (req, res) => {
     const bytes = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
     if (!bytes.length) {
       bad(res, "Send the picture as the request body.");
@@ -115,18 +115,22 @@ export function jigsawImageRouter(images: ImageStore, exists: (id: string) => Pr
       bad(res, "No such jigsaw.", 404);
       return;
     }
-    await images.put(req.params.id, bytes, mime);
+    await store.put(req.params.id, bytes, mime);
     res.json({ mime, bytes: bytes.length, etag: etagOf(bytes) });
-  });
-
-  router.get("/:id", async (req, res) => {
-    const picture = await images.get(req.params.id);
+  };
+  const give = (store: ImageStore): express.RequestHandler => async (req, res) => {
+    const picture = await store.get(req.params.id);
     if (!picture) {
       bad(res, "No picture.", 404);
       return;
     }
     sendPicture(req, res, picture);
-  });
+  };
+
+  router.put("/:id", express.raw({ type: () => true, limit: MAX_PICTURE_BYTES }), keep(images));
+  router.put("/:id/original", express.raw({ type: () => true, limit: MAX_ORIGINAL_BYTES }), keep(originals));
+  router.get("/:id", give(images));
+  router.get("/:id/original", give(originals));
 
   return router;
 }

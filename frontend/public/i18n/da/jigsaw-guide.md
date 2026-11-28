@@ -11,7 +11,7 @@ Point kommer senere.
 
 ## Lav dit eget
 
-* Tryk på **Min side** i menuen og derefter på **Tilføj billede**, giv det et navn, vælg et billede (eller tag et foto) og tryk på **Gem**. Navnet, og en beskrivelse hvis du skriver en, oversættes til de andre sprog, når du gemmer. Skriv på det sprog, formularen angiver.
+* Tryk på **Min side** i menuen og derefter på **Tilføj billede**, giv det et navn, vælg et billede og tryk på **Gem**. Navnet, og en beskrivelse hvis du skriver en, oversættes til de andre sprog, når du gemmer. Skriv på det sprog, formularen angiver.
 * Et billede, du tilføjer, er **Privat**: kun du ser det.
 * For at gøre billeder **Offentlig**, så alle kan spille dem, skal du godkendes som **Udgiver**: send en e-mail til [karinauke2@gmail.com](mailto:karinauke2@gmail.com) og bed om det.
 * Du kan også dele et privat billede med venner: tryk på **Del** under det. Alle, der får linket, kan spille det. Der, hvor du slår linket op, vises billedet.

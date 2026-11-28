@@ -36,6 +36,7 @@
   "filterAll": "Alle",
   "filterVisibility": "Zeige",
   "recommended": "Empfohlen",
+  "inPackage": "In einem Paket",
   "recommend": "Empfehlen",
   "unrecommend": "Aus Empfohlen entfernen",
   "recommendedFull": "Du kannst {{ max }} empfohlene Bilder haben: entferne zuerst bei einem die Markierung.",

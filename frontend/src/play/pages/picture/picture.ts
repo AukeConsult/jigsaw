@@ -4,6 +4,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../../app/core/i18n';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
+import { PackageMark } from '../../../app/jigsaw/package-mark/package-mark';
 import { PictureForm } from '../../components/picture-form/picture-form';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { SharePicture } from '../../components/share-picture/share-picture';
@@ -11,13 +12,13 @@ import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 
 /**
  * The page of the route `/play/mine/picture/:id`, where a picture in the list of the user's pictures leads: **a picture that is there**. It frames the form of a picture (`play-picture-form`, the same form as Add picture) and
- * the rounds that have been played of the picture (`play-picture-rounds`). **The user's own picture is open for changes at once** (there is no Edit to press first), and **every change saves itself**, with Close in the form. On top of it: to the left **Start playing** (to the page before the puzzle) and to the right a red Delete
+ * the rounds that have been played of the picture (`play-picture-rounds`). **The user's own picture is open for changes at once** (there is no Edit to press first), and **every change saves itself**, with Close in the form. **A picture that is in a package says so on top**, with the package as a button that opens it. On top of it: to the left **Start playing** (to the page before the puzzle) and to the right a red Delete
  * (asked first: the picture and all its rounds go). Only its owner changes a picture (an admin too; anybody else only looks), and not its picture, size or cut once rounds have been played of it: the form knows. The menu of the helper
  * (`pictureMenu`) has the way back. Close goes back to where the picture was opened from.
  */
 @Component({
   selector: 'play-picture',
-  imports: [TranslocoDirective, RouterLink, PictureForm, PictureRounds, SharePicture],
+  imports: [TranslocoDirective, RouterLink, PictureForm, PictureRounds, SharePicture, PackageMark],
   providers: [provideTranslocoScope('jigsawUser', 'play')],
   host: { class: 'd-block' },
   templateUrl: './picture.html',

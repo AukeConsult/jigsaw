@@ -96,8 +96,10 @@ public partial class MainWindow : Window
             e.Cancel = true;
             OpenOutside(e.Uri);
         };
-        // the one thing the app may ask for is the camera, for Take a photo, and only its own pages: the person is then asked (Default). Everything else (microphone, location, notifications ...) is refused
-        web.PermissionRequested += (_, e) => e.State = e.PermissionKind == CoreWebView2PermissionKind.Camera && IsApp(e.Uri) ? CoreWebView2PermissionState.Default : CoreWebView2PermissionState.Deny;
+        // everything the app may ask for (camera, microphone, location, notifications ...) is refused
+        // TODO: Take a photo is switched off (TODO.md). With it back, the app's own pages may ask for the camera, and the person is then asked:
+        // web.PermissionRequested += (_, e) => e.State = e.PermissionKind == CoreWebView2PermissionKind.Camera && IsApp(e.Uri) ? CoreWebView2PermissionState.Default : CoreWebView2PermissionState.Deny;
+        web.PermissionRequested += (_, e) => e.State = CoreWebView2PermissionState.Deny;
         web.Navigate(AppUrl);
     }
 }

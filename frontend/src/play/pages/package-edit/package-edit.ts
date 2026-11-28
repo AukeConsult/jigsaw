@@ -8,8 +8,8 @@ import { PackageInEdit } from './package-in-edit';
 
 /**
  * **The page of a package** a publisher or an admin writes (`/play/mine/packages/new` and `/play/mine/packages/:id`), the one page for all of it: the way back to the list, the name and price of the package, and **two
- * tabs, 1 About the package and 2 Pictures** (with how many), the open one filled in; **what is under them is the open tab's own component** (a sub route: the form, `PlayPackageAbout`, at the package's address, and
- * the pictures, `PlayPackagePictures`, at `…/pictures`), so the top stays where it is when one changes tab. A new package has no pictures yet: its second tab waits until it is saved.
+ * tabs, 1 About the package and 2 Add pictures** (with how many there are), the open one filled in; **what is under them is the open tab's own component** (a sub route: the form, `PlayPackageAbout`, at the package's address, and
+ * the pictures, `PlayPackagePictures`, at `…/pictures`), so the top stays where it is when one changes tab. **The second tab is open also for a new package**: what is typed is saved on the way, so the pictures can come first.
  */
 @Component({
   selector: 'play-package-edit',

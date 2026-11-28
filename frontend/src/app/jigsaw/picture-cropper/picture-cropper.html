@@ -1,34 +1,71 @@
-<!-- a window on top of the page: the picture behind a frame of the shape of the picture area, to be dragged to find the cut -->
+<!-- a window on top of the page: the picture, turned as chosen, with the cut over it -->
 <div class="crop-backdrop" *transloco="let t"
      role="dialog" aria-modal="true" [attr.aria-label]="t('jigsawCropper.title') || 'Adjust the picture'">
   <div class="crop-dialog card shadow p-3">
     <h2 class="subsection-title mb-1">{{ t('jigsawCropper.title') || 'Adjust the picture' }}</h2>
-    <p class="small text-body-secondary mb-2">{{ t('jigsawCropper.help') || 'Drag the picture inside the frame to find the cut, and zoom with the slider or the mouse wheel. The frame has the shape of the picture area.' }}</p>
+    <p class="small text-body-secondary mb-2">
+      @if (free()) {
+        {{ t('jigsawCropper.helpFree') || 'Drag the corners to choose what to keep, and drag inside to move it. The original picture is kept.' }}
+      } @else {
+        {{ t('jigsawCropper.help') || 'Drag the picture inside the frame to find the cut, and zoom with the slider or the mouse wheel. The frame has the shape of the picture area.' }}
+      }
+    </p>
 
     @if (failed()) {
       <div class="alert alert-danger py-1 px-2 small mb-2" role="alert">{{ t('jigsawCropper.unreadable') || 'That file cannot be read as a picture.' }}</div>
-    } @else {
-      @let c = crop();
-      <div class="crop-frame position-relative overflow-hidden border mx-auto bg-dark" [attr.aria-label]="t('jigsawCropper.frame') || 'The frame'"
-           [style.width.px]="frame().w" [style.height.px]="frame().h"
-           (pointerdown)="startDrag($event)" (pointermove)="drag($event)" (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)" (wheel)="wheel($event)">
-        @if (c && url(); as src) {
-          <img [src]="src" [attr.alt]="t('jigsawCropper.pictureAlt') || 'The picture to cut'" draggable="false" class="crop-image position-absolute"
-               [style.left.px]="c.x" [style.top.px]="c.y" [style.width.px]="c.imageW" [style.height.px]="c.imageH" >
-        } @else {
-          <div class="position-absolute top-50 start-50 translate-middle text-white small">{{ t('jigsawCropper.reading') || 'Reading the picture…' }}</div>
+    } @else if (view(); as v) {
+      @if (free()) {
+        @if (freeCrop(); as c) {
+          <!-- the whole picture, with what is kept lit and the rest dimmed -->
+          <div class="crop-free position-relative mx-auto" [attr.aria-label]="t('jigsawCropper.frame') || 'The frame'" [style.width.px]="v.w * shown()" [style.height.px]="v.h * shown()">
+            <img [src]="v.url" [attr.alt]="t('jigsawCropper.pictureAlt') || 'The picture to cut'" draggable="false" class="d-block w-100 h-100">
+            <div class="crop-box position-absolute" [style.left.px]="c.rect.x * shown()" [style.top.px]="c.rect.y * shown()" [style.width.px]="c.rect.w * shown()" [style.height.px]="c.rect.h * shown()"
+                 (pointerdown)="startDrag($event)" (pointermove)="drag($event)" (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)">
+              @for (corner of corners; track corner) {
+                <span class="crop-handle" [attr.data-corner]="corner" (pointerdown)="startDrag($event, corner)" (pointermove)="drag($event)" (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)"></span>
+              }
+            </div>
+          </div>
         }
-      </div>
-      <div class="d-flex align-items-center gap-2 mt-2">
-        <label class="form-label mb-0 text-nowrap" for="crop-zoom">{{ t('jigsawCropper.zoom') || 'Zoom' }}</label>
-        <input id="crop-zoom" type="range" class="form-range" min="1" [max]="maxZoom" step="0.01" [value]="c?.zoom ?? 1" [disabled]="!c"
-               (input)="zoomTo(+$any($event.target).value)">
+      } @else {
+        @let c = crop();
+        <div class="crop-frame position-relative overflow-hidden border mx-auto bg-dark" [attr.aria-label]="t('jigsawCropper.frame') || 'The frame'"
+             [style.width.px]="frame().w" [style.height.px]="frame().h"
+             (pointerdown)="startDrag($event)" (pointermove)="drag($event)" (pointerup)="endDrag($event)" (pointercancel)="endDrag($event)" (wheel)="wheel($event)">
+          @if (c) {
+            <img [src]="v.url" [attr.alt]="t('jigsawCropper.pictureAlt') || 'The picture to cut'" draggable="false" class="crop-image position-absolute"
+                 [style.left.px]="c.x" [style.top.px]="c.y" [style.width.px]="c.imageW" [style.height.px]="c.imageH">
+          }
+        </div>
+        <div class="d-flex align-items-center gap-2 mt-2">
+          <label class="form-label mb-0 text-nowrap" for="crop-zoom">{{ t('jigsawCropper.zoom') || 'Zoom' }}</label>
+          <input id="crop-zoom" type="range" class="form-range" min="1" [max]="maxZoom" step="0.01" [value]="c?.zoom ?? 1" [disabled]="!c"
+                 (input)="zoomTo(+$any($event.target).value)">
+        </div>
+      }
+    } @else {
+      <div class="small text-body-secondary text-center py-4" role="status">{{ t('jigsawCropper.reading') || 'Reading the picture…' }}</div>
+    }
+
+    @if (!failed()) {
+      <!-- turned a quarter at a time, and (a cut of free shape) straightened by degrees -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" [title]="t('jigsawCropper.rotateLeft') || 'Turn left'" [attr.aria-label]="t('jigsawCropper.rotateLeft') || 'Turn left'" (click)="turn(-1)"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> 90°</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" [title]="t('jigsawCropper.rotateRight') || 'Turn right'" [attr.aria-label]="t('jigsawCropper.rotateRight') || 'Turn right'" (click)="turn(1)"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> 90°</button>
+        @if (free()) {
+          <label class="form-label mb-0 text-nowrap ms-2" for="crop-straight">{{ t('jigsawCropper.straighten') || 'Straighten' }}</label>
+          <input id="crop-straight" type="range" class="form-range flex-grow-1 w-auto" min="-45" max="45" step="0.5" [value]="straight()" (input)="straight.set(+$any($event.target).value)">
+          <button type="button" class="link-action text-nowrap" [disabled]="!straight()" (click)="straight.set(0)">{{ straight() }}°</button>
+        }
       </div>
     }
 
     <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
       <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cancel.emit()">{{ t('jigsawCropper.cancel') || 'Cancel' }}</button>
-      <button type="button" class="btn btn-sm btn-primary" [disabled]="!crop()" (click)="confirm()">{{ t('jigsawCropper.use') || 'Use this cut' }}</button>
+      <button type="button" class="btn btn-sm btn-primary" [disabled]="!view() || working() || failed()" (click)="confirm()">
+        @if (working()) { <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span> }
+        {{ t('jigsawCropper.use') || 'Use this cut' }}
+      </button>
     </div>
   </div>
 </div>

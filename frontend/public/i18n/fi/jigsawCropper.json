@@ -1,5 +1,9 @@
 {
   "title": "Säädä kuvaa",
+  "helpFree": "Valitse säilytettävä alue vetämällä kulmista ja siirrä sitä vetämällä sisältä. Alkuperäinen kuva säilytetään.",
+  "rotateLeft": "Kierrä vasemmalle",
+  "rotateRight": "Kierrä oikealle",
+  "straighten": "Suorista",
   "help": "Vedä kuvaa kehyksen sisällä löytääksesi oikean rajauksen ja zoomaa liukusäätimellä tai hiiren rullalla. Kehyksellä on kuva-alueen muoto.",
   "unreadable": "Tiedostoa ei voi lukea kuvana.",
   "frame": "Kehys",

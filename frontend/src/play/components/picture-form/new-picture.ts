@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { LanguageService } from '../../../app/core/language.service';
-import { MAX_PICTURE_BYTES, fitPicture } from '../../../app/jigsaw/fit-picture';
+import { MAX_PICTURE_BYTES, fitPicture, originalPicture } from '../../../app/jigsaw/fit-picture';
+import { CropChoice } from '../../../app/jigsaw/picture-cropper/picture-cropper';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
 import { JigsawMaker } from '../../../app/jigsaw/jigsaw-maker';
 import { readPreference, writePreference } from '../../../app/core/preferences';
@@ -76,8 +77,12 @@ export class NewPicture {
   private readonly cut = signal<SourceRect | null>(null);
   /** the shape (width / height) the cut was found for */
   private readonly cutShape = signal(0);
-  /** the cropper is open: the person adjusts the part of the picture that is used (the same cropper for a picture and for a ready jigsaw); it opens only when they ask for it */
+  /** the cropper is open: the person adjusts the part of the picture that is used, and turns it; it opens only when they ask for it */
   readonly cropping = signal(false);
+  /** what the cropper cuts: the whole picture (the file chosen, or the original of a saved one) */
+  readonly cropFile = signal<File | null>(null);
+  /** the file that was chosen, whole and unturned: what is kept as the original */
+  private source: File | null = null;
   readonly sizePresets = SIZE_PRESETS;
   /** the size chosen in the list, the same for a picture and for a ready jigsaw: 'whole' (the picture as it is) or a standard size that it is cut to */
   readonly sizeKey = signal<string>('whole');
@@ -300,6 +305,8 @@ export class NewPicture {
     this.error.set('');
     this.replaced.set(true);
     this.cut.set(null); // the cut of another picture says nothing about this one
+    this.adjusted.set(false);
+    this.source = file;
     this.file.set(file);
     await this.fit(file);
   }
@@ -315,6 +322,7 @@ export class NewPicture {
   /** A size was chosen (the same for both kinds): the picture is fitted to the shape. */
   async chooseSize(key: string): Promise<void> {
     if (!this.canChangePicture() || !(await this.useSaved())) return;
+    this.adjusted.set(false); // a size that is chosen takes the place of a cut of the person's own
     this.sizeKey.set(key);
     this.choice.fitTo(this.asked());
     const file = this.file();
@@ -340,9 +348,7 @@ export class NewPicture {
     const saved = this.original;
     if (!saved || this.file()) return true;
     try {
-      const response = await fetch(this.images.url(saved, 1));
-      if (!response.ok) throw new Error();
-      const blob = await response.blob();
+      const blob = await this.savedBlob(saved);
       const bitmap = await createImageBitmap(blob);
       this.cut.set({ x: 0, y: 0, w: bitmap.width, h: bitmap.height });
       bitmap.close();
@@ -353,6 +359,22 @@ export class NewPicture {
       this.error.set(tr('play.picture.couldNotRead', 'Could not read the picture: try again.'));
       return false;
     }
+  }
+
+  /** the saved picture as it is */
+  private async savedBlob(saved: JigsawSpec): Promise<Blob> {
+    const response = await fetch(this.images.url(saved, 1));
+    if (!response.ok) throw new Error();
+    return response.blob();
+  }
+
+  /**
+   * **The original is there before the picture is written over**: a new file that was chosen is the original from now on; a new cut of the saved picture leaves the original as it is, and a picture from before
+   * originals were kept has itself kept as one first.
+   */
+  private async keepOriginal(id: string): Promise<void> {
+    if (this.replaced() && this.source) await this.images.uploadOriginal(id, await originalPicture(this.source));
+    else if (this.original && !(await this.images.original(id))) await this.images.uploadOriginal(id, await this.savedBlob(this.original));
   }
 
   /** "Delete all rounds" was pressed and waits for "Yes" */
@@ -408,6 +430,8 @@ export class NewPicture {
    * and the cut that covers it; a standard size gets the cut that covers its shape (`PictureCrop.covering`), and a cut the person had stays: as it is when the shape is the same, else round the same middle and zoomed in as much.
    */
   private async fit(file: File): Promise<void> {
+    // (a picture whose free cut the person made has the shape of that cut: it stays)
+    if (this.isPicture() && this.sizeKey() === 'whole' && this.adjusted() && this.cut()) return;
     try {
       const bitmap = await createImageBitmap(file);
       const { width, height } = bitmap;
@@ -431,9 +455,41 @@ export class NewPicture {
     }
   }
 
-  /** The person adjusted the cut in the cropper. */
-  async adjustCut(rect: SourceRect): Promise<void> {
+  /**
+   * The crop icon: the cropper opens on the whole picture. For a saved picture that is its original (a picture from before originals were kept has only itself), so what was cut away before can be taken in again.
+   * Only for the owner, and only while no round is played (`canChangePicture`).
+   */
+  async startCrop(): Promise<void> {
+    if (!this.canChangePicture()) return;
+    this.error.set('');
+    let from = this.source;
+    const saved = this.original;
+    if (saved && !this.replaced()) {
+      try {
+        const blob = (await this.images.original(saved.id)) ?? (await this.savedBlob(saved));
+        from = new File([blob], saved.pictureName ?? '', { type: blob.type });
+      } catch {
+        this.error.set(tr('play.picture.couldNotRead', 'Could not read the picture: try again.'));
+        return;
+      }
+    }
+    if (!from) return;
+    this.cropFile.set(from);
+    this.cropping.set(true);
+  }
+
+  /** The person cut the picture (and may have turned it). A picture takes the shape of its cut; a ready jigsaw keeps its shape. */
+  async adjustCut({ rect, picture }: CropChoice): Promise<void> {
+    const from = picture ?? this.cropFile();
+    if (!from) return;
+    this.cropping.set(false);
     this.adjusted.set(true);
+    this.file.set(from);
+    if (this.isPicture()) {
+      this.sizeKey.set('whole');
+      this.size.set(JigsawKinds.pictureSize(Math.round(rect.w), Math.round(rect.h)));
+      this.choice.fitTo(this.size());
+    }
     await this.useCut(rect);
   }
 
@@ -533,6 +589,7 @@ export class NewPicture {
       await this.jigsaws.update(id, new JigsawSettings(this.settings(this.name().trim(), cutting?.storeWidth)).stored());
       if (file && cut) {
         const picture = await fitPicture(file, this.width(), this.height(), MAX_PICTURE_BYTES, cut);
+        await this.keepOriginal(id);
         await this.images.upload(id, picture);
         if (cutting) await this.maker.keepPieces(id, cutting);
         if (this.replaced()) sent = (await this.fillByAi(id, cutting?.storeWidth)) ?? sent;
@@ -578,7 +635,7 @@ export class NewPicture {
     this.begin();
     try {
       const picture = await fitPicture(file, this.width(), this.height(), MAX_PICTURE_BYTES, cut);
-      const made = await this.maker.createWithPicture(this.settings(this.nameOrFile(), cutting?.storeWidth), picture, async (saved) => {
+      const made = await this.maker.createWithPicture(this.settings(this.nameOrFile(), cutting?.storeWidth), picture, this.source ?? file, async (saved) => {
         if (cutting) await this.maker.keepPieces(saved.id, cutting);
       });
       await this.fillByAi(made.id, cutting?.storeWidth);

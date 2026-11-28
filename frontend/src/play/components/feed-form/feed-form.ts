@@ -9,6 +9,7 @@ import { FEED_LABEL_MAX, FEED_TEXT_MAX, FEED_TITLE_MAX, FeedItemData, FeedItems,
 import { dayToMs, msToDay } from '../../pages/feed/feed-dates';
 import { CURRENCIES, FEED_PATHS } from '../../pages/feed/feed-kind';
 import { apiError } from '../../../app/core/api-error';
+import { tr } from '../../../app/core/i18n';
 import { isBoolean, preferenceSignal, readPreference, writePreference } from '../../../app/core/preferences';
 
 /** what was chosen for the last new tile (rule 12 of `CLAUDE.md`): the language it is written in and, for a package, free or not and the currency; what is typed belongs to that tile */
@@ -152,7 +153,11 @@ export class PlayFeedForm implements OnInit {
     this.categories.set(data.categories ?? []);
     this.slot.set(data.slot === undefined ? '' : String(data.slot));
     this.priority.set(data.priority === undefined ? '' : String(data.priority));
+    this.asSaved = JSON.stringify(this.body());
   }
+
+  /** what a save would send of the tile as it is kept: the form differs from it when something is changed */
+  private asSaved = '';
 
   private body(): FeedBody {
     const num = (v: string) => (v.trim() === '' || Number.isNaN(Number(v)) ? undefined : Math.trunc(Number(v)));
@@ -182,7 +187,34 @@ export class PlayFeedForm implements OnInit {
 
   /** Saves the tile (the AI makes the other languages), and shows how it went; a new tile then opens as the one that is changed, and a new package goes on to its pictures. */
   protected async save(): Promise<void> {
-    if (this.busy()) return;
+    const isNew = !this.id() || this.id() === 'new';
+    const answer = await this.send();
+    if (!answer || !isNew) return;
+    // a new package goes on to its second part, the pictures, unless there is something about the save to read here first
+    const onward = this.kind === 'package' && (answer.translation === 'done' || answer.translation === 'none');
+    void this.router.navigate(onward ? [this.path, answer.item.id, 'pictures'] : [this.path, answer.item.id], { replaceUrl: true, state: onward ? { newPackage: true } : { saved: answer.translation } });
+  }
+
+  /**
+   * **One goes on to the pictures of a package without pressing Save**: what is typed is saved on the way. A new package with no title yet gets a stand-in, which the person changes when they like. Gives the id of
+   * the tile, or null when it could not be saved (the form says why, and one stays here).
+   */
+  async keep(): Promise<string | null> {
+    const id = this.id();
+    const isNew = !id || id === 'new';
+    // ("not free" with no price is not seen in what would be sent, but it is not done: one stays and gives the price)
+    if (!isNew && (this.loading() || (!this.priceMissing() && JSON.stringify(this.body()) === this.asSaved))) return id;
+    if (isNew && !this.title().trim()) this.title.set(tr('play.feed.newPackage', 'New package'));
+    if (!this.title().trim() || this.priceMissing()) {
+      this.failed.set(true);
+      return null;
+    }
+    return (await this.send())?.item.id ?? null;
+  }
+
+  /** The tile is made or changed (the AI makes the other languages); null when that did not go through. */
+  private async send(): Promise<{ item: FeedItemData; translation: TranslationResult } | null> {
+    if (this.busy()) return null;
     this.busy.set(true);
     this.error.set('');
     this.failed.set(false);
@@ -193,16 +225,13 @@ export class PlayFeedForm implements OnInit {
       this.fill(answer.item);
       this.saved.set(answer.translation);
       this.kept.emit(answer.item);
-      if (!id || id === 'new') {
-        this.id.set(answer.item.id);
-        // a new package goes on to its second part, the pictures, unless there is something about the save to read here first
-        const onward = this.kind === 'package' && (answer.translation === 'done' || answer.translation === 'none');
-        void this.router.navigate(onward ? [this.path, answer.item.id, 'pictures'] : [this.path, answer.item.id], { replaceUrl: true, state: onward ? { newPackage: true } : { saved: answer.translation } });
-      }
+      if (!id || id === 'new') this.id.set(answer.item.id);
+      return answer;
     } catch (err) {
       this.error.set(apiError(err) ?? '');
       this.saved.set(null);
       this.failed.set(true);
+      return null;
     } finally {
       this.busy.set(false);
     }

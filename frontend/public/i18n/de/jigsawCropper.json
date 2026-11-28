@@ -1,5 +1,9 @@
 {
   "title": "Das Bild anpassen",
+  "helpFree": "Ziehe an den Ecken, um zu wählen, was bleibt, und ziehe innen, um zu verschieben. Das Originalbild wird aufbewahrt.",
+  "rotateLeft": "Nach links drehen",
+  "rotateRight": "Nach rechts drehen",
+  "straighten": "Begradigen",
   "help": "Zieh das Bild im Rahmen, um den richtigen Ausschnitt zu finden, und zoome mit dem Regler oder dem Mausrad. Der Rahmen hat die Form der Bildfläche.",
   "unreadable": "Diese Datei kann nicht als Bild gelesen werden.",
   "frame": "Der Rahmen",

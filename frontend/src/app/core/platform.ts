@@ -18,10 +18,12 @@ interface AppHost {
  * How a photo is taken on this device: `field`, a file field with `capture`, which opens the camera app of a phone or tablet (also in the Android and iPhone apps); `live`, the camera shown in a window of the
  * page (`app-camera-capture`: a computer, also in the Windows app, where such a field only opens the files); nothing when the browser can show no camera.
  */
-export function cameraWay(win: Window = window): 'field' | 'live' | null {
-  const platform = platformOf(win.navigator.userAgent, win.navigator.maxTouchPoints);
-  if (platform === 'android' || platform === 'ios') return 'field';
-  return typeof win.navigator.mediaDevices?.getUserMedia === 'function' ? 'live' : null;
+export function cameraWay(_win: Window = window): 'field' | 'live' | null {
+  // TODO: Take a photo is switched off (see TODO.md). To bring it back, give the lines below again in place of `return null`, and the camera permissions of the native apps.
+  // const platform = platformOf(_win.navigator.userAgent, _win.navigator.maxTouchPoints);
+  // if (platform === 'android' || platform === 'ios') return 'field';
+  // return typeof _win.navigator.mediaDevices?.getUserMedia === 'function' ? 'live' : null;
+  return null;
 }
 
 /** The web app runs inside one of the native apps (the Android or iPhone app, any Android web view, the Windows app): a web view of theirs, which does not do all that a browser does. */

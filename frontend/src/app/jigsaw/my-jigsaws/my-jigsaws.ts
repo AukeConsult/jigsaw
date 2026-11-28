@@ -20,6 +20,7 @@ import { JigsawUserService } from '../jigsaw-user.service';
 import { JigsawService } from '../jigsaw.service';
 import { JigsawWords } from '../jigsaw-words.service';
 import { snapLevelOfJigsaw } from '../snap-level';
+import { PackageMark } from '../package-mark/package-mark';
 import { ViewSwitch, cardInfoPreference, viewShapePreference } from '../view-switch/view-switch';
 import { ArrivingPicture } from '../../core/arriving-picture';
 
@@ -27,17 +28,17 @@ import { ArrivingPicture } from '../../core/arriving-picture';
 export const JIGSAW_SORTS = ['new', 'old', 'name'] as const;
 export type JigsawSort = (typeof JIGSAW_SORTS)[number];
 
-/** the choices of the short filter of the list of the user's jigsaws: all, by who sees them, or the recommended ones */
-export const VISIBILITY_FILTERS = ['all', 'everyone', 'owner', 'hidden', 'recommended'] as const;
+/** the choices of the short filter of the list of the user's jigsaws: all, by who sees them, the recommended ones, or the ones in a package */
+export const VISIBILITY_FILTERS = ['all', 'everyone', 'owner', 'hidden', 'recommended', 'package'] as const;
 export type VisibilityFilter = (typeof VISIBILITY_FILTERS)[number];
 
 /**
  * **The list of the jigsaws (pictures) the user made** (`/play/mine/pictures`): the words to find them by, the order, the filter (all, public, private, hidden, each with
- * how many), ticking some to change who sees them or delete them together, and a row or a card for each (the person chooses which), with who sees it chosen there, its name and description changed where they are read, Recommended and Delete, a page at a time. What is chosen is kept on the device. The picture of a row or a card opens the page of the picture (the same form as Add picture, to change it, with its rounds).
+ * how many), ticking some to change who sees them or delete them together, and a row or a card for each (the person chooses which), with who sees it chosen there, its name and description changed where they are read, Recommended and Delete, a page at a time. What is chosen is kept on the device. **A picture that is in a package is marked with the package's name** (on the picture of a card, in the words of a row), which is a way to the package. The picture of a row or a card opens the page of the picture (the same form as Add picture, to change it, with its rounds).
  */
 @Component({
   selector: 'app-my-jigsaws',
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark],
   providers: [provideTranslocoScope('jigsawUser'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   templateUrl: './my-jigsaws.html',
 })
@@ -54,7 +55,6 @@ export class MyJigsaws {
   private readonly images = inject(JigsawImageService);
   protected readonly texts = inject(JigsawWords);
   private readonly jigsaws = inject(JigsawService);
-
   /** something went wrong (said above the list) */
   protected readonly error = signal('');
   /** the jigsaws whose picture could not be read (an empty box is shown) */
@@ -124,7 +124,7 @@ export class MyJigsaws {
   /** the jigsaws the list shows now */
   readonly shownJigsaws = computed(() => this.mine() ?? []);
   /** how many jigsaws each choice of who sees them gives, with the words kept */
-  readonly visibilityCounts = signal<Record<VisibilityFilter, number>>({ all: 0, everyone: 0, owner: 0, hidden: 0, recommended: 0 });
+  readonly visibilityCounts = signal<Record<VisibilityFilter, number>>({ all: 0, everyone: 0, owner: 0, hidden: 0, recommended: 0, package: 0 });
   /** all the jigsaws of the list are ticked */
   readonly allSelected = computed(() => !!this.shownJigsaws().length && this.shownJigsaws().every((j) => this.selected().has(j.id)));
   /** some, not all, are ticked (the box that ticks them all is then half) */

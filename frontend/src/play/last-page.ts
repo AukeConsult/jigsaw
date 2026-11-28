@@ -7,7 +7,7 @@ import { readSession, writeSession } from '../app/core/session-storage';
  */
 const SECTIONS = {
   info: { under: '/play/info', pages: ['help', 'welcome', 'about', 'terms', 'install'] },
-  mine: { under: '/play/mine', pages: ['pictures', 'rounds'] },
+  mine: { under: '/play/mine', pages: ['pictures', 'my-packages', 'rounds'] },
   publish: { under: '/play/mine', pages: ['many', 'info', 'offers', 'packages'] },
 } as const;
 

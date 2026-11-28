@@ -7,6 +7,9 @@ export const JIGSAW_KINDS: readonly JigsawKind[] = ['picture', 'jigsaw'];
 
 /** How wide the stored picture of a picture entry is to begin with, in pixels (its height follows the shape of the picture). */
 export const PICTURE_DEFAULT_WIDTH = 1200;
+/** The longest side of the original that is kept of a picture (the whole one it is cut from), in pixels, and the most bytes it may be. */
+export const ORIGINAL_MAX_SIDE = 4000;
+export const MAX_ORIGINAL_BYTES = 10 * 1024 * 1024;
 /** The longest side of the picture of a picture entry, in pixels (rounds are cut from it, so it is sharp enough, and a file stays small). */
 export const PICTURE_MAX_SIDE = 2000;
 

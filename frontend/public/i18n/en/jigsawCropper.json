@@ -1,5 +1,9 @@
 {
   "title": "Adjust the picture",
+  "helpFree": "Drag the corners to choose what to keep, and drag inside to move it. The original picture is kept.",
+  "rotateLeft": "Turn left",
+  "rotateRight": "Turn right",
+  "straighten": "Straighten",
   "help": "Drag the picture inside the frame to find the cut, and zoom with the slider or the mouse wheel. The frame has the shape of the picture area.",
   "unreadable": "That file cannot be read as a picture.",
   "frame": "The frame",

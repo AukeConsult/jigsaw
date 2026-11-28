@@ -21,6 +21,13 @@
       }
     </div>
   }
+  @if (picture()?.packageId; as pack) {
+    <!-- it is in a package: which one, and the way there -->
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      <span class="text-body-secondary">{{ t('play.feed.inPackage') || 'In the package' }}</span>
+      <app-package-mark [button]="true" [packageId]="pack" />
+    </div>
+  }
   @if (error()) {
     <div class="alert alert-warning py-2 small" role="alert">{{ error() }}</div>
   }

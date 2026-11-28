@@ -25,6 +25,7 @@ Vastaat yksin lisäämistäsi kuvista. Jos kuva loukkaa jonkun tekijänoikeutta,
 Emme koskaan itse myy kuviasi, ja käytämme niitä vain sovelluksen toimintaan. Jos olet julkaisija ja tarjoat niitä paketissa, ne myydään pyynnöstäsi ja puolestasi. Sovelluksen toimintaa varten:
 
 - kuvat tallennetaan palveluntarjoajallemme (Google Firebase),
+- säilytämme rajatun osan lisäksi koko lisäämäsi kuvan, jotta voit rajata sen uudelleen; vain sinä ja ylläpitäjämme voimme nähdä koko kuvan, kameran tiedostoon kirjoittamia tietoja (kuten kuvauspaikkaa) ei säilytetä, ja koko kuva poistetaan, kun poistat kuvan,
 - lisäämäsi kuva voidaan lähettää tekoälypalveluun (OpenAI), joka ehdottaa nimeä ja luokkia, ja nimi ja kuvaus käännettäviksi sovelluksen muille kielille,
 - muut voivat nähdä ja pelata kuvaa, jonka teet julkiseksi, jaat tai lisäät pakettiin,
 - kun pelaat ilman tiliä, säilytämme kierroksesi satunnaisen tunnuksen alla, joka on tallennettu laitteellesi; ne poistetaan, kun niitä ei ole käytetty 90 päivään,

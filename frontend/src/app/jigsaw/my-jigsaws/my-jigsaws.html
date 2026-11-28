@@ -44,6 +44,8 @@
             <label class="btn" for="vis-hidden"><i class="bi bi-eye-slash" aria-hidden="true"></i>{{ t('jigsawUser.visibilityHidden') || 'Hidden' }} ({{ visibilityCounts().hidden }})</label>
             <input id="vis-recommended" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="visibilityFilter() === 'recommended'" (change)="chooseVisibility('recommended')">
             <label class="btn" for="vis-recommended"><i class="bi bi-star" aria-hidden="true"></i>{{ t('jigsawUser.recommended') || 'Recommended' }} ({{ visibilityCounts().recommended }})</label>
+            <input id="vis-package" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="visibilityFilter() === 'package'" (change)="chooseVisibility('package')">
+            <label class="btn" for="vis-package"><i class="bi bi-box-seam" aria-hidden="true"></i>{{ t('jigsawUser.inPackage') || 'In a package' }} ({{ visibilityCounts().package }})</label>
           </div>
           <!-- rows or cards, and for cards only the picture or also what is told about it (both kept on the device) -->
           <app-view-switch class="ms-auto" [(view)]="view" [(cardInfo)]="cardInfo" />
@@ -143,6 +145,10 @@
                         <ng-container *ngTemplateOutlet="thumb; context: { $implicit: item }" />
                       </div>
                       <ng-container *ngTemplateOutlet="mark; context: { $implicit: item }" />
+                      @if (item.packageId) {
+                        <!-- in a package: its name on the picture, a way to the package (over the link that covers the card) -->
+                        <app-package-mark class="package-mark position-absolute bottom-0 start-0 m-1 z-2" [packageId]="item.packageId" />
+                      }
                       @if (cardInfo() === 'info') {
                         <a class="stretched-link" [routerLink]="link(item)" [title]="texts.of(item).name" [attr.aria-label]="texts.of(item).name"></a>
                       }
@@ -212,6 +218,9 @@
   </ng-template>
   <!-- pieces, difficulty, the description (a few lines of it, changed where it is read) and the categories the picture is in -->
   <ng-template #about let-item>
+    @if (item.packageId && view() === 'list') {
+      <app-package-mark class="align-self-start position-relative z-2" [packageId]="item.packageId" />
+    }
     <div class="tiny text-body-secondary d-flex flex-wrap column-gap-2">
       @if (isPicture(item)) {
         <span class="text-nowrap" [title]="t('jigsawList.choosePiecesTitle') || 'The number of pieces and the difficulty are chosen when you start a round'"><i class="bi bi-sliders me-1" aria-hidden="true"></i>{{ t('jigsawList.choosePieces') || 'Choose pieces' }}</span>

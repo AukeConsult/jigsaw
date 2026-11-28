@@ -25,6 +25,7 @@ Alleen jij bent verantwoordelijk voor de foto's die je toevoegt. Als een foto he
 Wij verkopen je foto's nooit zelf en gebruiken ze alleen om de app te laten werken. Als je uitgever bent en ze in een pakket aanbiedt, worden ze op jouw verzoek en namens jou verkocht. Om de app te laten werken:
 
 - worden foto's opgeslagen bij onze hostingprovider (Google Firebase),
+- bewaren we naast de uitsnede ook de hele foto die je toevoegde, zodat je haar opnieuw kunt bijsnijden; alleen jij en onze beheerders kunnen de hele foto zien, wat de camera in het bestand schreef (zoals waar de foto is genomen) wordt niet bewaard, en ze wordt verwijderd als je de foto verwijdert,
 - kan een foto die je toevoegt naar een AI-dienst (OpenAI) worden gestuurd die een naam en categorieën voorstelt, en de naam en beschrijving om ze naar de andere talen van de app te vertalen,
 - kan een foto die je openbaar maakt, deelt of in een pakket zet door anderen worden bekeken en gespeeld,
 - als je zonder account speelt, bewaren we je rondes onder een willekeurige id die op je apparaat staat; ze worden na 90 dagen zonder gebruik verwijderd,

@@ -25,6 +25,7 @@ Du alene er ansvarlig for de billeder, du lægger ind. Hvis et billede krænker 
 Vi sælger aldrig selv dine billeder, og vi bruger dem kun til at drive appen. Hvis du er udgiver og tilbyder dem i en pakke, sælges de på din anmodning og på dine vegne. For at drive appen:
 
 - gemmes billederne hos vores driftsleverandør (Google Firebase),
+- gemmer vi ud over udsnittet hele billedet, du lagde ind, så du kan beskære det igen; kun du og vores administratorer kan se hele billedet, det, kameraet skrev ind i filen (som hvor det blev taget), gemmes ikke, og det fjernes, når du sletter billedet,
 - kan et billede, du lægger ind, blive sendt til en AI-tjeneste (OpenAI), der foreslår navn og kategorier, og navnet og beskrivelsen for at oversætte dem til appens andre sprog,
 - kan et billede, du gør offentligt, deler eller lægger i en pakke, ses og spilles af andre,
 - når du spiller uden konto, gemmer vi dine runder under et tilfældigt id, der ligger på din enhed; de fjernes efter 90 dage uden brug,

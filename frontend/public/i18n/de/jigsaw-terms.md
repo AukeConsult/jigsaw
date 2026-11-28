@@ -25,6 +25,7 @@ Du allein bist für die Bilder verantwortlich, die du hinzufügst. Verletzt ein 
 Wir selbst verkaufen deine Bilder niemals und verwenden sie nur zum Betrieb der App. Wenn du Herausgeber bist und sie in einem Paket anbietest, werden sie auf deinen Wunsch und in deinem Namen verkauft. Für den Betrieb der App gilt:
 
 - die Bilder werden bei unserem Hosting-Anbieter (Google Firebase) gespeichert,
+- bewahren wir außer dem Ausschnitt auch das ganze hinzugefügte Bild auf, damit du es neu zuschneiden kannst; nur du und unsere Administratoren können das ganze Bild sehen, was die Kamera in die Datei geschrieben hat (etwa den Aufnahmeort), wird nicht gespeichert, und es wird entfernt, wenn du das Bild löschst,
 - ein hinzugefügtes Bild kann an einen KI-Dienst (OpenAI) gesendet werden, der Name und Kategorien vorschlägt, und Name und Beschreibung, um sie in die anderen Sprachen der App zu übersetzen,
 - ein Bild, das du öffentlich machst, teilst oder in ein Paket legst, kann von anderen gesehen und gespielt werden,
 - wenn du ohne Konto spielst, speichern wir deine Runden unter einer zufälligen Kennung, die auf deinem Gerät liegt; sie werden nach 90 Tagen ohne Nutzung entfernt,

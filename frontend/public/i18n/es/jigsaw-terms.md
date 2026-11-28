@@ -25,6 +25,7 @@ Solo tú respondes de las imágenes que añades. Si una imagen vulnera los derec
 Nunca vendemos tus imágenes por nuestra cuenta y solo las usamos para que la aplicación funcione. Si eres editor y las ofreces en un paquete, se venden a petición tuya y en tu nombre. Para que la aplicación funcione:
 
 - las imágenes se guardan en nuestro proveedor de alojamiento (Google Firebase),
+- además del recorte, conservamos la imagen entera que añadiste para que puedas recortarla de nuevo; solo tú y nuestros administradores podéis ver la imagen entera, lo que la cámara escribió en el archivo (como el lugar donde se tomó) no se guarda, y se borra cuando eliminas la imagen,
 - una imagen que añadas puede enviarse a un servicio de IA (OpenAI) que propone nombre y categorías, así como su nombre y descripción para traducirlos a los demás idiomas de la aplicación,
 - una imagen que hagas pública, compartas o pongas en un paquete puede ser vista y jugada por otros,
 - cuando juegas sin cuenta, guardamos tus partidas con un identificador aleatorio almacenado en tu dispositivo; se eliminan tras 90 días sin uso,

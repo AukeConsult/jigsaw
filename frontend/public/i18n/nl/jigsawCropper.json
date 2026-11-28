@@ -1,5 +1,9 @@
 {
   "title": "De afbeelding aanpassen",
+  "helpFree": "Sleep de hoeken om te kiezen wat blijft en sleep binnenin om te verplaatsen. De originele afbeelding wordt bewaard.",
+  "rotateLeft": "Linksom draaien",
+  "rotateRight": "Rechtsom draaien",
+  "straighten": "Rechtzetten",
   "help": "Sleep de afbeelding in het kader om de uitsnede te vinden en zoom met de schuifbalk of het muiswiel. Het kader heeft de vorm van het afbeeldingsgebied.",
   "unreadable": "Dat bestand kan niet als afbeelding worden gelezen.",
   "frame": "Het kader",
