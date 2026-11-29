@@ -9,20 +9,21 @@ import { LanguageService } from '../../../app/core/language.service';
 import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
 import { TextLook } from '../../../app/jigsaw/text-look';
 import { PictureEffects } from '../../../app/jigsaw/picture-effects';
-import { FONTS, TEXT_SIZES } from '../../../app/models/shared/text-look';
+import { FONTS } from '../../../app/models/shared/text-look';
 import { goBack } from '../../go-back';
 import { PlayHomeChoices } from '../../components/home-choices/home-choices';
 import { PlayMenuChoice } from '../../components/menu-choice/menu-choice';
+import { PlayTextSizeChoice } from '../../components/text-size-choice/text-size-choice';
 
 /**
  * The page of the route `/play/account/preferences`: **the preferences** (not the filter of the picture list, which is `/play/prefs`), **in two cards**: Appearance (the theme of the app, `app-play-look-choice`, how big its
- * text is and in which letters, `TextLook`, whether pictures have their effects, `PictureEffects`; and under headings of their own the home page (`play-home-choices`, also in the panel of the home page);
+ * text is, `play-text-size-choice`, also in the panel of the home page, and in which letters, `TextLook`, whether pictures have their effects, `PictureEffects`; and under headings of their own the home page (`play-home-choices`, also in the panel of the home page);
  * the menu: where it is (`play-menu-choice`, also in the panel of the home page); and the language, in a list) and Pieces and effects (how the pieces are drawn, the effects and the sound). Choices of which one is
  * taken are joined in one row (`choice-joined`). Everything is shown: nothing on the page opens or closes. The choices are kept with the account that plays; for nobody, on the device.
  */
 @Component({
   selector: 'play-account-prefs',
-  imports: [TranslocoDirective, RouterLink, PlayLookChoice, PlayHomeChoices, PlayMenuChoice, LanguageField],
+  imports: [TranslocoDirective, RouterLink, PlayLookChoice, PlayHomeChoices, PlayMenuChoice, LanguageField, PlayTextSizeChoice],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `<main class="container-fluid page-margin page-max" *transloco="let t">
@@ -32,15 +33,7 @@ import { PlayMenuChoice } from '../../components/menu-choice/menu-choice';
         <section class="card card-body">
           <h2 class="subsection-title mt-0"><i class="bi bi-palette me-2" aria-hidden="true"></i>{{ t('play.appearance') || 'Appearance' }}</h2>
           <app-play-look-choice idPrefix="account" [label]="t('play.theme') || 'Theme'" [showPieces]="false" [showSound]="false" [value]="look.value()" (changed)="look.set($event)" />
-          <fieldset class="mb-3">
-            <legend class="form-label mb-1">{{ t('play.textSize') || 'Text size' }}</legend>
-            <div class="choice-joined">
-              @for (size of sizes; track size) {
-                <input [id]="'text-size-' + size" class="btn-check" type="radio" name="text-size" autocomplete="off" [checked]="text.value().size === size" (change)="text.set({ size })">
-                <label class="btn btn-sm btn-outline-primary text-nowrap" [for]="'text-size-' + size">{{ t('play.textSizes.' + size) || size }}</label>
-              }
-            </div>
-          </fieldset>
+          <play-text-size-choice />
           <fieldset class="mb-3">
             <legend class="form-label mb-1">{{ t('play.font') || 'Font' }}</legend>
             <div class="choice-joined">
@@ -92,7 +85,6 @@ export class PlayAccountPrefs {
   protected readonly users = inject(JigsawUserService);
   protected readonly look = inject(PlayLook);
   protected readonly text = inject(TextLook);
-  protected readonly sizes = TEXT_SIZES;
   protected readonly fonts = FONTS;
   protected readonly pictureEffects = inject(PictureEffects);
   protected readonly language = inject(LanguageService);

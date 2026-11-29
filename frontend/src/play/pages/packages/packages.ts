@@ -22,7 +22,7 @@ import { FeedItem, PackageItem } from '../../../app/models/shared/feed-item';
       } @else if (!packages().length) {
         <p class="text-body-secondary text-center py-4">{{ t('play.feed.noPackages') || 'There are no packages yet.' }}</p>
       } @else {
-        <div class="row tile-grid row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xxl-5 g-2 g-sm-3">
+        <div class="row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3">
           @for (pack of packages(); track pack.id) {
             <div class="col"><app-feed-tile [item]="pack" [had]="pack.had" /></div>
           }

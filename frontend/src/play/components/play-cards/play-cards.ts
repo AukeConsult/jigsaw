@@ -73,8 +73,11 @@ export class PlayCards implements OnInit {
   protected readonly needsButton = typeof IntersectionObserver === 'undefined';
 
   constructor() {
-    // endless scroll: the mark under the list is watched while there is more; a page is asked for when it is near (400 px before it is in view), once at a time
+    // endless scroll: the mark under the list is watched while there is more; a page is asked for when it is near (400 px before it is in view), once at a time. **The pages are asked for until the
+    // screen is full**: a watcher speaks only when the mark comes near or goes away, so it is made anew for each page that has come, and says at once if the mark is still near (not after a page that
+    // failed: it would be asked for again and again)
     effect((onCleanup) => {
+      this.tiles();
       const mark = this.end()?.nativeElement;
       if (!mark || !this.hasMore() || this.needsButton) return;
       const watcher = new IntersectionObserver(

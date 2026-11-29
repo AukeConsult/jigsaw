@@ -24,7 +24,7 @@ import { FeedItem, FeedItemData, FeedItems } from '../../../app/models/shared/fe
       @for (part of parts(); track part.key) {
         <section class="mb-4">
           <h2 class="subsection-title">{{ t(part.key) || part.english }}</h2>
-          <div class="row tile-grid row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xxl-5 g-2 g-sm-3">
+          <div class="row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3">
             @for (pack of part.packages; track pack.id) {
               <div class="col"><app-feed-tile [item]="pack" /></div>
             }

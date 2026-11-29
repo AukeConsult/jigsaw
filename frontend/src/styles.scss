@@ -303,7 +303,7 @@ textarea { // (a button and a field do not take the spacing of the page by thems
 
 // how big the person of the app likes the picture tiles (`TileSizeChoice`, said by `play-main`): how many are in a row, on a phone and from each wider screen. Medium is what Bootstrap's classes on the grids say (and, for the
 // rows of real shapes, `.tile-rows`, how many tiles of the plain shape a line holds).
-@each $size, $phone, $small, $large, $huge in ("small", 3, 4, 6, 8), ("large", 1, 2, 3, 4) {
+@each $size, $phone, $small, $large, $huge in ("small", 4, 5, 7, 9), ("large", 2, 3, 4, 5) {
   play-main[data-tiles='#{$size}'] .row.tile-grid > * {
     width: math.div(100%, $phone);
 
@@ -342,7 +342,7 @@ textarea { // (a button and a field do not take the spacing of the page by thems
 // of the other lists.
 .tile-rows {
   --app-tile-gap: 0.5rem;
-  --app-tile-cols: 2;
+  --app-tile-cols: 3;
   container-type: inline-size; // the widths below are shares of this line
   display: flex;
   flex-wrap: wrap;
@@ -350,20 +350,21 @@ textarea { // (a button and a field do not take the spacing of the page by thems
 
   @include from($bp-sm) {
     --app-tile-gap: 1rem;
-    --app-tile-cols: 3;
-  }
-
-  @include from($bp-lg) {
     --app-tile-cols: 4;
   }
 
-  @include from($bp-xxl) {
+  @include from($bp-lg) {
     --app-tile-cols: 5;
+  }
+
+  @include from($bp-xxl) {
+    --app-tile-cols: 6;
   }
 
   > * {
     // the plain tile's share of the line (less a pixel, so rounding never breaks a line of plain tiles), wider or narrower as the shape is: 0.75 is the height of the plain shape for its width
-    --app-tile-basis: calc(var(--app-tile-shape) * 0.75 * ((100cqw - (var(--app-tile-cols) - 1) * var(--app-tile-gap)) / var(--app-tile-cols) - 1px));
+    --app-tile-per-line: var(--app-tile-cols);
+    --app-tile-basis: calc(var(--app-tile-shape) * 0.75 * ((100cqw - (var(--app-tile-per-line) - 1) * var(--app-tile-gap)) / var(--app-tile-per-line) - 1px));
     flex: var(--app-tile-shape) 1 var(--app-tile-basis);
     max-width: min(100%, calc(1.5 * var(--app-tile-basis))); // a line with little in it is left short rather than made very high
     min-width: 0;
@@ -379,8 +380,10 @@ textarea { // (a button and a field do not take the spacing of the page by thems
     --bs-aspect-ratio: calc(100% / var(--app-tile-shape));
   }
 
-  // the cards of one's own pictures have a box and two buttons on the picture: a very tall one is made no narrower than they need
+  // the cards of one's own pictures have a box and two buttons on the picture: a very tall one is made no narrower than they need, and they are one fewer in a line than elsewhere (their lines are
+  // higher), or the tall ones, held that wide, would stand far over their neighbours
   &.own-cards > * {
+    --app-tile-per-line: calc(var(--app-tile-cols) - 1);
     min-width: min(100%, 7rem);
   }
 
@@ -390,16 +393,14 @@ textarea { // (a button and a field do not take the spacing of the page by thems
     line-clamp: 2;
   }
 
-  // in a very narrow tile (a tall picture, small tiles, a phone) only the name is under the picture, smaller, so a word is not broken in two: there is no room to read more
+  // what is told under a picture follows the width of its tile, whatever the preference asks for (`em`: a larger chosen text asks for a wider tile). In a narrow one (a tall picture, small tiles, a phone) only the
+  // name is under it: the rest would stand a word or two on a line, high under a small picture. (The size of the name does not follow the tile: see `.tile-grid .card-name`.)
   .tile-text {
     container-type: inline-size;
   }
 
-  @container (max-width: 4.5rem) {
-    .card-name {
-      font-size: var(--app-fs-tiny);
-    }
-
+  @container (max-width: 9em) {
+    play-card .tile-text > .tiny,
     .tile-description,
     .tile-details {
       display: none !important;
@@ -625,6 +626,31 @@ play-main[data-tile-details='none'] play-card > .card {
   height: auto !important;
 }
 
+// **a tile that is very narrow, under 20 % of the width of the window, has no words at all**, only its picture: they would stand letter under letter. A picture tile and a package tile; an information and an offer
+// are only words and keep them. (The icons stay: the heart, the marks and the lock.)
+.tile-grid play-card,
+.tile-grid app-feed-tile {
+  container: tile / inline-size;
+}
+
+@container tile (max-width: 20vw) {
+  play-card .tile-text,
+  play-card .stamp,
+  .feed-package > .card-body > :not(.feed-cover, .icon-xl) {
+    display: none !important;
+  }
+
+  // the card ends at the picture, round at the bottom too
+  play-card .tile-picture {
+    border-radius: var(--bs-card-inner-border-radius) !important;
+  }
+
+  play-card > .card,
+  .feed-package {
+    height: auto !important;
+  }
+}
+
 // Bootstrap's primary button takes its colours from its own class, so they are set here too (the hover and the press are a little darker)
 .btn-primary {
   --bs-btn-bg: var(--app-primary);
@@ -752,6 +778,13 @@ h6,
 .card-name {
   font-size: var(--app-fs-compact);
   line-height: 1.25;
+}
+
+// in a grid of tiles the names are all one size, under a picture and as the title of the other tiles alike, whatever the width of each tile; smaller on a phone, where the tiles are small
+.tile-grid .card-name {
+  @include below($bp-sm) {
+    font-size: var(--app-fs-tiny);
+  }
 }
 
 // the tiniest text: a date, a side note (under `small` in the scale)
@@ -1413,17 +1446,38 @@ play-jigsaw .jigsaw-play {
   // the tile of a package stands out among the pictures, in the colours of the theme: a wash of its colour, a frame of it and a deeper shadow
   --bs-card-bg: color-mix(in srgb, var(--app-primary) 14%, var(--bs-body-bg));
   --bs-card-border-color: color-mix(in srgb, var(--app-primary) 75%, transparent);
-  border-width: 3px;
 
   &.card {
     box-shadow: var(--app-lifted-shadow);
   }
 }
 
+// a tile of information, an offer or a package: the room round what it tells follows its width, little on a small one
+.feed-tile {
+  container-type: inline-size;
+
+  > .card-body {
+    padding: clamp(0.25rem, 3cqw, 0.75rem);
+  }
+}
+
 .feed-private {
   // a private tile (shown to its owner, to check how it looks): a border in the colour of the banner, so it stands out in the grid
   --bs-card-border-color: var(--bs-warning);
-  border-width: 2px;
+}
+
+// the words of the banner are shown only where the tile is wide enough for them: on a narrow one they would stand letter under letter, high above the tile, and the yellow lock alone says it. (`em`: a larger
+// chosen text asks for a wider tile.)
+.private-banner {
+  container: private-banner / inline-size;
+}
+
+.private-banner-text {
+  display: none;
+
+  @container private-banner (min-width: 14em) {
+    display: inline;
+  }
 }
 
 // a private picture among the others: the same colour as a private tile, a little wider, since there is no banner

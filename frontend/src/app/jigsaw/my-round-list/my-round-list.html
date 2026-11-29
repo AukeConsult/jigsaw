@@ -45,7 +45,7 @@
           </ul>
         } @else {
           <!-- the same rounds as cards: a press on the card goes on with the round (or looks at a solved one). With the info a card has Continue and Delete as the row has; with only the picture Delete lies on it -->
-          <div class="row tile-grid row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xxl-5 g-2 g-sm-3">
+          <div class="row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3">
             @for (game of games(); track game.play.id) {
               <div class="col">
                 <div class="card own-card" [class.h-100]="cardInfo() === 'info'" [class.round-solved]="game.play.status === 'solved'" [class.round-going]="game.play.status !== 'solved'">
