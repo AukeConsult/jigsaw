@@ -6,5 +6,5 @@ Monta la imagen. Todo se guarda solo.
 - Suelta una pieza cerca de su sitio y encaja. Las piezas que encajan entre sí se quedan unidas.
 - **Imagen entera** muestra la imagen terminada, y **Solo bordes** muestra solo esquinas y bordes. Se desactiva solo cuando todas las piezas del borde están en su sitio, y se muestran las demás.
 - **Partida** muestra el tiempo y el avance; allí puedes reiniciar o borrar la partida.
-- **Aspecto** cambia la mesa, las piezas y el sonido.
+- **Aspecto** cambia la mesa, las piezas y el sonido. El tema cambia para toda la app; las piezas y el sonido solo para esta partida.
 - **Pantalla completa** hace que el puzle ocupe toda la pantalla, también la próxima vez que abras un puzle (no en iPhone ni en las aplicaciones de Android y Windows).

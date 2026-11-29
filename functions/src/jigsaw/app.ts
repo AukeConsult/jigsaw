@@ -31,7 +31,7 @@ import { findById } from "../common/document-store";
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; viewKeySecret?: SecretSource; shares?: ShareStore; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number; testAccountsSince?: number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; viewKeySecret?: SecretSource; shares?: ShareStore; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   app.use(express.json({ limit: "600kb" }));
@@ -74,7 +74,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // the account of a visitor without a name (`anonymous.ts`): an account like any other, made when first needed; the guests of an earlier version are moved into one
   const guests = stores.guests ?? firestoreGuestStore();
   // (how long an unused one is kept: 30 days; `ANONYMOUS_KEEP_SECONDS` is for a test on this computer, set in `functions/.env.local`, which only the emulator reads)
-  const anonymous: AnonymousDeps = { users, purge: (userId) => purgeAccount(userId), sweep: () => sweepGuests(guests, plays, (stores.now ?? Date.now)()), now: stores.now, keepMs: Anonymous.keepMs(process.env.ANONYMOUS_KEEP_SECONDS), testSince: stores.testAccountsSince ?? (process.env.ANONYMOUS_KEEP_SECONDS ? Number(process.env.TEST_ACCOUNTS_SINCE) || undefined : undefined) };
+  const anonymous: AnonymousDeps = { users, purge: (userId) => purgeAccount(userId), sweep: () => sweepGuests(guests, plays, (stores.now ?? Date.now)()), now: stores.now, keepMs: Anonymous.keepMs(process.env.ANONYMOUS_KEEP_SECONDS) };
   router.use("/jigsaw-users/anonymous", anonymousRouter(anonymous));
   router.get("/jigsaw-users/:id", expireAnonymous(anonymous));
   router.use("/jigsaw-users/:id/take-guest", logons.identify, takeGuestRouter(guests, plays, (userId) => users.get(userId)));

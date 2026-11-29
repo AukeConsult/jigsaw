@@ -236,7 +236,7 @@
   "homePage": "Startpagina",
   "menuTitle": "Menu",
   "theme": "Thema",
-  "themeApplies": "Het thema geldt op alle pagina’s van de app en bij de puzzel. Een ronde kan een eigen hebben.",
+  "themeApplies": "Het thema wordt op alle pagina’s van de app en bij de puzzel gebruikt, ook als je het daar verandert.",
   "textSize": "Tekstgrootte",
   "textSizes": {
     "small": "Klein",

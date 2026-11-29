@@ -40,9 +40,9 @@
     "jigsaw": "Palapeli"
   },
   "sound": "Ääni, kun pala napsahtaa paikalleen",
-  "lookOwn": "Vain tälle kierrokselle.",
+  "lookOwn": "Teema on tilin oma. Palat, tehosteet ja ääni: vain tälle kierrokselle.",
   "lookReset": "Käytä omia asetuksiani",
-  "lookFollows": "Noudattaa tilisi asetuksia. Tässä valitsemasi koskee vain tätä kierrosta.",
+  "lookFollows": "Teema on tilin oma, koko sovellukselle. Muu seuraa asetuksiasi: tässä tekemäsi muutos koskee vain tätä kierrosta.",
   "lookNotSaved": "Kierroksen asetuksia ei voitu tallentaa.",
   "pieces": "Palat",
   "pieceStyles": {

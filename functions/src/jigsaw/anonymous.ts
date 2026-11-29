@@ -41,8 +41,6 @@ export interface AnonymousDeps {
   now?: () => number;
   /** how long an unused account is kept (milliseconds) */
   keepMs: number;
-  /** ONLY FOR A TEST on this computer: the accounts made from this time on expire like the ones without a name, also with a name; the ones made before are never touched */
-  testSince?: number;
 }
 
 /** Takes an account without a name away with all it has, unless somebody has locked it with a sign-in (then it is theirs). */
@@ -59,8 +57,7 @@ export const expireAnonymous = (deps: AnonymousDeps): express.RequestHandler => 
     const id = String(req.params.id);
     const account = JigsawUsers.idError(id) ? null : await deps.users.get(id);
     const before = Anonymous.unusedBefore((deps.now ?? Date.now)(), deps.keepMs);
-    const timed = !!account && (account.anonymous || (deps.testSince !== undefined && account.createdAt >= deps.testSince));
-    if (account && timed && (account.lastUsedAt ?? account.createdAt) < before && (await remove(deps, account))) return bad(res, "No such account.", 404);
+    if (account?.anonymous && (account.lastUsedAt ?? account.createdAt) < before && (await remove(deps, account))) return bad(res, "No such account.", 404);
   } catch (err) {
     console.error("Could not remove an old account", err); // never a reason to refuse to read it
   }

@@ -40,9 +40,9 @@
     "jigsaw": "Puzzle"
   },
   "sound": "Son quand une pièce s’emboîte",
-  "lookOwn": "Pour cette partie seulement.",
+  "lookOwn": "Le thème est celui du compte. Pièces, effets et son : pour cette partie seulement.",
   "lookReset": "Utiliser mes préférences",
-  "lookFollows": "Suit les préférences de ton compte. Ce que tu choisis ici ne vaut que pour cette partie.",
+  "lookFollows": "Le thème est celui du compte, pour toute l’appli. Le reste suit tes préférences : ce que tu changes ici ne vaut que pour cette partie.",
   "lookNotSaved": "Impossible d’enregistrer les réglages de la partie.",
   "pieces": "Pièces",
   "pieceStyles": {

@@ -40,9 +40,9 @@
     "jigsaw": "Jigsaw"
   },
   "sound": "Sound when a piece clicks",
-  "lookOwn": "Only for this round.",
+  "lookOwn": "The theme is your account’s. Pieces, effects and sound: only for this round.",
   "lookReset": "Use my preferences",
-  "lookFollows": "Follows your account preferences. What you choose here is for this round only.",
+  "lookFollows": "The theme is your account’s, for the whole app. The rest follows your preferences: what you change here is for this round only.",
   "lookNotSaved": "Could not save the settings of this round.",
   "pieces": "Pieces",
   "pieceStyles": {

@@ -1,4 +1,4 @@
-import { PieceEffect, PlayLookSetup } from '../../models/shared/play-look';
+import { PieceEffect, PlayLookSetup, PlayLooks } from '../../models/shared/play-look';
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, DestroyRef, ElementRef, Injector, afterNextRender, HostListener, inject, computed, effect, input, model, output, signal, untracked, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -188,7 +188,7 @@ export class JigsawBoard {
   readonly roundLook = input<PlayLookSetup | null>(null);
   private readonly preference = inject(PlayLook);
   /** the table the pieces lie on, how they look, the effects and the sound */
-  protected readonly look = computed(() => this.roundLook() ?? this.preference.value());
+  protected readonly look = computed(() => PlayLooks.shown(this.roundLook(), this.preference.value()));
   /** the effects that are switched on */
   protected readonly effects = computed(() => new Set<PieceEffect>(this.look().effects));
   // what the effects show for a moment: pieces just put down, pieces being pulled the last bit into place (from how far), the flashes (with the delay of each), and what is celebrated

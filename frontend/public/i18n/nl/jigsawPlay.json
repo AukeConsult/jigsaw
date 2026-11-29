@@ -40,9 +40,9 @@
     "jigsaw": "Puzzel"
   },
   "sound": "Geluid als een stukje vastklikt",
-  "lookOwn": "Alleen voor deze ronde.",
+  "lookOwn": "Het thema is van het account. Stukjes, effecten en geluid: alleen voor deze ronde.",
   "lookReset": "Mijn voorkeuren gebruiken",
-  "lookFollows": "Volgt de voorkeuren van je account. Wat je hier kiest, geldt alleen voor deze ronde.",
+  "lookFollows": "Het thema is van het account, voor de hele app. De rest volgt je voorkeuren: wat je hier verandert, geldt alleen voor deze ronde.",
   "lookNotSaved": "De instellingen van de ronde konden niet worden opgeslagen.",
   "pieces": "Stukjes",
   "pieceStyles": {

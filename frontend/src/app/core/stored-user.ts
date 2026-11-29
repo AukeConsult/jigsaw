@@ -38,16 +38,6 @@ export function rememberUserId(id: string | null): void {
 export const storedAnonymousId = (): string | null => readKey(ANONYMOUS_KEY);
 export const rememberAnonymousId = (id: string | null): void => writeKey(ANONYMOUS_KEY, id);
 
-/**
- * ONLY FOR A TEST in a development build (`main.ts`): which account this browser held is forgotten, **once for each mark**, so the next visit is somebody unknown. Only what the browser remembers goes: no account is deleted,
- * and a sign-in stays.
- */
-export function forgetAccountsOnce(mark: string): void {
-  if (readKey('jigsaw.testFresh') === mark) return;
-  for (const key of [STORED_KEY, LEGACY_KEY, ANONYMOUS_KEY, GUEST_KEY]) writeKey(key, null);
-  writeKey('jigsaw.testFresh', mark);
-}
-
 /** The id of the guest an earlier version made for this browser, or null. */
 export const storedGuestId = (): string | null => readKey(GUEST_KEY);
 export const forgetGuestId = (): void => writeKey(GUEST_KEY, null);

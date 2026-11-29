@@ -51,3 +51,17 @@ describe("the play area as a preference of the account", () => {
     expect(JigsawUsers.fromStored("a", {}).playLook).toBeUndefined();
   });
 });
+
+describe("the look a puzzle is shown with", () => {
+  const account = PlayLooks.stored({ table: "wood", sound: true, pieces: "classic", effects: [], soundStyle: "click" });
+  const round = PlayLooks.stored({ table: "felt", sound: false, pieces: "flat", effects: ["glow"], soundStyle: "chime" });
+
+  it("always lies on the account's table: the table is the theme of the whole app", () => {
+    expect(PlayLooks.shown(round, account).table).toBe("wood");
+    expect(PlayLooks.shown(null, account)).toEqual(account);
+  });
+
+  it("keeps the round's own pieces, effects and sound", () => {
+    expect(PlayLooks.shown(round, account)).toEqual({ ...round, table: "wood" });
+  });
+});

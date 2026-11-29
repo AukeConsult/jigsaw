@@ -236,7 +236,7 @@
   "homePage": "Home page",
   "menuTitle": "Menu",
   "theme": "Theme",
-  "themeApplies": "The theme is used on every page of the app and on the puzzle. A round can have its own.",
+  "themeApplies": "The theme is used on every page of the app and on the puzzle, also when you change it there.",
   "textSize": "Text size",
   "textSizes": {
     "small": "Small",

@@ -40,9 +40,9 @@
     "jigsaw": "Puslespill"
   },
   "sound": "Lyd når en brikke klikker på plass",
-  "lookOwn": "Bare for denne runden.",
+  "lookOwn": "Temaet er kontoens. Brikker, effekter og lyd: bare for denne runden.",
   "lookReset": "Bruk mine innstillinger",
-  "lookFollows": "Følger innstillingene på kontoen din. Det du velger her, gjelder bare denne runden.",
+  "lookFollows": "Temaet er kontoens, for hele appen. Resten følger innstillingene dine: det du endrer her, gjelder bare denne runden.",
   "lookNotSaved": "Kunne ikke lagre innstillingene for runden.",
   "pieces": "Brikker",
   "pieceStyles": {

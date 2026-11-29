@@ -40,9 +40,9 @@
     "jigsaw": "Pussel"
   },
   "sound": "Ljud när en bit klickar på plats",
-  "lookOwn": "Bara för den här omgången.",
+  "lookOwn": "Temat är kontots. Bitar, effekter och ljud: bara för den här rundan.",
   "lookReset": "Använd mina inställningar",
-  "lookFollows": "Följer inställningarna på ditt konto. Det du väljer här gäller bara den här omgången.",
+  "lookFollows": "Temat är kontots, för hela appen. Resten följer dina inställningar: det du ändrar här gäller bara den här rundan.",
   "lookNotSaved": "Kunde inte spara omgångens inställningar.",
   "pieces": "Bitar",
   "pieceStyles": {

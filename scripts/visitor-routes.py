@@ -48,7 +48,7 @@ with sync_playwright() as p:
         go(page, '/play/list')
         check('V1', 'looking makes no account', not page.evaluate(HAS_ACCOUNT))
         words = menu(page)
-        check('V12', 'with no account the menu has Add picture, and neither Logon nor Packages', 'Add picture' in words and 'Logon' not in words and 'Packages' not in words)
+        check('V12', 'with no account the menu has Add picture and Filter, and neither Logon nor Packages', 'Add picture' in words and 'Filter' in words and 'Logon' not in words and 'Packages' not in words)
 
         go(page, '/play/mine/addpicture')
         page.locator('play-picture-form input[type=file]').first.set_input_files(PHOTO)

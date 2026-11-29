@@ -236,7 +236,7 @@
   "homePage": "Página de inicio",
   "menuTitle": "Menú",
   "theme": "Tema",
-  "themeApplies": "El tema se usa en todas las páginas de la app y en el puzle. Una partida puede tener el suyo.",
+  "themeApplies": "El tema se usa en todas las páginas de la app y en el puzle, también cuando lo cambias allí.",
   "textSize": "Tamaño del texto",
   "textSizes": {
     "small": "Pequeño",

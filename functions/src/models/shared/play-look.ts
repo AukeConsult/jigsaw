@@ -1,5 +1,5 @@
-// How a person likes the play area of a puzzle: the table the pieces lie on, how the pieces look, the effects, and what is heard. A preference of the account (`playLook` on it), kept on the device too, and a round can have its own.
-// It is only looks and sound: no rule of where a piece goes.
+// How a person likes the play area of a puzzle: the table the pieces lie on, how the pieces look, the effects, and what is heard. A preference of the account (`playLook` on it), kept on the device too, and a round can have its own pieces, effects and sound (`PlayLooks.shown`).
+// **The table is the theme of the whole app: it is the account's alone, also when it is chosen in a puzzle.** It is only looks and sound: no rule of where a piece goes.
 
 import { DEFAULT_PREFERENCES } from './default-preferences';
 
@@ -35,6 +35,11 @@ export interface PlayLookSetup {
 }
 
 export class PlayLooks {
+  /** What a puzzle is shown with: the round's own pieces, effects and sound when it has them, else the account's; **the table is always the account's** (what an earlier version kept on a round is not used). */
+  static shown(round: PlayLookSetup | null | undefined, account: PlayLookSetup): PlayLookSetup {
+    return round ? { ...round, table: account.table } : account;
+  }
+
   static isTable(value: unknown): value is Table {
     return (TABLES as readonly unknown[]).includes(value);
   }

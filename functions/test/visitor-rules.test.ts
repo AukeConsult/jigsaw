@@ -20,7 +20,7 @@ function memoryGuests(): GuestStore & { all: Map<string, GuestSpec> } {
   };
 }
 
-function setup(testAccountsSince?: number) {
+function setup() {
   let time = 1_000_000;
   const levels: Record<string, UserLevel> = { anna: "publisher", boss: "admin" };
   const jigsaws = memoryJigsaws();
@@ -45,7 +45,6 @@ function setup(testAccountsSince?: number) {
     viewKeySecret: TEST_KEY_SECRET,
     shares,
     now: () => time,
-    testAccountsSince,
     feedInfo: noTiles().feedInfo,
     feedOffers: noTiles().feedOffers,
     feedPackages: noTiles().feedPackages,
@@ -231,15 +230,6 @@ describe("an account without a name that is not used", () => {
     expect((await call("get", `/jigsaw-users/${id}`, id)).status).toBe(404);
     expect(await users.get(id)).toBeNull();
     expect((await call("get", "/jigsaw-users/anna", "anna")).status).toBe(200); // an account with a name has no time
-  });
-
-  it("V8 in a test also takes the accounts made since it began, also named ones, and never an older one", async () => {
-    const { call, later, users } = setup(500_000); // the test began before now (1 000 000) and after the accounts that were there (made at 1)
-    const made = (await call("post", "/jigsaw-users").send({ username: "kari", name: "Kari" })).body.id as string;
-    later(ANONYMOUS_KEEP_MS + 1000);
-    expect((await call("get", "/jigsaw-users/anna", "anna")).status).toBe(200);
-    expect((await call("get", `/jigsaw-users/${made}`, made)).status).toBe(404);
-    expect(await users.get(made)).toBeNull();
   });
 
   it("V8 is kept 30 days, unless a test says another time", () => {

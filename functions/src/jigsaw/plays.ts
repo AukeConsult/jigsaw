@@ -412,7 +412,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     await changePlay(req, res, (play) => Plays.withPrivacy(play, flag));
   });
 
-  // PATCH /:playId/look {look}: the table and the sound of this round only, or {look: null}: the round follows its player's preference again
+  // PATCH /:playId/look {look}: the pieces, effects and sound of this round only (its table is the account's, `PlayLooks.shown`), or {look: null}: the round follows its player's preference again
   router.patch("/:playId/look", ownRound, async (req, res) => {
     if (!(await jigsawOf(req, res))) return;
     const look = (req.body as { look?: unknown } | undefined)?.look;

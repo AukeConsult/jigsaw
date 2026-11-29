@@ -6,5 +6,5 @@ Reconstitue l’image. Tout s’enregistre tout seul.
 - Lâche une pièce près de sa place et elle s’enclenche. Les pièces qui vont ensemble restent collées.
 - **Image entière** montre l’image terminée, et **Bord seul** montre seulement les coins et les bords. Il se désactive tout seul quand toutes les pièces du bord sont à leur place, et les autres s’affichent.
 - **Partie** montre le temps et l’avancement ; tu peux y recommencer ou supprimer la partie.
-- **Apparence** change la table, les pièces et le son.
+- **Apparence** change la table, les pièces et le son. Le thème change pour toute l’appli ; les pièces et le son pour cette partie seulement.
 - **Plein écran** affiche le puzzle sur tout l’écran, aussi la prochaine fois que vous ouvrez un puzzle (pas sur iPhone ni dans les applications Android et Windows).

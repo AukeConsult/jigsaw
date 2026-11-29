@@ -236,7 +236,7 @@
   "homePage": "Forsiden",
   "menuTitle": "Meny",
   "theme": "Tema",
-  "themeApplies": "Temaet brukes på alle sider i appen og på puslespillet. En runde kan ha sitt eget.",
+  "themeApplies": "Temaet brukes på alle sider i appen og i puslespillet, også når du endrer det der.",
   "textSize": "Tekststørrelse",
   "textSizes": {
     "small": "Liten",

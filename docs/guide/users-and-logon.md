@@ -93,7 +93,7 @@ Each rule has the same number in its test: **S** = `functions/test/visitor-rules
 | V9 | At most 20 new accounts an hour from one address. | S |
 | V10 | My pictures and My rounds show its own, with the notice that they are deleted unless an account is made. | B |
 | V11 | The filters "View public" and "In a package" are not offered to an account that is not verified. | S, B |
-| V12 | Logon is asked for when an action needs it, always. The menu of somebody with no account has Add picture where Logon was, and no Packages; an account without a name has Logon. | B |
+| V12 | Logon is asked for when an action needs it, always. The menu of somebody with no account has Add picture where Logon was and the Filter, and no Packages; an account without a name has Logon. | B |
 | V13 | A locked account nobody is signed in with can not be saved to: it signs in first. | S |
 | V14 | After Save of a new picture the person goes on to the puzzle. | B |
 

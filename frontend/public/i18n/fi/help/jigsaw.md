@@ -6,5 +6,5 @@ Kokoa kuva. Kaikki tallentuu itsestään.
 - Päästä pala irti lähellä sen paikkaa, niin se napsahtaa paikalleen. Toisiinsa sopivat palat tarttuvat yhteen.
 - **Koko kuva** näyttää valmiin kuvan, ja **Vain reunat** näyttää vain kulma- ja reunapalat. Se kytkeytyy itsestään pois, kun kaikki reunapalat ovat paikoillaan, ja loput näytetään.
 - **Kierros** näyttää ajan ja edistymisen, ja siellä voi aloittaa alusta tai poistaa kierroksen.
-- **Ulkoasu** vaihtaa pöydän, palat ja äänet.
+- **Ulkoasu** vaihtaa pöydän, palat ja äänet. Teema vaihtuu koko sovellukseen; palat ja ääni vain tälle kierrokselle.
 - **Koko näyttö** täyttää palapelillä koko näytön, myös kun seuraavan kerran avaat palapelin (ei iPhonessa eikä Android- ja Windows-sovelluksissa).

@@ -6,5 +6,5 @@ Lägg ihop bilden. Allt sparas av sig självt.
 - Släpp en bit nära sin plats så klickar den på plats. Bitar som passar ihop sitter ihop.
 - **Hela bilden** visar den färdiga bilden, och **Bara kanten** visar bara hörn- och kantbitar. Det stängs av av sig självt när alla kantbitar ligger på plats, och resten visas.
 - **Omgången** visar tid och framsteg, och där kan du börja om eller radera rundan.
-- **Utseende** ändrar bordet, bitarna och ljudet.
+- **Utseende** ändrar bordet, bitarna och ljudet. Temat ändras för hela appen; bitarna och ljudet bara för den här rundan.
 - **Helskärm** låter pusslet fylla hela skärmen, även nästa gång du öppnar ett pussel (inte på iPhone eller i apparna för Android och Windows).

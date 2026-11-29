@@ -75,7 +75,7 @@ import { PlayMenuChoice } from '../../components/menu-choice/menu-choice';
       </div>
     </div>
     <p class="form-text text-center mt-3 mb-0">
-      {{ t('play.themeApplies') || 'The theme is used on every page of the app and on the puzzle. A round can have its own.' }}
+      {{ t('play.themeApplies') || 'The theme is used on every page of the app and on the puzzle, also when you change it there.' }}
       @if (users.acting()) {
         {{ t('play.keptWithAccount') || 'Kept with your account, so it is the same on all your devices.' }}
       } @else {

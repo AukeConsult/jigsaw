@@ -236,7 +236,7 @@
   "homePage": "Startsidan",
   "menuTitle": "Meny",
   "theme": "Tema",
-  "themeApplies": "Temat används på alla sidor i appen och på pusslet. En omgång kan ha ett eget.",
+  "themeApplies": "Temat används på alla sidor i appen och i pusslet, även när du ändrar det där.",
   "textSize": "Textstorlek",
   "textSizes": {
     "small": "Liten",

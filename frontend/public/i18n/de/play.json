@@ -236,7 +236,7 @@
   "homePage": "Startseite",
   "menuTitle": "Menü",
   "theme": "Design",
-  "themeApplies": "Das Design gilt auf allen Seiten der App und beim Puzzle. Eine Runde kann ein eigenes haben.",
+  "themeApplies": "Das Thema gilt auf allen Seiten der App und im Puzzle, auch wenn du es dort änderst.",
   "textSize": "Schriftgröße",
   "textSizes": {
     "small": "Klein",

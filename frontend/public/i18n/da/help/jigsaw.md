@@ -6,5 +6,5 @@ Saml billedet. Alt gemmes af sig selv.
 - Slip en brik tæt på sin plads, så klikker den på plads. Brikker, der passer sammen, hænger sammen.
 - **Hele billedet** viser det færdige billede, og **Kun kanten** viser kun hjørne- og kantbrikker. Den slår selv fra, når alle kantbrikkerne er på plads, og resten vises.
 - **Runden** viser tid og fremskridt, og dér kan du starte forfra eller slette runden.
-- **Udseende** ændrer bordet, brikkerne og lyden.
+- **Udseende** ændrer bordet, brikkerne og lyden. Temaet ændres for hele appen; brikkerne og lyden kun for denne runde.
 - **Fuld skærm** lader puslespillet fylde hele skærmen, også næste gang du åbner et puslespil (ikke på iPhone eller i appsene til Android og Windows).

@@ -40,9 +40,9 @@
     "jigsaw": "Puzle"
   },
   "sound": "Sonido cuando una pieza encaja",
-  "lookOwn": "Solo para esta partida.",
+  "lookOwn": "El tema es el de la cuenta. Piezas, efectos y sonido: solo para esta partida.",
   "lookReset": "Usar mis preferencias",
-  "lookFollows": "Sigue las preferencias de tu cuenta. Lo que elijas aquí es solo para esta partida.",
+  "lookFollows": "El tema es el de la cuenta, para toda la app. Lo demás sigue tus preferencias: lo que cambies aquí vale solo para esta partida.",
   "lookNotSaved": "No se pudieron guardar los ajustes de la partida.",
   "pieces": "Piezas",
   "pieceStyles": {

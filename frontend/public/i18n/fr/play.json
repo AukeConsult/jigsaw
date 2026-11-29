@@ -236,7 +236,7 @@
   "homePage": "Page d’accueil",
   "menuTitle": "Menu",
   "theme": "Thème",
-  "themeApplies": "Le thème s’applique à toutes les pages de l’appli et au puzzle. Une partie peut avoir le sien.",
+  "themeApplies": "Le thème s’applique à toutes les pages de l’appli et au puzzle, aussi quand tu l’y changes.",
   "textSize": "Taille du texte",
   "textSizes": {
     "small": "Petite",

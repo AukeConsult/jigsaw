@@ -236,7 +236,7 @@
   "homePage": "Etusivu",
   "menuTitle": "Valikko",
   "theme": "Teema",
-  "themeApplies": "Teemaa käytetään sovelluksen kaikilla sivuilla ja palapelissä. Kierroksella voi olla oma.",
+  "themeApplies": "Teemaa käytetään sovelluksen kaikilla sivuilla ja palapelissä, myös kun vaihdat sen siellä.",
   "textSize": "Tekstin koko",
   "textSizes": {
     "small": "Pieni",

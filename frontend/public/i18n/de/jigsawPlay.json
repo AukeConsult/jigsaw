@@ -40,9 +40,9 @@
     "jigsaw": "Puzzle"
   },
   "sound": "Ton, wenn ein Teil einrastet",
-  "lookOwn": "Nur für diese Runde.",
+  "lookOwn": "Das Thema gehört zum Konto. Teile, Effekte und Ton: nur für diese Runde.",
   "lookReset": "Meine Einstellungen verwenden",
-  "lookFollows": "Folgt den Einstellungen deines Kontos. Was du hier wählst, gilt nur für diese Runde.",
+  "lookFollows": "Das Thema gehört zum Konto und gilt für die ganze App. Der Rest folgt deinen Einstellungen: Was du hier änderst, gilt nur für diese Runde.",
   "lookNotSaved": "Die Einstellungen der Runde konnten nicht gespeichert werden.",
   "pieces": "Teile",
   "pieceStyles": {
