@@ -26,7 +26,7 @@ const EMAIL_KEY = 'jigsaw.emailForSignIn';
 
 /**
  * Signing in with Firebase (Google, email and password, an emailed link). The person who is signed in is `user`; every way of signing in ends in `finishLogin`, which tells the
- * API, and the API makes or updates the account that Karins jigsaw shares with Seven Friends. This is beside the users of the jigsaw (`JigsawUserService`), which it does not change.
+ * API, and the API makes or updates the account that Karin's jigsaw shares with Seven Friends. This is beside the users of the jigsaw (`JigsawUserService`), which it does not change.
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {

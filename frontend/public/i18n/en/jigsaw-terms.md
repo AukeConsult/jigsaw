@@ -4,7 +4,7 @@
 
 ## 1. Use at your own risk
 
-Karins jigsaw is provided as it is. You use it at your own risk. We do not promise that it is always available or free of errors, or that pictures, rounds or settings are never lost. Keep your own copy of any picture you care about. As far as the law allows, we are not liable for loss or damage from using the app.
+Karin's jigsaw is provided as it is. You use it at your own risk. We do not promise that it is always available or free of errors, or that pictures, rounds or settings are never lost. Keep your own copy of any picture you care about. As far as the law allows, we are not liable for loss or damage from using the app.
 
 ## 2. Your pictures are yours
 
@@ -42,7 +42,7 @@ You are responsible for the content and the price of your packages, and for any 
 
 ### For buyers
 
-Buying a package gives you the right to play its pictures in Karins jigsaw for your own personal use. You do not get ownership of the pictures. You may not copy, publish, sell or pass them on.
+Buying a package gives you the right to play its pictures in Karin's jigsaw for your own personal use. You do not get ownership of the pictures. You may not copy, publish, sell or pass them on.
 
 ## 6. Removal and refunds
 

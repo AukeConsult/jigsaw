@@ -1,4 +1,4 @@
-# Karins jigsaw for Android
+# Karin's jigsaw for Android
 
 A thin Android app (Capacitor) that loads the web app from `server.url` in `frontend/capacitor.config.json`
 (https://karins-jigsaw.web.app). The web app

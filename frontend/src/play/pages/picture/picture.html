@@ -1,4 +1,10 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
+  @if (fromList) {
+    <!-- opened from the home page (also only to look): the way back is at the top -->
+    <div class="toolbar mb-2">
+      <a class="link-action" routerLink="/play/list"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.infoBack') || 'Back' }}</a>
+    </div>
+  }
   @if (packagePage) {
     <!-- opened from the detail of a package: the way back is at the top -->
     <div class="toolbar mb-2">
@@ -31,6 +37,8 @@
   @if (error()) {
     <div class="alert alert-warning py-2 small" role="alert">{{ error() }}</div>
   }
+  <!-- an admin: the class of a public picture (its name and categories are in the form) -->
+  <app-admin-classify [picture]="picture()" [classOnly]="true" (pictureSaved)="picture.set($event)" />
   <play-picture-form [pictureId]="id" [cameSaved]="cameSaved" (access)="mayChange.set($event)" (saved)="read()" (cancelled)="leave()" (roundsRemoved)="rounds.load()" />
   @if (picture(); as p) {
     <play-share-picture class="mt-3" [jigsaw]="p" [renewable]="true" />

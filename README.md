@@ -1,4 +1,4 @@
-# Karins jigsaw
+# Karin's jigsaw
 
 Make a jigsaw puzzle from any picture and put it together on the screen, alone or with others: users, rounds, timing. Texts and the user guide are in English, Norwegian, Swedish, Danish, Finnish, German, French, Spanish and Dutch.
 

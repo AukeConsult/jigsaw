@@ -4,7 +4,7 @@
 
 ## 1. Utilisation à vos risques
 
-Karins jigsaw est fourni en l’état. Vous l’utilisez à vos propres risques. Nous ne promettons pas qu’il soit toujours disponible ou sans erreurs, ni que les images, les parties ou les réglages ne soient jamais perdus. Gardez votre propre copie des images auxquelles vous tenez. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes ou dommages liés à l’utilisation de l’application.
+Karin's jigsaw est fourni en l’état. Vous l’utilisez à vos propres risques. Nous ne promettons pas qu’il soit toujours disponible ou sans erreurs, ni que les images, les parties ou les réglages ne soient jamais perdus. Gardez votre propre copie des images auxquelles vous tenez. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes ou dommages liés à l’utilisation de l’application.
 
 ## 2. Vos images restent les vôtres
 
@@ -42,7 +42,7 @@ Vous êtes responsable du contenu et du prix de vos lots, ainsi que des impôts 
 
 ### Pour les acheteurs
 
-L’achat d’un lot vous donne le droit de jouer avec ses images dans Karins jigsaw pour votre usage personnel. Vous n’acquérez pas la propriété des images. Vous ne pouvez pas les copier, les publier, les vendre ni les transmettre.
+L’achat d’un lot vous donne le droit de jouer avec ses images dans Karin's jigsaw pour votre usage personnel. Vous n’acquérez pas la propriété des images. Vous ne pouvez pas les copier, les publier, les vendre ni les transmettre.
 
 ## 6. Suppression et remboursement
 

@@ -30,7 +30,7 @@ import { findById, patchById } from "../common/document-store";
 /** How many pictures of an account that is deleted are taken away at the same time. */
 const PURGE_AT_ONCE = 10;
 
-/** The address the API of Karins jigsaw answers on (Hosting forwards the full path to the function). */
+/** The address the API of Karin's jigsaw answers on (Hosting forwards the full path to the function). */
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */

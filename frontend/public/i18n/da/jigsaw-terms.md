@@ -4,7 +4,7 @@
 
 ## 1. Brug på eget ansvar
 
-Karins jigsaw leveres, som den er. Du bruger den på egen risiko. Vi lover ikke, at den altid er tilgængelig eller uden fejl, eller at billeder, runder eller indstillinger aldrig går tabt. Gem din egen kopi af billeder, du holder af. I det omfang loven tillader det, er vi ikke ansvarlige for tab eller skade ved brug af appen.
+Karin's jigsaw leveres, som den er. Du bruger den på egen risiko. Vi lover ikke, at den altid er tilgængelig eller uden fejl, eller at billeder, runder eller indstillinger aldrig går tabt. Gem din egen kopi af billeder, du holder af. I det omfang loven tillader det, er vi ikke ansvarlige for tab eller skade ved brug af appen.
 
 ## 2. Dine billeder er dine
 
@@ -42,7 +42,7 @@ Du er ansvarlig for indholdet og prisen i dine pakker og for eventuel skat af di
 
 ### For købere
 
-Når du køber en pakke, får du ret til at spille dens billeder i Karins jigsaw til eget personligt brug. Du får ikke ejerskab til billederne. Du må ikke kopiere, offentliggøre, sælge eller give dem videre.
+Når du køber en pakke, får du ret til at spille dens billeder i Karin's jigsaw til eget personligt brug. Du får ikke ejerskab til billederne. Du må ikke kopiere, offentliggøre, sælge eller give dem videre.
 
 ## 6. Fjernelse og tilbagebetaling
 

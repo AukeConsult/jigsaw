@@ -1,4 +1,4 @@
-# Karins jigsaw for iPhone
+# Karin's jigsaw for iPhone
 
 A thin iPhone app (Capacitor, Swift Package Manager) that loads the web app from `server.url` in `frontend/capacitor.config.json`
 (https://karins-jigsaw.web.app). Same idea as `client-wrappers/android/`: deploy the web app and the iPhone app shows the new version.

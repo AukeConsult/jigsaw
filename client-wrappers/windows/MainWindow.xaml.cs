@@ -12,7 +12,7 @@ namespace KarinsJigsaw;
 /// </summary>
 public partial class MainWindow : Window
 {
-    public const string WindowTitle = "Karins jigsaw";
+    public const string WindowTitle = "Karin's jigsaw";
     private const string AppUrl = "https://karins-jigsaw.web.app/play";
 
     /// <summary>Pages that may open INSIDE the app (the app itself and the pages of the sign-in popup). Every other link opens in the browser.</summary>
@@ -69,7 +69,7 @@ public partial class MainWindow : Window
         }
         catch (WebView2RuntimeNotFoundException)
         {
-            MessageBox.Show("Karins jigsaw needs the Microsoft Edge WebView2 Runtime (it is part of Windows 11 and of Microsoft Edge).\n\nInstall it from https://go.microsoft.com/fwlink/p/?LinkId=2124703 and start the app again.",
+            MessageBox.Show("Karin's jigsaw needs the Microsoft Edge WebView2 Runtime (it is part of Windows 11 and of Microsoft Edge).\n\nInstall it from https://go.microsoft.com/fwlink/p/?LinkId=2124703 and start the app again.",
                 WindowTitle, MessageBoxButton.OK, MessageBoxImage.Information);
             Application.Current.Shutdown();
             return;

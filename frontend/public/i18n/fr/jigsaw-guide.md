@@ -39,3 +39,4 @@ Choisis ce que tu veux lire. Le bouton **Aide** d’une page ouvre l’aide de c
 - Pour mettre des images en **Vue publique**, afin que tout le monde puisse y jouer, il faut être approuvé comme **Éditeur** : envoie un e-mail à [karinauke2@gmail.com](mailto:karinauke2@gmail.com) et demande-le.
 - Tu peux aussi partager une image privée avec des amis : appuie sur **Partager** en dessous. Toute personne qui reçoit le lien peut y jouer. Là où tu publies le lien, l’image est affichée.
 - Tu peux jouer et ajouter des images sans donner ton nom. Elles sont gardées pour ce navigateur et supprimées après 30 jours sans utilisation. Donne ton nom pour les garder.
+- Sur la page d’accueil, appuie au **centre** d’une image pour la jouer. Appuie ailleurs pour voir ou modifier l’image.

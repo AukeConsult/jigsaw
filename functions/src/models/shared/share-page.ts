@@ -25,15 +25,15 @@ export interface ShareWords {
 }
 
 const WORDS: Readonly<Record<string, ShareWords>> = {
-  en: { locale: 'en_GB', invite: 'Put this picture together on Karins jigsaw. No account needed.', about: 'Make a jigsaw puzzle from any picture and put it together on the screen.', open: 'Open the puzzle' },
-  nb: { locale: 'nb_NO', invite: 'Pusle dette bildet i Karins jigsaw. Du trenger ingen konto.', about: 'Lag et puslespill av et hvilket som helst bilde og pusle det på skjermen.', open: 'Åpne puslespillet' },
-  sv: { locale: 'sv_SE', invite: 'Lägg pussel med den här bilden i Karins jigsaw. Inget konto behövs.', about: 'Gör ett pussel av vilken bild som helst och lägg det på skärmen.', open: 'Öppna pusslet' },
-  da: { locale: 'da_DK', invite: 'Læg puslespil med dette billede i Karins jigsaw. Du behøver ingen konto.', about: 'Lav et puslespil af et hvilket som helst billede og læg det på skærmen.', open: 'Åbn puslespillet' },
-  fi: { locale: 'fi_FI', invite: 'Kokoa tämä kuva palapeliksi Karins jigsaw -sovelluksessa. Tiliä ei tarvita.', about: 'Tee mistä tahansa kuvasta palapeli ja kokoa se näytöllä.', open: 'Avaa palapeli' },
-  de: { locale: 'de_DE', invite: 'Setze dieses Bild bei Karins jigsaw zusammen. Ganz ohne Konto.', about: 'Mache aus jedem Bild ein Puzzle und setze es am Bildschirm zusammen.', open: 'Puzzle öffnen' },
-  fr: { locale: 'fr_FR', invite: 'Reconstituez cette image sur Karins jigsaw. Aucun compte nécessaire.', about: 'Faites un puzzle de n’importe quelle image et reconstituez-le à l’écran.', open: 'Ouvrir le puzzle' },
-  es: { locale: 'es_ES', invite: 'Arma esta imagen en Karins jigsaw. No necesitas cuenta.', about: 'Haz un puzle con cualquier imagen y ármalo en la pantalla.', open: 'Abrir el puzle' },
-  nl: { locale: 'nl_NL', invite: 'Leg deze afbeelding als puzzel in Karins jigsaw. Je hebt geen account nodig.', about: 'Maak van elke afbeelding een puzzel en leg hem op het scherm.', open: 'Puzzel openen' },
+  en: { locale: 'en_GB', invite: "Put this picture together on Karin's jigsaw. No account needed.", about: 'Make a jigsaw puzzle from any picture and put it together on the screen.', open: 'Open the puzzle' },
+  nb: { locale: 'nb_NO', invite: "Pusle dette bildet i Karin's jigsaw. Du trenger ingen konto.", about: 'Lag et puslespill av et hvilket som helst bilde og pusle det på skjermen.', open: 'Åpne puslespillet' },
+  sv: { locale: 'sv_SE', invite: "Lägg pussel med den här bilden i Karin's jigsaw. Inget konto behövs.", about: 'Gör ett pussel av vilken bild som helst och lägg det på skärmen.', open: 'Öppna pusslet' },
+  da: { locale: 'da_DK', invite: "Læg puslespil med dette billede i Karin's jigsaw. Du behøver ingen konto.", about: 'Lav et puslespil af et hvilket som helst billede og læg det på skærmen.', open: 'Åbn puslespillet' },
+  fi: { locale: 'fi_FI', invite: "Kokoa tämä kuva palapeliksi Karin's jigsaw -sovelluksessa. Tiliä ei tarvita.", about: 'Tee mistä tahansa kuvasta palapeli ja kokoa se näytöllä.', open: 'Avaa palapeli' },
+  de: { locale: 'de_DE', invite: "Setze dieses Bild bei Karin's jigsaw zusammen. Ganz ohne Konto.", about: 'Mache aus jedem Bild ein Puzzle und setze es am Bildschirm zusammen.', open: 'Puzzle öffnen' },
+  fr: { locale: 'fr_FR', invite: "Reconstituez cette image sur Karin's jigsaw. Aucun compte nécessaire.", about: 'Faites un puzzle de n’importe quelle image et reconstituez-le à l’écran.', open: 'Ouvrir le puzzle' },
+  es: { locale: 'es_ES', invite: "Arma esta imagen en Karin's jigsaw. No necesitas cuenta.", about: 'Haz un puzle con cualquier imagen y ármalo en la pantalla.', open: 'Abrir el puzle' },
+  nl: { locale: 'nl_NL', invite: "Leg deze afbeelding als puzzel in Karin's jigsaw. Je hebt geen account nodig.", about: 'Maak van elke afbeelding een puzzel en leg hem op het scherm.', open: 'Puzzel openen' },
 };
 
 export class SharePage {
@@ -63,6 +63,6 @@ export class SharePage {
     const invite = SharePage.words(language).invite;
     const about = (words.description ?? '').replace(/\s+/g, ' ').trim();
     const all = about ? `${invite} ${about}` : invite;
-    return { title: words.name.trim() || 'Karins jigsaw', text: all.length > SHARE_TEXT_MAX ? `${all.slice(0, SHARE_TEXT_MAX - 1).trimEnd()}…` : all };
+    return { title: words.name.trim() || "Karin's jigsaw", text: all.length > SHARE_TEXT_MAX ? `${all.slice(0, SHARE_TEXT_MAX - 1).trimEnd()}…` : all };
   }
 }

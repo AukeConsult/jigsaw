@@ -7,6 +7,7 @@ import { AccountAliases } from '../../../app/jigsaw/account-aliases';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
 import { FavoritesService } from '../../../app/jigsaw/favorites.service';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
+import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { snapLevelOfJigsaw } from '../../../app/jigsaw/snap-level';
 import { SolvedService } from '../../../app/jigsaw/solved.service';
@@ -14,8 +15,9 @@ import { pieceGrid } from '../../../app/models/shared/jigsaw';
 import { JigsawCategories } from '../../../app/models/shared/category';
 import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
+import { TileShapes } from '../../../app/models/shared/tile-shape';
 
-/** One jigsaw as a card: its picture, the name, for a ready jigsaw the pieces and the difficulty, and the details; how much of this is shown is the player's choice (`TileDetails`). Press it to open its puzzle, or, for a picture, the start of a round. */
+/** One jigsaw as a card: its picture, the name, for a ready jigsaw the pieces and the difficulty, and the details; how much of this is shown is the player's choice (`TileDetails`). Press it to open its puzzle, or, for a picture, the start of a round. **On the home page (`centrePlay`) only the middle of the picture does that**: a press anywhere else on the card opens the page of the picture, to change it or, for who may not, to look at it. */
 @Component({
   selector: 'play-card',
   imports: [TranslocoDirective, RouterLink, DatePipe, CategoryTags, ArrivingPicture],
@@ -30,8 +32,11 @@ export class PlayCard {
   protected readonly favorites = inject(FavoritesService);
   private readonly solved = inject(SolvedService);
   private readonly aliases = inject(AccountAliases);
+  private readonly users = inject(JigsawUserService);
 
   readonly jigsaw = input.required<JigsawSummary>();
+  /** only a press in the middle of the picture (a quarter of its area, `TileShapes.inPlayArea`) plays it: the home page */
+  readonly centrePlay = input(false);
   /** the alias of the account the picture is from is stamped on it (not where the page says it once for all of them) */
   readonly stamp = input(true);
   /** the card is in the detail of this package: a press opens the page of the picture ready to be changed, not the start of a round */
@@ -47,6 +52,36 @@ export class PlayCard {
 
   /** the heart was just pressed to make it a favorite: it pops (a card that is read with the heart already full stays still) */
   protected readonly popped = signal(false);
+
+  /** The picture was pressed (a press by the keyboard has no place: it plays). */
+  protected pressedPicture(event: MouseEvent): void {
+    if (!this.centrePlay() || event.detail === 0) return this.show();
+    const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    if (TileShapes.inPlayArea((event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height)) this.show();
+    else this.change();
+  }
+
+  protected pressedName(): void {
+    if (this.centrePlay()) this.change();
+    else this.show();
+  }
+
+  /** A press on the card beside its buttons and links: only where the middle of the picture alone plays does it do anything. */
+  protected pressedBeside(event: MouseEvent): void {
+    if (this.centrePlay() && !(event.target as Element).closest('button, a')) this.change();
+  }
+
+  /**
+   * Where only the middle of the picture plays, a press elsewhere: the page of the picture, where its owner and an admin change it (and an admin classifies it) and others only look at it. **An admin on a
+   * picture of a package that is not theirs only looks and classifies** (they have it as a buyer), which is done on the page before the puzzle.
+   */
+  private change(): void {
+    const me = this.users.acting();
+    const { id, ownerUid, packageId } = this.jigsaw();
+    const buyingAdmin = !!packageId && this.users.isAdmin() && ownerUid !== me?.id;
+    if (buyingAdmin) void this.router.navigate(['/play/round', id]);
+    else void this.router.navigate(['/play/mine/picture', id], { queryParams: { from: 'list' } });
+  }
 
   /** The card was pressed: it opens the page before the puzzle (`/play/round/:id`): a ready jigsaw is looked at there, and a picture, which is cut in each round, has its round chosen. */
   protected show(): void {

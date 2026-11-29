@@ -1,4 +1,4 @@
-# Karins jigsaw for Windows
+# Karin's jigsaw for Windows
 
 A native Windows app (.NET 8, WPF) with the Microsoft Edge WebView2 control that shows the live web app, the same idea as
 `client-wrappers/android/` and `client-wrappers/ios/`. The web app stays the one code base: deploy it and this app shows the new version, nothing to rebuild or reinstall.

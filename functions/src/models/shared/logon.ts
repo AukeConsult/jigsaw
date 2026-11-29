@@ -1,6 +1,6 @@
 import { UserLevel } from './user-level';
 
-// A person who signs in with Firebase (Google, e-mail, phone). Karins jigsaw and Seven Friends are in the same Firebase project, so a login is one login for both, and the
+// A person who signs in with Firebase (Google, e-mail, phone). Karin's jigsaw and Seven Friends are in the same Firebase project, so a login is one login for both, and the
 // account of a person is ONE document in the collection `user-account` (the id is the Firebase UID). This is the same document that Seven Friends keeps, written with the same
 // fields and the same rules (`LogonAccounts.stored` is what Seven Friends' `POST /users/sync` does), so the two apps never disagree about who somebody is. The jigsaw writes only
 // what a login proves; what Seven Friends keeps in the document besides (profile, circles, medals) is left as it is.

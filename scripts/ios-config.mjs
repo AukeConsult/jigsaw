@@ -38,7 +38,7 @@ export async function run(env, write = writeFileSync) {
     console.log(`Found the iOS app ${bundleId} (${app.appId}).`);
   } else {
     console.log(`No iOS app ${bundleId} in ${projectId} yet: creating it...`);
-    let operation = await call(token, `${project}/iosApps`, { method: 'POST', body: JSON.stringify({ bundleId, displayName: 'Karins jigsaw' }) });
+    let operation = await call(token, `${project}/iosApps`, { method: 'POST', body: JSON.stringify({ bundleId, displayName: "Karin's jigsaw" }) });
     for (let i = 0; i < 30 && !operation.done; i++) {
       await new Promise((resolve) => setTimeout(resolve, 2000));
       operation = await call(token, `/v1/${operation.name}`);

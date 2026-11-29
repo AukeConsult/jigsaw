@@ -4,7 +4,7 @@
 
 ## 1. Gebruik op eigen risico
 
-Karins jigsaw wordt aangeboden zoals het is. Je gebruikt het op eigen risico. Wij beloven niet dat het altijd beschikbaar of foutloos is, of dat foto's, rondes of instellingen nooit verloren gaan. Bewaar een eigen kopie van foto's die je dierbaar zijn. Voor zover de wet het toestaat, zijn wij niet aansprakelijk voor verlies of schade door het gebruik van de app.
+Karin's jigsaw wordt aangeboden zoals het is. Je gebruikt het op eigen risico. Wij beloven niet dat het altijd beschikbaar of foutloos is, of dat foto's, rondes of instellingen nooit verloren gaan. Bewaar een eigen kopie van foto's die je dierbaar zijn. Voor zover de wet het toestaat, zijn wij niet aansprakelijk voor verlies of schade door het gebruik van de app.
 
 ## 2. Je foto's zijn van jou
 
@@ -42,7 +42,7 @@ Je bent verantwoordelijk voor de inhoud en de prijs van je pakketten, en voor ev
 
 ### Voor kopers
 
-Met de aankoop van een pakket krijg je het recht de foto's ervan in Karins jigsaw te spelen voor persoonlijk gebruik. Je krijgt geen eigendom van de foto's. Je mag ze niet kopiëren, publiceren, verkopen of doorgeven.
+Met de aankoop van een pakket krijg je het recht de foto's ervan in Karin's jigsaw te spelen voor persoonlijk gebruik. Je krijgt geen eigendom van de foto's. Je mag ze niet kopiëren, publiceren, verkopen of doorgeven.
 
 ## 6. Verwijdering en terugbetaling
 

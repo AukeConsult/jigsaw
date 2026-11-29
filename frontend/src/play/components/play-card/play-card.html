@@ -3,10 +3,10 @@
   @let name = words().name;
   @let description = words().description;
   <!-- a private picture (only its owner sees it) has a border, so it is not forgotten and left private -->
-  <div class="card" [class.card-private]="item.visibility === 'owner'" [title]="item.visibility === 'owner' ? (t('play.onlyYou') || 'Only you see it') : ''">
-    <!-- the picture: pressed, it opens (as the name does) -->
+  <div class="card" [class.card-private]="item.visibility === 'owner'" [title]="item.visibility === 'owner' ? (t('play.onlyYou') || 'Only you see it') : ''" (click)="pressedBeside($event)">
+    <!-- the picture: pressed, it opens (as the name does); on the home page only its middle plays, see `centrePlay` -->
     <div class="position-relative tile-marks">
-      <button type="button" class="d-block w-100 p-0 border-0 bg-transparent" (click)="show()" [title]="name" [attr.aria-label]="t('play.playName', { name: name }) || 'Show ' + name">
+      <button type="button" class="d-block w-100 p-0 border-0 bg-transparent" (click)="pressedPicture($event)" [title]="name" [attr.aria-label]="t('play.playName', { name: name }) || 'Show ' + name">
         <div class="tile-picture ratio ratio-4x3 bg-body-secondary rounded-top overflow-hidden">
           @if (!noPicture()) {
             <img appArriving class="object-fit-cover" [src]="pictureUrl()" loading="lazy" decoding="async" alt="" (error)="noPicture.set(true)">
@@ -46,7 +46,7 @@
       </div>
     </div>
     <div class="tile-text card-body text-break">
-      <button type="button" class="card-name text-name text-decoration-none p-0 border-0 bg-transparent text-start" (click)="show()">{{ name }}@if (item.timed !== false) {<i class="bi bi-stopwatch tile-details tiny ms-1 text-body-secondary" [title]="t('play.timed') || 'Timed'" aria-hidden="true"></i>}@if (item.visibility === 'hidden') {<i class="bi bi-eye-slash tile-details tiny ms-1 text-body-secondary" [title]="t('play.hiddenNote') || 'Hidden: only in your list of jigsaws'" aria-hidden="true"></i>}@if (item.visibility === 'owner') {<i class="bi bi-lock tile-details tiny ms-1 text-body-secondary" [title]="t('play.onlyYou') || 'Only you see it'" aria-hidden="true"></i>}</button>
+      <button type="button" class="card-name text-name text-decoration-none p-0 border-0 bg-transparent text-start" (click)="pressedName()">{{ name }}@if (item.timed !== false) {<i class="bi bi-stopwatch tile-details tiny ms-1 text-body-secondary" [title]="t('play.timed') || 'Timed'" aria-hidden="true"></i>}@if (item.visibility === 'hidden') {<i class="bi bi-eye-slash tile-details tiny ms-1 text-body-secondary" [title]="t('play.hiddenNote') || 'Hidden: only in your list of jigsaws'" aria-hidden="true"></i>}@if (item.visibility === 'owner') {<i class="bi bi-lock tile-details tiny ms-1 text-body-secondary" [title]="t('play.onlyYou') || 'Only you see it'" aria-hidden="true"></i>}</button>
       @if (!isPicture()) {
         <!-- a ready jigsaw: how many pieces and how hard (the words are in the tooltips). A picture says neither: they are chosen when a round starts -->
         <div class="text-body-secondary tiny">

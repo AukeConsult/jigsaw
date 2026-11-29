@@ -4,7 +4,7 @@
 
 ## 1. Käyttö omalla vastuulla
 
-Karins jigsaw tarjotaan sellaisenaan. Käytät sitä omalla vastuullasi. Emme lupaa, että se on aina käytettävissä tai virheetön, tai että kuvat, kierrokset tai asetukset eivät koskaan häviä. Säilytä oma kopio sinulle tärkeistä kuvista. Lain sallimissa rajoissa emme vastaa sovelluksen käytöstä aiheutuvista menetyksistä tai vahingoista.
+Karin's jigsaw tarjotaan sellaisenaan. Käytät sitä omalla vastuullasi. Emme lupaa, että se on aina käytettävissä tai virheetön, tai että kuvat, kierrokset tai asetukset eivät koskaan häviä. Säilytä oma kopio sinulle tärkeistä kuvista. Lain sallimissa rajoissa emme vastaa sovelluksen käytöstä aiheutuvista menetyksistä tai vahingoista.
 
 ## 2. Kuvasi ovat sinun
 
@@ -42,7 +42,7 @@ Vastaat pakettiesi sisällöstä ja hinnasta sekä tuloistasi mahdollisesti maks
 
 ### Ostajille
 
-Paketin ostaminen antaa sinulle oikeuden pelata sen kuvia Karins jigsaw -sovelluksessa omaan henkilökohtaiseen käyttöösi. Et saa kuvien omistusoikeutta. Et saa kopioida, julkaista, myydä etkä välittää niitä eteenpäin.
+Paketin ostaminen antaa sinulle oikeuden pelata sen kuvia Karin's jigsaw -sovelluksessa omaan henkilökohtaiseen käyttöösi. Et saa kuvien omistusoikeutta. Et saa kopioida, julkaista, myydä etkä välittää niitä eteenpäin.
 
 ## 6. Poistaminen ja hyvitykset
 

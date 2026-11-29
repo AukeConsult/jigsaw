@@ -23,7 +23,7 @@ export interface PlayMenuItem {
   readonly english?: string;
   /** the entry is the choice of the language (the flag and name of the language in use, and the list one step down): it has no icon or words of its own */
   readonly language?: boolean;
-  /** the entry is the name of the app, the logo with "Karins jigsaw", instead of an icon and words */
+  /** the entry is the name of the app, the logo with "Karin's jigsaw", instead of an icon and words */
   readonly brand?: boolean;
   /** the entry is the help of the page that is open: it leads to that page's own help (`withHelp`) */
   readonly help?: boolean;
@@ -49,7 +49,7 @@ export interface MenuMay {
 // **A menu is kept small**: it takes room from the page, so it has what is used where it is shown, six entries or so besides the name of the app. What is chosen once (the language, what the home page shows) is a preference. **The
 // last entry of every menu is Help** (on the home page it is Info, to the welcome; **the language, where a menu has it, is at the very bottom**, and the home page has the person icon after it) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
 
-/** The first entry of every menu: the name of the app, "Karins jigsaw" with the logo, and it goes home (`/`, the list). So the name is on every page, inside the helper. */
+/** The first entry of every menu: the name of the app, "Karin's jigsaw" with the logo, and it goes home (`/`, the list). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
 
 /** The entry "Logon", to the account page: for a visitor whose account has no name yet. (Somebody with no account at all has Add picture in its place.) */

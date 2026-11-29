@@ -1,4 +1,4 @@
-// The look of Karins jigsaw: the one place for fonts, colours, sizes, layers and the classes the components use.
+// The look of Karin's jigsaw: the one place for fonts, colours, sizes, layers and the classes the components use.
 //
 // Bootstrap (`vendor/bootstrap.min.css`) is loaded before this file. Its own variables (`--bs-*`) are set here from our tokens (`--app-*`).
 // The rule: a component takes its fonts, colours and sizes from here, by a class or by a token. No colour, font or fixed size is written in a template or a
@@ -3831,7 +3831,7 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   user-select: none;
 }
 
-// ---- the pages of Karins jigsaw ----------------------------------------------------------------------------------------------------------------
+// ---- the pages of Karin's jigsaw ----------------------------------------------------------------------------------------------------------------
 .guide {
   max-width: 50rem; // the user guide, shown from Markdown
 

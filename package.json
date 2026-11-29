@@ -3,7 +3,7 @@
   "private": true,
   "license": "PolyForm-Noncommercial-1.0.0",
   "author": "Leif Auke <leif@auke.no> (Blueboot R&D AS)",
-  "description": "Karins jigsaw",
+  "description": "Karin's jigsaw",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AukeConsult/jigsaw.git"

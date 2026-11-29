@@ -1,4 +1,4 @@
-// The languages of Karins jigsaw: the languages the app is shown in, and the language of a jigsaw (what its name and description are written in) and of a user (the
+// The languages of Karin's jigsaw: the languages the app is shown in, and the language of a jigsaw (what its name and description are written in) and of a user (the
 // language the app is shown in for them). One list, so the app, the forms, the search and the API agree.
 
 /** One language: its code (as the texts are kept: `i18n/<code>`) and its name as it is written in that language. */

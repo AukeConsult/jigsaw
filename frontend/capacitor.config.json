@@ -1,6 +1,6 @@
 {
   "appId": "io.karinsjigsaw.app",
-  "appName": "Karins jigsaw",
+  "appName": "Karin's jigsaw",
   "webDir": "dist/frontend/browser",
   "android": {
     "path": "../client-wrappers/android"

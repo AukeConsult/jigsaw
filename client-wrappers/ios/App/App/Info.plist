@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Karins jigsaw</string>
+        <string>Karin's jigsaw</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -24,7 +24,7 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<!-- TODO: Take a photo is switched off (TODO.md). It opens the camera, and iOS closes an app that does so without saying why: bring these back with it.
 	<key>NSCameraUsageDescription</key>
-	<string>Karins jigsaw uses the camera only when you take a photo to make a jigsaw of it.</string>
+	<string>Karin's jigsaw uses the camera only when you take a photo to make a jigsaw of it.</string>
 	-->
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

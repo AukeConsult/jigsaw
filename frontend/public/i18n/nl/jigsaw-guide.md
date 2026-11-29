@@ -39,3 +39,4 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 - Om afbeeldingen op **Openbaar tonen** te zetten, zodat iedereen ze kan spelen, moet je als **Uitgever** worden goedgekeurd: stuur een e-mail naar [karinauke2@gmail.com](mailto:karinauke2@gmail.com) en vraag erom.
 - Je kunt een privé-afbeelding ook met vrienden delen: tik eronder op **Delen**. Iedereen die de link krijgt, kan hem spelen. Waar je de link plaatst, is de afbeelding te zien.
 - Je kunt spelen en afbeeldingen toevoegen zonder je naam op te geven. Ze worden voor deze browser bewaard en na 30 dagen zonder gebruik verwijderd. Geef je naam om ze te houden.
+- Druk op de startpagina op het **midden** van een afbeelding om haar te spelen. Druk ergens anders om de afbeelding te bekijken of te wijzigen.

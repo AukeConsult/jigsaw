@@ -4,6 +4,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../../app/core/i18n';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
+import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { PackageMark } from '../../../app/jigsaw/package-mark/package-mark';
 import { PictureForm } from '../../components/picture-form/picture-form';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
@@ -18,7 +19,7 @@ import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
  */
 @Component({
   selector: 'play-picture',
-  imports: [TranslocoDirective, RouterLink, PictureForm, PictureRounds, SharePicture, PackageMark],
+  imports: [TranslocoDirective, RouterLink, PictureForm, PictureRounds, SharePicture, PackageMark, AdminClassify],
   providers: [provideTranslocoScope('jigsawUser', 'play')],
   host: { class: 'd-block' },
   templateUrl: './picture.html',
@@ -38,6 +39,9 @@ export class PlayPicture {
 
   /** opened from the page before the puzzle (`?from=round`, where the owner or an admin has Edit or delete): Cancel goes back there; after Delete there is nothing to go back to */
   protected readonly fromRound = this.address.queryParamMap.get('from') === 'round';
+
+  /** opened from the home page, by a press beside the middle of a picture (`?from=list`): Close and Delete go back there */
+  protected readonly fromList = this.address.queryParamMap.get('from') === 'list';
 
   /** the page of a new picture sent the person here as it was saved (kept with the entry of the history) */
   protected readonly cameSaved = (history.state?.saved as { ai: boolean } | undefined) ?? null;
@@ -68,7 +72,7 @@ export class PlayPicture {
   /** back to where the picture was opened from */
   protected leave(): Promise<boolean> {
     if (this.fromRound) return this.router.navigate(['/play/round', this.id], { replaceUrl: true });
-    return this.router.navigateByUrl(this.packagePage || '/play/mine/pictures');
+    return this.router.navigateByUrl(this.packagePage || (this.fromList ? '/play/list' : '/play/mine/pictures'));
   }
 
   /** The picture is deleted for good, with its picture and all its rounds (only its owner can), and the person goes back to the list of their pictures. */

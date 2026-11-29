@@ -9,7 +9,8 @@ import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays
 // The page behind a link that is posted on social media: it tells the social site the picture, its name and a few words, only for a picture the link may open, and takes a person to the page before the puzzle.
 
 const SITE = "https://example.test";
-const meta = (html: string, name: string) => new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`).exec(html)?.[1];
+/** what a tag of the head says, as a site reads it (the page writes an apostrophe as an entity) */
+const meta = (html: string, name: string) => new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`).exec(html)?.[1].replaceAll("&#39;", "'");
 
 function setup() {
   const versions = new Map<string, number>();
@@ -93,7 +94,7 @@ describe("the page of a posted link", () => {
     expect((await page(`/s/${p.id}/image.jpg?k=${old}`)).status).toBe(200);
     await renew(p.id);
     expect((await page(`/s/${p.id}/image.jpg?k=${old}`)).status).toBe(404); // also when the card was made a moment ago
-    expect(meta((await page(`/s/${p.id}?k=${old}`)).text, "og:title")).toBe("Karins jigsaw");
+    expect(meta((await page(`/s/${p.id}?k=${old}`)).text, "og:title")).toBe("Karin's jigsaw");
   });
 
   it("says the same plain thing about every picture it may not show", async () => {
@@ -106,7 +107,7 @@ describe("the page of a posted link", () => {
       const got = await page(`/s/${id}?l=en&k=${"x".repeat(32)}`);
       expect(got.status).toBe(200);
       expect(got.text.replaceAll(id, "ID")).toBe((await page("/s/jigsaw-99999?l=en")).text.replaceAll("jigsaw-99999", "ID"));
-      expect(meta(got.text, "og:title")).toBe("Karins jigsaw");
+      expect(meta(got.text, "og:title")).toBe("Karin's jigsaw");
       expect(meta(got.text, "og:image")).toBe(`${SITE}/images/share-card.png`);
       expect(got.text).not.toContain("Our cat");
       expect((await page(`/s/${id}/image.jpg`)).status).toBe(404);

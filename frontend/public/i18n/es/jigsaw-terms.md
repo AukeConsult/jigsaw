@@ -4,7 +4,7 @@
 
 ## 1. Uso bajo tu propio riesgo
 
-Karins jigsaw se ofrece tal como es. Lo usas bajo tu propio riesgo. No prometemos que esté siempre disponible o sin errores, ni que las imágenes, las partidas o los ajustes no se pierdan nunca. Guarda tu propia copia de las imágenes que te importen. En la medida en que la ley lo permita, no respondemos de pérdidas ni daños por el uso de la aplicación.
+Karin's jigsaw se ofrece tal como es. Lo usas bajo tu propio riesgo. No prometemos que esté siempre disponible o sin errores, ni que las imágenes, las partidas o los ajustes no se pierdan nunca. Guarda tu propia copia de las imágenes que te importen. En la medida en que la ley lo permita, no respondemos de pérdidas ni daños por el uso de la aplicación.
 
 ## 2. Tus imágenes son tuyas
 
@@ -42,7 +42,7 @@ Respondes del contenido y del precio de tus paquetes, y de los impuestos sobre t
 
 ### Para compradores
 
-Comprar un paquete te da derecho a jugar con sus imágenes en Karins jigsaw para tu uso personal. No obtienes la propiedad de las imágenes. No puedes copiarlas, publicarlas, venderlas ni pasarlas a otros.
+Comprar un paquete te da derecho a jugar con sus imágenes en Karin's jigsaw para tu uso personal. No obtienes la propiedad de las imágenes. No puedes copiarlas, publicarlas, venderlas ni pasarlas a otros.
 
 ## 6. Eliminación y reembolsos
 

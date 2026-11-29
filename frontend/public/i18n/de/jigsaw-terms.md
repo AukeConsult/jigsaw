@@ -4,7 +4,7 @@
 
 ## 1. Nutzung auf eigene Gefahr
 
-Karins jigsaw wird so bereitgestellt, wie es ist. Du nutzt es auf eigene Gefahr. Wir versprechen nicht, dass es immer verfügbar oder fehlerfrei ist oder dass Bilder, Runden oder Einstellungen nie verloren gehen. Bewahre von Bildern, die dir wichtig sind, eine eigene Kopie auf. Soweit das Gesetz es zulässt, haften wir nicht für Verluste oder Schäden durch die Nutzung der App.
+Karin's jigsaw wird so bereitgestellt, wie es ist. Du nutzt es auf eigene Gefahr. Wir versprechen nicht, dass es immer verfügbar oder fehlerfrei ist oder dass Bilder, Runden oder Einstellungen nie verloren gehen. Bewahre von Bildern, die dir wichtig sind, eine eigene Kopie auf. Soweit das Gesetz es zulässt, haften wir nicht für Verluste oder Schäden durch die Nutzung der App.
 
 ## 2. Deine Bilder gehören dir
 
@@ -42,7 +42,7 @@ Du bist für Inhalt und Preis deiner Pakete sowie für etwaige Steuern auf deine
 
 ### Für Käufer
 
-Mit dem Kauf eines Pakets erhältst du das Recht, seine Bilder in Karins jigsaw zum eigenen persönlichen Gebrauch zu spielen. Du erwirbst kein Eigentum an den Bildern. Du darfst sie nicht kopieren, veröffentlichen, verkaufen oder weitergeben.
+Mit dem Kauf eines Pakets erhältst du das Recht, seine Bilder in Karin's jigsaw zum eigenen persönlichen Gebrauch zu spielen. Du erwirbst kein Eigentum an den Bildern. Du darfst sie nicht kopieren, veröffentlichen, verkaufen oder weitergeben.
 
 ## 6. Entfernung und Rückerstattung
 

@@ -10,11 +10,13 @@
               <label class="btn btn-sm btn-outline-primary px-3" [for]="'admin-class-' + g">{{ g }}</label>
             }
           </div>
-          <button type="button" class="link-action ms-auto" [attr.aria-expanded]="open()" (click)="open.set(!open())">
-            <i class="bi" [class.bi-chevron-down]="!open()" [class.bi-chevron-up]="open()" aria-hidden="true"></i>{{ t('userLevels.classify.more') || 'Name and categories' }}
-          </button>
+          @if (!classOnly()) {
+            <button type="button" class="link-action ms-auto" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+              <i class="bi" [class.bi-chevron-down]="!open()" [class.bi-chevron-up]="open()" aria-hidden="true"></i>{{ t('userLevels.classify.more') || 'Name and categories' }}
+            </button>
+          }
         </div>
-        @if (open()) {
+        @if (open() && !classOnly()) {
           <div class="mt-2">
             <label class="form-label small mb-1" for="admin-class-name">{{ t('userLevels.classify.name') || 'Name' }}</label>
             <input #field id="admin-class-name" type="text" class="form-control form-control-sm mb-2" [attr.maxlength]="nameMax()" [value]="name()" (change)="setName(field)">

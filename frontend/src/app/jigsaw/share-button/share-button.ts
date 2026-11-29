@@ -32,7 +32,7 @@ export class ShareButton {
   protected services: ReturnType<typeof ShareLinks.services> = [];
 
   private page(): { url: string; title: string } {
-    return { url: this.url() || window.location.origin + this.router.url.split(/[?#]/)[0], title: this.name() || document.title || 'Karins jigsaw' };
+    return { url: this.url() || window.location.origin + this.router.url.split(/[?#]/)[0], title: this.name() || document.title || "Karin's jigsaw" };
   }
 
   protected async press(event: MouseEvent): Promise<void> {

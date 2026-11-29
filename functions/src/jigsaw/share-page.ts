@@ -66,7 +66,7 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
     const key = secret ? String(req.query.k) : undefined; // only a key that opens the picture goes on
     const language = SharePage.language(req.query.l, jigsaw);
     const words = SharePage.words(language);
-    const { title, text } = jigsaw ? SharePage.of(jigsaw, language) : { title: "Karins jigsaw", text: words.about };
+    const { title, text } = jigsaw ? SharePage.of(jigsaw, language) : { title: "Karin's jigsaw", text: words.about };
     const address = isPictureId(id) ? SharePage.link(deps.site, id, language, key) : deps.site;
     const image = jigsaw ? `${deps.site}${SHARE_PATH}/${id}/image.jpg${key ? `?k=${encodeURIComponent(key)}` : ""}` : `${deps.site}${APP_CARD}`;
     const go = isPictureId(id) ? SharePage.playPath(id, key) : "/play/list";
@@ -89,7 +89,7 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
         meta("name", "robots", "noindex"),
         meta("name", "description", text),
         meta("property", "og:type", "website"),
-        meta("property", "og:site_name", "Karins jigsaw"),
+        meta("property", "og:site_name", "Karin's jigsaw"),
         meta("property", "og:title", title),
         meta("property", "og:description", text),
         meta("property", "og:url", address), // the page itself: a site that goes to this address reads the same preview again

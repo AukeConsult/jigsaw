@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Karins jigsaw for Windows: a WPF window with the Microsoft Edge WebView2 control that shows the live web app. -->
+  <!-- Karin's jigsaw for Windows: a WPF window with the Microsoft Edge WebView2 control that shows the live web app. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
@@ -12,7 +12,7 @@
     <RootNamespace>KarinsJigsaw</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Version>1.0.0</Version>
-    <Product>Karins jigsaw</Product>
+    <Product>Karin's jigsaw</Product>
     <Company>Blueboot R&amp;D AS</Company>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>

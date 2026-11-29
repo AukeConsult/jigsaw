@@ -9,7 +9,7 @@ const DOWNLOADS = { android: 'installs/KarinsJigsaw.apk', windows: 'installs/Kar
 type Download = keyof typeof DOWNLOADS;
 
 /**
- * **How to get Karins jigsaw as an app** (the document, with no page round it: the app's info page frames it, at `/play/info/install`; `/install` leads there): the Android app and the Windows app to download, how to put the site on the
+ * **How to get Karin's jigsaw as an app** (the document, with no page round it: the app's info page frames it, at `/play/info/install`; `/install` leads there): the Android app and the Windows app to download, how to put the site on the
  * home screen of an iPhone or iPad, and how to install it from Chrome or Edge. The device of the visitor comes first. It has a Share button, so it can be sent to somebody who wants the app. A download is offered only when its file is on
  * the site.
  */
@@ -24,7 +24,7 @@ type Download = keyof typeof DOWNLOADS;
           <h1 class="mb-0 me-auto">{{ t('install.title') || 'Get the app' }}</h1>
           <app-share-button />
         </div>
-        <p>{{ t('install.intro') || 'Karins jigsaw works in any browser. You can also have it as an app on your phone, tablet or computer.' }}</p>
+        <p>{{ t('install.intro') || "Karin's jigsaw works in any browser. You can also have it as an app on your phone, tablet or computer." }}</p>
         @if (inApp) {
           <div class="alert alert-success py-2 small" role="status"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ t('install.alreadyInApp') || 'You are already using the app.' }}</div>
         }
@@ -36,7 +36,7 @@ type Download = keyof typeof DOWNLOADS;
                 <ol>
                   <li>{{ t('install.android.step1') || 'Open the downloaded file KarinsJigsaw.apk.' }}</li>
                   <li>{{ t('install.android.step2') || 'If Android asks, allow installing from this source (it asks once).' }}</li>
-                  <li>{{ t('install.android.step3') || 'Press Install, then open Karins jigsaw.' }}</li>
+                  <li>{{ t('install.android.step3') || "Press Install, then open Karin's jigsaw." }}</li>
                 </ol>
                 <ng-container *ngTemplateOutlet="download; context: { $implicit: 'android', label: t('install.android.download') || 'Download for Android', notReady: t('install.notReady') || 'This download is not ready yet.' }" />
                 <p class="text-body-secondary small mt-2">{{ t('install.android.note') || 'The app is not from Google Play, so Android may warn you. That is expected: choose to install anyway.' }}</p>
@@ -46,7 +46,7 @@ type Download = keyof typeof DOWNLOADS;
                 <ol>
                   <li>{{ t('install.windows.step1') || 'Run the downloaded file KarinsJigsawSetup.exe.' }}</li>
                   <li>{{ t('install.windows.step2') || 'If Windows says it protected your PC, press More info and then Run anyway.' }}</li>
-                  <li>{{ t('install.windows.step3') || 'Open Karins jigsaw from the Start menu.' }}</li>
+                  <li>{{ t('install.windows.step3') || "Open Karin's jigsaw from the Start menu." }}</li>
                 </ol>
                 <ng-container *ngTemplateOutlet="download; context: { $implicit: 'windows', label: t('install.windows.download') || 'Download for Windows', notReady: t('install.notReady') || 'This download is not ready yet.' }" />
                 <p class="text-body-secondary small mt-2">{{ t('install.windows.note') || 'Needs Windows 10 or 11.' }}</p>
@@ -57,14 +57,14 @@ type Download = keyof typeof DOWNLOADS;
                   <li>{{ t('install.ios.step1') || 'Open this page in Safari (not inside another app).' }}</li>
                   <li>{{ t('install.ios.step2') || 'Press the Share button (the square with an arrow pointing up).' }} <i class="bi bi-box-arrow-up" aria-hidden="true"></i></li>
                   <li>{{ t('install.ios.step3') || 'Scroll down and choose Add to Home Screen.' }} <i class="bi bi-plus-square" aria-hidden="true"></i></li>
-                  <li>{{ t('install.ios.step4') || 'Press Add. The Karins jigsaw icon is now on your home screen.' }}</li>
+                  <li>{{ t('install.ios.step4') || "Press Add. The Karin's jigsaw icon is now on your home screen." }}</li>
                 </ol>
                 <p class="text-body-secondary small">{{ t('install.ios.note') || 'On an iPhone or iPad only Safari can add a website to the home screen.' }}</p>
               }
               @case ('browser') {
                 <h2 id="install-browser"><i class="bi bi-browser-chrome me-2" aria-hidden="true"></i>{{ t('install.browser.title') || 'Install from the browser (Chrome and Edge)' }}</h2>
                 <ul>
-                  <li>{{ t('install.browser.chrome') || 'Chrome: press the install icon at the right end of the address bar, or open the menu (three dots) and choose Install Karins jigsaw (on Android: Install app).' }}</li>
+                  <li>{{ t('install.browser.chrome') || "Chrome: press the install icon at the right end of the address bar, or open the menu (three dots) and choose Install Karin's jigsaw (on Android: Install app)." }}</li>
                   <li>{{ t('install.browser.edge') || 'Edge: press the install icon at the right end of the address bar, or open the menu (three dots) and choose Apps, then Install this site as an app.' }}</li>
                 </ul>
                 <p class="text-body-secondary small">{{ t('install.browser.note') || 'The menus differ a little between versions. Look for Install.' }}</p>

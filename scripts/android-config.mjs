@@ -78,7 +78,7 @@ export async function run(env, write = writeFileSync) {
     console.log(`Found the Android app ${packageName} (${app.appId}).`);
   } else {
     console.log(`No Android app ${packageName} in ${projectId} yet: creating it...`);
-    let operation = await call(token, `${project}/androidApps`, { method: 'POST', body: JSON.stringify({ packageName, displayName: 'Karins jigsaw' }) });
+    let operation = await call(token, `${project}/androidApps`, { method: 'POST', body: JSON.stringify({ packageName, displayName: "Karin's jigsaw" }) });
     for (let i = 0; i < 30 && !operation.done; i++) {
       await new Promise((resolve) => setTimeout(resolve, 2000));
       operation = await call(token, `/v1/${operation.name}`);

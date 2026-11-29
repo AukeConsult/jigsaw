@@ -32,6 +32,8 @@ export class AdminClassify {
 
   readonly picture = input<JigsawSpec | null>(null);
   readonly pack = input<FeedItemData | null>(null);
+  /** only the class: where the name and the categories are changed by the page's own form */
+  readonly classOnly = input(false);
   /** the picture or the package as it is after a change was saved */
   readonly pictureSaved = output<JigsawSpec>();
   readonly packSaved = output<FeedItemData>();

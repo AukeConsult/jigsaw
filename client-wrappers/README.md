@@ -1,6 +1,6 @@
 # client-wrappers
 
-The native apps that wrap the live web app (`frontend/`). The web app stays the one code base; these folders only hold the shell of each platform. They were copied from Seven Friends (`client-wrappers/` there) and renamed: app id / bundle id `io.karinsjigsaw.app`, name "Karins jigsaw", address `https://karins-jigsaw.web.app` (`server.url` in `frontend/capacitor.config.json`).
+The native apps that wrap the live web app (`frontend/`). The web app stays the one code base; these folders only hold the shell of each platform. They were copied from Seven Friends (`client-wrappers/` there) and renamed: app id / bundle id `io.karinsjigsaw.app`, name "Karin's jigsaw", address `https://karins-jigsaw.web.app` (`server.url` in `frontend/capacitor.config.json`).
 
 | Folder | What | More |
 |---|---|---|
