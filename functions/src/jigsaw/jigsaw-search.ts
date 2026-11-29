@@ -1,6 +1,6 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
-import { JigsawIndex, JigsawSearch, JigsawSummary, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves } from "../models";
+import { Grades, JigsawIndex, JigsawSearch, JigsawSummary, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
 import { FeedEngine, FeedSources, TileSources } from "./feed-engine";
@@ -87,12 +87,14 @@ export function jigsawSearchRouter(
   keyed: (jigsaw: JigsawSummary) => Promise<JigsawSummary>,
   /** the packages of the person: got or bought, and made */
   packagesOf: FeedSources["packagesOf"],
+  /** only an admin is sent the class */
+  isAdmin: FeedSources["isAdmin"],
   /** the other tiles of the home page (none: the home page is the pictures alone) */
   tileSources?: TileSources,
 ): express.Router {
   const router = apiRouter();
   // what a person finds, how it is filtered, mixed and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
-  const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, keyed, packagesOf }, tileSources);
+  const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, keyed, packagesOf, isAdmin }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
   router.get("/mine", async (req, res) => {
@@ -109,7 +111,8 @@ export function jigsawSearchRouter(
     const own = (await store.ofOwner(me, SEARCH_MAX_READ, opening)).filter((j) => !req.query.movable || PackageMoves.may(j, me));
     const answer = JigsawSearch.mine(own, parsed.query, shownOnly);
     // with the descriptions: this list shows them, and changes them where they are read (a list without them would offer to write one over the one there is)
-    res.json({ ...answer, items: await Promise.all(answer.items.map((summary) => keyed(summary))) });
+    const items = await Promise.all(answer.items.map((summary) => keyed(summary)));
+    res.json({ ...answer, items: (await isAdmin(me)) ? items : items.map((summary) => Grades.without(summary)) });
   });
   // how many jigsaws there are for each choice of the filter, with the rest of it kept (what the Find page shows beside each tick)
   router.get("/facets", async (req, res) => {

@@ -1,3 +1,4 @@
+import { Grades, KeptGrade } from './grade';
 import { Puzzle } from './puzzle';
 import { PlacedFigure, PlacedObject, STORE_LEFT } from './placed';
 import { JigsawCategories } from './category';
@@ -74,6 +75,8 @@ export interface JigsawSpec {
   translations?: Translations;
   /** a jigsaw: the keys of the categories it is in (see `JigsawCategories`; none when it says nothing, at most `CATEGORIES_MAX_PER_JIGSAW`) */
   categories?: string[];
+  /** a jigsaw: its class, A or B, set by an admin (see `Grades`; nothing is C). A save of the whole jigsaw keeps what is there */
+  grade?: KeptGrade;
   /** a jigsaw: the motive difficulty, how hard the picture itself is to put together (see `JigsawMotives`; none when nobody has said it): a property of the jigsaw, not a category */
   motive?: MotiveLevel;
   /** horizontal size in pixels */
@@ -110,14 +113,14 @@ export interface JigsawSpec {
 }
 
 /** What the page sends to make a jigsaw. */
-export type JigsawInput = Pick<JigsawSpec, 'name' | 'author' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'pictureName' | 'packageId' | 'description' | 'categories' | 'motive' | 'language' | 'translations' | 'width' | 'height' | 'gridSize' | 'gridVisible' | 'placed' | 'storeWidth' | 'snapPercent' | 'cutShape' | 'frameWidth' | 'lineWidth' | 'lineColor' | 'backColor'>;
+export type JigsawInput = Pick<JigsawSpec, 'name' | 'author' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'pictureName' | 'packageId' | 'description' | 'categories' | 'grade' | 'motive' | 'language' | 'translations' | 'width' | 'height' | 'gridSize' | 'gridVisible' | 'placed' | 'storeWidth' | 'snapPercent' | 'cutShape' | 'frameWidth' | 'lineWidth' | 'lineColor' | 'backColor'>;
 
 /** The stored fields of a jigsaw except `placed` (the objects on its board, most of a big document) and the id: what a list that only names, counts or ranks jigsaws reads. A test keeps it in step with `JigsawInput`. */
-export const JIGSAW_HEAD_FIELDS = ['name', 'author', 'ownerUid', 'kind', 'visibility', 'timed', 'pictureName', 'packageId', 'description', 'categories', 'motive', 'language', 'translations', 'width', 'height', 'gridSize', 'gridVisible', 'storeWidth', 'snapPercent', 'cutShape', 'frameWidth', 'lineWidth', 'lineColor', 'backColor', 'createdAt'] as const satisfies readonly (keyof JigsawInput | 'createdAt')[];
+export const JIGSAW_HEAD_FIELDS = ['name', 'author', 'ownerUid', 'kind', 'visibility', 'timed', 'pictureName', 'packageId', 'description', 'categories', 'grade', 'motive', 'language', 'translations', 'width', 'height', 'gridSize', 'gridVisible', 'storeWidth', 'snapPercent', 'cutShape', 'frameWidth', 'lineWidth', 'lineColor', 'backColor', 'createdAt'] as const satisfies readonly (keyof JigsawInput | 'createdAt')[];
 
 /** A jigsaw as it comes from outside (the page, the API): it checks itself. */
 export class JigsawSettings {
-  constructor(readonly input: { name?: unknown; author?: unknown; ownerUid?: unknown; kind?: unknown; visibility?: unknown; timed?: unknown; pictureName?: unknown; packageId?: unknown; description?: unknown; categories?: unknown; motive?: unknown; language?: unknown; translations?: unknown; width?: unknown; height?: unknown; gridSize?: unknown; gridVisible?: unknown; placed?: unknown; storeWidth?: unknown; snapPercent?: unknown; cutShape?: unknown; frameWidth?: unknown; lineWidth?: unknown; lineColor?: unknown; backColor?: unknown }) {}
+  constructor(readonly input: { name?: unknown; author?: unknown; ownerUid?: unknown; kind?: unknown; visibility?: unknown; timed?: unknown; pictureName?: unknown; packageId?: unknown; description?: unknown; categories?: unknown; grade?: unknown; motive?: unknown; language?: unknown; translations?: unknown; width?: unknown; height?: unknown; gridSize?: unknown; gridVisible?: unknown; placed?: unknown; storeWidth?: unknown; snapPercent?: unknown; cutShape?: unknown; frameWidth?: unknown; lineWidth?: unknown; lineColor?: unknown; backColor?: unknown }) {}
 
   /**
    * A side of a jigsaw whose grid points are half a step in from the edge, made to fit the grid: a whole number of steps (at least one, at most
@@ -210,6 +213,7 @@ export class JigsawSettings {
       ...(typeof i.packageId === 'string' && i.packageId ? { packageId: i.packageId } : {}),
       ...(typeof i.description === 'string' && i.description.trim() ? { description: i.description.trim() } : {}),
       ...(JigsawCategories.stored(i.categories).length ? { categories: JigsawCategories.stored(i.categories) } : {}),
+      ...(Grades.kept(i.grade) ? { grade: Grades.kept(i.grade) } : {}), // C is what none says
       ...(JigsawMotives.is(i.motive) ? { motive: i.motive } : {}),
       ...(JigsawLanguages.is(i.language) ? { language: i.language } : {}),
       ...(JigsawTexts.stored(i.translations) ? { translations: JigsawTexts.stored(i.translations) } : {}),
@@ -242,6 +246,7 @@ export class JigsawSettings {
       ...(doc.packageId ? { packageId: doc.packageId } : {}),
       ...(doc.description ? { description: doc.description } : {}),
       ...(JigsawCategories.stored(doc.categories).length ? { categories: JigsawCategories.stored(doc.categories) } : {}),
+      ...(Grades.kept(doc.grade) ? { grade: Grades.kept(doc.grade) } : {}),
       ...(JigsawMotives.of(doc) ? { motive: JigsawMotives.of(doc) } : {}), // a motive difficulty that an older version kept among the categories is the property now
       ...(JigsawLanguages.is(doc.language) ? { language: doc.language } : {}),
       ...(JigsawTexts.stored(doc.translations) ? { translations: JigsawTexts.stored(doc.translations) } : {}),
@@ -285,6 +290,8 @@ export class JigsawSettings {
       const bad = JigsawCategories.error(input.categories);
       if (bad) return bad;
     }
+    const grade = Grades.error(input.grade);
+    if (grade) return grade;
     const motive = JigsawMotives.error(input.motive);
     if (motive) return motive;
     const language = JigsawLanguages.error(input.language);

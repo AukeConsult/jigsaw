@@ -7,3 +7,4 @@ Bekijk de afbeelding en maak een ronde klaar.
 - **Delen** stuurt de afbeelding naar anderen.
 - Daaronder staan de rondes die met deze afbeelding zijn gespeeld.
 - **Verder** gaat verder met de jouwe; **Kijken** toont de ronde van een andere speler, die je niet kunt veranderen.
+- Een admin stelt hier ook de **Klasse** (A, B of C) van wat openbaar is in en wijzigt **Naam en categorieën**.

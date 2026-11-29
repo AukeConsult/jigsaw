@@ -7,3 +7,4 @@ Se på billedet og gør en runde klar.
 - **Del** sender billedet til andre.
 - Nedenunder står de runder, der er spillet af billedet.
 - **Fortsæt** fortsætter din egen; **Se** viser en anden spillers runde, som du ikke kan ændre.
+- En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.

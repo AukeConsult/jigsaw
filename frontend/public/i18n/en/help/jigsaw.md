@@ -8,3 +8,4 @@ Put the picture together. Everything is saved by itself.
 - **Round** shows time and progress, and lets you reset or delete the round.
 - **Look** changes the table, the pieces and the sound. The theme changes for the whole app; the pieces and the sound for this round only.
 - **Full screen** lets the puzzle fill the whole screen, also the next time you open a puzzle (not on an iPhone or in the Android and Windows apps).
+- An admin also sets the **Class** (A, B or C) of what is public here, and changes its **Name and categories**.

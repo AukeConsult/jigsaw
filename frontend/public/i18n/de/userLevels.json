@@ -33,5 +33,13 @@
     "notAllowed": "Nur ein Admin kann in ein Konto wechseln."
   },
   "noAdminYet": "Es gibt noch keinen Admin. Mach unten dein eigenes Konto zum Admin: nur ein Admin kann die Konten anderer ändern, öffnen oder löschen.",
+  "classify": {
+    "title": "Admin",
+    "class": "Klasse",
+    "more": "Name und Kategorien",
+    "name": "Name",
+    "couldNotSave": "Speichern nicht möglich: versuche es noch einmal.",
+    "notTranslated": "Gespeichert, aber die anderen Sprachen konnten jetzt nicht übersetzt werden."
+  },
   "backToApp": "Zurück zur App"
 }

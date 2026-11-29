@@ -33,5 +33,13 @@
     "notAllowed": "Alleen een beheerder kan in een account gaan."
   },
   "noAdminYet": "Er is nog geen beheerder. Maak hieronder je eigen account beheerder: alleen een beheerder kan de accounts van anderen wijzigen, openen of verwijderen.",
+  "classify": {
+    "title": "Admin",
+    "class": "Klasse",
+    "more": "Naam en categorieën",
+    "name": "Naam",
+    "couldNotSave": "Opslaan lukte niet: probeer het opnieuw.",
+    "notTranslated": "Opgeslagen, maar de andere talen konden nu niet vertaald worden."
+  },
   "backToApp": "Terug naar de app"
 }

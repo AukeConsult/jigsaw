@@ -6,6 +6,10 @@
       <a class="btn btn-sm btn-outline-primary" [routerLink]="['/play/mine/picture', id]" [queryParams]="{ from: 'round' }"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{{ t('play.editOrDelete') || 'Edit or delete' }}</a>
     }
   </div>
+  <!-- an admin: the class, the name and the categories of a public picture, saved as they are chosen -->
+  @if (state() !== 'opening' && state() !== 'missing') {
+    <app-admin-classify [picture]="jigsaw()" (pictureSaved)="jigsaw.set($event)" />
+  }
   @switch (state()) {
     @case ('opening') {
       <div class="text-body-secondary" role="status">{{ t('jigsawPlay.opening') || 'Opening the jigsaw…' }}</div>

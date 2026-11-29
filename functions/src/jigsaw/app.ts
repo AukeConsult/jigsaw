@@ -17,7 +17,7 @@ import { GuestStore, firestoreGuestStore, sweepGuests, takeGuestRouter } from ".
 import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ } from "../models";
+import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite } from "../models";
 import { ImageAccess } from "./image-access";
 import { SecretSource, ViewKeys, firestoreSecret } from "./view-key";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
@@ -25,7 +25,7 @@ import { LogonDeps, createLogons } from "../logons";
 import { PlayStore, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
 import { answerFailure, apiRouter, askerOf, bad } from "../common/http";
-import { findById } from "../common/document-store";
+import { findById, patchById } from "../common/document-store";
 
 /** How many pictures of an account that is deleted are taken away at the same time. */
 const PURGE_AT_ONCE = 10;
@@ -247,6 +247,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const tileDocuments = [() => keptTiles.list("info", feedInfo), () => keptTiles.list("offer", feedOffers), () => keptTiles.list("package", feedPackages)];
   const tilePictures = keptTiles.pictures(packagePictures);
   router.use("/jigsaw-feed", jigsawFeedRouter(tileDocuments, stores.now ?? Date.now, tilePictures, stores.random, {
+    isAdmin,
     ids: (me) => bought.ids(me),
     find: packageById,
   }));
@@ -254,7 +255,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     // what the home page lists of packages' pictures hangs on both: added (listed) and made (the tile stands for them)
     const [got, packages] = await Promise.all([bought.ids(userId), userId ? keptTiles.list("package", feedPackages) : Promise.resolve([])]);
     return { got, made: new Set(packages.filter((p) => (p as { ownerUid?: string }).ownerUid === userId).map((p) => p.id)) };
-  }, {
+  }, isAdmin, {
     documents: tileDocuments,
     packagePictures: tilePictures,
     had: (userId) => bought.ids(userId),
@@ -264,7 +265,13 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // a picture that was made, changed or deleted: what was read of the pictures is not used again, once the write is made
   const written = <T>(write: Promise<T>): Promise<T> => write.finally(() => (search.forget(), imageAccess.forget(), keptTiles.forget()));
   // a change of a picture, saved with the base language it got when it was made, and with its translations while its words are the same (`JigsawTexts.keptOver`): what the page sends of either is not used
-  const saveChange = async (id: string, input: JigsawInput, before: JigsawSpec | null) => written(jigsaw.update(id, before ? JigsawTexts.keptOver(before, input) : input));
+  // (and with the class it had: an admin sets it by itself, and what a form sends of it is not used)
+  const saveChange = async (id: string, input: JigsawInput, before: JigsawSpec | null) => written(jigsaw.update(id, before ? Grades.keptOver(before, JigsawTexts.keptOver(before, input)) : input));
+  // only an admin is sent the class of a jigsaw
+  const keyedFor = async (c: JigsawSpec, me: string | undefined): Promise<JigsawSpec> => {
+    const keyed = await imageAccess.keyed(c);
+    return (await isAdmin(me)) ? keyed : Grades.without(keyed);
+  };
   // a picture that is uploaded already is chosen for a package and **moved** into it (`PackageMoves`): by somebody who may change the package, with a picture of their own. It is then public, as the pictures of a package are.
   router.put("/jigsaw/:id/package", accountOnly, async (req, res) => {
     const me = askerOf(req);
@@ -300,7 +307,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
       translator,
       jigsawById,
       maySee: async (c, req) => (await byLink(c, req)) || (await mayLook(c, askerOf(req))),
-      keep: async (id, translations) => written(Promise.resolve(jigsaw.setTranslations?.(id, translations))),
+      keep: async (id, translations) => void (await written(patchById(jigsaw, id, { set: { translations }, remove: [] }))),
       keepUsage: (userId, usage) => tokenUsage.add(userId, usage),
       now: stores.now,
     }),
@@ -372,7 +379,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const recommendedLimit: express.RequestHandler = async (req, res, next) => {
     const body = (req.body ?? {}) as { categories?: unknown; ownerUid?: unknown };
     if (!Array.isArray(body.categories) || !body.categories.includes("recommended")) return next();
-    const now = req.method === "PUT" ? await jigsawOfCall(req, res) : null;
+    const now = req.method !== "POST" ? await jigsawOfCall(req, res) : null;
     const owner = typeof body.ownerUid === "string" ? body.ownerUid : now?.ownerUid ?? askerOf(req);
     if (!owner || (now?.ownerUid === owner && now.categories?.includes("recommended"))) return next();
     const marked = jigsaw.recommendedOf ? await jigsaw.recommendedOf(owner) : (await jigsaw.list()).filter((j) => j.ownerUid === owner && j.categories?.includes("recommended")).map((j) => j.id);
@@ -427,12 +434,33 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // the files and the pieces of a jigsaw are its owner's to write, as the jigsaw itself is
   router.put(["/jigsaw-image/:id", "/jigsaw-image/:id/original", "/jigsaw-pieces/:id"], ownerOnly("change"), notWhenPlayed);
   router.put("/jigsaw-pieces/:id", notPicture);
+  // **only some fields of a jigsaw are saved** (`PATCH`, `JigsawFieldChange`: the name, the description, the categories, who sees it and the class); nothing else of it is written. Who may is said by the model;
+  // making it public and the Recommended pictures have the same rules as in a save of the whole
+  const mayPatch: express.RequestHandler = async (req, res, next) => {
+    const now = await jigsawOfCall(req, res);
+    const me = askerOf(req);
+    const admin = await isAdmin(me);
+    if (!now || (JigsawVisibilities.restricted(now.visibility) && me !== now.ownerUid && !admin)) return bad(res, "No such jigsaw.", 404);
+    const read = JigsawFieldChange.read(req.body);
+    if ("error" in read) return bad(res, read.error);
+    const refused = JigsawFieldChange.refusal(now, read.change, { me, admin }) || ("visibility" in read.change ? UserLevels.publishError(await levels.of(me), read.change.visibility, now) : "");
+    if (refused) return bad(res, refused, 403);
+    const write = JigsawFieldChange.write(now, read.change);
+    if ("error" in write) return bad(res, write.error);
+    res.locals.write = write;
+    next();
+  };
+  router.patch("/jigsaw/:id", accountOnly, mayPatch, recommendedLimit, async (req, res) => {
+    const id = String(req.params.id);
+    if (!(await written(patchById(jigsaw, id, res.locals.write as FieldWrite)))) return bad(res, "No such jigsaw.", 404);
+    res.json(await keyedFor((await jigsawById(id))!, askerOf(req)));
+  });
   router.use(
     "/jigsaw",
     jigsawListRouter(
       {
         // what the search has read is forgotten when a jigsaw is made, changed or deleted, so the next question sees it
-        add: async (input) => written(jigsaw.add(JigsawTexts.asNew(input))),
+        add: async (input) => written(jigsaw.add(Grades.without(JigsawTexts.asNew(input)))),
         update: async (id, input) => {
           const before = await jigsawById(id);
           const saved = await saveChange(id, input, before);
@@ -445,7 +473,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
         remove: (id) => removeJigsaw(id),
       },
       async (c, me, req) => (!!req && (await byLink(c, req))) || (await mayLook(c, me)), // one jigsaw by its id: a link opens it too
-      imageAccess.keyed,
+      keyedFor,
     ),
   );
   // the picture of a jigsaw that is private or hidden is read only with its key (a jigsaw that everybody sees has none); this is before the route that gives it

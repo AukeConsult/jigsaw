@@ -33,5 +33,13 @@
     "notAllowed": "Vain ylläpitäjä voi siirtyä tiliin."
   },
   "noAdminYet": "Ylläpitäjää ei vielä ole. Tee oma tilisi ylläpitäjäksi alla: vain ylläpitäjä voi muuttaa, avata tai poistaa muiden tilejä.",
+  "classify": {
+    "title": "Ylläpito",
+    "class": "Luokka",
+    "more": "Nimi ja kategoriat",
+    "name": "Nimi",
+    "couldNotSave": "Tallennus epäonnistui: yritä uudelleen.",
+    "notTranslated": "Tallennettu, mutta muita kieliä ei voitu kääntää nyt."
+  },
   "backToApp": "Takaisin sovellukseen"
 }

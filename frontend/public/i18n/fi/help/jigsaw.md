@@ -8,3 +8,4 @@ Kokoa kuva. Kaikki tallentuu itsestään.
 - **Kierros** näyttää ajan ja edistymisen, ja siellä voi aloittaa alusta tai poistaa kierroksen.
 - **Ulkoasu** vaihtaa pöydän, palat ja äänet. Teema vaihtuu koko sovellukseen; palat ja ääni vain tälle kierrokselle.
 - **Koko näyttö** täyttää palapelillä koko näytön, myös kun seuraavan kerran avaat palapelin (ei iPhonessa eikä Android- ja Windows-sovelluksissa).
+- Ylläpitäjä asettaa täällä myös julkisen sisällön **Luokan** (A, B tai C) ja muuttaa kohtaa **Nimi ja kategoriat**.

@@ -81,9 +81,9 @@ export class HomeFeed {
       .sort((a, b) => a.at - b.at || b.tile.priority - a.tile.priority || (a.tile.id < b.tile.id ? -1 : 1));
   }
 
-  /** **The packages take turns**: the higher priority first, those of one priority in an order of this visit. */
+  /** **The packages take turns**: by class (A first), then the higher priority first, those of one class and priority in an order of this visit. */
   static turns(tiles: readonly FeedItem[], seed: number): FeedItem[] {
-    return tiles.filter((tile) => tile.kind === 'package').sort((a, b) => b.priority - a.priority || HomeFeed.pick(seed, a.id) - HomeFeed.pick(seed, b.id) || (a.id < b.id ? -1 : 1));
+    return tiles.filter((tile) => tile.kind === 'package').sort((a, b) => a.rank - b.rank || b.priority - a.priority || HomeFeed.pick(seed, a.id) - HomeFeed.pick(seed, b.id) || (a.id < b.id ? -1 : 1));
   }
 
   /**

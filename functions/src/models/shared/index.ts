@@ -35,3 +35,5 @@ export * from './guest';
 export * from './anonymous';
 export * from './default-preferences';
 export * from './package-move';
+export * from './grade';
+export * from './field-change';

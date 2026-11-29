@@ -1,11 +1,13 @@
 import { Component, HostListener, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { PuzzelBoard } from '../../../app/jigsaw/puzzel/puzzel-board';
 import { PuzzelDetails } from '../../../app/jigsaw/puzzel/puzzel-details';
 import { PuzzelRound } from '../../../app/jigsaw/puzzel/puzzel-round';
 import { RoundLook } from '../../../app/jigsaw/puzzel/round-look';
 import { isWideScreen } from '../../../app/core/theme';
+import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { PlaySpec } from '../../../app/models/shared/play';
 import { PuzzelView } from '../../puzzel-view';
 
@@ -15,7 +17,7 @@ import { PuzzelView } from '../../puzzel-view';
  */
 @Component({
   selector: 'play-jigsaw',
-  imports: [TranslocoDirective, RouterLink, PuzzelBoard, PuzzelDetails, RoundLook],
+  imports: [TranslocoDirective, RouterLink, PuzzelBoard, PuzzelDetails, RoundLook, AdminClassify],
   providers: [PuzzelRound, provideTranslocoScope('play'), provideTranslocoScope('jigsawPlay')],
   host: { class: 'd-block' },
   templateUrl: './jigsaw.html',
@@ -60,6 +62,11 @@ export class PlayJigsaw implements OnInit, OnDestroy {
     if (!target?.isConnected || target.closest('play-helper, .puzzle-panels')) return; // (what was pressed inside a panel may be drawn anew by the press itself)
     this.view.details.set(false);
     this.view.look.set(false);
+  }
+
+  /** An admin changed the jigsaw: only what can be changed so is taken, since the round has a picture area and a grid of its own. */
+  protected onClassified({ name, categories, grade, translations }: JigsawSpec): void {
+    this.round.item.update((item) => item && { ...item, name, categories, grade, translations });
   }
 
   /** The round was deleted: the person goes home. */

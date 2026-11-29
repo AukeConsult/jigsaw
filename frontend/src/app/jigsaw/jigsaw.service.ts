@@ -3,6 +3,7 @@ import { firstValueFrom } from 'rxjs';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { Translations } from '../models/shared/jigsaw-texts';
+import { JigsawChange } from '../models/shared/field-change';
 import { JigsawInput, JigsawSpec } from '../models/shared/jigsaw-settings';
 import { JigsawKind } from '../models/shared/jigsaw-kind';
 import { MotiveLevel } from '../models/shared/motive';
@@ -68,6 +69,11 @@ export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
   /** The name and the description of a jigsaw in every language it lacks: the service makes them from what is saved and keeps them, and gives all of them. */
   async translate(id: string): Promise<Translations> {
     return (await firstValueFrom(this.client.post<{ translations: Translations }>(`${environment.jigsawApi}/jigsaw/${encodeURIComponent(id)}/translate`, null))).translations;
+  }
+
+  /** Saves only these fields of a jigsaw, and nothing else of it (`JigsawFieldChange`): the jigsaw as it is then. */
+  patch(id: string, change: JigsawChange): Promise<JigsawSpec> {
+    return firstValueFrom(this.client.patch<JigsawSpec>(`${environment.jigsawApi}/jigsaw/${encodeURIComponent(id)}`, change));
   }
 
   /** Deletes a jigsaw for good, with its pieces, picture and all its rounds. Says who asks: only the owner of a jigsaw that has one may. */

@@ -7,3 +7,4 @@ Katso kuvaa ja valmistele kierros.
 - **Jaa** lähettää kuvan muille.
 - Alla ovat kuvasta pelatut kierrokset.
 - **Jatka** jatkaa omaasi; **Katso** näyttää toisen pelaajan kierroksen, jota et voi muuttaa.
+- Ylläpitäjä asettaa täällä myös julkisen sisällön **Luokan** (A, B tai C) ja muuttaa kohtaa **Nimi ja kategoriat**.

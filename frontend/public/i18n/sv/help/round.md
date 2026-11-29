@@ -7,3 +7,4 @@ Titta på bilden och gör en runda klar.
 - **Dela** skickar bilden till andra.
 - Under finns rundorna som spelats av bilden.
 - **Fortsätt** fortsätter på din egen; **Titta** visar en annan spelares omgång, som du inte kan ändra.
+- En admin anger också **Klass** (A, B eller C) för det som är offentligt här och ändrar **Namn och kategorier**.

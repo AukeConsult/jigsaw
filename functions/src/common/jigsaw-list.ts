@@ -1,7 +1,7 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
 import { DocumentStore, documentStore, findById } from "./document-store";
-import { JIGSAW_HEAD_FIELDS, JigsawSettings, JigsawInput, JigsawSpec, JigsawVisibilities, Translations } from "../models";
+import { JIGSAW_HEAD_FIELDS, JigsawSettings, JigsawInput, JigsawSpec, JigsawVisibilities } from "../models";
 import { apiRouter, askerOf, bad } from "./http";
 
 /** Where the jigsaws are kept (Firestore in the app, a memory store in the tests). */
@@ -14,8 +14,6 @@ export type JigsawStore = DocumentStore<JigsawInput, JigsawSpec> & {
   countNotPublic?(ownerUid: string): Promise<number>;
   /** the ids of the ones in the category Recommended (a fake store may leave it out) */
   recommendedOf?(ownerUid: string): Promise<string[]>;
-  /** puts the translations of its words on a picture, and nothing else of it (a fake store may leave it out) */
-  setTranslations?(id: string, translations: Translations): Promise<void>;
 };
 
 /** The jigsaws in a Firestore collection (`jigsaw`): the newest 100; a jigsaw that an older version saved is read as the model says (see `JigsawSettings.fromStored`). */
@@ -35,7 +33,6 @@ export function firestoreJigsawStore(collection: string): JigsawStore {
       const found = await getFirestore().getAll(...ids.map((id) => getFirestore().collection(collection).doc(id)), { fieldMask: [...JIGSAW_HEAD_FIELDS] });
       return found.filter((d) => d.exists).map((d) => read(d.id, d.data()));
     },
-    setTranslations: async (id, translations) => void (await getFirestore().collection(collection).doc(id).update({ translations })),
     // one equality on one field, counted by Firestore: no composite index, and no document is read
     countOwned: async (ownerUid) => (await getFirestore().collection(collection).where("ownerUid", "==", ownerUid).count().get()).data().count,
     // (only who sees each is read, and counted here: no composite index)
@@ -57,8 +54,8 @@ export function jigsawListRouter(
   store: JigsawStore,
   /** whether the person may see this one jigsaw (the request may carry the key of a link that opens it) */
   canSee: (jigsaw: JigsawSpec, me: string | undefined, req?: express.Request) => Promise<boolean>,
-  /** the jigsaw as an answer for somebody who may see it: with the key of its pictures when it is private or hidden (it is never kept) */
-  keyed: (jigsaw: JigsawSpec) => Promise<JigsawSpec>,
+  /** the jigsaw as an answer for somebody who may see it: with the key of its pictures when it is private or hidden (it is never kept), and without what is not for them */
+  keyed: (jigsaw: JigsawSpec, me: string | undefined) => Promise<JigsawSpec>,
 ): express.Router {
   const router = apiRouter();
 
@@ -66,7 +63,7 @@ export function jigsawListRouter(
   router.get("/:id", async (req, res) => {
     const one = await findById(store, req.params.id);
     if (!one || !(await canSee(one, askerOf(req), req))) return bad(res, "No such jigsaw.", 404);
-    res.json(await keyed(one));
+    res.json(await keyed(one, askerOf(req)));
   });
 
   router.post("/", async (req, res) => {
@@ -75,7 +72,7 @@ export function jigsawListRouter(
       bad(res, read.error);
       return;
     }
-    res.status(201).json(await keyed(await store.add(read.input)));
+    res.status(201).json(await keyed(await store.add(read.input), askerOf(req)));
   });
 
   router.put("/:id", async (req, res) => {
@@ -89,7 +86,7 @@ export function jigsawListRouter(
       bad(res, "No such jigsaw.", 404);
       return;
     }
-    res.json(await keyed(saved));
+    res.json(await keyed(saved, askerOf(req)));
   });
 
   router.delete("/:id", async (req, res) => {

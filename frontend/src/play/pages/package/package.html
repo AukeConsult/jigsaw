@@ -33,6 +33,8 @@
         }
       </span>
     </div>
+    <!-- an admin: the class, the title and the categories of a public package, saved as they are chosen -->
+    <app-admin-classify [pack]="pack.data" (packSaved)="saved($event)" />
     @if (!had() && !pack.isFree && !unverified()) {
       <div class="form-text text-end mt-0 mb-2">{{ t('play.feed.noPayment') || 'Payment is not set up yet: nothing is charged.' }}</div>
     }

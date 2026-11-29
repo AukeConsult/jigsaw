@@ -8,3 +8,4 @@ Setze das Bild zusammen. Alles wird von selbst gespeichert.
 - **Runde** zeigt Zeit und Fortschritt; dort kannst du die Runde neu beginnen oder löschen.
 - **Aussehen** ändert Tisch, Teile und Ton. Das Thema ändert sich für die ganze App; Teile und Ton nur für diese Runde.
 - **Vollbild** lässt das Puzzle den ganzen Bildschirm füllen, auch wenn du das nächste Mal ein Puzzle öffnest (nicht auf dem iPhone und nicht in den Apps für Android und Windows).
+- Ein Admin setzt hier außerdem die **Klasse** (A, B oder C) von Öffentlichem und ändert **Name und Kategorien**.

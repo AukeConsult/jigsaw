@@ -1,3 +1,4 @@
+import { Grades, KeptGrade } from './grade';
 import { JigsawCategories } from './category';
 import { JigsawKinds } from './jigsaw-kind';
 import { JIGSAW_VISIBILITIES, JigsawVisibility } from './jigsaw-settings';
@@ -74,6 +75,8 @@ export interface FeedItemData {
   currency?: string;
   /** a package: the categories it is in, the same as a picture's (`JigsawCategories`), by which the person's search finds it */
   categories?: string[];
+  /** a package: its class, set by an admin (`Grades`; nothing is C) */
+  grade?: KeptGrade;
   /** **sent, never kept**: a package says how many pictures it holds and the ids of a few of them (chosen at random each time it is asked), so a tile can show one */
   pictureCount?: number;
   coverIds?: string[];
@@ -155,6 +158,11 @@ export abstract class FeedItem {
     this.priority = common.priority ?? 0;
     this.from = common.from;
     this.to = common.to;
+  }
+
+  /** Where it comes in the order of the classes (`Grades.rank`): a tile that has no class is as one of class C. */
+  get rank(): number {
+    return Grades.rank({});
   }
 
   /** The words in this language (the master's where there are none). */
@@ -246,6 +254,10 @@ export abstract class KeptItem extends FeedItem {
 
   get ownerUid(): string | undefined {
     return this.data.ownerUid;
+  }
+
+  override get rank(): number {
+    return Grades.rank(this.data);
   }
 
   /** Private: only its owner sees it, to check how it looks (it has a banner that says so, so it is not forgotten). */
@@ -424,6 +436,7 @@ export class FeedItems {
       from: whole(raw['from']),
       to: whole(raw['to']),
       categories: kind === 'package' && JigsawCategories.stored(raw['categories']).length ? JigsawCategories.stored(raw['categories']) : undefined, // only the known ones
+      grade: kind === 'package' ? Grades.kept(raw['grade']) : undefined,
       visibility: raw['visibility'] === 'owner' ? ('owner' as const) : raw['visibility'] === 'hidden' ? ('hidden' as const) : undefined, // public is what none says
       ownerUid: text(raw['ownerUid'], 128),
       createdAt: whole(raw['createdAt']),
@@ -476,6 +489,7 @@ export class FeedItems {
       masterLanguage,
       texts: [master, ...others],
       sourceHash: before?.sourceHash,
+      grade: before?.grade, // an admin sets it by itself: a save of the form keeps it
       visibility: FeedItems.visibilityOf(body['visibility'], before),
       ownerUid: before?.ownerUid ?? me,
       createdAt: before?.createdAt ?? now,
@@ -531,11 +545,12 @@ export class FeedItems {
 
   /**
    * **What whoever looks at a tile is sent of it: what is shown.** Never how it is published (the days it is shown from and to, its place and priority, who sees it, when it was made and changed): that is for
-   * whoever may change it, who reads it by the routes of the editor. Only its owner is told that it is private, for the banner on it. Only the fields named here go out: a new one does not until it is added.
+   * whoever may change it, who reads it by the routes of the editor. Only its owner is told that it is private, for the banner on it, and only an admin the class. Only the fields named here go out: a new one does not until it is added.
    */
-  static publicOf(data: FeedItemData, me?: string): FeedItemData {
+  static publicOf(data: FeedItemData, me?: string, admin = false): FeedItemData {
     const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'price', 'currency', 'categories', 'ownerUid', 'pictureCount', 'coverIds', 'had'] as const;
     const out = Object.fromEntries(shown.filter((field) => data[field] !== undefined).map((field) => [field, data[field]])) as unknown as FeedItemData;
+    if (admin && data.grade) out.grade = data.grade;
     return data.visibility === 'owner' && !!me && data.ownerUid === me ? { ...out, visibility: 'owner' } : out;
   }
 

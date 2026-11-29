@@ -33,5 +33,13 @@
     "notAllowed": "Bara en admin kan gå in i ett konto."
   },
   "noAdminYet": "Det finns ingen admin än. Gör ditt eget konto till admin nedan: bara en admin kan ändra, öppna eller ta bort andras konton.",
+  "classify": {
+    "title": "Admin",
+    "class": "Klass",
+    "more": "Namn och kategorier",
+    "name": "Namn",
+    "couldNotSave": "Kunde inte spara: försök igen.",
+    "notTranslated": "Sparat, men de andra språken kunde inte översättas nu."
+  },
   "backToApp": "Tillbaka till appen"
 }

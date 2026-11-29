@@ -3,6 +3,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
+import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
 import { BoughtService } from '../../../app/jigsaw/bought.service';
 import { FeedService } from '../../../app/jigsaw/feed.service';
@@ -41,7 +42,7 @@ import { ArrivingPicture } from '../../../app/core/arriving-picture';
  */
 @Component({
   selector: 'play-round',
-  imports: [TranslocoDirective, RouterLink, RoundChoice, CategoryTags, DatePipe, NgTemplateOutlet, SharePicture, PictureRounds, ArrivingPicture, HaveAccount],
+  imports: [TranslocoDirective, RouterLink, RoundChoice, CategoryTags, DatePipe, NgTemplateOutlet, SharePicture, PictureRounds, ArrivingPicture, HaveAccount, AdminClassify],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawPlay'), provideTranslocoScope('jigsawPage'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   host: { class: 'd-block' },
   templateUrl: './round.html',

@@ -33,6 +33,8 @@
                   </div>
                   <div class="card-body">
                     <app-puzzel-details (deleted)="onDeleted()" (own)="onOwn($event)" />
+                    <!-- an admin: also here, since a picture with a round going leads straight to the puzzle -->
+                    <app-admin-classify [picture]="round.item()" (pictureSaved)="onClassified($event)" />
                   </div>
                 </section>
               }

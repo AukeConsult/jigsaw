@@ -20,7 +20,7 @@ function setup(over: Partial<JigsawSpec> = {}, translate?: Translator["translate
     add: async (input: Record<string, unknown>) => (now = { ...(input as unknown as JigsawSpec), id: now.id, createdAt: 8 }),
     update: async (id: string, input: Record<string, unknown>) => (id === now.id ? (now = { ...(input as unknown as JigsawSpec), id, createdAt: now.createdAt }) : null),
     remove: async () => true,
-    setTranslations: async (_id: string, translations: Translations) => void (now = { ...now, translations }),
+    patch: async (_id: string, write: { set: Record<string, unknown> }) => !!(now = { ...now, ...(write.set as { translations?: Translations }) }),
   };
   const translator: Translator = {
     translate: async (words, from, to, limits) => {

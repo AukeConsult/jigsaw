@@ -7,3 +7,4 @@ Mira la imagen y prepara una partida.
 - **Compartir** envía la imagen a otros.
 - Debajo están las partidas jugadas con la imagen.
 - **Continuar** sigue con la tuya; **Ver** muestra la partida de otro jugador, que no puedes cambiar.
+- Un admin también pone aquí la **Clase** (A, B o C) de lo que es público y cambia **Nombre y categorías**.

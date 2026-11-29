@@ -1,7 +1,7 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
-import { DocumentStore, documentStore, findById } from "../common/document-store";
-import { AiUsage, FeedItemData, FeedItemInput, FeedItems, JIGSAW, JigsawIndex, JigsawLanguages, JigsawSummary, JigsawVisibilities, StoredFeedKind, SUMMARY_FIELDS, TokenUsages, UserLevels } from "../models";
+import { DocumentStore, documentStore, findById, patchById } from "../common/document-store";
+import { AiUsage, FeedItemData, FeedItemInput, FeedItems, Grades, JIGSAW, JigsawIndex, JigsawLanguages, JigsawSummary, JigsawVisibilities, PackageFieldChange, StoredFeedKind, SUMMARY_FIELDS, TokenUsages, UserLevels } from "../models";
 import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { Translator } from "./translator";
 import type { Levels } from "./user-levels";
@@ -80,7 +80,8 @@ export class KeptTiles {
   /** the store as the tiles are changed through it: what was kept is forgotten once the write is made */
   writing(store: FeedStore): FeedStore {
     const then = <T>(write: Promise<T>) => write.finally(() => this.forget());
-    return { ...store, add: (input) => then(store.add(input)), update: (id, input) => then(store.update(id, input)), remove: (id) => then(store.remove(id)) };
+    const patch = store.patch;
+    return { ...store, add: (input) => then(store.add(input)), update: (id, input) => then(store.update(id, input)), remove: (id) => then(store.remove(id)), ...(patch ? { patch: (id, write) => then(patch(id, write)) } : {}) };
   }
 }
 
@@ -117,6 +118,9 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     next();
   };
   router.use(who);
+
+  /** a tile or a picture as this account is sent it: only an admin is sent the class */
+  const told = <T extends object>(res: express.Response, item: T): T => (res.locals.admin ? item : Grades.without(item));
 
   /** The words of the languages that are missing or out of date are made by the AI; the tile as it is then, how it went, and what the call used (kept for who saves once the tile has its id). */
   const translated = async (data: FeedItemData): Promise<{ data: FeedItemData; result: TranslationResult; spent?: { usage: AiUsage; status: "ok" | "failed" } }> => {
@@ -161,12 +165,12 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     const status = typeof req.query.status === "string" ? req.query.status : "";
     const items = (await store.list())
       .filter((d) => d.kind === kind && FeedItems.mayChange(d, me, admin) && FeedItems.matches(d, search) && (!status || FeedItems.of(d).status(now) === status));
-    res.json({ items, now });
+    res.json({ items: items.map((item) => told(res, item)), now });
   });
 
   router.get("/:id", async (req, res) => {
     const data = await mine(req, res, "This is not yours.");
-    if (data) res.json({ item: data, now: deps.now() });
+    if (data) res.json({ item: told(res, data), now: deps.now() });
   });
 
   router.post("/", async (req, res) => {
@@ -178,7 +182,7 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     const { data, result, spent } = await translated(made);
     const saved = await store.add(inputOf(data));
     await keep(me, saved.id, spent);
-    res.status(201).json({ item: saved, translation: result });
+    res.status(201).json({ item: told(res, saved), translation: result });
   });
 
   router.put("/:id", async (req, res) => {
@@ -193,14 +197,34 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     const saved = await store.update(before.id, inputOf(data));
     if (!saved) return bad(res, "No such tile.", 404);
     await keep(me, saved.id, spent);
-    res.json({ item: saved, translation: result });
+    res.json({ item: told(res, saved), translation: result });
   });
+
+  // a package: only some fields are saved (`PackageFieldChange`: the title, the categories and the class); a new title is translated anew
+  if (kind === "package") {
+    router.patch("/:id", async (req, res) => {
+      const { me, admin } = res.locals as { me: string; admin: boolean };
+      const before = await mine(req, res, "Only its owner can change it.");
+      if (!before) return;
+      const read = PackageFieldChange.read(req.body);
+      if ("error" in read) return bad(res, read.error);
+      const refused = PackageFieldChange.refusal(before, read.change, { me, admin });
+      if (refused) return bad(res, refused, 403);
+      const changed = PackageFieldChange.apply(before, read.change, deps.now());
+      const error = FeedItems.of(changed).error();
+      if (error) return bad(res, error);
+      const { data, result, spent } = PackageFieldChange.renames(before, changed) ? await translated(changed) : { data: changed, result: "none" as const, spent: undefined };
+      if (!(await patchById(store, before.id, PackageFieldChange.write(before, data, read.change)))) return bad(res, "No such tile.", 404);
+      await keep(me, before.id, spent);
+      res.json({ item: told(res, (await byId(before.id))!), translation: result });
+    });
+  }
 
   // a package: its pictures (the owner's page shows them, the upload makes them, each is linked to the package)
   if (pictures) {
     router.get("/:id/pictures", async (req, res) => {
       const data = await mine(req, res, "This is not yours.");
-      if (data) res.json({ pictures: await pictures.list(data.id) });
+      if (data) res.json({ pictures: (await pictures.list(data.id)).map((picture) => told(res, picture)) });
     });
   }
 
@@ -227,8 +251,8 @@ function sampled<T>(items: readonly T[], count: number, random: () => number): T
 }
 
 /** A tile as it is sent: a package with how many pictures it shows and the ids of a few of them, chosen at random each time, so the tile can show one. */
-export async function sentTile(item: ReturnType<typeof FeedItems.of>, pictures: PackagePictures | undefined, random: () => number, me: string | undefined): Promise<FeedItemData> {
-  const told = FeedItems.publicOf(item.data, me); // what is shown, never how it is published
+export async function sentTile(item: ReturnType<typeof FeedItems.of>, pictures: PackagePictures | undefined, random: () => number, me: string | undefined, admin = false): Promise<FeedItemData> {
+  const told = FeedItems.publicOf(item.data, me, admin); // what is shown, never how it is published
   if (item.kind !== "package" || !pictures) return told;
   const found = shownPictures(await pictures.list(item.id));
   return { ...told, pictureCount: found.length, coverIds: sampled(found, COVER_IDS, random).map((p) => p.id) };
@@ -236,6 +260,8 @@ export async function sentTile(item: ReturnType<typeof FeedItems.of>, pictures: 
 
 /** What the page of a package asks about the person: what they have got, and the package even when it is not on the home page any more. */
 export interface PackageAccess {
+  /** only an admin is sent the class */
+  isAdmin(me: string | undefined): Promise<boolean>;
   ids(me: string | undefined): Promise<ReadonlySet<string>>;
   find(packageId: string): Promise<FeedItemData | null>;
 }
@@ -254,7 +280,8 @@ export function jigsawFeedRouter(
 ): express.Router {
   const router = apiRouter();
   const read = async (me: string | undefined) => FeedItems.shown((await Promise.all(sources.map((source) => source()))).flat() as Record<string, unknown>[], now(), me);
-  const sent = (item: ReturnType<typeof FeedItems.of>, me: string | undefined) => sentTile(item, pictures, random, me);
+  const isAdmin = async (me: string | undefined) => !!access && access.isAdmin(me);
+  const sent = async (item: ReturnType<typeof FeedItems.of>, me: string | undefined) => sentTile(item, pictures, random, me, await isAdmin(me));
   router.get("/", async (req, res) => {
     try {
       const me = askerOf(req);
@@ -294,7 +321,8 @@ export function jigsawFeedRouter(
       let item = (await read(me)).find((i) => i.kind === "package" && i.id === req.params.id);
       if (!item && bought) item = (await keptPackage(req.params.id)) ?? undefined; // what a person has got stays theirs to look at
       if (!item || !pictures) return bad(res, "No such package.", 404);
-      res.json({ item: await sent(item, me), pictures: shownPictures(await pictures.list(item.id)), bought });
+      const found = shownPictures(await pictures.list(item.id));
+      res.json({ item: await sent(item, me), pictures: (await isAdmin(me)) ? found : found.map((picture) => Grades.without(picture)), bought });
     } catch (err) {
       console.error("Could not read a package", err);
       bad(res, "Try again.", 503);

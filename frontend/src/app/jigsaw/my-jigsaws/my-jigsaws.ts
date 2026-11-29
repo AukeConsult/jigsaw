@@ -10,7 +10,8 @@ import { pieceGrid } from '../../models/shared/jigsaw';
 import { JigsawKinds } from '../../models/shared/jigsaw-kind';
 import { JigsawCategories } from '../../models/shared/category';
 import { AccountLimits, RECOMMENDED_FULL, RECOMMENDED_PICTURES_MAX } from '../../models/shared/account-limits';
-import { JIGSAW_MAX_DESCRIPTION, JIGSAW_MAX_NAME, JigsawInput, JigsawSettings, JigsawSpec, JigsawVisibility } from '../../models/shared/jigsaw-settings';
+import { JigsawChange } from '../../models/shared/field-change';
+import { JIGSAW_MAX_DESCRIPTION, JIGSAW_MAX_NAME, JigsawSpec, JigsawVisibility } from '../../models/shared/jigsaw-settings';
 import { JigsawSummary, SearchSort } from '../../models/shared/jigsaw-search';
 import { TileShapes } from '../../models/shared/tile-shape';
 import { CategoryTags } from '../category-tags/category-tags';
@@ -162,14 +163,14 @@ export class MyJigsaws {
   /** counted up when a change could not be saved: the rows are drawn again, so the radio button that was pressed goes back to what is saved */
   protected readonly visRev = signal(0);
 
-  /** Who sees this one jigsaw is changed with its radio buttons, saved at once (a save replaces the whole document, so it is sent as it is with the new visibility). Only its owner can. */
+  /** Who sees this one jigsaw is changed with its radio buttons, saved at once (only that is saved). Only its owner can. */
   protected async setVisibility(j: JigsawSummary, visibility: JigsawVisibility): Promise<void> {
     const before = j.visibility ?? 'everyone';
     if (before === visibility) return;
     this.changingVisibilityId.set(j.id);
     this.error.set('');
     try {
-      const saved = await this.changed(j.id, { visibility: visibility === 'everyone' ? undefined : visibility });
+      const saved = await this.changed(j.id, { visibility });
       // the counts move with it, and when a choice of who sees them is made, the jigsaw leaves the list if it is not what is chosen any more
       this.visibilityCounts.update((c) => ({ ...c, [before]: c[before] - 1, [visibility]: c[visibility] + 1 }));
       if (!['all', 'recommended', visibility].includes(this.shownFilter())) this.dropLocal(new Set([j.id]), false);
@@ -195,24 +196,9 @@ export class MyJigsaws {
     }
   }
 
-  /** the changes are saved one after the other: each reads the whole jigsaw first, so two at once would lose one */
-  private saving: Promise<unknown> = Promise.resolve();
-
-  /**
-   * The whole jigsaw with this change, saved (the list has only what a list needs, and a save replaces the whole document, so the jigsaw is read first). What is given back is what the
-   * list keeps: the jigsaw without its objects.
-   */
-  private changed(id: string, change: Partial<JigsawInput>): Promise<JigsawSummary> {
-    const next = this.saving.then(() => this.save(id, change));
-    this.saving = next.catch(() => undefined);
-    return next;
-  }
-
-  private async save(id: string, change: Partial<JigsawInput>): Promise<JigsawSummary> {
-    const full = await this.jigsaws.get(id);
-    if (!full) throw new Error('The jigsaw is not there.');
-    const saved = await this.jigsaws.update(id, new JigsawSettings({ ...full, ...change }).stored());
-    const { placed: _placed, ...summary } = saved;
+  /** Saves only these fields of a jigsaw of the list (`PATCH`). What is given back is what the list keeps: the jigsaw without its objects. */
+  private async changed(id: string, change: JigsawChange): Promise<JigsawSummary> {
+    const { placed: _placed, ...summary } = await this.jigsaws.patch(id, change);
     return summary;
   }
 
@@ -285,7 +271,7 @@ export class MyJigsaws {
     this.selected.set(this.allSelected() ? new Set() : new Set(this.shownJigsaws().map((j) => j.id)));
   }
 
-  /** Who sees the ticked jigsaws is changed, all at once (only their owner can; a save replaces the whole document, so each is sent as it is with the new visibility). The ones that could not be changed say how many. */
+  /** Who sees the ticked jigsaws is changed, all at once (only their owner can; only that is saved of each). The ones that could not be changed say how many. */
   async setVisibilitySelected(visibility: JigsawVisibility): Promise<void> {
     const mine = this.mine() ?? [];
     const chosen = mine.filter((j) => this.selected().has(j.id));
@@ -293,7 +279,7 @@ export class MyJigsaws {
     this.changingVisibility.set(true);
     this.visibilityChanged.set(0);
     this.error.set('');
-    const results = await Promise.allSettled(chosen.map((j) => this.changed(j.id, { visibility: visibility === 'everyone' ? undefined : visibility }))); // at the same time
+    const results = await Promise.allSettled(chosen.map((j) => this.changed(j.id, { visibility }))); // at the same time
     const changed = new Set(chosen.filter((_, i) => results[i].status === 'fulfilled').map((j) => j.id));
     this.visibilityChanged.set(changed.size);
     // the ticks of what was changed are let go, and the list is read again, so it is as the server has it (and the filter, which may have a changed jigsaw leave, is applied)

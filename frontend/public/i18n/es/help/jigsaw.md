@@ -8,3 +8,4 @@ Monta la imagen. Todo se guarda solo.
 - **Partida** muestra el tiempo y el avance; allí puedes reiniciar o borrar la partida.
 - **Aspecto** cambia la mesa, las piezas y el sonido. El tema cambia para toda la app; las piezas y el sonido solo para esta partida.
 - **Pantalla completa** hace que el puzle ocupe toda la pantalla, también la próxima vez que abras un puzle (no en iPhone ni en las aplicaciones de Android y Windows).
+- Un admin también pone aquí la **Clase** (A, B o C) de lo que es público y cambia **Nombre y categorías**.

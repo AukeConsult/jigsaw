@@ -3,13 +3,14 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
 import { AccountAliases } from '../../../app/jigsaw/account-aliases';
+import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { BoughtService } from '../../../app/jigsaw/bought.service';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
 import { FeedService } from '../../../app/jigsaw/feed.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { AccountLimits } from '../../../app/models/shared/account-limits';
 import { BoughtPackages } from '../../../app/models/shared/bought-package';
-import { FeedItems, PackageItem } from '../../../app/models/shared/feed-item';
+import { FeedItemData, FeedItems, PackageItem } from '../../../app/models/shared/feed-item';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../app/models/shared/tile-shape';
 import { PlayCard } from '../../components/play-card/play-card';
@@ -22,7 +23,7 @@ import { FEED_PATHS, priceText } from '../feed/feed-kind';
  */
 @Component({
   selector: 'play-package',
-  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags],
+  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './package.html',
@@ -79,6 +80,12 @@ export class PlayPackage {
       this.had.set(found.bought);
     }
     this.loading.set(false);
+  }
+
+  /** An admin changed the package: what was saved is shown (what is only sent, such as the pictures of its tile, stays). */
+  protected saved(data: FeedItemData): void {
+    const now = this.item();
+    if (now) this.item.set(FeedItems.of({ ...now.data, texts: data.texts, categories: data.categories, grade: data.grade }) as PackageItem);
   }
 
   /** Gets or buys the package, and reads the page again: the pictures can be opened. */

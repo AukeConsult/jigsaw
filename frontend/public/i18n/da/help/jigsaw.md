@@ -8,3 +8,4 @@ Saml billedet. Alt gemmes af sig selv.
 - **Runden** viser tid og fremskridt, og dér kan du starte forfra eller slette runden.
 - **Udseende** ændrer bordet, brikkerne og lyden. Temaet ændres for hele appen; brikkerne og lyden kun for denne runde.
 - **Fuld skærm** lader puslespillet fylde hele skærmen, også næste gang du åbner et puslespil (ikke på iPhone eller i appsene til Android og Windows).
+- En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.

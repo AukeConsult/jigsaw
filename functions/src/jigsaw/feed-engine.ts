@@ -1,4 +1,4 @@
-import { FeedItem, FeedItems, FEED_RECIPE, HomeFeed, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawVisibilities, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
+import { FeedItem, FeedItems, FEED_RECIPE, Grades, HomeFeed, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawVisibilities, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
 import { PackagePictures, sentTile } from "./jigsaw-feed";
 import type { JigsawSearchStore } from "./jigsaw-search";
 
@@ -13,6 +13,8 @@ export interface FeedSources {
   roundsOf(userId: string): Promise<readonly { jigsawId: string; solved: boolean }[]>;
   /** a jigsaw of an answer for somebody who may see it: with the key of its pictures when it is private or hidden */
   keyed(jigsaw: JigsawSummary): Promise<JigsawSummary>;
+  /** whether the person is an admin: only an admin is sent the class */
+  isAdmin(me: string | undefined): Promise<boolean>;
   /** the packages of the person: the ones they have got or bought, and the ones they made */
   packagesOf(userId: string | undefined): Promise<{ got: ReadonlySet<string>; made: ReadonlySet<string> }>;
 }
@@ -91,7 +93,7 @@ export class FeedEngine {
    * The other tiles this person may see, those `wanted`: the ones that are right and on show now (`FeedItems.shown`), without the packages they have added (their pictures are in the list) and without a
    * package that has no picture to show. A package they made is there, added or not: it stands for its pictures. Each with what is sent of it, and whether it is a package of their own making.
    */
-  private async tiles(me: string | undefined, wanted: (tile: FeedItem) => boolean): Promise<{ tile: FeedItem; sent: object; mine: boolean }[]> {
+  private async tiles(me: string | undefined, wanted: (tile: FeedItem) => boolean, admin = false): Promise<{ tile: FeedItem; sent: object; mine: boolean }[]> {
     const sources = this.tileSources;
     if (!sources) return [];
     const documents = (await Promise.all(sources.documents.map((read) => read()))).flat() as Record<string, unknown>[];
@@ -99,20 +101,22 @@ export class FeedEngine {
     const had = me && shown.some((tile) => tile.kind === "package") ? await sources.had(me) : new Set<string>();
     const made = (tile: FeedItem) => tile.kind === "package" && !!me && (tile as PackageItem).data.ownerUid === me;
     const offered = shown.filter((tile) => wanted(tile) && (tile.kind !== "package" || made(tile) || !had.has(tile.id)));
-    const ready = await Promise.all(offered.map(async (tile) => ({ tile, sent: await sentTile(tile as Parameters<typeof sentTile>[0], sources.packagePictures, sources.random, me), mine: made(tile) })));
+    const ready = await Promise.all(offered.map(async (tile) => ({ tile, sent: await sentTile(tile as Parameters<typeof sentTile>[0], sources.packagePictures, sources.random, me, admin), mine: made(tile) })));
     return ready.filter(({ tile, sent }) => tile.kind !== "package" || !!(sent as { pictureCount?: number }).pictureCount);
   }
 
   /**
-   * **A page of the home page**: the pictures that match, the newest first, with the tiles placed among them (`HomeFeed.page`). `seed` is the visit's own number: the same one on every page keeps the order, so
+   * **A page of the home page**: the pictures that match, by class (A first, `Grades.rank`) and the newest first within a class, with the tiles placed among them (`HomeFeed.page`). `seed` is the visit's own number: the same one on every page keeps the order, so
    * nothing moves while the person scrolls, and another visit mixes anew.
    */
   async home(me: string | undefined, query: JigsawQuery, seed: number): Promise<HomeAnswer> {
-    const [found, tiles] = await Promise.all([this.found(me, query), this.tiles(me, (tile) => tile.matchesFilter(query))]);
-    const page = JigsawSearch.page(found, query);
+    const admin = await this.sources.isAdmin(me);
+    const [found, tiles] = await Promise.all([this.found(me, query), this.tiles(me, (tile) => tile.matchesFilter(query), admin)]);
+    const page = JigsawSearch.page(found, query, (jigsaw) => Grades.rank(jigsaw));
     const sent = new Map(tiles.map((t) => [t.tile.id, t.sent]));
     const mine = new Set(tiles.filter((t) => t.mine).map((t) => t.tile.id));
-    const entries = HomeFeed.page(await this.keyed(page.items), { from: (query.page - 1) * query.limit, total: page.total }, tiles.map((t) => t.tile), seed, FEED_RECIPE, mine);
+    const shown = await this.keyed(page.items);
+    const entries = HomeFeed.page(admin ? shown : shown.map((summary) => Grades.without(summary)), { from: (query.page - 1) * query.limit, total: page.total }, tiles.map((t) => t.tile), seed, FEED_RECIPE, mine);
     return { entries: entries.map((entry) => ("tile" in entry ? { tile: sent.get(entry.tile.id)!, at: entry.at } : entry)), total: page.total, hasMore: page.hasMore };
   }
 }

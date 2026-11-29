@@ -7,3 +7,4 @@ Look at the picture and get a round ready.
 - **Share** sends the picture to others.
 - Under it are the rounds played of this picture.
 - **Continue** goes on with yours; **Look** shows the round of another player, which you cannot change.
+- An admin also sets the **Class** (A, B or C) of what is public here, and changes its **Name and categories**.

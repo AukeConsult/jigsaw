@@ -48,10 +48,10 @@ export interface JigsawIndexFields {
 }
 
 /** The part of a jigsaw a list needs: everything but the pieces and the picture's details. It is all a search reads (`SUMMARY_FIELDS`). */
-export type JigsawSummary = Pick<JigsawSpec, 'id' | 'name' | 'author' | 'description' | 'language' | 'translations' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'packageId' | 'categories' | 'motive' | 'width' | 'height' | 'gridSize' | 'snapPercent' | 'createdAt' | 'imageKey'>;
+export type JigsawSummary = Pick<JigsawSpec, 'id' | 'name' | 'author' | 'description' | 'language' | 'translations' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'packageId' | 'categories' | 'grade' | 'motive' | 'width' | 'height' | 'gridSize' | 'snapPercent' | 'createdAt' | 'imageKey'>;
 
 /** The fields of a document a search reads (not `placed`, the biggest). */
-export const SUMMARY_FIELDS = ['name', 'author', 'description', 'language', 'translations', 'ownerUid', 'kind', 'visibility', 'timed', 'packageId', 'categories', 'motive', 'width', 'height', 'gridSize', 'snapPercent', 'createdAt'] as const;
+export const SUMMARY_FIELDS = ['name', 'author', 'description', 'language', 'translations', 'ownerUid', 'kind', 'visibility', 'timed', 'packageId', 'categories', 'grade', 'motive', 'width', 'height', 'gridSize', 'snapPercent', 'createdAt'] as const;
 
 /** What is worked out from a jigsaw to match it by. */
 export class JigsawIndex {
@@ -323,14 +323,14 @@ export class JigsawSearch {
     return { ...page, counts };
   }
 
-  /** The jigsaws in the order asked for (the newest first, the oldest first, or by name; the newer first when they are the same), and the page of them. */
-  static page(items: readonly JigsawSummary[], query: JigsawQuery): { items: JigsawSummary[]; total: number; hasMore: boolean } {
+  /** The jigsaws in the order asked for (the newest first, the oldest first, or by name; the newer first when they are the same), and the page of them. `first` goes before that order: the lower one comes first (the home page: the class). */
+  static page(items: readonly JigsawSummary[], query: JigsawQuery, first: (jigsaw: JigsawSummary) => number = () => 0): { items: JigsawSummary[]; total: number; hasMore: boolean } {
     const order: Record<SearchSort, (a: JigsawSummary, b: JigsawSummary) => number> = {
       new: (a, b) => b.createdAt - a.createdAt,
       old: (a, b) => a.createdAt - b.createdAt,
       name: (a, b) => a.name.localeCompare(b.name),
     };
-    const sorted = [...items].sort((a, b) => order[query.sort](a, b) || b.createdAt - a.createdAt);
+    const sorted = [...items].sort((a, b) => first(a) - first(b) || order[query.sort](a, b) || b.createdAt - a.createdAt);
     const from = (query.page - 1) * query.limit;
     return { items: sorted.slice(from, from + query.limit), total: sorted.length, hasMore: from + query.limit < sorted.length };
   }

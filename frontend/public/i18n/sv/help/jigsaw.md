@@ -8,3 +8,4 @@ Lägg ihop bilden. Allt sparas av sig självt.
 - **Omgången** visar tid och framsteg, och där kan du börja om eller radera rundan.
 - **Utseende** ändrar bordet, bitarna och ljudet. Temat ändras för hela appen; bitarna och ljudet bara för den här rundan.
 - **Helskärm** låter pusslet fylla hela skärmen, även nästa gång du öppnar ett pussel (inte på iPhone eller i apparna för Android och Windows).
+- En admin anger också **Klass** (A, B eller C) för det som är offentligt här och ändrar **Namn och kategorier**.

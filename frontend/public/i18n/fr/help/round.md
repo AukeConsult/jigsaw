@@ -7,3 +7,4 @@ Regarde l’image et prépare une partie.
 - **Partager** envoie l’image à d’autres.
 - En dessous figurent les parties jouées avec cette image.
 - **Reprendre** poursuit la tienne ; **Regarder** montre la partie d’un autre joueur, que tu ne peux pas modifier.
+- Un admin définit aussi ici la **Classe** (A, B ou C) de ce qui est public et modifie **Nom et catégories**.

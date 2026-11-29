@@ -33,5 +33,13 @@
     "notAllowed": "Solo un admin puede entrar en una cuenta."
   },
   "noAdminYet": "Todavía no hay ningún admin. Haz de tu propia cuenta un admin abajo: solo un admin puede cambiar, abrir o borrar las cuentas de otros.",
+  "classify": {
+    "title": "Admin",
+    "class": "Clase",
+    "more": "Nombre y categorías",
+    "name": "Nombre",
+    "couldNotSave": "No se pudo guardar: inténtalo de nuevo.",
+    "notTranslated": "Guardado, pero ahora no se pudieron traducir los demás idiomas."
+  },
   "backToApp": "Volver a la aplicación"
 }

@@ -8,3 +8,4 @@ Legg bildet sammen. Alt lagres av seg selv.
 - **Runden** viser tid og framdrift, og der kan du starte runden på nytt eller slette den.
 - **Utseende** endrer bordet, brikkene og lyden. Temaet endres for hele appen; brikkene og lyden bare for denne runden.
 - **Fullskjerm** lar puslespillet fylle hele skjermen, også neste gang du åpner et puslespill (ikke på iPhone eller i Android- og Windows-appene).
+- En admin setter også **Klasse** (A, B eller C) på det som er offentlig her, og endrer **Navn og kategorier**.

@@ -8,3 +8,4 @@ Reconstitue l’image. Tout s’enregistre tout seul.
 - **Partie** montre le temps et l’avancement ; tu peux y recommencer ou supprimer la partie.
 - **Apparence** change la table, les pièces et le son. Le thème change pour toute l’appli ; les pièces et le son pour cette partie seulement.
 - **Plein écran** affiche le puzzle sur tout l’écran, aussi la prochaine fois que vous ouvrez un puzzle (pas sur iPhone ni dans les applications Android et Windows).
+- Un admin définit aussi ici la **Classe** (A, B ou C) de ce qui est public et modifie **Nom et catégories**.

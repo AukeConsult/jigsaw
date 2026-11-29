@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { FeedItemData } from '../models/shared/feed-item';
+import { PackageChange } from '../models/shared/field-change';
 import { JigsawSummary } from '../models/shared/jigsaw-search';
 
 /** The kinds a publisher or an admin writes: each has its own collection and routes. */
@@ -61,6 +62,11 @@ export class FeedAdminService {
 
   update(kind: FeedAdminKind, id: string, body: FeedBody): Promise<{ item: FeedItemData; translation: TranslationResult }> {
     return firstValueFrom(this.http.put<{ item: FeedItemData; translation: TranslationResult }>(`${this.base(kind)}/${encodeURIComponent(id)}`, body));
+  }
+
+  /** saves only these fields of a package (`PackageFieldChange`); a new title is translated anew */
+  patchPackage(id: string, change: PackageChange): Promise<{ item: FeedItemData; translation: TranslationResult }> {
+    return firstValueFrom(this.http.patch<{ item: FeedItemData; translation: TranslationResult }>(`${this.base('package')}/${encodeURIComponent(id)}`, change));
   }
 
   /** the pictures of a package (its owner, or an admin) */
