@@ -24,6 +24,6 @@ export class JigsawCard {
   /** the picture could not be read (a jigsaw can be made without one): the box is empty */
   protected readonly noPicture = signal(false);
 
-  protected readonly pictureUrl = computed(() => this.images.url(this.jigsaw()));
+  protected readonly pictureUrl = computed(() => this.images.thumbUrl(this.jigsaw()));
   protected readonly words = computed(() => this.texts.of(this.jigsaw()));
 }

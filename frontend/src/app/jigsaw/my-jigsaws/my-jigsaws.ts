@@ -375,7 +375,7 @@ export class MyJigsaws {
   }
 
   pictureUrl(jigsaw: ImageOf): string {
-    return this.images.url(jigsaw);
+    return this.images.thumbUrl(jigsaw);
   }
 
   lacksPicture(jigsawId: string): void {

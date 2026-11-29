@@ -14,7 +14,7 @@ import { TokenUsageStore, firestoreTokenUsageStore, tokenUsageRouter } from "./t
 import { ALLOWED_ORIGINS, SITE_ORIGIN } from "../common/cors";
 import { sharePageRouter } from "./share-page";
 import { GuestStore, firestoreGuestStore, guestAccount, guestGate, guestsRouter, takeGuestRouter } from "./guests";
-import { ImageStore, JIGSAW_ROOT, firestoreJigsawExists, jigsawImageRouter, storageImageStore } from "./jigsaw-image";
+import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
 import { AccountLimits, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, Guests, PackageMoves } from "../models";
 import { ImageAccess } from "./image-access";
@@ -30,7 +30,7 @@ import { findById } from "../common/document-store";
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; viewKeySecret?: SecretSource; shares?: ShareStore; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; viewKeySecret?: SecretSource; shares?: ShareStore; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   app.use(express.json({ limit: "600kb" }));
@@ -48,6 +48,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const images = stores.jigsawImages ?? storageImageStore();
   // the whole picture each was cut from, kept so the owner can cut it anew
   const originals = stores.jigsawOriginals ?? storageImageStore(JIGSAW_ROOT, "original");
+  // the small copies the tiles and lists show
+  const thumbs = stores.jigsawThumbs ?? storageThumbStore();
   // one jigsaw by its id: read by itself (the list is only the newest), so an old jigsaw is found too
   const jigsawById = (id: string) => findById(jigsaw, id);
   // the jigsaw of the address, read once for a call however many ask about it on its way through
@@ -405,21 +407,21 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
         },
         list: () => jigsaw.list(),
         get: jigsawById, // one jigsaw by its id (also an old one), not found in the list of all of them
-        remove: async (id) => (await written(jigsaw.remove(id))) && (await Promise.all([pieces.removeAll(id), plays.removeAll(id), favorites.removeAllOf(id), images.remove(id), originals.remove(id)]).then(() => true, () => true)),
+        remove: async (id) => (await written(jigsaw.remove(id))) && (await Promise.all([pieces.removeAll(id), plays.removeAll(id), favorites.removeAllOf(id), images.remove(id), originals.remove(id), thumbs.remove(id)]).then(() => true, () => true)),
       },
       async (c, me, req) => (!!req && (await byLink(c, req))) || (await mayLook(c, me)), // one jigsaw by its id: a link opens it too
       imageAccess.keyed,
     ),
   );
   // the picture of a jigsaw that is private or hidden is read only with its key (a jigsaw that everybody sees has none); this is before the route that gives it
-  router.get("/jigsaw-image/:id", imageAccess.guard);
+  router.get(["/jigsaw-image/:id", "/jigsaw-image/:id/thumb"], imageAccess.guard); // the small copy is as private as the picture
   // the original shows what was cut away: its owner's and an admin's alone (not opened by a link or the key of a picture)
   router.get("/jigsaw-image/:id/original", async (req, res, next) => {
     const c = await jigsawById(req.params.id);
     if (!c || !(isOwnerOf(c, askerOf(req)) || (await isAdmin(askerOf(req))))) return bad(res, "No picture.", 404);
     next();
   });
-  router.use("/jigsaw-image", jigsawImageRouter(images, originals, jigsawExists));
+  router.use("/jigsaw-image", jigsawImageRouter(images, originals, jigsawExists, thumbs));
   router.use("/jigsaw-pieces", jigsawPiecesRouter(pieces, jigsawExists));
   // signing in with Firebase, beside the users above (which are not changed): the account is shared with Seven Friends
   router.use("/session", logons.session);

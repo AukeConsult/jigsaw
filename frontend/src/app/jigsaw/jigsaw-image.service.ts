@@ -26,7 +26,16 @@ export class JigsawImageService {
    * the jigsaw to those who may see it: it goes on the address, since a picture is read with `<img src>`, which cannot say who asks. The key is only ever put on an address here, never kept.
    */
   url(jigsaw: ImageOf): string {
-    return `${this.base(jigsaw.id)}?v=${this.sentAt().get(jigsaw.id) ?? 1}${jigsaw.imageKey ? `&k=${encodeURIComponent(jigsaw.imageKey)}` : ''}`;
+    return this.address(jigsaw, '');
+  }
+
+  /** where the small copy of the picture can be read: what tiles and lists show (the whole picture is for playing it, looking at it and cutting it) */
+  thumbUrl(jigsaw: ImageOf): string {
+    return this.address(jigsaw, '/thumb');
+  }
+
+  private address(jigsaw: ImageOf, part: '' | '/thumb'): string {
+    return `${this.base(jigsaw.id)}${part}?v=${this.sentAt().get(jigsaw.id) ?? 1}${jigsaw.imageKey ? `&k=${encodeURIComponent(jigsaw.imageKey)}` : ''}`;
   }
 
   /** whether the jigsaw has a picture */

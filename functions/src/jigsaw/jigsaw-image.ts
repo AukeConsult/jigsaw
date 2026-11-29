@@ -2,8 +2,9 @@ import { createHash } from "crypto";
 import { DocumentReference, getFirestore } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
 import express from "express";
-import { JIGSAW, MAX_ORIGINAL_BYTES } from "../models";
+import { JIGSAW, MAX_ORIGINAL_BYTES, THUMB_MAX_SIDE } from "../models";
 import { apiRouter, bad } from "../common/http";
+import { thumbnail } from "./thumbnail";
 
 // The file of a jigsaw: its background picture. It is kept in Firebase Storage under `jigsaw/<id of the
 // jigsaw>/`, the way Seven Friends keeps its files: written and read by the backend only (the Admin SDK ignores the storage rules, which let nobody
@@ -12,6 +13,14 @@ import { apiRouter, bad } from "../common/http";
 
 /** The folder of the files of the jigsaws in the bucket: `jigsaw/<id>/picture`. */
 export const JIGSAW_ROOT = "jigsaw";
+/**
+ * **How long a browser may use its copy of a picture without asking** (seconds): short, so what is replaced, removed or made private is soon gone from it. After that it asks, and is answered "not changed" when
+ * its copy is still good.
+ */
+export const BROWSER_KEEP_SECONDS = 60;
+const SHORT = `private, max-age=${BROWSER_KEEP_SECONDS}`;
+/** For the original: it is read to cut the picture anew, so it is never used without asking. */
+const ASK_ALWAYS = "private, no-cache";
 /** The biggest background picture, in bytes. */
 export const MAX_PICTURE_BYTES = 5 * 1024 * 1024;
 
@@ -27,6 +36,16 @@ export interface ImageStore {
   put(id: string, data: Buffer, mime: string): Promise<void>;
   get(id: string): Promise<Picture | null>;
   /** takes the picture away; nothing there is fine */
+  remove(id: string): Promise<void>;
+  /** the tag of the file, **without reading it** (null: there is no such file). A fake store may leave it out: the file is read then. */
+  tag?(id: string): Promise<string | null>;
+}
+
+/** Where the small copies of the pictures are kept: each with the tag of the picture it was made of, so one of a picture that has been replaced is never given. */
+export interface ThumbStore {
+  /** the copy made of the picture with this tag, or null */
+  get(id: string, of: string): Promise<Buffer | null>;
+  put(id: string, data: Buffer, of: string): Promise<void>;
   remove(id: string): Promise<void>;
 }
 
@@ -56,7 +75,40 @@ export function storageImageStore(root: string = JIGSAW_ROOT, name: "picture" | 
     async remove(id) {
       await file(id).delete({ ignoreNotFound: true });
     },
+    async tag(id) {
+      const meta = await metadataOf(file(id));
+      if (!meta) return null;
+      // the MD5 the bucket keeps of every file is the tag `etagOf` makes of its bytes (a file with none is read)
+      return meta.md5Hash ? Buffer.from(meta.md5Hash, "base64").toString("hex") : ((await readStoredFile(file(id)))?.etag ?? null);
+    },
   };
+}
+
+/** The small copies in the bucket: `<root>/<id>/thumb`. */
+export function storageThumbStore(root: string = JIGSAW_ROOT): ThumbStore {
+  const file = (id: string) => getStorage().bucket().file(`${root}/${id}/thumb`);
+  return {
+    async get(id, of) {
+      if ((await metadataOf(file(id)))?.metadata?.of !== of) return null;
+      return (await readStoredFile(file(id)))?.data ?? null;
+    },
+    async put(id, data, of) {
+      await file(id).save(data, { contentType: "image/jpeg", resumable: false, metadata: { cacheControl: "private, no-cache", metadata: { of } } });
+    },
+    async remove(id) {
+      await file(id).delete({ ignoreNotFound: true });
+    },
+  };
+}
+
+/** What the bucket says about a file, null when it is not there. */
+async function metadataOf(file: { getMetadata(): Promise<unknown[]> }): Promise<{ md5Hash?: string; metadata?: { of?: string } } | null> {
+  try {
+    return (await file.getMetadata())[0] as { md5Hash?: string; metadata?: { of?: string } };
+  } catch (err: any) {
+    if (err?.code === 404) return null;
+    throw err;
+  }
 }
 
 /** A file of the bucket with its type and tag; null when it is not there. */
@@ -70,12 +122,20 @@ export async function readStoredFile(file: { download(): Promise<[Buffer]>; getM
   }
 }
 
-/** A stored picture as the answer: asked for again with the tag it has (304), kept by the browser but asked about each time, and never taken for anything but what it is. */
-export function sendPicture(req: express.Request, res: express.Response, picture: Picture): void {
-  const etag = `"${picture.etag}"`;
-  res.set({ "Content-Type": picture.mime, "Content-Length": String(picture.data.length), "Cache-Control": "private, no-cache", ETag: etag, "X-Content-Type-Options": "nosniff" });
-  if (req.headers["if-none-match"] === etag) return void res.status(304).end();
+/** A stored picture as the answer: asked for again with the tag it has (304), used by the browser without asking only as `cache` says, and never taken for anything but what it is. */
+export function sendPicture(req: express.Request, res: express.Response, picture: Picture, cache: string = SHORT): void {
+  if (unchanged(req, res, picture.etag, cache)) return;
+  res.set({ "Content-Type": picture.mime, "Content-Length": String(picture.data.length) });
   res.end(req.method === "HEAD" ? undefined : picture.data);
+}
+
+/** Says what a picture is kept as, and answers "not changed" (304) when the browser has the one with this tag: true then. */
+function unchanged(req: express.Request, res: express.Response, tag: string, cache: string = SHORT): boolean {
+  const etag = `"${tag}"`;
+  res.set({ "Cache-Control": cache, ETag: etag, "X-Content-Type-Options": "nosniff" });
+  if (req.headers["if-none-match"] !== etag) return false;
+  res.status(304).end();
+  return true;
 }
 
 /** Whether a jigsaw document is there (a picture or a piece belongs to a jigsaw that exists). */
@@ -88,8 +148,10 @@ export const documentExists = async (ref: DocumentReference): Promise<boolean> =
  * PUT /jigsaw-image/:id: the picture of a jigsaw (the request body is the file, replacing one that is there; 404 when there is no such jigsaw).
  * GET (and HEAD): the file, or 404. **`/jigsaw-image/:id/original`** is the same for the whole picture it was cut from, so the cut can be made anew: **only its owner (or an admin) reads it** (the app asks that before
  * these routes), since it shows what was cut away. (Both go when the jigsaw is deleted.)
+ * **GET `/jigsaw-image/:id/thumb`** is the small copy the tiles and lists show (`THUMB_MAX_SIDE`): made when it is first asked for and kept, and made anew when the picture has been replaced; the picture itself
+ * when no copy can be made. Whether the browser's copy of either is still good is answered **without reading the file**.
  */
-export function jigsawImageRouter(images: ImageStore, originals: ImageStore, exists: (id: string) => Promise<boolean>): express.Router {
+export function jigsawImageRouter(images: ImageStore, originals: ImageStore, exists: (id: string) => Promise<boolean>, thumbs: ThumbStore): express.Router {
   const router = apiRouter();
 
   router.use("/:id", (req, res, next) => {
@@ -118,19 +180,47 @@ export function jigsawImageRouter(images: ImageStore, originals: ImageStore, exi
     await store.put(req.params.id, bytes, mime);
     res.json({ mime, bytes: bytes.length, etag: etagOf(bytes) });
   };
-  const give = (store: ImageStore): express.RequestHandler => async (req, res) => {
+  const give = (store: ImageStore, cache: string = SHORT): express.RequestHandler => async (req, res) => {
+    if (req.headers["if-none-match"] && store.tag) {
+      const tag = await store.tag(req.params.id);
+      if (tag && req.headers["if-none-match"] === `"${tag}"`) return void unchanged(req, res, tag, cache);
+    }
     const picture = await store.get(req.params.id);
     if (!picture) {
       bad(res, "No picture.", 404);
       return;
     }
-    sendPicture(req, res, picture);
+    sendPicture(req, res, picture, cache);
+  };
+
+  const small: express.RequestHandler = async (req, res) => {
+    const id = req.params.id;
+    const of = images.tag ? await images.tag(id) : ((await images.get(id))?.etag ?? null);
+    if (!of) return bad(res, "No picture.", 404);
+    const tag = `${of}-${THUMB_MAX_SIDE}`; // another size would be another copy
+    if (unchanged(req, res, tag)) return;
+    let data = await thumbs.get(id, tag);
+    if (!data) {
+      const picture = await images.get(id);
+      if (!picture) return bad(res, "No picture.", 404);
+      try {
+        data = await thumbnail(picture.data);
+      } catch (err) {
+        console.warn(`No small copy of the picture of ${id}: the picture itself is given`, err);
+        res.removeHeader("ETag"); // the tag is the small one's
+        return sendPicture(req, res, picture);
+      }
+      await thumbs.put(id, data, tag).catch((err) => console.warn(`The small copy of the picture of ${id} was not kept`, err));
+    }
+    res.set({ "Content-Type": "image/jpeg", "Content-Length": String(data.length) });
+    res.end(req.method === "HEAD" ? undefined : data);
   };
 
   router.put("/:id", express.raw({ type: () => true, limit: MAX_PICTURE_BYTES }), keep(images));
   router.put("/:id/original", express.raw({ type: () => true, limit: MAX_ORIGINAL_BYTES }), keep(originals));
   router.get("/:id", give(images));
-  router.get("/:id/original", give(originals));
+  router.get("/:id/thumb", small);
+  router.get("/:id/original", give(originals, ASK_ALWAYS));
 
   return router;
 }

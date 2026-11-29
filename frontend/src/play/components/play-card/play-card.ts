@@ -56,7 +56,7 @@ export class PlayCard {
     if (owned) return void this.router.navigate(['/play/mine/picture', this.jigsaw().id], { queryParams: { view: owned } });
     void this.router.navigate(['/play/round', this.jigsaw().id]);
   }
-  protected readonly pictureUrl = computed(() => this.images.url(this.jigsaw()));
+  protected readonly pictureUrl = computed(() => this.images.thumbUrl(this.jigsaw()));
   /** the name and the description in the reader's language */
   protected readonly words = computed(() => this.texts.of(this.jigsaw()));
   /** the entry is only a picture: it is cut in each round */

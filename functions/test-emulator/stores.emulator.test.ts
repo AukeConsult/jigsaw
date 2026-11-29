@@ -4,7 +4,7 @@ import request from "supertest";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { firestoreJigsawStore } from "../src/common/jigsaw-list";
-import { storageImageStore } from "../src/jigsaw/jigsaw-image";
+import { etagOf, storageImageStore, storageThumbStore } from "../src/jigsaw/jigsaw-image";
 import { firestorePieceStore } from "../src/jigsaw/jigsaw-pieces";
 import { firestorePlayStore } from "../src/jigsaw/plays";
 import { firestoreUserStore } from "../src/jigsaw/jigsaw-users";
@@ -237,6 +237,24 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     expect(await pieces.list(made.id)).toEqual([]);
     expect(await picture.get(made.id)).toBeNull();
     await jigsaws.remove(made.id);
+  });
+
+  it("tells the tag of a picture in Storage without reading it, and keeps a small copy with the tag it was made of", async () => {
+    const pictures = storageImageStore();
+    const thumbs = storageThumbStore();
+    const id = `thumbs-${Date.now()}`;
+    const bytes = Buffer.from([0xff, 0xd8, 0xff, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(await pictures.tag!(id)).toBeNull();
+    await pictures.put(id, bytes, "image/jpeg");
+    expect(await pictures.tag!(id)).toBe(etagOf(bytes)); // the same tag as the bytes give, so what a browser has stays good
+    expect(await thumbs.get(id, "one")).toBeNull();
+    await thumbs.put(id, bytes, "one");
+    expect(await thumbs.get(id, "one")).toEqual(bytes);
+    expect(await thumbs.get(id, "two")).toBeNull(); // made of another picture
+    await thumbs.remove(id);
+    expect(await thumbs.get(id, "one")).toBeNull();
+    await thumbs.remove(id); // nothing there is fine
+    await pictures.remove(id);
   });
 
   it("works through the API with nothing faked: picture, cut, play, reopen, delete (the app sends bytes to the API, the API writes to Storage)", async () => {

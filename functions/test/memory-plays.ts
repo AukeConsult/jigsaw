@@ -1,7 +1,7 @@
 import type { Levels } from "../src/jigsaw/user-levels";
 import type { UserStore } from "../src/jigsaw/jigsaw-users";
 import { etagOf } from "../src/jigsaw/jigsaw-image";
-import type { ImageStore, Picture } from "../src/jigsaw/jigsaw-image";
+import type { ImageStore, Picture, ThumbStore } from "../src/jigsaw/jigsaw-image";
 import type { PlayRecord, PlayStore } from "../src/jigsaw/plays";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
@@ -188,3 +188,20 @@ export const noTiles = () => {
   const none = (): FeedStore => ({ list: async () => [], add: async () => ({}) as never, update: async () => null, remove: async () => false });
   return { feedInfo: none(), feedOffers: none(), feedPackages: none() };
 };
+
+export function memoryThumbs(): ThumbStore & { files: Map<string, { data: Buffer; of: string }> } {
+  const files = new Map<string, { data: Buffer; of: string }>();
+  return {
+    files,
+    async get(id, of) {
+      const kept = files.get(id);
+      return kept && kept.of === of ? kept.data : null;
+    },
+    async put(id, data, of) {
+      files.set(id, { data, of });
+    },
+    async remove(id) {
+      files.delete(id);
+    },
+  };
+}

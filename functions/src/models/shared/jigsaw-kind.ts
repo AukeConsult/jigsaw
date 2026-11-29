@@ -12,6 +12,8 @@ export const ORIGINAL_MAX_SIDE = 4000;
 export const MAX_ORIGINAL_BYTES = 10 * 1024 * 1024;
 /** The longest side of the picture of a picture entry, in pixels (rounds are cut from it, so it is sharp enough, and a file stays small). */
 export const PICTURE_MAX_SIDE = 2000;
+/** The longest side of the small copy of a picture, in pixels, which the tiles and lists show: sharp enough for a big tile on a fine screen, and a small part of the whole file. */
+export const THUMB_MAX_SIDE = 640;
 
 /** The rules of the kinds. One place, so the forms, the pages, the search and the API cannot disagree. */
 export class JigsawKinds {
