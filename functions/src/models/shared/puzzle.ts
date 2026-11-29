@@ -300,14 +300,15 @@ export class Puzzle {
   }
 
   /**
-   * Jigsaw pieces that are dropped: each group of pieces that stick together (see `stuckGroup`) that was dropped clicks into place when it comes close
-   * enough, within `range` pixels, of one of two things: its own grid point (the home of a piece in it, see `PlacedFigure.home`), or the place where a
-   * piece in it fits a neighbour that is not in the group (so the group sticks to it). The whole group moves by the smallest of these steps, so the
-   * piece is exactly there, and the groups that now fit each other stick together; and when what it clicked to is within `range` of its own place as a whole, it clicks to the grid too. Only pieces are looked at, and only when they are dropped, not while
-   * they are moved. `range` 0 (or less) means nothing clicks. Nothing changes (the same puzzle) when nothing is near enough.
+   * Jigsaw pieces that are dropped. For each group of pieces that stick together (see `stuckGroup`) that was dropped, **in this order**, with `range` pixels as what is close enough:
+   * 1. **its own grid point** (the home of its pieces, see `PlacedFigure.home`, never another grid point): within `range`, the group goes exactly there;
+   * 2. else **a neighbour**: within `range` of the place where a piece of it fits a neighbour that is not in the group, it goes there and sticks (the smallest such step); when what it is now one
+   *    group with is within `range` of its own place as a whole, all of it goes there, so pieces that stick to each other do not stay a little off the grid;
+   * 3. else it **stays exactly where it was let go**.
+   * Only what was dropped is looked at, and only when it is dropped, not while it is moved; nothing else moves, except the pieces it has just joined (step 2). `range` 0 (or less) means nothing
+   * clicks. Nothing changes (the same puzzle) when nothing is near enough.
    * **Neighbours join anywhere on the board**; a group goes to **its own place only when the middle of one of its pieces is inside `within`** (the picture area). **Nothing clicks in the store** (the scroller), and
    * **no join is made to or from a piece that is not seen** (`unseen`: hidden by "only corner and edge pieces").
-   * Then **everything on the picture area is put on the grid** (`onGrid`), however far it was from a click.
    */
   dropPieces(ids: readonly string[], range: number, within?: Box, unseen: ReadonlySet<string> = new Set()): Puzzle {
     if (!(range > 0)) return this;
@@ -318,46 +319,19 @@ export class Puzzle {
       const group = puzzle.stuckGroup([id]);
       for (const member of group) done.add(member);
       if (group.some((m) => puzzle.get(m)?.inStore)) continue; // nothing clicks in the store
-      puzzle = puzzle.snapGroup(group, range, within, unseen);
-      // what it has clicked to is now one group with it: if that whole group is within `range` of its own place, it clicks there too, so pieces that stick to each other do not stay a little off the grid
+      const home = puzzle.toOwnPlace(group, range, within); // 1. its own place
+      if (home) {
+        puzzle = home;
+        continue;
+      }
+      puzzle = puzzle.toNeighbour(group, range, unseen); // 2. a neighbour; 3. else where it was let go
       const joined = puzzle.stuckGroup([id]);
       if (joined.length > group.length) {
         for (const member of joined) done.add(member);
-        puzzle = puzzle.snapGroup(joined, range, within, unseen);
+        puzzle = puzzle.toOwnPlace(joined, range, within) ?? puzzle;
       }
     }
-    if (within) puzzle = puzzle.onGrid(within);
     return puzzle.settled(); // the pieces that are fixed now go to the bottom
-  }
-
-  /**
-   * **On the picture area every piece lies on the grid**, in the middle of a cell (its own or another): each group with the middle of a piece inside `within` (the picture area, from 0,0) is moved, whole, by the smallest step
-   * that does that for the piece, and so for all of the group, which are whole pieces apart. Where that would take a piece of the group out past the margin, it is the next cell in. Every such group is looked at, not only the one
-   * that was dropped, so a round saved with pieces a little off is put right; a piece that counted as on its own place half a pixel off is put exactly there.
-   */
-  private onGrid(within: Box): Puzzle {
-    const map = this.pieceMap();
-    const seen = new Set<string>();
-    const shifts = new Map<string, { dx: number; dy: number }>();
-    for (const item of this.items) {
-      if (!item.data.piece || seen.has(item.id)) continue;
-      const group = [...this.grown([item], [], map)].map((id) => this.get(id)).filter((f): f is PlacedFigure => !!f);
-      for (const f of group) seen.add(f.id);
-      const on = group.find((f) => f.centerX >= within.left && f.centerX <= within.left + within.width && f.centerY >= within.top && f.centerY <= within.top + within.height);
-      if (!on) continue;
-      const size = on.object.width;
-      const toCell = (center: number, length: number, first: number) => {
-        const cell = Math.min(Math.floor(center / size), Math.ceil(length / size) - 1);
-        let step = (Math.max(cell, 0) + 0.5) * size - center;
-        while (first + step < -this.margin) step += size;
-        return step;
-      };
-      const dx = toCell(on.centerX, within.width, Math.min(...group.map((f) => f.left)));
-      const dy = toCell(on.centerY, within.height, Math.min(...group.map((f) => f.top)));
-      if (dx || dy) for (const f of group) shifts.set(f.id, { dx, dy });
-    }
-    if (!shifts.size) return this;
-    return this.with(this.items.map((p) => (shifts.has(p.id) ? p.at(p.centerX + shifts.get(p.id)!.dx, p.centerY + shifts.get(p.id)!.dy) : p)));
   }
 
   /**
@@ -437,18 +411,24 @@ export class Puzzle {
     return this.pushed(this.groupShifts(into, region, fixed), into); // a group moves whole
   }
 
-  /**
-   * The group moved by the smallest step that puts a piece of it on its own place or exactly beside a neighbour, when that step is at most `range`. Its own place counts only when the middle of one of
-   * its pieces is inside `within` (when that is given); a join is never made to or from a piece of `unseen`.
-   */
-  private snapGroup(group: readonly string[], range: number, within: Box | undefined, unseen: ReadonlySet<string>): Puzzle {
+  /** The group put exactly on its own place when that is at most `range` away and the middle of one of its pieces is inside `within`; null when it is not that near. */
+  private toOwnPlace(group: readonly string[], range: number, within: Box | undefined): Puzzle | null {
+    const members = group.map((id) => this.get(id)).filter((f): f is PlacedFigure => !!f?.data.piece);
+    const onPicture = !within || members.some((f) => f.centerX >= within.left && f.centerX <= within.left + within.width && f.centerY >= within.top && f.centerY <= within.top + within.height);
+    const home = members[0]?.home();
+    if (!home || !onPicture) return null;
+    const dx = home.x - members[0].centerX; // all of a group are the same distance from their places
+    const dy = home.y - members[0].centerY;
+    if (Math.hypot(dx, dy) > range) return null;
+    if (!dx && !dy) return this;
+    // not `moveGroup`: half a pixel off counts as on its place, which it does not move
+    const ids = new Set(group);
+    return this.with(this.items.map((p) => (ids.has(p.id) ? p.at(p.centerX + dx, p.centerY + dy) : p)));
+  }
+
+  /** The group moved by the smallest step, at most `range`, that puts a piece of it exactly beside a neighbour; a join is never made to or from a piece of `unseen`. */
+  private toNeighbour(group: readonly string[], range: number, unseen: ReadonlySet<string>): Puzzle {
     const inGroup = new Set(group);
-    const onPicture =
-      !within ||
-      group.some((m) => {
-        const f = this.get(m);
-        return !!f && f.centerX >= within.left && f.centerX <= within.left + within.width && f.centerY >= within.top && f.centerY <= within.top + within.height;
-      });
     const map = this.pieceMap();
     let best: { dx: number; dy: number; distance: number } | null = null;
     const consider = (dx: number, dy: number) => {
@@ -457,10 +437,7 @@ export class Puzzle {
     };
     for (const id of group) {
       const p = this.get(id);
-      if (!p?.data.piece) continue;
-      const home = p.home();
-      if (home && onPicture) consider(home.x - p.centerX, home.y - p.centerY);
-      if (unseen.has(id)) continue;
+      if (!p?.data.piece || unseen.has(id)) continue;
       const size = p.object.width;
       for (const [dc, dr] of PIECE_NEIGHBOURS) {
         const q = map.get(`${p.data.piece.col + dc},${p.data.piece.row + dr}`);

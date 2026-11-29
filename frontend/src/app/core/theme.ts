@@ -13,7 +13,7 @@ export function cssVar(name: string, fallback = ''): string {
   }
 }
 
-/** The value of a token that is a number (`--app-grid-number-size: 10`, or `768px`: the unit is left out). */
+/** The value of a token that is a number (`--app-store-below: 1200px` gives 1200: the unit is left out). */
 export function cssNumber(name: string, fallback: number): number {
   const value = parseFloat(cssVar(name));
   return Number.isFinite(value) ? value : fallback;

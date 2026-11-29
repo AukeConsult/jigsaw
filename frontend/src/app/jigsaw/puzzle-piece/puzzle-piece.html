@@ -68,7 +68,7 @@
   }
   @if (numbered()) {
     <!-- the number of its own grid point on the picture: light with the ink round it, so it can be read on any part of the picture -->
-    <text [attr.x]="size() / 2" [attr.y]="size() / 2" text-anchor="middle" dominant-baseline="central" class="piece-number" [attr.font-size]="numberSize()">{{ number() }}</text>
+    <text [attr.x]="size() / 2" [attr.y]="size() / 2" text-anchor="middle" dominant-baseline="central" class="piece-number">{{ number() }}</text>
   }
   <!-- a light edge up and to the left and a dark one down and to the right: the piece looks raised -->
   <ng-template #bevel>

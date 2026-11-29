@@ -98,8 +98,6 @@ $font-on-phone: math.div(8, 9); // 16 px: the smallest a field can have without 
   --app-line-height: 1.5;
   --app-letter-spacing: 0em; // extra room between letters and between words: none, but with the font "Clear" (below)
   --app-word-spacing: 0em;
-  /* the numbers drawn on the grid, in pixels (a number, not a reference: the code that draws them reads it) */
-  --app-grid-number-size: 10;
   --app-piece-number-weight: 600;
 
   // colours: the brand
@@ -3751,7 +3749,9 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 .piece-number {
   fill: var(--app-piece-number);
   stroke: var(--app-ink);
-  stroke-width: 3;
+  // the normal text size on the screen: the board is drawn at a scale (`--app-scale`), the number is not
+  font-size: calc(var(--app-fs-text) / var(--app-scale, 1));
+  stroke-width: calc(3px / var(--app-scale, 1));
   stroke-linejoin: round;
   paint-order: stroke;
   font-family: var(--app-font-sans);

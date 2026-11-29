@@ -881,7 +881,9 @@ export class JigsawBoard {
   /** Number the grid points 1, 2, 3 ... along each row from the top left; `first` is where the first row and column of points are. */
   private drawNumbers(ctx: CanvasRenderingContext2D, element: HTMLCanvasElement, step: number, first: number): void {
     ctx.fillStyle = cssVar('--app-grid-number', 'gray');
-    ctx.font = `${cssNumber('--app-grid-number-size', 10)}px ${cssVar('--app-font-sans', 'sans-serif')}`;
+    // the normal text size on the screen (what the board's own text has): the canvas is in stored pixels and drawn at `scale`
+    const size = parseFloat(getComputedStyle(this.root().nativeElement).fontSize) / this.scale();
+    ctx.font = `${size}px ${cssVar('--app-font-sans', 'sans-serif')}`;
     ctx.textAlign = 'center'; // centred under its point, so the numbers are as far from the edges as the points are
     ctx.textBaseline = 'top';
     let n = 0;
