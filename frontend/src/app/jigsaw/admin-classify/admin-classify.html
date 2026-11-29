@@ -1,0 +1,33 @@
+<ng-container *transloco="let t">
+  @if (shown()) {
+    <section class="card mb-3" [attr.aria-label]="t('userLevels.classify.title') || 'Admin'">
+      <div class="card-body p-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="small fw-semibold"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>{{ t('userLevels.classify.class') || 'Class' }}</span>
+          <div class="choice-joined" role="group" [attr.aria-label]="t('userLevels.classify.class') || 'Class'">
+            @for (g of grades; track g) {
+              <input type="radio" class="btn-check" name="admin-class" [id]="'admin-class-' + g" autocomplete="off" [checked]="grade() === g" (change)="setGrade(g)">
+              <label class="btn btn-sm btn-outline-primary px-3" [for]="'admin-class-' + g">{{ g }}</label>
+            }
+          </div>
+          <button type="button" class="link-action ms-auto" [attr.aria-expanded]="open()" (click)="open.set(!open())">
+            <i class="bi" [class.bi-chevron-down]="!open()" [class.bi-chevron-up]="open()" aria-hidden="true"></i>{{ t('userLevels.classify.more') || 'Name and categories' }}
+          </button>
+        </div>
+        @if (open()) {
+          <div class="mt-2">
+            <label class="form-label small mb-1" for="admin-class-name">{{ t('userLevels.classify.name') || 'Name' }}</label>
+            <input #field id="admin-class-name" type="text" class="form-control form-control-sm mb-2" [attr.maxlength]="nameMax()" [value]="name()" (change)="setName(field)">
+            <app-category-picker class="choice-block" [selected]="categories()" (selectedChange)="setCategories($event)" />
+          </div>
+        }
+        @if (error()) {
+          <div class="alert alert-danger py-1 px-2 small mt-2 mb-0" role="alert">{{ error() }}</div>
+        }
+        @if (notTranslated()) {
+          <div class="alert alert-warning py-1 px-2 small mt-2 mb-0" role="status">{{ t('userLevels.classify.notTranslated') || 'Saved, but the other languages could not be translated now.' }}</div>
+        }
+      </div>
+    </section>
+  }
+</ng-container>
