@@ -2,9 +2,9 @@ import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
- * **Home**: the logo with the little house on its corner, and **always** the name of the app beside it ("Karins" and under it "jigsaw"). All of it is the way home, `/`. Every place that shows the logo uses this one: the
+ * **Home**: the logo with the little house on its corner, and the name of the app beside it ("Karins" and under it "jigsaw"), **always at the right of the logo**. All of it is the way home, `/`. Every place that shows the logo uses this one: the
  * menu of the app (floating and as a bar), the welcome, the admin and the pages of signing in. How big it is comes from the classes the place puts on it (`scaled`: the logo follows the size of the headings; `.brand-lockup` in
- * `styles.scss`).
+ * `styles.scss`). The one place where the name is not seen is the menu as a bar, at any edge, on a narrow screen.
  */
 @Component({
   selector: 'app-home',

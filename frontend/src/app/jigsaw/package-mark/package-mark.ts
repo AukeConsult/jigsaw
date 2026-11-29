@@ -6,7 +6,7 @@ import { JigsawUserService } from '../jigsaw-user.service';
 import { PackageNames } from './package-names';
 
 /**
- * **The mark of a picture that is in a package: the box and the package's name, which is a way to the package** (for a publisher or an admin to its pictures, where it is looked after; else to the package itself). A small
+ * **The mark of a picture that is in a package: the box and the package's name, which is a way to the package** (to its pictures, where it is looked after, for a publisher who may change it and has not added it as a buyer; else to the package itself). A small
  * label (on a picture in My pictures) or a button (`button`, on the page of the picture). A name that is not known says just "Package". Where it lies is said by who uses it.
  */
 @Component({
@@ -27,7 +27,7 @@ export class PackageMark {
   private readonly language = inject(LanguageService).lang;
 
   protected readonly name = computed(() => this.names.of(this.packageId())?.titleFor(this.language()) ?? '');
-  protected readonly link = computed(() => (this.users.mayPublish() ? ['/play/mine/packages', this.packageId(), 'pictures'] : ['/play/package', this.packageId()]));
+  protected readonly link = computed(() => (this.users.mayPublish() && this.names.editable(this.packageId(), this.users.acting()?.id) ? ['/play/mine/packages', this.packageId(), 'pictures'] : ['/play/package', this.packageId()]));
 
   constructor() {
     effect(() => {

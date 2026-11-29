@@ -25,4 +25,4 @@ Pisteet tulevat myöhemmin.
 
 ## Ohje
 
-Valikon kohdassa **Ohje** ovat tämä teksti, tervetulosivu, tietoa Karins jigsaw -sovelluksesta ja sovelluksen asennusohje.
+Valikon kohdassa **Ohje** ovat tämä teksti, tervetulosivu, tietoa Karins jigsaw -sovelluksesta ja sovelluksen asennusohje. Aloitussivulla kohdan nimi on **Info**, ja se avaa tervetulosivun.

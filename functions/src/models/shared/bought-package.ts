@@ -20,6 +20,14 @@ export interface BoughtPackage {
 const ID = /^[A-Za-z0-9_-]{1,128}$/;
 
 export class BoughtPackages {
+  /**
+   * **Whether the account looks at a package as who bought it**: it has added it and did not make it. The pages then offer nothing that changes the package or its pictures, an admin neither (an admin changes
+   * what is not their own under Publish packages; what the server allows is as it was).
+   */
+  static asBuyer(had: boolean, packageOwner: string | undefined, me: string | undefined): boolean {
+    return had && packageOwner !== me;
+  }
+
   /** The record of a package that is got now: its price as it is now. */
   static of(pack: { id: string; price: number; currency: string }, now: number): BoughtPackage {
     return { packageId: pack.id, boughtAt: now, price: pack.price, ...(pack.price > 0 ? { currency: pack.currency } : {}), paid: pack.price === 0 };

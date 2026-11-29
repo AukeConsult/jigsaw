@@ -66,10 +66,19 @@ export class PlayRound implements OnInit {
 
   /** what the page is: being opened, the choice of a round of a picture, the look at a ready jigsaw, a picture of a package the account has not got, the look of somebody whose account needs a login, or there is no such jigsaw */
   protected readonly state = signal<'opening' | 'choose' | 'view' | 'package' | 'logon' | 'missing'>('opening');
-  /** the owner of the picture, or an admin: they may change it and delete it */
+  /** the account has added the package the picture is in (null: not read yet, or no package) */
+  private readonly hasPackage = signal<boolean | null>(null);
+  /** the owner of the picture, or an admin: they may change it and delete it. Not an admin who has added the package it is in and did not make it: they look as a buyer does (`BoughtPackages.asBuyer`) */
   protected readonly mayChange = computed(() => {
     const me = this.users.acting();
-    return !!me && !!this.jigsaw() && (this.jigsaw()!.ownerUid === me.id || this.users.isAdmin());
+    const jigsaw = this.jigsaw();
+    if (!me || !jigsaw) return false;
+    if (jigsaw.ownerUid === me.id) return true;
+    if (!this.users.isAdmin()) return false;
+    if (!jigsaw.packageId) return true;
+    const had = this.hasPackage();
+    const pack = this.pack();
+    return had !== null && !!pack && !BoughtPackages.asBuyer(had, pack.data.ownerUid, me.id); // (nothing is offered until it is known)
   });
   /** how much it has been played, told under the page as a piece of information (null: not read, or not told to this person) */
   protected readonly crowd = signal<{ rounds: number; players: number } | null>(null);
@@ -111,6 +120,7 @@ export class PlayRound implements OnInit {
     if (jigsaw.packageId) void this.feed.package(jigsaw.packageId).then((found) => this.pack.set((found?.item as PackageItem | undefined) ?? null)); // only its name: the page does not wait for it
     void this.plays.summary(this.id).then((s) => this.crowd.set(s), () => undefined); // only information: the page does not wait for it
     const account = this.users.acting();
+    if (jigsaw.packageId && account) void this.bought.ids(account.id).then((ids) => this.hasPackage.set(ids.has(jigsaw.packageId!)), () => undefined);
     this.asGuest.set(!account && this.users.mayBeGuest());
     // a chosen account that needs a login first, or a picture of a package and no account: they may look
     if (!account && (!this.asGuest() || jigsaw.packageId)) return this.state.set(jigsaw.packageId ? 'package' : 'logon');

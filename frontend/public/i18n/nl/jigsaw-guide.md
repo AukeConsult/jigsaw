@@ -25,4 +25,4 @@ Scores komen later.
 
 ## Help
 
-**Help** in het menu heeft deze tekst, het welkom, de pagina over Karins jigsaw en hoe je de app installeert.
+**Help** in het menu heeft deze tekst, het welkom, de pagina over Karins jigsaw en hoe je de app installeert. Op de startpagina heet dit **Info** en opent het het welkom.

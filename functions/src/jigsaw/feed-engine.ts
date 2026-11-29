@@ -99,7 +99,7 @@ export class FeedEngine {
     const had = me && shown.some((tile) => tile.kind === "package") ? await sources.had(me) : new Set<string>();
     const made = (tile: FeedItem) => tile.kind === "package" && !!me && (tile as PackageItem).data.ownerUid === me;
     const offered = shown.filter((tile) => wanted(tile) && (tile.kind !== "package" || made(tile) || !had.has(tile.id)));
-    const ready = await Promise.all(offered.map(async (tile) => ({ tile, sent: await sentTile(tile as Parameters<typeof sentTile>[0], sources.packagePictures, sources.random), mine: made(tile) })));
+    const ready = await Promise.all(offered.map(async (tile) => ({ tile, sent: await sentTile(tile as Parameters<typeof sentTile>[0], sources.packagePictures, sources.random, me), mine: made(tile) })));
     return ready.filter(({ tile, sent }) => tile.kind !== "package" || !!(sent as { pictureCount?: number }).pictureCount);
   }
 

@@ -25,4 +25,4 @@ Les scores arriveront plus tard.
 
 ## Aide
 
-**Aide** dans le menu contient ce texte, la bienvenue, la page à propos de Karins jigsaw et la manière d’installer l’appli.
+**Aide** dans le menu contient ce texte, la bienvenue, la page à propos de Karins jigsaw et la manière d’installer l’appli. Sur la page d’accueil, l’entrée s’appelle **Infos** et ouvre la bienvenue.

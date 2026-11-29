@@ -25,4 +25,4 @@ Punkte kommen später.
 
 ## Hilfe
 
-Unter **Hilfe** im Menü findest du diesen Text, die Begrüßung, die Seite über Karins jigsaw und wie du die App installierst.
+Unter **Hilfe** im Menü findest du diesen Text, die Begrüßung, die Seite über Karins jigsaw und wie du die App installierst. Auf der Startseite heißt der Eintrag **Info** und öffnet die Begrüßung.

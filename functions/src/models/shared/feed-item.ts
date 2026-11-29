@@ -529,6 +529,16 @@ export class FeedItems {
     return words.every((w) => hay.includes(w));
   }
 
+  /**
+   * **What whoever looks at a tile is sent of it: what is shown.** Never how it is published (the days it is shown from and to, its place and priority, who sees it, when it was made and changed): that is for
+   * whoever may change it, who reads it by the routes of the editor. Only its owner is told that it is private, for the banner on it. Only the fields named here go out: a new one does not until it is added.
+   */
+  static publicOf(data: FeedItemData, me?: string): FeedItemData {
+    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'price', 'currency', 'categories', 'ownerUid', 'pictureCount', 'coverIds', 'had'] as const;
+    const out = Object.fromEntries(shown.filter((field) => data[field] !== undefined).map((field) => [field, data[field]])) as unknown as FeedItemData;
+    return data.visibility === 'owner' && !!me && data.ownerUid === me ? { ...out, visibility: 'owner' } : out;
+  }
+
   /** Whether this account may change the tile: the one who made it, and an admin. A tile from before owners has none, and is anybody's who may publish. */
   static mayChange(data: FeedItemData, me: string | undefined, admin: boolean): boolean {
     return admin || !data.ownerUid || data.ownerUid === me;

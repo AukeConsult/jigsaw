@@ -2,11 +2,10 @@ import { readPreference, writePreference } from '../app/core/preferences';
 import { readSession, writeSession } from '../app/core/session-storage';
 
 /**
- * **A section of the app is opened where the person was last in it** (rule 12 of `CLAUDE.md`). A section is entered by one entry of a menu (Help, My stuff, Publish) and has pages of its own in the menu there: which of them was open last is
- * kept on the device, and the address of the section (`/play/info`, `/play/mine`, `/play/mine/publish`) goes there. Adding a picture is something one does, not a place one was, so it is not remembered.
+ * **A section of the app is opened where the person was last in it** (rule 12 of `CLAUDE.md`). A section is entered by one entry of a menu (My stuff, Publish) and has pages of its own in the menu there: which of them was open last is
+ * kept on the device, and the address of the section (`/play/mine`, `/play/mine/publish`) goes there. Adding a picture is something one does, not a place one was, so it is not remembered.
  */
 const SECTIONS = {
-  info: { under: '/play/info', pages: ['help', 'welcome', 'about', 'terms', 'install'] },
   mine: { under: '/play/mine', pages: ['pictures', 'my-packages', 'rounds'] },
   publish: { under: '/play/mine', pages: ['many', 'info', 'offers', 'packages'] },
 } as const;

@@ -248,6 +248,41 @@ describe("the home page and a package that is got", () => {
     expect(await mine()).toEqual([]);
   });
 
+  it("is only looked at by who has added it and did not make it", () => {
+    expect(BoughtPackages.asBuyer(true, "karin", "leif")).toBe(true);
+    expect(BoughtPackages.asBuyer(true, "karin", "karin")).toBe(false); // who made it, added too
+    expect(BoughtPackages.asBuyer(false, "karin", "leif")).toBe(false); // not added: an admin's rights are as they were
+    expect(BoughtPackages.asBuyer(false, "karin", "karin")).toBe(false);
+  });
+
+  it("sends whoever looks what is shown of a package, never how it is published", async () => {
+    const { call, pack, picture, get } = setup();
+    const id = await pack({ from: 1 * DAY, to: 200 * DAY, priority: 5 });
+    await picture(id, "Inside");
+    await get("plain", id);
+    const told = async (path: string, as?: string) => {
+      const body = (await call("get", path, as)).body as { item?: FeedItemData; items?: FeedItemData[]; entries?: { tile?: FeedItemData }[] };
+      return [body.item, ...(body.items ?? []), ...(body.entries ?? []).map((e) => e.tile)].find((t) => t?.id === id)!;
+    };
+    const asked: [string, string | undefined][] = [[`/jigsaw-feed/package/${id}`, "plain"], [`/jigsaw-feed/package/${id}`, "pub"], [`/jigsaw-feed/package/${id}`, "boss"], ["/jigsaw-feed", undefined], ["/jigsaw-feed/mine", "plain"], ["/jigsaw-search/home", "other"]];
+    for (const [path, as] of asked) {
+      const sent = await told(path, as);
+      expect(sent.texts[0].title, path).toBe("Forests");
+      expect(sent.ownerUid, path).toBe("pub");
+      for (const hidden of ["from", "to", "priority", "slot", "visibility", "createdAt", "updatedAt", "sourceHash"]) expect(sent, `${path} ${as}: ${hidden}`).not.toHaveProperty(hidden);
+    }
+    // the editor's own route, for who may change it, has it all
+    expect((await call("get", `/jigsaw-packages/${id}`, "pub")).body.item).toMatchObject({ from: 1 * DAY, to: 200 * DAY, priority: 5 });
+    expect((await call("get", `/jigsaw-packages/${id}`, "plain")).status).toBe(403);
+  });
+
+  it("tells only the owner that their package is private, for the banner on it", () => {
+    const data = { id: "k", kind: "package", masterLanguage: "en", texts: [], visibility: "owner", ownerUid: "karin", to: 5 } as FeedItemData;
+    expect(FeedItems.publicOf(data, "karin")).toEqual({ id: "k", kind: "package", masterLanguage: "en", texts: [], ownerUid: "karin", visibility: "owner" });
+    expect(FeedItems.publicOf(data, "leif")).not.toHaveProperty("visibility");
+    expect(FeedItems.publicOf(data)).not.toHaveProperty("visibility");
+  });
+
   it("says that the account has it (the model)", () => {
     const tile = (had?: boolean) => FeedItems.of({ id: "k", kind: "package", masterLanguage: "en", texts: [{ language: "en", title: "Forests" }], ...(had ? { had } : {}) } as FeedItemData);
     expect((tile() as PackageItem).had).toBe(false);

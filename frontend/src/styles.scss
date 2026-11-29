@@ -1186,7 +1186,7 @@ small,
     }
   }
 
-  // across the top or the bottom of a window that is not wide there may not be room for every entry on one line: the bar takes a second line, so none is cut off (the page makes room for as high as it is); the name of the app is a little smaller, and beside the logo as everywhere
+  // across the top or the bottom of a window that is not wide there may not be room for every entry on one line: the bar takes a second line, so none is cut off (the page makes room for as high as it is); the name of the app is a little smaller (on a narrow screen it is not seen, below)
   @include below($bp-lg) {
     &.docked-top,
     &.docked-bottom {
@@ -1200,8 +1200,23 @@ small,
     }
   }
 
-  // down a side of a narrow screen only the icons are shown (the words stay for a screen reader), so the page keeps its width; the name of the app, which always shows, stays beside the logo, a little smaller
+  // **in every bar of a narrow screen the name of the app is not seen** (it stays for a screen reader): down a side so the page keeps its width, across the top or the bottom so more entries fit on one line.
+  // (Where the name is shown it is always at the right of the logo, never under it.) Down a side only the icons of the entries are shown too, and the logo is as narrow as an icon's frame.
   @include below($bp-md) {
+    &.docked-top app-home .brand-text,
+    &.docked-bottom app-home .brand-text,
+    &.docked-left app-home .brand-text,
+    &.docked-right app-home .brand-text,
+    &.docked-left .fit-label,
+    &.docked-right .fit-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
     &.docked-left,
     &.docked-right {
       .play-bar {
@@ -1217,17 +1232,9 @@ small,
         padding-inline: 0;
       }
 
-      app-home .brand-name {
-        font-size: var(--app-fs-hint);
-      }
-
-      .fit-label {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
+      // (an icon's frame is 2.4em of the menu's text wide; the mark and the little room round it come to as much)
+      .brand-lockup.scaled .brand-mark {
+        font-size: 2.1em;
       }
     }
   }
@@ -1301,10 +1308,11 @@ small,
   }
 }
 
-// The main page of the app is the one thing that scrolls: the window itself never does (see `html, body` below), so `play-main` fills the screen and scrolls, with the page that is open in it, and every page of the app can be longer than the screen.
-// The frame that shows the helper is fixed over it, so the helper stays where it is when the page scrolls.
+// The box of the page in the main page of the app (`play-main`) is the one thing that scrolls: the window itself never does (see `html, body` below), so `.play-scroll` fills the screen and scrolls, with the page that is open in it, and every page of the app can be longer than the screen.
+// The frame that shows the helper is fixed over it, so the helper stays where it is when the page scrolls. **The frame is beside this box, never inside it**: a menu stuck to an edge is drawn outside the box, and Safari on an
+// iPhone cuts away what a box that scrolls holds outside itself, so the menu would not be seen.
 // The puzzle page is the exception: it does not scroll, it is as big as the screen (`play-jigsaw`), and the board fills it all (the details are a panel over it).
-play-main {
+.play-scroll {
   position: fixed;
   inset: 0;
   // beside the menu when it is stuck to an edge as a bar
@@ -2427,7 +2435,7 @@ body {
 }
 
 // the same band in the app lies over the top of the page (fixed: the page is the one that scrolls, and a puzzle is as big as the screen)
-play-main > .app-banner {
+.play-scroll > .app-banner {
   position: fixed;
   top: var(--app-play-bar-top, 0px);
   left: var(--app-play-bar-left, 0px);

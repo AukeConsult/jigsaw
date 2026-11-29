@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -25,6 +26,7 @@ export class PlayPackageEdit {
   private readonly service = inject(FeedAdminService);
   private readonly language = inject(LanguageService).lang;
   protected readonly missing = signal(false);
+  private readonly router = inject(Router);
 
   protected readonly heading = computed(() => this.page.item()?.titleFor(this.language()) ?? '');
   protected readonly price = computed(() => {
@@ -33,14 +35,16 @@ export class PlayPackageEdit {
   });
 
   constructor() {
-    this.page.arrived = !!inject(Router).getCurrentNavigation()?.extras.state?.['newPackage'];
+    this.page.arrived = !!this.router.getCurrentNavigation()?.extras.state?.['newPackage'];
     if (this.id) void this.load(this.id);
   }
 
   private async load(id: string): Promise<void> {
     try {
       this.page.keep((await this.service.get('package', id)).item);
-    } catch {
+    } catch (err) {
+      // not theirs to change: to the page of the package, where it is looked at
+      if (err instanceof HttpErrorResponse && err.status === 403) return void this.router.navigate(['/play/package', id], { replaceUrl: true });
       this.missing.set(true);
       return;
     }

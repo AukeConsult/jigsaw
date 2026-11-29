@@ -25,4 +25,4 @@ Poäng kommer senare.
 
 ## Hjälp
 
-**Hjälp** i menyn har den här texten, välkomsten, sidan om Karins jigsaw och hur du installerar appen.
+**Hjälp** i menyn har den här texten, välkomsten, sidan om Karins jigsaw och hur du installerar appen. På startsidan heter valet **Info** och öppnar välkomsten.

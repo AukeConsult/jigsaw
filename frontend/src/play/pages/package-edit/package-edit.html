@@ -2,6 +2,9 @@
   @if (missing()) {
     <div class="alert alert-warning" role="alert">{{ t('play.feed.notFound') || 'This does not exist, or it is not yours.' }}</div>
     <a class="link-action" routerLink="/play/mine/packages"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.feed.back') || 'Back to the list' }}</a>
+  } @else if (id && !page.item()) {
+    <!-- nothing of the editor is shown until the package has been read: it may not be theirs to change -->
+    <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
   } @else {
     <a class="link-action" routerLink="/play/mine/packages"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.feed.back') || 'Back to the list' }}</a>
     <div class="d-flex flex-wrap align-items-center gap-2 my-2">

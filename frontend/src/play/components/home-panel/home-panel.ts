@@ -6,14 +6,15 @@ import { PlayLookChoice } from '../../../app/jigsaw/play-look-choice/play-look-c
 import { isWideScreen } from '../../../app/core/theme';
 import { ListView } from '../../list-view';
 import { PlayHomeChoices } from '../home-choices/home-choices';
+import { PlayMenuChoice } from '../menu-choice/menu-choice';
 
 /**
- * **The preferences of the home page**, a panel over its upper right corner (the menu entry Preferences there): only how that page looks, the theme and the choices of the page itself (`play-home-choices`), so what is
+ * **The preferences of the home page**, a panel over its upper right corner (the menu entry Preferences there): only how that page looks, the theme, the choices of the page itself (`play-home-choices`) and where the menu is (`play-menu-choice`), so what is
  * chosen is seen at once, and a button to all the preferences. It begins closed, and is closed again when the page is left (what covers a page is not kept, rule 12 of `CLAUDE.md`).
  */
 @Component({
   selector: 'play-home-panel',
-  imports: [TranslocoDirective, RouterLink, PlayLookChoice, PlayHomeChoices],
+  imports: [TranslocoDirective, RouterLink, PlayLookChoice, PlayHomeChoices, PlayMenuChoice],
   providers: [provideTranslocoScope('play')],
   template: `
     @if (view.prefs()) {
@@ -26,6 +27,7 @@ import { PlayHomeChoices } from '../home-choices/home-choices';
           <div class="card-body">
             <app-play-look-choice idPrefix="home" [label]="t('play.theme') || 'Theme'" [showPieces]="false" [showSound]="false" [value]="look.value()" (changed)="look.set($event)" />
             <play-home-choices />
+            <play-menu-choice class="mt-3" />
             <a class="btn btn-sm btn-outline-primary w-100 mt-3" routerLink="/play/account/preferences"><i class="bi bi-palette me-1" aria-hidden="true"></i>{{ t('play.allPreferences') || 'All preferences' }}</a>
           </div>
         </section>

@@ -12,18 +12,17 @@ import { PictureEffects } from '../../../app/jigsaw/picture-effects';
 import { FONTS, TEXT_SIZES } from '../../../app/models/shared/text-look';
 import { goBack } from '../../go-back';
 import { PlayHomeChoices } from '../../components/home-choices/home-choices';
-import { MenuSpot } from '../../helper/menu-spot';
-import { MENU_PLACES } from '../../../app/models/shared/menu-place';
+import { PlayMenuChoice } from '../../components/menu-choice/menu-choice';
 
 /**
  * The page of the route `/play/account/preferences`: **the preferences** (not the filter of the picture list, which is `/play/prefs`), **in two cards**: Appearance (the theme of the app, `app-play-look-choice`, how big its
  * text is and in which letters, `TextLook`, whether pictures have their effects, `PictureEffects`; and under headings of their own the home page (`play-home-choices`, also in the panel of the home page);
- * the menu: where it is, `MenuSpot`; and the language, in a list) and Pieces and effects (how the pieces are drawn, the effects and the sound). Choices of which one is
+ * the menu: where it is (`play-menu-choice`, also in the panel of the home page); and the language, in a list) and Pieces and effects (how the pieces are drawn, the effects and the sound). Choices of which one is
  * taken are joined in one row (`choice-joined`). Everything is shown: nothing on the page opens or closes. The choices are kept with the account that plays; for nobody, on the device.
  */
 @Component({
   selector: 'play-account-prefs',
-  imports: [TranslocoDirective, RouterLink, PlayLookChoice, PlayHomeChoices, LanguageField],
+  imports: [TranslocoDirective, RouterLink, PlayLookChoice, PlayHomeChoices, PlayMenuChoice, LanguageField],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `<main class="container-fluid page-margin page-max" *transloco="let t">
@@ -58,15 +57,7 @@ import { MENU_PLACES } from '../../../app/models/shared/menu-place';
           <h3 class="form-section border-0 pb-0"><i class="bi bi-house" aria-hidden="true"></i>{{ t('play.homePage') || 'Home page' }}</h3>
           <play-home-choices />
           <h3 class="form-section border-0 pb-0"><i class="bi bi-list" aria-hidden="true"></i>{{ t('play.menuTitle') || 'Menu' }}</h3>
-          <fieldset class="mb-0">
-            <legend class="form-label mb-1">{{ t('play.menuPlace') || 'Menu position' }}</legend>
-            <div class="choice-joined">
-              @for (place of menuPlaces; track place) {
-                <input [id]="'menu-place-' + place" class="btn-check" type="radio" name="menu-place" autocomplete="off" [checked]="menu.place() === place" (change)="menu.choose(place)">
-                <label class="btn btn-sm btn-outline-primary text-nowrap" [for]="'menu-place-' + place">{{ t('play.menuPlaces.' + place) || place }}</label>
-              }
-            </div>
-          </fieldset>
+          <play-menu-choice />
           <h3 class="form-section border-0 pb-0"><i class="bi bi-globe2" aria-hidden="true"></i>{{ t('play.languageTitle') || 'Language' }}</h3>
           <div class="mb-0">
             <!-- (the heading says it to the eye) -->
@@ -104,8 +95,6 @@ export class PlayAccountPrefs {
   protected readonly sizes = TEXT_SIZES;
   protected readonly fonts = FONTS;
   protected readonly pictureEffects = inject(PictureEffects);
-  protected readonly menu = inject(MenuSpot);
-  protected readonly menuPlaces = MENU_PLACES;
   protected readonly language = inject(LanguageService);
 
   private readonly router = inject(Router);

@@ -28,8 +28,10 @@ import { FullScreen } from '../full-screen';
   selector: 'play-main',
   imports: [RouterOutlet, PlayFrame, AdminBanner, CameraCapture],
   host: { class: 'd-block', '[attr.data-table]': 'look.table()', '[attr.data-text-size]': 'text.value().size', '[attr.data-font]': 'text.value().font', '[attr.data-tiles]': 'sizes.tileSize.value()', '[attr.data-tile-details]': 'details.value()', '[attr.data-picture-effects]': "effects.on.value() ? null : 'off'" },
-  // the window with the camera of a computer (Take a photo in the menu) is framed here: in the menu, which is moved about, it would not lie over the whole page
-  template: `<app-admin-banner /><router-outlet></router-outlet><play-frame [menu]="menu()" />
+  // **The frame with the menu is beside the box that scrolls, never inside it** (`.play-scroll`): a menu stuck to an edge is drawn outside that box, and Safari on an iPhone does not draw what a box that scrolls holds outside itself.
+  // The window with the camera of a computer (Take a photo in the menu) is framed here: in the menu, which is moved about, it would not lie over the whole page.
+  template: `<div class="play-scroll"><app-admin-banner /><router-outlet></router-outlet></div>
+    <play-frame [menu]="menu()" />
     @if (photo.filming()) {
       <app-camera-capture (taken)="photo.receive($event)" (cancelled)="photo.filming.set(false)" />
     }`,

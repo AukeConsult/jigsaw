@@ -43,7 +43,7 @@ export interface MenuMay {
 }
 
 // **A menu is kept small**: it takes room from the page, so it has what is used where it is shown, six entries or so besides the name of the app. What is chosen once (the language, what the home page shows) is a preference. **The
-// last entry of every menu is Help** (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
+// last entry of every menu is Help** (on the home page it is Info, to the welcome) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
 
 /** The first entry of every menu: the name of the app, "Karins jigsaw" with the logo, and it goes home (`/`, the list). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
@@ -72,17 +72,20 @@ const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 /** The entry for all the packages there are to get. For everybody. */
 const PACKAGES: PlayMenuItem = { icon: 'bi-box-seam', route: '/play/packages', key: 'play.allPackages', english: 'Packages' };
 
-/** The entry to the help and the other info pages (the welcome, the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). It opens the page that was open there last (`lastPage`), the help to begin with. */
-const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info', key: 'play.infoHelp', english: 'Help' };
+/** The entry to the help and the other info pages (the welcome, the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help always opens the help.** */
+const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help', key: 'play.infoHelp', english: 'Help' };
+
+/** On the home page the help entry is Info and always opens the welcome: somebody who has just arrived is told what this is. */
+const HOME_INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/welcome', key: 'play.infoEntry', english: 'Info' };
 
 /** The entry to the admin (`/jigsaw`, a part of the site of its own), in the account menu. */
 const ADMIN: PlayMenuItem = { icon: 'bi-shield-lock', route: '/jigsaw', key: 'play.admin', english: 'Admin' };
 
-/** The entry for the preferences (the theme, the text, the sizes, the language, what the home page shows), for everybody: they are kept on the device, and with the account that plays. */
-const PREFERENCES: PlayMenuItem = { icon: 'bi-palette', route: '/play/account/preferences', key: 'play.preferences', english: 'Preferences' };
+/** The entry for the preferences, worded short ("Adjust", "Tilpass") so its button in a bar is small (the theme, the text, the sizes, the language, what the home page shows), for everybody: they are kept on the device, and with the account that plays. */
+const PREFERENCES: PlayMenuItem = { icon: 'bi-palette', route: '/play/account/preferences', key: 'play.preferences', english: 'Adjust' };
 
 /** On the home page Preferences opens a panel over the page with the choices of that page (`play-home-panel`), which leads on to all of them. */
-const HOME_PREFERENCES: PlayMenuItem = { icon: 'bi-palette', toggle: 'homePrefs', key: 'play.preferences', english: 'Preferences' };
+const HOME_PREFERENCES: PlayMenuItem = { icon: 'bi-palette', toggle: 'homePrefs', key: 'play.preferences', english: 'Adjust' };
 
 /** The entry to the account page, by the alias of the account that plays (several accounts can have the same name): **in the user's own menu only** (`mineMenu`), where it is the very last. */
 const accountEntry = (user: { readonly username: string }): PlayMenuItem => ({ icon: 'bi-person-circle', route: '/play/account', text: user.username });
@@ -102,10 +105,10 @@ export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
 /** The menu of the pages of the packages (all of them, and one): the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
 export const packagesMenu: PlayMenu = (user) => (user ? [BRAND, PACKAGES, MY_STUFF, HELP] : [BRAND, PACKAGES, LOGON, HELP]);
 
-/** The menu of the home page (the list): the page menu (but its Preferences is the panel of the page), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language, before the preferences. */
+/** The menu of the home page (the list): the page menu (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language, before the preferences. */
 export const listMenu: PlayMenu = (user) => {
   const entries = pageStart(user);
-  const end = pageEnd.map((entry) => (entry === PREFERENCES ? HOME_PREFERENCES : entry));
+  const end = [HOME_PREFERENCES, HOME_INFO];
   if (!user) return [...entries, LANGUAGE, ...end];
   const at = entries.indexOf(FILTER) + 1;
   return [...entries.slice(0, at), { icon: 'bi-heart', toggle: 'favorites', key: 'play.myFavorites', english: 'My favorites' }, ...entries.slice(at), ...end];

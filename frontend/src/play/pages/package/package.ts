@@ -16,7 +16,7 @@ import { PlayCard } from '../../components/play-card/play-card';
 import { FEED_PATHS, priceText } from '../feed/feed-kind';
 
 /**
- * The page of the route `/play/package/:id`, where a package tile leads: **a package**, with its words in the language that is chosen, whether it is free or what it costs, who published it, and its pictures as cards. **Its owner (or an admin) has a button on top to edit it.** On top is also the
+ * The page of the route `/play/package/:id`, where a package tile leads: **a package**, with its words in the language that is chosen, whether it is free or what it costs, who published it, and its pictures as cards. **Its owner has a button on top to edit it** (an admin too, unless they have added it: then they look as a buyer does). On top is also the
  * button that **adds it to my pictures (free) or buys it** (nothing is charged: payment is not built): it is then kept under the account (`bought-packages`), its pictures are in the account's search and the cards open the start of
  * a round. Until then the cards are only looked at (a lock on each). Its owner and an admin may open the pictures without having got it. A link leads to all the packages.
  */
@@ -36,11 +36,11 @@ export class PlayPackage {
   protected readonly language = inject(LanguageService).lang;
   protected readonly item = signal<PackageItem | null>(null);
   protected readonly packagesPath = FEED_PATHS.package;
-  /** the owner (or an admin) has a button to its form: the same rule as the server, and only a publisher may open that page */
+  /** the owner has a button to its form, and an admin who has not added it (`BoughtPackages.asBuyer`): who has added it only looks; only a publisher may open that page */
   protected readonly mayEdit = computed(() => {
     const pack = this.item();
     const me = this.users.acting();
-    return !!pack && !!me && this.users.mayPublish() && FeedItems.mayChange(pack.data, me.id, this.users.isAdmin());
+    return !!pack && !!me && this.users.mayPublish() && FeedItems.mayChange(pack.data, me.id, this.users.isAdmin()) && !BoughtPackages.asBuyer(this.had(), pack.data.ownerUid, me.id);
   });
   /** who has published it: the name of its owner's account, or '' */
   protected readonly publisher = computed(() => this.accounts.nameOf(this.item()?.data.ownerUid));

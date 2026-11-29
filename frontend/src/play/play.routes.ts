@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
-import { publisherGuard } from '../app/jigsaw/publisher.guard';
+import { packageEditorGuard, publisherGuard } from '../app/jigsaw/publisher.guard';
 import { verifiedGuard } from '../app/jigsaw/verified.guard';
 import { accountMenu, infoMenu, pageMenu, jigsawMenu, listMenu, pictureMenu, roundMenu, mineMenu, packagesMenu, publishMenu } from './helper/menus';
 import { PlayAccount } from './pages/account/account';
@@ -53,7 +53,7 @@ export const PLAY_ROUTES: Routes = [
         path: 'info', // the info about the app: the route is only the frame of its pages, so its menu (every page in it) is the menu of each
         data: { menu: infoMenu },
         children: [
-          { path: '', pathMatch: 'full', redirectTo: () => lastPage('info') }, // /play/info has no page of its own: it opens the page of the info that was open last, the help to begin with
+          { path: '', pathMatch: 'full', redirectTo: 'help' }, // /play/info has no page of its own: it is the help
           { path: 'back', redirectTo: () => inject(Router).parseUrl(pageBeforeInfo()) }, // Back, in the menu and on the pages: to where the person was before the info
           { path: 'welcome', component: PlayInfo, title: 'Welcome', data: { doc: 'welcome' } },
           { path: 'help', component: PlayInfo, title: 'Help', data: { doc: 'help' } },
@@ -85,7 +85,7 @@ export const PLAY_ROUTES: Routes = [
           {
             path: 'packages/:id',
             component: PlayPackageEdit,
-            canActivate: [publisherGuard],
+            canActivate: [packageEditorGuard],
             children: [
               { path: '', component: PlayPackageAbout, title: 'Package', data: { menu: publishMenu }, canDeactivate: [savedOnTheWay] }, // tab 1: the form (saved on the way to tab 2)
               { path: 'pictures', component: PlayPackagePictures, title: 'Pictures of the package', data: { menu: publishMenu } }, // tab 2: its pictures and the upload of more

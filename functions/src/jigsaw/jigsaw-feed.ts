@@ -227,10 +227,11 @@ function sampled<T>(items: readonly T[], count: number, random: () => number): T
 }
 
 /** A tile as it is sent: a package with how many pictures it shows and the ids of a few of them, chosen at random each time, so the tile can show one. */
-export async function sentTile(item: ReturnType<typeof FeedItems.of>, pictures: PackagePictures | undefined, random: () => number): Promise<FeedItemData> {
-  if (item.kind !== "package" || !pictures) return item.data;
+export async function sentTile(item: ReturnType<typeof FeedItems.of>, pictures: PackagePictures | undefined, random: () => number, me: string | undefined): Promise<FeedItemData> {
+  const told = FeedItems.publicOf(item.data, me); // what is shown, never how it is published
+  if (item.kind !== "package" || !pictures) return told;
   const found = shownPictures(await pictures.list(item.id));
-  return { ...item.data, pictureCount: found.length, coverIds: sampled(found, COVER_IDS, random).map((p) => p.id) };
+  return { ...told, pictureCount: found.length, coverIds: sampled(found, COVER_IDS, random).map((p) => p.id) };
 }
 
 /** What the page of a package asks about the person: what they have got, and the package even when it is not on the home page any more. */
@@ -253,14 +254,14 @@ export function jigsawFeedRouter(
 ): express.Router {
   const router = apiRouter();
   const read = async (me: string | undefined) => FeedItems.shown((await Promise.all(sources.map((source) => source()))).flat() as Record<string, unknown>[], now(), me);
-  const sent = (item: ReturnType<typeof FeedItems.of>) => sentTile(item, pictures, random);
+  const sent = (item: ReturnType<typeof FeedItems.of>, me: string | undefined) => sentTile(item, pictures, random, me);
   router.get("/", async (req, res) => {
     try {
       const me = askerOf(req);
       const items = await read(me);
       // the packages the person has got say so (asked only when there is a package to ask about)
       const mine = access && me && items.some((i) => i.kind === "package") ? await access.ids(me) : new Set<string>();
-      res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item)), ...(item.kind === "package" && mine.has(item.id) ? { had: true } : {}) }))) });
+      res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), ...(item.kind === "package" && mine.has(item.id) ? { had: true } : {}) }))) });
     } catch (err) {
       console.error("Could not read the tiles of the home page", err);
       bad(res, "Try again.", 503);
@@ -280,7 +281,7 @@ export function jigsawFeedRouter(
       const shown = ids.length ? await read(me) : [];
       const found = await Promise.all(ids.map(async (id) => shown.find((i) => i.kind === "package" && i.id === id) ?? (await keptPackage(id))));
       const items = found.filter((item): item is NonNullable<typeof item> => !!item);
-      res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item)), had: true }))) });
+      res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), had: true }))) });
     } catch (err) {
       console.error("Could not read the packages of a person", err);
       bad(res, "Try again.", 503);
@@ -293,7 +294,7 @@ export function jigsawFeedRouter(
       let item = (await read(me)).find((i) => i.kind === "package" && i.id === req.params.id);
       if (!item && bought) item = (await keptPackage(req.params.id)) ?? undefined; // what a person has got stays theirs to look at
       if (!item || !pictures) return bad(res, "No such package.", 404);
-      res.json({ item: await sent(item), pictures: shownPictures(await pictures.list(item.id)), bought });
+      res.json({ item: await sent(item, me), pictures: shownPictures(await pictures.list(item.id)), bought });
     } catch (err) {
       console.error("Could not read a package", err);
       bad(res, "Try again.", 503);

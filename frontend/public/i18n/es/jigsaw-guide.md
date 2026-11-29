@@ -25,4 +25,4 @@ Las puntuaciones llegarán más adelante.
 
 ## Ayuda
 
-En **Ayuda**, en el menú, están este texto, la bienvenida, la página sobre Karins jigsaw y cómo instalar la app.
+En **Ayuda**, en el menú, están este texto, la bienvenida, la página sobre Karins jigsaw y cómo instalar la app. En la página de inicio la entrada se llama **Info** y abre la bienvenida.

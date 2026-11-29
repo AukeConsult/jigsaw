@@ -25,4 +25,4 @@ Scores will come later.
 
 ## Help
 
-**Help** in the menu has this text, the welcome, the page about Karins jigsaw and how to install the app.
+**Help** in the menu has this text, the welcome, the page about Karins jigsaw and how to install the app. On the home page the entry is called **Info** and opens the welcome.

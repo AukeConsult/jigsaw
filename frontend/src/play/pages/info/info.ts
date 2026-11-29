@@ -10,7 +10,7 @@ type InfoDoc = 'welcome' | 'help' | 'about' | 'terms' | 'install';
 /**
  * The page of the routes `/play/info/welcome`, `help`, `about`, `terms` and `install`, **the info about the app**: one page component, and which document it frames is in the route data. The documents are
  * shared components, which it only frames: the welcome (`app-welcome`), the help, the about page and the terms of use (`app-guide-document`) and how to install the app (`app-install-document`). The pages are in the menu of the helper
- * (`infoMenu`, every page one entry), so there is no strip of tabs on the page, and Back is in that menu only (no button of its own on the page); every page is at most 1200 px wide like the others (`page-max`, and `guide-full` lets the documents use it); the entry Info of the page menu opens the welcome.
+ * (`infoMenu`, every page one entry), so there is no strip of tabs on the page, and Back is in that menu only (no button of its own on the page); every page is at most 1200 px wide like the others (`page-max`, and `guide-full` lets the documents use it); on the home page the entry of the menu is Info, which opens the welcome.
  */
 @Component({
   selector: 'play-info',
