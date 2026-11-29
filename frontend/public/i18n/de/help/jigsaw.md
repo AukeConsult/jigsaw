@@ -1,0 +1,10 @@
+# Das Puzzle
+
+Setze das Bild zusammen. Alles wird von selbst gespeichert.
+
+- Zieh die Teile aus dem Rahmen neben dem Bild (auf einem kleinen Bildschirm darunter) auf das Bild.
+- Lass ein Teil nahe an seinem Platz los, dann rastet es ein. Teile, die zusammenpassen, bleiben zusammen.
+- **Ganzes Bild** zeigt das fertige Bild, und **Nur Rand** zeigt nur Eck- und Randteile. Der Schalter geht von selbst aus, wenn alle Randteile an ihrem Platz liegen, und der Rest wird gezeigt.
+- **Runde** zeigt Zeit und Fortschritt; dort kannst du die Runde neu beginnen oder löschen.
+- **Aussehen** ändert Tisch, Teile und Ton.
+- **Vollbild** lässt das Puzzle den ganzen Bildschirm füllen, auch wenn du das nächste Mal ein Puzzle öffnest (nicht auf dem iPhone und nicht in den Apps für Android und Windows).

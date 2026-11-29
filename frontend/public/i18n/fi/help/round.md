@@ -1,0 +1,9 @@
+# Ennen palapeliä
+
+Katso kuvaa ja valmistele kierros.
+
+- Kuvalle: Valitse **Palat** (24–1000), kuinka helposti pala napsahtaa paikalleen (**Napsahdusetäisyys**: **Helppo**, **Keskitaso** tai **Vaikea**) ja halutessasi **Ajastettu**. Lisäksi **Palojen muoto**.
+- **Aloita kierros** avaa palapelin. Keskeneräistä kierrosta voi jatkaa.
+- **Jaa** lähettää kuvan muille.
+- Alla ovat kuvasta pelatut kierrokset.
+- **Jatka** jatkaa omaasi; **Katso** näyttää toisen pelaajan kierroksen, jota et voi muuttaa.

@@ -21,7 +21,8 @@ export interface JigsawSearchStore {
    */
   load(owners: () => Promise<readonly string[]>, limit: number): Promise<JigsawSummary[]>;
   /** up to `limit` of one owner's, the newest first: for what is only about that owner */
-  ofOwner(ownerUid: string, limit: number): Promise<JigsawSummary[]>;
+  /** the pictures of one owner; `fresh`: read now, not what was kept a moment ago */
+  ofOwner(ownerUid: string, limit: number, fresh?: boolean): Promise<JigsawSummary[]>;
   /** What was kept is not used again: a jigsaw was made, changed or deleted, and the next question reads them anew. */
   forget(): void;
 }
@@ -61,7 +62,11 @@ export function firestoreJigsawSearch(
   };
   return {
     load: (owners, limit) => kept.get(`all:${limit}`, () => read(owners, limit)),
-    ofOwner: (owner, limit) => kept.get(`owner:${limit}:${owner}`, async () => summaries([await ask(ofOwnerQuery(owner), limit)])),
+    ofOwner: (owner, limit, fresh) => {
+      const key = `owner:${limit}:${owner}`;
+      if (fresh) kept.forget(key);
+      return kept.get(key, async () => summaries([await ask(ofOwnerQuery(owner), limit)]));
+    },
     forget: () => kept.forget(),
   };
 }
@@ -99,7 +104,9 @@ export function jigsawSearchRouter(
     const shownOnly = (["everyone", "owner", "hidden", "recommended", "package"] as const).find((choice) => choice === only);
     if (only !== undefined && only !== "" && !shownOnly) return bad(res, "The visibility must be everyone, owner, hidden, recommended or package.");
     // (`movable`: only the pictures that can be chosen for a package, `PackageMoves`)
-    const own = (await store.ofOwner(me, SEARCH_MAX_READ)).filter((j) => !req.query.movable || PackageMoves.may(j, me));
+    // opening the list (its first page, no words) reads it anew: what was kept a moment ago may lack a picture that was just saved, since another instance of the function saved it; paging and typing use what was kept
+    const opening = parsed.query.page === 1 && !parsed.query.text;
+    const own = (await store.ofOwner(me, SEARCH_MAX_READ, opening)).filter((j) => !req.query.movable || PackageMoves.may(j, me));
     const answer = JigsawSearch.mine(own, parsed.query, shownOnly);
     // with the descriptions: this list shows them, and changes them where they are read (a list without them would offer to write one over the one there is)
     res.json({ ...answer, items: await Promise.all(answer.items.map((summary) => keyed(summary))) });

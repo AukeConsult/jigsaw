@@ -1,6 +1,6 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
   <div class="form-card full card card-body mx-auto vstack gap-2">
-    @if (users.user(); as me) {
+    @if (named(); as me) {
       <!-- an account plays: it is the title, with the badge that says it is the active one, and the way to choose another and to sign out -->
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
         <h1 class="page-title mb-0 d-flex flex-wrap align-items-baseline gap-2">
@@ -115,9 +115,13 @@
         </div>
       }
 
-      @if (guests.id()) {
-        <!-- somebody who has played with no account: an account made now takes those rounds over (`GuestService.moveTo`) -->
-        <div class="alert alert-info py-2 small mb-0" role="status"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ t('play.guestKeep') || 'You have played as a guest. Make your own account to keep those rounds: they move to it.' }}</div>
+      @if (users.anonymous()) {
+        <!-- a visitor without a name: a name and an alias, and the account they have is theirs for good, with all it has -->
+        <div class="border rounded p-3">
+          <p class="fw-semibold mb-1"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>{{ t('play.nameAccount.title') || 'Make your account' }}</p>
+          <p class="small text-body-secondary mb-2">{{ t('play.guestKeep') || 'You are playing without a name. Make your own account to keep your pictures and rounds: they stay with it.' }}</p>
+          <play-name-account />
+        </div>
       }
 
       <!-- signed in: the accounts the login is verified for (play as one, make a new one, delete one, add the login to one with a code); signed out: the way to log on with a verified account -->
@@ -163,7 +167,7 @@
         }
       } @else {
         <!-- choosing is done from the list: press a name -->
-        @if (!auth.user()) {
+        @if (!auth.user() && !users.anonymous()) {
           <!-- somebody who is not on the list makes an account of their own: a clear choice of its own (a signed-in person does it in the box above) -->
           <div class="border-bottom pb-2">
             <p class="fw-semibold mb-2">{{ t('play.account.notOnList') || 'Not on the list and have no account?' }}</p>

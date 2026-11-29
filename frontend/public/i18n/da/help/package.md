@@ -1,0 +1,7 @@
+# En pakke
+
+Pakken og dens billeder.
+
+- **Føj til mine billeder** eller **Køb** giver dig billederne. Der trækkes ikke penge endnu.
+- Tryk på et billede for at spille det.
+- Du skal have en konto, der er låst med brugernavn og adgangskode, for at tilføje pakker.

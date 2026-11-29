@@ -1,28 +1,41 @@
-Convierte cualquier imagen en un puzle y arma el puzle en la pantalla. Todo se guarda solo, así que puedes parar y volver cuando quieras.
+# Ayuda
+
+Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda de esa página.
 
 ## Jugar
 
-1. Pulsa una imagen en la página de inicio. Elige el número de **Piezas** (de 20 a 1000), lo fácil que encaja una pieza (**Imán**: **Fácil**, **Media** o **Difícil**) y, si quieres, **Cronometrado**. Luego pulsa **Empezar la ronda**.
-2. Arrastra las piezas desde el marco junto a la imagen (debajo en una pantalla pequeña) hasta la imagen.
-3. Suelta una pieza cerca de su sitio y encaja. Las piezas que encajan entre sí se quedan unidas.
-4. El menú tiene interruptores: **Imagen entera** muestra la imagen entera en un marco pequeño, y **Solo bordes** muestra solo las piezas del borde, para armar primero el marco. Se desactiva solo cuando todas las piezas del borde están en su sitio, y se muestran las demás. **Partida** muestra el tiempo jugado y tiene **Reiniciar partida** y **Eliminar partida**, y en **Aspecto** eliges sobre qué están las piezas y el sonido. **Pantalla completa** hace que el puzle ocupe toda la pantalla, también la próxima vez que abras un puzle (no en iPhone ni en las aplicaciones de Android y Windows).
+- [Antes del puzle](/play/info/help/round)
+- [El puzle](/play/info/help/jigsaw)
+- [Filtro](/play/info/help/prefs)
+- [Paquetes](/play/info/help/packages)
+- [Un paquete](/play/info/help/package)
 
-Las puntuaciones llegarán más adelante.
+## Lo mío
 
-## Haz el tuyo
+- [Añadir imagen](/play/info/help/mine/addpicture)
+- [Mis imágenes](/play/info/help/mine/pictures)
+- [Tu imagen](/play/info/help/mine/picture)
+- [Mis paquetes](/play/info/help/mine/my-packages)
+- [Mis partidas](/play/info/help/mine/rounds)
 
-* Pulsa **Lo mío** en el menú y después **Añadir imagen**, ponle un nombre, elige una imagen y pulsa **Guardar**. El nombre, y una descripción si la escribes, se traducen a los demás idiomas al guardar. Escribe en el idioma que indica el formulario.
-* Una imagen que añades es **Privado**: solo tú la ves.
-* Para hacer imágenes **Público**, de modo que todos puedan jugarlas, hace falta que te aprueben como **Editor**: envía un correo a [karinauke2@gmail.com](mailto:karinauke2@gmail.com) y pídelo.
-* También puedes compartir una imagen privada con amigos: pulsa **Compartir** debajo de ella. Cualquiera que reciba el enlace puede jugarla. Donde publiques el enlace se muestra la imagen.
-* **Lo mío**, en el menú, tiene **Mis imágenes**, donde cambias o eliminas una imagen que has hecho.
+## Cuenta
 
-## Partidas
+- [Tu cuenta](/play/info/help/account)
+- [Preferencias](/play/info/help/account/preferences)
 
-* Un juego es una partida. **Continuar** sigue con la tuya; **Ver** muestra la partida de otro jugador, que no puedes cambiar.
-* **Mis partidas**, en **Lo mío**, muestra las partidas que has jugado. Pulsa tu nombre en el menú para ver tu cuenta o elegir otra.
-* Puedes jugar sin cuenta. Las partidas se guardan entonces solo para ese dispositivo, como máximo 5 en curso a la vez, y se eliminan tras 90 días sin uso. Crea tu propia cuenta para conservarlas.
+## Para editores
 
-## Ayuda
+- [Muchas imágenes](/play/info/help/mine/many)
+- [Publicar paquetes](/play/info/help/mine/packages)
+- [Sobre el paquete](/play/info/help/mine/packages/edit)
+- [Imágenes del paquete](/play/info/help/mine/packages/pictures)
+- [Información](/play/info/help/mine/info)
+- [Escribir información](/play/info/help/mine/info/edit)
+- [Ofertas](/play/info/help/mine/offers)
+- [Escribir una oferta](/play/info/help/mine/offers/edit)
 
-En **Ayuda**, en el menú, están este texto, la bienvenida, la página sobre Karins jigsaw y cómo instalar la app. En la página de inicio la entrada se llama **Info** y abre la bienvenida.
+## Conviene saber
+
+- Para poner imágenes en **Vista pública**, de modo que todos puedan jugarlas, hace falta que te aprueben como **Editor**: envía un correo a [karinauke2@gmail.com](mailto:karinauke2@gmail.com) y pídelo.
+- También puedes compartir una imagen privada con amigos: pulsa **Compartir** debajo de ella. Cualquiera que reciba el enlace puede jugarla. Donde publiques el enlace se muestra la imagen.
+- Puedes jugar y añadir imágenes sin dar tu nombre. Se guardan para este navegador y se eliminan tras 30 días sin uso. Da tu nombre para conservarlas.

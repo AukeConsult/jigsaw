@@ -1,4 +1,12 @@
 {
+  "haveAccount": "Heb je al een account?",
+  "haveAccountHelp": "Heb je er al een, bijvoorbeeld van een ander apparaat, gebruik die dan, zodat je afbeeldingen en rondes bij elkaar blijven.",
+  "haveAccountNo": "Ik ga door zonder account",
+  "haveAccountYes": "Ja, die heb ik",
+  "signInFirst": "Je account is vergrendeld: log in voordat je de afbeelding erop bewaart.",
+  "signIn": "Inloggen",
+  "terms": "Gebruiksvoorwaarden",
+  "visitorNote": "Je afbeelding wordt bij ons bewaard zodat je haar kunt spelen. Tot je je naam opgeeft is ze alleen voor deze browser: ze wordt na 30 dagen zonder gebruik verwijderd en gaat verloren als je de browsergegevens wist.",
   "newTitle": "Nieuwe puzzel",
   "newPictureTitle": "Nieuwe afbeelding",
   "name": "Naam",
@@ -33,8 +41,8 @@
     "large": "Groot 4:3 (1200 × 900)"
   },
   "visibility": "Wie ziet hem",
-  "visibilityEveryone": "Openbaar",
-  "visibilityOwner": "Privé",
+  "visibilityEveryone": "Openbaar tonen",
+  "visibilityOwner": "Privé tonen",
   "timed": "Met tijdmeting",
   "timedHelp": "Een klok meet hoe lang elke ronde duurt.",
   "description": "Beschrijving",

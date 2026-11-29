@@ -159,7 +159,7 @@ export class NewPicture {
   /** why the settings are not allowed besides a missing name ('' when they are): the rules of the model (`JigsawSettings`), the same as the page's */
   readonly problem = computed(() => (this.file() || this.editId() ? new JigsawSettings(this.settings(this.nameOrFile())).error() : ''));
   /** a picture is there (with its cut, for a ready jigsaw) and nothing is wrong */
-  private readonly canAdd = computed(() => !!this.file() && !!this.cut() && !!this.ownerUid() && !this.saving() && !this.problem());
+  private readonly canAdd = computed(() => !!this.file() && !!this.cut() && (!!this.ownerUid() || this.users.mayBecomeAnonymous()) && !this.saving() && !this.problem()); // (a visitor gets an account as they save)
   /** Save needs a picture; a picture that is there also needs a name (a new one with none gets it from the AI) */
   readonly canSave = computed(() =>
     this.editId()
@@ -274,13 +274,6 @@ export class NewPicture {
     if (this.editId() && !this.name().trim()) this.name.set(this.original?.name ?? '');
   }
 
-  /** The form says what is saved now. */
-  markSaved(filledByAi = this.filledByAi()): void {
-    this.filledByAi.set(filledByAi);
-    this.kept.set(this.choices());
-    this.savedHere.set(true);
-  }
-
   /** A save begins: nothing said about the one before holds. */
   private begin(): void {
     this.savedId.set(null);
@@ -300,6 +293,11 @@ export class NewPicture {
   }
 
   /** This is the picture file, chosen or just taken: it is fitted to the size that is chosen, by itself. */
+  /** the picture file as it was chosen (null: none) */
+  chosenFile(): File | null {
+    return this.source ?? this.file();
+  }
+
   async use(file: File): Promise<void> {
     if (!this.canChangePicture()) return;
     this.error.set('');
@@ -626,6 +624,11 @@ export class NewPicture {
     const file = this.file();
     const cut = this.cut();
     if (!file || !cut || !this.canSave()) return;
+    // a visitor's first picture: the account it will belong to is made now
+    if (!this.users.user() && !(await this.users.ensure().catch(() => null))) {
+      this.error.set(tr('play.picture.couldNotMake', 'Could not save the picture. Nothing was saved: check the picture and try again.'));
+      return;
+    }
     // a picture is not cut here (each round cuts it as chosen): only a ready jigsaw is cut into pieces
     const cutting = this.isPicture() ? null : JigsawCut.cut(this.width(), this.height(), this.choice.gridSize(), Math.random, this.choice.cutShape());
     if (cutting && 'error' in cutting) {

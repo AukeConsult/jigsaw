@@ -56,7 +56,7 @@
           @if (jigsaw().visibility === 'hidden') {
             <div class="text-body-secondary small"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>{{ t('jigsawPage.hiddenNote') || 'Hidden: only in its owner’s own list of jigsaws' }}</div>
           } @else if (jigsaw().visibility === 'owner') {
-            <div class="text-body-secondary small"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawPage.privateForPlayers') || 'Private: only its owner and its players see it' }}</div>
+            <div class="text-body-secondary small"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawPage.privateForPlayers') || 'View private: only its owner and its players see it' }}</div>
           }
           <div class="tiny text-body-secondary mb-0">
             @if (isPicture()) {

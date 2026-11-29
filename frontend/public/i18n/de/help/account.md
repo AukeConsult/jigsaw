@@ -1,0 +1,8 @@
+# Dein Konto
+
+Wer gerade spielt und was zu diesem Konto gehört.
+
+- Ändere **Konto-Alias**, **Kontoname** und dein Bild.
+- **Anderes Konto wählen**: wenn mehrere an einem Gerät spielen.
+- **Dieses Konto mit Benutzername und Passwort sperren**, damit nur du es benutzen kannst.
+- **Abmelden**.

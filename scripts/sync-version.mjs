@@ -4,7 +4,7 @@
 //   node scripts/sync-version.mjs --bump   a build (npm run build, so every deploy and every app sync): the build number goes up by one
 //   node scripts/sync-version.mjs          a development server or a test: the number stays, the version is marked "dev"
 // It also writes frontend/public/version.json (generated, gitignored): the app asks for it to see if a newer version is live (core/app-update.ts).
-// The version is shown on the About page (Help > About), so it is easy to see which build an app (Windows, Android, a browser) runs: the apps show
+// The version is shown at the very bottom of every info page (Help), so it is easy to see which build an app (Windows, Android, a browser) runs: the apps show
 // the live site, so they always show the web version.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

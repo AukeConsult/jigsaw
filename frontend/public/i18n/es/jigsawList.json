@@ -32,7 +32,7 @@
   "noneMatchTitle": "Ninguna imagen coincide",
   "noneMatchHelp": "Prueba otras opciones.",
   "package": "Paquete",
-  "private": "Privado",
+  "private": "Vista privada",
   "access": "Público, privado o paquete",
-  "public": "Público"
+  "public": "Vista pública"
 }

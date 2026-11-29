@@ -8,8 +8,9 @@ import { environment } from '../../environments/environment';
 import { JigsawUserSpec, JigsawUsers, UserEdit, UserSettings } from '../models/shared/jigsaw-user';
 import { UserLevel, UserLevels } from '../models/shared/user-level';
 import { apiError } from '../core/api-error';
-import { rememberUserId, storedUserId } from '../core/stored-user';
-import { GuestService } from './guest.service';
+import { forgetGuestId, rememberAnonymousId, rememberUserId, storedAnonymousId, storedGuestId, storedUserId } from '../core/stored-user';
+import { LogonsService } from '../logons/logons.service';
+import { savesArrived } from './saves-in-flight';
 
 /** Why a request about a user failed, in words for the person (the API says why when it can). */
 function reasonOf(err: unknown): string {
@@ -24,7 +25,7 @@ function reasonOf(err: unknown): string {
 export class JigsawUserService {
   private readonly http = inject(HttpClient);
   private readonly language = inject(LanguageService);
-  private readonly guests = inject(GuestService);
+  private readonly logons = inject(LogonsService);
 
   /** the user who is playing now (null: none chosen yet) */
   readonly user = signal<JigsawUserSpec | null>(null);
@@ -37,22 +38,50 @@ export class JigsawUserService {
     const user = this.user();
     return user && (this.admin() || JigsawUsers.mayAct(user, this.auth.user()?.uid)) ? user : null; // an admin who has gone into the account acts as it with their own login
   });
-  /** No account is chosen on this device: rounds are played by its guest, who is made when a round is started. (A chosen account that needs a login it has not got is not a guest.) */
-  mayBeGuest(): boolean {
+  /** The account that plays has neither a name nor an alias yet (`models/shared/anonymous.ts`): an account like any other; the page says "give your name" where it would show one. */
+  readonly anonymous = computed(() => !!this.user()?.anonymous);
+
+  /** No account is chosen on this device: one without a name is made when one is needed (`ensure`). (A chosen account that needs a login it has not got is not such a visitor.) */
+  mayBecomeAnonymous(): boolean {
     return !this.user() && !storedUserId();
   }
 
-  /**
-   * Who rounds are played by: the account that acts, else, while no account is chosen, the guest of this device. Null: nobody (yet). **A guest is somebody only for rounds**: everything else that is a person's own goes
-   * by `acting`.
-   */
+  /** Who rounds are shown for: the account that acts. Null: nobody (yet; a visitor gets an account when a round is started). */
   player(): string | null {
-    return this.acting()?.id ?? (this.mayBeGuest() ? this.guests.id() : null);
+    return this.acting()?.id ?? null;
   }
 
-  /** The same for a round that is started now: a guest is made when there is none. Null when a chosen account needs a login first. */
-  async playerForStart(): Promise<string | null> {
-    return this.mayBeGuest() ? this.guests.make() : this.player();
+  /**
+   * The account something is done as that needs one (a round is started, a picture is saved): the one that acts, else, while no account is chosen, the one without a name of this browser, **made now when there is none**.
+   * Null when a chosen account needs a login first. Asked for twice at once, one is made.
+   */
+  async ensure(): Promise<string | null> {
+    await this.load();
+    if (!this.mayBecomeAnonymous()) return this.acting()?.id ?? null;
+    this.making ??= this.becomeAnonymous().finally(() => (this.making = null));
+    return this.making;
+  }
+  private making: Promise<string> | null = null;
+
+  /** The account without a name of this browser plays: the one it has, or a new one. */
+  private async becomeAnonymous(): Promise<string> {
+    const mine = storedAnonymousId();
+    const had = mine ? await this.read(mine).catch(() => null) : null;
+    const account = had ?? (await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users/anonymous`, { language: this.language.lang() })));
+    this.choose(account);
+    return account.id;
+  }
+
+  /** The rounds of a guest an earlier version made for this browser become those of the account without a name, which is made for them. A failure leaves it for the next visit. */
+  private async takeGuestRounds(guestId: string): Promise<void> {
+    try {
+      const userId = await this.becomeAnonymous();
+      await savesArrived(); // a move still on its way would be refused once its round is the account's
+      const { kept } = await firstValueFrom(this.http.post<{ kept: number }>(`${this.url(userId)}/take-guest`, { guestId }, { headers: { 'X-Jigsaw-User': userId } }));
+      if (!kept) forgetGuestId();
+    } catch (err) {
+      if (err instanceof HttpErrorResponse && err.status === 404) forgetGuestId(); // no such guest any more
+    }
   }
 
   /**
@@ -108,18 +137,26 @@ export class JigsawUserService {
     this.loaded ??= (async () => {
       const noAdmin = this.readNoAdmin(); // asked at the same time as the user is read
       try {
-        const id = storedUserId();
+        // the account chosen here, else the one without a name this browser has
+        const id = storedUserId() ?? storedAnonymousId();
         if (!id) {
-          await this.guests.load(); // no account: a guest who has played here is still here
-          return null;
+          const guest = storedGuestId();
+          if (guest) await this.takeGuestRounds(guest);
+          return this.user();
         }
         try {
           const user = await this.read(id);
+          rememberUserId(user.id);
           this.user.set(user);
           this.language.use(user.language); // the app is shown in the language of the user
+          if (user.anonymous) void firstValueFrom(this.http.post(`${this.url(user.id)}/used`, {})).catch(() => undefined); // it is still used: not to be removed
           return user;
         } catch (err) {
-          if (err instanceof HttpErrorResponse && err.status === 404) rememberUserId(null); // the user is gone: choose again
+          // the account is gone (deleted, or one without a name that was not used for long): choose again
+          if (err instanceof HttpErrorResponse && err.status === 404) {
+            rememberUserId(null);
+            if (id === storedAnonymousId()) rememberAnonymousId(null);
+          }
           return null;
         }
       } finally {
@@ -141,9 +178,16 @@ export class JigsawUserService {
       const error = JigsawUsers.error({ username, name, language });
       if (error) return { error, takenUsername: '' };
       try {
-        const made = await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users`, { username, name, ...(language ? { language } : {}), ...(linkLogon ? { linkLogon: true } : {}) })); // `linkLogon`: the user is verified for the login that is signed in
-        await this.guests.moveTo(made.id); // what was played as a guest is the new account's, before the pages see the account
-        this.choose(made);
+        // a visitor without a name gives one to the account they have (the same UID, so what is theirs stays theirs); anybody else makes a new account
+        const mine = this.anonymous() ? this.user()!.id : null;
+        const made = mine
+          ? await firstValueFrom(this.http.put<JigsawUserSpec>(this.url(mine), { username, name }))
+          : await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users`, { username, name, ...(language ? { language } : {}), ...(linkLogon ? { linkLogon: true } : {}) })); // `linkLogon`: the user is verified for the login that is signed in
+        if (mine) {
+          rememberAnonymousId(null);
+          if (linkLogon) await this.logons.link(made.id);
+        }
+        this.choose(mine && linkLogon ? await this.read(made.id) : made);
         return { error: '', takenUsername: '' };
       } catch (err) {
         if (!(err instanceof HttpErrorResponse && err.status === 409)) return { error: reasonOf(err), takenUsername: '' };
@@ -152,6 +196,13 @@ export class JigsawUserService {
       }
     }
     return { error: reason, takenUsername: '' };
+  }
+
+  /** The account without a name gets one: from then on it is an account like any other that is not verified, under the same UID. The reason when it could not (the alias is taken). */
+  async giveName(username: string, name: string): Promise<string> {
+    const refused = await this.update({ username, name });
+    if (!refused) rememberAnonymousId(null);
+    return refused;
   }
 
   /** The user who has this user name (without the e-mail), or null when there is none or it could not be read. Does not change who plays. */
@@ -307,6 +358,7 @@ export class JigsawUserService {
 
   private choose(user: JigsawUserSpec): void {
     rememberUserId(user.id);
+    if (user.anonymous) rememberAnonymousId(user.id);
     // the account was chosen: the lists put it first the next time (a failure is not worth telling the person about)
     void firstValueFrom(this.http.post(`${this.url(user.id)}/used`, {})).catch(() => undefined);
     this.user.set(user);

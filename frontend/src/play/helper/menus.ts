@@ -23,6 +23,8 @@ export interface PlayMenuItem {
   readonly language?: boolean;
   /** the entry is the name of the app, the logo with "Karins jigsaw", instead of an icon and words */
   readonly brand?: boolean;
+  /** the entry is the help of the page that is open: it leads to that page's own help (`withHelp`) */
+  readonly help?: boolean;
   /** the entry is a button that takes a photo: it opens the camera at once (`PhotoShot`) */
   readonly photo?: boolean;
 }
@@ -31,7 +33,7 @@ export interface PlayMenuItem {
  * **The menu of a route**: every route of the app carries a page and the menu that goes with it (`data.menu` of the route), and the helper shows that menu inside its button. It is given who plays (nothing: nobody is logged on) and
  * says the menu for that case, or none (the helper is not shown then).
  */
-export type PlayMenu = (user: { readonly username: string } | null, may: MenuMay) => readonly PlayMenuItem[] | null;
+export type PlayMenu = (user: { readonly username: string; readonly anonymous?: boolean } | null, may: MenuMay) => readonly PlayMenuItem[] | null;
 
 /** What the user may, besides what the menu knows from who plays: open the page of the levels of the accounts (an admin does, and every account that plays while there is no admin), and publish (a publisher or an admin). */
 export interface MenuMay {
@@ -43,12 +45,12 @@ export interface MenuMay {
 }
 
 // **A menu is kept small**: it takes room from the page, so it has what is used where it is shown, six entries or so besides the name of the app. What is chosen once (the language, what the home page shows) is a preference. **The
-// last entry of every menu is Help** (on the home page it is Info, to the welcome) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
+// last entry of every menu is Help** (on the home page it is Info, to the welcome; **the language, where a menu has it, is at the very bottom**) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
 
 /** The first entry of every menu: the name of the app, "Karins jigsaw" with the logo, and it goes home (`/`, the list). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
 
-/** The entry for nobody who is logged on: "Logon", to the account page. */
+/** The entry "Logon", to the account page: for a visitor whose account has no name yet. (Somebody with no account at all has Add picture in its place.) */
 const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.logon', english: 'Logon' };
 
 /** The entry that adds a picture: its page is one of the user's pages (`/play/mine/...`), so a press switches to the user menu. It is in the user menu. */
@@ -72,8 +74,8 @@ const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 /** The entry for all the packages there are to get. For everybody. */
 const PACKAGES: PlayMenuItem = { icon: 'bi-box-seam', route: '/play/packages', key: 'play.allPackages', english: 'Packages' };
 
-/** The entry to the help and the other info pages (the welcome, the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help always opens the help.** */
-const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help', key: 'play.infoHelp', english: 'Help' };
+/** The entry to the help and the other info pages (the welcome, the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help opens the help of the page that is open** (`help-pages.ts`), or the whole guide where a page has none of its own. */
+const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help', key: 'play.infoHelp', english: 'Help', help: true };
 
 /** On the home page the help entry is Info and always opens the welcome: somebody who has just arrived is told what this is. */
 const HOME_INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/welcome', key: 'play.infoEntry', english: 'Info' };
@@ -94,7 +96,7 @@ const accountEntry = (user: { readonly username: string }): PlayMenuItem => ({ i
 const pageEntries: readonly PlayMenuItem[] = [BRAND, PACKAGES, MY_STUFF, FILTER];
 
 /** The entries of the pages outside `/play/mine` at the start of their menu: the page entries, or for nobody the brand, the packages and "Logon". */
-const pageStart = (user: { readonly username: string } | null): readonly PlayMenuItem[] => (user ? pageEntries : [BRAND, PACKAGES, LOGON]);
+const pageStart = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (!user ? [BRAND, ADD_PICTURE, FILTER] : user.anonymous ? [...pageEntries, LOGON] : pageEntries); // (a visitor without a name has pages of their own, and may log on)
 
 /** The end of the page menus, **the preferences always just above Help**: the preferences and Help. (The account and the ways to a new picture are not here: they are among the user's own pages, My stuff.) */
 const pageEnd: readonly PlayMenuItem[] = [PREFERENCES, HELP];
@@ -103,15 +105,16 @@ const pageEnd: readonly PlayMenuItem[] = [PREFERENCES, HELP];
 export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
 
 /** The menu of the pages of the packages (all of them, and one): the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
-export const packagesMenu: PlayMenu = (user) => (user ? [BRAND, PACKAGES, MY_STUFF, HELP] : [BRAND, PACKAGES, LOGON, HELP]);
+export const packagesMenu: PlayMenu = (user) => (!user ? [BRAND, ADD_PICTURE, HELP] : user.anonymous ? [BRAND, PACKAGES, MY_STUFF, LOGON, HELP] : [BRAND, PACKAGES, MY_STUFF, HELP]);
 
-/** The menu of the home page (the list): the page menu (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language, before the preferences. */
+/** The menu of the home page (the list): the page menu (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language, last of all. */
 export const listMenu: PlayMenu = (user) => {
   const entries = pageStart(user);
   const end = [HOME_PREFERENCES, HOME_INFO];
-  if (!user) return [...entries, LANGUAGE, ...end];
+  if (!user) return [...entries, ...end, LANGUAGE];
+  const language = user.anonymous ? [LANGUAGE] : [];
   const at = entries.indexOf(FILTER) + 1;
-  return [...entries.slice(0, at), { icon: 'bi-heart', toggle: 'favorites', key: 'play.myFavorites', english: 'My favorites' }, ...entries.slice(at), ...end];
+  return [...entries.slice(0, at), { icon: 'bi-heart', toggle: 'favorites', key: 'play.myFavorites', english: 'My favorites' }, ...entries.slice(at), ...end, ...language];
 };
 
 /**
@@ -164,9 +167,9 @@ export const mineMenu: PlayMenu = (user, may) =>
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),
         HELP,
-        accountEntry(user),
+        user.anonymous ? LOGON : accountEntry(user),
       ]
-    : [BRAND, LOGON, HELP];
+    : [BRAND, ADD_PICTURE, HELP];
 
 /** The menu of what a publisher or an admin publishes: the brand, back to the user's own pages, their packages, many pictures at once, and the information and the offers of the home page. */
 export const publishMenu: PlayMenu = (user) =>

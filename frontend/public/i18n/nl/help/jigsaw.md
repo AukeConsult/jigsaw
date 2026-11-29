@@ -1,0 +1,10 @@
+# De puzzel
+
+Leg de afbeelding. Alles wordt vanzelf bewaard.
+
+- Sleep de stukjes uit het kader naast de afbeelding (op een klein scherm eronder) naar de afbeelding.
+- Laat een stukje dicht bij zijn plek los en het klikt vast. Stukjes die bij elkaar passen, blijven aan elkaar zitten.
+- **Hele afbeelding** toont de voltooide afbeelding, en **Alleen rand** toont alleen hoek- en randstukjes. De schakelaar gaat vanzelf uit als alle randstukjes op hun plaats liggen, en de rest wordt getoond.
+- **Ronde** toont tijd en voortgang; daar kun je de ronde opnieuw beginnen of verwijderen.
+- **Uiterlijk** verandert de tafel, de stukjes en het geluid.
+- **Volledig scherm** laat de puzzel het hele scherm vullen, ook de volgende keer dat je een puzzel opent (niet op een iPhone of in de apps voor Android en Windows).

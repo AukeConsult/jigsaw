@@ -67,14 +67,35 @@ The gate keeps an account 10 seconds (`USER_KEEP_MS`) so each call is not a read
 
 - **A login comes back to where it was started.** The buttons that go to the login page (Lock this account, Use another sign-in, Sign in) ask `LogonLanding` where the person is (`here()`, `accountPage()`: the account page, `/play/account`); `LogonRequired` sends the person to the login page with the page they were on as `next` when the server asks for a login.
 
-## Guests
-Somebody who plays without an account (`models/shared/guest.ts`, `functions/src/jigsaw/guests.ts`, `app/jigsaw/guest.service.ts`; tests: `guests.test.ts`).
-- **Made when a round is started, not before** (`POST /jigsaw-guests`; looking and the previews of links make none), kept on the device (`jigsaw.guestId`), a document in the collection `jigsaw-guests`. The id is `guest.` and a long random text: no account has a dot in its id. **Whoever knows it can act as the guest**, so it is told to nobody: a guest's rounds are private.
-- **A guest is not an account**: in no list of accounts, no search, no "Is that you?", no level, no pictures, hearts, packages or settings in the database.
-- **It plays and does nothing else.** One rule in one place says what a call that says it is a guest's may do (`Guests.mayCall`, asked by `guestGate` in front of the API): every read, starting, moving, starting over and deleting its rounds, having a picture's words translated, and the guest routes; everything else is 403 `guest`. (A call that names nobody is not a guest's, and gets no further by it: writing a jigsaw needs an account, see below.)
-- **In the page a guest is somebody only for rounds**: `JigsawUserService.player` (the account that acts, else the guest while no account is chosen) is used by the round page, the puzzle, the band of rounds going and the rounds of a picture; everything else goes by `acting`, which a guest is not. The header says the guest only on calls about rounds (`userHeaderInterceptor`).
-- **Making an account keeps the rounds**: after `createFromName` the page asks `POST /jigsaw-users/:id/take-guest {guestId}` (the gate asks for the account's login; the call must act as that account): the guest's rounds become the account's, but for pictures the account has a round on, and the guest goes when none is left. **The page first waits for the saves of rounds that are on their way** (`jigsaw/saves-in-flight.ts`; one that arrived later would be refused, the round being no longer the guest's), and a round with no piece moved yet is moved too, not dropped. Choosing an account that is already there moves nothing; the guest stays on the device.
-- **Limits**: 5 rounds going; 20 new guests an hour from one address and 500 on one instance (a brake, not an exact limit); **a guest not used for 90 days is removed with its rounds**, a few each time a new one is made (`POST /jigsaw-guests/:id/used` is what the page says when it opens).
+## Accounts without a name (anonymous)
+Somebody who plays or adds a picture without an account gets one (`models/shared/anonymous.ts`, `functions/src/jigsaw/anonymous.ts`; tests: `visitor-rules.test.ts`).
+- **An ordinary account that is not verified, with an empty name and alias** (which is what says it is one: `Anonymous.is`, told to the page as `anonymous`). It has the same rights and limits as any account that is not verified: no special rules. **Do not add one.**
+- **Made when it is first needed** (`POST /jigsaw-users/anonymous`; looking makes none), by the database like every account, and kept in the browser as `jigsaw.anonId` (and as the account that plays). `JigsawUserService.ensure` is what makes or takes it.
+- **Not in the list of accounts to choose from** (the list is the accounts that have a name), so the admin's page of levels does not show it either.
+- **Giving a name is the ordinary change** (`PUT /jigsaw-users/:id {name, username}`, 409 when the alias is taken), under the same UID; its pictures and rounds then say the name.
+- **Like every account that is open, whoever knows its id can act as it.** A link to one of its pictures, or a round others can see, carries the id.
+- **Removed with its pictures, rounds and hearts after 30 days without use** (a few each time a new one is made; one that has a sign-in is kept). 20 new ones an hour from one address and 500 on one instance (a brake, not an exact limit).
+- **The guests of an earlier version** (`jigsaw-guests`, ids `guest.…`) are made no more: on the next visit a guest's rounds are moved into an account without a name (`POST /jigsaw-users/:id/take-guest`), and old ones are removed as before (90 days).
+
+## The rules for a visitor (V1 to V14)
+Each rule has the same number in its test: **S** = `functions/test/visitor-rules.test.ts` (`npm test`), **B** = the walk in a browser, `scripts/visitor-routes.py`.
+
+| | Rule | Test |
+|---|---|---|
+| V1 | Looking makes no account. | S, B |
+| V2 | An account is made only when an action needs it (saving a picture, starting a round), and only after asking "Do you already have an account?". Going on without is the big, easy choice. | B |
+| V3 | It is an ordinary account that is not verified, with an empty name and alias; the database makes its UID; the browser keeps it. | S, B |
+| V4 | It has the rights and limits of any account that is not verified: at most 5 pictures, none public, no packages; sharing, the AI and rounds as for anybody. | S |
+| V5 | It is not in the list of accounts to choose from. | S |
+| V6 | Making an account is giving it a name and an alias, right where it is asked for: the same UID, an account that is not verified from then on; its pictures and rounds say the name; an alias somebody has is refused. | S, B |
+| V7 | Logging on to another account moves nothing to it, and the page says so. | S, B |
+| V8 | Without use for 30 days it is deleted, with its pictures and rounds; never one locked with a sign-in. | S |
+| V9 | At most 20 new accounts an hour from one address. | S |
+| V10 | My pictures and My rounds show its own, with the notice that they are deleted unless an account is made. | B |
+| V11 | The filters "View public" and "In a package" are not offered to an account that is not verified. | S, B |
+| V12 | Logon is asked for when an action needs it, always. The menu of somebody with no account has Add picture where Logon was, and no Packages; an account without a name has Logon. | B |
+| V13 | A locked account nobody is signed in with can not be saved to: it signs in first. | S |
+| V14 | After Save of a new picture the person goes on to the puzzle. | B |
 
 ## Limits of an account that is not verified
 **An account with no verified login:**

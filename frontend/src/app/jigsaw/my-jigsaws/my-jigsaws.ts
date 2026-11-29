@@ -72,7 +72,7 @@ export class MyJigsaws {
       const me = this.users.user();
       this.appliedText();
       this.sort();
-      this.visibilityFilter();
+      this.shownFilter();
       untracked(() => {
         if (me?.id !== this.mineFor) {
           this.mineFor = me?.id ?? '';
@@ -80,6 +80,13 @@ export class MyJigsaws {
           this.hasJigsaws.set(null);
         }
         if (me) void this.loadMine(me.id, 1);
+        // nobody (a visitor with no account, or one whose account is gone): there are none to look for
+        else
+          void this.users.load().then((found) => {
+            if (found || this.users.user()) return;
+            this.mine.set([]);
+            this.hasJigsaws.set(false);
+          });
       });
     });
   }
@@ -95,6 +102,13 @@ export class MyJigsaws {
   readonly selected = signal<ReadonlySet<string>>(new Set());
   /** which jigsaws the list shows: all, or the public, the private or the hidden ones (kept on the device) */
   readonly visibilityFilter = preferenceSignal<VisibilityFilter>('jigsaw.userVisibility', 'all', (v): v is VisibilityFilter => VISIBILITY_FILTERS.some((f) => f === v));
+  /** the choices "public" and "in a package" apply: an account with no verified login has neither (an admin who is in one has them) */
+  protected readonly publicApplies = computed(() => AccountLimits.publicApplies(this.users.user(), this.users.isAdmin()));
+  /** the filter as it is used: a choice that is not offered to this account counts as All (what is kept on the device stays) */
+  protected readonly shownFilter = computed<VisibilityFilter>(() => {
+    const chosen = this.visibilityFilter();
+    return !this.publicApplies() && (chosen === 'everyone' || chosen === 'package') ? 'all' : chosen;
+  });
   /** the order of the list (kept on the device) */
   readonly sort = preferenceSignal<JigsawSort>('jigsaw.userSort', 'new', (v): v is JigsawSort => JIGSAW_SORTS.some((s) => s === v));
   protected readonly sorts = JIGSAW_SORTS;
@@ -139,8 +153,8 @@ export class MyJigsaws {
 
   /** the three choices of who sees a jigsaw, as the radio buttons of a row show them */
   protected readonly visibilityChoices: readonly { value: JigsawVisibility; icon: string; label: string; english: string }[] = [
-    { value: 'everyone', icon: 'bi-globe2', label: 'jigsawUser.visibilityEveryone', english: 'Public' },
-    { value: 'owner', icon: 'bi-lock', label: 'jigsawUser.visibilityOwner', english: 'Private' },
+    { value: 'everyone', icon: 'bi-globe2', label: 'jigsawUser.visibilityEveryone', english: 'View public' },
+    { value: 'owner', icon: 'bi-lock', label: 'jigsawUser.visibilityOwner', english: 'View private' },
     { value: 'hidden', icon: 'bi-eye-slash', label: 'jigsawUser.visibilityHidden', english: 'Hidden' },
   ];
   /** the jigsaw whose visibility is being saved (its radio buttons wait) */
@@ -158,7 +172,7 @@ export class MyJigsaws {
       const saved = await this.changed(j.id, { visibility: visibility === 'everyone' ? undefined : visibility });
       // the counts move with it, and when a choice of who sees them is made, the jigsaw leaves the list if it is not what is chosen any more
       this.visibilityCounts.update((c) => ({ ...c, [before]: c[before] - 1, [visibility]: c[visibility] + 1 }));
-      if (!['all', 'recommended', visibility].includes(this.visibilityFilter())) this.dropLocal(new Set([j.id]), false);
+      if (!['all', 'recommended', visibility].includes(this.shownFilter())) this.dropLocal(new Set([j.id]), false);
       else this.mine.update((all) => (all ?? []).map((x) => (x.id === j.id ? saved : x)));
     } catch {
       this.visRev.update((n) => n + 1);
@@ -236,7 +250,7 @@ export class MyJigsaws {
       const saved = await this.changed(j.id, { categories: JigsawCategories.pressed(j.categories ?? [], 'recommended') });
       this.visibilityCounts.update((c) => ({ ...c, recommended: c.recommended + (was ? -1 : 1) }));
       // taken out of the recommended ones while only those are listed: it leaves the list
-      if (was && this.visibilityFilter() === 'recommended') this.dropLocal(new Set([j.id]), false);
+      if (was && this.shownFilter() === 'recommended') this.dropLocal(new Set([j.id]), false);
       else this.mine.update((all) => (all ?? []).map((x) => (x.id === saved.id ? saved : x)));
     } catch (err) {
       this.error.set(apiError(err) === RECOMMENDED_FULL ? this.fullMessage() : tr('jigsawUser.couldNotRecommend', 'Could not change the jigsaw: only its owner can.'));
@@ -313,7 +327,7 @@ export class MyJigsaws {
     const ticket = ++this.mineTicket;
     this.mineLoading.set(true);
     const text = this.appliedText().trim();
-    const visibility = this.visibilityFilter();
+    const visibility = this.shownFilter();
     const sort: SearchSort = this.sort(); // the order has the names the server knows
     try {
       const answer = await this.jigsaws.mineSearch(userId, { ...(text ? { text } : {}), sort, ...(visibility !== 'all' ? { visibility } : {}), limit: MyJigsaws.PAGE, page });

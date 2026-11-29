@@ -1,28 +1,41 @@
-Tee mistä tahansa kuvasta palapeli ja kokoa se näytöllä. Kaikki tallentuu itsestään, joten voit lopettaa ja palata milloin tahansa.
+# Ohje
+
+Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 
 ## Pelaa
 
-1. Paina kuvaa etusivulla. Valitse **Palat** (20–1000), kuinka helposti pala napsahtaa paikalleen (**Napsahdusetäisyys**: **Helppo**, **Keskitaso** tai **Vaikea**) ja halutessasi **Ajastettu**. Paina sitten **Aloita kierros**.
-2. Vedä palat kuvan vieressä olevasta kehyksestä (pienellä näytöllä sen alta) kuvaan.
-3. Päästä pala irti lähellä sen paikkaa, niin se napsahtaa paikalleen. Toisiinsa sopivat palat tarttuvat yhteen.
-4. Valikossa on kytkimet: **Koko kuva** näyttää koko kuvan pienessä kehyksessä, ja **Vain reunat** näyttää vain reunapalat, jotta voit rakentaa kehyksen ensin. Se kytkeytyy itsestään pois, kun kaikki reunapalat ovat paikoillaan, ja loput näytetään. **Kierros** näyttää peliajan ja sisältää toiminnot **Nollaa kierros** ja **Poista kierros**, ja **Ulkoasu**-kohdassa valitset, millä alustalla palat ovat, sekä äänen. **Koko näyttö** täyttää palapelillä koko näytön, myös kun seuraavan kerran avaat palapelin (ei iPhonessa eikä Android- ja Windows-sovelluksissa).
+- [Ennen palapeliä](/play/info/help/round)
+- [Palapeli](/play/info/help/jigsaw)
+- [Suodatin](/play/info/help/prefs)
+- [Paketit](/play/info/help/packages)
+- [Yksi paketti](/play/info/help/package)
 
-Pisteet tulevat myöhemmin.
+## Omat
 
-## Tee oma
+- [Lisää kuva](/play/info/help/mine/addpicture)
+- [Omat kuvani](/play/info/help/mine/pictures)
+- [Kuvasi](/play/info/help/mine/picture)
+- [Omat pakettini](/play/info/help/mine/my-packages)
+- [Omat kierrokseni](/play/info/help/mine/rounds)
 
-* Paina valikossa **Omat** ja sitten **Lisää kuva**, anna nimi, valitse kuva ja paina **Tallenna**. Nimi ja mahdollinen kuvaus käännetään muille kielille, kun tallennat. Kirjoita ne lomakkeen ilmoittamalla kielellä.
-* Lisäämäsi kuva on **Yksityinen**: vain sinä näet sen.
-* Jotta kuvat olisivat **Julkinen** ja kaikki voisivat pelata niitä, tilisi tason pitää olla **Julkaisija**: lähetä sähköpostia osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com) ja pyydä sitä.
-* Voit jakaa yksityisen kuvan myös ystävien kanssa: paina sen alla **Jaa**. Jokainen, joka saa linkin, voi pelata sitä. Kuva näkyy siellä, minne julkaiset linkin.
-* Valikon kohdassa **Omat** on **Omat kuvani**, jossa muutat tai poistat tekemäsi kuvan.
+## Tili
 
-## Kierrokset
+- [Tilisi](/play/info/help/account)
+- [Asetukset](/play/info/help/account/preferences)
 
-* Yksi peli on kierros. **Jatka** jatkaa omaasi; **Katso** näyttää toisen pelaajan kierroksen, jota et voi muuttaa.
-* **Omat kierrokseni** kohdassa **Omat** näyttää pelaamasi kierrokset. Paina nimeäsi valikossa nähdäksesi tilisi tai valitaksesi toisen.
-* Voit pelata ilman tiliä. Kierrokset tallennetaan silloin vain tälle laitteelle, enintään 5 kesken kerrallaan, ja poistetaan, kun niitä ei ole käytetty 90 päivään. Tee oma tili, niin ne säilyvät.
+## Julkaisijoille
 
-## Ohje
+- [Monta kuvaa](/play/info/help/mine/many)
+- [Julkaise paketteja](/play/info/help/mine/packages)
+- [Tietoa paketista](/play/info/help/mine/packages/edit)
+- [Paketin kuvat](/play/info/help/mine/packages/pictures)
+- [Tiedotteet](/play/info/help/mine/info)
+- [Kirjoita tiedote](/play/info/help/mine/info/edit)
+- [Tarjoukset](/play/info/help/mine/offers)
+- [Kirjoita tarjous](/play/info/help/mine/offers/edit)
 
-Valikon kohdassa **Ohje** ovat tämä teksti, tervetulosivu, tietoa Karins jigsaw -sovelluksesta ja sovelluksen asennusohje. Aloitussivulla kohdan nimi on **Info**, ja se avaa tervetulosivun.
+## Hyvä tietää
+
+- Jotta voit valita kuville **Näytä julkisena** ja kaikki voisivat pelata niitä, tilisi tason pitää olla **Julkaisija**: lähetä sähköpostia osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com) ja pyydä sitä.
+- Voit jakaa yksityisen kuvan myös ystävien kanssa: paina sen alla **Jaa**. Jokainen, joka saa linkin, voi pelata sitä. Kuva näkyy siellä, minne julkaiset linkin.
+- Voit pelata ja lisätä kuvia antamatta nimeä. Ne säilytetään tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Anna nimesi säilyttääksesi ne.

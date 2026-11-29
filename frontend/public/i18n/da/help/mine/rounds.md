@@ -1,0 +1,8 @@
+# Mine runder
+
+Alle puslespil, du har spillet eller er i gang med.
+
+- **Fortsæt** en igangværende runde, eller **Se** på en løst.
+- **Slet** fjerner en runde.
+- Vis dem som liste eller som kort.
+- Tryk på dit navn i menuen for at se din konto eller vælge en anden.

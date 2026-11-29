@@ -32,5 +32,6 @@ export * from './cut-shape';
 export * from './menu-place';
 export * from './share-page';
 export * from './guest';
+export * from './anonymous';
 export * from './default-preferences';
 export * from './package-move';

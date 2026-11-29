@@ -1,11 +1,11 @@
-import { Component, OnDestroy, OnInit, effect, inject, signal, untracked } from '@angular/core';
+import { NameAccount } from '../../components/name-account/name-account';
+import { Component, OnDestroy, OnInit, effect, inject, signal, untracked, computed } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
 import { preferenceSignal } from '../../../app/core/preferences';
 import { AccountAvatar } from '../../../app/jigsaw/account-avatar/account-avatar';
 import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
-import { GuestService } from '../../../app/jigsaw/guest.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { AuthService } from '../../../app/logons/auth.service';
 import { LogonLanding } from '../../../app/logons/logon-landing';
@@ -22,7 +22,7 @@ import { AccountEdit } from '../../../app/jigsaw/account-edit';
  */
 @Component({
   selector: 'play-account',
-  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins],
+  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, NameAccount],
   providers: [provideTranslocoScope('play', 'userLevels'), AccountEdit],
   host: { class: 'd-block' },
   templateUrl: './account.html',
@@ -31,7 +31,8 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
   private readonly landing = inject(LogonLanding);
   protected readonly users = inject(JigsawUserService);
-  protected readonly guests = inject(GuestService);
+  /** the account that plays when it has a name (a visitor without one sees the page of choosing and making an account) */
+  protected readonly named = computed(() => (this.users.anonymous() ? null : this.users.user()));
   private readonly language = inject(LanguageService);
   private readonly router = inject(Router);
   protected readonly edit = inject(AccountEdit);
@@ -56,17 +57,17 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly blocked = signal<{ name: string } | null>(null);
 
   constructor() {
-    // sent here to log on (`?next=`): back there as soon as somebody plays. Only a picture's page or a page of the admin: nothing from outside can send a person elsewhere
+    // sent here to log on (`?next=`): back there as soon as somebody plays. Only a picture's page, Add picture or a page of the admin: nothing from outside can send a person elsewhere
     const next = inject(ActivatedRoute).snapshot.queryParamMap.get('next');
-    if (next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/jigsaw(\/ai-use)?)$/.test(next)) {
+    if (next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture|\/jigsaw(\/ai-use)?)$/.test(next)) {
       effect(() => {
-        if (this.users.acting()) untracked(() => void this.router.navigateByUrl(next));
+        if (this.users.acting() && !this.users.anonymous()) untracked(() => void this.router.navigateByUrl(next));
       });
     }
     // the edit page of the account that plays is open as soon as there is one (and again for another account)
     let editedId: string | null = null;
     effect(() => {
-      const id = this.users.user()?.id ?? null;
+      const id = this.named()?.id ?? null;
       if (id === editedId) return;
       editedId = id;
       untracked(() => (id ? this.edit.open() : this.edit.editing.set(false)));

@@ -1,0 +1,10 @@
+# Le puzzle
+
+Reconstitue l’image. Tout s’enregistre tout seul.
+
+- Fais glisser les pièces du cadre à côté de l’image (en dessous sur un petit écran) vers l’image.
+- Lâche une pièce près de sa place et elle s’enclenche. Les pièces qui vont ensemble restent collées.
+- **Image entière** montre l’image terminée, et **Bord seul** montre seulement les coins et les bords. Il se désactive tout seul quand toutes les pièces du bord sont à leur place, et les autres s’affichent.
+- **Partie** montre le temps et l’avancement ; tu peux y recommencer ou supprimer la partie.
+- **Apparence** change la table, les pièces et le son.
+- **Plein écran** affiche le puzzle sur tout l’écran, aussi la prochaine fois que vous ouvrez un puzzle (pas sur iPhone ni dans les applications Android et Windows).

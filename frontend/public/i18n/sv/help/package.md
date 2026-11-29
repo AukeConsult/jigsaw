@@ -1,0 +1,7 @@
+# Ett paket
+
+Paketet och dess bilder.
+
+- **Lägg till i mina bilder** eller **Köp** ger dig bilderna. Inget debiteras ännu.
+- Tryck på en bild för att spela den.
+- Du behöver ett konto som är låst med användarnamn och lösenord för att lägga till paket.

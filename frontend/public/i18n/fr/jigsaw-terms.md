@@ -1,6 +1,6 @@
 # Conditions d’utilisation
 
-Karins jigsaw est fourni par BlueBoot R&D AS (sevenfriends.io), Drammen, Norvège, numéro d’organisation NO 929 934 512 MVA. « Nous » désigne cette société.
+« Nous » désigne BlueBoot R&D AS, la société indiquée au bas de cette page.
 
 ## 1. Utilisation à vos risques
 
@@ -28,7 +28,7 @@ Nous ne vendons jamais vos images nous-mêmes et nous ne les utilisons que pour 
 - en plus du cadrage, nous conservons l’image entière que vous avez ajoutée, pour que vous puissiez la recadrer ; vous seul et nos administrateurs pouvez la voir en entier, ce que l’appareil photo a inscrit dans le fichier (comme le lieu de prise de vue) n’est pas gardé, et elle est supprimée quand vous supprimez l’image,
 - une image ajoutée peut être envoyée à un service d’IA (OpenAI) qui propose un nom et des catégories, de même que son nom et sa description pour les traduire dans les autres langues de l’application,
 - une image que vous rendez publique, partagez ou placez dans un lot peut être vue et jouée par d’autres,
-- lorsque vous jouez sans compte, nous gardons vos parties sous un identifiant aléatoire enregistré sur votre appareil ; elles sont supprimées après 90 jours sans utilisation,
+- lorsque vous jouez ou ajoutez des images sans donner de nom, nous créons un compte sans nom pour votre navigateur ; il est supprimé avec ses parties et ses images après 30 jours sans utilisation,
 - un lien créé avec Partager affiche l’image là où vous le publiez, et ce site en garde sa propre copie,
 - nos administrateurs peuvent consulter, modifier ou supprimer des images lorsque c’est nécessaire pour assurer le service ou traiter des plaintes.
 
@@ -60,4 +60,4 @@ Si vous estimez qu’une image viole vos droits, écrivez à [karinauke2@gmail.c
 
 Nous pouvons mettre à jour ces conditions. La version la plus récente se trouve toujours dans l’application.
 
-*Dernière mise à jour : 28 novembre 2026*
+*Dernière mise à jour : 29 novembre 2026*

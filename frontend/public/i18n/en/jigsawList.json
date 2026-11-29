@@ -32,7 +32,7 @@
   "noneMatchTitle": "No pictures match",
   "noneMatchHelp": "Try other choices.",
   "package": "Package",
-  "private": "Private",
+  "private": "View private",
   "access": "Public, private or package",
-  "public": "Public"
+  "public": "View public"
 }

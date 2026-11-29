@@ -1,5 +1,5 @@
-// The saves of rounds that are on their way to the server. A guest's rounds become those of a new account only when these have arrived (`GuestService.moveTo`): a save that came after would be refused, since the round
-// is then no longer the guest's, and the move in it would be lost.
+// The saves of rounds that are on their way to the server. The rounds of a guest become those of an account only when these have arrived (`JigsawUserService.takeGuestRounds`): a save that came after would be refused,
+// since the round is then no longer the guest's, and the move in it would be lost.
 
 const waiting = new Set<Promise<unknown>>();
 /** the longest anything waits for them (milliseconds): a save that hangs must not stop a person for good */

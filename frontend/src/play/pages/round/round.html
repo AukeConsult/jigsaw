@@ -32,7 +32,10 @@
         <ng-container *ngTemplateOutlet="picture; context: { $implicit: j }" />
         <div class="card card-body gap-2">
           <ng-container *ngTemplateOutlet="facts; context: { $implicit: j }" />
-          <div class="d-flex flex-wrap justify-content-center gap-2 mt-2">
+          @if (asking()) {
+            <play-have-account class="mt-2" [busy]="busy()" (continued)="asVisitor()" (existing)="toAccount()" />
+          }
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-2" [class.d-none]="!!asking()">
             <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="openPuzzle()">
               <i class="bi bi-play-fill" aria-hidden="true"></i>
               @switch (played()) {
@@ -47,7 +50,7 @@
         @if (error()) {
           <div class="alert alert-warning py-2 small mt-3" role="alert">{{ error() }}</div>
         }
-        <ng-container *ngTemplateOutlet="guest" />
+        <ng-container *ngTemplateOutlet="visiting" />
         <ng-container *ngTemplateOutlet="howMany" />
         <play-share-picture class="mt-2" [jigsaw]="j" />
         <ng-container *ngTemplateOutlet="roundList" />
@@ -76,8 +79,12 @@
         <!-- the picture and its name, and under them the choice of the pieces and the difficulty, which starts the round -->
         <h1 class="page-title text-center text-break">{{ words()?.name }}</h1>
         <ng-container *ngTemplateOutlet="picture; context: { $implicit: j }" />
-        <app-round-choice [jigsaw]="j" [solved]="solved()" [busy]="busy()" [askWho]="!byLink() && !asGuest()" (chosen)="start($event)" (cancelled)="back()" />
-        <ng-container *ngTemplateOutlet="guest" />
+        <!-- (hidden, not taken away, while the question is asked: what was chosen stays) -->
+        <app-round-choice [class.d-none]="!!asking()" [jigsaw]="j" [solved]="solved()" [busy]="busy()" [askWho]="!byLink()" (chosen)="start($event)" (cancelled)="back()" />
+        @if (asking()) {
+          <play-have-account [busy]="busy()" (continued)="asVisitor()" (existing)="toAccount()" />
+        }
+        <ng-container *ngTemplateOutlet="visiting" />
         <ng-container *ngTemplateOutlet="howMany" />
         <play-share-picture class="mt-2" [jigsaw]="j" />
         @if (error()) {
@@ -134,10 +141,10 @@
   <ng-template #roundList>
     <play-picture-rounds class="mt-4" [jigsawId]="id" [quiet]="true" (removed)="read()" />
   </ng-template>
-  <!-- somebody with no account plays as a guest: said, with the way to log on and come back here -->
-  <ng-template #guest>
-    @if (asGuest()) {
-      <p class="small text-center mt-3 mb-1">{{ t('play.guestPlays') || 'You play without an account: your round is kept on this device only.' }}</p>
+  <!-- somebody who has not given a name: said, with the way to log on and come back here -->
+  <ng-template #visiting>
+    @if (visitor()) {
+      <p class="small text-center mt-3 mb-1">{{ t('play.guestPlays') || 'You play without a name: your rounds and pictures are kept for this browser, and removed after 30 days without use.' }}</p>
       <div class="text-center">
         <a class="btn btn-sm btn-outline-primary" routerLink="/play/account" [queryParams]="{ next: '/play/round/' + id }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.logon') || 'Logon' }}</a>
       </div>

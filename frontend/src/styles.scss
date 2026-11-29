@@ -462,7 +462,7 @@ textarea { // (a button and a field do not take the spacing of the page by thems
   container-type: inline-size;
 }
 
-@container (max-width: 14.4rem) {
+@container (max-width: 19.5rem) { // (as wide as the longest words of the nine languages need on one line)
   .who-tile {
     .who-word {
       position: absolute;
@@ -1226,10 +1226,6 @@ small,
         display: none;
       }
 
-      app-language-select .nav-link {
-        padding-inline: 0;
-      }
-
       // (an icon's frame is 2.4em of the menu's text wide; the mark and the little room round it come to as much)
       .brand-lockup.scaled .brand-mark {
         font-size: 2.1em;
@@ -1265,6 +1261,22 @@ small,
   .play-bar .nav-link.active {
     color: var(--bs-nav-link-color);
     background-color: color-mix(in srgb, var(--app-primary) 14%, transparent);
+  }
+
+  // the language is an entry like the others: its flag has the room of an icon (in a bar the frame of one, in the floating menu its width, so the words line up)
+  .play-bar app-language-select .nav-link {
+    width: 100%; // as wide as the other entries
+  }
+
+  .play-bar app-language-select .nav-link .flag {
+    width: 1.6em;
+    height: 1.067em;
+    margin-block: 0.067em;
+  }
+
+  .list-group app-language-select > button .flag {
+    width: 1em;
+    height: 0.75em;
   }
 
   // the bar
@@ -3769,6 +3781,22 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   h3 { margin-top: 1.5rem; }
   pre { overflow-x: auto; }
   li { margin-bottom: 0.35rem; }
+}
+
+// the master page of the info (`PlayInfoFrame`): the page that is open and under it the fine print, **which is never higher than the bottom of what is seen**: a short page is stretched to the screen, a long one has it after its end
+play-info-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+// the fine print under every info page (the company, the organisation number, the trademarks): small and grey, so it is there without standing out
+.fine-print {
+  font-size: var(--app-fs-tiny);
+  color: var(--bs-secondary-color);
+
+  p { margin-bottom: 0.125rem; }
+  a { color: inherit; } // (a link of it is as grey as the rest, underlined)
 }
 
 // the description of a jigsaw, as the owner typed it: the line breaks stay, and a long word wraps inside the view

@@ -1,4 +1,12 @@
 {
+  "haveAccount": "As-tu déjà un compte ?",
+  "haveAccountHelp": "Si tu en as un, par exemple sur un autre appareil, utilise-le pour que tes images et tes parties restent ensemble.",
+  "haveAccountNo": "Je continue sans compte",
+  "haveAccountYes": "Oui, j’en ai un",
+  "signInFirst": "Ton compte est verrouillé : connecte-toi avant d’y enregistrer l’image.",
+  "signIn": "Se connecter",
+  "terms": "Conditions d’utilisation",
+  "visitorNote": "Ton image est conservée chez nous pour que tu puisses la jouer. Tant que tu n’as pas donné ton nom, elle n’est que pour ce navigateur : elle est supprimée après 30 jours sans utilisation, et perdue si tu effaces les données du navigateur.",
   "newTitle": "Nouveau puzzle",
   "newPictureTitle": "Nouvelle image",
   "name": "Nom",
@@ -33,8 +41,8 @@
     "large": "Grand 4:3 (1200 × 900)"
   },
   "visibility": "Qui le voit",
-  "visibilityEveryone": "Public",
-  "visibilityOwner": "Privé",
+  "visibilityEveryone": "Vue publique",
+  "visibilityOwner": "Vue privée",
   "timed": "Chronométré",
   "timedHelp": "Un chrono mesure la durée de chaque partie.",
   "description": "Description",

@@ -1,0 +1,8 @@
+# Dit billede
+
+Ret et af dine billeder og se runderne.
+
+- Hver ændring gemmes af sig selv.
+- **Begynd at spille** åbner siden før puslespillet.
+- Når der er spillet runder, kan billede, størrelse og beskæring kun ændres, efter at runderne er slettet.
+- **Slet** fjerner billedet og alle runder.

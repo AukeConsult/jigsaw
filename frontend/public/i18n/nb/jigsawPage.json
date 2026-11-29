@@ -14,7 +14,7 @@
   "timePlayed": "Tid brukt",
   "timed": "Tidtaking",
   "piecesShort": "{{ count }} brikker",
-  "privateForPlayers": "Privat: bare eieren og spillerne ser det",
+  "privateForPlayers": "Vis privat: bare eieren og spillerne ser det",
   "hiddenNote": "Skjult: bare i listen over dine puslespill",
   "resetRounds": "Slett alle rundene for å endre dem",
   "resetAsk": "Slette alle rundene av dette puslespillet for godt, også andre spilleres? Da kan bildet, størrelsen og vanskelighetsgraden endres.",
@@ -29,5 +29,5 @@
   "snapTitle": "Snap-avstand",
   "snapHelp": "Hvor nær en brikke må være plassen sin før den klikker på plass. Lett: langt unna. Vanskelig: bare helt inntil.",
   "roundWho": "Hvem ser runden",
-  "roundWhoHelp": "Offentlig: runden er i bildets liste over runder. Privat: bare du ser den."
+  "roundWhoHelp": "Vis offentlig: runden er i bildets liste over runder. Vis privat: bare du ser den."
 }

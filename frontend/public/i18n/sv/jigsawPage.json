@@ -14,7 +14,7 @@
   "timePlayed": "Speltid",
   "timed": "Tidtagning",
   "piecesShort": "{{ count }} bitar",
-  "privateForPlayers": "Privat: bara ägaren och spelarna ser det",
+  "privateForPlayers": "Visa privat: bara ägaren och spelarna ser det",
   "hiddenNote": "Dold: bara i listan över dina pussel",
   "resetRounds": "Ta bort alla rundor för att ändra dem",
   "resetAsk": "Ta bort alla rundor av det här pusslet för gott, också andra spelares? Då kan bilden, storleken och svårighetsgraden ändras.",
@@ -29,5 +29,5 @@
   "snapTitle": "Snap-avstånd",
   "snapHelp": "Hur nära en bit måste vara sin plats innan den klickar på plats. Lätt: långt ifrån. Svår: bara precis intill.",
   "roundWho": "Vem ser rundan",
-  "roundWhoHelp": "Offentlig: rundan finns i bildens lista över rundor. Privat: bara du ser den."
+  "roundWhoHelp": "Visa offentligt: rundan finns i bildens lista över rundor. Visa privat: bara du ser den."
 }

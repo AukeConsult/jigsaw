@@ -1,4 +1,12 @@
 {
+  "haveAccount": "Do you already have an account?",
+  "haveAccountHelp": "If you have one from before, for example from another device, use it, so your pictures and rounds stay together.",
+  "haveAccountNo": "Continue without an account",
+  "haveAccountYes": "Yes, I have one",
+  "signInFirst": "Your account is locked: sign in before you save the picture to it.",
+  "signIn": "Sign in",
+  "terms": "Terms of use",
+  "visitorNote": "Your picture is stored with us so you can play it. Until you give your name it is only for this browser: it is removed after 30 days without use, and lost if you clear your browser data.",
   "newTitle": "New jigsaw",
   "newPictureTitle": "New picture",
   "name": "Name",
@@ -33,8 +41,8 @@
     "large": "Large 4:3 (1200 × 900)"
   },
   "visibility": "Who sees it",
-  "visibilityEveryone": "Public",
-  "visibilityOwner": "Private",
+  "visibilityEveryone": "View public",
+  "visibilityOwner": "View private",
   "timed": "Timed",
   "timedHelp": "A clock counts how long each round takes.",
   "description": "Description",

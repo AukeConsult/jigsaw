@@ -1,4 +1,12 @@
 {
+  "haveAccount": "Har du allerede en konto?",
+  "haveAccountHelp": "Har du en i forvejen, for eksempel fra en anden enhed, så brug den, så dine billeder og runder holdes samlet.",
+  "haveAccountNo": "Jeg fortsætter uden konto",
+  "haveAccountYes": "Ja, jeg har en",
+  "signInFirst": "Din konto er låst: log ind, før du gemmer billedet på den.",
+  "signIn": "Log ind",
+  "terms": "Brugsvilkår",
+  "visitorNote": "Billedet gemmes hos os, så du kan spille det. Indtil du angiver dit navn, er det kun til denne browser: det fjernes efter 30 dage uden brug og går tabt, hvis du sletter browserdata.",
   "newTitle": "Nyt puslespil",
   "newPictureTitle": "Nyt billede",
   "name": "Navn",
@@ -33,8 +41,8 @@
     "large": "Stort 4:3 (1200 × 900)"
   },
   "visibility": "Hvem ser det",
-  "visibilityEveryone": "Offentlig",
-  "visibilityOwner": "Privat",
+  "visibilityEveryone": "Vis offentligt",
+  "visibilityOwner": "Vis privat",
   "timed": "Tidtagning",
   "timedHelp": "Et ur måler, hvor lang tid hver runde tager.",
   "description": "Beskrivelse",

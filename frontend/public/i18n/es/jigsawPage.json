@@ -14,7 +14,7 @@
   "timePlayed": "Tiempo de juego",
   "timed": "Cronometrado",
   "piecesShort": "{{ count }} piezas",
-  "privateForPlayers": "Privado: solo lo ven su propietario y sus jugadores",
+  "privateForPlayers": "Vista privada: solo lo ven su propietario y sus jugadores",
   "hiddenNote": "Oculto: solo en tu lista de puzles",
   "resetRounds": "Borrar todas las rondas para cambiarlos",
   "resetAsk": "¿Borrar para siempre todas las rondas de este puzle, también las de otros jugadores? Entonces se podrán cambiar la imagen, el tamaño y la dificultad.",
@@ -29,5 +29,5 @@
   "snapTitle": "Imán",
   "snapHelp": "A qué distancia de su sitio encaja una pieza. Fácil: desde lejos. Difícil: solo muy cerca.",
   "roundWho": "Quién ve la partida",
-  "roundWhoHelp": "Pública: la partida está en la lista de partidas de la imagen. Privada: solo tú la ves."
+  "roundWhoHelp": "Vista pública: la partida está en la lista de partidas de la imagen. Vista privada: solo tú la ves."
 }

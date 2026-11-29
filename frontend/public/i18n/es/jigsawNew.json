@@ -1,4 +1,12 @@
 {
+  "haveAccount": "¿Ya tienes una cuenta?",
+  "haveAccountHelp": "Si ya tienes una, por ejemplo de otro dispositivo, úsala para que tus imágenes y partidas estén juntas.",
+  "haveAccountNo": "Continúo sin cuenta",
+  "haveAccountYes": "Sí, tengo una",
+  "signInFirst": "Tu cuenta está bloqueada: inicia sesión antes de guardar la imagen en ella.",
+  "signIn": "Iniciar sesión",
+  "terms": "Condiciones de uso",
+  "visitorNote": "Tu imagen se guarda con nosotros para que puedas jugarla. Hasta que des tu nombre es solo para este navegador: se elimina tras 30 días sin uso y se pierde si borras los datos del navegador.",
   "newTitle": "Puzle nuevo",
   "newPictureTitle": "Imagen nueva",
   "name": "Nombre",
@@ -33,8 +41,8 @@
     "large": "Grande 4:3 (1200 × 900)"
   },
   "visibility": "Quién lo ve",
-  "visibilityEveryone": "Público",
-  "visibilityOwner": "Privado",
+  "visibilityEveryone": "Vista pública",
+  "visibilityOwner": "Vista privada",
   "timed": "Cronometrado",
   "timedHelp": "Un reloj mide cuánto dura cada partida.",
   "description": "Descripción",

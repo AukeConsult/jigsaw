@@ -1,7 +1,11 @@
-import { Component, ElementRef, OnDestroy, OnInit, effect, inject, input, output, signal, untracked } from '@angular/core';
+import { Component, OnDestroy, OnInit, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { UploadLimit } from '../../../app/jigsaw/upload-limit/upload-limit';
+import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
+import { Router } from '@angular/router';
+import { HeldPicture } from '../../held-picture';
+import { HaveAccount } from '../have-account/have-account';
 import { cameraWay } from '../../../app/core/platform';
 import { isBoolean, preferenceSignal } from '../../../app/core/preferences';
 import { CameraCapture } from '../../../app/jigsaw/camera-capture/camera-capture';
@@ -25,20 +29,27 @@ import { PhotoShot } from '../../photo-shot';
  */
 @Component({
   selector: 'play-picture-form',
-  imports: [TranslocoDirective, RouterLink, UploadLimit, JigsawHeader, JigsawExample, PictureCropper, CameraCapture, CategoryPicker, VisibilityChoice, CutShapeChoice],
+  imports: [TranslocoDirective, RouterLink, UploadLimit, JigsawHeader, JigsawExample, PictureCropper, CameraCapture, CategoryPicker, VisibilityChoice, CutShapeChoice, HaveAccount],
   providers: [provideTranslocoScope('jigsawNew'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawPage'), provideTranslocoScope('play'), NewPicture],
   host: { class: 'd-block' },
   templateUrl: './picture-form.html',
 })
 export class PictureForm implements OnInit, OnDestroy {
   protected readonly n = inject(NewPicture);
+  private readonly users = inject(JigsawUserService);
+  /** a new visitor gets an account as they save, so who sees the picture can be chosen already */
+  protected readonly mayBecomeAnonymous = () => this.users.mayBecomeAnonymous();
+  private readonly router = inject(Router);
+  private readonly held = inject(HeldPicture);
+  /** Save was pressed by somebody with no account here: they are asked whether they have one, before one is made for them */
+  protected readonly asking = signal(false);
+  /** the account chosen here is locked and nobody is signed in: it signs in before the picture is saved to it */
+  protected readonly mustSignIn = () => !!this.users.user() && !this.users.acting();
 
   /** the picture that is changed (nothing: a new picture is made); the same form either way */
   readonly pictureId = input<string | null>(null);
-  /** the picture was saved a moment ago on the page of a new one, and this form is where the person looks it over (`ai`: the AI filled something in) */
-  readonly cameSaved = input<{ ai: boolean } | null>(null);
-  /** the picture was saved (also by itself, after a change): its id, and whether the AI filled something in. The person stays on the picture: a new one has to be opened by the page that frames the form */
-  readonly saved = output<{ id: string; ai: boolean }>();
+  /** the picture was saved (also by itself, after a change): its id, and whether it is a ready jigsaw, cut here. Where a new one leads is for the page that frames the form */
+  readonly saved = output<{ id: string; cut: boolean }>();
   /** Close, for a picture that is there: what was changed is saved and the page that frames the form leaves */
   readonly cancelled = output<void>();
   /** all the rounds of the picture were taken away */
@@ -78,7 +89,7 @@ export class PictureForm implements OnInit, OnDestroy {
     effect(() => this.n.typing.set(this.editingName() || this.editingDescription()));
     this.n.onAutoSaved = () => {
       if (this.n.filledByAi()) this.showFound.set(true);
-      this.saved.emit({ id: this.n.savedId()!, ai: this.n.filledByAi() });
+      this.saved.emit({ id: this.n.savedId()!, cut: !this.n.isPicture() });
     };
   }
 
@@ -97,13 +108,8 @@ export class PictureForm implements OnInit, OnDestroy {
 
   async ngOnInit(): Promise<void> {
     const id = this.pictureId();
-    if (!id) return;
+    if (!id) return void (await this.takeBack());
     await this.n.load(id);
-    const came = this.cameSaved();
-    if (came) {
-      this.n.markSaved(came.ai);
-      this.showFound.set(came.ai);
-    }
   }
 
   /** what the AI filled in is under Advanced: it is opened for it, without changing how the person keeps it */
@@ -121,17 +127,38 @@ export class PictureForm implements OnInit, OnDestroy {
     setTimeout(() => document.getElementById(which === 'name' ? 'play-picture-name' : 'play-picture-description')?.focus());
   }
 
-  /** Save: the person stays and looks at what was saved, from the top (the name, the picture, what the AI filled in); the form says so (`saved`). */
-  protected async save(): Promise<void> {
-    await this.n.save();
-    const id = this.n.savedId();
-    if (!id) return;
-    this.showFound.set(this.n.filledByAi());
-    this.saved.emit({ id, ai: this.n.filledByAi() });
-    setTimeout(() => this.element.nativeElement.scrollIntoView({ block: 'start' }));
+  /** what was chosen before the person went to say who they are is here again */
+  private async takeBack(): Promise<void> {
+    const draft = this.held.draft();
+    if (!draft) return;
+    this.held.draft.set(null);
+    this.n.name.set(draft.name);
+    this.n.description.set(draft.description);
+    await this.n.use(draft.file);
   }
 
-  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** To the account page, to log on or choose one's account: what was chosen waits, and the person comes back here as soon as an account with a name plays. */
+  protected async toAccount(): Promise<void> {
+    const file = this.n.chosenFile();
+    if (file) this.held.draft.set({ file, name: this.n.name(), description: this.n.description() });
+    await this.router.navigate(['/play/account'], { queryParams: { next: '/play/mine/addpicture' } });
+  }
+
+  /** Save was pressed: somebody with no account here is asked first. */
+  protected async pressSave(): Promise<void> {
+    await this.users.load();
+    if (this.users.mayBecomeAnonymous()) return this.asking.set(true);
+    await this.save();
+  }
+
+  /** Save a new picture; the form says it was saved (`saved`), and the page goes on to the puzzle. */
+  protected async save(): Promise<void> {
+    this.asking.set(false);
+    await this.n.save();
+    const id = this.n.savedId();
+    if (id) this.saved.emit({ id, cut: !this.n.isPicture() });
+  }
+
 
   protected async resetRounds(): Promise<void> {
     if (await this.n.resetRounds()) this.roundsRemoved.emit();

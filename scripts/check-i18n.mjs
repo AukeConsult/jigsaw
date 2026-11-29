@@ -1,5 +1,5 @@
 // Checks the translations: (1) every key used in the frontend code exists in the English files, (2) every other language has the same
-// files and keys as English, (3) lists English keys nobody uses (with --unused). Run: npm run check:i18n
+// files and keys as English, (3) lists English keys nobody uses (with --unused), (4) every page of the app with a menu has its help page, written in every language (`frontend/src/play/help-pages.ts`). Run: npm run check:i18n
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -33,6 +33,29 @@ for (const lang of readdirSync(i18n).filter((l) => l !== 'en' && statSync(join(i
     for (const k of other[scope]) if (!keys.has(k)) { console.log(`${lang}: ${k} is not in English any more`); problems++; }
   }
 }
+// the help of each page: a text for each name in each language, and no text for a name that is gone
+const helpNames = [...readFileSync(join(root, 'src/play/help-pages.ts'), 'utf8').split('] as const')[0].matchAll(/'([a-z/-]+)'/g)].map((m) => m[1]);
+for (const lang of readdirSync(i18n).filter((l) => statSync(join(i18n, l)).isDirectory())) {
+  const dir = join(i18n, lang, 'help');
+  const written = existsSync(dir) ? walk(dir).map((f) => relative(dir, f).replace(/\\/g, '/').replace(/\.md$/, '')) : [];
+  for (const name of helpNames) if (!written.includes(name) || !readFileSync(join(dir, `${name}.md`), 'utf8').trim()) { console.log(`${lang}: help/${name}.md is missing`); problems++; }
+  for (const name of written) if (!helpNames.includes(name)) { console.log(`${lang}: help/${name}.md is the help of no page`); problems++; }
+  // the table of contents (/play/info/help) links every one of them, by its title
+  const contents = readFileSync(join(i18n, lang, 'jigsaw-guide.md'), 'utf8');
+  for (const name of helpNames.filter((n) => written.includes(n))) {
+    const title = readFileSync(join(dir, `${name}.md`), 'utf8').split('\n')[0].replace(/^# /, '').trim();
+    if (!contents.includes(`[${title}](/play/info/help/${name})`)) { console.log(`${lang}: jigsaw-guide.md has no link to help/${name} by its title "${title}"`); problems++; }
+  }
+}
+// every route of the app that shows a page says which help is its own. Not: the main page and a frame of tabs (they are no page of their own), the home page (its menu has Info) and the info pages themselves
+const NO_HELP = ['PlayMain', 'PlayList', 'PlayInfo', 'PlayInfoFrame', 'PlayPackageEdit'];
+for (const line of readFileSync(join(root, 'src/play/play.routes.ts'), 'utf8').split('\n')) {
+  for (const part of line.split(/(?=component: )/).filter((p) => p.startsWith('component: '))) {
+    const page = /^component: (\w+)/.exec(part)[1];
+    if (!NO_HELP.includes(page) && !part.includes('help: helpPage(')) { console.log(`play.routes.ts: the route of ${page} names no help page: ${line.trim().slice(0, 90)}`); problems++; }
+  }
+}
+
 if (process.argv.includes('--unused')) {
   const code = walk(join(root, 'src/app')).filter((f) => /\.(ts|html)$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
   for (const k of enKeys) if (!used.has(k) && !code.includes(`'${k}`) && !/^(circle\.|errors\.|titles\.)/.test(k)) console.log(`unused: ${k}`);

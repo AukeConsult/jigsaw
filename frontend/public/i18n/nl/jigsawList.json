@@ -32,7 +32,7 @@
   "noneMatchTitle": "Geen afbeelding past",
   "noneMatchHelp": "Probeer andere keuzes.",
   "package": "Pakket",
-  "private": "Privé",
+  "private": "Privé tonen",
   "access": "Openbaar, privé of pakket",
-  "public": "Openbaar"
+  "public": "Openbaar tonen"
 }

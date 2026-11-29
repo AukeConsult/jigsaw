@@ -1,0 +1,8 @@
+# Your account
+
+Who is playing now, and what belongs to that account.
+
+- Change your **Account alias**, **Account name** and picture.
+- **Choose another account**: when several people play on the same device.
+- **Lock this account with user name and password**, so only you can use it.
+- **Sign out**.

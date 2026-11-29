@@ -16,7 +16,7 @@ import { PlayMenuItem } from '../helper/menus';
 import { rememberPage } from '../last-page';
 import { PhotoShot } from '../photo-shot';
 import { PlayFrame } from '../play-frame/play-frame';
-import { menuOfRoute } from '../play-route';
+import { helpOfRoute, menuOfRoute, withHelp } from '../play-route';
 import { FullScreen } from '../full-screen';
 
 /**
@@ -56,21 +56,29 @@ export class PlayMain implements OnInit {
   private readonly users = inject(JigsawUserService);
   private readonly router = inject(Router);
 
-  /** the menu that goes with the page that is open (its route carries it) */
-  private readonly pageMenu = toSignal(
+  /** the menu that goes with the page that is open and the help of that page (its route carries both) */
+  private readonly page = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
       tap(() => rememberPage(this.router.url)), // a section is opened again where the person was in it
-      map(() => menuOfRoute(this.router)),
+      map(() => this.openPage()),
     ),
-    { initialValue: menuOfRoute(this.router) },
+    { initialValue: this.openPage() },
   );
+
+  private openPage() {
+    return { menu: menuOfRoute(this.router), help: helpOfRoute(this.router) };
+  }
 
   /** main has found out who is logged on */
   private readonly known = signal(false);
 
   /** the menu of the helper now: none while main finds out, then the menu of the page that is open, for nobody or for the user who plays (it may be none: the helper is not shown) */
-  protected readonly menu = computed<readonly PlayMenuItem[] | null>(() => (this.known() ? this.pageMenu()(this.users.acting(), { levels: this.users.mayOpenLevels(), publish: this.users.mayPublish(), packages: AccountLimits.verified(this.users.acting()) }) : null));
+  protected readonly menu = computed<readonly PlayMenuItem[] | null>(() => {
+    if (!this.known()) return null;
+    const items = this.page().menu(this.users.acting(), { levels: this.users.mayOpenLevels(), publish: this.users.mayPublish(), packages: AccountLimits.verified(this.users.acting()) });
+    return items && withHelp(items, this.page().help);
+  });
 
   async ngOnInit(): Promise<void> {
     await this.auth.ready; // the earlier login is restored first (an account that is locked needs it)

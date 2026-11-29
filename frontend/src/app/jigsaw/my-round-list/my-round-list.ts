@@ -50,6 +50,8 @@ export class MyRoundList {
       this.games.set(null);
       this.gamesFailed.set(false);
       if (me) void this.loadGames(me.id);
+      // nobody (a visitor with no account, or one whose account is gone): there are none to look for
+      else void this.users.load().then((found) => (found || this.users.user() ? undefined : this.games.set([])));
     });
   }
 

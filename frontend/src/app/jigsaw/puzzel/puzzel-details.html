@@ -31,14 +31,14 @@
     }
 
     <!-- who sees the round, for its player: public (others see it among the rounds of the picture) or private (only the player); saved at once -->
-    @if (!round.viewOnly() && !round.guest() && round.play(); as play) {
+    @if (!round.viewOnly() && round.play(); as play) {
       <fieldset class="mb-3">
         <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the round' }}</legend>
         <div class="d-flex flex-wrap gap-2">
           <input id="side-round-public" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!play.private" [disabled]="round.privacyBusy()" (change)="round.setPrivate(false)">
-          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-public"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'Public' }}</label>
+          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-public"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'View public' }}</label>
           <input id="side-round-private" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!!play.private" [disabled]="round.privacyBusy()" (change)="round.setPrivate(true)">
-          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'Private' }}</label>
+          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'View private' }}</label>
         </div>
       </fieldset>
     }

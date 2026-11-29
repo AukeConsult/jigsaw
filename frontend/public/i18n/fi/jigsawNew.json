@@ -1,4 +1,12 @@
 {
+  "haveAccount": "Onko sinulla jo tili?",
+  "haveAccountHelp": "Jos sinulla on sellainen ennestään, vaikka toiselta laitteelta, käytä sitä, niin kuvasi ja kierroksesi pysyvät yhdessä.",
+  "haveAccountNo": "Jatkan ilman tiliä",
+  "haveAccountYes": "Kyllä, on",
+  "signInFirst": "Tilisi on lukittu: kirjaudu sisään ennen kuin tallennat kuvan sille.",
+  "signIn": "Kirjaudu",
+  "terms": "Käyttöehdot",
+  "visitorNote": "Kuva tallennetaan meille, jotta voit pelata sitä. Kunnes annat nimesi, se on vain tälle selaimelle: se poistetaan 30 päivän käyttämättömyyden jälkeen ja katoaa, jos tyhjennät selaintiedot.",
   "newTitle": "Uusi palapeli",
   "newPictureTitle": "Uusi kuva",
   "name": "Nimi",
@@ -33,8 +41,8 @@
     "large": "Suuri 4:3 (1200 × 900)"
   },
   "visibility": "Kuka näkee",
-  "visibilityEveryone": "Julkinen",
-  "visibilityOwner": "Yksityinen",
+  "visibilityEveryone": "Näytä julkisena",
+  "visibilityOwner": "Näytä yksityisenä",
   "timed": "Ajastettu",
   "timedHelp": "Kello mittaa, kuinka kauan kukin kierros kestää.",
   "description": "Kuvaus",

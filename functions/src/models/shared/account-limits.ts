@@ -37,6 +37,11 @@ export class AccountLimits {
     return !!account && (account.protected === true || (Array.isArray(account.firebaseUids) && account.firebaseUids.length > 0));
   }
 
+  /** Whether "public" and "in a package" can apply to what an account has (the filters of My pictures): not for one with no verified login; an admin who is in it has them. */
+  static publicApplies(account: Verifiable | null | undefined, admin = false): boolean {
+    return admin || AccountLimits.verified(account);
+  }
+
   /** The reason this account may not add a package, or ''. */
   static packageError(account: Verifiable | null | undefined): string {
     return AccountLimits.verified(account) ? '' : 'Only a locked account can add packages: lock the account with user name and password first.';

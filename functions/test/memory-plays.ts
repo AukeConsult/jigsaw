@@ -62,7 +62,7 @@ export function memoryUsers(...names: string[]): UserStore {
   let n = 0;
   return {
     async list() {
-      return [...users.values()].sort((a, b) => a.name.localeCompare(b.name));
+      return [...users.values()].filter((u) => !u.anonymous).sort((a, b) => a.name.localeCompare(b.name));
     },
     async get(id) {
       return users.get(id) ?? null;
@@ -75,6 +75,17 @@ export function memoryUsers(...names: string[]): UserStore {
       const made = { id: `uid${++n}`, ...user };
       users.set(made.id, made);
       return made;
+    },
+    async byIds(ids) {
+      return [...users.values()].filter((u) => ids.includes(u.id));
+    },
+    async createAnonymous({ language, createdAt }) {
+      const made = { id: `anon${++n}`, username: "", name: "", language, createdAt, lastUsedAt: createdAt, anonymous: true };
+      users.set(made.id, made);
+      return made;
+    },
+    async anonymousUnusedSince(before, max) {
+      return [...users.values()].filter((u) => u.anonymous && (u.lastUsedAt ?? 0) < before).slice(0, max);
     },
     async linkedTo(uid) {
       return [...users.values()].filter((u) => u.firebaseUids?.includes(uid)).sort((a, b) => a.name.localeCompare(b.name));
@@ -98,6 +109,7 @@ export function memoryUsers(...names: string[]): UserStore {
       if (change.username !== undefined && [...users.values()].some((u) => u.id !== id && u.username === change.username)) return "taken";
       const { pictureAt: _picture, ...plain } = change; // the picture has a rule of its own, below
       users.set(id, { ...user, ...Object.fromEntries(Object.entries(plain).filter(([, value]) => value !== undefined)) });
+      if (user.anonymous && (change.name || change.username)) delete users.get(id)!.anonymous; // it has a name: an account without one no more
       if (change.level === "user") {
         const { level: _was, ...bare } = users.get(id)!; // `user` is what none says, as in the database
         users.set(id, bare);

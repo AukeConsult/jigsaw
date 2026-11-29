@@ -31,21 +31,25 @@
           </label>
           }
         </div>
-        <!-- a short filter: all, public, private or hidden -->
+        <!-- a short filter: all, public, private or hidden (public and "in a package" only where they can apply) -->
         <div class="toolbar mb-2">
           <div class="segmented flex-wrap" role="group" [attr.aria-label]="t('jigsawUser.filterVisibility') || 'Show'">
-            <input id="vis-all" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="visibilityFilter() === 'all'" (change)="chooseVisibility('all')">
+            <input id="vis-all" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'all'" (change)="chooseVisibility('all')">
             <label class="btn" for="vis-all">{{ t('jigsawUser.filterAll') || 'All' }} ({{ visibilityCounts().all }})</label>
-            <input id="vis-public" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="visibilityFilter() === 'everyone'" (change)="chooseVisibility('everyone')">
-            <label class="btn" for="vis-public"><i class="bi bi-globe2" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'Public' }} ({{ visibilityCounts().everyone }})</label>
-            <input id="vis-private" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="visibilityFilter() === 'owner'" (change)="chooseVisibility('owner')">
-            <label class="btn" for="vis-private"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'Private' }} ({{ visibilityCounts().owner }})</label>
-            <input id="vis-hidden" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="visibilityFilter() === 'hidden'" (change)="chooseVisibility('hidden')">
+            @if (publicApplies()) {
+              <input id="vis-public" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'everyone'" (change)="chooseVisibility('everyone')">
+              <label class="btn" for="vis-public"><i class="bi bi-globe2" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'View public' }} ({{ visibilityCounts().everyone }})</label>
+            }
+            <input id="vis-private" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'owner'" (change)="chooseVisibility('owner')">
+            <label class="btn" for="vis-private"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'View private' }} ({{ visibilityCounts().owner }})</label>
+            <input id="vis-hidden" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'hidden'" (change)="chooseVisibility('hidden')">
             <label class="btn" for="vis-hidden"><i class="bi bi-eye-slash" aria-hidden="true"></i>{{ t('jigsawUser.visibilityHidden') || 'Hidden' }} ({{ visibilityCounts().hidden }})</label>
-            <input id="vis-recommended" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="visibilityFilter() === 'recommended'" (change)="chooseVisibility('recommended')">
+            <input id="vis-recommended" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'recommended'" (change)="chooseVisibility('recommended')">
             <label class="btn" for="vis-recommended"><i class="bi bi-star" aria-hidden="true"></i>{{ t('jigsawUser.recommended') || 'Recommended' }} ({{ visibilityCounts().recommended }})</label>
-            <input id="vis-package" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="visibilityFilter() === 'package'" (change)="chooseVisibility('package')">
-            <label class="btn" for="vis-package"><i class="bi bi-box-seam" aria-hidden="true"></i>{{ t('jigsawUser.inPackage') || 'In a package' }} ({{ visibilityCounts().package }})</label>
+            @if (publicApplies()) {
+              <input id="vis-package" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'package'" (change)="chooseVisibility('package')">
+              <label class="btn" for="vis-package"><i class="bi bi-box-seam" aria-hidden="true"></i>{{ t('jigsawUser.inPackage') || 'In a package' }} ({{ visibilityCounts().package }})</label>
+            }
           </div>
           <!-- rows or cards, and for cards only the picture or also what is told about it (both kept on the device) -->
           <app-view-switch class="ms-auto" [(view)]="view" [(cardInfo)]="cardInfo" />
@@ -116,7 +120,7 @@
                     </div>
                   </div>
                   <!-- who sees it, chosen here (it is saved at once) -->
-                  <div class="round-visibility tiny who-choice d-flex flex-nowrap column-gap-2 column-gap-md-4" role="radiogroup" [attr.aria-label]="t('jigsawUser.filterVisibility') || 'Who sees it'">
+                  <div class="round-visibility tiny who-choice d-flex flex-wrap column-gap-2 column-gap-md-4" role="radiogroup" [attr.aria-label]="t('jigsawUser.filterVisibility') || 'Who sees it'">
                     <ng-container *ngTemplateOutlet="who; context: { $implicit: item }" />
                   </div>
                   <div class="round-actions" [class.confirming]="confirmingJigsawId() === item.id">

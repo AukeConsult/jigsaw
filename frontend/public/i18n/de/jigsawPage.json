@@ -14,7 +14,7 @@
   "timePlayed": "Spielzeit",
   "timed": "Mit Zeitmessung",
   "piecesShort": "{{ count }} Teile",
-  "privateForPlayers": "Privat: nur der Besitzer und die Spieler sehen es",
+  "privateForPlayers": "Privat zeigen: nur der Besitzer und die Spieler sehen es",
   "hiddenNote": "Versteckt: nur in deiner Liste der Puzzle",
   "resetRounds": "Alle Runden löschen, um sie zu ändern",
   "resetAsk": "Alle Runden dieses Puzzles für immer löschen, auch die anderer Spieler? Dann können Bild, Größe und Schwierigkeit geändert werden.",
@@ -29,5 +29,5 @@
   "snapTitle": "Einrast-Abstand",
   "snapHelp": "Wie nah ein Teil an seinem Platz sein muss, bevor es einrastet. Leicht: schon von weitem. Schwer: erst ganz nah dran.",
   "roundWho": "Wer sieht die Runde",
-  "roundWhoHelp": "Öffentlich: die Runde steht in der Liste der Runden des Bildes. Privat: nur du siehst sie."
+  "roundWhoHelp": "Öffentlich zeigen: die Runde steht in der Liste der Runden des Bildes. Privat zeigen: nur du siehst sie."
 }

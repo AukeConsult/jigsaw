@@ -3,7 +3,7 @@
 <div class="card h-100" [class.feed-package]="!!pack()" [class.feed-private]="private()" [class.feed-pressable]="pressable()" [attr.role]="pressable() ? 'link' : null" [attr.tabindex]="pressable() ? 0 : null" (click)="pressable() && press()" (keydown.enter)="pressable() && press()">
   @if (private()) {
     <!-- a private tile is shown to its owner only, to check how it looks: a clear banner, so it is not forgotten and left private -->
-    <div class="card-header text-bg-warning text-center fw-semibold py-1" role="status"><i class="bi bi-lock-fill" aria-hidden="true"></i> {{ t('play.feed.privateBanner') || 'Private: only you see this. Make it public when it is ready.' }}</div>
+    <div class="card-header text-bg-warning text-center fw-semibold py-1" role="status"><i class="bi bi-lock-fill" aria-hidden="true"></i> {{ t('play.feed.privateBanner') || 'View private: only you see this. Make it public when it is ready.' }}</div>
   }
   <!-- (information has less room round it, so its icon and title sit up in the corner) -->
   <div class="card-body d-flex flex-column gap-1" [class.p-2]="info()">

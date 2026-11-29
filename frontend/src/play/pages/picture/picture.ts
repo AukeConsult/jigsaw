@@ -48,9 +48,6 @@ export class PlayPicture {
   /** the picture as it is saved, for sending it (read when the page opens) */
   protected readonly picture = signal<JigsawSpec | null>(null);
 
-  /** the page of a new picture sent the person here as it was saved (kept with the entry of the history) */
-  protected readonly cameSaved = (history.state?.saved as { ai: boolean } | undefined) ?? null;
-
   constructor() {
     this.read();
   }

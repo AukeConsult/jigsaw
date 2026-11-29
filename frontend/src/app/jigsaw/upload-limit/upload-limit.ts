@@ -17,6 +17,14 @@ import { JigsawUserService } from '../jigsaw-user.service';
   host: { class: 'd-block' },
   template: `
     <ng-container *transloco="let t">
+      @if (visitor()) {
+        <!-- before the first picture of somebody who has not given a name: what happens to it -->
+        <div class="alert alert-info py-2 small text-center" role="status">
+          {{ t('jigsawNew.visitorNote') || 'Your picture is stored with us so you can play it. Until you give your name it is only for this browser: it is removed after 30 days without use, and lost if you clear your browser data.' }}
+          <!-- (in a tab of its own: leaving this page would lose the picture that is chosen) -->
+          <a class="alert-link ms-1" routerLink="/play/info/terms" target="_blank">{{ t('jigsawNew.terms') || 'Terms of use' }}</a>
+        </div>
+      }
       @if (shown()) {
         <div class="alert py-2 small text-center" [class.alert-warning]="full()" [class.alert-info]="!full()" role="status">
           @if (privateOnly()) {
@@ -40,6 +48,8 @@ import { JigsawUserService } from '../jigsaw-user.service';
 })
 export class UploadLimit {
   private readonly users = inject(JigsawUserService);
+  /** somebody who has not given a name is about to add, or has added, a picture */
+  protected readonly visitor = computed(() => this.adding() && (this.users.anonymous() || (!this.users.user() && this.users.mayBecomeAnonymous())));
   private readonly jigsaws = inject(JigsawService);
   /** a new picture is being made (a change of one that is there adds none) */
   readonly adding = input(true);

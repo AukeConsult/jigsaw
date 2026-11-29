@@ -1,7 +1,7 @@
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import express from "express";
 import { BROWSER_KEEP_SECONDS, ImageStore, documentExists, pictureType } from "./jigsaw-image";
-import { JIGSAW_USERS, JigsawUserSpec, JigsawUsers, UserLevel, UserLevels, UserSettings } from "../models";
+import { Anonymous, JIGSAW_USERS, JigsawUserSpec, JigsawUsers, UserLevel, UserLevels, UserSettings } from "../models";
 import { Levels, adminsAmong } from "./user-levels";
 import { apiRouter, askerOf, bad } from "../common/http";
 
@@ -42,12 +42,18 @@ export interface UserStore {
   changeLogons(id: string, change: (now: string[]) => string[] | { error: string }): Promise<string[] | { error: string } | null>;
   /** Deletes the user for good, with what is kept under it (its link codes, its AI use); false when there is no such user. */
   remove(id: string): Promise<boolean>;
+  /** Makes the account of a visitor who has not given a name (`anonymous.ts`): an account like any other, with an empty name and alias. */
+  createAnonymous(user: { language: string; createdAt: number }): Promise<JigsawUserSpec>;
+  /** some anonymous accounts that have not been used since this time */
+  anonymousUnusedSince(before: number, max: number): Promise<JigsawUserSpec[]>;
 }
 
 /** What is attached to a user, so the page can be told whether it may be deleted: the jigsaws it owns and the rounds it has played; `clearFresh` takes away its rounds nobody moved a piece in. */
 export interface UserUse {
   count(userId: string): Promise<{ jigsaws: number; rounds: number }>;
   clearFresh(userId: string): Promise<void>;
+  /** an account without a name got one: what carries its name is changed */
+  named?(userId: string, name: string): Promise<void>;
 }
 
 /** What can be changed of a user: the settings the person chooses, and what only the server sets. */
@@ -79,7 +85,8 @@ export function firestoreUserStore(): UserStore {
   };
   return {
     async list() {
-      const snap = await users().limit(LIST_LIMIT).get();
+      // the accounts that have a name: one without is nobody to choose, and many of them must not push the others out of the list
+      const snap = await users().where("name", "!=", "").limit(LIST_LIMIT).get(); // one field: no index needed
       return snap.docs.map((d) => read(d.id, d.data())).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
     },
     async ids() {
@@ -96,6 +103,16 @@ export function firestoreUserStore(): UserStore {
     async get(id) {
       const doc = await users().doc(id).get();
       return doc.exists ? read(id, doc.data()) : null;
+    },
+    async createAnonymous({ language, createdAt }) {
+      const ref = users().doc(); // the UID: made by the database, as for every account
+      // `anonymousUsedAt` is on an account without a name only, so the ones not used are found by one field
+      const made = { username: "", name: "", language, createdAt, lastUsedAt: createdAt };
+      await ref.create({ ...made, anonymousUsedAt: createdAt });
+      return read(ref.id, made);
+    },
+    async anonymousUnusedSince(before, max) {
+      return (await users().where("anonymousUsedAt", "<", before).limit(max).get()).docs.map((d) => read(d.id, d.data())); // one field: no index needed
     },
     findByUsername,
     async linkedTo(uid) {
@@ -148,6 +165,8 @@ export function firestoreUserStore(): UserStore {
           ...plain,
           ...(change.level !== undefined ? { level: change.level === "user" ? FieldValue.delete() : change.level } : {}),
           ...(change.pictureAt !== undefined ? { pictureAt: change.pictureAt ?? FieldValue.delete() } : {}),
+          // an account without a name that is used is not removed yet; one that gets a name is not looked for any more
+          ...(current.anonymous && (change.name || change.username) ? { anonymousUsedAt: FieldValue.delete() } : current.anonymous && change.lastUsedAt !== undefined ? { anonymousUsedAt: change.lastUsedAt } : {}),
         };
         if (Object.keys(data).length) tx.update(ref, data);
         const next: Partial<JigsawUserSpec> = { ...(doc.data() as object), ...plain, ...(change.level !== undefined ? { level: change.level } : {}) };
@@ -219,6 +238,8 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const read = JigsawUsers.change(req.body);
     if ("error" in read) return bad(res, read.error);
     const { picture, ...rest } = read.change;
+    // an account without a name that gets one: its pictures and rounds say it from now on
+    const naming = rest.name !== undefined && Anonymous.is(await store.get(req.params.id));
     let pictureAt: number | null | undefined;
     if (picture !== undefined) {
       if (!(await store.get(req.params.id))) return bad(res, "No such account.", 404);
@@ -233,6 +254,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const user = await store.update(req.params.id, { ...rest, ...(pictureAt !== undefined ? { pictureAt } : {}) });
     if (user === "taken") return bad(res, "That alias is taken: choose another.", 409);
     if (!user) return bad(res, "No such account.", 404);
+    if (naming) await use?.named?.(user.id, user.name);
     res.json(JigsawUsers.publicOf(user)); // the e-mail address is private: it is not given back
   });
 

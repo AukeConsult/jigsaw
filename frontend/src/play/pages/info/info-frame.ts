@@ -1,0 +1,28 @@
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { GuideDocument } from '../../../app/guide/guide-document';
+import { version } from '../../../environments/version';
+
+/**
+ * **The master page of the info, `/play/info`**: the page that is open (welcome, help, about, terms or install, `PlayInfo`) and under it, on every one of them, **the fine print**: the company, the organisation number, the copyright and
+ * the trademarks (`jigsaw-company.md`, in each language). It is written there once, small and grey, and in none of the documents. **The very last line is the version of the app.** The footer is never higher than the bottom of what is seen (`play-info-frame` in `styles.scss`).
+ */
+@Component({
+  selector: 'play-info-frame',
+  imports: [RouterOutlet, GuideDocument, TranslocoDirective],
+  providers: [provideTranslocoScope('guide')],
+  template: `
+    <router-outlet />
+    <footer class="container-fluid page-margin page-max guide-full mt-auto">
+      <div class="fine-print border-top pt-3 mt-5 mb-3">
+        <app-guide-document name="jigsaw-company.md" [quiet]="true" />
+        <!-- which build this is: one more for every build, so an app (Windows, Android, a browser) can be told from another -->
+        <p class="mb-0" *transloco="let t">{{ t('guide.version') || 'Version' }} {{ version.name }}@if (version.dev) { · {{ t('guide.devBuild') || 'development build' }}}</p>
+      </div>
+    </footer>
+  `,
+})
+export class PlayInfoFrame {
+  protected readonly version = version;
+}

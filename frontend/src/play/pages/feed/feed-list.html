@@ -52,7 +52,7 @@
                 <span class="badge text-bg-warning"><i class="bi bi-tag-fill" aria-hidden="true"></i> {{ row.item.labelFor(language()) }}</span>
               }
               @if (row.data.visibility === 'owner') {
-                <span class="badge text-bg-warning"><i class="bi bi-lock" aria-hidden="true"></i> {{ t('jigsawNew.visibilityOwner') || 'Private' }}</span>
+                <span class="badge text-bg-warning"><i class="bi bi-lock" aria-hidden="true"></i> {{ t('jigsawNew.visibilityOwner') || 'View private' }}</span>
               } @else if (row.data.visibility === 'hidden') {
                 <span class="badge text-bg-secondary"><i class="bi bi-eye-slash" aria-hidden="true"></i> {{ t('jigsawNew.visibilityHidden') || 'Hidden' }}</span>
               }

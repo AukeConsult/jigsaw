@@ -14,7 +14,7 @@
   "timePlayed": "Peliaika",
   "timed": "Ajastettu",
   "piecesShort": "{{ count }} palaa",
-  "privateForPlayers": "Yksityinen: vain omistaja ja pelaajat näkevät sen",
+  "privateForPlayers": "Näytä yksityisenä: vain omistaja ja pelaajat näkevät sen",
   "hiddenNote": "Piilotettu: vain omien palapelien listalla",
   "resetRounds": "Poista kaikki kierrokset muuttaaksesi niitä",
   "resetAsk": "Poistetaanko tämän palapelin kaikki kierrokset pysyvästi, myös muiden pelaajien? Sitten kuvaa, kokoa ja vaikeustasoa voi muuttaa.",
@@ -29,5 +29,5 @@
   "snapTitle": "Napsahdusetäisyys",
   "snapHelp": "Kuinka lähellä paikkaansa palan täytyy olla, ennen kuin se napsahtaa paikalleen. Helppo: kaukaa. Vaikea: vasta aivan vieressä.",
   "roundWho": "Kuka näkee kierroksen",
-  "roundWhoHelp": "Julkinen: kierros on kuvan kierroslistalla. Yksityinen: vain sinä näet sen."
+  "roundWhoHelp": "Näytä julkisena: kierros on kuvan kierroslistalla. Näytä yksityisenä: vain sinä näet sen."
 }

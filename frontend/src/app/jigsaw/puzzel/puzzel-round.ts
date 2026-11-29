@@ -1,7 +1,6 @@
 import { PlayLookSetup } from '../../models/shared/play-look';
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { tr, translationsLoaded } from '../../core/i18n';
-import { Guests } from '../../models/shared/guest';
 import { JigsawKinds } from '../../models/shared/jigsaw-kind';
 import { JigsawPieces, pieceGrid } from '../../models/shared/jigsaw';
 import { JigsawSettings, JigsawSpec } from '../../models/shared/jigsaw-settings';
@@ -47,8 +46,6 @@ export class PuzzelRound {
     const me = this.users.user()?.id ?? this.users.player();
     return !!play && play.userId !== me;
   });
-  /** the round is a guest's: it is private, and there is no choice of who sees it */
-  readonly guest = computed(() => Guests.isId(this.play()?.userId));
   /** the pieces (and anything else that is placed) on the board, as this round has them */
   readonly placed = signal<PlacedObject[]>([]);
   /** the address of the picture (null: none) */
@@ -154,7 +151,7 @@ export class PuzzelRound {
         return 'missing';
       }
       const me = this.users.player();
-      if (!me) return 'logon';
+      if (!me) return this.users.mayBecomeAnonymous() ? 'choose' : 'logon'; // a new visitor starts from the page before the puzzle
       const rounds = await this.plays.list(jigsawId, me); // the newest first
       let round = rounds.find((r) => r.status !== 'solved') ?? rounds[0] ?? null;
       if (!round) {
@@ -163,8 +160,8 @@ export class PuzzelRound {
           round = await this.plays.start(jigsawId, me);
         } catch (err) {
           const status = (err as { status?: number }).status;
-          // a picture of a package the account has not got, or a guest with as many rounds going as it can have: the page before the puzzle says so
-          if (status === 403 || (status === 409 && Guests.isId(me))) return 'choose';
+          // a picture of a package the account has not got: the page before the puzzle says so
+          if (status === 403) return 'choose';
           throw err;
         }
       }
@@ -306,7 +303,7 @@ export class PuzzelRound {
   async startOwn(): Promise<PlaySpec | null> {
     this.pieceSync.leaving();
     try {
-      const me = this.users.user()?.id ?? (await this.users.playerForStart());
+      const me = this.users.user()?.id ?? (await this.users.ensure());
       if (!me) return null;
       return await this.plays.start(this.jigsawId, me);
     } catch {

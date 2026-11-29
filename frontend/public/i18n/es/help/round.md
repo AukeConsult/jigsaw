@@ -1,0 +1,9 @@
+# Antes del puzle
+
+Mira la imagen y prepara una partida.
+
+- Para una imagen: Elige el número de **Piezas** (de 24 a 1000), lo fácil que encaja una pieza (**Imán**: **Fácil**, **Media** o **Difícil**) y, si quieres, **Cronometrado**. Y también **Forma de las piezas**.
+- **Empezar la ronda** abre el puzle. Una partida en curso se puede continuar.
+- **Compartir** envía la imagen a otros.
+- Debajo están las partidas jugadas con la imagen.
+- **Continuar** sigue con la tuya; **Ver** muestra la partida de otro jugador, que no puedes cambiar.

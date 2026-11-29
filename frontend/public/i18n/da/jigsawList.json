@@ -32,7 +32,7 @@
   "noneMatchTitle": "Ingen billeder passer",
   "noneMatchHelp": "Prøv andre valg.",
   "package": "Pakke",
-  "private": "Privat",
+  "private": "Vis privat",
   "access": "Offentlig, privat eller pakke",
-  "public": "Offentlig"
+  "public": "Vis offentligt"
 }

@@ -32,7 +32,7 @@
   "noneMatchTitle": "Yksikään kuva ei täsmää",
   "noneMatchHelp": "Kokeile muita valintoja.",
   "package": "Paketti",
-  "private": "Yksityinen",
+  "private": "Näytä yksityisenä",
   "access": "Julkinen, yksityinen tai paketti",
-  "public": "Julkinen"
+  "public": "Näytä julkisena"
 }

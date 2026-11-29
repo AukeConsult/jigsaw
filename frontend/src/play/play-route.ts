@@ -1,9 +1,25 @@
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
-import { PlayMenu, pageMenu } from './helper/menus';
+import { PlayMenu, PlayMenuItem, pageMenu } from './helper/menus';
+import { HelpPage } from './help-pages';
 
-/** The menu that goes with the page that is open: the one its route carries in its `data` (`menu`; the deepest route that is active), or the menu of a plain page when the route carries none. */
+/**
+ * The menu that goes with the page that is open: the one its route carries in its `data` (`menu`), or, where it has none of its own, that of the route it is under (the deepest that has one); the menu of a plain page when none
+ * has. (Angular hands the `data` of a route down to its children only when that route has no component, so the routes are walked here: the info pages are under a master page that has one.)
+ */
 export function menuOfRoute(router: Router): PlayMenu {
-  let route: ActivatedRouteSnapshot | null = router.routerState.snapshot.root;
-  while (route?.firstChild) route = route.firstChild;
-  return (route?.data['menu'] as PlayMenu | undefined) ?? pageMenu;
+  let menu = pageMenu;
+  for (let route: ActivatedRouteSnapshot | null = router.routerState.snapshot.root; route; route = route.firstChild) menu = (route.data['menu'] as PlayMenu | undefined) ?? menu;
+  return menu;
+}
+
+/** The help page of the page that is open: what its route says in `data.help` (the deepest that says one), or none. */
+export function helpOfRoute(router: Router): HelpPage | undefined {
+  let help: HelpPage | undefined;
+  for (let route: ActivatedRouteSnapshot | null = router.routerState.snapshot.root; route; route = route.firstChild) help = (route.data['help'] as HelpPage | undefined) ?? help;
+  return help;
+}
+
+/** The menu with its entry Help leading to the help of the page that is open. */
+export function withHelp(items: readonly PlayMenuItem[], page: HelpPage | undefined): readonly PlayMenuItem[] {
+  return page ? items.map((item) => (item.help ? { ...item, route: `${item.route}/${page}` } : item)) : items;
 }

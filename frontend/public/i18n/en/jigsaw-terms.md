@@ -1,6 +1,6 @@
 # Terms of use
 
-Karins jigsaw is provided by BlueBoot R&D AS (sevenfriends.io), Drammen, Norway, organisation number NO 929 934 512 MVA. "We" means this company.
+"We" means BlueBoot R&D AS, the company named at the bottom of this page.
 
 ## 1. Use at your own risk
 
@@ -28,7 +28,7 @@ We never sell your pictures ourselves, and we use them only to run the app. If y
 - besides the part you cut out, we keep the whole picture you added, so you can cut it again; only you and our administrators can see the whole picture, what the camera wrote into the file (such as where it was taken) is not kept, and it is removed when you delete the picture,
 - a picture you add may be sent to an AI service (OpenAI) to suggest a name and categories, and its name and description to translate them into the other languages of the app,
 - a picture you make public, share or put in a package can be seen and played by others,
-- when you play without an account, we keep your rounds under a random id that is stored on your device; they are removed after 90 days without use,
+- when you play or add pictures without giving a name, we make an account with no name for your browser; it is removed with its rounds and pictures after 30 days without use,
 - a link made with Share shows the picture where you post it, and that site keeps its own copy,
 - our administrators can view, change or remove pictures when needed to run the service or handle complaints.
 
@@ -60,4 +60,4 @@ If you believe a picture violates your rights, write to [karinauke2@gmail.com](m
 
 We may update these terms. The newest version is always in the app.
 
-*Last updated: 28 November 2026*
+*Last updated: 29 November 2026*

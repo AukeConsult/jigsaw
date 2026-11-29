@@ -1,4 +1,12 @@
 {
+  "haveAccount": "Har du redan ett konto?",
+  "haveAccountHelp": "Har du ett sedan tidigare, till exempel från en annan enhet, använd det så att dina bilder och rundor hålls samlade.",
+  "haveAccountNo": "Jag fortsätter utan konto",
+  "haveAccountYes": "Ja, jag har ett",
+  "signInFirst": "Ditt konto är låst: logga in innan du sparar bilden på det.",
+  "signIn": "Logga in",
+  "terms": "Användarvillkor",
+  "visitorNote": "Bilden sparas hos oss så att du kan spela den. Tills du anger ditt namn är den bara för den här webbläsaren: den tas bort efter 30 dagar utan användning och går förlorad om du rensar webbläsardata.",
   "newTitle": "Nytt pussel",
   "newPictureTitle": "Ny bild",
   "name": "Namn",
@@ -33,8 +41,8 @@
     "large": "Stor 4:3 (1200 × 900)"
   },
   "visibility": "Vem ser det",
-  "visibilityEveryone": "Offentlig",
-  "visibilityOwner": "Privat",
+  "visibilityEveryone": "Visa offentligt",
+  "visibilityOwner": "Visa privat",
   "timed": "Tidtagning",
   "timedHelp": "En klocka mäter hur lång tid varje omgång tar.",
   "description": "Beskrivning",

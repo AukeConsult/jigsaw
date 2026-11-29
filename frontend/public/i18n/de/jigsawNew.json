@@ -1,4 +1,12 @@
 {
+  "haveAccount": "Hast du schon ein Konto?",
+  "haveAccountHelp": "Wenn du schon eines hast, etwa von einem anderen Gerät, nimm es, damit deine Bilder und Runden zusammenbleiben.",
+  "haveAccountNo": "Ohne Konto weitermachen",
+  "haveAccountYes": "Ja, habe ich",
+  "signInFirst": "Dein Konto ist gesperrt: Melde dich an, bevor du das Bild darauf speicherst.",
+  "signIn": "Anmelden",
+  "terms": "Nutzungsbedingungen",
+  "visitorNote": "Dein Bild wird bei uns gespeichert, damit du es spielen kannst. Bis du deinen Namen angibst, ist es nur für diesen Browser: Es wird nach 30 Tagen ohne Nutzung entfernt und geht verloren, wenn du die Browserdaten löschst.",
   "newTitle": "Neues Puzzle",
   "newPictureTitle": "Neues Bild",
   "name": "Name",
@@ -33,8 +41,8 @@
     "large": "Groß 4:3 (1200 × 900)"
   },
   "visibility": "Wer es sieht",
-  "visibilityEveryone": "Öffentlich",
-  "visibilityOwner": "Privat",
+  "visibilityEveryone": "Öffentlich zeigen",
+  "visibilityOwner": "Privat zeigen",
   "timed": "Mit Zeitmessung",
   "timedHelp": "Eine Uhr misst, wie lange jede Runde dauert.",
   "description": "Beschreibung",
