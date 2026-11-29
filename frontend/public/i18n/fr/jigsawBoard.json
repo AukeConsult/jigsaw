@@ -10,6 +10,8 @@
   "clickToGet": "Appuie ici pour rassembler les pièces",
   "scrollLeft": "Faire défiler les pièces vers la gauche",
   "scrollRight": "Faire défiler les pièces vers la droite",
+  "scrollUp": "Faire défiler les pièces vers le haut",
+  "scrollDown": "Faire défiler les pièces vers le bas",
   "dragHint": "Glisse une pièce vers l'image",
   "addHere": "Posez les pièces ici",
   "halfway": "À mi-chemin !"

@@ -10,6 +10,8 @@
   "clickToGet": "Tryk her for at samle brikkerne",
   "scrollLeft": "Rul brikkerne til venstre",
   "scrollRight": "Rul brikkerne til højre",
+  "scrollUp": "Rul brikkerne op",
+  "scrollDown": "Rul brikkerne ned",
   "dragHint": "Træk en brik hen til billedet",
   "addHere": "Læg brikkerne her",
   "halfway": "Halvvejs!"

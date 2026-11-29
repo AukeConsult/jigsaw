@@ -2966,7 +2966,7 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 }
 
 // on a dark table the words on the board are light
-.board-root:is([data-table='felt'], [data-table='wood'], [data-table='summer'], [data-table='autumn'], [data-table='angry']) .store-hint {
+.board-root:is([data-table='felt'], [data-table='wood'], [data-table='summer'], [data-table='autumn'], [data-table='angry']) :is(.store-hint, .board-top .badge) {
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
@@ -3134,6 +3134,13 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   transform-origin: 0 0;
 }
 
+// what is put on top of the board (the running time): its middle where `left` says, and as big on the screen at every scale of the board
+.board-top {
+  top: 0;
+  transform: translateX(-50%) scale(calc(1 / var(--app-scale, 1)));
+  transform-origin: top center;
+}
+
 // rule 4 and 13: the working area of a round is over what is round it (the bars, the sticky bands), so the pieces always show on top; menus, popups, the panels over the board, the helper picture and the dialogs are over it
 .board-root {
   position: relative;
@@ -3190,17 +3197,15 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   touch-action: none;
 }
 
-// the buttons over the edges of the store strip that scroll it sideways: they keep their size on the screen when the board is scaled
+// the buttons over the edges of the store that scroll it (sideways below the picture, up and down beside it): they keep their size on the screen when the board is scaled
 .store-scroll {
   @extend %board-control;
-  top: 50%;
   width: calc(2.5rem / var(--app-scale, 1));
   height: calc(2.5rem / var(--app-scale, 1));
   padding: 0;
   font-size: calc(var(--app-fs-heading) / var(--app-scale, 1)); // the arrow keeps its size on the screen when the board is scaled
   line-height: 1;
   opacity: 0.85;
-  transform: translateY(-50%);
 }
 
 // (the store is lower than the picture area: its watermark is a heading's size)
@@ -3225,6 +3230,19 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   font-size: calc(var(--app-fs-small) / var(--app-scale, 1));
 }
 
+// each in the middle of its edge
+.store-scroll-left,
+.store-scroll-right {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.store-scroll-up,
+.store-scroll-down {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .store-scroll-left {
   left: calc(0.5rem / var(--app-scale, 1));
 }
@@ -3233,12 +3251,12 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   right: calc(0.5rem / var(--app-scale, 1));
 }
 
-/** the frame that is dragged to pick pieces */
-.marquee {
-  @extend %board-control;
-  pointer-events: none;
-  border: 1px solid var(--app-primary);
-  background: rgba(var(--app-primary-rgb), 0.1);
+.store-scroll-up {
+  top: calc(0.5rem / var(--app-scale, 1));
+}
+
+.store-scroll-down {
+  bottom: calc(0.5rem / var(--app-scale, 1));
 }
 
 // ---- the helper: the picture that floats over the page --------------------------------------------------------------------------------------------
@@ -3418,7 +3436,8 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   fill: var(--app-piece-blank);
 }
 
-// a piece that lies loose has depth: a shadow, and, alone, a little turn of its own; held it straightens, comes up and casts a bigger shadow; in its place it lies flat. Only how it looks: nothing of where it is or what it clicks to
+// a piece that lies loose has depth: a shadow, and, alone, a little turn of its own; held it straightens and comes up; in its place it lies flat. Only how it looks: nothing of where it is or what it clicks to.
+// The shadow is drawn (`.piece-shadow`), also under a held piece: **no `filter` on a piece**, since Safari on a phone cut off the tabs, which reach out of the square, of a piece with one.
 .piece-shadow {
   display: none;
   fill: var(--bs-black);
@@ -3428,7 +3447,7 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 .placed-object {
   app-puzzle-piece {
     display: block;
-    transition: transform 0.16s ease, filter 0.16s ease;
+    transition: transform 0.16s ease;
   }
 
   &.is-loose .piece-shadow {
@@ -3439,14 +3458,9 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
     transform: rotate(var(--app-tilt, 0deg));
   }
 
-  // (only a piece on its own: a filter on every piece of a big group would be heavy, and each growing by itself would pull the group apart)
+  // (only a piece on its own: each piece of a group growing by itself would pull the group apart)
   &.is-held.is-single.is-loose app-puzzle-piece {
     transform: scale(1.07);
-    filter: drop-shadow(0 calc(9px / var(--app-scale, 1)) calc(7px / var(--app-scale, 1)) rgba(0, 0, 0, 0.38));
-
-    .piece-shadow {
-      display: none;
-    }
   }
 }
 

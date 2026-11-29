@@ -28,7 +28,6 @@ const STORE_MIN_HEIGHT_PX = 100;
 /** The room the scroll bar of the store frame takes beside its pieces, in pixels. */
 const STORE_SCROLLBAR_PX = 5;
 /** A press on the empty store frame that moves less than this is a click (stored pixels). */
-const CLICK_MAX_PX = 6;
 /** The jigsaw pieces area is never drawn smaller than this share of the stored size (the picture is fitted to the screen down to here), and never bigger than the stored size. */
 const SCALE_MIN = 0.1;
 /** A jigsaw is drawn at most this many times bigger than its stored size. */
@@ -595,14 +594,17 @@ export class JigsawBoard {
     return Math.min(this.bandCount() - 1, Math.max(0, Math.floor(y / this.bandHeight())));
   }
 
-  /** below the picture: the store is scrolled away from its left end, so there is more to see to the left */
-  readonly canScrollLeft = computed(() => this.stacked() && this.storeScrollX() > 1);
-  /** below the picture: the store goes on past the right edge of the frame */
-  readonly canScrollRight = computed(() => this.stacked() && this.storeScrollX() + this.storeFrameWidth() < this.storeInnerSize().width - 1);
+  /** the store is scrolled away from where it begins (the left end below the picture, the top beside it), so there is more to see that way */
+  readonly canScrollBack = computed(() => (this.stacked() ? this.storeScrollX() : this.storeScroll()) > 1);
+  /** the store goes on past the far edge of the frame (the right one below the picture, the bottom beside it) */
+  readonly canScrollOn = computed(() =>
+    this.stacked() ? this.storeScrollX() + this.storeFrameWidth() < this.storeInnerSize().width - 1 : this.storeScroll() + this.storeViewHeight() < this.storeInnerSize().height - 1,
+  );
 
-  /** The store frame is scrolled a step (most of what it shows) to the left (-1) or to the right (1). */
+  /** The store frame is scrolled a step (most of what it shows) back (-1) or on (1): sideways below the picture, up or down beside it. */
   scrollStore(frame: HTMLElement, direction: -1 | 1): void {
-    frame.scrollBy({ left: direction * frame.clientWidth * 0.8, behavior: 'smooth' });
+    const step = direction * (this.stacked() ? frame.clientWidth : frame.clientHeight) * 0.8;
+    frame.scrollBy({ ...(this.stacked() ? { left: step } : { top: step }), behavior: 'smooth' });
   }
 
   onStoreScroll(event: Event): void {
@@ -666,14 +668,10 @@ export class JigsawBoard {
   /** the inside of the store frame (it moves up and down when the frame is scrolled) */
   private readonly storeInner = viewChild<ElementRef<HTMLElement>>('storeInner');
 
-  /** the ids of the picked objects: one (picked by a click), or several (picked by dragging a rectangle around them) */
-  readonly selection = signal<string[]>([]);
-  /** the rectangle that is being dragged to pick objects */
-  readonly marquee = signal<Box | null>(null);
-  /** that rectangle as it is drawn: on the board where it is, in the store frame as the inside of the frame has it (whatever its slices or bands) */
-  protected readonly marqueeShown = signal<{ inStore: boolean; box: Box } | null>(null);
-  /** where it started, as it is drawn */
-  private marqueeShownStart: Point = { x: 0, y: 0 };
+  /** the object that was picked last (pressed or taken): it is marked. Only ever one: what moves with it is its group. */
+  readonly picked = signal<string | null>(null);
+  /** where the empty store frame was pressed: a click there that has not moved collects the pieces */
+  private storePressed = { x: 0, y: 0 };
 
   /** the placed objects, as the classes that work on them */
   /** the room between the picture area and the store frame beside it (`JigsawSettings.storeGap`) */
@@ -762,13 +760,8 @@ export class JigsawBoard {
   /** the placed object that is being moved: the pointer's distance from its centre (or from the end that was grabbed), and the picture area it is in */
   private moving: { id: string; ids: string[]; dx: number; dy: number; screen?: { dx: number; dy: number }; free?: FreeDrag; matchedAtStart: ReadonlySet<string>; stuckAtStart: ReadonlySet<string>; fromScroller: boolean; from: { x: number; y: number }; dragged: boolean } | null = null;
 
-  /** the finger (or mouse, or pen) that holds a piece or draws the rectangle: the board listens to no other until it is let go, so a second touch of the screen does nothing */
+  /** the finger (or mouse, or pen) that holds a piece: the board listens to no other until it is let go, so a second touch of the screen does nothing */
   private hand: { id: number; type: string } | null = null;
-
-  /** where a rectangle drag on the empty picture area started */
-  private marqueeStart: { x: number; y: number } | null = null;
-  /** whether that drag started on the empty store frame: a click there (no drag) collects the pieces */
-  private marqueeInStore = false;
 
   constructor() {
     // the overall check of where the pieces are: a moment after what decides the places that can be seen (the window, the store, the free space) or where the pieces are has stopped changing
@@ -843,13 +836,6 @@ export class JigsawBoard {
       element.height = height;
       if (this.gridVisible()) this.drawGrid(element, this.gridSize(), this.gridInset(), this.numberPoints());
     });
-    // what is picked has to be on the picture area: another jigsaw was opened, or an object was taken away
-    effect(() => {
-      const there = new Set(this.placed().map((p) => p.id));
-      const picked = untracked(() => this.selection());
-      const kept = picked.filter((id) => there.has(id));
-      if (kept.length !== picked.length) this.selection.set(kept);
-    });
   }
 
   /** Measures what is left of the visible screen below the top of the pieces area (when it fills the screen); the area is at least 200 px high. */
@@ -910,16 +896,11 @@ export class JigsawBoard {
   startMove(event: PointerEvent, item: PlacedObject): void {
     if (this.viewOnly() || this.busy(event)) return;
     const { x, y } = this.areaPoint(event);
-    // grabbing one of several picked objects moves them all; grabbing another object picks only that one
-    const picked = this.selection();
-    const inSelection = picked.length > 1 && picked.includes(item.id);
-    if (!inSelection) this.selection.set([item.id]);
+    this.picked.set(item.id);
     // the pieces that stick together move together: a piece takes the group it is stuck to with it, always: a bond is never broken (Shift does not take a piece alone any more)
     // a piece on its own place is fixed, and so is the whole group it sticks to: they are picked, but never moved (see `Puzzle.isFixed`)
-    const free = item.piece ? this.puzzle().movable(inSelection ? [...picked] : [item.id]) : inSelection ? [...picked] : [item.id];
-    if (!free.includes(item.id)) return;
-    const wanted = free;
-    const ids = item.piece ? this.puzzle().stuckGroup(wanted) : wanted;
+    if (!this.puzzle().movable([item.id]).length) return;
+    const ids = this.puzzle().stuckGroup([item.id]);
     if (item.piece) {
       // a piece that is picked up goes in front of the others and stays there when it is dropped (a group keeps its order)
       let puzzle = this.puzzle();
@@ -945,12 +926,12 @@ export class JigsawBoard {
 
   /**
    * Where the pointer is, as a place: **over the store frame a place in the store** (as the frame shows it: it can be scrolled, and is cut into slices or bands), anywhere else **a place on the board, where the
-   * pointer is seen** (from the top left of the picture area), not outside the working area. `space` keeps to one of the two (a rectangle that picks is drawn in the one it was begun in).
+   * pointer is seen** (from the top left of the picture area), not outside the working area.
    */
-  private areaPoint(event: { clientX: number; clientY: number }, piece = false, space?: 'board' | 'store'): Point {
+  private areaPoint(event: { clientX: number; clientY: number }, piece = false): Point {
     const store = this.store();
     const inner = this.storeInner()?.nativeElement;
-    if (store && inner && space !== 'board') {
+    if (store && inner) {
       const frame = (inner.parentElement as HTMLElement).getBoundingClientRect();
       // (rule 3, the one place it is decided; `scripts/board-scroller-membership.js` compares it with what the screen shows)
       // a piece (its middle) is in the store below the top edge of the frame by half a piece: a piece in the store is whole inside it, so higher up it is a free piece, and it follows the pointer all the way
@@ -962,15 +943,11 @@ export class JigsawBoard {
       const left = frame.left + (piece ? halfShown : 0);
       // beside the picture the frame has a scroll bar and a border at its right edge, and the board a little more: a pointer there is still at the right end of the store, not back at the picture
       // (a piece: not nearer than half a piece to the right end of what the frame shows, the scroll bar not counted: there it is a free piece lying over the bar)
-      let clientX = !piece && !this.stacked() && event.clientX > frame.right ? frame.right : event.clientX;
-      let clientY = event.clientY;
+      const clientX = !piece && !this.stacked() && event.clientX > frame.right ? frame.right : event.clientX;
+      const clientY = event.clientY;
       const right = piece && !this.stacked() ? frame.left + (this.sliceWidth() - this.gridSize() / 2) * this.scale() : frame.right - (piece ? halfShown : 0);
       // below the picture the scroll bar is under the strip: a piece is in the strip only when the whole of it is above the bar
       const bottom = frame.bottom - (piece && this.stacked() ? STORE_SCROLLBAR_PX * this.scale() + halfShown : 0);
-      if (space === 'store') {
-        clientX = Math.min(Math.max(clientX, left), right);
-        clientY = Math.min(Math.max(clientY, top), bottom);
-      }
       if (clientX >= left && clientX <= right && clientY >= top && clientY <= bottom) {
         const rect = inner.getBoundingClientRect(); // moves with the scrolling of the frame
         const across = (clientX - rect.left) / this.scale();
@@ -1037,7 +1014,6 @@ export class JigsawBoard {
   private pointerMoved(event: PointerEvent): void {
     if (this.hand?.id !== event.pointerId) return;
     this.moveMove(event);
-    this.moveMarquee(event);
   }
 
   /** A pointer was lifted (or taken by the device): only the one that holds lets go. */
@@ -1048,7 +1024,6 @@ export class JigsawBoard {
   private letGo(): void {
     this.hand = null;
     this.endMove();
-    this.endMarquee();
   }
 
   /** What is grabbed follows the pointer: a piece is drawn where the pointer is (nothing else is touched), any other object is moved by the puzzle (see `Puzzle`). */
@@ -1231,49 +1206,22 @@ export class JigsawBoard {
     );
   }
 
-  /** picks only this object */
+  /** picks this object */
   select(id: string): void {
     if (this.viewOnly()) return; // another player's round is only looked at: nothing is picked
-    this.selection.set([id]);
+    this.picked.set(id);
   }
 
-  /** Dragging on the empty picture area or the empty store frame picks the objects the rectangle touches (the objects stop their own pointer events, so this is only what is empty). */
-  startMarquee(event: PointerEvent): void {
-    if (this.viewOnly() || this.busy(event)) return;
-    this.marqueeInStore = !!this.store() && event.currentTarget === this.storeInner()?.nativeElement;
-    const { x, y } = this.areaPoint(event, false, this.marqueeInStore ? 'store' : 'board'); // on the board, or in the store frame (which can be scrolled)
-    this.marqueeStart = { x, y };
-    this.marqueeShownStart = this.marqueeInStore ? this.insideStore(event) : { x, y };
-    this.selection.set([]);
-    this.hand = { id: event.pointerId, type: event.pointerType };
-    this.capture(this.root().nativeElement, event);
+  /** A press on the empty store frame: nothing is picked any more, and where it was pressed is kept (see `clickStore`). */
+  pressStore(event: PointerEvent): void {
+    this.picked.set(null);
+    this.storePressed = { x: event.clientX, y: event.clientY };
   }
 
-  private moveMarquee(event: PointerEvent): void {
-    const start = this.marqueeStart;
-    if (!start) return;
-    const { x, y } = this.areaPoint(event, false, this.marqueeInStore ? 'store' : 'board');
-    const between = (a: Point, b: Point): Box => ({ left: Math.min(a.x, b.x), top: Math.min(a.y, b.y), width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) });
-    const box = between(start, { x, y });
-    this.marquee.set(box);
-    this.marqueeShown.set({ inStore: this.marqueeInStore, box: this.marqueeInStore ? between(this.marqueeShownStart, this.insideStore(event)) : box });
-    this.selection.set(this.puzzle().itemsIn(box).filter((id) => !this.hiddenIds().has(id))); // what is hidden is not picked
-  }
-
-  private endMarquee(): void {
-    const box = this.marquee();
-    const clicked = !!this.marqueeStart && this.marqueeInStore && (!box || (box.width < CLICK_MAX_PX && box.height < CLICK_MAX_PX)); // pressed and let go on the empty store frame
-    this.marqueeStart = null;
-    this.marqueeInStore = false;
-    this.marquee.set(null);
-    this.marqueeShown.set(null);
-    if (clicked) this.collectPieces(); // a click on the empty store frame collects the pieces 
-  }
-
-  /** where the pointer is on the inside of the store frame as it is drawn, in stored pixels */
-  private insideStore(event: { clientX: number; clientY: number }): Point {
-    const rect = this.storeInner()!.nativeElement.getBoundingClientRect();
-    return { x: (event.clientX - rect.left) / this.scale(), y: (event.clientY - rect.top) / this.scale() };
+  /** A click on the empty store frame collects the pieces: not when the pointer was dragged over it, and not while a piece is held. */
+  clickStore(event: MouseEvent): void {
+    if (this.moving || Math.hypot(event.clientX - this.storePressed.x, event.clientY - this.storePressed.y) > TAP_SLACK_PX) return;
+    this.collectPieces();
   }
 
   /** keeps the result of a move when the puzzle changed (the puzzle gives back itself when nothing changed) */

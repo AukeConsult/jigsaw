@@ -10,6 +10,8 @@
   "clickToGet": "Tryck här för att samla bitarna",
   "scrollLeft": "Rulla bitarna åt vänster",
   "scrollRight": "Rulla bitarna åt höger",
+  "scrollUp": "Rulla bitarna uppåt",
+  "scrollDown": "Rulla bitarna nedåt",
   "dragHint": "Dra en bit till bilden",
   "addHere": "Lägg bitarna här",
   "halfway": "Halvvägs!"

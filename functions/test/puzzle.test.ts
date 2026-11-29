@@ -32,15 +32,6 @@ describe("moving a figure", () => {
   });
 });
 
-describe("a group of objects", () => {
-  const two = () => Puzzle.from([at("a", 200, 250), at("b", 450, 250)], 800, 600); // A 150..250 x 200..300, B 400..500 x 200..300
-
-  it("finds the objects that a rectangle touches", () => {
-    expect(two().itemsIn({ left: 100, top: 150, width: 200, height: 200 })).toEqual(["a"]);
-    expect(two().itemsIn({ left: 600, top: 400, width: 50, height: 50 })).toEqual([]);
-  });
-});
-
 describe("layers", () => {
   const layerOf = (d: Puzzle, id: string) => d.get(id)!.layer;
   const one = () => Puzzle.from([at("a", 200, 200)], 800, 600);

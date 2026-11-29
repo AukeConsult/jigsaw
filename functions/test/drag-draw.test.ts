@@ -19,6 +19,36 @@ const part = (source: string, from: string, to: string) => {
   return source.slice(start, end);
 };
 
+/** the declarations of a stylesheet, each with the selectors it is inside (the outermost first); comments are left out, and quoted text and `#{...}` are not taken for braces */
+const declarations = (source: string) => {
+  const found: { inside: string[]; text: string }[] = [];
+  const inside: string[] = [];
+  let text = "";
+  for (let i = 0; i < source.length; i++) {
+    const c = source[i];
+    const two = source.slice(i, i + 2);
+    const upTo = (end: string) => {
+      const at = source.indexOf(end, i + end.length);
+      return at < 0 ? source.length : at;
+    };
+    if (two === "//") i = upTo("\n");
+    else if (two === "/*") i = upTo("*/") + 1;
+    else if (c === '"' || c === "'" || two === "#{") {
+      const end = upTo(two === "#{" ? "}" : c);
+      text += source.slice(i, end + 1);
+      i = end;
+    } else if (c === "{") {
+      inside.push(text.trim());
+      text = "";
+    } else if (c === ";" || c === "}") {
+      if (text.trim()) found.push({ inside: [...inside], text: text.trim() });
+      if (c === "}") inside.pop();
+      text = "";
+    } else text += c;
+  }
+  return found;
+};
+
 describe("while a piece is carried only what is carried is drawn again", () => {
   it("the board listens to the moves of the pointer outside Angular, never in its template (that checks every piece at every move)", () => {
     expect(part(template, "<div #root", '<div class="scale-sizer"')).not.toContain("(pointermove)=");
@@ -35,5 +65,12 @@ describe("while a piece is carried only what is carried is drawn again", () => {
     expect(styles).toMatch(/\.board-root\.is-layered \.placed-object\.is-held \{\s*will-change: transform;/);
     expect(template).toContain('[class.is-layered]="layered()"');
     expect(Number(/const OWN_LAYER_MAX = (\d+);/.exec(board)?.[1])).toBeGreaterThan(0); // switched off on purpose: change this too
+  });
+
+  it("no filter on a piece, carried or not: Safari on a phone cut off its tabs, which reach out of its square (the shadow is drawn)", () => {
+    const all = declarations(styles);
+    const ofPieces = all.filter((d) => d.inside.some((s) => /\.is-held|app-puzzle-piece/.test(s)));
+    expect(ofPieces.map((d) => d.text)).toContain("will-change: transform"); // the rules of a piece are really read
+    expect(ofPieces.filter((d) => /^filter\s*:/.test(d.text))).toEqual([]);
   });
 });

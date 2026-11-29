@@ -10,6 +10,8 @@
   "clickToGet": "Trykk her for å samle brikkene",
   "scrollLeft": "Rull brikkene til venstre",
   "scrollRight": "Rull brikkene til høyre",
+  "scrollUp": "Rull brikkene opp",
+  "scrollDown": "Rull brikkene ned",
   "dragHint": "Dra en brikke til bildet",
   "addHere": "Legg brikkene her",
   "halfway": "Halvveis!"

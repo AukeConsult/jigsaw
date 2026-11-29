@@ -10,6 +10,8 @@
   "clickToGet": "Hier tippen, um die Teile zu sammeln",
   "scrollLeft": "Die Teile nach links scrollen",
   "scrollRight": "Die Teile nach rechts scrollen",
+  "scrollUp": "Die Teile nach oben scrollen",
+  "scrollDown": "Die Teile nach unten scrollen",
   "dragHint": "Ziehe ein Teil zum Bild",
   "addHere": "Teile hierher legen",
   "halfway": "Halbzeit!"

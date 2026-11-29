@@ -10,6 +10,8 @@
   "clickToGet": "Tap here to gather the pieces",
   "scrollLeft": "Scroll the pieces to the left",
   "scrollRight": "Scroll the pieces to the right",
+  "scrollUp": "Scroll the pieces up",
+  "scrollDown": "Scroll the pieces down",
   "dragHint": "Drag a piece to the picture",
   "addHere": "Add pieces here",
   "halfway": "Halfway there!"

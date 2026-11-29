@@ -168,10 +168,6 @@ export class PlacedFigure {
     return { left: this.left, top: this.top, width: this.object.width, height: this.object.height };
   }
 
-  bounds(): Box {
-    return this.box();
-  }
-
   /** The reason the jigsaw piece (if it is one) is not allowed, or '' when it is fine. */
   private pieceError(): string {
     const piece = this.data.piece as Partial<PiecePlace> | null | undefined;

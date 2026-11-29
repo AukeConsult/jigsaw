@@ -23,7 +23,7 @@
 <div class="scale-content position-relative d-flex align-items-start" [style.padding-top.px]="margin()" [style.padding-left.px]="margin()" [style.padding-right.px]="store() && !stacked() ? 0 : margin()" [style.padding-bottom.px]="store() && stacked() ? 0 : margin()" [class.flex-column]="stacked()" [style.gap.px]="stacked() ? gridSize() : gutter()" [style.width.px]="overlay().width" [style.height.px]="overlay().height" [style.--app-scale]="scale()" [style.transform]="'scale(' + scale() + ')'">
   <div class="picture-surface position-relative shadow-sm flex-shrink-0" [class.bg-white]="!ownColor() && look().table === 'plain'" [class.picture-mat]="!ownColor() && look().table !== 'plain'" [style.background-color]="ownColor()" [class.picture-frame]="(lineWidth() ?? 0) > 0" [style.width.px]="width()" [style.height.px]="height()" [style.outline-width.px]="lineWidth() === null ? null : lineWidth()! / scale()" [style.outline-color]="lineColor()"
        [style.background-image]="backdrop() ? 'url(' + backdrop() + ')' : null"
-       (pointerdown)="startMarquee($event)">
+       (pointerdown)="picked.set(null)">
     <canvas #area class="d-block" [attr.aria-label]="t('jigsawBoard.pictureArea') || 'Picture area'"></canvas>
     @if (finished() && effects().has('cutfade') && picture(); as src) {
       <!-- the cut lines fade away: the whole picture comes up over the finished pieces (fading only the lines would leave the thin seams between the pieces) -->
@@ -43,47 +43,38 @@
         <ng-container *ngTemplateOutlet="item; context: { $implicit: v, shift: 0, shiftY: 0, clip: null }" />
       }
     }
-    <!-- the rectangle that is being dragged to pick pieces -->
-    @if (marqueeShown(); as m) {
-      @if (!m.inStore) {
-        <div class="marquee"
-             [style.left.px]="m.box.left" [style.top.px]="m.box.top" [style.width.px]="m.box.width" [style.height.px]="m.box.height"></div>
-      }
-    }
   </div>
+  <!-- what the one who shows the board puts on top of it (the running time): at the top of the working area, centred over the picture area; the pieces lie over it -->
+  <div class="board-top position-absolute pe-none" [style.left.px]="margin() + width() / 2"><ng-content select="[board-top]" /></div>
   <!-- the store frame of a jigsaw, beside the picture area (below it on a narrow screen, see `stacked`): the pieces wait here, spread out; it scrolls up and down -->
   @if (store()) {
     <div class="position-relative flex-shrink-0" [style.margin-left.px]="frameExtra()" [style.margin-top.px]="stripExtra()">
     <div #storeFrame class="store-scroller"[class.overflow-y-auto]="!stacked()" [class.overflow-y-hidden]="stacked()" [class.overflow-x-hidden]="!stacked()" [class.overflow-x-auto]="stacked()" [attr.aria-label]="t('jigsawBoard.piecesStore') || 'Jigsaw pieces store'"
          [style.width.px]="storeFrameWidth()" [style.height.px]="storeViewHeight()" (scroll)="onStoreScroll($event)">
-      <div #storeInner class="position-relative" [style.width.px]="storeInnerSize().width" [style.height.px]="storeInnerSize().height" (pointerdown)="startMarquee($event)">
-        <!-- the rectangle that is being dragged to pick pieces, in the store frame -->
-        @if (marqueeShown(); as m) {
-          @if (m.inStore) {
-            <div class="marquee"
-                 [style.left.px]="m.box.left" [style.top.px]="m.box.top" [style.width.px]="m.box.width" [style.height.px]="m.box.height"></div>
-          }
-        }
-      </div>
+      <div #storeInner class="position-relative" [style.width.px]="storeInnerSize().width" [style.height.px]="storeInnerSize().height" (pointerdown)="pressStore($event)" (click)="clickStore($event)"></div>
     </div>
     <!-- what the store says: a click on an empty place of it collects the pieces -->
     @if (storePieceIds().length) {
       @if (!hasMoved() && !viewOnly()) {
-        <!-- the first time: what to do, big enough to read -->
-        <span class="store-hint store-hint-first text-primary fw-semibold">{{ t('jigsawBoard.dragHint') || 'Drag a piece to the picture' }}</span>
+        <!-- the first time: what to do, big enough to read (not while the up button of the scroller has its place at the top) -->
+        @if (stacked() || !canScrollBack()) {
+          <span class="store-hint store-hint-first text-primary fw-semibold">{{ t('jigsawBoard.dragHint') || 'Drag a piece to the picture' }}</span>
+        }
       } @else {
         <!-- a watermark of the store, under the pieces that lie on it -->
         <span class="store-watermark" aria-hidden="true">{{ t('jigsawBoard.clickToGet') || 'Click to get pieces' }}</span>
       }
     }
-    <!-- below the picture the store scrolls sideways: two buttons over its edges scroll it a step to the left or right (only where there is more to see) -->
-    @if (canScrollLeft()) {
-      <button type="button" class="store-scroll store-scroll-left btn btn-secondary rounded-circle" [attr.aria-label]="t('jigsawBoard.scrollLeft') || 'Scroll the pieces to the left'"
-              (pointerdown)="$event.stopPropagation()" (click)="scrollStore(storeFrame, -1)"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+    <!-- two buttons over the edges of the store scroll it a step the way it scrolls: sideways below the picture, up and down beside it (only where there is more to see) -->
+    @if (canScrollBack()) {
+      <button type="button" class="store-scroll btn btn-secondary rounded-circle" [class.store-scroll-left]="stacked()" [class.store-scroll-up]="!stacked()"
+              [attr.aria-label]="stacked() ? (t('jigsawBoard.scrollLeft') || 'Scroll the pieces to the left') : (t('jigsawBoard.scrollUp') || 'Scroll the pieces up')"
+              (pointerdown)="$event.stopPropagation()" (click)="scrollStore(storeFrame, -1)"><i class="bi" [class.bi-chevron-left]="stacked()" [class.bi-chevron-up]="!stacked()" aria-hidden="true"></i></button>
     }
-    @if (canScrollRight()) {
-      <button type="button" class="store-scroll store-scroll-right btn btn-secondary rounded-circle" [attr.aria-label]="t('jigsawBoard.scrollRight') || 'Scroll the pieces to the right'"
-              (pointerdown)="$event.stopPropagation()" (click)="scrollStore(storeFrame, 1)"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+    @if (canScrollOn()) {
+      <button type="button" class="store-scroll btn btn-secondary rounded-circle" [class.store-scroll-right]="stacked()" [class.store-scroll-down]="!stacked()"
+              [attr.aria-label]="stacked() ? (t('jigsawBoard.scrollRight') || 'Scroll the pieces to the right') : (t('jigsawBoard.scrollDown') || 'Scroll the pieces down')"
+              (pointerdown)="$event.stopPropagation()" (click)="scrollStore(storeFrame, 1)"><i class="bi" [class.bi-chevron-right]="stacked()" [class.bi-chevron-down]="!stacked()" aria-hidden="true"></i></button>
     }
     </div>
     <!--
@@ -107,7 +98,7 @@
 @if (!v.hidden) {
       @let p = v.p;
       <div class="placed-object" role="button" tabindex="0" [attr.data-id]="p.id" [attr.aria-label]="p.object.name" [style.left.px]="v.left - shift" [style.top.px]="v.top - shiftY" [style.clip-path]="clip" [style.z-index]="blinking().has(p.id) ? v.layer + 100000 : v.layer"
-           [class.is-picked]="selection().includes(p.id)" [class.is-loose]="v.piece && !v.matched" [class.is-single]="v.single" [class.is-held]="v.held" [style.--app-tilt]="v.piece ? tilt(p.id) : null"
+           [class.is-picked]="picked() === p.id" [class.is-loose]="v.piece && !v.matched" [class.is-single]="v.single" [class.is-held]="v.held" [style.--app-tilt]="v.piece ? tilt(p.id) : null"
            [class.is-landed]="landed().has(p.id)" [class.is-pulled]="pulled()?.ids?.has(p.id)" [style.--app-pull-x.px]="pulled()?.ids?.has(p.id) ? pulled()!.x : null" [style.--app-pull-y.px]="pulled()?.ids?.has(p.id) ? pulled()!.y : null"
            (pointerdown)="startMove($event, p); $event.stopPropagation()"
            (click)="select(p.id); $event.stopPropagation()" (keydown.enter)="select(p.id)">

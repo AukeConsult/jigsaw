@@ -10,6 +10,8 @@
   "clickToGet": "Toca aquí para reunir las piezas",
   "scrollLeft": "Desplazar las piezas a la izquierda",
   "scrollRight": "Desplazar las piezas a la derecha",
+  "scrollUp": "Desplazar las piezas hacia arriba",
+  "scrollDown": "Desplazar las piezas hacia abajo",
   "dragHint": "Arrastra una pieza a la imagen",
   "addHere": "Pon las piezas aquí",
   "halfway": "¡A mitad de camino!"

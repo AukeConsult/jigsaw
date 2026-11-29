@@ -10,6 +10,8 @@
   "clickToGet": "Napauta tästä kerätäksesi palat",
   "scrollLeft": "Vieritä paloja vasemmalle",
   "scrollRight": "Vieritä paloja oikealle",
+  "scrollUp": "Vieritä paloja ylös",
+  "scrollDown": "Vieritä paloja alas",
   "dragHint": "Vedä pala kuvaan",
   "addHere": "Lisää palat tähän",
   "halfway": "Puolivälissä!"

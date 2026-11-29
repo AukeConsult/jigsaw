@@ -486,16 +486,6 @@ export class Puzzle {
     return this.setLayer([id], Math.min(MAX_LAYER, top + 1));
   }
 
-  /** The ids of the objects that a rectangle touches. */
-  itemsIn(box: Box): string[] {
-    return this.items
-      .filter((p) => {
-        const b = p.bounds();
-        return b.left <= box.left + box.width && b.left + b.width >= box.left && b.top <= box.top + box.height && b.top + b.height >= box.top;
-      })
-      .map((p) => p.id);
-  }
-
   /**
    * Moves a figure so its centre is at (wantedX, wantedY): on a grid point, inside the picture area. A piece moves in much finer steps than the grid.
    */
