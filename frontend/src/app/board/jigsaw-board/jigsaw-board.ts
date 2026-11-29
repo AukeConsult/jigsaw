@@ -1,6 +1,6 @@
 import { PieceEffect, PlayLookSetup, PlayLooks } from '../../models/shared/play-look';
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, DestroyRef, ElementRef, Injector, afterNextRender, HostListener, inject, computed, effect, input, model, output, signal, untracked, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, Injector, afterNextRender, HostListener, inject, NgZone, computed, effect, input, model, output, signal, untracked, viewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { switchMap } from 'rxjs';
@@ -55,6 +55,11 @@ const CELEBRATION_MS = 4200;
 /** a carried piece leans at most this much, in degrees, and straightens when it has rested this long */
 const LEAN_MAX_DEG = 7;
 const LEAN_REST_MS = 120;
+/**
+ * At most this many carried pieces get a graphics layer each (`.is-layered`), so only what is carried is drawn again at a move (rule 16 of `CLAUDE.md`: **ask the user before changing how a carried piece is moved or drawn**). Not for a bigger group: each layer takes graphics memory.
+ * **0 switches this off** (nothing else depends on it, but `functions/test/drag-draw.test.ts` must then be changed too): the pieces are then drawn as before.
+ */
+const OWN_LAYER_MAX = 100;
 const HELPER_SCALE_MIN = 0.1;
 const HELPER_SCALE_MAX = 0.5;
 
@@ -677,6 +682,8 @@ export class JigsawBoard {
   readonly store = computed(() => JigsawSettings.storeFrame(this.height(), this.storeWidth()));
   /** the ids of what is held now: they are drawn on a layer above everything (`HELD_LAYER`) until they are let go */
   protected readonly held = signal<ReadonlySet<string>>(new Set());
+  /** whether what is held is few enough pieces to be drawn in layers of their own (`OWN_LAYER_MAX`) */
+  protected readonly layered = computed(() => this.held().size > 0 && this.held().size <= OWN_LAYER_MAX);
   /** the puzzle of the placed objects, in order (`settledPuzzle`): while a piece is held nothing in it changes, the held piece is only drawn where the pointer is (see `FreeDrag`) */
   private readonly puzzle = computed(() => this.settledPuzzle(this.placed()));
 
@@ -776,9 +783,16 @@ export class JigsawBoard {
     const transloco = inject(TranslocoService);
     transloco.langChanges$.pipe(switchMap((lang) => transloco.load(`jigsawBoard/${lang}`)), takeUntilDestroyed(this.destroyRef)).subscribe();
     onAnyScroll(this.destroyRef, () => this.measureArea()); // the page may scroll inside the window (a phone), not the window
+    // **A move of the pointer is listened to outside Angular** (rule 16 of `CLAUDE.md`: ask the user before changing it), not in the template: there, every move checked the whole page again, every piece of it, though a carried piece is only moved on its own element.
+    // What has to be seen during a move is a signal (which draws the page by itself) or is written on the element.
+    const zone = inject(NgZone);
     // the pieces area fills the screen: measured when the page is drawn, and again when the window is resized or scrolled
     afterNextRender(() => {
       this.measureArea();
+      const board = this.root().nativeElement;
+      const moved = (event: PointerEvent) => this.pointerMoved(event);
+      zone.runOutsideAngular(() => board.addEventListener('pointermove', moved));
+      this.destroyRef.onDestroy(() => board.removeEventListener('pointermove', moved));
       // the room for the area changes with the window and the page around it
       // the working area fills the screen down to the footer, so it is measured again whenever the screen, the page or the footer changes size, not only when the window says it was resized (a device mode, a rotation, the on-screen keyboard)
       const watch = new ResizeObserver(() => this.measureArea());
@@ -1020,7 +1034,7 @@ export class JigsawBoard {
   }
 
   /** A pointer moved: only the one that holds is followed. */
-  pointerMoved(event: PointerEvent): void {
+  private pointerMoved(event: PointerEvent): void {
     if (this.hand?.id !== event.pointerId) return;
     this.moveMove(event);
     this.moveMarquee(event);

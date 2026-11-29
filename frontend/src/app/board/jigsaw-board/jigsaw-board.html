@@ -16,8 +16,8 @@
   The jigsaw pieces area. The picture area is width × height in the stored pixels the objects are placed in; the whole content is drawn at `scale`, so the picture is always
   shown whole, in its own proportions, whatever the size of the screen (the sizer takes the room the scaled content takes).
 -->
-<div #root class="board-root rounded p-1" [attr.data-table]="look().table" [attr.data-pieces]="look().pieces" [attr.data-fx]="look().effects.join(' ')" [class.is-finished]="finished()" [class.is-carrying]="held().size > 0" [class.overflow-auto]="!fixed()" [class.overflow-hidden]="fixed()" [style.height.px]="areaHeight()" [attr.aria-label]="t('jigsawBoard.piecesArea') || 'Jigsaw pieces area'"
-     (pointermove)="pointerMoved($event)" (pointerup)="pointerEnded($event)" (pointercancel)="pointerEnded($event)" (dragstart)="$event.preventDefault()">
+<div #root class="board-root rounded p-1" [attr.data-table]="look().table" [attr.data-pieces]="look().pieces" [attr.data-fx]="look().effects.join(' ')" [class.is-finished]="finished()" [class.is-carrying]="held().size > 0" [class.is-layered]="layered()" [class.overflow-auto]="!fixed()" [class.overflow-hidden]="fixed()" [style.height.px]="areaHeight()" [attr.aria-label]="t('jigsawBoard.piecesArea') || 'Jigsaw pieces area'"
+     (pointerup)="pointerEnded($event)" (pointercancel)="pointerEnded($event)" (dragstart)="$event.preventDefault()">
 <!-- (dragstart: the browser's own drag never starts here, it would take the pointer from the piece that is held) -->
 <div class="scale-sizer" [style.width.px]="overlay().width * scale()" [style.height.px]="overlay().height * scale()">
 <div class="scale-content position-relative d-flex align-items-start" [style.padding-top.px]="margin()" [style.padding-left.px]="margin()" [style.padding-right.px]="store() && !stacked() ? 0 : margin()" [style.padding-bottom.px]="store() && stacked() ? 0 : margin()" [class.flex-column]="stacked()" [style.gap.px]="stacked() ? gridSize() : gutter()" [style.width.px]="overlay().width" [style.height.px]="overlay().height" [style.--app-scale]="scale()" [style.transform]="'scale(' + scale() + ')'">

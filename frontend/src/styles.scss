@@ -3079,6 +3079,11 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   -webkit-touch-callout: none;
 }
 
+// a few carried pieces have a graphics layer each, so moving them draws nothing under them again (how many: `OWN_LAYER_MAX` of the board, where 0 switches it off)
+.board-root.is-layered .placed-object.is-held {
+  will-change: transform;
+}
+
 // while a piece is held, a second finger neither scrolls the store nor zooms: either would move the board under the held piece
 .board-root.is-carrying,
 .board-root.is-carrying .store-scroller,
