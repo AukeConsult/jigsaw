@@ -76,5 +76,20 @@
   "jigsawsFailed": "No se pudieron leer tus imágenes: recarga la página.",
   "startButton": "Empezar a jugar",
   "roundProtected": "Bloqueada: iniciada con un inicio de sesión de la cuenta",
-  "aiNote": "Esta página es de uso interno: muestra cuántos tokens ha usado la IA para ti. No se factura."
+  "aiNote": "Esta página es de uso interno: muestra cuántos tokens ha usado la IA para ti. No se factura.",
+  "deleteAccount": {
+    "ask": "¿Eliminar a {{ name }} ({{ username }}) para siempre?",
+    "askNameless": "¿Eliminar esta cuenta para siempre?",
+    "removes": "Se elimina:",
+    "pictures": "sus imágenes y puzles listos, también las partidas y favoritas que otras personas tienen en ellas",
+    "rounds": "sus partidas y favoritas",
+    "packages": "los paquetes que ha añadido o comprado",
+    "rest": "su nombre, imagen y ajustes, y la información y las ofertas que ha escrito",
+    "loginKept": "El inicio de sesión con correo o Google en sí no se elimina.",
+    "packagesFirst": "Borra antes sus propios paquetes, si tiene alguno.",
+    "loginsFirst": "Si tiene otros inicios de sesión, quítalos antes.",
+    "cannotUndo": "Esto no se puede deshacer.",
+    "yes": "Sí, eliminar la cuenta",
+    "failed": "No se pudo eliminar la cuenta: inténtalo de nuevo."
+  }
 }

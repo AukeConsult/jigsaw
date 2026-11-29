@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { AccountDirectory, AccountStore, TokenVerifier } from "../src/logons";
 import { JigsawCut, JigsawPieces, JigsawSpec, JigsawUsers, LogonAccounts, UserLevels } from "../src/models";
 import type { LogonToken } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryThumbs, memoryUsers, noTiles } from "./memory-plays";
 
 // The level of an account: user, publisher or admin. It counts only for an account that needs a login (the header `X-Jigsaw-User` is not a lock for one that does not), the gate has seen that the
 // login may act as it, and only an admin sets levels. No test calls Firebase: tokens are fakes.
@@ -76,7 +76,7 @@ async function setup() {
   const jigsaws = memoryJigsaws();
   const pieces = memoryPieces();
   const plays = memoryPlays();
-  const app = createJigsawApp({ ...noTiles(), users, plays, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), viewKeySecret: TEST_KEY_SECRET, accountPictures: memoryImages(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { verifier, accounts, directory } });
+  const app = createJigsawApp({ ...noTiles(), users, plays, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), viewKeySecret: TEST_KEY_SECRET, accountPictures: memoryImages(), favorites: memoryFavorites(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { verifier, accounts, directory } });
   for (const [id, uid] of [["boss", "fb-boss"], ["boss2", "fb-boss2"], ["pub", "fb-pub"], ["plain", "fb-plain"]]) await users.changeLogons(id, () => [uid]);
   await users.update("boss", { level: "admin" });
   await users.update("boss2", { level: "admin" });
@@ -248,7 +248,7 @@ describe("what an admin may do with the accounts of others", () => {
     expect((await users.get("plain"))?.username).toBe("renamed");
   });
 
-  it("deletes an account that has nothing attached, whatever logins it has; others cannot", async () => {
+  it("deletes the account of another, whatever logins it has; others cannot", async () => {
     const { call, users } = await setup();
     await users.changeLogons("plain", () => ["fb-plain", "fb-extra"]); // two logins: its own owner would have to take one away first
     expect((await call("delete", "/jigsaw-users/plain", "pub", "pub")).status).toBe(403);
@@ -256,12 +256,11 @@ describe("what an admin may do with the accounts of others", () => {
     expect(await users.get("plain")).toBeNull();
   });
 
-  it("does not delete an account that owns a jigsaw, nor the last admin", async () => {
-    const { call, make, users } = await setup();
+  it("deletes an account with the jigsaws it owns, but never the last admin", async () => {
+    const { call, make, users, jigsaws } = await setup();
     await make("plain", "plain", { visibility: "owner" });
-    const owns = await call("delete", "/jigsaw-users/plain", "boss", "boss");
-    expect(owns.status).toBe(409);
-    expect(owns.body.error).toMatch(/owns jigsaws/);
+    expect((await call("delete", "/jigsaw-users/plain", "boss", "boss")).status).toBe(204);
+    expect(await jigsaws.list()).toEqual([]);
     await call("put", "/jigsaw-levels/boss2", "boss", "boss").send({ level: "user" });
     const last = await call("delete", "/jigsaw-users/boss", "boss", "boss");
     expect(last.status).toBe(409);

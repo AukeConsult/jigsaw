@@ -31,18 +31,12 @@
             </div>
           }
         </div>
-        @if (deleting(); as d) {
-          <!-- deleting is asked about first: the server only does it when nothing is attached to the user -->
-          <div class="alert alert-danger py-2 small" role="alert">
-            <p class="mb-2">{{ t('logons.myUsers.confirmDelete', { name: d.name, username: d.username }) || 'Delete ' + d.name + ' (' + d.username + ') for good? This works only when the account has no jigsaws, no rounds played and no other sign-in.' }}</p>
-            <div class="toolbar">
-              <button type="button" class="btn btn-sm btn-danger" [disabled]="busy()" (click)="deleteUser()"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('logons.myUsers.confirmDeleteYes') || 'Yes, delete it' }}</button>
-              <button type="button" class="link-action" (click)="deleting.set(null)">{{ t('logons.userLogins.cancel') || 'Cancel' }}</button>
-            </div>
-          </div>
-        }
       } @else {
         <p class="form-text">{{ t('logons.myUsers.none') || 'No account has this sign-in yet.' }}</p>
+      }
+      @if (deleting(); as d) {
+        <!-- deleting is asked about first; outside the list, which no longer has the account once it is gone -->
+        <app-delete-account class="mb-3" [account]="d" (deleted)="deleted(d)" (cancelled)="deleting.set(null)" />
       }
       @if (newUser(); as n) {
         <!-- a new user is asked about first: the name and the user name it would get -->

@@ -76,5 +76,20 @@
   "jigsawsFailed": "Deine Bilder konnten nicht gelesen werden: Seite neu laden.",
   "startButton": "Spielen",
   "roundProtected": "Gesperrt: mit einer Anmeldung des Kontos gestartet",
-  "aiNote": "Diese Seite ist für den internen Gebrauch: Sie zeigt, wie viele Tokens die KI für dich verbraucht hat. Es wird nichts berechnet."
+  "aiNote": "Diese Seite ist für den internen Gebrauch: Sie zeigt, wie viele Tokens die KI für dich verbraucht hat. Es wird nichts berechnet.",
+  "deleteAccount": {
+    "ask": "{{ name }} ({{ username }}) endgültig löschen?",
+    "askNameless": "Dieses Konto endgültig löschen?",
+    "removes": "Das wird entfernt:",
+    "pictures": "die Bilder und fertigen Puzzles des Kontos, auch die Runden und Favoriten, die andere darauf haben",
+    "rounds": "die Runden und Favoriten des Kontos",
+    "packages": "die Pakete, die das Konto hinzugefügt oder gekauft hat",
+    "rest": "Name, Bild und Einstellungen des Kontos sowie die Informationen und Angebote, die es geschrieben hat",
+    "loginKept": "Die Anmeldung mit E-Mail oder Google selbst wird nicht gelöscht.",
+    "packagesFirst": "Lösche zuerst die eigenen Pakete des Kontos, falls es welche hat.",
+    "loginsFirst": "Hat es weitere Anmeldungen, entferne diese zuerst.",
+    "cannotUndo": "Das lässt sich nicht rückgängig machen.",
+    "yes": "Ja, Konto löschen",
+    "failed": "Das Konto konnte nicht gelöscht werden: versuche es noch einmal."
+  }
 }

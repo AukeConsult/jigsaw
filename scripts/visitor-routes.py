@@ -64,11 +64,13 @@ with sync_playwright() as p:
         uid = page.evaluate("localStorage.getItem('jigsaw.userId')")
         check('V3', 'the account is kept in the browser, with an empty name and alias', bool(uid) and uid == page.evaluate("localStorage.getItem('jigsaw.anonId')")
               and page.evaluate("async (id) => { const u = await (await fetch('/jigsaw/api/jigsaw-users/' + id)).json(); return u.name === '' && u.username === '' && u.anonymous === true; }", uid))
-        check('V14', 'after Save the person goes on to the puzzle (the choice of the pieces)', '/play/round/' in page.url)
-        picture = page.url.split('/play/round/')[-1].split('?')[0]
+        check('V14', 'after Save the person stays on the picture, with a note that it is saved', '/play/mine/picture/' in page.url and page.locator('play-picture-form .alert-success').count() == 1)
+        picture = page.url.split('/play/mine/picture/')[-1].split('?')[0]
+        page.get_by_role('link', name='Start playing').click()
+        page.wait_for_timeout(3500)
         page.get_by_role('button', name='Start the round').click()
         page.wait_for_timeout(4000)
-        check('V14', 'and into the puzzle, with no second question', '/play/jigsaw/' in page.url and page.locator('app-puzzel-board').count() == 1)
+        check('V14', 'and Start playing there leads into the puzzle, with no second question', '/play/jigsaw/' in page.url and page.locator('app-puzzel-board').count() == 1)
         round_id = page.url.split('round=')[-1]
         # (a round is listed once a piece has been moved)
         page.evaluate("""async ([j, r, u]) => { const h = { 'X-Jigsaw-User': u, 'Content-Type': 'application/json' };

@@ -17,7 +17,7 @@ import { GuestStore, firestoreGuestStore, sweepGuests, takeGuestRouter } from ".
 import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves } from "../models";
+import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ } from "../models";
 import { ImageAccess } from "./image-access";
 import { SecretSource, ViewKeys, firestoreSecret } from "./view-key";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
@@ -26,6 +26,9 @@ import { PlayStore, firestorePlayStore, playsRouter, userPlaysRouter } from "./p
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
 import { answerFailure, apiRouter, askerOf, bad } from "../common/http";
 import { findById } from "../common/document-store";
+
+/** How many pictures of an account that is deleted are taken away at the same time. */
+const PURGE_AT_ONCE = 10;
 
 /** The address the API of Karins jigsaw answers on (Hosting forwards the full path to the function). */
 export const JIGSAW_API = "/jigsaw/api";
@@ -89,13 +92,11 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.post("/jigsaw-users", logons.attachLogon);
   router.use("/jigsaw-users", jigsawUsersRouter(users, stores.accountPictures ?? storageImageStore(`${JIGSAW_ROOT}/accounts`), {
     named: (userId, name) => renameAccount(userId, name),
-    // what is attached to a user: the jigsaws it owns and the rounds it has played (a round nobody moved a piece in does not count)
-    async count(userId) {
-      const [owned, rounds] = await Promise.all([countOwned(userId), plays.listOfUser(userId)]); // asked at the same time
-      return { jigsaws: owned, rounds: rounds.filter((r) => !r.play.fresh).length };
-    },
-    async clearFresh(userId) {
-      await Promise.all((await plays.listOfUser(userId)).map((r) => plays.remove(r.jigsawId, r.play.id)));
+    // an account that is deleted: not while it has packages; everything else it has goes with it
+    packages: async (userId) => (await feedPackages.list()).filter((p) => p.ownerUid === userId).length,
+    async purge(userId) {
+      await purgeAccount(userId);
+      await removeTiles(userId);
     },
   }, stores.now, levels));
   // the packages of the home page, and what each account has got or bought of them (`jigsaw-users/<id>/bought-packages`): the pictures of a package are for those who have it
@@ -205,7 +206,17 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     (await written(jigsaw.remove(id))) && (await Promise.all([pieces.removeAll(id), plays.removeAll(id), favorites.removeAllOf(id), images.remove(id), originals.remove(id), thumbs.remove(id)]).then(() => true, () => true));
   // everything an account has: its pictures, its rounds on others' and its hearts
   const purgeAccount = async (userId: string): Promise<void> => {
-    for (const owned of await search.ofOwner(userId, 50)) await removeJigsaw(owned.id);
+    // all its pictures, a few at a time, also more than one question gives: asked again (read anew) until there is none that has not been taken
+    const taken = new Set<string>();
+    for (;;) {
+      const owned = (await search.ofOwner(userId, SEARCH_MAX_READ, true)).map((j) => j.id).filter((id) => !taken.has(id));
+      if (!owned.length) break;
+      for (let i = 0; i < owned.length; i += PURGE_AT_ONCE) {
+        const next = owned.slice(i, i + PURGE_AT_ONCE);
+        next.forEach((id) => taken.add(id));
+        await Promise.all(next.map(removeJigsaw));
+      }
+    }
     await Promise.all((await plays.listOfUser(userId)).map((r) => plays.remove(r.jigsawId, r.play.id)));
     await Promise.all((await favorites.list(userId)).map((jigsawId) => favorites.remove(userId, jigsawId)));
   };
@@ -226,6 +237,12 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.use("/jigsaw-info", feedManageRouter("info", keptTiles.writing(feedInfo), feedDeps));
   router.use("/jigsaw-offers", feedManageRouter("offer", keptTiles.writing(feedOffers), feedDeps));
   router.use("/jigsaw-packages", feedManageRouter("package", keptTiles.writing(feedPackages), feedDeps, packagePictures));
+  // the information and offers an account has written go with it when it is deleted (its packages are deleted by hand first: `JigsawUsers.removeError`)
+  const removeTiles = async (userId: string): Promise<void> => {
+    for (const store of [keptTiles.writing(feedInfo), keptTiles.writing(feedOffers)]) {
+      await Promise.all((await store.list()).filter((t) => t.ownerUid === userId).map((t) => store.remove(t.id)));
+    }
+  };
   // what the home page reads of the tiles, kept for some seconds
   const tileDocuments = [() => keptTiles.list("info", feedInfo), () => keptTiles.list("offer", feedOffers), () => keptTiles.list("package", feedPackages)];
   const tilePictures = keptTiles.pictures(packagePictures);

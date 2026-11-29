@@ -5,4 +5,4 @@ Transforme une de tes images en puzzle.
 - **Choisir une image**, et utilise **Ajuster le découpage** pour changer ce qui est montré.
 - Choisis **Une image** (les pièces se choisissent à chaque partie) ou **Un puzzle prêt**.
 - Donne un nom et une description, ou laisse l’IA proposer ce qui manque. Le nom, et une description si tu en écris une, sont traduits dans les autres langues quand tu enregistres. Écris dans la langue indiquée par le formulaire.
-- Une nouvelle image est privée tant que tu ne changes rien. Appuie sur **Enregistrer**. Ensuite tu passes au puzzle.
+- Une nouvelle image est privée tant que tu ne changes rien. Appuie sur **Enregistrer**. Ensuite tu restes sur l’image, pour vérifier et modifier ce que l’IA a rempli. **Commencer à jouer** est en haut.

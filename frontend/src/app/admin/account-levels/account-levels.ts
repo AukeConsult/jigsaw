@@ -6,8 +6,8 @@ import { tr } from '../../core/i18n';
 import { JigsawUserSpec } from '../../models/shared/jigsaw-user';
 import { USER_LEVELS, UserLevel, UserLevels } from '../../models/shared/user-level';
 import { AccountAvatar } from '../../jigsaw/account-avatar/account-avatar';
+import { DeleteAccount } from '../../jigsaw/delete-account/delete-account';
 import { JigsawUserService } from '../../jigsaw/jigsaw-user.service';
-import { apiError } from '../../core/api-error';
 
 /**
  * **The levels of the accounts** (`/jigsaw`), for an admin (or for every account that plays while there is no admin, so the first one can be made). Each
@@ -15,7 +15,7 @@ import { apiError } from '../../core/api-error';
  */
 @Component({
   selector: 'app-account-levels',
-  imports: [FormsModule, TranslocoDirective, AccountAvatar],
+  imports: [FormsModule, TranslocoDirective, AccountAvatar, DeleteAccount],
   providers: [provideTranslocoScope('userLevels')],
   templateUrl: './account-levels.html',
 })
@@ -76,19 +76,10 @@ export class AccountLevels implements OnInit {
     this.saving.set(null);
   }
 
-  protected async remove(account: JigsawUserSpec): Promise<void> {
-    if (this.saving()) return;
-    this.saving.set(account.id);
-    this.error.set('');
-    try {
-      await this.users.remove(account.id);
-      this.accounts.update((all) => (all ?? []).filter((a) => a.id !== account.id));
-      this.confirming.set(null);
-    } catch (err) {
-      this.error.set(apiError(err) ?? tr('userLevels.couldNotSave', 'Could not save the level: try again.'));
-      this.confirming.set(null);
-    }
-    this.saving.set(null);
+  /** An account was deleted (`app-delete-account` asks and does it): out of the list. */
+  protected dropped(account: JigsawUserSpec): void {
+    this.accounts.update((all) => (all ?? []).filter((a) => a.id !== account.id));
+    this.confirming.set(null);
   }
 
   protected async choose(account: JigsawUserSpec, level: UserLevel): Promise<void> {

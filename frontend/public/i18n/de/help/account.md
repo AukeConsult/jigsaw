@@ -6,3 +6,4 @@ Wer gerade spielt und was zu diesem Konto gehört.
 - **Anderes Konto wählen**: wenn mehrere an einem Gerät spielen.
 - **Dieses Konto mit Benutzername und Passwort sperren**, damit nur du es benutzen kannst.
 - **Abmelden**.
+- **Mein Konto löschen**, ganz unten: entfernt das Konto mit seinen Bildern und Runden endgültig. Du erfährst, was verschwindet, und wirst vorher gefragt.

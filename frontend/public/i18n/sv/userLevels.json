@@ -23,8 +23,6 @@
     "save": "Spara",
     "cancel": "Avbryt",
     "delete": "Ta bort",
-    "confirmDelete": "Ta bort det här kontot för gott?",
-    "yesDelete": "Ja, ta bort",
     "name": "Namn",
     "alias": "Alias"
   },

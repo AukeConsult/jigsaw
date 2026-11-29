@@ -50,6 +50,8 @@ Voimme poistaa kuvan tai paketin tai sulkea tilin, joka rikkoo näitä ehtoja ta
 
 Voit poistaa omat kuvasi milloin tahansa.
 
+Voit poistaa tilisi milloin tahansa tilisivulla. Sen kuvat, valmiit palapelit ja kierrokset poistetaan tilin mukana, myös se, mitä muut ovat kuvilla pelanneet, ja lisäämäsi tai ostamasi paketit katoavat myös. Tätä ei voi perua. Julkaisija poistaa ensin omat pakettinsa.
+
 **Jos ostamasi paketti tai sen kuva poistetaan, saat rahasi takaisin.** Tämä koskee sekä meidän että julkaisijan tekemää poistoa. Saat takaisin paketin koko hinnan. Julkaisija maksaa hyvityksen.
 
 ## 7. Ilmoita ongelmasta

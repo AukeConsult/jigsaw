@@ -23,8 +23,6 @@
     "save": "Lagre",
     "cancel": "Avbryt",
     "delete": "Slett",
-    "confirmDelete": "Slette denne kontoen for godt?",
-    "yesDelete": "Ja, slett",
     "name": "Navn",
     "alias": "Alias"
   },

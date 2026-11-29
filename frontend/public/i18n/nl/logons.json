@@ -109,8 +109,6 @@
     "badCode": "Dit is geen koppelcode: hij bestaat uit tien letters en cijfers.",
     "delete": "Dit account verwijderen",
     "deleted": "{{ name }} is verwijderd.",
-    "confirmDelete": "{{ name }} ({{ username }}) definitief verwijderen? Dat kan alleen als het account geen puzzels, geen gespeelde rondes en geen andere logins heeft.",
-    "confirmDeleteYes": "Ja, verwijderen",
     "confirmNew": "Een nieuw account met de naam {{ name }} en de accountalias {{ username }} maken voor je login?",
     "confirmNewTaken": "Die accountalias is bezet, dus er komen vier cijfers bij.",
     "confirmNewYes": "Ja, maak aan",

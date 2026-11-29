@@ -76,5 +76,20 @@
   "jigsawsFailed": "Impossible de lire tes images : recharge la page.",
   "startButton": "Commencer à jouer",
   "roundProtected": "Verrouillé : démarré avec une connexion du compte",
-  "aiNote": "Cette page est à usage interne : elle montre combien de jetons l'IA a utilisés pour toi. Rien n'est facturé."
+  "aiNote": "Cette page est à usage interne : elle montre combien de jetons l'IA a utilisés pour toi. Rien n'est facturé.",
+  "deleteAccount": {
+    "ask": "Supprimer {{ name }} ({{ username }}) définitivement ?",
+    "askNameless": "Supprimer ce compte définitivement ?",
+    "removes": "Ceci est supprimé :",
+    "pictures": "ses images et puzzles prêts, avec les parties et les favoris que d’autres ont dessus",
+    "rounds": "ses parties et ses favoris",
+    "packages": "les packs qu’il a ajoutés ou achetés",
+    "rest": "son nom, son image et ses réglages, ainsi que les informations et les offres qu’il a écrites",
+    "loginKept": "La connexion par e-mail ou Google elle-même n’est pas supprimée.",
+    "packagesFirst": "Supprime d’abord ses propres packs, s’il en a.",
+    "loginsFirst": "S’il a d’autres connexions, retire-les d’abord.",
+    "cannotUndo": "Cette action est irréversible.",
+    "yes": "Oui, supprimer le compte",
+    "failed": "Impossible de supprimer le compte : réessaie."
+  }
 }

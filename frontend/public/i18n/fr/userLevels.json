@@ -23,8 +23,6 @@
     "save": "Enregistrer",
     "cancel": "Annuler",
     "delete": "Supprimer",
-    "confirmDelete": "Supprimer ce compte définitivement ?",
-    "yesDelete": "Oui, supprimer",
     "name": "Nom",
     "alias": "Alias"
   },

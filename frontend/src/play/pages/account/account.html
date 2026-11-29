@@ -195,5 +195,14 @@
         }
       }
     }
+
+    <!-- deleting the account that plays, last on the page; it is asked about first -->
+    @if (deleting(); as account) {
+      <app-delete-account [account]="account" [before]="saveWaiting" (deleted)="deleted()" (cancelled)="deleting.set(null)" />
+    } @else if (users.user(); as mine) {
+      <div class="border-top pt-2">
+        <button type="button" class="link-action danger" (click)="deleting.set(mine)"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('play.account.deleteMine') || 'Delete my account' }}</button>
+      </div>
+    }
   </div>
 </main>

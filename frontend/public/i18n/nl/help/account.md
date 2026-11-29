@@ -6,3 +6,4 @@ Wie er nu speelt en wat bij dat account hoort.
 - **Ander account kiezen**: als meer mensen op hetzelfde apparaat spelen.
 - **Dit account vergrendelen met gebruikersnaam en wachtwoord**, zodat alleen jij het kunt gebruiken.
 - **Uitloggen**.
+- **Mijn account verwijderen**, onderaan: verwijdert het account met zijn afbeeldingen en rondes, definitief. Je hoort eerst wat er verdwijnt en het wordt je gevraagd.

@@ -78,10 +78,15 @@ export class AccountEdit {
     this.editing.set(true);
   }
 
-  /** Close: what is waiting is saved at once (when it may be), and the form is closed. */
-  async close(): Promise<void> {
+  /** What is waiting is saved at once (when it may be). */
+  async flush(): Promise<void> {
     clearTimeout(this.editTimer);
     if (Object.keys(this.change()).length && this.savable()) await this.save();
+  }
+
+  /** Close: what is waiting is saved, and the form is closed. */
+  async close(): Promise<void> {
+    await this.flush();
     if (!this.error()) this.editing.set(false);
   }
 

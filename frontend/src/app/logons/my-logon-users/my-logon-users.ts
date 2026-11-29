@@ -6,6 +6,7 @@ import { map } from 'rxjs';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
 import { AccountAvatar } from '../../jigsaw/account-avatar/account-avatar';
+import { DeleteAccount } from '../../jigsaw/delete-account/delete-account';
 import { JigsawUserService } from '../../jigsaw/jigsaw-user.service';
 import { JigsawUsers } from '../../models/shared/jigsaw-user';
 import { LinkCodes, LinkedUser } from '../../models/shared/logon';
@@ -21,7 +22,7 @@ import { apiError } from '../../core/api-error';
  */
 @Component({
   selector: 'app-my-logon-users',
-  imports: [RouterLink, TranslocoDirective, AccountAvatar],
+  imports: [RouterLink, TranslocoDirective, AccountAvatar, DeleteAccount],
   providers: [provideTranslocoScope('logons')],
   host: { class: 'd-block' },
   templateUrl: './my-logon-users.html',
@@ -97,16 +98,11 @@ export class MyLogonUsers {
     });
   }
 
-  /** The person said yes: the user is deleted (the server refuses with the reason when something is attached to it). */
-  protected async deleteUser(): Promise<void> {
-    const user = this.deleting();
-    if (!user) return;
+  /** An account of the sign-in was deleted (`app-delete-account` asks and does it): said. */
+  protected deleted(user: LinkedUser): void {
     this.deleting.set(null);
-    await this.run(async () => {
-      await this.users.remove(user.id);
-      await this.auth.loadLinked();
-      this.message.set(tr('logons.myUsers.deleted', '{{ name }} is deleted.', { name: user.name }));
-    });
+    this.error.set('');
+    this.message.set(tr('logons.myUsers.deleted', '{{ name }} is deleted.', { name: user.name }));
   }
 
   /** The login is added to a user with a code: the user is found by its user name, and the code is the one a login of that user made. */

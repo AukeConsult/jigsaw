@@ -48,8 +48,10 @@ export class PictureForm implements OnInit, OnDestroy {
 
   /** the picture that is changed (nothing: a new picture is made); the same form either way */
   readonly pictureId = input<string | null>(null);
-  /** the picture was saved (also by itself, after a change): its id, and whether it is a ready jigsaw, cut here. Where a new one leads is for the page that frames the form */
-  readonly saved = output<{ id: string; cut: boolean }>();
+  /** the picture was saved a moment ago on the page of a new one, and this form is where the person looks it over (`ai`: the AI filled something in) */
+  readonly cameSaved = input<{ ai: boolean } | null>(null);
+  /** the picture was saved (also by itself, after a change): its id, and whether the AI filled something in. The person stays on the picture: a new one has to be opened by the page that frames the form */
+  readonly saved = output<{ id: string; ai: boolean }>();
   /** Close, for a picture that is there: what was changed is saved and the page that frames the form leaves */
   readonly cancelled = output<void>();
   /** all the rounds of the picture were taken away */
@@ -89,7 +91,7 @@ export class PictureForm implements OnInit, OnDestroy {
     effect(() => this.n.typing.set(this.editingName() || this.editingDescription()));
     this.n.onAutoSaved = () => {
       if (this.n.filledByAi()) this.showFound.set(true);
-      this.saved.emit({ id: this.n.savedId()!, cut: !this.n.isPicture() });
+      this.saved.emit({ id: this.n.savedId()!, ai: this.n.filledByAi() });
     };
   }
 
@@ -110,6 +112,11 @@ export class PictureForm implements OnInit, OnDestroy {
     const id = this.pictureId();
     if (!id) return void (await this.takeBack());
     await this.n.load(id);
+    const came = this.cameSaved();
+    if (came) {
+      this.n.markSaved(came.ai);
+      this.showFound.set(came.ai);
+    }
   }
 
   /** what the AI filled in is under Advanced: it is opened for it, without changing how the person keeps it */
@@ -151,12 +158,12 @@ export class PictureForm implements OnInit, OnDestroy {
     await this.save();
   }
 
-  /** Save a new picture; the form says it was saved (`saved`), and the page goes on to the puzzle. */
+  /** Save a new picture; the form says it was saved (`saved`), and the page that frames it opens the page of that picture. */
   protected async save(): Promise<void> {
     this.asking.set(false);
     await this.n.save();
     const id = this.n.savedId();
-    if (id) this.saved.emit({ id, cut: !this.n.isPicture() });
+    if (id) this.saved.emit({ id, ai: this.n.filledByAi() });
   }
 
 

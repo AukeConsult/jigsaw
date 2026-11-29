@@ -23,8 +23,6 @@
     "save": "Tallenna",
     "cancel": "Peruuta",
     "delete": "Poista",
-    "confirmDelete": "Poistetaanko tämä tili lopullisesti?",
-    "yesDelete": "Kyllä, poista",
     "name": "Nimi",
     "alias": "Alias"
   },

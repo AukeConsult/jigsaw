@@ -50,6 +50,8 @@ Nous pouvons supprimer une image ou un lot, ou fermer un compte, qui enfreint ce
 
 Vous pouvez supprimer vos propres images à tout moment.
 
+Vous pouvez supprimer votre compte à tout moment, sur la page du compte. Ses images, ses puzzles prêts et ses parties sont supprimés avec lui, y compris ce que d’autres ont joué sur ses images, et les lots que vous avez ajoutés ou achetés disparaissent aussi. Cette action est irréversible. Un éditeur supprime d’abord ses propres lots.
+
 **Si un lot que vous avez acheté, ou une image qu’il contient, est supprimé, vous êtes remboursé.** Cela vaut que la suppression vienne de nous ou de l’éditeur. Vous récupérez le prix total du lot. Le remboursement est à la charge de l’éditeur.
 
 ## 7. Signaler un problème

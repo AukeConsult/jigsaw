@@ -109,8 +109,6 @@
     "badCode": "Det är ingen länkkod: den har tio bokstäver och siffror.",
     "delete": "Ta bort det här kontot",
     "deleted": "{{ name }} är borttagen.",
-    "confirmDelete": "Ta bort {{ name }} ({{ username }}) för gott? Det går bara om kontot inte har några pussel, inga spelade omgångar och inga andra inloggningar.",
-    "confirmDeleteYes": "Ja, ta bort",
     "confirmNew": "Skapa ett nytt konto som heter {{ name }} med kontoaliaset {{ username }}, för din inloggning?",
     "confirmNewTaken": "Kontoaliaset är upptaget, så fyra siffror läggs till.",
     "confirmNewYes": "Ja, skapa den",

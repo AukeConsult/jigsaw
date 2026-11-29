@@ -6,3 +6,4 @@ Hvem som spiller nå, og det som hører til den kontoen.
 - **Velg en annen konto**: når flere spiller på samme enhet.
 - **Lås denne kontoen med brukernavn og passord**, så bare du kan bruke den.
 - **Logg ut**.
+- **Slett kontoen min**, nederst: fjerner kontoen med bildene og rundene dens, for godt. Du får vite hva som forsvinner, og blir spurt først.

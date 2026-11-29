@@ -6,3 +6,4 @@ Kuka pelaa nyt, ja mitä siihen tiliin kuuluu.
 - **Valitse toinen tili**: kun samalla laitteella pelaa useampi.
 - **Lukitse tämä tili käyttäjätunnuksella ja salasanalla**, jotta vain sinä voit käyttää sitä.
 - **Kirjaudu ulos**.
+- **Poista tilini**, alimpana: poistaa tilin kuvineen ja kierroksineen lopullisesti. Saat ensin tietää, mitä katoaa, ja sinulta kysytään.

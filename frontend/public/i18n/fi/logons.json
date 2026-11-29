@@ -109,8 +109,6 @@
     "badCode": "Tämä ei ole linkkikoodi: siinä on kymmenen kirjainta ja numeroa.",
     "delete": "Poista tämä tili",
     "deleted": "{{ name }} on poistettu.",
-    "confirmDelete": "Poistetaanko {{ name }} ({{ username }}) lopullisesti? Se onnistuu vain, jos tilillä ei ole palapelejä, pelattuja kierroksia eikä muita kirjautumisia.",
-    "confirmDeleteYes": "Kyllä, poista",
     "confirmNew": "Luodaanko uusi tili nimeltä {{ name }} tilin aliaksella {{ username }} kirjautumisellesi?",
     "confirmNewTaken": "Tilin alias on varattu, joten siihen lisätään neljä numeroa.",
     "confirmNewYes": "Kyllä, luo",

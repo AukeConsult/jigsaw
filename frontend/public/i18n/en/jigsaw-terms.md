@@ -50,6 +50,8 @@ We may remove a picture or a package, or close an account, that breaks these ter
 
 You can delete your own pictures at any time.
 
+You can delete your account at any time, on the account page. Its pictures, ready jigsaws and rounds are removed with it, also what others have played on its pictures, and the packages you have added or bought are gone too. This cannot be undone. A publisher deletes their own packages first.
+
 **If a package you have bought, or a picture in it, is removed, you get your money back.** This applies whether we remove it or the publisher does. You get back the full price of the package. The publisher covers the refund.
 
 ## 7. Report a problem

@@ -23,8 +23,6 @@
     "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
-    "confirmDelete": "Delete this account for good?",
-    "yesDelete": "Yes, delete",
     "name": "Name",
     "alias": "Alias"
   },

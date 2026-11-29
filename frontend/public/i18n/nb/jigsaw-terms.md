@@ -50,6 +50,8 @@ Vi kan fjerne et bilde eller en pakke, eller stenge en konto, som bryter disse v
 
 Du kan når som helst slette dine egne bilder.
 
+Du kan når som helst slette kontoen din, på kontosiden. Bildene, de ferdige puslespillene og rundene dens fjernes sammen med den, også det andre har spilt på bildene, og pakkene du har lagt til eller kjøpt, blir også borte. Dette kan ikke angres. En utgiver sletter sine egne pakker først.
+
 **Hvis en pakke du har kjøpt, eller et bilde i den, blir fjernet, får du pengene tilbake.** Det gjelder enten det er vi eller utgiveren som fjerner det. Du får tilbake hele prisen for pakken. Utgiveren dekker tilbakebetalingen.
 
 ## 7. Meld fra om et problem

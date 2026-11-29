@@ -1,0 +1,31 @@
+<div class="alert alert-danger py-2 small mb-0" role="alert" *transloco="let t">
+  <p class="fw-semibold mb-1">
+    @if (account().name) {
+      {{ t('jigsawUser.deleteAccount.ask', { name: account().name, username: account().username }) || 'Delete ' + account().name + ' (' + account().username + ') for good?' }}
+    } @else {
+      {{ t('jigsawUser.deleteAccount.askNameless') || 'Delete this account for good?' }}
+    }
+  </p>
+  <p class="mb-1">{{ t('jigsawUser.deleteAccount.removes') || 'This removes:' }}</p>
+  <ul class="mb-2">
+    <li>{{ t('jigsawUser.deleteAccount.pictures') || 'its pictures and ready jigsaws, also the rounds and favorites other people have on them' }}</li>
+    <li>{{ t('jigsawUser.deleteAccount.rounds') || 'its rounds and favorites' }}</li>
+    <li>{{ t('jigsawUser.deleteAccount.packages') || 'the packages it has added or bought' }}</li>
+    <li>{{ t('jigsawUser.deleteAccount.rest') || 'its name, picture and settings, and the information and offers it has written' }}</li>
+  </ul>
+  <p class="mb-2">{{ t('jigsawUser.deleteAccount.loginKept') || 'The email or Google sign-in itself is not deleted.' }}</p>
+  <p class="mb-2">
+    {{ t('jigsawUser.deleteAccount.packagesFirst') || 'Delete its own packages first, if it has any.' }}
+    @if (loginsMatter()) {
+      {{ t('jigsawUser.deleteAccount.loginsFirst') || 'If it has other sign-ins, remove them first.' }}
+    }
+  </p>
+  <p class="fw-semibold mb-2">{{ t('jigsawUser.deleteAccount.cannotUndo') || 'This cannot be undone.' }}</p>
+  <div class="toolbar">
+    <button type="button" class="btn btn-sm btn-danger" [disabled]="busy()" (click)="confirm()"><i class="bi bi-trash" aria-hidden="true"></i>{{ busy() ? (t('jigsawUser.deleting') || 'Deleting…') : (t('jigsawUser.deleteAccount.yes') || 'Yes, delete the account') }}</button>
+    <button type="button" class="link-action" [disabled]="busy()" (click)="cancelled.emit()">{{ t('jigsawUser.cancel') || 'Cancel' }}</button>
+  </div>
+  @if (error()) {
+    <p class="mt-2 mb-0">{{ error() }}</p>
+  }
+</div>

@@ -23,8 +23,6 @@
     "save": "Speichern",
     "cancel": "Abbrechen",
     "delete": "Löschen",
-    "confirmDelete": "Dieses Konto für immer löschen?",
-    "yesDelete": "Ja, löschen",
     "name": "Name",
     "alias": "Alias"
   },

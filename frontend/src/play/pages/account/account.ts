@@ -1,5 +1,6 @@
 import { NameAccount } from '../../components/name-account/name-account';
 import { Component, OnDestroy, OnInit, effect, inject, signal, untracked, computed } from '@angular/core';
+import { DeleteAccount } from '../../../app/jigsaw/delete-account/delete-account';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
@@ -17,12 +18,12 @@ import { AccountEdit } from '../../../app/jigsaw/account-edit';
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
  * login to one with a link code; `app-user-logins`, the logins verified for the account that plays; and `app-account-avatar`) An account that plays is shown
- * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. When nobody plays: a signed-in person has the box of their accounts, and anybody chooses an account from the list (only open ones are listed: for a locked one a person logs on first) or makes one by
+ * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. At the bottom, the account that plays (with a name or without) can be deleted (`app-delete-account`). When nobody plays: a signed-in person has the box of their accounts, and anybody chooses an account from the list (only open ones are listed: for a locked one a person logs on first) or makes one by
  * saying their name (an account that is open to anyone).
  */
 @Component({
   selector: 'play-account',
-  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, NameAccount],
+  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, NameAccount, DeleteAccount],
   providers: [provideTranslocoScope('play', 'userLevels'), AccountEdit],
   host: { class: 'd-block' },
   templateUrl: './account.html',
@@ -55,6 +56,10 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly sameUsers = signal<JigsawUserSpec[]>([]);
   /** An account the person chose but cannot play as, and why: nobody is signed in, or the login that is signed in is not verified for it. Nothing was switched. */
   protected readonly blocked = signal<{ name: string } | null>(null);
+
+  /** the account that is asked about before it is deleted (kept here, not read from who plays: the question stays while the account goes) */
+  protected readonly deleting = signal<JigsawUserSpec | null>(null);
+  protected readonly saveWaiting = () => this.edit.flush();
 
   constructor() {
     // sent here to log on (`?next=`): back there as soon as somebody plays. Only a picture's page, Add picture or a page of the admin: nothing from outside can send a person elsewhere
@@ -164,8 +169,15 @@ export class PlayAccount implements OnInit, OnDestroy {
     }
   }
 
+  /** The account is deleted: nothing of it is left to show, so home. */
+  protected async deleted(): Promise<void> {
+    this.deleting.set(null);
+    await this.router.navigateByUrl('/');
+  }
+
   /** Stop playing as this account, to choose another (the account stays, with its rounds and jigsaws). */
   protected leave(): void {
+    this.deleting.set(null);
     this.users.leave();
     this.edit.editing.set(false);
     this.mode.set(this.list()?.length ? 'choose' : 'start');
@@ -173,6 +185,7 @@ export class PlayAccount implements OnInit, OnDestroy {
 
   /** Sign out: stop playing as this account and sign out the login too (when one is signed in), and go home (`/`, the list). The account is let go first, so nothing acts as it after the login is gone. */
   protected async logout(): Promise<void> {
+    this.deleting.set(null);
     this.users.leave();
     this.edit.editing.set(false);
     this.mode.set(this.list()?.length ? 'choose' : 'start');

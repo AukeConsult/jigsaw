@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, ElementRef, afterNextRender, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../../app/core/i18n';
@@ -11,7 +11,7 @@ import { SharePicture } from '../../components/share-picture/share-picture';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 
 /**
- * The page of the route `/play/mine/picture/:id`, where a picture in the list of the user's pictures leads: **a picture that is there**. It frames the form of a picture (`play-picture-form`, the same form as Add picture) and
+ * The page of the route `/play/mine/picture/:id`, where a picture in the list of the user's pictures leads: **a picture that is there**, also a new one that was just saved on Add picture (the form then says so, and opens Advanced when the AI filled something). It frames the form of a picture (`play-picture-form`, the same form as Add picture) and
  * the rounds that have been played of the picture (`play-picture-rounds`). **The user's own picture is open for changes at once** (there is no Edit to press first), and **every change saves itself**, with Close in the form. **A picture that is in a package says so on top**, with the package as a button that opens it. On top of it: to the left **Start playing** (to the page before the puzzle) and to the right a red Delete
  * (asked first: the picture and all its rounds go). Only its owner changes a picture (an admin too; anybody else only looks), and not its picture, size or cut once rounds have been played of it: the form knows. The menu of the helper
  * (`pictureMenu`) has the way back. Close goes back to where the picture was opened from.
@@ -39,6 +39,9 @@ export class PlayPicture {
   /** opened from the page before the puzzle (`?from=round`, where the owner or an admin has Edit or delete): Cancel goes back there; after Delete there is nothing to go back to */
   protected readonly fromRound = this.address.queryParamMap.get('from') === 'round';
 
+  /** the page of a new picture sent the person here as it was saved (kept with the entry of the history) */
+  protected readonly cameSaved = (history.state?.saved as { ai: boolean } | undefined) ?? null;
+
   /** the person may change the picture (its owner, or an admin): what the form found out */
   protected readonly mayChange = signal(false);
   /** Delete was pressed and waits for "Yes" */
@@ -50,6 +53,11 @@ export class PlayPicture {
 
   constructor() {
     this.read();
+    // sent here as a new picture was saved: from the top (what scrolls is the box round the page, which keeps its place when the page changes)
+    if (this.cameSaved) {
+      const page = inject<ElementRef<HTMLElement>>(ElementRef);
+      afterNextRender(() => page.nativeElement.scrollIntoView({ block: 'start' }));
+    }
   }
 
   /** the picture as it is saved now */

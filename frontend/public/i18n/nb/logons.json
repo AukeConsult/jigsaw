@@ -109,8 +109,6 @@
     "badCode": "Det er ikke en koblingskode: den har ti bokstaver og tall.",
     "delete": "Slett denne kontoen",
     "deleted": "{{ name }} er slettet.",
-    "confirmDelete": "Slette {{ name }} ({{ username }}) for godt? Det går bare hvis kontoen ikke har noen jigsaws, ingen spilte runder og ingen andre innlogginger.",
-    "confirmDeleteYes": "Ja, slett",
     "confirmNew": "Lage en ny konto som heter {{ name }} med kontoaliaset {{ username }}, for innloggingen din?",
     "confirmNewTaken": "Kontoaliaset er tatt, så det legges til fire sifre.",
     "confirmNewYes": "Ja, lag den",

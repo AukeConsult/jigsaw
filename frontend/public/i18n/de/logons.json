@@ -109,8 +109,6 @@
     "badCode": "Das ist kein Verknüpfungscode: er besteht aus zehn Buchstaben und Ziffern.",
     "delete": "Dieses Konto löschen",
     "deleted": "{{ name }} ist gelöscht.",
-    "confirmDelete": "{{ name }} ({{ username }}) endgültig löschen? Das geht nur, wenn das Konto keine Puzzles, keine gespielten Runden und keine weiteren Anmeldungen hat.",
-    "confirmDeleteYes": "Ja, löschen",
     "confirmNew": "Ein neues Konto namens {{ name }} mit dem Konto-Alias {{ username }} für Ihre Anmeldung anlegen?",
     "confirmNewTaken": "Der Konto-Alias ist vergeben, deshalb werden vier Ziffern angehängt.",
     "confirmNewYes": "Ja, anlegen",

@@ -109,8 +109,6 @@
     "badCode": "That is not a link code: it is ten letters and digits.",
     "delete": "Delete this account",
     "deleted": "{{ name }} is deleted.",
-    "confirmDelete": "Delete {{ name }} ({{ username }}) for good? This works only when the account has no jigsaws, no rounds played and no other sign-in.",
-    "confirmDeleteYes": "Yes, delete it",
     "confirmNew": "Make a new account called {{ name }} with the alias {{ username }}, for your sign-in?",
     "confirmNewTaken": "That alias is taken, so four digits are added to it.",
     "confirmNewYes": "Yes, make it",

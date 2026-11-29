@@ -50,6 +50,8 @@ Vi får ta bort en bild eller ett paket, eller stänga ett konto, som bryter mot
 
 Du kan när som helst radera dina egna bilder.
 
+Du kan när som helst radera ditt konto, på kontosidan. Dess bilder, färdiga pussel och rundor tas bort med det, även det andra har spelat på bilderna, och de paket du har lagt till eller köpt försvinner också. Det går inte att ångra. En utgivare raderar först sina egna paket.
+
 **Om ett paket du har köpt, eller en bild i det, tas bort får du pengarna tillbaka.** Det gäller oavsett om det är vi eller utgivaren som tar bort det. Du får tillbaka hela priset för paketet. Utgivaren står för återbetalningen.
 
 ## 7. Anmäl ett problem

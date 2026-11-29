@@ -19,7 +19,7 @@ import { JigsawUserService } from '../jigsaw-user.service';
     <ng-container *transloco="let t">
       @if (inBar()) {
         <button type="button" class="nav-link d-flex align-items-center gap-1" aria-haspopup="menu" [attr.aria-expanded]="open()" [title]="current().name" [attr.aria-label]="(t('jigsawShell.language') || 'Language') + ': ' + current().name" (click)="toggle()">
-          <img class="flag" [src]="'flags/' + current().code + '.svg'" alt="" width="24" height="16"><span class="fit-label">{{ current().name }}</span><i class="bi" [class.bi-chevron-down]="!open()" [class.bi-chevron-up]="open()" aria-hidden="true"></i>
+          <img class="flag" [src]="'flags/' + current().code + '.svg'" alt="" width="24" height="16"><span class="fit-label" [class.menu-label]="wordUnder()">{{ current().name }}</span><i class="bi" [class.bi-chevron-down]="!open()" [class.bi-chevron-up]="open()" aria-hidden="true"></i>
         </button>
         @if (open()) {
           <div class="dropdown-menu show overflow-auto" [class]="fit().classes" [style.max-height.px]="fit().height" role="menu" (pointerdown)="$event.stopPropagation()">
@@ -53,6 +53,8 @@ export class LanguageSelect {
   protected readonly languages = LANGUAGES;
   /** it is one button of a bar, not a row of a list: the edge of the window the bar is at */
   readonly inBar = input<'top' | 'bottom' | 'left' | 'right' | null>(null);
+  /** the name is under the flag, as the words of the other entries of the app's menu across the top or the bottom are under their icons, and is written like them (`menu-label`); not in the bars of the admin and of signing in */
+  readonly wordUnder = input(false);
   /** where the open list lies (its classes; none: where it is in the page) and how high it may be, in pixels */
   protected readonly fit = signal({ classes: '', height: 0 });
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);

@@ -5,6 +5,7 @@ import type { ImageStore, Picture, ThumbStore } from "../src/jigsaw/jigsaw-image
 import type { PlayRecord, PlayStore } from "../src/jigsaw/plays";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
+import type { FavoriteStore } from "../src/jigsaw/jigsaw-favorites";
 import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
 import { JigsawPiece, JigsawSpec, JigsawUserSpec, JigsawUsers, PlaySpec, Plays } from "../src/models";
 
@@ -214,6 +215,25 @@ export function memoryThumbs(): ThumbStore & { files: Map<string, { data: Buffer
     },
     async remove(id) {
       files.delete(id);
+    },
+  };
+}
+
+/** the favorites in memory: what the collection `jigsaw-favorites` is in the app */
+export function memoryFavorites(): FavoriteStore {
+  const all = new Set<string>(); // `<user id> <jigsaw id>`
+  return {
+    async list(userId) {
+      return [...all].filter((key) => key.startsWith(`${userId} `)).map((key) => key.slice(userId.length + 1));
+    },
+    async add(userId, jigsawId) {
+      all.add(`${userId} ${jigsawId}`);
+    },
+    async remove(userId, jigsawId) {
+      all.delete(`${userId} ${jigsawId}`);
+    },
+    async removeAllOf(jigsawId) {
+      for (const key of all) if (key.endsWith(` ${jigsawId}`)) all.delete(key);
     },
   };
 }

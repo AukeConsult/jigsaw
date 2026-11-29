@@ -76,5 +76,20 @@
   "jigsawsFailed": "Je afbeeldingen konden niet worden gelezen: laad de pagina opnieuw.",
   "startButton": "Begin met spelen",
   "roundProtected": "Vergrendeld: gestart met een login van het account",
-  "aiNote": "Deze pagina is voor intern gebruik: ze toont hoeveel tokens de AI voor jou heeft gebruikt. Er wordt niets in rekening gebracht."
+  "aiNote": "Deze pagina is voor intern gebruik: ze toont hoeveel tokens de AI voor jou heeft gebruikt. Er wordt niets in rekening gebracht.",
+  "deleteAccount": {
+    "ask": "{{ name }} ({{ username }}) definitief verwijderen?",
+    "askNameless": "Dit account definitief verwijderen?",
+    "removes": "Dit wordt verwijderd:",
+    "pictures": "de afbeeldingen en kant-en-klare puzzels van het account, ook de rondes en favorieten die anderen erop hebben",
+    "rounds": "de rondes en favorieten van het account",
+    "packages": "de pakketten die het account heeft toegevoegd of gekocht",
+    "rest": "de naam, afbeelding en instellingen van het account, en de informatie en aanbiedingen die het heeft geschreven",
+    "loginKept": "De login met e-mail of Google zelf wordt niet verwijderd.",
+    "packagesFirst": "Verwijder eerst de eigen pakketten van het account, als het die heeft.",
+    "loginsFirst": "Heeft het andere logins, verwijder die dan eerst.",
+    "cannotUndo": "Dit kan niet ongedaan worden gemaakt.",
+    "yes": "Ja, account verwijderen",
+    "failed": "Het account kon niet worden verwijderd: probeer het opnieuw."
+  }
 }

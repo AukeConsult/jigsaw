@@ -109,8 +109,6 @@
     "badCode": "Det er ikke en linkkode: den har ti bogstaver og tal.",
     "delete": "Slet denne konto",
     "deleted": "{{ name }} er slettet.",
-    "confirmDelete": "Slet {{ name }} ({{ username }}) for altid? Det virker kun, hvis kontoen ingen puslespil har, ingen spillede runder og ingen andre logins.",
-    "confirmDeleteYes": "Ja, slet",
     "confirmNew": "Oprette en ny konto, der hedder {{ name }}, med kontoaliaset {{ username }}, til dit login?",
     "confirmNewTaken": "Kontoaliaset er optaget, så der tilføjes fire cifre.",
     "confirmNewYes": "Ja, opret den",

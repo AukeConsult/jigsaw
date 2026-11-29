@@ -23,8 +23,6 @@
     "save": "Opslaan",
     "cancel": "Annuleren",
     "delete": "Verwijderen",
-    "confirmDelete": "Dit account voorgoed verwijderen?",
-    "yesDelete": "Ja, verwijderen",
     "name": "Naam",
     "alias": "Alias"
   },

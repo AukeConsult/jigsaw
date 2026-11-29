@@ -274,6 +274,13 @@ export class NewPicture {
     if (this.editId() && !this.name().trim()) this.name.set(this.original?.name ?? '');
   }
 
+  /** The form says what is saved now: for a new picture that was just saved, on its own page (`ai`: the AI filled something in). */
+  markSaved(ai: boolean): void {
+    this.filledByAi.set(ai);
+    this.kept.set(this.choices());
+    this.savedHere.set(true);
+  }
+
   /** A save begins: nothing said about the one before holds. */
   private begin(): void {
     this.savedId.set(null);

@@ -76,5 +76,20 @@
   "jigsawsFailed": "Could not read your pictures: reload the page.",
   "startButton": "Start playing",
   "roundProtected": "Locked: started with a sign-in of this account",
-  "aiNote": "This page is for internal use: it shows how many tokens the AI has used for you. It is not billed."
+  "aiNote": "This page is for internal use: it shows how many tokens the AI has used for you. It is not billed.",
+  "deleteAccount": {
+    "ask": "Delete {{ name }} ({{ username }}) for good?",
+    "askNameless": "Delete this account for good?",
+    "removes": "This removes:",
+    "pictures": "its pictures and ready jigsaws, also the rounds and favorites other people have on them",
+    "rounds": "its rounds and favorites",
+    "packages": "the packages it has added or bought",
+    "rest": "its name, picture and settings, and the information and offers it has written",
+    "loginKept": "The email or Google sign-in itself is not deleted.",
+    "packagesFirst": "Delete its own packages first, if it has any.",
+    "loginsFirst": "If it has other sign-ins, remove them first.",
+    "cannotUndo": "This cannot be undone.",
+    "yes": "Yes, delete the account",
+    "failed": "Could not delete the account: try again."
+  }
 }

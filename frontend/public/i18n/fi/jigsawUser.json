@@ -76,5 +76,20 @@
   "jigsawsFailed": "Kuviasi ei voitu lukea: lataa sivu uudelleen.",
   "startButton": "Aloita pelaaminen",
   "roundProtected": "Lukittu: aloitettu tilin kirjautumisella",
-  "aiNote": "Tämä sivu on sisäiseen käyttöön: se näyttää, kuinka monta tokenia tekoäly on käyttänyt puolestasi. Siitä ei laskuteta."
+  "aiNote": "Tämä sivu on sisäiseen käyttöön: se näyttää, kuinka monta tokenia tekoäly on käyttänyt puolestasi. Siitä ei laskuteta.",
+  "deleteAccount": {
+    "ask": "Poistetaanko {{ name }} ({{ username }}) lopullisesti?",
+    "askNameless": "Poistetaanko tämä tili lopullisesti?",
+    "removes": "Tämä poistaa:",
+    "pictures": "tilin kuvat ja valmiit palapelit, myös muiden niillä pelaamat kierrokset ja suosikit",
+    "rounds": "tilin kierrokset ja suosikit",
+    "packages": "paketit, jotka tili on lisännyt tai ostanut",
+    "rest": "tilin nimen, kuvan ja asetukset sekä sen kirjoittamat tiedotteet ja tarjoukset",
+    "loginKept": "Itse sähköposti- tai Google-kirjautumista ei poisteta.",
+    "packagesFirst": "Poista ensin tilin omat paketit, jos sillä on niitä.",
+    "loginsFirst": "Jos tilillä on muita kirjautumisia, poista ne ensin.",
+    "cannotUndo": "Tätä ei voi perua.",
+    "yes": "Kyllä, poista tili",
+    "failed": "Tiliä ei voitu poistaa: yritä uudelleen."
+  }
 }

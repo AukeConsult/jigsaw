@@ -343,10 +343,12 @@ export class JigsawUserService {
     if (this.user()) await this.update(choice);
   }
 
-  /** Deletes a user for good; the server only does it when nothing is attached to it (no jigsaws, no rounds played, no other login), and says why when not. Lets the user go when it was the one playing. */
+  /** Deletes an account for good, with all it has; the server says why when it may not be. One that played here is let go, also as this browser's account without a name. */
   async remove(id: string): Promise<void> {
     await firstValueFrom(this.http.delete(this.url(id)));
+    if (storedAnonymousId() === id) rememberAnonymousId(null);
     if (this.user()?.id === id) this.leave();
+    await this.auth.loadLinked(); // it is not an account of the sign-in any more
   }
 
   /** Stops playing as this user (the user stays in the database). */

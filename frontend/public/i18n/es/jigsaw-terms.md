@@ -50,6 +50,8 @@ Podemos eliminar una imagen o un paquete, o cerrar una cuenta, que incumpla esta
 
 Puedes borrar tus propias imágenes en cualquier momento.
 
+Puedes eliminar tu cuenta en cualquier momento, en la página de la cuenta. Sus imágenes, puzles listos y partidas se eliminan con ella, también lo que otras personas han jugado en sus imágenes, y los paquetes que has añadido o comprado desaparecen también. Esto no se puede deshacer. Un editor borra antes sus propios paquetes.
+
 **Si se elimina un paquete que has comprado, o una imagen que contiene, se te devuelve el dinero.** Esto vale tanto si lo eliminamos nosotros como si lo hace el editor. Recuperas el precio completo del paquete. El editor asume el reembolso.
 
 ## 7. Informar de un problema

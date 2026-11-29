@@ -279,13 +279,12 @@ export class JigsawUsers {
   }
 
   /**
-   * Why a user may not be deleted, or '': a user is deleted only when nothing is attached to it: no jigsaw it owns, no round it has played (a round nobody moved a piece in does not count), and no
-   * login besides the one that asks (`logins` is how many logins are verified for it; the one that asks may be one of them).
+   * Why an account may not be deleted, or '': **an account is deleted with all it has** (its pictures, rounds and hearts), except while it still has packages (other accounts may have added or bought them:
+   * they are deleted first, one by one) or another login besides the one that asks (`logins` is how many logins are verified for it; the one that asks may be one of them).
    */
-  static removeError(use: { jigsaws: number; rounds: number; logins: number }): string {
-    if (use.jigsaws) return 'This account owns jigsaws: delete them first.';
-    if (use.rounds) return 'This account has played rounds: delete them first.';
-    if (use.logins > 1) return 'Other logins are verified for this account: take them away first.';
+  static removeError(has: { packages: number; logins: number }): string {
+    if (has.packages) return 'This account has packages: delete them first.';
+    if (has.logins > 1) return 'Other logins are verified for this account: take them away first.';
     return '';
   }
 

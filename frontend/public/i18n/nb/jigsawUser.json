@@ -76,5 +76,20 @@
   "jigsawsFailed": "Kunne ikke lese bildene dine: last siden på nytt.",
   "startButton": "Begynn å spille",
   "roundProtected": "Låst: startet med en innlogging på kontoen",
-  "aiNote": "Denne siden er til internt bruk: den viser hvor mange tokens KI-en har brukt for deg. Det faktureres ikke."
+  "aiNote": "Denne siden er til internt bruk: den viser hvor mange tokens KI-en har brukt for deg. Det faktureres ikke.",
+  "deleteAccount": {
+    "ask": "Slette {{ name }} ({{ username }}) for godt?",
+    "askNameless": "Slette denne kontoen for godt?",
+    "removes": "Dette fjernes:",
+    "pictures": "kontoens bilder og ferdige puslespill, også rundene og favorittene andre har på dem",
+    "rounds": "kontoens runder og favoritter",
+    "packages": "pakkene kontoen har lagt til eller kjøpt",
+    "rest": "kontoens navn, bilde og innstillinger, og informasjonen og tilbudene den har skrevet",
+    "loginKept": "Selve innloggingen med e-post eller Google slettes ikke.",
+    "packagesFirst": "Slett kontoens egne pakker først, hvis den har noen.",
+    "loginsFirst": "Har den andre innlogginger, fjerner du dem først.",
+    "cannotUndo": "Dette kan ikke angres.",
+    "yes": "Ja, slett kontoen",
+    "failed": "Kunne ikke slette kontoen: prøv igjen."
+  }
 }

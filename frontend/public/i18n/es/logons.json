@@ -109,8 +109,6 @@
     "badCode": "Eso no es un código de enlace: tiene diez letras y dígitos.",
     "delete": "Eliminar esta cuenta",
     "deleted": "{{ name }} se ha eliminado.",
-    "confirmDelete": "¿Eliminar a {{ name }} ({{ username }}) para siempre? Solo funciona si la cuenta no tiene puzles, ni partidas jugadas ni otros inicios de sesión.",
-    "confirmDeleteYes": "Sí, eliminar",
     "confirmNew": "¿Crear una cuenta nueva llamada {{ name }} con el alias de la cuenta {{ username }}, para tu inicio de sesión?",
     "confirmNewTaken": "Ese alias de la cuenta está ocupado, así que se añaden cuatro cifras.",
     "confirmNewYes": "Sí, crearlo",

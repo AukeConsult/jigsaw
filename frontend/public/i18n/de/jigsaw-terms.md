@@ -50,6 +50,8 @@ Wir dürfen ein Bild oder ein Paket entfernen oder ein Konto schließen, das geg
 
 Du kannst deine eigenen Bilder jederzeit löschen.
 
+Du kannst dein Konto jederzeit auf der Kontoseite löschen. Seine Bilder, fertigen Puzzles und Runden werden mit ihm entfernt, auch das, was andere auf den Bildern gespielt haben, und die Pakete, die du hinzugefügt oder gekauft hast, sind dann ebenfalls weg. Das lässt sich nicht rückgängig machen. Ein Herausgeber löscht zuerst seine eigenen Pakete.
+
 **Wird ein von dir gekauftes Paket oder ein Bild darin entfernt, bekommst du dein Geld zurück.** Das gilt unabhängig davon, ob wir oder der Herausgeber es entfernen. Du erhältst den vollen Preis des Pakets zurück. Die Rückerstattung trägt der Herausgeber.
 
 ## 7. Ein Problem melden

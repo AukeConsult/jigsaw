@@ -5,4 +5,4 @@ Tee omasta kuvasta palapeli.
 - **Valitse kuva**, ja käytä **Säädä rajausta**, jos haluat muuttaa näkyvää osaa.
 - Valitse **Kuva** (palat valitaan joka kierroksella) tai **Valmis palapeli**.
 - Anna nimi ja kuvaus, tai anna tekoälyn ehdottaa tyhjiksi jääneet. Nimi ja mahdollinen kuvaus käännetään muille kielille, kun tallennat. Kirjoita ne lomakkeen ilmoittamalla kielellä.
-- Uusi kuva on yksityinen, kunnes muutat sen. Paina **Tallenna**. Sen jälkeen siirryt palapeliin.
+- Uusi kuva on yksityinen, kunnes muutat sen. Paina **Tallenna**. Sen jälkeen pysyt kuvassa, jotta voit tarkistaa tekoälyn täyttämät tiedot ja muuttaa niitä. **Aloita pelaaminen** on ylhäällä.

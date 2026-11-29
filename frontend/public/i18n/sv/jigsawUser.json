@@ -76,5 +76,20 @@
   "jigsawsFailed": "Kunde inte läsa dina bilder: ladda om sidan.",
   "startButton": "Börja spela",
   "roundProtected": "Låst: startad med en inloggning på kontot",
-  "aiNote": "Den här sidan är för internt bruk: den visar hur många tokens AI:n har använt för dig. Det faktureras inte."
+  "aiNote": "Den här sidan är för internt bruk: den visar hur många tokens AI:n har använt för dig. Det faktureras inte.",
+  "deleteAccount": {
+    "ask": "Ta bort {{ name }} ({{ username }}) för gott?",
+    "askNameless": "Ta bort det här kontot för gott?",
+    "removes": "Det här tas bort:",
+    "pictures": "kontots bilder och färdiga pussel, även de rundor och favoriter andra har på dem",
+    "rounds": "kontots rundor och favoriter",
+    "packages": "de paket kontot har lagt till eller köpt",
+    "rest": "kontots namn, bild och inställningar, och den information och de erbjudanden det har skrivit",
+    "loginKept": "Själva inloggningen med e-post eller Google tas inte bort.",
+    "packagesFirst": "Radera först kontots egna paket, om det har några.",
+    "loginsFirst": "Har det andra inloggningar tar du bort dem först.",
+    "cannotUndo": "Det går inte att ångra.",
+    "yes": "Ja, ta bort kontot",
+    "failed": "Det gick inte att ta bort kontot: försök igen."
+  }
 }

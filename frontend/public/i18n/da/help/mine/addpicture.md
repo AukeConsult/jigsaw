@@ -5,4 +5,4 @@ Gør et af dine egne billeder til et puslespil.
 - **Vælg billede**, og brug **Justér udsnittet**, hvis du vil ændre, hvad der vises.
 - Vælg **Et billede** (brikkerne vælges i hver runde) eller **Et færdigt puslespil**.
 - Giv det navn og beskrivelse, eller lad AI foreslå det, der er tomt. Navnet, og en beskrivelse hvis du skriver en, oversættes til de andre sprog, når du gemmer. Skriv på det sprog, formularen angiver.
-- Et nyt billede er privat, indtil du ændrer det. Tryk på **Gem**. Derefter går du videre til puslespillet.
+- Et nyt billede er privat, indtil du ændrer det. Tryk på **Gem**. Derefter bliver du på billedet, så du kan se det, AI’en udfyldte, igennem og ændre det. **Begynd at spille** står øverst.

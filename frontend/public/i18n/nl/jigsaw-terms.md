@@ -50,6 +50,8 @@ Wij mogen een foto of een pakket verwijderen, of een account sluiten, dat deze v
 
 Je kunt je eigen foto's altijd verwijderen.
 
+Je kunt je account altijd verwijderen, op de accountpagina. De afbeeldingen, kant-en-klare puzzels en rondes worden mee verwijderd, ook wat anderen op de afbeeldingen hebben gespeeld, en de pakketten die je hebt toegevoegd of gekocht zijn dan ook weg. Dit kan niet ongedaan worden gemaakt. Een uitgever verwijdert eerst zijn eigen pakketten.
+
 **Als een pakket dat je hebt gekocht, of een foto daarin, wordt verwijderd, krijg je je geld terug.** Dat geldt zowel wanneer wij het verwijderen als wanneer de uitgever dat doet. Je krijgt de volledige prijs van het pakket terug. De uitgever draagt de terugbetaling.
 
 ## 7. Een probleem melden

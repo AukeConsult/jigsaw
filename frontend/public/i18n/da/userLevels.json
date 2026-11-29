@@ -23,8 +23,6 @@
     "save": "Gem",
     "cancel": "Annuller",
     "delete": "Slet",
-    "confirmDelete": "Slette denne konto for altid?",
-    "yesDelete": "Ja, slet",
     "name": "Navn",
     "alias": "Alias"
   },

@@ -109,8 +109,6 @@
     "badCode": "Ce n'est pas un code de liaison : il comporte dix lettres et chiffres.",
     "delete": "Supprimer ce compte",
     "deleted": "{{ name }} est supprimé.",
-    "confirmDelete": "Supprimer {{ name }} ({{ username }}) définitivement ? C’est possible seulement si le compte n’a aucun puzzle, aucune partie jouée et aucune autre connexion.",
-    "confirmDeleteYes": "Oui, supprimer",
     "confirmNew": "Créer un nouveau compte nommé {{ name }} avec l'alias {{ username }}, pour votre connexion ?",
     "confirmNewTaken": "Cet alias est pris, quatre chiffres sont donc ajoutés.",
     "confirmNewYes": "Oui, le créer",

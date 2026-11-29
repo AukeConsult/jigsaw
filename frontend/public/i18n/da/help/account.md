@@ -6,3 +6,4 @@ Hvem der spiller nu, og det der hører til den konto.
 - **Vælg en anden konto**: når flere spiller på samme enhed.
 - **Lås denne konto med brugernavn og adgangskode**, så kun du kan bruge den.
 - **Log ud**.
+- **Slet min konto**, nederst: fjerner kontoen med dens billeder og runder, for altid. Du får at vide, hvad der forsvinder, og bliver spurgt først.

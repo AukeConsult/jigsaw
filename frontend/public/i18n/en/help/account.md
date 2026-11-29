@@ -6,3 +6,4 @@ Who is playing now, and what belongs to that account.
 - **Choose another account**: when several people play on the same device.
 - **Lock this account with user name and password**, so only you can use it.
 - **Sign out**.
+- **Delete my account**, at the bottom: removes the account with its pictures and rounds, for good. You are told what goes and asked first.

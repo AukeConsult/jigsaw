@@ -6,3 +6,4 @@ Vem som spelar nu, och det som hör till det kontot.
 - **Välj ett annat konto**: när flera spelar på samma enhet.
 - **Lås det här kontot med användarnamn och lösenord**, så att bara du kan använda det.
 - **Logga ut**.
+- **Ta bort mitt konto**, längst ner: tar bort kontot med dess bilder och rundor, för gott. Du får veta vad som försvinner och blir tillfrågad först.

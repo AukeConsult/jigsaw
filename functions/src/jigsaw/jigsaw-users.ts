@@ -48,10 +48,12 @@ export interface UserStore {
   anonymousUnusedSince(before: number, max: number): Promise<JigsawUserSpec[]>;
 }
 
-/** What is attached to a user, so the page can be told whether it may be deleted: the jigsaws it owns and the rounds it has played; `clearFresh` takes away its rounds nobody moved a piece in. */
+/** What an account has beside its own document: asked about and taken away when it is deleted. */
 export interface UserUse {
-  count(userId: string): Promise<{ jigsaws: number; rounds: number }>;
-  clearFresh(userId: string): Promise<void>;
+  /** how many packages it has: it is not deleted while it has one (`JigsawUsers.removeError`) */
+  packages(userId: string): Promise<number>;
+  /** takes away what it has: its pictures (with the rounds and hearts of everybody on them), its own rounds and hearts, and the tiles it has written */
+  purge(userId: string): Promise<void>;
   /** an account without a name got one: what carries its name is changed */
   named?(userId: string, name: string): Promise<void>;
 }
@@ -275,18 +277,20 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     res.status(204).end();
   });
 
-  // DELETE /:id: a user with nothing attached (see `JigsawUsers.removeError`); the gate has already seen that the login is one of its logins when it has any
+  // DELETE /:id: the account with all it has, for good (`UserUse.purge`; `JigsawUsers.removeError` says when not). Only the account itself or an admin: for one with logins the gate has already seen that
+  // the login is one of them (or an admin's); an open one is deleted only by a call that acts as it. The account itself goes last, so a delete that was cut short can be asked for again.
   router.delete("/:id", async (req, res) => {
     const user = await accountOf(req, res);
     if (!user) return;
-    const attached = use ? await use.count(user.id) : { jigsaws: 0, rounds: 0 };
-    // an admin deleting the account of another is not one of its logins and cannot take them away: the logins do not count then; the last admin is not deleted
     const me = askerOf(req);
-    const byAdmin = !!levels && me !== user.id && UserLevels.isAdmin(await levels.of(me));
-    const why = JigsawUsers.removeError({ ...attached, logins: byAdmin ? 0 : JigsawUsers.logonsOf(user).length });
+    const admin = !!levels && UserLevels.isAdmin(await levels.of(me));
+    if (!admin && me !== user.id && !JigsawUsers.requiresLogon(user)) return bad(res, "Only the account itself can delete it.", 403);
+    // an admin deleting the account of another is not one of its logins and cannot take them away: the logins do not count then; the last admin is not deleted
+    const byAdmin = admin && me !== user.id;
+    const why = JigsawUsers.removeError({ packages: use ? await use.packages(user.id) : 0, logins: byAdmin ? 0 : JigsawUsers.logonsOf(user).length });
     if (why) return bad(res, why, 409);
     if (levels && UserLevels.isAdmin(UserLevels.of(user)) && !UserLevels.otherAdmins(await adminsAmong(store), user.id)) return bad(res, UserLevels.changeError("admin", "user", 0), 409);
-    await use?.clearFresh(user.id);
+    await use?.purge(user.id);
     await pictures.remove(user.id);
     await store.remove(user.id);
     levels?.forget(user.id);
