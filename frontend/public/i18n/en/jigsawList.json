@@ -17,7 +17,7 @@
   },
   "owner": "Publisher",
   "more": "Show more",
-  "go": "Show",
+  "go": "Show home page",
   "findTitle": "Filter pictures",
   "matchOne": "{{ count }} picture matches",
   "matchMany": "{{ count }} pictures match",

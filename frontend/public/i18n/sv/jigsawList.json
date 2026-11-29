@@ -17,7 +17,7 @@
   },
   "owner": "Utgivare",
   "more": "Visa fler",
-  "go": "Visa",
+  "go": "Visa startsidan",
   "findTitle": "Filtrera bilder",
   "matchOne": "{{ count }} bild passar",
   "matchMany": "{{ count }} bilder passar",

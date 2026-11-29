@@ -7,14 +7,15 @@ import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawFilter, JigsawFilters } from '../../../app/models/shared/jigsaw-filter';
 import { JigsawFacets } from '../../../app/models/shared/jigsaw-search';
 import { PlayListFilter } from '../../play-list-filter';
+import { BackLink } from '../../../app/back-link/back-link';
 
 /**
  * The page of the route `/play/prefs`, the preferences: **a page made of the shared component `app-jigsaw-filter`, the "Filter pictures" choices**. What is ticked is kept at once on the device and with the user, and is what the picture list is filtered by (`PlayListFilter`), so the list shows only the pictures that match; how many match, and how many there are for each choice, is counted
- * by the server (`/jigsaw-search/facets`). The title is only for a screen reader; **Show** is under the choices: it goes back to the home page (the list), where the choices are already used. Its texts are the scope `jigsawList`, in every language.
+ * by the server (`/jigsaw-search/facets`). The title is only for a screen reader; **Show home page** is under the choices: it goes to the home page (the list), where the choices are already used. Its texts are the scope `jigsawList`, in every language.
  */
 @Component({
   selector: 'play-prefs',
-  imports: [TranslocoDirective, RouterLink, JigsawFilterBar],
+  imports: [TranslocoDirective, RouterLink, JigsawFilterBar, BackLink],
   providers: [provideTranslocoScope('jigsawList')],
   host: { class: 'd-block' },
   templateUrl: './prefs.html',

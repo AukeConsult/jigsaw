@@ -123,13 +123,12 @@ export const listMenu: PlayMenu = (user) => {
 };
 
 /**
- * The menu of the info pages (`/play/info/...`): the way home (the brand), **Back** to the page the person came from (the whole menu changed when they pressed Help, and the logo alone does not say how to get back), and every page of the info,
+ * The menu of the info pages (`/play/info/...`): the way home (the brand) and every page of the info,
  * one entry each (the welcome, the help, the about page, the terms of use and, when this is not the installed app already, how to install it). **They all take each other's place in the history** (`replace`), so the back button of the device also leaves the
  * info in one press, to where the person came from, however many of its pages were opened. (A link from one info page to another does the same.)
  */
 export const infoMenu: PlayMenu = () => [
   BRAND,
-  { icon: 'bi-arrow-left', route: '/play/info/back', replace: true, key: 'play.infoBack', english: 'Back' },
   { icon: 'bi-stars', route: '/play/info/welcome', replace: true, key: 'play.infoWelcome', english: 'Welcome' },
   { icon: 'bi-book', route: '/play/info/help', replace: true, key: 'play.infoHelp', english: 'Help' },
   { icon: 'bi-info-circle', route: '/play/info/about', replace: true, key: 'play.infoAbout', english: 'About' },

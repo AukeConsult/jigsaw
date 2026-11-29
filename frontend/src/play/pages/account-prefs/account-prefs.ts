@@ -14,6 +14,7 @@ import { goBack } from '../../go-back';
 import { PlayHomeChoices } from '../../components/home-choices/home-choices';
 import { PlayMenuChoice } from '../../components/menu-choice/menu-choice';
 import { PlayTextSizeChoice } from '../../components/text-size-choice/text-size-choice';
+import { BackLink } from '../../../app/back-link/back-link';
 
 /**
  * The page of the route `/play/account/preferences`: **the preferences** (not the filter of the picture list, which is `/play/prefs`), **in two cards**: Appearance (the theme of the app, `app-play-look-choice`, how big its
@@ -23,10 +24,11 @@ import { PlayTextSizeChoice } from '../../components/text-size-choice/text-size-
  */
 @Component({
   selector: 'play-account-prefs',
-  imports: [TranslocoDirective, RouterLink, PlayLookChoice, PlayHomeChoices, PlayMenuChoice, LanguageField, PlayTextSizeChoice],
+  imports: [TranslocoDirective, RouterLink, PlayLookChoice, PlayHomeChoices, PlayMenuChoice, LanguageField, PlayTextSizeChoice, BackLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `<main class="container-fluid page-margin page-max" *transloco="let t">
+    <app-back-link class="mb-2" />
     <!-- two cards, beside each other on a wide screen: how the app looks (with the home page, the menu and the language as parts of it), and the pieces with their effects and sound -->
     <div class="row row-cols-1 row-cols-lg-2 g-2 g-lg-3 align-items-start">
       <div class="col">

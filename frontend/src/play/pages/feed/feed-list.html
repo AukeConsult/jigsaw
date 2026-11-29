@@ -1,4 +1,5 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
+  <app-back-link class="mb-2" />
   <h1 class="page-title mb-1"><i class="bi me-2" [class]="icon" aria-hidden="true"></i>{{ kind === 'info' ? (t('play.feed.infoTitle') || 'Information on the home page') : kind === 'offer' ? (t('play.feed.offersTitle') || 'Offers on the home page') : (t('play.feed.packagesTitle') || 'Packages you make for the public') }}</h1>
   @if (kind === 'package' && help()) {
     <!-- what a package is and how one reaches other people, said here, where they are made; the person can close it -->

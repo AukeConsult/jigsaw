@@ -1,16 +1,12 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
-  @if (fromList) {
-    <!-- opened from the home page (also only to look): the way back is at the top -->
-    <div class="toolbar mb-2">
-      <a class="link-action" routerLink="/play/list"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.infoBack') || 'Back' }}</a>
-    </div>
-  }
-  @if (packagePage) {
-    <!-- opened from the detail of a package: the way back is at the top -->
-    <div class="toolbar mb-2">
+  <!-- the way back is at the top: to the package one came from, else to where one was -->
+  <div class="toolbar mb-2">
+    @if (packagePage) {
       <a class="link-action" [routerLink]="packagePage"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.feed.backToPackage') || 'Back to the package' }}</a>
-    </div>
-  }
+    } @else {
+      <app-back-link />
+    }
+  </div>
   <!-- on top, where they are seen: to the left the way to play the picture, to the right Delete (asked first). The form of the user's own picture is open for changes at once (Save and Cancel are in it) -->
   @if (picture() || mayChange()) {
     <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 mb-2">

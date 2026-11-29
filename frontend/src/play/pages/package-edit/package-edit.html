@@ -14,12 +14,12 @@
       }
     </div>
     <!-- the two parts of a package, numbered in the order a new one is made -->
-    <nav class="nav nav-pills nav-fill gap-2 mb-3" [attr.aria-label]="t('play.feed.packageOne') || 'Package'">
-      <a class="nav-link border" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" [routerLink]="['/play/mine/packages', id ?? 'new']">
+    <nav class="nav nav-pills nav-fill step-tabs gap-2 mb-3" [attr.aria-label]="t('play.feed.packageOne') || 'Package'">
+      <a class="nav-link" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page" [routerLink]="['/play/mine/packages', id ?? 'new']">
         <span class="badge rounded-pill text-bg-light border me-2">1</span>{{ t('play.feed.tabAbout') || 'About the package' }}
       </a>
       <!-- open also for a new package: what is typed is saved on the way (`savedOnTheWay`) -->
-      <a class="nav-link border" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLink]="['/play/mine/packages', id ?? 'new', 'pictures']">
+      <a class="nav-link" routerLinkActive="active" ariaCurrentWhenActive="page" [routerLink]="['/play/mine/packages', id ?? 'new', 'pictures']">
         <span class="badge rounded-pill text-bg-light border me-2">2</span>@if (page.moving()) {<span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>}{{ t('play.feed.addPictures') || 'Add pictures' }}@if (page.pictureCount()) { ({{ page.pictureCount() }})}
       </a>
     </nav>

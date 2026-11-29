@@ -6,6 +6,7 @@ import { FeedTile } from '../../../app/jigsaw/feed-tile/feed-tile';
 import { FeedService } from '../../../app/jigsaw/feed.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { FeedItem, FeedItemData, FeedItems } from '../../../app/models/shared/feed-item';
+import { BackLink } from '../../../app/back-link/back-link';
 
 /**
  * The page of the route `/play/mine/my-packages`, **My packages** of the user menu: the packages as tiles (the same tile as on the home page), which open them. **The ones the user has added or bought**, and for a
@@ -13,10 +14,11 @@ import { FeedItem, FeedItemData, FeedItems } from '../../../app/models/shared/fe
  */
 @Component({
   selector: 'play-my-packages',
-  imports: [TranslocoDirective, RouterLink, FeedTile],
+  imports: [TranslocoDirective, RouterLink, FeedTile, BackLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `<main class="container-fluid page-margin" *transloco="let t">
+    <app-back-link class="mb-2" />
     <h1 class="page-title mb-3"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ t('play.myPackages') || 'My packages' }}</h1>
     @if (got() === null) {
       <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>

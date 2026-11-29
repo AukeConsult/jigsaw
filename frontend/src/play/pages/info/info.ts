@@ -5,6 +5,7 @@ import { GuideDocument } from '../../../app/guide/guide-document';
 import { InstallDocument } from '../../../app/guide/install-document';
 import { Welcome } from '../../../app/jigsaw/welcome/welcome';
 import { HelpPage } from '../../help-pages';
+import { BackLink } from '../../../app/back-link/back-link';
 
 /** The documents of the info, one for each page (the route data `doc`). */
 type InfoDoc = 'welcome' | 'help' | 'about' | 'terms' | 'install';
@@ -16,11 +17,12 @@ type InfoDoc = 'welcome' | 'help' | 'about' | 'terms' | 'install';
  */
 @Component({
   selector: 'play-info',
-  imports: [Welcome, GuideDocument, InstallDocument, RouterLink, TranslocoDirective],
+  imports: [Welcome, GuideDocument, InstallDocument, RouterLink, TranslocoDirective, BackLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
     <main class="container-fluid page-margin page-max guide-full">
+      <app-back-link class="mb-2" />
       @switch (doc) {
         @case ('welcome') {
           <app-welcome />

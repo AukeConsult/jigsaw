@@ -17,7 +17,7 @@
   },
   "owner": "Éditeur",
   "more": "Afficher plus",
-  "go": "Afficher",
+  "go": "Afficher la page d’accueil",
   "findTitle": "Filtrer les images",
   "matchOne": "{{ count }} image correspond",
   "matchMany": "{{ count }} images correspondent",

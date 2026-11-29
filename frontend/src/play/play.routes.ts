@@ -1,5 +1,4 @@
-import { inject } from '@angular/core';
-import { Router, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { packageEditorGuard, publisherGuard } from '../app/jigsaw/publisher.guard';
 import { verifiedGuard } from '../app/jigsaw/verified.guard';
 import { accountMenu, infoMenu, pageMenu, jigsawMenu, listMenu, pictureMenu, roundMenu, mineMenu, packagesMenu, publishMenu } from './helper/menus';
@@ -25,7 +24,7 @@ import { PlayRound } from './pages/round/round';
 import { PlayJigsaw } from './pages/jigsaw/jigsaw';
 import { PlayAccountPrefs } from './pages/account-prefs/account-prefs';
 import { PlayMain } from './play-main/play-main';
-import { lastPage, pageBeforeInfo } from './last-page';
+import { lastPage } from './last-page';
 import { HELP_PAGES, helpPage } from './help-pages';
 
 /**
@@ -57,7 +56,6 @@ export const PLAY_ROUTES: Routes = [
         data: { menu: infoMenu },
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'help' }, // /play/info has no page of its own: it is the help
-          { path: 'back', redirectTo: () => inject(Router).parseUrl(pageBeforeInfo()) }, // Back, in the menu and on the pages: to where the person was before the info
           { path: 'welcome', component: PlayInfo, title: 'Welcome', data: { doc: 'welcome' } },
           { path: 'help', component: PlayInfo, title: 'Help', data: { doc: 'help' } }, // the whole guide
           ...HELP_PAGES.map((page) => ({ path: `help/${page}`, component: PlayInfo, title: 'Help', data: { doc: 'help', page } })), // the help of one page of the app

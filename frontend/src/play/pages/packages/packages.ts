@@ -4,6 +4,7 @@ import { FeedTile } from '../../../app/jigsaw/feed-tile/feed-tile';
 import { FeedService } from '../../../app/jigsaw/feed.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { FeedItem, PackageItem } from '../../../app/models/shared/feed-item';
+import { BackLink } from '../../../app/back-link/back-link';
 
 /**
  * The page of the route `/play/packages`: **every package there is to get, as tiles** (the same tile as on the home page: a picture of it, its title and words, free or its price), so a person can find one. The ones the
@@ -11,11 +12,12 @@ import { FeedItem, PackageItem } from '../../../app/models/shared/feed-item';
  */
 @Component({
   selector: 'play-packages',
-  imports: [TranslocoDirective, FeedTile],
+  imports: [TranslocoDirective, FeedTile, BackLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
     <main class="container-fluid page-margin" *transloco="let t">
+      <app-back-link class="mb-2" />
       <h1 class="page-title mb-3"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ t('play.allPackages') || 'Packages' }}</h1>
       @if (loading()) {
         <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>

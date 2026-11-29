@@ -15,6 +15,7 @@ import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../app/models/shared/tile-shape';
 import { PlayCard } from '../../components/play-card/play-card';
 import { FEED_PATHS, priceText } from '../feed/feed-kind';
+import { BackLink } from '../../../app/back-link/back-link';
 
 /**
  * The page of the route `/play/package/:id`, where a package tile leads: **a package**, with its words in the language that is chosen, whether it is free or what it costs, who published it, and its pictures as cards. **Its owner has a button on top to edit it** (an admin too, unless they have added it: then they look as a buyer does). On top is also the
@@ -23,7 +24,7 @@ import { FEED_PATHS, priceText } from '../feed/feed-kind';
  */
 @Component({
   selector: 'play-package',
-  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify],
+  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, BackLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './package.html',

@@ -14,6 +14,7 @@ import { MyLogonUsers } from '../../../app/logons/my-logon-users/my-logon-users'
 import { UserLogins } from '../../../app/logons/user-logins/user-logins';
 import { JigsawUsers, JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, USER_NAME_MAX } from '../../../app/models/shared/jigsaw-user';
 import { AccountEdit } from '../../../app/jigsaw/account-edit';
+import { BackLink } from '../../../app/back-link/back-link';
 
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
@@ -23,7 +24,7 @@ import { AccountEdit } from '../../../app/jigsaw/account-edit';
  */
 @Component({
   selector: 'play-account',
-  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, NameAccount, DeleteAccount],
+  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, NameAccount, DeleteAccount, BackLink],
   providers: [provideTranslocoScope('play', 'userLevels'), AccountEdit],
   host: { class: 'd-block' },
   templateUrl: './account.html',

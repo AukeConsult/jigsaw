@@ -14,6 +14,7 @@ import { JigsawWords } from '../jigsaw-words.service';
 import { SNAP_LEVELS, SnapLevelKey } from '../snap-level';
 import { CategoryTags } from '../category-tags/category-tags';
 import { apiError } from '../../core/api-error';
+import { BackLink } from '../../back-link/back-link';
 
 /** How many pictures can be made into jigsaws at one time (each is cut and drawn in the browser, so many at once would take long). */
 export const BATCH_MAX = 30;
@@ -60,16 +61,16 @@ export interface BatchItem {
 /**
  * Many jigsaws at once (`/play/mine/many`, and the page of a package; for a publisher or an admin): how many pieces and how hard, then many pictures chosen from the computer at one time. Each picture is made into a
  * jigsaw (cut to its shape and cut into pieces, `JigsawMaker`) one after the other, and the AI is asked for its categories and name, which are put on the jigsaw (and the name is then translated). The
- * owner is the user who plays. A picture that could not be made says why, the others go on; the AI failing leaves the jigsaw made.
+ * owner is the user who plays. A picture that could not be made says why, the others go on; the AI failing leaves the jigsaw made. **In a package the list goes when every picture went well** (the package's page lists them).
  */
 @Component({
   selector: 'app-jigsaw-batch',
-  imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags],
+  imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags, BackLink],
   providers: [provideTranslocoScope('jigsawBatch')],
   templateUrl: './jigsaw-batch.html',
 })
 export class JigsawBatch implements OnDestroy {
-  /** the pictures belong to this package: only pictures are made (no size, pieces or difficulty), each linked to the package, and the package page (which frames this) is told after each (`madeOne`) */
+  /** the pictures belong to this package: only pictures are made (no size, pieces or difficulty), each linked to the package, and the package page (which frames this) is told as each is made and named (`madeOne`) */
   readonly packageId = input<string | undefined>(undefined);
   readonly madeOne = output<JigsawSpec>();
 
@@ -176,11 +177,9 @@ export class JigsawBatch implements OnDestroy {
         this.madeOne.emit(jigsaw);
         try {
           const found = await this.jigsaws.classify(jigsaw.id, true);
-          this.change(item, {
-            state: 'done',
-            classified: true,
-            jigsaw: { ...jigsaw, ...(found.name ? { name: found.name } : {}), ...(found.categories.length ? { categories: found.categories } : {}), ...(found.motive ? { motive: found.motive } : {}) },
-          });
+          const named = { ...jigsaw, ...(found.name ? { name: found.name } : {}), ...(found.categories.length ? { categories: found.categories } : {}), ...(found.motive ? { motive: found.motive } : {}) };
+          this.change(item, { state: 'done', classified: true, jigsaw: named });
+          this.madeOne.emit(named); // told again with what the AI set, which is seen where the pictures are listed
         } catch (err) {
           this.change(item, { state: 'done', problem: reasonOf(err) }); // the jigsaw is made: only the AI did not
         }
@@ -189,6 +188,8 @@ export class JigsawBatch implements OnDestroy {
     } finally {
       this.running.set(false);
     }
+    // in a package the pictures are listed above: when every one went well, the list and its buttons go. One that failed, was not looked at by the AI or still waits keeps the list, which says so
+    if (this.packageId() && this.items().every((i) => i.state === 'done' && !i.problem)) this.clear();
   }
 
   ngOnDestroy(): void {

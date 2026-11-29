@@ -1,5 +1,6 @@
 <main class="container-fluid page-margin" *transloco="let t">
   <div class="form-card card card-body mx-auto">
+    <app-back-link class="mb-2" />
     <h1 class="page-title d-flex align-items-center gap-2 mb-3">
       <i class="bi bi-person-circle text-primary" aria-hidden="true"></i>
       {{ mode() === 'signin' ? (t('logons.login.signIn') || 'Sign in') : (t('logons.login.createTitle') || 'Create your sign-in') }}

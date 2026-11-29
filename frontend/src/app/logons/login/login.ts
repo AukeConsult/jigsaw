@@ -5,11 +5,12 @@ import { tr } from '../../core/i18n';
 import { authMessage, wasCancelled, wasRejected } from '../auth-errors';
 import { AuthService } from '../auth.service';
 import { LogonLanding } from '../logon-landing';
+import { BackLink } from '../../back-link/back-link';
 
 /** Sign in or create an account: Google, an emailed link, or email and password. */
 @Component({
   selector: 'app-login',
-  imports: [RouterLink, TranslocoDirective],
+  imports: [RouterLink, TranslocoDirective, BackLink],
   providers: [provideTranslocoScope('logons')],
   templateUrl: './login.html',
 })
