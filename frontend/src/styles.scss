@@ -929,6 +929,11 @@ small,
   // the room round the logo: the same above, below and to its left, and little of it, in the floating menu and in the bar
   --app-logo-gap: 0.375rem;
 
+  // after the name a little more room, so it does not end hard against the frame (the room is the name's own: where the name is not seen, the logo is not widened)
+  .brand-lockup.scaled .brand-text {
+    margin-right: var(--app-logo-gap);
+  }
+
   // the logo is the way home and the first thing of the menu: half as big again as the one in a line of text, in the floating menu and in the bar; the house on its corner grows with it
   .brand-lockup.scaled .brand-mark {
     font-size: calc(var(--app-fs-heading) * 2.1);
@@ -2058,7 +2063,7 @@ play-main .list-group {
   overflow-y: auto;
 }
 
-// the name of the app in the menu: the mark, "Karins" in bold, and "jigsaw" small under it
+// the name of the app in the menu: the mark, "Karin's" in bold, and "jigsaw" small under it
 .brand-lockup {
   padding-block: 0;
 }

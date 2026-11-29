@@ -4,8 +4,8 @@
     @if (!valid) {
       <div class="alert alert-warning" role="alert">{{ t('logons.loginLink.invalid') || 'This link is not valid, or it has expired. Ask for a new one.' }}</div>
       <div class="toolbar">
-        <a routerLink="/login/email" class="btn btn-primary">{{ t('logons.loginLink.newLink') || 'Send me a new link' }}</a>
-        <a routerLink="/login" class="link-action">{{ t('logons.login.backToSignIn') || 'Back to sign in' }}</a>
+        <a routerLink="/login/email" [queryParams]="next ? { next } : {}" class="btn btn-primary">{{ t('logons.loginLink.newLink') || 'Send me a new link' }}</a>
+        <a routerLink="/login" [queryParams]="next ? { next } : {}" class="link-action">{{ t('logons.login.backToSignIn') || 'Back to sign in' }}</a>
       </div>
     } @else {
       @if (busy()) {
@@ -23,7 +23,7 @@
       }
       @if (error()) {
         <div class="alert alert-danger mt-3" role="alert">{{ error() }}</div>
-        <a routerLink="/login/email" class="link-action">{{ t('logons.loginLink.newLink') || 'Send me a new link' }}</a>
+        <a routerLink="/login/email" [queryParams]="next ? { next } : {}" class="link-action">{{ t('logons.loginLink.newLink') || 'Send me a new link' }}</a>
       }
     }
   </div>

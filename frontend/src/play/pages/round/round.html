@@ -141,9 +141,9 @@
   <ng-template #roundList>
     <play-picture-rounds class="mt-4" [jigsawId]="id" [quiet]="true" (removed)="read()" />
   </ng-template>
-  <!-- somebody who has not given a name: said, with the way to log on and come back here -->
+  <!-- an account without a name plays: said, with the way to log on and come back here (nothing for somebody with no account: Start asks them) -->
   <ng-template #visiting>
-    @if (visitor()) {
+    @if (nameless()) {
       <p class="small text-center mt-3 mb-1">{{ t('play.guestPlays') || 'You play without a name: your rounds and pictures are kept for this browser, and removed after 30 days without use.' }}</p>
       <div class="text-center">
         <a class="btn btn-sm btn-outline-primary" routerLink="/play/account" [queryParams]="{ next: '/play/round/' + id }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.logon') || 'Logon' }}</a>

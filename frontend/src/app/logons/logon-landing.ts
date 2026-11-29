@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { isLocalPath } from '../core/local-path';
 import { JigsawUserService } from '../jigsaw/jigsaw-user.service';
 import { AuthService } from './auth.service';
 import { LogonsService } from './logons.service';
@@ -12,7 +13,7 @@ const ACCOUNT_PAGE = '/play/account';
 /**
  * Where a person goes when a login is done. A person who signed in from "Sign in to protect this user" has this login verified for that user at once (they asked for it by pressing that), and goes to the
  * account page, where the list of the verified logins is. A person who plays as a user already goes on, and keeps that user (the server says at the first call whether this login may use it). A person who
- * plays as nobody and whose login is verified for exactly one user plays as that user; with several, or none, they go to the account page to choose, or to make one with the login.
+ * plays as nobody, or as an account without a name (who logs on has an account of their own), and whose login is verified for exactly one user plays as that user; with several, or none, they go to the account page to choose, or to make one with the login.
  */
 @Injectable({ providedIn: 'root' })
 export class LogonLanding {
@@ -21,10 +22,15 @@ export class LogonLanding {
   private readonly router = inject(Router);
   private readonly logons = inject(LogonsService);
 
-  /** Where the person is now, as a page a login comes back to. A login page is left out: it goes home. */
+  /**
+   * Where a login that is started here comes back to. A login page is left out: it goes home. **On the account page that a person was sent to on their way somewhere (`?next=`) it is that place**, not the account page:
+   * the login goes where the person was going.
+   */
   here(): string {
     const url = this.router.url.split('#')[0];
-    return url.startsWith('/login') ? '/' : url;
+    if (url.startsWith('/login')) return '/';
+    const onward = url.startsWith(`${ACCOUNT_PAGE}?`) ? (this.router.parseUrl(url).queryParams['next'] as unknown) : null;
+    return isLocalPath(onward) ? onward : url;
   }
 
   /** The page of the account, where the logins of the user are. */
@@ -74,9 +80,11 @@ export class LogonLanding {
       return void (await this.router.navigateByUrl(ACCOUNT_PAGE));
     }
     const linked = this.auth.linked();
-    if (!active && linked.length === 1 && !(await this.users.selectById(linked[0].id))) return void (await this.router.navigateByUrl(this.auth.landingPath(next)));
+    // nobody, or an account without a name: not what somebody who logs on came for, so the account of the login takes its place (nothing is moved to it, and the one without a name stays on this device)
+    const nobody = !active || !!active.anonymous;
+    if (nobody && linked.length === 1 && !(await this.users.selectById(linked[0].id))) return void (await this.router.navigateByUrl(this.auth.landingPath(next)));
     // to the account page, where the accounts are chosen (it goes on to `next` where it allows that)
-    if (!active && linked.length !== 1) return void (await this.router.navigate([ACCOUNT_PAGE], { queryParams: next ? { next } : {} }));
+    if (nobody && linked.length !== 1) return void (await this.router.navigate([ACCOUNT_PAGE], { queryParams: next ? { next } : {} }));
     await this.router.navigateByUrl(this.auth.landingPath(next));
   }
 

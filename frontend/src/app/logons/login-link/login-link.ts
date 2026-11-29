@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
 import { authMessage } from '../auth-errors';
@@ -16,6 +16,7 @@ import { LogonLanding } from '../logon-landing';
 export class LoginLink {
   private readonly auth = inject(AuthService);
   private readonly landing = inject(LogonLanding);
+  protected readonly next = inject(ActivatedRoute).snapshot.queryParamMap.get('next');
 
   /** false when this page was not opened from a sign-in link (or the link is broken) */
   protected readonly valid = this.auth.isSignInLink();
@@ -41,7 +42,7 @@ export class LoginLink {
     this.error.set(null);
     try {
       await this.auth.completeSignInLink(email);
-      await this.landing.go(null);
+      await this.landing.go(this.next);
     } catch (err) {
       this.error.set(authMessage(err, tr('logons.loginLink.failed', 'Could not sign you in with this link. Ask for a new one.')));
       this.needEmail.set(true);

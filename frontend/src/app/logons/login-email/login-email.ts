@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
 import { authMessage } from '../auth-errors';
@@ -14,6 +14,8 @@ import { AuthService } from '../auth.service';
 })
 export class LoginEmail {
   private readonly auth = inject(AuthService);
+  /** where the person was going when they came to log on: the link brings them there */
+  private readonly next = inject(ActivatedRoute).snapshot.queryParamMap.get('next');
 
   protected readonly email = signal('');
   protected readonly busy = signal(false);
@@ -30,7 +32,7 @@ export class LoginEmail {
     this.busy.set(true);
     this.error.set(null);
     try {
-      await this.auth.sendSignInLink(email);
+      await this.auth.sendSignInLink(email, this.next);
       this.sentTo.set(email);
     } catch (err) {
       this.error.set(authMessage(err, tr('logons.loginEmail.sendFailed', 'Could not send the link. Please try again.')));

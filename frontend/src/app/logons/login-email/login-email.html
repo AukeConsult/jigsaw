@@ -9,7 +9,7 @@
       <p class="form-text">{{ t('logons.loginEmail.noEmail') || 'No email? Look in your spam folder, or try again.' }}</p>
       <div class="toolbar">
         <button type="button" class="link-action" (click)="useAnother()">{{ t('logons.loginEmail.another') || 'Use another email address' }}</button>
-        <a routerLink="/login" class="link-action">{{ t('logons.login.backToSignIn') || 'Back to sign in' }}</a>
+        <a routerLink="/login" queryParamsHandling="preserve" class="link-action">{{ t('logons.login.backToSignIn') || 'Back to sign in' }}</a>
       </div>
     } @else {
       <p class="text-body-secondary">{{ t('logons.loginEmail.intro') || 'No password needed. We email you a link, and opening it signs you in.' }}</p>
@@ -22,7 +22,7 @@
           <div class="alert alert-danger" role="alert">{{ error() }}</div>
         }
         <div class="d-flex gap-2">
-          <a routerLink="/login" class="btn btn-outline-secondary">{{ t('logons.login.backToSignIn') || 'Back to sign in' }}</a>
+          <a routerLink="/login" queryParamsHandling="preserve" class="btn btn-outline-secondary">{{ t('logons.login.backToSignIn') || 'Back to sign in' }}</a>
           <button type="submit" class="btn btn-primary" [disabled]="busy()">{{ busy() ? (t('logons.loginEmail.sending') || 'Sending…') : (t('logons.loginEmail.send') || 'Send link') }}</button>
         </div>
       </form>

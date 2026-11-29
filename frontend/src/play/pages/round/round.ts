@@ -37,7 +37,7 @@ import { ArrivingPicture } from '../../../app/core/arriving-picture';
  *   started and opened (`/play/jigsaw/:id`). A picture that the player has a round going of goes straight to it.
  * - A **ready jigsaw** (cut already) is looked at first: its picture, what is told about it, and a button that opens the puzzle: Start the round, Continue (a round is going) or Look (it is solved: a jigsaw is not played twice).
  * **The owner of the picture, and an admin, have Edit or delete on top**: the page of the picture (`/play/mine/picture/:id?from=round`), which comes back here.
- * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, with the way to log on beside it; **a start by somebody with no account here first asks whether they have one** (`play-have-account`), and No makes the account without a name of this browser (`JigsawUserService.ensure`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
+ * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on (an account without a name is told that it has none, with the way to log on); **a start by somebody with no account here first asks whether they have one** (`play-have-account`), and No makes the account without a name of this browser (`JigsawUserService.ensure`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
  */
 @Component({
   selector: 'play-round',
@@ -62,6 +62,8 @@ export class PlayRound implements OnInit {
   protected readonly id = this.address.paramMap.get('id') ?? '';
   /** nobody has given a name here: a round started here is a visitor's */
   protected readonly visitor = signal(false);
+  /** the account that plays has no name yet: the page says so, with the way to log on */
+  protected readonly nameless = computed(() => this.users.anonymous());
   /** a private picture of somebody else, opened with its link: a round of it is private */
   protected readonly byLink = computed(() => this.jigsaw()?.visibility === 'owner' && this.jigsaw()?.ownerUid !== this.users.acting()?.id);
 
