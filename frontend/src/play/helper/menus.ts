@@ -16,6 +16,8 @@ export interface PlayMenuItem {
   readonly toggle?: PuzzelToggle | ListToggle | 'fullscreen';
   /** the entry can carry a dot on its icon that says something about the app is on: `filter`, that the filter of the list has choices set */
   readonly mark?: 'filter';
+  /** the entry shows its icon only, no words (they are still its title, and what a screen reader says) */
+  readonly iconOnly?: boolean;
   readonly text?: string;
   readonly key?: string;
   readonly english?: string;
@@ -45,13 +47,16 @@ export interface MenuMay {
 }
 
 // **A menu is kept small**: it takes room from the page, so it has what is used where it is shown, six entries or so besides the name of the app. What is chosen once (the language, what the home page shows) is a preference. **The
-// last entry of every menu is Help** (on the home page it is Info, to the welcome; **the language, where a menu has it, is at the very bottom**) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
+// last entry of every menu is Help** (on the home page it is Info, to the welcome; **the language, where a menu has it, is at the very bottom**, and the home page has the person icon after it) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
 
 /** The first entry of every menu: the name of the app, "Karins jigsaw" with the logo, and it goes home (`/`, the list). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
 
 /** The entry "Logon", to the account page: for a visitor whose account has no name yet. (Somebody with no account at all has Add picture in its place.) */
 const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.logon', english: 'Logon' };
+
+/** The last entry of the home page, for everybody: a person, without words, to the account page (where one logs on). */
+const PERSON: PlayMenuItem = { ...LOGON, iconOnly: true };
 
 /** The entry that adds a picture: its page is one of the user's pages (`/play/mine/...`), so a press switches to the user menu. It is in the user menu. */
 const ADD_PICTURE: PlayMenuItem = { icon: 'bi-plus-square', route: '/play/mine/addpicture', key: 'play.addPicture', english: 'Add picture' };
@@ -68,7 +73,7 @@ const MY_STUFF: PlayMenuItem = { icon: 'bi-folder', route: '/play/mine', key: 'p
 /** The entry that chooses which pictures are listed; it has a dot while any choice is made. */
 const FILTER: PlayMenuItem = { icon: 'bi-funnel', route: '/play/prefs', key: 'play.picturePreferences', english: 'Filter', mark: 'filter' };
 
-/** The language, for nobody on the home page and in the account menu for everybody (a user also has it in the preferences): the flag is seen by somebody who can not read the words. */
+/** The language, for nobody and an account without a name on the home page and in the account menu for everybody (a user also has it in the preferences): the flag is seen by somebody who can not read the words. */
 const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 
 /** The entry for all the packages there are to get. For everybody. */
@@ -107,14 +112,14 @@ export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
 /** The menu of the pages of the packages (all of them, and one): the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
 export const packagesMenu: PlayMenu = (user) => (!user ? [BRAND, ADD_PICTURE, HELP] : user.anonymous ? [BRAND, PACKAGES, MY_STUFF, LOGON, HELP] : [BRAND, PACKAGES, MY_STUFF, HELP]);
 
-/** The menu of the home page (the list): the page menu (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language, last of all. */
+/** The menu of the home page (the list): the page menu (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language. **Last, for everybody, the person icon** to the account page, which takes the place of the worded Logon here. */
 export const listMenu: PlayMenu = (user) => {
-  const entries = pageStart(user);
+  const entries = pageStart(user).filter((entry) => entry !== LOGON);
   const end = [HOME_PREFERENCES, HOME_INFO];
-  if (!user) return [...entries, ...end, LANGUAGE];
+  if (!user) return [...entries, ...end, LANGUAGE, PERSON];
   const language = user.anonymous ? [LANGUAGE] : [];
   const at = entries.indexOf(FILTER) + 1;
-  return [...entries.slice(0, at), { icon: 'bi-heart', toggle: 'favorites', key: 'play.myFavorites', english: 'My favorites' }, ...entries.slice(at), ...end, ...language];
+  return [...entries.slice(0, at), { icon: 'bi-heart', toggle: 'favorites', key: 'play.myFavorites', english: 'My favorites' }, ...entries.slice(at), ...end, ...language, PERSON];
 };
 
 /**

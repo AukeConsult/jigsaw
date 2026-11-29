@@ -26,8 +26,8 @@
       } @else if (item.language) {
         <app-language-select [inBar]="docked()" [wordUnder]="!upright()" />
       } @else if (item.route) {
-        <a class="nav-link d-flex align-items-center gap-1" draggable="false" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [replaceUrl]="item.replace ?? false" [title]="label">
-          <span class="menu-icon"><i class="bi" [class]="item.icon" aria-hidden="true"></i>@if (item.mark && filterOn()) {<span class="menu-mark" [title]="t('play.filterOn') || 'The filter is on'"><span class="visually-hidden">{{ t('play.filterOn') || 'The filter is on' }}</span></span>}</span><span class="fit-label" [class.menu-label]="!upright()">{{ label }}</span>
+        <a class="nav-link d-flex align-items-center gap-1" draggable="false" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [replaceUrl]="item.replace ?? false" [title]="label" [attr.aria-label]="item.iconOnly ? label : null">
+          <span class="menu-icon"><i class="bi" [class]="item.icon" aria-hidden="true"></i>@if (item.mark && filterOn()) {<span class="menu-mark" [title]="t('play.filterOn') || 'The filter is on'"><span class="visually-hidden">{{ t('play.filterOn') || 'The filter is on' }}</span></span>}</span>@if (!item.iconOnly) {<span class="fit-label" [class.menu-label]="!upright()">{{ label }}</span>}
         </a>
       }
     }
@@ -60,8 +60,9 @@
         <!-- the language of the app: the flag and name of the language in use, and the list one step down -->
         <app-language-select />
       } @else if (item.route) {
-        <a class="list-group-item list-group-item-action" draggable="false" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [replaceUrl]="item.replace ?? false">
-          <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i>@if (item.mark && filterOn()) {<span class="menu-mark" [title]="t('play.filterOn') || 'The filter is on'"><span class="visually-hidden">{{ t('play.filterOn') || 'The filter is on' }}</span></span>}</span>{{ item.text || (item.key ? (t(item.key) || item.english) : '') }}
+        @let words = item.text || (item.key ? (t(item.key) || item.english) : '');
+        <a class="list-group-item list-group-item-action" draggable="false" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [replaceUrl]="item.replace ?? false" [attr.title]="item.iconOnly ? words : null" [attr.aria-label]="item.iconOnly ? words : null">
+          <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i>@if (item.mark && filterOn()) {<span class="menu-mark" [title]="t('play.filterOn') || 'The filter is on'"><span class="visually-hidden">{{ t('play.filterOn') || 'The filter is on' }}</span></span>}</span>{{ item.iconOnly ? '' : words }}
         </a>
       }
     }

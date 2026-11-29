@@ -40,6 +40,8 @@
     "chooseAnother": "Choose another account",
     "logout": "Sign out",
     "deleteMine": "Delete my account",
+    "noLogon": "Continue without logging on",
+    "noNeed": "You do not need an account to play and add pictures.",
     "title": "Who plays?",
     "startTitle": "What is your name?",
     "lookingUsers": "Looking for the accounts…",

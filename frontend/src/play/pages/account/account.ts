@@ -18,7 +18,7 @@ import { AccountEdit } from '../../../app/jigsaw/account-edit';
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
  * login to one with a link code; `app-user-logins`, the logins verified for the account that plays; and `app-account-avatar`) An account that plays is shown
- * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. At the bottom, the account that plays (with a name or without) can be deleted (`app-delete-account`). When nobody plays: a signed-in person has the box of their accounts, and anybody chooses an account from the list (only open ones are listed: for a locked one a person logs on first) or makes one by
+ * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. At the bottom, the account that plays (with a name or without) can be deleted (`app-delete-account`). When nobody plays and nobody is signed in, first of all is the way on without logging on; a signed-in person has the box of their accounts, and anybody chooses an account from the list (only open ones are listed: for a locked one a person logs on first) or makes one by
  * saying their name (an account that is open to anyone).
  */
 @Component({
@@ -60,10 +60,13 @@ export class PlayAccount implements OnInit, OnDestroy {
   /** the account that is asked about before it is deleted (kept here, not read from who plays: the question stays while the account goes) */
   protected readonly deleting = signal<JigsawUserSpec | null>(null);
   protected readonly saveWaiting = () => this.edit.flush();
+  /** where "Continue without logging on" leads: back to the picture or Add picture one was sent here from, else home */
+  protected readonly goOn: string;
 
   constructor() {
     // sent here to log on (`?next=`): back there as soon as somebody plays. Only a picture's page, Add picture or a page of the admin: nothing from outside can send a person elsewhere
     const next = inject(ActivatedRoute).snapshot.queryParamMap.get('next');
+    this.goOn = next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture)$/.test(next) ? next : '/'; // (not a page of the admin: that needs an account)
     if (next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture|\/jigsaw(\/ai-use)?)$/.test(next)) {
       effect(() => {
         if (this.users.acting() && !this.users.anonymous()) untracked(() => void this.router.navigateByUrl(next));

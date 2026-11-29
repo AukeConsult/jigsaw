@@ -7,3 +7,4 @@ Wie er nu speelt en wat bij dat account hoort.
 - **Dit account vergrendelen met gebruikersnaam en wachtwoord**, zodat alleen jij het kunt gebruiken.
 - **Uitloggen**.
 - **Mijn account verwijderen**, onderaan: verwijdert het account met zijn afbeeldingen en rondes, definitief. Je hoort eerst wat er verdwijnt en het wordt je gevraagd.
+- Zonder account: **Doorgaan zonder in te loggen** brengt je verder zoals je bent.

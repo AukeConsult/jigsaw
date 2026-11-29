@@ -7,3 +7,4 @@ Vem som spelar nu, och det som hör till det kontot.
 - **Lås det här kontot med användarnamn och lösenord**, så att bara du kan använda det.
 - **Logga ut**.
 - **Ta bort mitt konto**, längst ner: tar bort kontot med dess bilder och rundor, för gott. Du får veta vad som försvinner och blir tillfrågad först.
+- Utan konto: **Fortsätt utan att logga in** tar dig vidare som du är.

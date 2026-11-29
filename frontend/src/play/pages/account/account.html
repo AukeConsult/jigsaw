@@ -108,6 +108,14 @@
         }
       </div>
 
+      @if (!users.user() && !auth.user()) {
+        <!-- nobody plays here, not even without a name, and nobody is signed in: first of all, the way on without logging on (rule V2) -->
+        <div>
+          <a class="btn btn-lg btn-primary w-100" [routerLink]="goOn">{{ t('play.account.noLogon') || 'Continue without logging on' }}<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+          <p class="form-text text-center mb-0">{{ t('play.account.noNeed') || 'You do not need an account to play and add pictures.' }}</p>
+        </div>
+      }
+
       @if (blocked(); as b) {
         <!-- an account the person chose but is not verified for: said, and nothing was switched -->
         <div class="alert alert-warning py-2 small mb-0" role="alert">

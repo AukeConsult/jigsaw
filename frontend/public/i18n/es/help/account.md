@@ -7,3 +7,4 @@ Quién juega ahora y lo que pertenece a esa cuenta.
 - **Bloquear esta cuenta con usuario y contraseña**, para que solo tú puedas usarla.
 - **Cerrar sesión**.
 - **Eliminar mi cuenta**, al final: elimina la cuenta con sus imágenes y partidas, para siempre. Antes se te dice qué desaparece y se te pregunta.
+- Sin cuenta: **Seguir sin iniciar sesión** te deja seguir tal cual.

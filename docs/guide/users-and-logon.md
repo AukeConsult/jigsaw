@@ -92,7 +92,7 @@ Each rule has the same number in its test: **S** = `functions/test/visitor-rules
 | | Rule | Test |
 |---|---|---|
 | V1 | Looking makes no account. | S, B |
-| V2 | An account is made only when an action needs it (saving a picture, starting a round), and only after asking "Do you already have an account?". Going on without is the big, easy choice. | B |
+| V2 | An account is made only when an action needs it (saving a picture, starting a round), and only after asking "Do you already have an account?". Going on without is the big, easy choice. The account page has, first of all for somebody with no account and nobody signed in, **Continue without logging on** (back to the picture or Add picture they came from, else home). | B |
 | V3 | It is an ordinary account that is not verified, with an empty name and alias; the database makes its UID; the browser keeps it. | S, B |
 | V4 | It has the rights and limits of any account that is not verified: at most 5 pictures, none public, no packages; sharing, the AI and rounds as for anybody. | S |
 | V5 | It is not in the list of accounts to choose from. | S |
@@ -102,7 +102,7 @@ Each rule has the same number in its test: **S** = `functions/test/visitor-rules
 | V9 | At most 20 new accounts an hour from one address. | S |
 | V10 | My pictures and My rounds show its own, with the notice that they are deleted unless an account is made. | B |
 | V11 | The filters "View public" and "In a package" are not offered to an account that is not verified. | S, B |
-| V12 | Logon is asked for when an action needs it, always. The menu of somebody with no account has Add picture where Logon was and the Filter, and no Packages; an account without a name has Logon. | B |
+| V12 | Logon is asked for when an action needs it, always. The menu of somebody with no account has Add picture where Logon was and the Filter, and no Packages; an account without a name has Logon. The home page menu ends, for everybody, with a person icon without words to the same page, and has no worded Logon. | B |
 | V13 | A locked account nobody is signed in with can not be saved to: it signs in first. | S |
 | V14 | After Save of a new picture the person stays on the picture (its page), and Start playing there leads to the puzzle. | B |
 

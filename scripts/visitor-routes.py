@@ -50,6 +50,15 @@ with sync_playwright() as p:
         words = menu(page)
         check('V12', 'with no account the menu has Add picture and Filter, and neither Logon nor Packages', 'Add picture' in words and 'Filter' in words and 'Logon' not in words and 'Packages' not in words)
 
+        check('V12', 'the home page menu ends with a person icon, without words, to the account page', page.locator('play-helper a[href="/play/account"][aria-label="Logon"]').count() == 1)
+
+        go(page, '/play/account')
+        on = page.get_by_role('link', name='Continue without logging on')
+        check('V2', 'the account page has the way on without logging on', on.count() == 1)
+        on.click()
+        page.wait_for_timeout(1500)
+        check('V2', 'and going on leads home, with no account made', page.url.endswith('/play/list') and not page.evaluate(HAS_ACCOUNT))
+
         go(page, '/play/mine/addpicture')
         page.locator('play-picture-form input[type=file]').first.set_input_files(PHOTO)
         page.wait_for_timeout(3000)

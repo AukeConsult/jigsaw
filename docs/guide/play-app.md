@@ -35,7 +35,7 @@ What a person does in it: look at the pictures, press one to put it together (a 
 | Menu | Where | Entries |
 |---|---|---|
 | `pageMenu` | the pages outside the user's own ones (the filter) | brand, Packages, My stuff, Filter, Preferences, Help (the account is in My stuff); for nobody: brand, Packages, Logon, Preferences, Help |
-| `listMenu` | the list (home) | the page menu with the switch My favorites after Filter, and Preferences as a switch that opens the panel of the home page (`play-home-panel`: theme, tile size, details on the tiles, the rounds going, the menu position, and All preferences); for nobody the language, last of all |
+| `listMenu` | the list (home) | the page menu with the switch My favorites after Filter, and Preferences as a switch that opens the panel of the home page (`play-home-panel`: theme, tile size, details on the tiles, the rounds going, the menu position, and All preferences); for nobody the language; **last, for everybody, a person icon without words** to the account page (`iconOnly`), in place of the worded Logon of an account without a name |
 | `mineMenu` | `/play/mine/...` | brand, My pictures, My packages (a verified account only), My rounds, (Publish, for a publisher or admin), Add picture, Take a photo, Help, the account (its alias) |
 | `publishMenu` | many pictures, information, offers, packages (publisher or admin) | brand, My stuff, Publish packages, Many pictures, Information, Offers, Help |
 | `accountMenu` | `/play/account/...` | brand, Account, (Admin, which goes to `/jigsaw`: for an admin, and for every account that plays while there is no admin), Preferences, Help, My stuff, the language; for nobody: brand, Help, the language |

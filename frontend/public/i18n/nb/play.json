@@ -40,6 +40,8 @@
     "chooseAnother": "Velg en annen konto",
     "logout": "Logg ut",
     "deleteMine": "Slett kontoen min",
+    "noLogon": "Fortsett uten å logge inn",
+    "noNeed": "Du trenger ingen konto for å spille og legge til bilder.",
     "title": "Hvem spiller?",
     "startTitle": "Hva heter du?",
     "lookingUsers": "Leter etter kontoene…",

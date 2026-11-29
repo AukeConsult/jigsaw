@@ -40,6 +40,8 @@
     "chooseAnother": "Anderes Konto wählen",
     "logout": "Abmelden",
     "deleteMine": "Mein Konto löschen",
+    "noLogon": "Ohne Anmeldung weiter",
+    "noNeed": "Zum Spielen und Hinzufügen von Bildern brauchst du kein Konto.",
     "title": "Wer spielt?",
     "startTitle": "Wie heißt du?",
     "lookingUsers": "Konten werden gesucht…",
