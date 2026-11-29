@@ -5,14 +5,19 @@
  * Both apps use the same Firestore and Storage. What the jigsaw needs is written HERE (the ONE place to edit it):
  *   firestore.indexes.json, firestore.rules, storage.rules
  * and this script READS what is live in Firebase, MERGES what the jigsaw needs into it, and (with --apply) DEPLOYS the result.
- * It only adds: a live index, field override or rule that is not this app's is kept as it is.
+ * It only adds: a live index, field override or rule that is not this app's is kept as it is. The indexes are deployed with what is live in the file too, and never with `--force`, which is the only
+ * way the CLI deletes one. **A field override takes the place of the automatic indexes of its field**: one written here lists those too (ascending, descending and contains, for the collection), so that
+ * none of them goes away.
+ * **firestore.indexes.json also holds a copy of the indexes the others have live**, so that a deploy of the file would not find them missing and delete them. This script adds only the entries of the
+ * jigsaw's own collections (`OURS`): the copy never brings back an index another app has taken away, and what is in the file but not live and not the jigsaw's is said, not added.
  *   indexes  : the missing indexes and field overrides are added (read with `firebase firestore:indexes`, deployed with
  *              `firebase deploy --only firestore:indexes`, which needs the firebase CLI to be logged in)
  *   rules    : every `match` of this app's rules except the catch-all deny goes in a marked `BEGIN jigsaw` block just before the
  *              live catch-all deny (read and released with the Admin SDK: GOOGLE_APPLICATION_CREDENTIALS or --key <service account file>)
  *
- * Usage (npm run sync:firestore -- <option>):
+ * Usage (node scripts/sync-firestore.mjs <option>; `npm run sync:firestore -- <option>` is the same, but PowerShell takes the `--` away, so the option never reaches the script there):
  *   (no option)   read the live state and show what would change; change nothing
+ *   --indexes     only the indexes: the rules are not read or deployed, so no service account is needed
  *   --check       the same, and exit 1 when the live project lacks something this app needs
  *   --apply       deploy the merged indexes and rules to the live project
  *   --key <file>  a service account key file for the rules (instead of GOOGLE_APPLICATION_CREDENTIALS)
@@ -33,6 +38,7 @@ const args = process.argv.slice(2);
 const option = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const apply = args.includes("--apply");
 const check = args.includes("--check");
+const indexesOnly = args.includes("--indexes");
 const project = option("--project", "sevenfriends");
 const key = option("--key", process.env.GOOGLE_APPLICATION_CREDENTIALS);
 const bucket = `${project}.firebasestorage.app`;
@@ -45,6 +51,10 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 // ---------- indexes ----------
 
+/** the collection groups that are this app's: the collections named `jigsaw...` and what is under them */
+const OURS = /^(jigsaw(-.*)?|pieces|plays|state|bought-packages|token-usage|logon-codes)$/;
+const ours = (entry) => OURS.test(entry.collectionGroup);
+
 const indexKey = (i) => `${i.collectionGroup}|${i.queryScope}|${(i.fields ?? []).map((f) => `${f.fieldPath}:${f.order ?? f.arrayConfig}`).join(",")}`;
 const overrideKey = (o) => `${o.collectionGroup}|${o.fieldPath}`;
 
@@ -54,8 +64,8 @@ function mergeIndexes(own, live) {
   merged.indexes ??= [];
   merged.fieldOverrides ??= [];
   const known = new Set(merged.indexes.map(indexKey));
-  for (const index of own.indexes ?? []) if (!known.has(indexKey(index))) merged.indexes.push(index);
-  for (const override of own.fieldOverrides ?? []) {
+  for (const index of (own.indexes ?? []).filter(ours)) if (!known.has(indexKey(index))) merged.indexes.push(index);
+  for (const override of (own.fieldOverrides ?? []).filter(ours)) {
     const have = merged.fieldOverrides.find((o) => overrideKey(o) === overrideKey(override));
     if (!have) merged.fieldOverrides.push(override);
     else for (const entry of override.indexes ?? []) if (!have.indexes.some((e) => same(e, entry))) have.indexes.push(entry);
@@ -77,7 +87,8 @@ function deployIndexes(indexes) {
   try {
     fs.writeFileSync(path.join(dir, "firestore.indexes.json"), JSON.stringify(indexes, null, 2));
     fs.writeFileSync(path.join(dir, "firebase.json"), JSON.stringify({ firestore: { indexes: "firestore.indexes.json" } }));
-    firebase(["deploy", "--only", "firestore:indexes", "--project", project], dir);
+    // never --force, and nothing is asked: so the CLI deletes nothing, also not an index made since the live ones were read
+    firebase(["deploy", "--only", "firestore:indexes", "--non-interactive", "--project", project], dir);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -163,23 +174,37 @@ const storageCatchAll = /match\s+\/\{allPaths=\*\*\}/;
 
 // ---------- run ----------
 
-const rules = await securityRules();
-const liveFirestore = (await rules.getFirestoreRuleset()).source[0].content;
-const liveStorage = (await rules.getStorageRuleset(bucket)).source[0].content;
+/** The rules of Firestore and Storage as steps: what is live, merged, and whether that changes anything. */
+async function ruleSteps() {
+  const rules = await securityRules();
+  const liveFirestore = (await rules.getFirestoreRuleset()).source[0].content;
+  const liveStorage = (await rules.getStorageRuleset(bucket)).source[0].content;
+  const firestoreMerged = mergeRules(ownRules(read("firestore.rules"), firestoreOpener, firestoreCatchAll), liveFirestore, firestoreCatchAll);
+  const storageMerged = mergeRules(ownRules(read("storage.rules"), storageOpener, storageCatchAll), liveStorage, storageCatchAll);
+  return [
+    { name: "firestore rules", changed: firestoreMerged !== liveFirestore, deploy: () => rules.releaseFirestoreRulesetFromSource(firestoreMerged) },
+    { name: "storage rules", changed: storageMerged !== liveStorage, deploy: () => rules.releaseStorageRulesetFromSource(storageMerged, bucket) },
+  ];
+}
+
+const otherSteps = indexesOnly ? [] : await ruleSteps(); // first: without a key for the rules nothing is done
 const indexesLive = liveIndexes();
-
-const indexesMerged = mergeIndexes(JSON.parse(read("firestore.indexes.json")), indexesLive);
-const firestoreMerged = mergeRules(ownRules(read("firestore.rules"), firestoreOpener, firestoreCatchAll), liveFirestore, firestoreCatchAll);
-const storageMerged = mergeRules(ownRules(read("storage.rules"), storageOpener, storageCatchAll), liveStorage, storageCatchAll);
-
-const steps = [
-  { name: "indexes", changed: !same(indexesMerged, indexesLive), deploy: () => deployIndexes(indexesMerged) },
-  { name: "firestore rules", changed: firestoreMerged !== liveFirestore, deploy: () => rules.releaseFirestoreRulesetFromSource(firestoreMerged) },
-  { name: "storage rules", changed: storageMerged !== liveStorage, deploy: () => rules.releaseStorageRulesetFromSource(storageMerged, bucket) },
-];
+const indexesFile = JSON.parse(read("firestore.indexes.json"));
+const indexesMerged = mergeIndexes(indexesFile, indexesLive);
+const steps = [{ name: "indexes", changed: !same(indexesMerged, indexesLive), deploy: () => deployIndexes(indexesMerged) }, ...otherSteps];
 
 console.log(`live project: ${project}`);
+if (indexesOnly) console.log("rules      not looked at (--indexes)");
 for (const s of steps) console.log(`${s.changed ? (apply ? "deploying" : "differs  ") : "in step  "} ${s.name}`);
+// the copy of the others' that is no longer what is live (not added: it is theirs to say)
+const notLive = [
+  ...(indexesFile.indexes ?? []).filter((i) => !ours(i) && !(indexesLive.indexes ?? []).some((l) => indexKey(l) === indexKey(i))).map(indexKey),
+  ...(indexesFile.fieldOverrides ?? []).filter((o) => !ours(o) && !(indexesLive.fieldOverrides ?? []).some((l) => overrideKey(l) === overrideKey(o))).map(overrideKey),
+];
+for (const name of notLive) console.log(`  in the file but not live, and not the jigsaw's (not added): ${name}`);
+// what would be added to the indexes, said before it is done (nothing is ever taken away)
+for (const i of indexesMerged.indexes.filter((i) => !(indexesLive.indexes ?? []).some((l) => same(l, i)))) console.log(`  adds index ${indexKey(i)}`);
+for (const o of indexesMerged.fieldOverrides.filter((o) => !(indexesLive.fieldOverrides ?? []).some((l) => same(l, o)))) console.log(`  adds to field ${o.collectionGroup}.${o.fieldPath}: ${o.indexes.map((e) => `${e.queryScope} ${e.order ?? e.arrayConfig}`).join(", ")}`);
 const stale = steps.filter((s) => s.changed);
 if (apply) {
   for (const s of stale) await s.deploy();

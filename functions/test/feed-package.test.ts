@@ -57,7 +57,7 @@ function setup() {
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
     viewKeySecret: TEST_KEY_SECRET,
     accountPictures: memoryImages(),
-    jigsawSearch: { load: async () => jigsaws.list() as never, forget() {} },
+    jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
     feedInfo: memoryFeed(),
     feedOffers: memoryFeed(),
     feedPackages,
@@ -146,16 +146,16 @@ describe("a package", () => {
     expect((await call("put", `/jigsaw/${old.id}/package`, "pub").send({ packageId: "nothing" })).status).toBe(400);
   });
 
-  it("has its pictures in the search of who made it, under Package, and not in another's", async () => {
+  it("stands for its pictures on the home page, under Package too: none of them is listed by itself, for who made it neither", async () => {
     const { call, picture } = setup();
     const id = (await call("post", "/jigsaw-packages", "pub").send(pack)).body.item.id as string;
-    const own = (await picture("pub", { packageId: id, visibility: undefined })).body as JigsawSpec;
-    const byAdmin = (await picture("boss", { packageId: id, visibility: undefined })).body as JigsawSpec;
-    const found = async (as?: string) => ((await call("get", "/jigsaw-search?visibilities=package", as)).body.items as JigsawSpec[]).map((j) => j.id).sort();
-    expect(await found("pub")).toEqual([own.id, byAdmin.id].sort()); // also the one an admin put in
-    expect(await found("pub2")).toEqual([]);
-    expect(await found()).toEqual([]);
-    expect((await call("get", "/jigsaw-search/facets", "pub")).body.visibilities).toMatchObject({ package: 2 });
+    await picture("pub", { packageId: id, visibility: undefined });
+    await picture("boss", { packageId: id, visibility: undefined });
+    for (const who of ["pub", "pub2", undefined]) {
+      const entries = (await call("get", "/jigsaw-search/home?visibilities=package", who)).body.entries as { picture?: JigsawSpec; tile?: { id: string } }[];
+      expect(entries.map((e) => e.picture?.id ?? e.tile?.id), String(who)).toEqual([id]);
+    }
+    expect((await call("get", "/jigsaw-search/facets", "pub")).body).toMatchObject({ total: 0, packages: 1, visibilities: { package: 1, public: 1 } });
   });
 
   it("gives a picture back when it is taken out: in no package and private, by somebody who may change the package", async () => {
@@ -211,15 +211,14 @@ describe("a package", () => {
     expect((await call("delete", `/jigsaw-packages/${id}`, "pub")).status).toBe(204);
   });
 
-  it("is not in the general list of others: its pictures are found through it, and by who made it", async () => {
+  it("keeps its pictures out of the general list, of who made it too", async () => {
     const { call, picture } = setup();
     const id = (await call("post", "/jigsaw-packages", "pub").send(pack)).body.item.id as string;
-    const inside = (await picture("pub", { packageId: id, name: "Inside" })).body as JigsawSpec;
+    await picture("pub", { packageId: id, name: "Inside" });
     const outside = (await picture("pub", { name: "Outside" })).body as JigsawSpec;
-    const found = async (as: string) => ((await call("get", "/jigsaw-search?limit=50", as)).body.items as JigsawSpec[]).map((j) => j.id);
-    expect(await found("pub2")).toContain(outside.id);
-    expect(await found("pub2")).not.toContain(inside.id);
-    expect((await found("pub")).sort()).toEqual([inside.id, outside.id].sort());
+    const found = async (as: string) => ((await call("get", "/jigsaw-search/home?limit=50", as)).body.entries as { picture?: JigsawSpec }[]).flatMap((e) => (e.picture ? [e.picture.id] : []));
+    expect(await found("pub2")).toEqual([outside.id]);
+    expect(await found("pub")).toEqual([outside.id]);
   });
 });
 

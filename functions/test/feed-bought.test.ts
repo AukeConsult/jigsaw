@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { BoughtStore } from "../src/jigsaw/jigsaw-bought";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
-import { BoughtPackage, BoughtPackages, FeedItemData, FeedItemInput, FeedItems, HomeFeed, JigsawSpec, UserLevel } from "../src/models";
+import { BoughtPackage, BoughtPackages, FeedItemData, FeedItemInput, FeedItems, JigsawSpec, UserLevel, PackageItem } from "../src/models";
 import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // A package is got (a free one) or bought: it is then kept under the account (`bought-packages`), and its pictures are in the account's search, and the account may open and play them. Nobody else finds or
@@ -78,7 +78,7 @@ function setup() {
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
     viewKeySecret: TEST_KEY_SECRET,
     accountPictures: memoryImages(),
-    jigsawSearch: { load: async () => jigsaws.list() as never, forget() {} },
+    jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
     feedInfo: memoryFeed(),
     feedOffers: memoryFeed(),
@@ -99,7 +99,7 @@ function setup() {
   const picture = async (packageId: string | undefined, name: string) =>
     (await call("post", "/jigsaw", "pub").send({ name, kind: "picture", width: 200, height: 150, gridSize: 0, gridVisible: false, placed: [], ownerUid: "pub", ...(packageId ? { packageId } : {}) })).body as JigsawSpec;
   const get = (account: string, id: string, as: string | null = account) => call("put", `/jigsaw-users/${account}/bought-packages/${id}`, as ?? undefined);
-  const found = async (as?: string) => ((await call("get", "/jigsaw-search?limit=50", as)).body.items as JigsawSpec[]).map((j) => j.name).sort();
+  const found = async (as?: string) => ((await call("get", "/jigsaw-search/home?limit=50", as)).body.entries as { picture?: JigsawSpec }[]).flatMap((e) => (e.picture ? [e.picture.name] : [])).sort();
   return { call, pack, picture, get, found, store, words };
 }
 
@@ -157,20 +157,25 @@ describe("getting or buying a package", () => {
 });
 
 describe("the pictures of a package", () => {
-  it("are in the search of those who have the package, and of nobody else", async () => {
-    const { pack, picture, get, found } = setup();
+  it("are on the home page of who has added the package, in place of its tile; its maker and everybody else see the tile", async () => {
+    const { call, pack, picture, get, found } = setup();
     const id = await pack();
     await picture(id, "Inside");
     await picture(undefined, "Outside");
-    expect(await found()).toEqual(["Outside"]);
-    expect(await found("plain")).toEqual(["Outside"]);
+    const standsFor = async (as?: string) => ((await call("get", "/jigsaw-search/home?limit=50", as)).body.entries as { tile?: FeedItemData }[]).flatMap((e) => (e.tile?.kind === "package" ? [e.tile.id] : []));
+    for (const who of [undefined, "plain", "pub"]) expect(await found(who), String(who)).toEqual(["Outside"]);
+    expect(await standsFor("plain")).toEqual([id]);
     await get("plain", id);
     expect(await found("plain")).toEqual(["Inside", "Outside"]);
+    expect(await standsFor("plain")).toEqual([]);
+    expect(await found("pub")).toEqual(["Outside"]); // who made it
+    expect(await standsFor("pub")).toEqual([id]);
     expect(await found("other")).toEqual(["Outside"]);
-    expect(await found()).toEqual(["Outside"]);
+    expect(await standsFor("other")).toEqual([id]);
   });
 
-  it("are looked at by anybody while the package is on show, but listed and played only by those who have it (their owner and an admin too)", async () => {
+
+  it("are looked at by anybody while the package is on show, but played only by those who have it (their owner and an admin too)", async () => {
     const { call, pack, picture, get } = setup();
     const id = await pack();
     const inside = await picture(id, "Inside");
@@ -180,14 +185,12 @@ describe("the pictures of a package", () => {
     expect(await open("plain")).toBe(200);
     expect(await rounds("plain")).toBe(404);
     expect((await call("post", `/jigsaw/${inside.id}/plays`, "plain").send({ userId: "plain" })).status).toBe(404);
-    expect(((await call("get", "/jigsaw", "plain")).body as JigsawSpec[]).map((j) => j.id)).not.toContain(inside.id);
     expect(await open("pub")).toBe(200);
     expect(await open("boss")).toBe(200);
     await get("plain", id);
     expect(await open("plain")).toBe(200);
     expect(await rounds("plain")).toBe(200);
     expect((await call("post", `/jigsaw/${inside.id}/plays`, "plain").send({ userId: "plain" })).status).not.toBe(404);
-    expect(((await call("get", "/jigsaw", "plain")).body as JigsawSpec[]).map((j) => j.id)).toContain(inside.id);
     expect(await open("other")).toBe(200);
     expect(await rounds("other")).toBe(404);
   });
@@ -245,10 +248,10 @@ describe("the home page and a package that is got", () => {
     expect(await mine()).toEqual([]);
   });
 
-  it("does not offer a package again to the one who has it (the model)", () => {
+  it("says that the account has it (the model)", () => {
     const tile = (had?: boolean) => FeedItems.of({ id: "k", kind: "package", masterLanguage: "en", texts: [{ language: "en", title: "Forests" }], ...(had ? { had } : {}) } as FeedItemData);
-    expect(HomeFeed.merge([], [tile()], true).map((t) => t.id)).toEqual(["k"]);
-    expect(HomeFeed.merge([], [tile(true)], true)).toEqual([]);
+    expect((tile() as PackageItem).had).toBe(false);
+    expect((tile(true) as PackageItem).had).toBe(true);
   });
 });
 

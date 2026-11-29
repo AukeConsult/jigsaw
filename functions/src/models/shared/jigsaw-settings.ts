@@ -42,7 +42,7 @@ export class JigsawVisibilities {
     return visibility === 'owner' || visibility === 'hidden';
   }
 
-  /** it may be found: on the front page, in the search and among the popular jigsaws (a hidden one is only in the list of its owner's own jigsaws) */
+  /** it may be found: on the home page and in its filter (a hidden one is only in the list of its owner's own jigsaws) */
   static listed(visibility: string | undefined): boolean {
     return visibility !== 'hidden';
   }

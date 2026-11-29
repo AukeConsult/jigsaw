@@ -33,7 +33,7 @@ describe("the limit on pictures that are not public", () => {
       jigsaw: jigsaws,
       jigsawExists: async () => true,
       viewKeySecret: TEST_KEY_SECRET,
-      jigsawSearch: { load: async () => jigsaws.list() as never, forget() {} },
+      jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
       favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
     });
     const add = (as: string, visibility: string, n: number) => request(app).post("/jigsaw/api/jigsaw").set("X-Jigsaw-User", as).send({ name: `P${n}`, kind: "picture", width: 200, height: 150, gridSize: 0, gridVisible: false, placed: [], ownerUid: as, visibility });
@@ -81,7 +81,7 @@ describe("the limit on recommended pictures", () => {
       plays: memoryPlays(),
       jigsawExists: async () => true,
       viewKeySecret: TEST_KEY_SECRET,
-      jigsawSearch: { load: async () => jigsaws.list() as never, forget() {} },
+      jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
       favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
     });
     const body = (n: number, categories: string[]) => ({ name: `P${n}`, kind: "picture", width: 200, height: 150, gridSize: 0, gridVisible: false, placed: [], ownerUid: "pub", categories });

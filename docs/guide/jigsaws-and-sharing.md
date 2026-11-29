@@ -13,8 +13,7 @@ A jigsaw is `everyone` (public), `owner` (private) or `hidden`. The server decid
 
 | | public | private (`owner`) | hidden |
 |---|---|---|---|
-| **found on the home page, in the search, the popular ones** | everybody | its owner, and each player who has a round on it | nobody (not even its owner) |
-| **in the list `GET /jigsaw`** | everybody | its owner, and each player who has a round on it | its owner |
+| **found on the home page and in its filter** | everybody | its owner, and each player who has a round on it | nobody (not even its owner) |
 | **in My pictures** | its owner | its owner | its owner |
 | **opened by its address, its rounds, its picture** | everybody | its owner, a player who has a round on it, an admin, whoever has its link; 404 for others | its owner, a player who has a round on it, an admin; 404 for others |
 | **a round started on it** | any account or guest | its owner, an admin, and an account or guest with its link | its owner and an admin |
@@ -29,4 +28,4 @@ A jigsaw is `everyone` (public), `owner` (private) or `hidden`. The server decid
 - **A jigsaw changed after a round was started** keeps what every round shares (size, pieces, picture, difficulty, clock); this holds for the owner and an admin too.
 
 ## A picture of a package
-A picture with a `packageId` belongs to a package of the home page (`play-app.md`). Whatever its visibility says, it is also only for its owner, an admin and **the accounts that have the package** (`jigsaw-users/<id>/bought-packages`, `BoughtPackages.mayUse`): the search, the lists, the popular ones, the page of one jigsaw and its rounds all ask that. Its image file is not locked: the package page shows it as a preview.
+A picture with a `packageId` belongs to a package of the home page (`play-app.md`). Whatever its visibility says, it is also only for its owner, an admin and **the accounts that have the package** (`jigsaw-users/<id>/bought-packages`, `BoughtPackages.mayUse`): the home page, the page of one jigsaw and its rounds all ask that. Its image file is not locked: the package page shows it as a preview.

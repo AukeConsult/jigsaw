@@ -51,9 +51,18 @@ export class PlaysService {
     return firstValueFrom(this.http.get<PlaySpec[]>(userId ? `${this.base(jigsawId)}?userId=${encodeURIComponent(userId)}` : this.base(jigsawId)));
   }
 
-  /** the games of a user (by UID) over all the jigsaws, newest first */
+  /** the questions about the games of a user that are not answered yet */
+  private readonly asking = new Map<string, Promise<UserGame[]>>();
+
+  /** the games of a user (by UID) over all the jigsaws, newest first. Parts of a page that ask at the same moment (the rounds going, the solved marks) share one question: the database is read once. */
   ofUser(userId: string): Promise<UserGame[]> {
-    return firstValueFrom(this.http.get<UserGame[]>(`${environment.jigsawApi}/jigsaw-users/${encodeURIComponent(userId)}/plays`));
+    const same = this.asking.get(userId);
+    if (same) return same;
+    const asked: Promise<UserGame[]> = firstValueFrom(this.http.get<UserGame[]>(`${environment.jigsawApi}/jigsaw-users/${encodeURIComponent(userId)}/plays`)).finally(() => {
+      if (this.asking.get(userId) === asked) this.asking.delete(userId);
+    });
+    this.asking.set(userId, asked);
+    return asked;
   }
 
   /** whether anyone has started a game of the jigsaw (if not, the whole jigsaw can still be edited) */
@@ -68,6 +77,7 @@ export class PlaysService {
 
   /** starts a game: the pieces are scattered, the difficulty is copied from the jigsaw; a picture is cut as chosen (the number of pieces and the difficulty) */
   start(jigsawId: string, userId: string, choice?: PlayChoice): Promise<PlaySpec> {
+    this.asking.clear(); // (a question on its way does not know the rounds as they are after this)
     return firstValueFrom(this.http.post<PlaySpec>(this.base(jigsawId), { userId, ...choice }));
   }
 
@@ -123,10 +133,12 @@ export class PlaysService {
 
   /** Takes away all the rounds of a jigsaw, also other players' (only its owner can): the jigsaw can then be changed again. */
   removeAll(jigsawId: string): Promise<unknown> {
+    this.asking.clear();
     return firstValueFrom(this.http.delete(this.base(jigsawId), { headers: this.whoAsks() }));
   }
 
   remove(jigsawId: string, playId: string): Promise<unknown> {
+    this.asking.clear();
     return firstValueFrom(this.http.delete(this.one(jigsawId, playId), { headers: this.whoAsks() }));
   }
 }

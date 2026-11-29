@@ -9,10 +9,10 @@ describe("the categories", () => {
     expect(JigsawCategories.error(["portraits/faces", "family"])).toBe("");
   });
 
-  it("are the fourteen there are, each with a key, a name and an icon, and a key is used once", () => {
+  it("are the fifteen there are, each with a key, a name and an icon, and a key is used once", () => {
     const all = JigsawCategories.all();
-    expect(all).toHaveLength(14);
-    expect(all.map((c) => c.key)).toEqual(["recommended", "family", "portraits", "travel", "nature", "animals", "flowers", "food", "art", "buildings", "seasons", "transport", "kids", "other"]);
+    expect(all).toHaveLength(15);
+    expect(all.map((c) => c.key)).toEqual(["recommended", "family", "portraits", "travel", "nature", "animals", "flowers", "food", "art", "buildings", "seasons", "transport", "hobbies", "kids", "other"]);
     expect(JigsawCategories.of("motive")).toBeUndefined(); // the motive difficulty is a property of a jigsaw, not a category
     expect(new Set(all.map((c) => c.key)).size).toBe(all.length);
     for (const c of all) {

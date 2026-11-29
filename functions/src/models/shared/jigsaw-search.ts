@@ -130,6 +130,8 @@ export type FilterVisibility = (typeof FILTER_VISIBILITIES)[number];
 export interface JigsawFacets {
   /** how many jigsaws match everything that is chosen */
   total: number;
+  /** how many packages match everything that is chosen: the home page shows them beside the pictures (only the counts of the home page's filter have it, see `HomeFeed.counted`) */
+  packages?: number;
   /** by key: the categories and the sub-categories (a category counts the jigsaws in its sub-categories too) */
   categories: Record<string, number>;
   sizes: Record<string, number>;

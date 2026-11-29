@@ -12,11 +12,7 @@ function fakeCollection() {
           [...docs.entries()]
             .sort(([, a], [, b]) => (b[field] as number) - (a[field] as number))
             .slice(0, count);
-        return {
-          get: async () => ({ docs: newest().map(([id, data]) => ({ id, data: () => data })) }),
-          // like Firestore: only the fields asked for are sent
-          select: (...fields) => ({ get: async () => ({ docs: newest().map(([id, data]) => ({ id, data: () => Object.fromEntries(fields.filter((f) => f in data).map((f) => [f, data[f]])) })) }) }),
-        };
+        return { get: async () => ({ docs: newest().map(([id, data]) => ({ id, data: () => data })) }) };
       },
     }),
     doc: (id) => ({
@@ -43,15 +39,6 @@ const store = () => {
 };
 
 describe("the document store", () => {
-  it("reads the heads of the newest documents without the fields it is not asked for, and falls back to the whole ones without a way to ask", async () => {
-    const fake = fakeCollection();
-    fake.docs.set("a", { name: "a", size: 1, createdAt: 1, big: "x".repeat(1000) });
-    const withHeads = documentStore<{ name: string }, Record<string, unknown>>(() => fake.collection, 2, (id, d) => ({ id, ...d }), { headFields: ["name", "createdAt"] });
-    expect(await withHeads.heads!()).toEqual([{ id: "a", name: "a", createdAt: 1 }]); // no `big`, no `size`
-    expect((await withHeads.list())[0]).toHaveProperty("big");
-    expect(documentStore<{ name: string }, Item>(() => fake.collection, 2, read).heads).toBeUndefined(); // a store that is not told the fields has no heads
-  });
-
   it("changes and deletes a document after looking only at the fields it needs", async () => {
     const fake = fakeCollection();
     fake.docs.set("a", { name: "a", size: 1, createdAt: 5, big: "x".repeat(1000) });

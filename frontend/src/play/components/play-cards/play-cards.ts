@@ -2,10 +2,10 @@ import { Component, ElementRef, OnInit, computed, effect, inject, input, signal,
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
 import { scrollParent } from '../../../app/core/theme';
-import { FeedService, isPicture } from '../../../app/jigsaw/feed.service';
+import { FeedService, HomeTile, isPicture } from '../../../app/jigsaw/feed.service';
 import { FeedTile } from '../../../app/jigsaw/feed-tile/feed-tile';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
-import { JigsawSearchRequest, JigsawService } from '../../../app/jigsaw/jigsaw.service';
+import { JigsawSearchRequest } from '../../../app/jigsaw/jigsaw.service';
 import { PackageItem } from '../../../app/models/shared/feed-item';
 import { JigsawFilter, JigsawFilters } from '../../../app/models/shared/jigsaw-filter';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
@@ -15,7 +15,7 @@ import { PlayListFilter, listQuestion } from '../../play-list-filter';
 import { PlayCard } from '../play-card/play-card';
 
 /**
- * All the jigsaws, the newest first, as cards (no search, no list view and no count), filtered by what the preferences chose: the next page when the end comes into view. **The tiles keep the shapes of their
+ * **The home page: the service decides what is on it** (`FeedEngine`, through `FeedService.home`: found, filtered and mixed there), and this draws the tiles in the order they come. All the jigsaws, the newest first, as cards (no search, no list view and no count), filtered by what the preferences chose: the next page when the end comes into view. **The tiles keep the shapes of their
  * pictures** and lie in lines that are filled from side to side (`.tile-rows` in `styles.scss`): all a tile says here is its shape (`TileShapes`).
  */
 @Component({
@@ -26,7 +26,6 @@ import { PlayCard } from '../play-card/play-card';
   templateUrl: './play-cards.html',
 })
 export class PlayCards implements OnInit {
-  private readonly service = inject(JigsawService);
   protected readonly users = inject(JigsawUserService);
   private readonly list = inject(PlayListFilter);
   private readonly feed = inject(FeedService);
@@ -36,16 +35,18 @@ export class PlayCards implements OnInit {
   /** how many jigsaws a page of the answer has */
   readonly pageSize = input(20);
 
-  /** the jigsaws found, as many pages as have been asked for */
-  readonly items = signal<JigsawSummary[]>([]);
+  /** the tiles of the home page, as many pages as have been asked for */
+  protected readonly tiles = signal<HomeTile[]>([]);
   readonly hasMore = signal(false);
-  /** the pictures with the other tiles (information, offers, packages) among them: the rule is the model's (`HomeFeed.merge`, through `FeedService`) */
-  protected readonly tiles = computed(() => this.feed.tiles(this.items(), !this.hasMore(), this.filter()));
   protected readonly isPicture = isPicture;
+  /** some of the tiles are pictures or packages (with neither, it is said that there is no picture) */
+  protected readonly hasContent = computed(() => this.tiles().some((tile) => isPicture(tile.item) || tile.item instanceof PackageItem));
+  /** this visit's number: the same for every page of it, so nothing moves while one scrolls; another visit mixes anew */
+  private readonly seed = Math.floor(Math.random() * 0x7fffffff);
 
   /** the width of a tile for each unit of its height: the picture's own, and the plain one for the other tiles */
-  protected shapeOf(tile: ReturnType<PlayCards['tiles']>[number]): number {
-    return isPicture(tile) ? TileShapes.of(tile.summary.width, tile.summary.height) : TileShapes.PLAIN;
+  protected shapeOf({ item }: HomeTile): number {
+    return isPicture(item) ? TileShapes.of(item.summary.width, item.summary.height) : TileShapes.PLAIN;
   }
   private readonly language = inject(LanguageService).lang;
   /** the names of the packages the home page has, in the language that is chosen */
@@ -99,7 +100,7 @@ export class PlayCards implements OnInit {
     this.filter.set(this.list.filter());
     this.filtered.set(JigsawFilters.isOn(this.filter()));
     this.started = true;
-    void this.feed.load(); // the tiles that are not pictures; they come when they are read, the pictures do not wait for them
+    void this.feed.load(); // the packages by name, for the mark on their pictures
     await this.load(1);
   }
 
@@ -108,10 +109,14 @@ export class PlayCards implements OnInit {
     this.loading.set(true);
     try {
       const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}) }; // only the favorites of the user, when the menu says so (nobody plays: no favorites, so everything)
-      const found = await this.service.search(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest);
+      const found = await this.feed.home(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest, this.seed);
       if (ticket !== this.ticket) return;
       this.page = page;
-      this.items.update((now) => (page === 1 ? found.items : [...now, ...found.items]));
+      this.tiles.update((now) => {
+        if (page === 1) return found.tiles;
+        const seen = new Set(now.map((tile) => tile.key)); // (a picture added since the page before would come twice)
+        return [...now, ...found.tiles.filter((tile) => !seen.has(tile.key))];
+      });
       this.hasMore.set(found.hasMore);
       this.failed.set(false);
     } catch {

@@ -24,7 +24,7 @@ const ALIVE_KEEP_MS = 60_000;
 
 export interface Gate {
   gate: RequestHandler;
-  /** In front of the list of users: takes the accounts that are gone from the users that have them, so a user that is free again is not shown with a lock. */
+  /** In front of the list of users: takes the accounts that are gone from the users that have them, so a user that is free again is not shown with a lock. (Not for a question about some users by their ids: it reads every user.) */
   sweepList: RequestHandler;
   /** A change of the accounts of this user is made: it is read again at the next call. */
   forget(userId: string): void;
@@ -144,8 +144,8 @@ export function createGate(deps: { verifier: TokenVerifier; users: UserStore; di
     }
   };
 
-  const sweepList: RequestHandler = async (_req, _res, next) => {
-    if (now() - listSweptAt >= ALIVE_KEEP_MS) {
+  const sweepList: RequestHandler = async (req, _res, next) => {
+    if (req.query.ids === undefined && now() - listSweptAt >= ALIVE_KEEP_MS) {
       listSweptAt = now();
       try {
         const all = await deps.users.list();

@@ -49,7 +49,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     await store.remove(made.id);
   });
 
-  it("loads the newest jigsaws and each owner's, at the same time, as summaries without the jigsaw's objects, each once, the newest first, no more than the limit of each", async () => {
+  it("loads all the jigsaws in one question, or the newest and each owner's when there are more than the limit, as summaries without the jigsaw's objects, each once, the newest first, no more than the limit of each", async () => {
     const store = firestoreJigsawStore(JIGSAW);
     const search = firestoreJigsawSearch(JIGSAW);
     const owner = `owner-${Date.now()}`;
@@ -57,12 +57,16 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const second = await store.add({ ...jigsaw, name: "Search second", ownerUid: owner, visibility: "owner" });
     const third = await store.add({ ...jigsaw, name: "Search third" });
     const mine = [first.id, second.id, third.id];
-    const newest = (await search.load([], 1)).map((j) => j.id);
+    const who = (...ids: string[]) => async () => ids;
+    expect((await search.ofOwner(owner, 100)).map((j) => j.id).sort()).toEqual([first.id, second.id].sort()); // one owner's only
+    const newest = (await search.load(who(), 1)).map((j) => j.id);
     expect(newest).toEqual([third.id]); // the newest one overall
-    const two = (await search.load([owner], 1)).map((j) => j.id);
+    search.forget();
+    const two = (await search.load(who(owner), 1)).map((j) => j.id);
     expect(two).toContain(third.id);
     expect(two.filter((id) => mine.includes(id)).length).toBeGreaterThanOrEqual(2); // the newest, and one of the owner's
-    const all = await search.load([owner], 100);
+    search.forget();
+    const all = await search.load(who(owner), 100);
     const found = all.filter((j) => mine.includes(j.id));
     expect(found.map((j) => j.id)).toEqual([third.id, second.id, first.id]); // each once, the newest first
     expect("placed" in found[0]).toBe(false); // only a summary is read
@@ -76,19 +80,19 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const plays = firestorePlayStore();
     const made = await store.add(jigsaw);
     const round = { jigsawId: made.id, userId: "u", userName: "U", status: "active" as const, startedAt: 1, matched: 0, total: 4, storeWidth: 0, overrides: {} };
-    expect(await plays.count(made.id)).toBe(0);
     await plays.create(made.id, round, {});
     await plays.create(made.id, round, {});
     await plays.create(made.id, { ...round, fresh: true }, {});
-    expect(await plays.count(made.id)).toBe(2);
     await plays.removeAll(made.id);
     await store.remove(made.id);
   });
 
-  it("reads the heads of the jigsaws without what is placed on their boards, and changes one after looking at only its creation time", async () => {
+  it("reads jigsaws by their ids without what is placed on their boards, and changes one after looking at only its creation time", async () => {
     const store = firestoreJigsawStore(JIGSAW);
     const made = await store.add(jigsaw);
-    const head = (await store.heads!()).find((j) => j.id === made.id)!;
+    const [head, ...more] = await store.byIds!([made.id, "not-there"]);
+    expect(more).toEqual([]); // one that is not there is left out
+    expect(await store.byIds!([])).toEqual([]);
     expect(head).toMatchObject({ name: "Real", width: 800, gridSize: 5, createdAt: made.createdAt });
     expect(head.placed).toEqual([]); // the objects are not read
     expect((await store.get!(made.id))!.placed).toHaveLength(2); // the one jigsaw has them
@@ -98,7 +102,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     await store.remove(made.id);
   });
 
-  it("finds the rounds of a user on every jigsaw in one question, and counts the played ones without reading them", async () => {
+  it("finds the rounds of a user on every jigsaw in one question, and tells the played ones without reading them", async () => {
     const store = firestoreJigsawStore(JIGSAW);
     const plays = firestorePlayStore();
     const one = await store.add(jigsaw);
@@ -111,7 +115,6 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const found = await plays.listOfUser("zed");
     expect(found.map((r) => r.jigsawId).sort()).toEqual([one.id, two.id, two.id].sort());
     expect(await plays.listOfUser("nobody-at-all")).toEqual([]);
-    expect([await plays.count(one.id), await plays.count(two.id)]).toEqual([1, 2]); // the opened one is not counted
     expect([await plays.has(one.id), await plays.has("none")]).toEqual([true, false]);
     for (const id of [one.id, two.id]) {
       await plays.removeAll(id);
@@ -129,6 +132,20 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const without = await users.update(made!.id, { pictureAt: null });
     expect(without).not.toHaveProperty("pictureAt");
     await users.remove(made!.id);
+  });
+
+  it("reads users by their ids, and the admins alone", async () => {
+    const users = firestoreUserStore();
+    const stamp = Date.now();
+    const one = (await users.create({ username: `ids-a-${stamp}`, name: "A", language: "en", createdAt: stamp }))!;
+    const two = (await users.create({ username: `ids-b-${stamp}`, name: "B", language: "en", createdAt: stamp }))!;
+    expect((await users.byIds!([two.id, "not-there", one.id])).map((u) => u.id).sort()).toEqual([one.id, two.id].sort());
+    expect(await users.byIds!([])).toEqual([]);
+    await users.update(two.id, { level: "admin" });
+    const admins = (await users.admins!()).map((u) => u.id);
+    expect(admins).toContain(two.id);
+    expect(admins).not.toContain(one.id);
+    for (const u of [one, two]) await users.remove(u.id);
   });
 
   it("lists the ids of the users with no field read", async () => {
@@ -305,7 +322,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     await firestoreUserStore().changeLogons(second, () => ["fb-b"]);
     const picture = await api("post", "/jigsaw", second, "tok-b").send({ name: `Private ${suffix}`, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [], ownerUid: second, visibility: "owner" });
     expect(picture.status).toBe(201); // private is for every account (public is for a publisher)
-    const found = async (as?: string, tok?: string) => ((await api("get", "/jigsaw-search?limit=50", as, tok)).body.items as { id: string }[]).map((j) => j.id);
+    const found = async (as?: string, tok?: string) => ((await api("get", "/jigsaw-search/home?limit=50", as, tok)).body.entries as { picture?: { id: string } }[]).flatMap((e) => (e.picture ? [e.picture] : [])).map((j) => j.id);
     expect(await found(second, "tok-b")).toContain(picture.body.id);
     expect(await found(open)).not.toContain(picture.body.id);
     expect(await found()).not.toContain(picture.body.id);

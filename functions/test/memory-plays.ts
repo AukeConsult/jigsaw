@@ -4,6 +4,7 @@ import { etagOf } from "../src/jigsaw/jigsaw-image";
 import type { ImageStore, Picture } from "../src/jigsaw/jigsaw-image";
 import type { PlayRecord, PlayStore } from "../src/jigsaw/plays";
 import type { JigsawStore } from "../src/common/jigsaw-list";
+import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
 import { JigsawPiece, JigsawSpec, JigsawUserSpec, JigsawUsers, PlaySpec, Plays } from "../src/models";
 
@@ -45,9 +46,6 @@ export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRe
     },
     async has(jigsawId) {
       return [...of(jigsawId).values()].some((r) => !r.play.fresh);
-    },
-    async count(jigsawId) {
-      return [...of(jigsawId).values()].filter((r) => !r.play.fresh).length;
     },
     async removeFresh(jigsawId) {
       for (const [id, r] of of(jigsawId)) if (r.play.fresh) of(jigsawId).delete(id);
@@ -184,3 +182,9 @@ export function memoryPieces(): PieceStore & { docs: Map<string, JigsawPiece[]>;
 
 /** every account is a publisher, so a test can make a public jigsaw as anybody (the accounts of the tests have no login, so a level kept on them would not count: see `UserLevels.of`) */
 export const PUBLISHER: Levels = { of: async () => "publisher", forget() {} };
+
+/** no tiles beside the pictures: the three collections of the home page are empty */
+export const noTiles = () => {
+  const none = (): FeedStore => ({ list: async () => [], add: async () => ({}) as never, update: async () => null, remove: async () => false });
+  return { feedInfo: none(), feedOffers: none(), feedPackages: none() };
+};

@@ -38,6 +38,7 @@ const CATEGORIES: readonly JigsawCategory[] = [
   category('buildings', 'Buildings', 'bi-building', [['houses', 'Houses & cottages'], ['churches', 'Churches'], ['castles', 'Castles'], ['bridges', 'Bridges'], ['interiors', 'Interiors']]),
   category('seasons', 'Seasons & holidays', 'bi-snow', [['christmas', 'Christmas'], ['easter', 'Easter'], ['winter', 'Winter'], ['spring', 'Spring'], ['summer', 'Summer'], ['autumn', 'Autumn']]),
   category('transport', 'Transport', 'bi-train-front', [['boats', 'Boats & ships'], ['trains', 'Trains'], ['cars', 'Cars'], ['planes', 'Planes'], ['bicycles', 'Bicycles']]),
+  category('hobbies', 'Hobbies', 'bi-dice-5', [['sports', 'Sports'], ['outdoors', 'Hiking & camping'], ['fishing', 'Fishing & hunting'], ['music', 'Music'], ['games', 'Games & puzzles'], ['models', 'Model hobbies'], ['collecting', 'Collections']]),
   category('kids', 'Kids', 'bi-emoji-smile', [['characters', 'Cartoons & characters'], ['toys', 'Toys'], ['alphabet', 'Alphabet & numbers'], ['fairytales', 'Fairy tales']]),
   category('other', 'Other', 'bi-three-dots', []),
 ];

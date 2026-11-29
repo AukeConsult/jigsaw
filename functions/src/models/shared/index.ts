@@ -9,7 +9,6 @@ export * from './jigsaw-user';
 export * from './user-level';
 export * from './placed';
 export * from './play';
-export * from './popularity';
 export * from './category';
 export * from './motive';
 export * from './language';

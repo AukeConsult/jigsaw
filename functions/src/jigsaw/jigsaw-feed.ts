@@ -6,6 +6,7 @@ import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { Translator } from "./translator";
 import type { Levels } from "./user-levels";
 import { apiRouter, askerOf, bad } from "../common/http";
+import { TtlCache } from "../common/ttl-cache";
 
 // The tiles of the home page that are not pictures. Each kind has its own collection (`jigsaw-info`, `jigsaw-offers`), its own routes (`feedManageRouter`: a publisher or an admin adds, changes and deletes
 // their own) and, for now, no more than that; what is shown on the home page is decided when the collections are read (`jigsawFeedRouter`: `GET /jigsaw-feed`), where a rule of who is shown what can
@@ -43,6 +44,44 @@ export function firestorePackagePictures(collection: string = JIGSAW): PackagePi
       return snap.docs.map((d) => JigsawIndex.summaryOf(d.id, (d.data() ?? {}) as Record<string, unknown>)).sort((a, b) => b.createdAt - a.createdAt);
     },
   };
+}
+
+/** How long what the home page reads of the tiles is kept (milliseconds), and of how many packages. */
+const TILES_KEEP_MS = 10_000;
+const PACKAGES_KEPT = 500;
+
+/**
+ * **What the home page reads of the tiles, kept for some seconds**: every page of it asks for the same tiles, and for the pictures of each package. A tile or a picture that is changed here forgets it all,
+ * so whoever changed it sees it at once; another instance of the function sees it within the time. The pages that change the tiles read the database itself; only their writes go through this.
+ */
+export class KeptTiles {
+  private readonly documents: TtlCache<FeedItemData[]>;
+  private readonly found: TtlCache<JigsawSummary[]>;
+
+  constructor(now: () => number = Date.now) {
+    this.documents = new TtlCache(TILES_KEEP_MS, Infinity, now);
+    this.found = new TtlCache(TILES_KEEP_MS, PACKAGES_KEPT, now);
+  }
+
+  forget(): void {
+    this.documents.forget();
+    this.found.forget();
+  }
+
+  /** the tiles of one kind, as the home page reads them */
+  list(kind: StoredFeedKind, store: FeedStore): Promise<FeedItemData[]> {
+    return this.documents.get(kind, () => store.list());
+  }
+
+  pictures(of: PackagePictures): PackagePictures {
+    return { list: (packageId) => this.found.get(packageId, () => of.list(packageId)) };
+  }
+
+  /** the store as the tiles are changed through it: what was kept is forgotten once the write is made */
+  writing(store: FeedStore): FeedStore {
+    const then = <T>(write: Promise<T>) => write.finally(() => this.forget());
+    return { ...store, add: (input) => then(store.add(input)), update: (id, input) => then(store.update(id, input)), remove: (id) => then(store.remove(id)) };
+  }
 }
 
 /** The pictures that anybody may see: not the private and not the hidden ones. */
@@ -187,6 +226,13 @@ function sampled<T>(items: readonly T[], count: number, random: () => number): T
   return out;
 }
 
+/** A tile as it is sent: a package with how many pictures it shows and the ids of a few of them, chosen at random each time, so the tile can show one. */
+export async function sentTile(item: ReturnType<typeof FeedItems.of>, pictures: PackagePictures | undefined, random: () => number): Promise<FeedItemData> {
+  if (item.kind !== "package" || !pictures) return item.data;
+  const found = shownPictures(await pictures.list(item.id));
+  return { ...item.data, pictureCount: found.length, coverIds: sampled(found, COVER_IDS, random).map((p) => p.id) };
+}
+
 /** What the page of a package asks about the person: what they have got, and the package even when it is not on the home page any more. */
 export interface PackageAccess {
   ids(me: string | undefined): Promise<ReadonlySet<string>>;
@@ -207,12 +253,7 @@ export function jigsawFeedRouter(
 ): express.Router {
   const router = apiRouter();
   const read = async (me: string | undefined) => FeedItems.shown((await Promise.all(sources.map((source) => source()))).flat() as Record<string, unknown>[], now(), me);
-  /** the tile as it is sent: a package with its count and a few ids */
-  const sent = async (item: ReturnType<typeof FeedItems.of>): Promise<FeedItemData> => {
-    if (item.kind !== "package" || !pictures) return item.data;
-    const found = shownPictures(await pictures.list(item.id));
-    return { ...item.data, pictureCount: found.length, coverIds: sampled(found, COVER_IDS, random).map((p) => p.id) };
-  };
+  const sent = (item: ReturnType<typeof FeedItems.of>) => sentTile(item, pictures, random);
   router.get("/", async (req, res) => {
     try {
       const me = askerOf(req);

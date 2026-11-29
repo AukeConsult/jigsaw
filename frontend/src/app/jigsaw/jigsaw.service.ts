@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { Injectable, inject } from '@angular/core';
 import { environment } from '../../environments/environment';
@@ -6,7 +6,7 @@ import { Translations } from '../models/shared/jigsaw-texts';
 import { JigsawInput, JigsawSpec } from '../models/shared/jigsaw-settings';
 import { JigsawKind } from '../models/shared/jigsaw-kind';
 import { MotiveLevel } from '../models/shared/motive';
-import { Difficulty, JigsawFacets, JigsawSearch, JigsawSummary, MineAnswer, MineShown, SearchSort, SizeClass } from '../models/shared/jigsaw-search';
+import { Difficulty, JigsawFacets, MineAnswer, MineShown, SearchSort, SizeClass } from '../models/shared/jigsaw-search';
 import { ApiCollection } from '../core/api-collection';
 
 /** What is looked for: a field that is null or left out does not narrow the search. */
@@ -27,13 +27,6 @@ export interface JigsawSearchRequest {
   page?: number;
 }
 
-/** A page of what was found, with how many there are in all. */
-export interface JigsawSearchAnswer {
-  items: JigsawSummary[];
-  total: number;
-  hasMore: boolean;
-}
-
 /** The saved jigsaw pages (collection `jigsaw`, through the API): jigsaws like the others, kept in their own collection. */
 @Injectable({ providedIn: 'root' })
 export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
@@ -43,24 +36,12 @@ export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
     super(inject(HttpClient), `${environment.jigsawApi}/jigsaw`);
   }
 
-  /** Looks for jigsaws (one query on the server, which reads only what a list needs): the ones the person may see that match, a page of them. */
-  search(request: JigsawSearchRequest): Promise<JigsawSearchAnswer> {
-    return firstValueFrom(this.client.get<JigsawSearchAnswer>(`${environment.jigsawApi}/jigsaw-search`, { params: this.params(request) }));
-  }
-
   /**
    * A page of the jigsaws of one user, also the private and the hidden ones, for the page where the user looks after them: with words, who sees them, an order and the page asked for;
    * with how many there are for each choice of who sees them. Only the user can ask for their own (the header says who asks).
    */
-  async mineSearch(userId: string, query: { text?: string; sort: SearchSort; visibility?: MineShown; limit: number; page: number; movable?: 1 }): Promise<MineAnswer> {
-    try {
-      return await firstValueFrom(this.client.get<MineAnswer>(`${environment.jigsawApi}/jigsaw-search/mine`, { params: this.params(query as JigsawSearchRequest), headers: { 'X-Jigsaw-User': userId } }));
-    } catch (err) {
-      if (!(err instanceof HttpErrorResponse) || err.status !== 404) throw err;
-      // a server that is older than this page (the page is new, the function is not yet) does not have the route: the newest jigsaws it lists are looked at here, with the same rules, so the person still has a list
-      const own = (await this.list()).filter((j) => j.ownerUid === userId).map(({ placed: _placed, ...summary }) => summary);
-      return JigsawSearch.mine(own, { text: query.text, sort: query.sort, limit: query.limit, page: query.page }, query.visibility);
-    }
+  mineSearch(userId: string, query: { text?: string; sort: SearchSort; visibility?: MineShown; limit: number; page: number; movable?: 1 }): Promise<MineAnswer> {
+    return firstValueFrom(this.client.get<MineAnswer>(`${environment.jigsawApi}/jigsaw-search/mine`, { params: this.params(query as JigsawSearchRequest), headers: { 'X-Jigsaw-User': userId } }));
   }
 
   /** The question as the parameters of an address: a list is written with commas, and what is null or left out is not there. */
@@ -87,11 +68,6 @@ export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
   /** The name and the description of a jigsaw in every language it lacks: the service makes them from what is saved and keeps them, and gives all of them. */
   async translate(id: string): Promise<Translations> {
     return (await firstValueFrom(this.client.post<{ translations: Translations }>(`${environment.jigsawApi}/jigsaw/${encodeURIComponent(id)}/translate`, null))).translations;
-  }
-
-  /** The most popular jigsaws the person may see (at most ten), the best first: by the rounds played and by being new. The server ranks them (`Popularity`). */
-  popular(): Promise<JigsawSpec[]> {
-    return firstValueFrom(this.client.get<JigsawSpec[]>(`${environment.jigsawApi}/jigsaw-popular`));
   }
 
   /** Deletes a jigsaw for good, with its pieces, picture and all its rounds. Says who asks: only the owner of a jigsaw that has one may. */

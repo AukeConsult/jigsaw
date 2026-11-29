@@ -8,7 +8,7 @@ import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
 import { VIEW_KEY_BUCKET_MS, ViewKeys } from "../src/jigsaw/view-key";
 import { JigsawIndex } from "../src/models";
 import type { JigsawSpec } from "../src/models";
-import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryPlays, memoryUsers, noTiles, PUBLISHER } from "./memory-plays";
 
 // Who may read the pictures of a jigsaw: a jigsaw that everybody sees, as before; one that is private or hidden only with its key, which the answers about the jigsaw give to those who may
 // see it. Nothing here needs a login or even a user: the rules are the ones of the jigsaw (`canSee`: the owner, or a player with a round).
@@ -74,8 +74,9 @@ function setup() {
   const jigsaws = memoryJigsaws();
   const plays = memoryPlays();
   const clock = { now: 1000 * VIEW_KEY_BUCKET_MS };
-  const search: JigsawSearchStore = { load: async () => [...jigsaws.items.values()].map((j) => JigsawIndex.summaryOf(j.id, j as unknown as Record<string, unknown>)), forget() {} };
-  const app = createJigsawApp({ levels: PUBLISHER,
+  const summaries = () => [...jigsaws.items.values()].map((j) => JigsawIndex.summaryOf(j.id, j as unknown as Record<string, unknown>));
+  const search: JigsawSearchStore = { load: async () => summaries(), ofOwner: async (u) => summaries().filter((j) => j.ownerUid === u), forget() {} };
+  const app = createJigsawApp({ ...noTiles(), levels: PUBLISHER,
     jigsaw: jigsaws.store,
     jigsawImages: memoryImages([PUBLIC, PRIVATE, HIDDEN, "made-dddddddd"]),
     jigsawPieces: pieces,
@@ -136,7 +137,7 @@ describe("the pictures of a jigsaw everybody sees", () => {
   it("have no key in the answers about the jigsaw", async () => {
     const { app } = setup();
     expect((await get(app, `/jigsaw/${PUBLIC}`)).body).not.toHaveProperty("imageKey");
-    expect((await get(app, "/jigsaw", "u1")).body.find((j: JigsawSpec) => j.id === PUBLIC)).not.toHaveProperty("imageKey");
+    expect(pictures((await get(app, "/jigsaw-search/home", "u1")).body).find((j) => j.id === PUBLIC)).not.toHaveProperty("imageKey");
   });
 
   it("are read when the user that is asking does not exist, or the header is only a text", async () => {
@@ -203,14 +204,14 @@ describe("the pictures of a private or hidden jigsaw", () => {
   });
 });
 
+const pictures = (body: { entries: { picture?: JigsawSpec }[] }) => body.entries.flatMap((e) => (e.picture ? [e.picture] : []));
+
 describe("who is given the key", () => {
-  it("is the owner, in the list, the page, the search, the popular ones and what they save", async () => {
+  it("is the owner, on the home page, in their own pictures and in what they save", async () => {
     const { app } = setup();
     const ids = (list: { id: string; imageKey?: string }[]) => Object.fromEntries(list.map((j) => [j.id, !!j.imageKey]));
-    expect(ids((await get(app, "/jigsaw", "u1")).body)).toEqual({ [PUBLIC]: false, [PRIVATE]: true, [HIDDEN]: true }); // the list of the owner has the hidden one too
-    expect(ids((await get(app, "/jigsaw-search", "u1")).body.items)).toMatchObject({ [PUBLIC]: false, [PRIVATE]: true }); // the front page has the private one of its owner
+    expect(ids(pictures((await get(app, "/jigsaw-search/home", "u1")).body))).toMatchObject({ [PUBLIC]: false, [PRIVATE]: true }); // the front page has the private one of its owner
     expect(ids((await get(app, "/jigsaw-search/mine", "u1")).body.items)).toEqual({ [PUBLIC]: false, [PRIVATE]: true, [HIDDEN]: true });
-    expect(ids((await get(app, "/jigsaw-popular", "u1")).body)).toMatchObject({ [PUBLIC]: false, [PRIVATE]: true });
     const made = await request(app).post("/jigsaw/api/jigsaw").set(as("u1")).send({ name: "Mine", width: 100, height: 100, gridSize: 50, gridVisible: false, placed: [], ownerUid: "u1", visibility: "owner" });
     expect(made.status).toBe(201);
     expect(made.body.imageKey).toMatch(/^\d+\./);
@@ -223,8 +224,7 @@ describe("who is given the key", () => {
     expect((await get(app, `/jigsaw-image/${PRIVATE}?k=${key}`)).status).toBe(200);
     expect((await get(app, `/jigsaw/${PRIVATE}`, "u3")).status).toBe(404);
     expect((await get(app, `/jigsaw/${PRIVATE}`)).status).toBe(404);
-    expect((await get(app, "/jigsaw", "u3")).body.map((j: JigsawSpec) => j.id)).toEqual([PUBLIC]);
-    expect((await get(app, "/jigsaw-search", "u3")).body.items.map((j: JigsawSpec) => j.id)).toEqual([PUBLIC]);
+    expect(pictures((await get(app, "/jigsaw-search/home", "u3")).body).map((j: JigsawSpec) => j.id)).toEqual([PUBLIC]);
   });
 
   it("is the same key for a person asking again, so the address and the browser's copy stay", async () => {
@@ -261,7 +261,7 @@ describe("the key is never kept", () => {
   it("is in no document that is kept: nothing stored has a key or an address with one", async () => {
     const { app, items, plays } = setup();
     await u2PlaysPrivate(plays);
-    await get(app, "/jigsaw", "u1");
+    await get(app, "/jigsaw-search/home", "u1");
     await get(app, "/jigsaw-search/mine", "u1");
     await get(app, "/jigsaw-users/u2/plays", "u2");
     const kept = JSON.stringify([...items.values(), ...[...plays.all.values()].flatMap((m) => [...m.values()])]);

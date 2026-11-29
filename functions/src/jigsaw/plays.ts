@@ -4,6 +4,7 @@ import { documentExists } from "./jigsaw-image";
 import { PieceStore } from "./jigsaw-pieces";
 import { CutShapes, Guests, JIGSAW_MAX_SIDE, JigsawPiece, JigsawPieces, JigsawSpec, JigsawTexts, Translations, JIGSAW, PLAYS, PLAY_PIECES, PLAY_POSITIONS_DOC, PLAY_STATE, PieceMove, PlayChoice, PlayPositions, PlaySpec, Plays, PlayLookSetup } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
+import { TtlCache } from "../common/ttl-cache";
 
 // The plays of a jigsaw: one game each, `jigsaw/<id>/plays/<play id>`, with the positions of its pieces in one document under it, `state/positions`.
 
@@ -28,14 +29,14 @@ export interface PlayStore {
   list(jigsawId: string, userId?: string): Promise<PlaySpec[]>;
   /** the rounds of one user on every jigsaw, each with the jigsaw it is on: one question, not one for each jigsaw */
   listOfUser(userId: string): Promise<{ jigsawId: string; play: PlaySpec }[]>;
+  /** the play alone, without where its pieces are (a fake store may leave it out: `get` is used then) */
+  playOf?(jigsawId: string, playId: string): Promise<PlaySpec | null>;
   get(jigsawId: string, playId: string): Promise<PlayRecord | null>;
   /** Changes a play as one step (nothing happens in between, so two saves do not lose each other): `change` gets the play as it is and returns it as it is to be; null when there is no such play. */
   update(jigsawId: string, playId: string, change: (current: PlayRecord) => PlayRecord): Promise<PlayRecord | null>;
   remove(jigsawId: string, playId: string): Promise<boolean>;
   /** whether the jigsaw has been played (it has at least one play in which a piece has been moved: a round that is only opened is not a play yet) */
   has(jigsawId: string): Promise<boolean>;
-  /** how many rounds have been played on the jigsaw (a round nobody has moved a piece in is not counted) */
-  count(jigsawId: string): Promise<number>;
   /** takes away the rounds nobody has moved a piece in (the jigsaw is changed, so their pieces are out of date) */
   removeFresh(jigsawId: string): Promise<void>;
   /** takes all the plays of a jigsaw away (the jigsaw is deleted) */
@@ -57,6 +58,10 @@ export function firestorePlayStore(): PlayStore {
   };
 
   const store: PlayStore = {
+    async playOf(jigsawId, playId) {
+      const play = await plays(jigsawId).doc(playId).get();
+      return play.exists ? readPlay(playId, play.data()) : null;
+    },
     async create(jigsawId, play, positions, pieces) {
       const ref = plays(jigsawId).doc();
       // the pieces of its own cut first (in batches: a batch holds 500 writes), then the round itself, so a round is never there without its pieces
@@ -128,7 +133,6 @@ export function firestorePlayStore(): PlayStore {
     async has(jigsawId) {
       return (await playedCount(jigsawId)) > 0;
     },
-    count: playedCount,
     async removeFresh(jigsawId) {
       const snap = await plays(jigsawId).where("fresh", "==", true).select().get(); // one equality: no index needed; only the references are wanted
       await Promise.all(snap.docs.map((d) => db().recursiveDelete(d.ref)));
@@ -149,7 +153,7 @@ export interface UserGame {
 
 /**
  * The games of one user over all the jigsaws, `/jigsaw-users/:id/plays`: GET: the rounds worked on last first, from one question over the plays of every jigsaw (`PlayStore.listOfUser`).
- * A game on a jigsaw that is not among the newest (the ones that are named) is left out. At most `LIST_LIMIT` games.
+ * Only the jigsaws of the games listed are read. At most `LIST_LIMIT` games.
  */
 /** Moves that would pull apart pieces that stick together (see `Plays.bondsError`): they are refused, 409. */
 class BondBroken extends Error {}
@@ -157,7 +161,8 @@ class BondBroken extends Error {}
 export function userPlaysRouter(
   plays: PlayStore,
   deps: {
-    jigsaws: () => Promise<JigsawSpec[]>;
+    /** these jigsaws, to name them and to see who may see them */
+    jigsaws: (ids: readonly string[]) => Promise<JigsawSpec[]>;
     userOf: (userId: string) => Promise<{ id: string } | null>;
     /** the key of the pictures of a jigsaw for whoever asks (`me`), or nothing when the jigsaw is not private or hidden or they may not see it: the games listed are another user's too, so this is asked, not assumed */
     imageKeyFor?: (jigsaw: JigsawSpec, me: string | undefined) => Promise<string | undefined>;
@@ -168,17 +173,18 @@ export function userPlaysRouter(
     const userId = String((req.params as { id?: string }).id);
     const error = Plays.userIdError(userId);
     if (error) return bad(res, error);
-    // the account, the jigsaws (to name them) and the rounds of the user over all the jigsaws are asked for at the same time
-    const [user, jigsaws, rounds] = await Promise.all([deps.userOf(userId), deps.jigsaws(), plays.listOfUser(userId)]);
+    const [user, rounds] = await Promise.all([deps.userOf(userId), plays.listOfUser(userId)]); // asked at the same time
     if (!user) return bad(res, "No such account.", 404);
     const me = askerOf(req);
-    const named = new Map(jigsaws.map((j) => [j.id, j]));
-    const shown = rounds
-      .filter((r) => !r.play.fresh && named.has(r.jigsawId) && Plays.mayLookAt(r.play, me)) // a round nobody has moved a piece in is not listed; a private round is its player's
+    const latest = rounds
+      .filter((r) => !r.play.fresh && Plays.mayLookAt(r.play, me)) // a round nobody has moved a piece in is not listed; a private round is its player's
       .sort((a, b) => Plays.lastActive(b.play) - Plays.lastActive(a.play))
       .slice(0, LIST_LIMIT);
+    // only the jigsaws of these rounds are read (however old), to name them; a round whose jigsaw is gone is left out
+    const named = new Map((await deps.jigsaws([...new Set(latest.map((r) => r.jigsawId))])).map((j) => [j.id, j]));
+    const shown = latest.filter((r) => named.has(r.jigsawId));
     // the key of the pictures is asked once for each jigsaw that has a game to show, at the same time
-    const keys = new Map(await Promise.all([...new Set(shown.map((r) => r.jigsawId))].map(async (id) => [id, deps.imageKeyFor ? await deps.imageKeyFor(named.get(id)!, me) : undefined] as const)));
+    const keys = new Map(await Promise.all([...named.keys()].map(async (id) => [id, deps.imageKeyFor ? await deps.imageKeyFor(named.get(id)!, me) : undefined] as const)));
     const games = shown.map((r): UserGame => {
       const imageKey = keys.get(r.jigsawId);
       const { name, language, translations } = named.get(r.jigsawId)!;
@@ -204,6 +210,10 @@ export interface PlayDeps {
   random?: () => number;
 }
 
+/** How long the pieces of a round are kept (milliseconds), and of how many rounds at most. */
+const PIECES_KEEP_MS = 10 * 60_000;
+const PIECES_KEPT = 100;
+
 /**
  * The plays of a jigsaw, `/jigsaw/:id/plays`:
  *  GET /summary: {played, rounds, players}: whether anyone has started a game of it, how many rounds and by how many accounts. GET ?userId=: its plays (of that user), newest first. POST {userId}: starts a play for the user with that UID (the play keeps the UID and the name of the user) (the pieces are scattered); 403 when it is a picture of a package that player does not have.
@@ -217,7 +227,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
 
   /** the jigsaw of the request, or the answer that there is none */
   const jigsawOf = async (req: express.Request, res: express.Response): Promise<JigsawSpec | null> => {
-    const jigsaw = await deps.jigsaw(idOf(req));
+    const jigsaw = await ((res.locals.jigsaw as Promise<JigsawSpec | null> | undefined) ?? deps.jigsaw(idOf(req))); // read already by what let the call in
     if (!jigsaw) bad(res, "No such jigsaw.", 404);
     return jigsaw;
   };
@@ -227,15 +237,25 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
    * player of the round. There is no sign-in yet, so the header can be written by anyone: this keeps the app honest, it is not a lock. A real one comes with sign-in.
    */
   const ownRound: express.RequestHandler = async (req, res, next) => {
-    const record = await plays.get(idOf(req), String(req.params.playId));
+    const [jigsawId, playId] = [idOf(req), String(req.params.playId)];
+    const play = plays.playOf ? await plays.playOf(jigsawId, playId) : (await plays.get(jigsawId, playId))?.play; // where its pieces are is not asked for here
     const me = askerOf(req);
-    if (record && me !== record.play.userId && !(await deps.mayManage?.(me))) return bad(res, "This round belongs to someone else: you can look at it, but not change it.", 403);
-    res.locals.round = record?.play; // already read: the pieces of the round are found from it without another read
+    if (play && me !== play.userId && !(await deps.mayManage?.(me))) return bad(res, "This round belongs to someone else: you can look at it, but not change it.", 403);
+    res.locals.round = play ?? undefined; // already read: the pieces of the round are found from it without another read
     next(); // no such round: the handler says so
   };
 
+  // The pieces of a round do not change while it is there (a jigsaw that has been played keeps its cut, and a change before that takes the rounds that are only opened away), and every piece that is
+  // dropped asks for them: they are kept by the round, so a move does not read all the pieces again. An empty answer is not kept.
+  const keptPieces = new TtlCache<JigsawPiece[]>(PIECES_KEEP_MS, PIECES_KEPT);
   /** the pieces a round is played with: those of the cut it has of its own (a round of a picture), else the jigsaw's, as always */
-  const piecesOf = (jigsaw: JigsawSpec, round: PlaySpec | undefined): Promise<JigsawPiece[]> => (round?.cut ? plays.roundPieces(jigsaw.id, round.id) : deps.pieces.list(jigsaw.id));
+  const piecesOf = async (jigsaw: JigsawSpec, round: PlaySpec | undefined): Promise<JigsawPiece[]> => {
+    if (!round) return deps.pieces.list(jigsaw.id);
+    const key = `${jigsaw.id}/${round.id}`;
+    const found = await keptPieces.get(key, () => (round.cut ? plays.roundPieces(jigsaw.id, round.id) : deps.pieces.list(jigsaw.id)));
+    if (!found.length) keptPieces.forget(key);
+    return found;
+  };
 
   router.get("/", async (req, res) => {
     if (!(await jigsawOf(req, res))) return;

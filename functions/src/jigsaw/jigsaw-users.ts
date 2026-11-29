@@ -2,7 +2,7 @@ import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import express from "express";
 import { ImageStore, documentExists, pictureType } from "./jigsaw-image";
 import { JIGSAW_USERS, JigsawUserSpec, JigsawUsers, UserLevel, UserLevels, UserSettings } from "../models";
-import type { Levels } from "./user-levels";
+import { Levels, adminsAmong } from "./user-levels";
 import { apiRouter, askerOf, bad } from "../common/http";
 
 // The users of the jigsaws: one document each in the collection `jigsaw-users`, with an id the database makes (the UID, the one a play is kept by), the user name the
@@ -18,6 +18,10 @@ export interface UserStore {
   list(): Promise<JigsawUserSpec[]>;
   /** the ids of the users (at most `LIST_LIMIT`), for who only needs to know who they are: no field is read. A fake store may leave it out: the list is used then. */
   ids?(): Promise<string[]>;
+  /** these users, in one question, and only those are read (the ones that are not there are left out; a fake store may leave it out: each is asked for then) */
+  byIds?(ids: readonly string[]): Promise<JigsawUserSpec[]>;
+  /** the users that have the level admin kept, and only those are read (a fake store may leave it out: the list is used then) */
+  admins?(): Promise<JigsawUserSpec[]>;
   /** the user with this UID */
   get(id: string): Promise<JigsawUserSpec | null>;
   /** the user who has this user name (already in small letters) */
@@ -80,6 +84,14 @@ export function firestoreUserStore(): UserStore {
     },
     async ids() {
       return (await users().limit(LIST_LIMIT).select().get()).docs.map((d) => d.id);
+    },
+    async byIds(ids) {
+      if (!ids.length) return [];
+      const found = await db().getAll(...ids.map((id) => users().doc(id)));
+      return found.filter((d) => d.exists).map((d) => read(d.id, d.data()));
+    },
+    async admins() {
+      return (await users().where("level", "==", "admin").get()).docs.map((d) => read(d.id, d.data())); // one equality: no index needed
     },
     async get(id) {
       const doc = await users().doc(id).get();
@@ -152,7 +164,8 @@ export function firestoreUserStore(): UserStore {
 /**
  * The users, `/jigsaw-users`: POST {username, name} makes a user and gives it a UID (409 when the user name is taken); GET /by-username/:username finds a user by the user
  * name (404 when there is none: that is how the page finds out whether a user name exists); GET /:id reads a user by its UID; PUT /:id {name?, username?, language?, listFilter?, picture?} changes a user (`listFilter` what the app's picture list is filtered by; an empty e-mail takes it away; 409 when the new user name is taken).
- * GET / lists the users (id, alias, name and when the picture was set), to choose who plays from.
+ * GET / lists the users (id, alias, name and when the picture was set), to choose who plays from. GET /?ids=a,b gives only those (at most `JigsawUsers.BY_ID_MAX`; the ones that are not there are left out), to say who
+ * is behind what is on a page without reading every account.
  */
 export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: UserUse, now: () => number = Date.now, levels?: Levels): express.Router {
   const router = apiRouter();
@@ -166,8 +179,15 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     return user;
   };
 
-  router.get("/", async (_req, res) => {
-    res.json((await store.list()).map(JigsawUsers.publicOf)); // to choose who plays from: without what is private (the logins, the picture itself)
+  /** these accounts and no others */
+  const only = async (ids: readonly string[]): Promise<JigsawUserSpec[]> => (store.byIds ? store.byIds(ids) : (await Promise.all(ids.map((id) => store.get(id)))).filter((u): u is JigsawUserSpec => !!u));
+
+  router.get("/", async (req, res) => {
+    const wanted = req.query.ids;
+    if (wanted !== undefined && typeof wanted !== "string") return bad(res, "The ids are written with commas.");
+    const ids = wanted === undefined ? undefined : [...new Set(wanted.split(","))].filter((id) => !JigsawUsers.idError(id)); // what is not an id is nobody's
+    if (ids && ids.length > JigsawUsers.BY_ID_MAX) return bad(res, `At most ${JigsawUsers.BY_ID_MAX} accounts can be asked for at once.`);
+    res.json((await (ids ? only(ids) : store.list())).map(JigsawUsers.publicOf)); // without what is private (the logins, the picture itself)
   });
 
   router.post("/", async (req, res) => {
@@ -243,7 +263,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const byAdmin = !!levels && me !== user.id && UserLevels.isAdmin(await levels.of(me));
     const why = JigsawUsers.removeError({ ...attached, logins: byAdmin ? 0 : JigsawUsers.logonsOf(user).length });
     if (why) return bad(res, why, 409);
-    if (levels && UserLevels.isAdmin(UserLevels.of(user)) && !UserLevels.otherAdmins(await store.list(), user.id)) return bad(res, UserLevels.changeError("admin", "user", 0), 409);
+    if (levels && UserLevels.isAdmin(UserLevels.of(user)) && !UserLevels.otherAdmins(await adminsAmong(store), user.id)) return bad(res, UserLevels.changeError("admin", "user", 0), 409);
     await use?.clearFresh(user.id);
     await pictures.remove(user.id);
     await store.remove(user.id);

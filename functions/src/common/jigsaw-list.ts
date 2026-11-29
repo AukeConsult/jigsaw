@@ -3,10 +3,11 @@ import express from "express";
 import { DocumentStore, documentStore, findById } from "./document-store";
 import { JIGSAW_HEAD_FIELDS, JigsawSettings, JigsawInput, JigsawSpec, JigsawVisibilities, Translations } from "../models";
 import { apiRouter, askerOf, bad } from "./http";
-import { filterAsync } from "./filter-async";
 
 /** Where the jigsaws are kept (Firestore in the app, a memory store in the tests). */
 export type JigsawStore = DocumentStore<JigsawInput, JigsawSpec> & {
+  /** these jigsaws, in one question, without what is placed on their boards (the ones that are not there are left out; a fake store may leave it out: each is asked for then) */
+  byIds?(ids: readonly string[]): Promise<JigsawSpec[]>;
   /** how many jigsaws an account owns, however old (a fake store may leave it out: its list is counted then) */
   countOwned?(ownerUid: string): Promise<number>;
   /** how many of them are not public (private or hidden; a fake store may leave it out) */
@@ -19,8 +20,8 @@ export type JigsawStore = DocumentStore<JigsawInput, JigsawSpec> & {
 
 /** The jigsaws in a Firestore collection (`jigsaw`): the newest 100; a jigsaw that an older version saved is read as the model says (see `JigsawSettings.fromStored`). */
 export function firestoreJigsawStore(collection: string): JigsawStore {
-  const store = documentStore<JigsawInput, JigsawSpec>(() => getFirestore().collection(collection), 100, (id, doc) => JigsawSettings.fromStored(id, doc as Partial<JigsawSpec>), {
-    headFields: JIGSAW_HEAD_FIELDS, // everything but the objects placed on the board (`placed`), which can be most of a document
+  const read = (id: string, doc: unknown) => JigsawSettings.fromStored(id, (doc ?? {}) as Partial<JigsawSpec>);
+  const store = documentStore<JigsawInput, JigsawSpec>(() => getFirestore().collection(collection), 100, read, {
     async peek(id, fields) {
       const ref = getFirestore().collection(collection).doc(id);
       return (await getFirestore().getAll(ref, { fieldMask: [...fields] }))[0];
@@ -28,6 +29,12 @@ export function firestoreJigsawStore(collection: string): JigsawStore {
   });
   return {
     ...store,
+    // everything but the objects placed on the board (`placed`), which can be most of a document
+    async byIds(ids) {
+      if (!ids.length) return [];
+      const found = await getFirestore().getAll(...ids.map((id) => getFirestore().collection(collection).doc(id)), { fieldMask: [...JIGSAW_HEAD_FIELDS] });
+      return found.filter((d) => d.exists).map((d) => read(d.id, d.data()));
+    },
     setTranslations: async (id, translations) => void (await getFirestore().collection(collection).doc(id).update({ translations })),
     // one equality on one field, counted by Firestore: no composite index, and no document is read
     countOwned: async (ownerUid) => (await getFirestore().collection(collection).where("ownerUid", "==", ownerUid).count().get()).data().count,
@@ -38,9 +45,6 @@ export function firestoreJigsawStore(collection: string): JigsawStore {
   };
 }
 
-/** The jigsaws newest first without what is placed on their boards (the list does not use it): what `heads()` of the store reads. */
-export const jigsawHeads = (store: JigsawStore): Promise<JigsawSpec[]> => (store.heads ? store.heads() : store.list());
-
 /** The checked jigsaw of a request body, as it is stored (only the known fields), or the reason it is not allowed. */
 function readInput(body: Record<string, unknown>): { input: JigsawInput } | { error: string } {
   const settings = new JigsawSettings(body);
@@ -48,25 +52,15 @@ function readInput(body: Record<string, unknown>): { input: JigsawInput } | { er
   return error ? { error } : { input: settings.stored() };
 }
 
-/** The routes of the list of jigsaws (mounted at `/jigsaw`). GET: the saved jigsaws, newest first. POST: save a new one. PUT /:id: change a saved one (the page autosaves with these). DELETE /:id: delete one. */
+/** The routes of the jigsaws (mounted at `/jigsaw`; looking for them is `jigsaw-search.ts`). GET /:id: one of them. POST: save a new one. PUT /:id: change a saved one (the page autosaves with these). DELETE /:id: delete one. */
 export function jigsawListRouter(
   store: JigsawStore,
   /** whether the person may see this one jigsaw (the request may carry the key of a link that opens it) */
   canSee: (jigsaw: JigsawSpec, me: string | undefined, req?: express.Request) => Promise<boolean>,
   /** the jigsaw as an answer for somebody who may see it: with the key of its pictures when it is private or hidden (it is never kept) */
   keyed: (jigsaw: JigsawSpec) => Promise<JigsawSpec>,
-  /** whether the jigsaw is in the LIST for the person (the front page's rule: a private one for its owner and its players, a hidden one for its owner; an admin who may open it does not find it in the list) */
-  canList: (jigsaw: JigsawSpec, me: string | undefined) => Promise<boolean>,
 ): express.Router {
   const router = apiRouter();
-
-  // a jigsaw its owner keeps to themselves is listed for those `canSee` says (the owner, and whoever the app adds: the header `X-Jigsaw-User` is the UID of who asks; there is no
-  // sign-in yet, so this keeps the lists honest, it is not a lock)
-  router.get("/", async (req, res) => {
-    const me = askerOf(req);
-    const all = await jigsawHeads(store); // the page does not need what is placed on each board: the jigsaw itself is read by its id
-    res.json(await Promise.all((await filterAsync(all, (j) => canList(j, me))).map(keyed)));
-  });
 
   // one jigsaw by its id (for the page of a jigsaw, a round and the forms: they do not need the whole list); a jigsaw the person may not see is not there
   router.get("/:id", async (req, res) => {

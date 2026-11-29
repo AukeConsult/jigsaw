@@ -24,7 +24,7 @@ function setup() {
     plays: memoryPlays(),
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
     viewKeySecret: TEST_KEY_SECRET,
-    jigsawSearch: { load: async () => jigsaws.list() as never, forget() {} },
+    jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
   });
   const call = (method: "get" | "put" | "post" | "delete", path: string, as?: string) => {

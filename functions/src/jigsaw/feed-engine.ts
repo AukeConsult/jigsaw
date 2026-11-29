@@ -1,0 +1,118 @@
+import { FeedItem, FeedItems, FEED_RECIPE, HomeFeed, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawVisibilities, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
+import { PackagePictures, sentTile } from "./jigsaw-feed";
+import type { JigsawSearchStore } from "./jigsaw-search";
+
+/** What the engine reads about the pictures and the person who asks. */
+export interface FeedSources {
+  /** where the jigsaws are read */
+  search: JigsawSearchStore;
+  /** the accounts whose jigsaws are read */
+  owners(): Promise<string[]>;
+  favorites(userId: string): Promise<string[]>;
+  /** the rounds of a player over all the jigsaws, in one question */
+  roundsOf(userId: string): Promise<readonly { jigsawId: string; solved: boolean }[]>;
+  /** a jigsaw of an answer for somebody who may see it: with the key of its pictures when it is private or hidden */
+  keyed(jigsaw: JigsawSummary): Promise<JigsawSummary>;
+  /** the packages of the person: the ones they have got or bought, and the ones they made */
+  packagesOf(userId: string | undefined): Promise<{ got: ReadonlySet<string>; made: ReadonlySet<string> }>;
+}
+
+/** What the engine reads about the other tiles of the home page. */
+export interface TileSources {
+  /** the documents of the tiles, a source for each kind */
+  documents: readonly (() => Promise<readonly object[]>)[];
+  packagePictures: PackagePictures;
+  /** the packages the person has got: they are not offered to them again, since their pictures are in the list */
+  had(userId: string): Promise<ReadonlySet<string>>;
+  now(): number;
+  /** chooses the pictures a package tile shows one of */
+  random(): number;
+}
+
+/** A page of the home page as it is sent: the pictures and the other tiles in the order they are shown. */
+export interface HomeAnswer {
+  entries: ({ picture: JigsawSummary } | { tile: object; at: number })[];
+  /** how many pictures match in all */
+  total: number;
+  hasMore: boolean;
+}
+
+/**
+ * **The one class that decides what a person finds, and in what order**: the home page and the counts of its filter both ask it, and the app only draws what it answers. Always in the same steps:
+ * **fetch** (the pictures, and for the home page the other tiles), **allow** (what this person may see), **filter** (the same question for every kind: `JigsawSearch.matches` for a picture, the tile's
+ * `matchesFilter` for the others), **mix** (`HomeFeed`, by the recipe) and **page**. The rules themselves are in the model, where they are tested by themselves.
+ */
+export class FeedEngine {
+  constructor(
+    private readonly sources: FeedSources,
+    private readonly tileSources?: TileSources,
+  ) {}
+
+  /**
+   * Fetch and allow: the pictures the person finds, the newest first: the public ones and the private ones that are the person's (owner or player); never a hidden one. Of the pictures of packages, those of a
+   * package the person has added, and none of a package they made: its tile stands for them (`HomeFeed.lists`; with `favorites` or `solved` those are among them too). With `favorites`, those the person
+   * has ticked, with `solved`, those the person has solved (none for nobody).
+   */
+  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved">): Promise<JigsawSummary[]> {
+    const { search, owners, favorites, roundsOf, packagesOf } = this.sources;
+    const [all, mine] = await Promise.all([search.load(owners, SEARCH_MAX_READ), only.favorites && me ? favorites(me) : Promise.resolve([] as string[])]);
+    const candidates = all.filter((j) => JigsawVisibilities.listed(j.visibility));
+    // the person's packages are asked only when there is a picture of a package to ask about
+    const { got, made } = candidates.some((j) => j.packageId) ? await packagesOf(me) : { got: new Set<string>(), made: new Set<string>() };
+    const usable = new Set([...got, ...made]);
+    const listed = candidates.filter((j) => BoughtPackages.mayUse(j, me, usable) && HomeFeed.lists(j, only, got, made));
+    // the person's rounds are one question, whatever the number of pictures, and asked only when it decides something: a private picture of somebody else, or only the solved ones
+    const needsRounds = !!only.solved || listed.some((j) => j.visibility === "owner" && j.ownerUid !== me);
+    const rounds = me && needsRounds ? await roundsOf(me) : [];
+    const played = new Set(rounds.map((r) => r.jigsawId));
+    const solved = new Set(rounds.filter((r) => r.solved).map((r) => r.jigsawId));
+    const favored = new Set(mine);
+    // a private picture is its owner's, and of each player who has a round on it
+    const findable = (j: JigsawSummary) => j.visibility !== "owner" || (!!me && (j.ownerUid === me || played.has(j.id)));
+    return listed.filter((j) => findable(j) && (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)));
+  }
+
+  /** Fetch, allow and filter the pictures: all that match, the newest first. */
+  private async found(me: string | undefined, query: JigsawQuery): Promise<JigsawSummary[]> {
+    return (await this.pictures(me, query)).filter((j) => JigsawSearch.matches(j, query));
+  }
+
+  private keyed(items: readonly JigsawSummary[]): Promise<JigsawSummary[]> {
+    return Promise.all(items.map((summary) => this.sources.keyed(summary)));
+  }
+
+  /** The counts of a filter, over what the home page shows: the pictures and the packages. */
+  async facets(me: string | undefined, query: JigsawQuery): Promise<JigsawFacets> {
+    const [pictures, packages] = await Promise.all([this.pictures(me, query), this.tiles(me, (tile) => tile.kind === "package")]);
+    return HomeFeed.counted(JigsawSearch.facets(pictures, query), packages.map((p) => p.tile as PackageItem), query);
+  }
+
+  /**
+   * The other tiles this person may see, those `wanted`: the ones that are right and on show now (`FeedItems.shown`), without the packages they have added (their pictures are in the list) and without a
+   * package that has no picture to show. A package they made is there, added or not: it stands for its pictures. Each with what is sent of it, and whether it is a package of their own making.
+   */
+  private async tiles(me: string | undefined, wanted: (tile: FeedItem) => boolean): Promise<{ tile: FeedItem; sent: object; mine: boolean }[]> {
+    const sources = this.tileSources;
+    if (!sources) return [];
+    const documents = (await Promise.all(sources.documents.map((read) => read()))).flat() as Record<string, unknown>[];
+    const shown: FeedItem[] = FeedItems.shown(documents, sources.now(), me);
+    const had = me && shown.some((tile) => tile.kind === "package") ? await sources.had(me) : new Set<string>();
+    const made = (tile: FeedItem) => tile.kind === "package" && !!me && (tile as PackageItem).data.ownerUid === me;
+    const offered = shown.filter((tile) => wanted(tile) && (tile.kind !== "package" || made(tile) || !had.has(tile.id)));
+    const ready = await Promise.all(offered.map(async (tile) => ({ tile, sent: await sentTile(tile as Parameters<typeof sentTile>[0], sources.packagePictures, sources.random), mine: made(tile) })));
+    return ready.filter(({ tile, sent }) => tile.kind !== "package" || !!(sent as { pictureCount?: number }).pictureCount);
+  }
+
+  /**
+   * **A page of the home page**: the pictures that match, the newest first, with the tiles placed among them (`HomeFeed.page`). `seed` is the visit's own number: the same one on every page keeps the order, so
+   * nothing moves while the person scrolls, and another visit mixes anew.
+   */
+  async home(me: string | undefined, query: JigsawQuery, seed: number): Promise<HomeAnswer> {
+    const [found, tiles] = await Promise.all([this.found(me, query), this.tiles(me, (tile) => tile.matchesFilter(query))]);
+    const page = JigsawSearch.page(found, query);
+    const sent = new Map(tiles.map((t) => [t.tile.id, t.sent]));
+    const mine = new Set(tiles.filter((t) => t.mine).map((t) => t.tile.id));
+    const entries = HomeFeed.page(await this.keyed(page.items), { from: (query.page - 1) * query.limit, total: page.total }, tiles.map((t) => t.tile), seed, FEED_RECIPE, mine);
+    return { entries: entries.map((entry) => ("tile" in entry ? { tile: sent.get(entry.tile.id)!, at: entry.at } : entry)), total: page.total, hasMore: page.hasMore };
+  }
+}

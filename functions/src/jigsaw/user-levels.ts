@@ -20,6 +20,9 @@ const byAdmin = new AsyncLocalStorage<true>();
 /** In front of the routes, after the gate: runs the rest of the call as an admin's, when the gate said it is. */
 export const intoAccount: express.RequestHandler = (_req, res, next) => (res.locals.byAdmin ? byAdmin.run(true, next) : next());
 
+/** The accounts that can be admins, which is all that has to be read to know about the admins: only those with the level kept (every account, for a store that cannot ask for them alone). */
+export const adminsAmong = (users: Pick<UserStore, "list" | "admins">) => (users.admins ? users.admins() : users.list());
+
 export interface Levels {
   /** The level the account really has (`UserLevels.of`: `user` for nobody, for an account that does not exist and for one that needs no login). */
   of(id: string | undefined): Promise<UserLevel>;
@@ -46,7 +49,7 @@ export function userLevels(users: Pick<UserStore, "get">, now: () => number = Da
  */
 export function userLevelRouter(users: UserStore, levels: Levels, onChanged: (userId: string) => void): express.Router {
   const router = apiRouter();
-  const noAdmin = async () => !UserLevels.hasAdmin(await users.list());
+  const noAdmin = async () => !UserLevels.hasAdmin(await adminsAmong(users));
   router.get("/open", async (_req, res) => void res.json({ open: await noAdmin() }));
   router.put("/:id", async (req, res) => {
     const me = askerOf(req);
@@ -60,7 +63,7 @@ export function userLevelRouter(users: UserStore, levels: Levels, onChanged: (us
     if (!target) return bad(res, "No such account.", 404);
     const notVerified = UserLevels.setError(target, level);
     if (notVerified) return bad(res, notVerified, 409);
-    const otherAdmins = UserLevels.otherAdmins(await users.list(), target.id);
+    const otherAdmins = UserLevels.otherAdmins(await adminsAmong(users), target.id);
     const why = UserLevels.changeError(UserLevels.of(target), level, otherAdmins);
     if (why) return bad(res, why, 409);
     const changed = await users.update(target.id, { level });

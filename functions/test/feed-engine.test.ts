@@ -1,0 +1,333 @@
+import request from "supertest";
+import { describe, expect, it } from "vitest";
+import { createJigsawApp } from "../src/jigsaw/app";
+import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
+import type { Translator } from "../src/jigsaw/translator";
+import { BoughtPackage, FeedItemData, FeedItemInput, JigsawSpec, UserLevel } from "../src/models";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+
+// The home page as the service decides it (`FeedEngine`, `GET /jigsaw-search/home`), through the whole app: who sees what, what each choice of the filter gives, and that reading page by page is the same as
+// all of it at once. The rules of the places are tested by themselves in `home-feed.test.ts`.
+
+const DAY = 24 * 60 * 60 * 1000;
+const NOW = 100 * DAY;
+
+function memoryFeed(): FeedStore {
+  const all = new Map<string, FeedItemData>();
+  let n = 0;
+  const id = () => `t${Math.random().toString(36).slice(2, 8)}${++n}`;
+  return {
+    async list() {
+      return [...all.values()].reverse();
+    },
+    async get(key) {
+      return all.get(key) ?? null;
+    },
+    async add(input: FeedItemInput) {
+      const item = { ...input, id: id(), createdAt: NOW } as FeedItemData;
+      all.set(item.id, item);
+      return item;
+    },
+    async update(key, input) {
+      const before = all.get(key);
+      if (!before) return null;
+      const item = { ...input, id: key, createdAt: before.createdAt } as FeedItemData;
+      all.set(key, item);
+      return item;
+    },
+    async remove(key) {
+      return all.delete(key);
+    },
+  };
+}
+
+const translator: Translator = { translate: async (words, _from, to) => ({ made: Object.fromEntries(to.map((l) => [l, { title: `${words.title} ${l}` }])) }) };
+
+type Entry = { picture?: JigsawSpec; tile?: FeedItemData; at?: number };
+
+/** A home page with: public and private and hidden pictures and a ready jigsaw, packages of every state, an information and an offer. */
+async function setup() {
+  const levels: Record<string, UserLevel> = { boss: "admin", pub: "publisher", pub2: "publisher", plain: "user" };
+  const jigsaws = memoryJigsaws();
+  const bought = new Map<string, BoughtPackage[]>();
+  const favorites = new Map<string, string[]>();
+  const packagePictures: PackagePictures = { list: async (packageId) => ((await jigsaws.list()) as JigsawSpec[]).filter((j) => j.packageId === packageId) };
+  const app = createJigsawApp({
+    users: memoryUsers("boss", "pub", "pub2", "plain"),
+    levels: { of: async (who) => levels[who ?? ""] ?? "user", forget() {} },
+    jigsaw: jigsaws,
+    jigsawPieces: memoryPieces(),
+    jigsawImages: memoryImages(),
+    jigsawOriginals: memoryImages(),
+    plays: memoryPlays(),
+    jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
+    viewKeySecret: TEST_KEY_SECRET,
+    accountPictures: memoryImages(),
+    jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
+    feedInfo: memoryFeed(),
+    feedOffers: memoryFeed(),
+    feedPackages: memoryFeed(),
+    packagePictures,
+    bought: {
+      list: async (who) => bought.get(who) ?? [],
+      add: async (who, one) => void bought.set(who, [...(bought.get(who) ?? []), one]),
+    },
+    favorites: { list: async (who) => favorites.get(who) ?? [], add: async (who, id) => void favorites.set(who, [...(favorites.get(who) ?? []), id]), remove: async () => {}, removeAllOf: async () => {} },
+    translator,
+    tokenUsage: { add: async (_who, u) => ({ ...u, id: "u" }), list: async () => [] },
+    random: () => 0,
+    now: () => NOW,
+  });
+  const call = (method: "get" | "post" | "put", path: string, as?: string) => {
+    const r = request(app)[method](`/jigsaw/api${path}`);
+    if (as) r.set("X-Jigsaw-User", as);
+    return r;
+  };
+  // (made by the admin, for the account: an account that is open to everyone may only upload a few)
+  const make = async (as: string, name: string, extra: Record<string, unknown> = {}) => {
+    const res = await call("post", "/jigsaw", "boss").send({ name, kind: "picture", width: 200, height: 150, gridSize: 0, gridVisible: false, placed: [], ownerUid: as, ...extra });
+    expect(res.status, `${name}: ${res.body.error}`).toBe(201);
+    return res.body as JigsawSpec;
+  };
+  const tile = async (kind: "info" | "offers" | "packages", as: string, title: string, extra: Record<string, unknown> = {}) => {
+    const res = await call("post", `/jigsaw-${kind}`, as).send({ masterLanguage: "en", title, ...(kind === "packages" ? {} : { text: "Words" }), visibility: "everyone", ...(kind === "offers" ? { label: "-10 %", link: "https://example.com" } : {}), ...extra });
+    expect(res.status, `${title}: ${res.body.error}`).toBe(201);
+    return res.body.item.id as string;
+  };
+
+  // twelve public pictures, of two accounts; the newest is made last
+  const open: JigsawSpec[] = [];
+  for (let i = 0; i < 12; i++) open.push(await make(i % 3 ? "pub" : "boss", `Open ${i}`, { visibility: "everyone", ...(i < 4 ? { categories: ["nature"] } : {}) }));
+  const secret = await make("pub", "Secret", { visibility: "owner" });
+  const hidden = await make("pub", "Hidden", { visibility: "hidden" });
+  const ready = await make("boss", "Ready", { kind: "jigsaw", gridSize: 50, visibility: "everyone" });
+  // packages: one with pictures, one more, an empty one, a private one, a hidden one, an expired one and one that is not yet shown
+  const summer = await tile("packages", "pub", "Summer", { categories: ["nature"] });
+  const winter = await tile("packages", "pub", "Winter");
+  const empty = await tile("packages", "pub", "Empty");
+  const mineOnly = await tile("packages", "pub", "Mine only", { visibility: "owner" });
+  const off = await tile("packages", "pub", "Off", { visibility: "hidden" });
+  const past = await tile("packages", "pub", "Past", { to: 5 * DAY });
+  const future = await tile("packages", "pub", "Future", { from: 200 * DAY });
+  const inSummer = await make("pub", "In summer", { packageId: summer, visibility: undefined });
+  const inWinter = await make("pub", "In winter", { packageId: winter, visibility: undefined });
+  for (const id of [mineOnly, off, past, future]) await make("pub", `In ${id}`, { packageId: id, visibility: undefined });
+  const note = await tile("info", "pub", "Note");
+  const sale = await tile("offers", "pub", "Sale");
+
+  const home = async (as?: string, query = "", seed = 1) => {
+    const res = await call("get", `/jigsaw-search/home?seed=${seed}&limit=100${query}`, as);
+    expect(res.status, res.body.error).toBe(200);
+    return res.body as { entries: Entry[]; total: number; hasMore: boolean };
+  };
+  const names = (answer: { entries: Entry[] }) => answer.entries.flatMap((e) => (e.picture ? [e.picture.name] : [])).sort();
+  const tiles = (answer: { entries: Entry[] }, kind = "package") => [...new Set(answer.entries.flatMap((e) => (e.tile?.kind === kind ? [e.tile.id] : [])))].sort();
+  return { call, home, names, tiles, bought, favorites, jigsaws, ids: { summer, winter, empty, mineOnly, off, past, future, note, sale }, pictures: { open, secret, hidden, ready, inSummer, inWinter } };
+}
+
+const OPEN = (extra: string[] = []) => [...Array.from({ length: 12 }, (_, i) => `Open ${i}`), "Ready", ...extra].sort();
+
+describe("what a person finds on the home page", () => {
+  it("for nobody: the public pictures; no private, no hidden one, none of a package; the packages that are on show and have pictures", async () => {
+    const t = await setup();
+    const answer = await t.home();
+    expect(t.names(answer)).toEqual(OPEN());
+    expect(answer.total).toBe(13);
+    expect(t.tiles(answer)).toEqual([t.ids.summer, t.ids.winter].sort());
+    expect(t.tiles(answer, "info")).toEqual([t.ids.note]);
+    expect(t.tiles(answer, "offer")).toEqual([t.ids.sale]);
+  });
+
+  it("for who made things: also their private picture and their private package; no picture of a package, and no hidden picture", async () => {
+    const t = await setup();
+    const answer = await t.home("pub");
+    expect(t.names(answer)).toEqual(OPEN(["Secret"]));
+    expect(t.tiles(answer)).toEqual([t.ids.summer, t.ids.winter, t.ids.mineOnly].sort());
+  });
+
+  it("for another publisher: nothing of theirs that is private or in a package", async () => {
+    const t = await setup();
+    const answer = await t.home("pub2");
+    expect(t.names(answer)).toEqual(OPEN());
+    expect(t.tiles(answer)).toEqual([t.ids.summer, t.ids.winter].sort());
+  });
+
+  it("for who has added a package: its pictures among the others, and the package is not offered again; also when it is not on show any more", async () => {
+    const t = await setup();
+    for (const id of [t.ids.summer, t.ids.past]) t.bought.set("plain", [...(t.bought.get("plain") ?? []), { packageId: id, boughtAt: NOW, price: 0, paid: true }]); // as buying keeps it (who may buy is tested with the buying)
+    const answer = await t.home("plain");
+    expect(t.names(answer)).toEqual(OPEN(["In summer", `In ${t.ids.past}`]));
+    expect(t.tiles(answer)).toEqual([t.ids.winter]);
+    const made = answer.entries.flatMap((e) => (e.picture ? [e.picture.createdAt] : []));
+    expect(made).toEqual([...made].sort((x, y) => y - x)); // in one order, the newest first, whatever package they are in
+  });
+
+  it("for who made a package and has added it too: still the package, not its pictures", async () => {
+    const t = await setup();
+    t.bought.set("pub", [{ packageId: t.ids.summer, boughtAt: NOW, price: 0, paid: true }]);
+    const answer = await t.home("pub");
+    expect(t.names(answer)).toEqual(OPEN(["Secret"]));
+    expect(t.tiles(answer)).toEqual([t.ids.summer, t.ids.winter, t.ids.mineOnly].sort());
+  });
+
+  it("always has the person's own packages, however few pictures there are to mix them among", async () => {
+    const t = await setup();
+    const answer = await t.home("pub", "&visibilities=private,package"); // one picture: room for one package by the recipe
+    expect(t.names(answer)).toEqual(["Secret"]);
+    expect(t.tiles(answer)).toEqual([t.ids.summer, t.ids.winter, t.ids.mineOnly].sort());
+  });
+
+  it("lists a picture of a package under My favorites, for who has the package", async () => {
+    const t = await setup();
+    for (const who of ["plain", "pub2"]) t.favorites.set(who, [t.pictures.inSummer.id]);
+    t.bought.set("plain", [{ packageId: t.ids.summer, boughtAt: NOW, price: 0, paid: true }]);
+    expect(t.names(await t.home("pub2", "&favorites=true"))).toEqual([]); // not theirs to play: not theirs to list
+    expect(t.names(await t.home("plain", "&favorites=true"))).toEqual(["In summer"]);
+    expect(t.names(await t.home("plain"))).toEqual(OPEN(["In summer"]));
+  });
+
+  it("sends a package with how many pictures it shows and one of them to look at, and a picture with what a card needs", async () => {
+    const t = await setup();
+    const answer = await t.home();
+    const summer = answer.entries.find((e) => e.tile?.id === t.ids.summer)!.tile!;
+    expect(summer.pictureCount).toBe(1);
+    expect(summer.coverIds).toEqual([t.pictures.inSummer.id]);
+    const first = answer.entries.find((e) => e.picture)!.picture!;
+    expect(first).toMatchObject({ id: expect.any(String), name: expect.any(String), width: 200, height: 150 });
+  });
+});
+
+describe("each choice of the filter", () => {
+  it("Public: the public pictures and the packages", async () => {
+    const t = await setup();
+    const answer = await t.home("pub", "&visibilities=public");
+    expect(t.names(answer)).toEqual(OPEN());
+    expect(t.tiles(answer)).toEqual([t.ids.summer, t.ids.winter, t.ids.mineOnly].sort()); // a package is public by definition: their own that is not on show yet too
+  });
+
+  it("Private: only the private pictures, and no package", async () => {
+    const t = await setup();
+    const answer = await t.home("pub", "&visibilities=private");
+    expect(t.names(answer)).toEqual(["Secret"]);
+    expect(t.tiles(answer)).toEqual([]);
+  });
+
+  it("Package: the packages, all of them, and no picture", async () => {
+    const t = await setup();
+    for (const as of [undefined, "pub2"]) {
+      const answer = await t.home(as, "&visibilities=package");
+      expect(t.names(answer)).toEqual([]);
+      expect(answer.total).toBe(0);
+      expect(t.tiles(answer), String(as)).toEqual([t.ids.summer, t.ids.winter].sort());
+    }
+  });
+
+  it("a publisher: what they published, their packages too, and the counts say who has what", async () => {
+    const t = await setup();
+    const counts = async (query = "") => ((await t.call("get", `/jigsaw-search/facets?${query}`)).body as { owners: { id: string; count: number }[] }).owners;
+    // pub has the two packages beside their public pictures; boss has pictures only
+    const pubPictures = (await t.home(undefined, "&owners=pub")).total;
+    const owners = await counts();
+    expect(owners.find((o) => o.id === "pub")?.count).toBe(pubPictures + 2);
+    expect(owners.find((o) => o.id === "boss")?.count).toBe((await t.home(undefined, "&owners=boss")).total);
+    expect(await counts("owners=boss")).toEqual(owners); // the choice of publisher does not take the others away
+    expect((await counts("visibilities=package")).map((o) => [o.id, o.count])).toEqual([["pub", 2]]);
+  });
+
+  it("a category: the pictures and the packages in it", async () => {
+    const t = await setup();
+    const answer = await t.home(undefined, "&categories=nature");
+    expect(t.names(answer)).toEqual(["Open 0", "Open 1", "Open 2", "Open 3"]);
+    expect(t.tiles(answer)).toEqual([t.ids.summer]);
+  });
+
+  it("words: the pictures and the packages that have them", async () => {
+    const t = await setup();
+    const answer = await t.home(undefined, "&text=winter");
+    expect(t.names(answer)).toEqual([]);
+    expect(t.tiles(answer)).toEqual([t.ids.winter]);
+  });
+
+  it("only ready jigsaws, or a size: no package", async () => {
+    const t = await setup();
+    const ready = await t.home(undefined, "&kinds=jigsaw");
+    expect(t.names(ready)).toEqual(["Ready"]);
+    expect(t.tiles(ready)).toEqual([]);
+    expect(t.tiles(await t.home(undefined, "&sizes=small"))).toEqual([]);
+  });
+
+  it("my favorites: only them, and no package", async () => {
+    const t = await setup();
+    t.favorites.set("plain", [t.pictures.open[2].id]);
+    const answer = await t.home("plain", "&favorites=true");
+    expect(t.names(answer)).toEqual(["Open 2"]);
+    expect(t.tiles(answer)).toEqual([]);
+  });
+
+  it("who made it: their pictures and their packages", async () => {
+    const t = await setup();
+    const boss = await t.home(undefined, "&owners=boss");
+    expect(t.names(boss)).toEqual(["Open 0", "Open 3", "Open 6", "Open 9", "Ready"]);
+    expect(t.tiles(boss)).toEqual([]);
+    expect(t.tiles(await t.home(undefined, "&owners=pub"))).toEqual([t.ids.summer, t.ids.winter].sort());
+  });
+
+  it("agrees with the counts of the filter, whoever asks", async () => {
+    const t = await setup();
+    for (const as of [undefined, "pub", "plain"]) {
+      for (const query of ["", "&visibilities=public", "&visibilities=private", "&visibilities=package", "&categories=nature", "&kinds=jigsaw", "&text=open"]) {
+        const home = await t.home(as, query);
+        const facets = (await t.call("get", `/jigsaw-search/facets?limit=100${query}`, as)).body as { total: number; packages: number };
+        expect(home.total, `${as} ${query}`).toBe(t.names(home).length);
+        expect(facets.total, `${as} ${query}`).toBe(home.total);
+        expect(facets.packages, `${as} ${query}`).toBe(t.tiles(home).length);
+      }
+    }
+  });
+});
+
+describe("reading the home page", () => {
+  const read = async (t: Awaited<ReturnType<typeof setup>>, size: number, seed: number, as?: string) => {
+    const entries: Entry[] = [];
+    for (let page = 1; ; page++) {
+      const res = await t.call("get", `/jigsaw-search/home?seed=${seed}&limit=${size}&page=${page}`, as);
+      expect(res.status, res.body.error).toBe(200);
+      entries.push(...(res.body.entries as Entry[]));
+      if (!res.body.hasMore) return entries;
+    }
+  };
+  const line = (entries: Entry[]) => entries.map((e) => (e.picture ? e.picture.id : `${e.tile!.id}@${e.at}`)).join(" ");
+
+  it("page by page is the same as all at once, so nothing moves or comes twice while one scrolls", async () => {
+    const t = await setup();
+    for (const as of [undefined, "pub"]) {
+      for (const seed of [1, 2, 99]) {
+        const all = line(await read(t, 100, seed, as));
+        for (const size of [1, 3, 4, 5]) expect(line(await read(t, size, seed, as)), `${as}, seed ${seed}, pages of ${size}`).toBe(all);
+      }
+    }
+  });
+
+  it("has one package for every four pictures, taking turns", async () => {
+    const t = await setup();
+    const entries = await read(t, 5, 7);
+    const packages = entries.filter((e) => e.tile?.kind === "package");
+    expect(packages).toHaveLength(3); // 13 pictures: three full groups of four
+    expect(new Set(packages.slice(0, 2).map((e) => e.tile!.id)).size).toBe(2);
+    expect(packages[2].tile!.id).toBe(packages[0].tile!.id);
+  });
+
+  it("gives the newest picture first", async () => {
+    const t = await setup();
+    const pictures = (await t.home()).entries.flatMap((e) => (e.picture ? [e.picture.createdAt] : []));
+    expect(pictures).toEqual([...pictures].sort((a, b) => b - a));
+  });
+
+  it("refuses a question that is not one", async () => {
+    const t = await setup();
+    for (const query of ["seed=-1", "seed=1.5", "seed=x", "limit=0", "limit=1000", "page=0", "visibilities=hidden"]) {
+      expect((await t.call("get", `/jigsaw-search/home?${query}`)).status, query).toBe(400);
+    }
+    expect((await t.call("get", "/jigsaw-search/home")).status).toBe(200);
+  });
+});

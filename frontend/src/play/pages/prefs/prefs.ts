@@ -1,4 +1,4 @@
-import { Component, OnInit, effect, inject, signal, untracked } from '@angular/core';
+import { Component, OnInit, effect, inject, signal, untracked, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { JigsawFilterBar } from '../../../app/jigsaw/jigsaw-filter/jigsaw-filter';
@@ -28,6 +28,8 @@ export class PlayPrefs implements OnInit {
   protected readonly filter = signal<JigsawFilter>(this.list.filter());
   /** how many pictures there are for each choice, with the rest of what is chosen kept (null until they are counted, or when they could not be) */
   protected readonly facets = signal<JigsawFacets | null>(null);
+  /** the counts say that nothing matches: no picture and no package */
+  protected readonly nothing = computed(() => this.facets()?.total === 0 && !this.facets()?.packages);
   /** only the answer to the last count is used */
   private asked = 0;
 

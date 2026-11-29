@@ -239,6 +239,9 @@ export class JigsawUsers {
   /** How long a choice of the account is not written down again (milliseconds): choosing it twice in a minute is one use. */
   static readonly USED_KEEP_MS = 60_000;
 
+  /** The most accounts that can be asked for by their ids in one question. */
+  static readonly BY_ID_MAX = 100;
+
   /** The largest picture: a square of at most 128 px as a JPEG is some thousands of characters; this leaves room and no more. */
   static readonly PICTURE_MAX_CHARS = 30_000;
 

@@ -76,16 +76,24 @@
   }
   @if (shows('owners') && shownOwners().length) {
     <fieldset class="mb-2">
-      <legend class="form-label">{{ t('jigsawList.owner') || 'Made by' }} <span class="text-body-secondary">{{ t('jigsawList.ownersHelp', { max: maxOwners }) || '(choose one or more)' }}</span></legend>
+      <legend class="form-label">{{ t('jigsawList.owner') || 'Publisher' }} <span class="text-body-secondary">{{ t('jigsawList.ownersHelp', { max: maxOwners }) || '(choose one or more)' }}</span></legend>
       <div class="choice-group">
         @for (u of shownOwners(); track u.id) {
-          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('owners', u.id)" [class.btn-outline-secondary]="!chosen('owners', u.id)" [attr.aria-pressed]="chosen('owners', u.id)" [disabled]="!canChoose('owners', u.id)" (click)="toggle('owners', u.id)">{{ u.id === noOwner ? (t('jigsawList.noOwner') || 'No owner') : u.name }}@if (chosen('owners', u.id)) {<span class="choice-count">{{ u.count }}</span>}</button>
+          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('owners', u.id)" [class.btn-outline-secondary]="!chosen('owners', u.id)" [attr.aria-pressed]="chosen('owners', u.id)" [disabled]="!canChoose('owners', u.id)" (click)="toggle('owners', u.id)">{{ u.label || t('jigsawList.noOwner') || 'No owner' }}@if (chosen('owners', u.id)) {<span class="choice-count">{{ u.count }}</span>}</button>
         }
       </div>
     </fieldset>
   }
   <!-- at the bottom, in the middle: how many match, or, when nothing does, a calm message (nothing is wrong: there are only no pictures for these choices), -->
   <div class="text-center my-3">
+    @if (matchedPackages(); as count) {
+      <!-- the packages that match are tiles of the home page beside the pictures -->
+      <div class="mb-1" role="status">
+        <span class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-primary-subtle text-primary-emphasis fw-semibold">
+          <i class="bi bi-box-seam" aria-hidden="true"></i>{{ (count === 1 ? t('jigsawList.packageMatchOne', { count: count }) : t('jigsawList.packageMatchMany', { count: count })) || count + (count === 1 ? ' package matches' : ' packages match') }}
+        </span>
+      </div>
+    }
     @if (matches(); as count) {
       <div role="status">
         <span class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-primary-subtle text-primary-emphasis fw-semibold">

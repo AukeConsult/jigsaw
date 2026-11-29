@@ -174,6 +174,16 @@ describe("who sees the jigsaws, a choice of a filter: public, private, or both",
     expect(JigsawFilters.withVisibility(both, "private")).toBe(both);
   });
 
+  it("adds the publisher of what was just made only when publishers are chosen, and there is room", () => {
+    const empty = on({});
+    expect(JigsawFilters.withOwner(empty, "me")).toBe(empty);
+    const other = on({ owners: ["karin"] });
+    expect(JigsawFilters.withOwner(other, "me").owners).toEqual(["karin", "me"]);
+    expect(JigsawFilters.withOwner(other, "karin")).toBe(other);
+    const full = on({ owners: Array.from({ length: 10 }, (_, i) => `u${i}`) });
+    expect(JigsawFilters.withOwner(full, "me")).toBe(full);
+  });
+
   it("is a filter that is allowed with none (one kept before it was there), and is always kept as a list", () => {
     const old = { ...on({}) } as Partial<JigsawFilter>;
     delete old.visibilities;

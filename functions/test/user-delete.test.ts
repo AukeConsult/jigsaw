@@ -20,8 +20,8 @@ const accounts: AccountStore = { async sync() { throw new Error("not used"); }, 
 function setup(owned: string[] = []) {
   const users = memoryUsers("u1");
   const plays = memoryPlays();
-  const jigsaw: JigsawStore = { list: async () => [{ id: "j1", name: "J" } as never], get: async () => null, add: async () => { throw new Error("not used"); }, update: async () => null, remove: async () => false };
-  const jigsawSearch: JigsawSearchStore = { load: async () => owned.map((ownerUid) => ({ id: "j9", ownerUid }) as never), forget() {} };
+  const jigsaw: JigsawStore = { list: async () => [{ id: "j1", name: "J" } as never], get: async () => null, add: async () => { throw new Error("not used"); }, update: async () => null, remove: async () => false, countOwned: async (who) => owned.filter((o) => o === who).length };
+  const jigsawSearch: JigsawSearchStore = { load: async () => [], ofOwner: async () => [], forget() {} };
   const app = createJigsawApp({ users, plays, jigsaw, jigsawSearch, accountPictures: memoryImages(), viewKeySecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory, codes: { async create() {}, async consume() { return false; } } } });
   const del = (auth?: string) => { const r = request(app).delete("/jigsaw/api/jigsaw-users/u1"); if (auth) r.set("Authorization", `Bearer ${auth}`); return r; };
   const play = (fresh: boolean) => plays.create("j1", { jigsawId: "j1", userId: "u1", userName: "U1", status: "ongoing", startedAt: 1, matched: 0, total: 4, storeWidth: 100, ...(fresh ? { fresh: true } : {}) } as Omit<PlaySpec, "id">, {} as never);

@@ -77,7 +77,6 @@ describe("writing a jigsaw", () => {
   it("takes nothing away from looking", async () => {
     const { call, ownerless } = setup();
     const made = await ownerless();
-    await call("get", "/jigsaw").expect(200);
     await call("get", `/jigsaw/${made.id}`).expect(200);
   });
 

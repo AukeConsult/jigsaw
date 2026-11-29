@@ -1,5 +1,5 @@
 <ng-container *transloco="let t">
-  @let first = loading() && !items().length && !failed();
+  @let first = loading() && !tiles().length && !failed();
   @if (first) {
     <!-- the first time, with nothing to show yet: no empty tiles, only that the pictures are being read, in the middle -->
     <div class="page-wait d-flex flex-column align-items-center justify-content-center gap-2 text-body-secondary" role="status">
@@ -14,13 +14,13 @@
 
   <!-- lines of tiles, each as wide as its picture's shape asks for; how high a line is follows the tile size -->
   <div class="tile-grid tile-rows">
-    <!-- (the other tiles wait for the first pictures, so they do not move when those come) -->
-    @for (tile of first ? [] : tiles(); track tile.kind + tile.id) {
+    <!-- in the order the service sends them -->
+    @for (tile of tiles(); track tile.key) {
       <div [style.--app-tile-shape]="shapeOf(tile)">
-        @if (isPicture(tile)) {
-          <play-card [jigsaw]="tile.summary" [packageName]="packageName(tile.summary)" />
+        @if (isPicture(tile.item)) {
+          <play-card [jigsaw]="tile.item.summary" [packageName]="packageName(tile.item.summary)" />
         } @else {
-          <app-feed-tile [item]="tile" />
+          <app-feed-tile [item]="tile.item" />
         }
       </div>
     }
@@ -38,7 +38,7 @@
       }
     </div>
   }
-  @if (!items().length && !loading() && !failed()) {
+  @if (!hasContent() && !loading() && !failed()) {
     <!-- nothing to show: a soft panel in the middle with an icon, instead of a line of small text -->
     <div class="text-center py-5 px-3 my-3 rounded-3 border bg-body bg-opacity-75 shadow-sm" role="status">
       @if (view.favorites() && users.acting()) {

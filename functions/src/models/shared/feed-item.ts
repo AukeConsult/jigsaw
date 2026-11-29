@@ -1,9 +1,8 @@
 import { JigsawCategories } from './category';
-import type { JigsawFilter } from './jigsaw-filter';
 import { JigsawKinds } from './jigsaw-kind';
 import { JIGSAW_VISIBILITIES, JigsawVisibility } from './jigsaw-settings';
 import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from './language';
-import { JigsawIndex, JigsawSummary } from './jigsaw-search';
+import { JigsawIndex, JigsawQuery, JigsawSummary, NO_OWNER } from './jigsaw-search';
 
 // A tile of the home page. The home page is a list of tiles, and a tile is a picture, a piece of information, an offer or a package. `FeedItem` is the parent: what every tile has is here, and each kind
 // overrides small hooks (what is wrong with it, where a press leads, where it goes among the pictures) instead of a branch on the kind anywhere. A picture is made from what a search found
@@ -165,16 +164,11 @@ export abstract class FeedItem {
   /** What a press on the tile does. */
   abstract action(): FeedAction;
 
-  /** Whether the home page lists the tile: a package the person has got is not offered again (its pictures are in their list). */
-  get onHome(): boolean {
-    return true;
-  }
-
   /**
    * Whether the tile is shown with what the person looks for (the filter of the home page). What is not content (an information, an offer) is always shown, and the pictures are filtered by the search
    * before they are tiles; a package overrides this.
    */
-  matchesFilter(_filter: Pick<JigsawFilter, 'categories' | 'text'>): boolean {
+  matchesFilter(_filter: Partial<JigsawQuery>): boolean {
     return true;
   }
 
@@ -359,14 +353,23 @@ export class PackageItem extends KeptItem {
     return this.data.categories ?? [];
   }
 
-  override get onHome(): boolean {
-    return !this.data.had;
+  /** the person has got the package (the answer about them says so) */
+  get had(): boolean {
+    return !!this.data.had;
   }
 
-  /** A package is looked for as a picture is: in one of the chosen categories (a category chosen finds its sub-categories too), with every word of the search text in its words, in any language. */
-  override matchesFilter(filter: Pick<JigsawFilter, 'categories' | 'text'>): boolean {
+  /**
+   * **Whether the filter lets the package through.** It is looked for as a picture is: in one of the chosen categories (a category chosen finds its sub-categories too), with every word of the search text in its
+   * words, in any language, and by who made it. It is public and holds pictures, so: not when only Private is chosen, not when only ready jigsaws are, and not when something is asked that a package can not have
+   * (a size, a difficulty, a motive difficulty, being a favorite or solved).
+   */
+  override matchesFilter(filter: Partial<JigsawQuery>): boolean {
+    if (filter.favorites || filter.solved || filter.sizes?.length || filter.difficulties?.length || filter.motives?.length) return false;
+    if (filter.kinds?.length && !filter.kinds.includes('picture')) return false;
+    if (filter.visibilities?.length && !filter.visibilities.some((choice) => choice === 'public' || choice === 'package')) return false;
+    if (filter.owners?.length && !filter.owners.includes(this.data.ownerUid ?? NO_OWNER)) return false;
     const tags = JigsawIndex.tagsOf(this.data.categories);
-    return (!filter.categories.length || filter.categories.some((key) => tags.includes(key))) && FeedItems.matches(this.data, filter.text);
+    return (!filter.categories?.length || filter.categories.some((key) => tags.includes(key))) && FeedItems.matches(this.data, filter.text ?? '');
   }
 
   get currency(): string {
@@ -383,11 +386,6 @@ export class PackageItem extends KeptItem {
     if (d.currency !== undefined && !/^[A-Z]{3}$/.test(d.currency)) return 'A currency is three capital letters, for example EUR.';
     if (d.categories !== undefined && JigsawCategories.error(d.categories)) return JigsawCategories.error(d.categories);
     return '';
-  }
-
-  /** A package comes after the third picture, and then after every twelfth. */
-  override defaultSlot(order: number): number {
-    return 3 + order * 12;
   }
 }
 

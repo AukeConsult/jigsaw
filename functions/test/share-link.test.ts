@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { ShareStore } from "../src/jigsaw/share-link";
 import { JigsawSpec, PlaySpec, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
 
 // The owner of a private picture sends a link to it: whoever has the link may see that picture and play it, and nothing else. A new link stops the old one.
 
@@ -32,7 +32,10 @@ function setup() {
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
     viewKeySecret: TEST_KEY_SECRET,
     shares: memoryShares(),
-    jigsawSearch: { load: async () => jigsaws.list() as never, forget() {} },
+    feedInfo: noTiles().feedInfo,
+    feedOffers: noTiles().feedOffers,
+    feedPackages: noTiles().feedPackages,
+    jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
   });
   const call = (method: "get" | "post" | "put" | "delete", path: string, as?: string, key?: string) => {
@@ -108,7 +111,7 @@ describe("a link to a private picture", () => {
     const key = await keyOf(p.id);
     expect((await call("put", `/jigsaw/${p.id}`, "bo", key).send({ ...p, name: "Mine now" })).status).toBe(404);
     expect((await call("delete", `/jigsaw/${p.id}`, "bo", key)).status).toBe(403);
-    expect(((await call("get", "/jigsaw", "bo", key)).body as JigsawSpec[]).map((j) => j.id)).not.toContain(p.id);
+    expect((await call("get", "/jigsaw-search/facets", "bo", key)).body.total).toBe(0);
   });
 
   it("is not made for a hidden picture, and an old one does not open a picture that has become hidden", async () => {

@@ -47,30 +47,29 @@ describe("jigsaw-list", () => {
     expect((await request(app).get(`/jigsaw/api/jigsaw/${secret.id}`).set("X-Jigsaw-User", "u1")).body).toMatchObject({ name: "Secret", visibility: "hidden" });
   });
 
-  it("saves a jigsaw and lists it", async () => {
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: memoryStore(), plays: memoryPlays(), users: memoryUsers("u1") });
+  it("saves a jigsaw", async () => {
+    const store = memoryStore();
+    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: store, plays: memoryPlays(), users: memoryUsers("u1") });
     const created = await u1(app).post("/jigsaw/api/jigsaw").send({ name: " Poster ", width: 800, height: 600, gridSize: 5, gridVisible: false, placed: [] });
     expect(created.status).toBe(201);
     expect(created.body).toMatchObject({ name: "Poster", width: 800, height: 600, gridSize: 5, gridVisible: false });
 
-    const list = await request(app).get("/jigsaw/api/jigsaw");
-    expect(list.status).toBe(200);
-    expect(list.body).toHaveLength(1);
-    expect(list.body[0].name).toBe("Poster");
+    expect((await store.list()).map((j) => j.name)).toEqual(["Poster"]);
   });
 
   it("changes a saved jigsaw in place (autosave), keeping its id", async () => {
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: memoryStore(), plays: memoryPlays(), users: memoryUsers("u1") });
+    const store = memoryStore();
+    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: store, plays: memoryPlays(), users: memoryUsers("u1") });
     const made = await u1(app).post("/jigsaw/api/jigsaw").send({ ...jigsaw, placed: [] });
     const changed = { ...jigsaw, name: "Renamed", width: 300, placed: [{ id: "a", centerX: 20, centerY: 20, object: box, evil: 1 }] };
     const res = await u1(app).put(`/jigsaw/api/jigsaw/${made.body.id}`).send(changed);
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ id: made.body.id, name: "Renamed", width: 300 });
 
-    const list = await request(app).get("/jigsaw/api/jigsaw");
-    expect(list.body).toHaveLength(1);
-    expect(list.body[0]).toMatchObject({ name: "Renamed", width: 300 });
-    expect(list.body[0].placed).toEqual([{ id: "a", centerX: 20, centerY: 20, object: box }]);
+    const list = await store.list();
+    expect(list).toHaveLength(1);
+    expect(list[0]).toMatchObject({ name: "Renamed", width: 300 });
+    expect(list[0].placed).toEqual([{ id: "a", centerX: 20, centerY: 20, object: box }]);
   });
 
   it("refuses to change a jigsaw to something invalid, and says 404 for one that is not there", async () => {
@@ -81,12 +80,12 @@ describe("jigsaw-list", () => {
   });
 
   it("deletes a jigsaw, and says 404 for one that is not there", async () => {
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: memoryStore(), plays: memoryPlays(), users: memoryUsers("u1") });
+    const store = memoryStore();
+    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: store, plays: memoryPlays(), users: memoryUsers("u1") });
     const a = await u1(app).post("/jigsaw/api/jigsaw").send({ ...jigsaw, placed: [] });
     const b = await u1(app).post("/jigsaw/api/jigsaw").send({ ...jigsaw, name: "Other", placed: [] });
     expect((await u1(app).delete(`/jigsaw/api/jigsaw/${a.body.id}`)).status).toBe(204);
-    const list = await request(app).get("/jigsaw/api/jigsaw");
-    expect(list.body.map((c: { id: string }) => c.id)).toEqual([b.body.id]);
+    expect((await store.list()).map((j) => j.id)).toEqual([b.body.id]);
     expect((await u1(app).delete(`/jigsaw/api/jigsaw/${a.body.id}`)).status).toBe(404);
   });
 
@@ -102,7 +101,8 @@ describe("jigsaw-list", () => {
   });
 
   it("leaves nothing of an object that was removed from the jigsaw: the saved jigsaw is replaced", async () => {
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: memoryStore(), plays: memoryPlays(), users: memoryUsers("u1") });
+    const store = memoryStore();
+    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: store, plays: memoryPlays(), users: memoryUsers("u1") });
     const first = { id: "f", centerX: 50, centerY: 50, object: box };
     const second = { id: "g", centerX: 75, centerY: 50, object: box };
     const made = await u1(app).post("/jigsaw/api/jigsaw").send({ ...jigsaw, placed: [first, second] });
@@ -110,14 +110,14 @@ describe("jigsaw-list", () => {
 
     // the first is deleted on the jigsaw, and the jigsaw is saved without it
     expect((await u1(app).put(`/jigsaw/api/jigsaw/${made.body.id}`).send({ ...jigsaw, placed: [second] })).status).toBe(200);
-    let list = (await request(app).get("/jigsaw/api/jigsaw")).body;
+    let list = await store.list();
     expect(list).toHaveLength(1);
-    expect(list[0].placed.map((p: { id: string }) => p.id)).toEqual(["g"]);
+    expect(list[0].placed.map((p) => p.id)).toEqual(["g"]);
     expect(list[0].createdAt).toBe(made.body.createdAt); // only the creation time is kept
 
     // and the last object: nothing is left
     await u1(app).put(`/jigsaw/api/jigsaw/${made.body.id}`).send({ ...jigsaw, placed: [] });
-    list = (await request(app).get("/jigsaw/api/jigsaw")).body;
+    list = await store.list();
     expect(list[0].placed).toEqual([]);
   });
 

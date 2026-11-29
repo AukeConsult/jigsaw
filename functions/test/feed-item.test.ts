@@ -1,13 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { FeedItem, FeedItemData, FeedItems, FeedText, FeedTexts, HomeFeed, InfoItem, JIGSAW_LANGUAGES, KeptItem, OfferItem, PackageItem, PictureItem } from "../src/models";
+import { FeedItem, FeedItemData, FeedItems, FeedText, FeedTexts, InfoItem, JIGSAW_LANGUAGES, KeptItem, OfferItem, PackageItem, PictureItem } from "../src/models";
 import type { JigsawSummary } from "../src/models";
 
 // The tiles of the home page: `FeedItem` is the parent and each kind overrides small hooks; a kept tile has its words in every language (the author's in the master language, the AI's in the others),
-// is checked in one place, and has dates it is shown. The merge puts the tiles among the pictures so that a page loaded later never moves a tile that is already there.
+// is checked in one place, and has dates it is shown.
 
 const summary = (id: string, kind?: "picture"): JigsawSummary => ({ id, name: `Picture ${id}`, width: 100, height: 100, gridSize: 50, gridVisible: false, ...(kind ? { kind } : {}) }) as unknown as JigsawSummary;
-const pictures = (n: number): FeedItem[] => Array.from({ length: n }, (_, i) => PictureItem.from(summary(`p${i}`)));
-const ids = (items: readonly FeedItem[]) => items.map((i) => i.id).join(" ");
 const en = (title: string, text?: string, label?: string): FeedText => ({ language: "en", title, ...(text ? { text } : {}), ...(label ? { label } : {}), by: "author" });
 const info = (over: Partial<FeedItemData> = {}): InfoItem => new InfoItem({ id: "i", kind: "info", masterLanguage: "en", texts: [en("T", "Words")], ...over });
 const offer = (over: Partial<FeedItemData> = {}): OfferItem => new OfferItem({ id: "o", kind: "offer", masterLanguage: "en", texts: [en("T", "Words", "-20 %")], link: "https://example.com", ...over });
@@ -31,7 +29,6 @@ describe("the kinds of tile", () => {
   it("have their own place among the pictures, which the kind says when the tile has none", () => {
     expect(info().defaultSlot(0)).toBe(0);
     expect(info().defaultSlot(2)).toBe(12);
-    expect(pack().defaultSlot(1)).toBe(15);
     expect(offer().defaultSlot(0)).toBe(7);
   });
 
@@ -312,35 +309,3 @@ describe("public, private or hidden", () => {
   });
 });
 
-describe("the home page: the pictures with the other tiles among them", () => {
-  const tile = (id: string, slot?: number, priority = 0) => info({ id, slot, priority });
-
-  it("puts a tile after as many pictures as its place says", () => {
-    expect(ids(HomeFeed.merge(pictures(4), [tile("t", 2)], true))).toBe("p0 p1 t p2 p3");
-    expect(ids(HomeFeed.merge(pictures(3), [tile("t", 0)], true))).toBe("t p0 p1 p2");
-  });
-
-  it("keeps a tile that is not loaded yet waiting, so a later page never moves one that is there", () => {
-    const first = HomeFeed.merge(pictures(5), [tile("a", 2), tile("b", 8)], false);
-    expect(ids(first)).toBe("p0 p1 a p2 p3 p4"); // b waits: its place is after the eighth picture
-    const second = HomeFeed.merge(pictures(10), [tile("a", 2), tile("b", 8)], false);
-    expect(ids(second)).toBe("p0 p1 a p2 p3 p4 p5 p6 p7 b p8 p9");
-    expect(ids(second).startsWith(ids(first))).toBe(true); // what was shown is still where it was
-  });
-
-  it("puts what waits at the end when there are no more pictures", () => {
-    expect(ids(HomeFeed.merge(pictures(2), [tile("t", 9)], true))).toBe("p0 p1 t");
-    expect(ids(HomeFeed.merge(pictures(0), [tile("t", 3)], true))).toBe("t");
-    expect(ids(HomeFeed.merge(pictures(0), [tile("t", 3)], false))).toBe("");
-  });
-
-  it("orders two on the same place by priority, then by id, and numbers the kind by priority", () => {
-    expect(ids(HomeFeed.merge(pictures(2), [tile("b", 1), tile("a", 1), tile("c", 1, 5)], true))).toBe("p0 c a b p1");
-    // no place of its own: the kind's (an information: 0, 6, 12 ...), the first by priority first
-    expect(ids(HomeFeed.merge(pictures(8), [tile("low"), tile("high", undefined, 3)], true))).toBe("high p0 p1 p2 p3 p4 p5 low p6 p7");
-  });
-
-  it("is the pictures alone when there is nothing else", () => {
-    expect(ids(HomeFeed.merge(pictures(3), [], false))).toBe("p0 p1 p2");
-  });
-});

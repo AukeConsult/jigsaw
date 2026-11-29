@@ -1,15 +1,20 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { FeedItem, FeedItemData, FeedItems, PictureItem } from '../models/shared/feed-item';
-import { HomeFeed } from '../models/shared/home-feed';
-import { JigsawFilter } from '../models/shared/jigsaw-filter';
 import { JigsawSummary } from '../models/shared/jigsaw-search';
+import { JigsawSearchRequest } from './jigsaw.service';
+
+/** One tile of the home page, with a key of its own. */
+export interface HomeTile {
+  key: string;
+  item: FeedItem;
+}
 
 /**
- * The tiles of the home page that are not pictures (information, offers, packages), read from the API (`GET /jigsaw-feed`), and the one rule that puts them among the pictures (`HomeFeed.merge`). The
- * list of the home page puts them in their places with it, and the pages of the packages find theirs here. Tiles of the app's own (made in the frontend, `source: 'local'`) would be added
+ * The tiles of the home page that are not pictures (information, offers, packages), read from the API (`GET /jigsaw-feed`), and the pages of the home page as the service
+ * mixes them (`home`). The pages of the packages find their tiles here. Tiles of the app's own (made in the frontend, `source: 'local'`) would be added
  * to `others` here too.
  */
 @Injectable({ providedIn: 'root' })
@@ -49,9 +54,16 @@ export class FeedService {
     }
   }
 
-  /** The pictures found, with the other tiles among them. `complete`: there are no more pictures to ask for. `filter`: what the person looks for, which a package has to match too (`matchesFilter`). */
-  tiles(pictures: readonly JigsawSummary[], complete: boolean, filter: JigsawFilter): FeedItem[] {
-    return HomeFeed.merge(pictures.map((summary) => PictureItem.from(summary)), this.others().filter((tile) => tile.matchesFilter(filter)), complete);
+  /**
+   * **A page of the home page, as the service made it** (`FeedEngine`: what is found, filtered and mixed is all decided there; the page only draws it, in this order). `seed` is the visit's number, the same on every
+   * page. Each tile has a key of its own, since a package comes more than once.
+   */
+  async home(request: JigsawSearchRequest, seed: number): Promise<{ tiles: HomeTile[]; hasMore: boolean }> {
+    let params = new HttpParams().set('seed', seed);
+    for (const [name, value] of Object.entries(request)) if (value !== null && value !== undefined) params = params.set(name, Array.isArray(value) ? value.join(',') : String(value));
+    const found = await firstValueFrom(this.http.get<{ entries: ({ picture: JigsawSummary } | { tile: FeedItemData; at: number })[]; hasMore: boolean }>(`${environment.jigsawApi}/jigsaw-search/home`, { params }));
+    const tiles = found.entries.map((entry) => ('picture' in entry ? { key: `picture:${entry.picture.id}`, item: PictureItem.from(entry.picture) } : { key: `${entry.tile.id}@${entry.at}`, item: FeedItems.of(entry.tile) }));
+    return { tiles, hasMore: found.hasMore };
   }
 }
 

@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { GuestStore } from "../src/jigsaw/guests";
 import type { ShareStore } from "../src/jigsaw/share-link";
 import { GUEST_KEEP_MS, GUEST_ROUNDS_MAX, Guests, GuestSpec, JigsawSpec, PlaySpec, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
 
 // A guest plays without an account: it plays and does nothing else, its rounds are private, it is in no list of accounts, and it goes after a long time of not being used.
 
@@ -44,7 +44,10 @@ function setup() {
     viewKeySecret: TEST_KEY_SECRET,
     shares,
     now: () => time,
-    jigsawSearch: { load: async () => jigsaws.list() as never, forget() {} },
+    feedInfo: noTiles().feedInfo,
+    feedOffers: noTiles().feedOffers,
+    feedPackages: noTiles().feedPackages,
+    jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
   });
   const call = (method: "get" | "post" | "put" | "patch" | "delete", path: string, as?: string, key?: string) => {
@@ -140,7 +143,7 @@ describe("a guest", () => {
       const got = await call(method, path, guest).send({});
       expect({ path, status: got.status, code: got.body.code }).toEqual({ path, status: 403, code: "guest" });
     }
-    expect((await call("get", "/jigsaw", guest)).status).toBe(200);
+    expect((await call("get", "/jigsaw-search/facets", guest)).status).toBe(200);
   });
 
   it(`has at most ${GUEST_ROUNDS_MAX} rounds going, and only looking counts for nothing`, async () => {

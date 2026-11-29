@@ -168,6 +168,11 @@ export class JigsawUserService {
     return firstValueFrom(this.http.get<JigsawUserSpec[]>(`${environment.jigsawApi}/jigsaw-users`));
   }
 
+  /** Only these accounts, by their ids (at most `JigsawUsers.BY_ID_MAX` at a time): who is behind what a page shows, without reading every account. */
+  byIds(ids: readonly string[]): Promise<JigsawUserSpec[]> {
+    return firstValueFrom(this.http.get<JigsawUserSpec[]>(`${environment.jigsawApi}/jigsaw-users`, { params: { ids: ids.join(',') } }));
+  }
+
   /** Changes the name or the alias of another account (an admin does it): the account as it is then, or the reason it was refused (the alias is taken, ...). */
   async changeAccount(id: string, change: { name?: string; username?: string }): Promise<{ user: JigsawUserSpec } | { error: string }> {
     try {

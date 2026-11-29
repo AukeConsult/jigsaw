@@ -1,24 +1,27 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
-import { JigsawIndex, JigsawSearch, JigsawSummary, JigsawVisibilities, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves, BoughtPackages } from "../models";
+import { JigsawIndex, JigsawSearch, JigsawSummary, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
-import { filterAsync } from "../common/filter-async";
+import { FeedEngine, FeedSources, TileSources } from "./feed-engine";
 
-// Looking for jigsaws. Firestore is asked for the newest jigsaws overall (an order on one field) and for the jigsaws of each owner (one equality), all at the same time, and only for the
-// fields a list needs (`select`): the pieces and the objects of a jigsaw (`placed`) are never read. What matches, the counts, the order and the pages are worked out here on those
-// summaries, so a search and the counts on the Find page are over the same jigsaws, and agree. A query with an equality and an order on another field would need a composite index (not
-// ours to deploy in the shared project), so an owner's jigsaws are asked for without an order: when an owner has more than `SEARCH_MAX_READ`, which ones are read is not said. A
-// Firestore read is one document whatever fields it gives, so `select` keeps what is sent over the network small and the limits keep the number of reads down; what was read is kept
-// for a few seconds, since the Find page asks again at every tick.
+// Looking for jigsaws. **One question answers it while there are fewer than `SEARCH_MAX_READ` jigsaws**: the newest ones are then all there is. Only when that answer is full is each
+// owner asked for too (one equality each, all at the same time), so that the old jigsaws of an owner are still found. Only the fields a list needs are asked for (`select`): the pieces and
+// the objects of a jigsaw (`placed`) are never read. What matches, the counts, the order and the pages are worked out here on those summaries, so the home page and the counts of the filter
+// are over the same jigsaws, and agree. A query with an equality and an order on another field would need a composite index (not ours to deploy in the shared project), so an owner's jigsaws
+// are asked for without an order: when an owner has more than `SEARCH_MAX_READ`, which ones are read is not said. A Firestore read is one document whatever fields it gives, so `select`
+// keeps what is sent over the network small and the limits keep the number of reads down; what was read is kept for a few seconds, since every page of the home page and every tick of the
+// filter asks again.
 
 /** Where the jigsaws are looked for (Firestore in the app, a small fake in the tests). */
 export interface JigsawSearchStore {
   /**
-   * The summaries to look in, the newest first, each once: the newest `limit` jigsaws overall (also the ones with no owner), and up to `limit` of each of these owners. The queries are
-   * made in parallel. Private ones are in it too: who may see them is for the caller.
+   * The summaries to look in, the newest first, each once: all of them while there are fewer than `limit`; else the newest `limit` overall (also the ones with no owner) and up to `limit`
+   * of each owner (`owners` is asked only then). Private ones are in it too: who may see them is for the caller.
    */
-  load(owners: readonly string[], limit: number): Promise<JigsawSummary[]>;
+  load(owners: () => Promise<readonly string[]>, limit: number): Promise<JigsawSummary[]>;
+  /** up to `limit` of one owner's, the newest first: for what is only about that owner */
+  ofOwner(ownerUid: string, limit: number): Promise<JigsawSummary[]>;
   /** What was kept is not used again: a jigsaw was made, changed or deleted, and the next question reads them anew. */
   forget(): void;
 }
@@ -32,8 +35,9 @@ export interface SearchCollectionLike {
   where(field: string, op: "==", value: string): Selectable;
 }
 
-/** How long what was read is kept (milliseconds). */
+/** How long what was read is kept (milliseconds), and of how many questions at most. */
 const KEEP_MS = 10_000;
+const KEEP_MAX = 500;
 
 /** The search of a Firestore collection of jigsaws. */
 export function firestoreJigsawSearch(
@@ -41,51 +45,49 @@ export function firestoreJigsawSearch(
   query: () => SearchCollectionLike = () => getFirestore().collection(collection) as unknown as SearchCollectionLike,
   now: () => number = Date.now,
 ): JigsawSearchStore {
-  const kept = new TtlCache<JigsawSummary[]>(KEEP_MS, Infinity, now);
-  const read = async (owners: readonly string[], limit: number): Promise<JigsawSummary[]> => {
-    const asks = [query().orderBy("createdAt", "desc"), ...owners.map((owner) => query().where("ownerUid", "==", owner))];
-    const answers = await Promise.all(asks.map((ask) => ask.limit(limit).select(...SUMMARY_FIELDS).get())); // all at the same time
+  const kept = new TtlCache<JigsawSummary[]>(KEEP_MS, KEEP_MAX, now);
+  const ask = (from: Selectable, limit: number) => from.limit(limit).select(...SUMMARY_FIELDS).get();
+  const ofOwnerQuery = (owner: string) => query().where("ownerUid", "==", owner);
+  const summaries = (answers: readonly Docs[]): JigsawSummary[] => {
     const found = new Map<string, JigsawSummary>();
     for (const answer of answers) for (const d of answer.docs) found.set(d.id, JigsawIndex.summaryOf(d.id, (d.data() ?? {}) as Record<string, unknown>));
     return [...found.values()].sort((a, b) => b.createdAt - a.createdAt);
   };
+  const read = async (owners: () => Promise<readonly string[]>, limit: number): Promise<JigsawSummary[]> => {
+    const newest = await ask(query().orderBy("createdAt", "desc"), limit);
+    if (newest.docs.length < limit) return summaries([newest]); // that is all of them: nothing more can be found by asking for each owner
+    const each = await Promise.all((await owners()).map((owner) => ask(ofOwnerQuery(owner), limit))); // all at the same time
+    return summaries([newest, ...each]);
+  };
   return {
-    load: (owners, limit) => kept.get(`${limit}:${[...owners].sort().join(",")}`, () => read(owners, limit)),
+    load: (owners, limit) => kept.get(`all:${limit}`, () => read(owners, limit)),
+    ofOwner: (owner, limit) => kept.get(`owner:${limit}:${owner}`, async () => summaries([await ask(ofOwnerQuery(owner), limit)])),
     forget: () => kept.forget(),
   };
 }
 
 /**
- * The route of the search (mounted at `/jigsaw-search`). GET with categories, sizes, difficulties, owners, text, favorites, sort, limit and page: the jigsaws the person may see that
- * match, a page of them, with how many there are in all. `/facets` counts the jigsaws for each choice. Both are over what `store.load` reads (the newest jigsaws, and up to
- * `SEARCH_MAX_READ` of each owner's, `owners` says who the owners are). **Public jigsaws are found by everybody, and a private one only by those it is private for** (`canFind`: its owner and each
- * player who has a round on it, the one who asks says who they are in `X-Jigsaw-User`; an admin finds only their own): it is on the front page and in the search of those. A hidden one is never
- * found here: its owner finds it in their own list (`/mine`), and it is opened by its address.
+ * The routes of looking for jigsaws (mounted at `/jigsaw-search`). GET `/home` with categories, sizes, difficulties, owners, text, favorites, solved, sort, limit, page and seed: a page of the
+ * home page. `/facets` counts the jigsaws for each choice. Both are over what `store.load` reads. **Public jigsaws are found by everybody, and a private one only by those it is private for**:
+ * its owner and each player who has a round on it (the one who asks says who they are in `X-Jigsaw-User`; an admin finds only their own). A hidden one is never found here: its owner finds it in
+ * their own list (`/mine`), and it is opened by its address.
  */
 export function jigsawSearchRouter(
   store: JigsawSearchStore,
-  /** whether the person finds this private jigsaw on the front page: its owner, and a player who has a round on it */
-  canFind: (jigsaw: JigsawSummary, me: string | undefined) => Promise<boolean>,
   owners: () => Promise<string[]>,
   favorites: (userId: string) => Promise<string[]>,
-  solvedOf: (userId: string, among: readonly JigsawSummary[]) => Promise<string[]>,
+  /** the rounds of a player, over all the jigsaws */
+  roundsOf: FeedSources["roundsOf"],
   /** a jigsaw of the answer for somebody who may see it: with the key of its pictures when it is private or hidden */
   keyed: (jigsaw: JigsawSummary) => Promise<JigsawSummary>,
-  /** the packages whose pictures the person finds: the ones they have got or bought, and the ones they made */
-  packagesOf: (userId: string | undefined) => Promise<ReadonlySet<string>>,
+  /** the packages of the person: got or bought, and made */
+  packagesOf: FeedSources["packagesOf"],
+  /** the other tiles of the home page (none: the home page is the pictures alone) */
+  tileSources?: TileSources,
 ): express.Router {
   const router = apiRouter();
-  /** The jigsaws the person finds, the newest first: the public ones and the private ones that are the person's (owner or player); with `only.favorites`, those the person has ticked, with `only.solved`, those the person has solved (none for nobody). */
-  const visible = async (me: string | undefined, only: { favorites?: boolean; solved?: boolean } = {}): Promise<JigsawSummary[]> => {
-    // who the owners are, the jigsaws and the favorites: the favorites are asked for while the owners are, and the jigsaws as soon as the owners are known
-    const [all, mine] = await Promise.all([owners().then((who) => store.load(who, SEARCH_MAX_READ)), only.favorites && me ? favorites(me) : Promise.resolve([] as string[])]);
-    // what the person has got is asked only when there is a picture of a package to ask about
-    const packages = all.some((j) => j.packageId) ? await packagesOf(me) : new Set<string>();
-    const seeable = await filterAsync(all, (j) => (!JigsawVisibilities.listed(j.visibility) || !BoughtPackages.mayUse(j, me, packages) ? false : j.visibility !== "owner" ? true : me ? canFind(j, me) : false)); // a hidden one is never found; the private ones are asked about at the same time
-    const favored = new Set(mine);
-    const solved = new Set(only.solved && me ? await solvedOf(me, seeable) : []);
-    return seeable.filter((j) => (!only.favorites || favored.has(j.id)) && (!only.solved || (!!me && solved.has(j.id))));
-  };
+  // what a person finds, how it is filtered, mixed and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
+  const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, keyed, packagesOf }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
   router.get("/mine", async (req, res) => {
@@ -97,7 +99,7 @@ export function jigsawSearchRouter(
     const shownOnly = (["everyone", "owner", "hidden", "recommended", "package"] as const).find((choice) => choice === only);
     if (only !== undefined && only !== "" && !shownOnly) return bad(res, "The visibility must be everyone, owner, hidden, recommended or package.");
     // (`movable`: only the pictures that can be chosen for a package, `PackageMoves`)
-    const own = (await store.load([me], SEARCH_MAX_READ)).filter((j) => j.ownerUid === me && (!req.query.movable || PackageMoves.may(j, me)));
+    const own = (await store.ofOwner(me, SEARCH_MAX_READ)).filter((j) => !req.query.movable || PackageMoves.may(j, me));
     const answer = JigsawSearch.mine(own, parsed.query, shownOnly);
     // with the descriptions: this list shows them, and changes them where they are read (a list without them would offer to write one over the one there is)
     res.json({ ...answer, items: await Promise.all(answer.items.map((summary) => keyed(summary))) });
@@ -106,14 +108,15 @@ export function jigsawSearchRouter(
   router.get("/facets", async (req, res) => {
     const parsed = JigsawSearch.parse(req.query as Record<string, unknown>);
     if ("error" in parsed) return bad(res, parsed.error);
-    res.json(JigsawSearch.facets(await visible(askerOf(req), { favorites: parsed.query.favorites, solved: parsed.query.solved }), parsed.query));
+    res.json(await engine.facets(askerOf(req), parsed.query));
   });
-  router.get("/", async (req, res) => {
+  // a page of the home page: the pictures with the other tiles placed among them. `seed` is the visit's own number, the same on every page of it
+  router.get("/home", async (req, res) => {
     const parsed = JigsawSearch.parse(req.query as Record<string, unknown>);
     if ("error" in parsed) return bad(res, parsed.error);
-    const found = (await visible(askerOf(req), { favorites: parsed.query.favorites, solved: parsed.query.solved })).filter((j) => JigsawSearch.matches(j, parsed.query));
-    const page = JigsawSearch.page(found, parsed.query);
-    res.json({ ...page, items: await Promise.all(page.items.map((summary) => keyed(summary))) }); // with the description: the picture tiles can show it (`TileDetails`)
+    const seed = Number(req.query.seed ?? 0);
+    if (!Number.isInteger(seed) || seed < 0 || seed > 0x7fffffff) return bad(res, "The seed is a whole number, 0 or more.");
+    res.json(await engine.home(askerOf(req), parsed.query, seed));
   });
   return router;
 }

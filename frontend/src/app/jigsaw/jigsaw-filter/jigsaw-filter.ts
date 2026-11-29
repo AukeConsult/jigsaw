@@ -1,6 +1,7 @@
-import { Component, computed, effect, input, model, untracked } from '@angular/core';
+import { Component, computed, effect, inject, input, model, untracked } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { JigsawCategories, JigsawCategory } from '../../models/shared/category';
+import { AccountAliases } from '../account-aliases';
 import { JIGSAW_KINDS } from '../../models/shared/jigsaw-kind';
 import { JIGSAW_FILTER_FIELDS, JigsawFilter, JigsawFilterField, JigsawFilters } from '../../models/shared/jigsaw-filter';
 import { MOTIVES } from '../../models/shared/motive';
@@ -11,13 +12,13 @@ type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved'>;
 const TICKED_FIELDS: readonly TickedField[] = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'visibilities'];
 
 /**
- * The choices offered unless a page asks for others: the category, which every entry has, and the motive difficulty, which the AI sets (never the language: every picture is read in the reader's own). Not the type (what it is: not needed), not the size and the difficulty (only ready jigsaws have them: a picture is cut, and its difficulty chosen, in each round), and not who made it (the ones from before owners have no owner).
+ * The choices offered unless a page asks for others: the category, which every entry has, the motive difficulty, which the AI sets (never the language: every picture is read in the reader's own), and the publisher. Not the type (what it is: not needed), and not the size and the difficulty (only ready jigsaws have them: a picture is cut, and its difficulty chosen, in each round).
  */
-const COMMON_FIELDS: readonly JigsawFilterField[] = JIGSAW_FILTER_FIELDS.filter((field) => !['kinds', 'sizes', 'difficulties', 'owners'].includes(field));
+const COMMON_FIELDS: readonly JigsawFilterField[] = JIGSAW_FILTER_FIELDS.filter((field) => !['kinds', 'sizes', 'difficulties'].includes(field));
 
 /**
  * The choices of what jigsaws to look for, all shown, to tick: words in the name or the author, the categories (and, under each ticked one, its sub-categories, which can be left
- * blank), the sizes, the difficulties and who made them. One or more can be ticked in each list: any of them is looked for, and what is ticked in the different lists together. Use it
+ * blank), the sizes, the difficulties and who published them. One or more can be ticked in each list: any of them is looked for, and what is ticked in the different lists together. Use it
  * wherever jigsaws are looked for: the page binds the filter (`[(filter)]`) and gives the owners to choose from; Only the choices that have pictures are shown, the count of what matches, centered, at the bottom, and the calm message when nothing matches are in the component, and the title and the button that goes on are the page's; a page that leaves a choice out names the ones it wants in
  * `fields`. The rules are those of `JigsawFilters`; this only turns what the person does into a new filter.
  */
@@ -30,7 +31,7 @@ const COMMON_FIELDS: readonly JigsawFilterField[] = JIGSAW_FILTER_FIELDS.filter(
 export class JigsawFilterBar {
   /** what is chosen (a new filter is made at each choice) */
   readonly filter = model<JigsawFilter>(JigsawFilters.empty());
-  /** which choices are shown (when not said: public or private, the category and the motive difficulty) */
+  /** which choices are shown (when not said: public or private, the category, the motive difficulty and the publisher) */
   readonly fields = input<readonly JigsawFilterField[]>(COMMON_FIELDS);
   /** how many jigsaws there are for each choice, with the rest of the filter kept (null until they are counted): shown beside each tick, and what the owners to tick from are */
   readonly facets = input<JigsawFacets | null>(null);
@@ -44,14 +45,15 @@ export class JigsawFilterBar {
   protected readonly sizes = SIZE_CLASSES;
   protected readonly difficulties = DIFFICULTIES;
   protected readonly motives = MOTIVES;
-  protected readonly owners = computed(() => this.facets()?.owners ?? []);
   protected readonly maxOwners = SEARCH_MAX_OWNERS;
-  protected readonly noOwner = NO_OWNER;
+  private readonly aliases = inject(AccountAliases);
   /** how many pictures match what is chosen (nothing when they are not counted, or none match: then the message for none is shown) */
   protected readonly matches = computed(() => this.facets()?.total || null);
+  /** how many packages match, or none to say */
+  protected readonly matchedPackages = computed(() => this.facets()?.packages || null);
 
-  /** no picture matches what is chosen (counted: the facets are there and say none) */
-  protected readonly noneMatch = computed(() => this.facets()?.total === 0);
+  /** nothing matches what is chosen, no picture and no package (counted: the facets are there and say none) */
+  protected readonly noneMatch = computed(() => this.facets()?.total === 0 && !this.facets()?.packages);
 
   constructor() {
     // a choice that is not shown is not applied: what was ticked in it before (a choice kept from the time it was shown) is taken away, so nothing filters unseen
@@ -77,7 +79,18 @@ export class JigsawFilterBar {
   protected readonly shownSizes = computed(() => this.sizes.filter((s) => this.available('sizes', s.key)));
   protected readonly shownDifficulties = computed(() => this.difficulties.filter((d) => this.available('difficulties', d.key)));
   protected readonly shownMotives = computed(() => this.motives.filter((m) => this.available('motives', m.key)));
-  protected readonly shownOwners = computed(() => this.owners().filter((u) => u.count > 0 || JigsawFilters.isChosen(this.filter(), 'owners', u.id)));
+  /**
+   * The publishers to tick from, each by the alias of their account (as it is stamped on the tiles; else the name), in the order of those. A ticked one that has nothing with the rest of the choices stays, so it
+   * can be taken away.
+   */
+  protected readonly shownOwners = computed(() => {
+    const counted = this.facets()?.owners ?? [];
+    const unseen = (this.filter().owners ?? []).filter((id) => !counted.some((u) => u.id === id)).map((id) => ({ id, name: '', count: 0 }));
+    return [...counted, ...unseen]
+      .map((u) => ({ ...u, label: u.id === NO_OWNER ? '' : this.aliases.of(u.id) || u.name }))
+      .filter((u) => u.id === NO_OWNER || u.label)
+      .sort((a, b) => (a.id === NO_OWNER ? 1 : 0) - (b.id === NO_OWNER ? 1 : 0) || a.label.localeCompare(b.label, undefined, { sensitivity: 'base' }));
+  });
 
   /** the sub-categories of a ticked category to tick from: only the ones that have pictures */
   protected shownSubs(category: JigsawCategory): JigsawCategory['subs'] {
@@ -93,9 +106,9 @@ export class JigsawFilterBar {
     return !kinds.length || kinds.includes('jigsaw');
   });
 
-  /** Whether a choice is shown: it is one of the `fields` (public and private are always there when it is one of them), owners only when there are some to tick from, and the size and the difficulty only while ready jigsaws can be found. */
+  /** Whether a choice is shown: it is one of the `fields` (public and private are always there when it is one of them), publishers only when there are some to tick from, and the size and the difficulty only while ready jigsaws can be found. */
   protected shows(field: JigsawFilterField): boolean {
-    return this.fields().includes(field) && (field !== 'owners' || this.owners().length > 0) && ((field !== 'sizes' && field !== 'difficulties') || this.jigsawsSelectable());
+    return this.fields().includes(field) && (field !== 'owners' || this.shownOwners().length > 0) && ((field !== 'sizes' && field !== 'difficulties') || this.jigsawsSelectable());
   }
 
   /** how many jigsaws a choice gives, as it is shown beside it (nothing until they are counted) */

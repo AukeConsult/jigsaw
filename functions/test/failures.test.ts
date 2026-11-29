@@ -20,7 +20,7 @@ describe("a call that fails", () => {
   const app = createJigsawApp({ jigsaw, users, plays: memoryPlays(), viewKeySecret: TEST_KEY_SECRET });
 
   it("is answered 503, in a route of the app and in a route of a router in it", async () => {
-    for (const path of ["/jigsaw/api/jigsaw", "/jigsaw/api/jigsaw/j1", "/jigsaw/api/jigsaw-popular", "/jigsaw/api/jigsaw-users", "/jigsaw/api/jigsaw-users/u1"]) {
+    for (const path of ["/jigsaw/api/jigsaw/j1", "/jigsaw/api/jigsaw-users", "/jigsaw/api/jigsaw-users/u1"]) {
       const res = await request(app).get(path);
       expect(res.status, path).toBe(503);
       expect(res.body, path).toEqual({ error: "Try again." });
