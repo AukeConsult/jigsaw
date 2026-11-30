@@ -1,6 +1,6 @@
 import { Translations } from '../models/shared/jigsaw-texts';
 import { PlayLookSetup } from '../models/shared/play-look';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -149,8 +149,13 @@ export class PlaysService {
     return firstValueFrom(this.http.delete(this.base(jigsawId), { headers: this.whoAsks() }));
   }
 
-  remove(jigsawId: string, playId: string): Promise<unknown> {
+  /** Deletes a round. One that is there no more (it went with its picture, say) is deleted too, as far as the person is concerned. */
+  async remove(jigsawId: string, playId: string): Promise<void> {
     this.asking.clear();
-    return firstValueFrom(this.http.delete(this.one(jigsawId, playId), { headers: this.whoAsks() }));
+    try {
+      await firstValueFrom(this.http.delete(this.one(jigsawId, playId), { headers: this.whoAsks() }));
+    } catch (err) {
+      if (!(err instanceof HttpErrorResponse && err.status === 404)) throw err;
+    }
   }
 }

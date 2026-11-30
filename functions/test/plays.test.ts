@@ -64,12 +64,12 @@ async function started(app: Parameters<typeof request>[0], jigsawId: string, bod
   return (await request(app).get(`/jigsaw/api/jigsaw/${jigsawId}/plays/${play.id}`)).body.play as PlaySpec;
 }
 
-async function setup() {
+async function setup(stores: Partial<Parameters<typeof createJigsawApp>[0]> = {}) {
   const jigsaws = memoryJigsaws();
   const pieces = memoryPieces();
   const plays = memoryPlays();
   let time = 1000;
-  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo") });
+  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), ...stores });
   const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
   if ("error" in cut) throw new Error(cut.error);
   const settings = { name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25, lineWidth: 1, lineColor: "#212529", backColor: "#ffffff" };
@@ -288,6 +288,39 @@ describe("the plays of a jigsaw", () => {
     expect((await anna(app).delete(`/jigsaw/api/jigsaw/${made.id}/plays/${a.id}`)).status).toBe(204);
     expect((await anna(app).delete(`/jigsaw/api/jigsaw/${made.id}/plays/${a.id}`)).status).toBe(404);
     expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays`)).body).toHaveLength(1);
+  });
+
+  it("takes the rounds of everybody away with their jigsaw", async () => {
+    const { app, made, plays } = await setup();
+    await started(app, made.id, { userId: "anna" });
+    await started(app, made.id, { userId: "bo" });
+    expect((await anna(app).delete(`/jigsaw/api/jigsaw/${made.id}`)).status).toBe(204);
+    expect(await plays.list(made.id)).toEqual([]);
+  });
+
+  it("deletes one's own round also when its jigsaw is gone, and says so when the round is gone too", async () => {
+    const { app, jigsaws, made, plays } = await setup();
+    const round = await started(app, made.id, { userId: "anna" });
+    await jigsaws.remove(made.id); // the jigsaw alone: the round is left
+    const url = `/jigsaw/api/jigsaw/${made.id}/plays/${round.id}`;
+    expect((await request(app).delete(url).set("X-Jigsaw-User", "bo")).status).toBe(403); // not bo's
+    expect((await anna(app).delete(url)).status).toBe(204);
+    expect(await plays.get(made.id, round.id)).toBeNull();
+    expect((await anna(app).delete(url)).status).toBe(404);
+  });
+
+  it("deletes one's own round of a picture one may not see any more (it is in a package one does not have)", async () => {
+    // no package is there, and bo has bought none
+    const noPackages = { feedPackages: { list: async () => [], get: async () => null }, bought: { list: async () => [], add: async () => {} } };
+    const { app, jigsaws, made, plays } = await setup(noPackages as never);
+    const round = await started(app, made.id, { userId: "bo" });
+    const kept = (await jigsaws.list()).find((j) => j.id === made.id)!;
+    await jigsaws.update(made.id, { ...kept, packageId: "gone-package" });
+    const url = `/jigsaw/api/jigsaw/${made.id}/plays`;
+    expect((await request(app).get(`${url}/${round.id}`).set("X-Jigsaw-User", "bo")).status).toBe(404); // not to be played
+    expect((await request(app).delete(url).set("X-Jigsaw-User", "bo")).status).toBe(403); // all the rounds are the owner's to take away
+    expect((await request(app).delete(`${url}/${round.id}`).set("X-Jigsaw-User", "bo")).status).toBe(204);
+    expect(await plays.get(made.id, round.id)).toBeNull();
   });
 });
 

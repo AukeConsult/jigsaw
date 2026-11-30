@@ -533,8 +533,8 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     await changePlay(req, res, (play) => Plays.withLook(play, look as PlayLookSetup | null));
   });
 
+  // the jigsaw is not asked for: a round that is left of a picture that is gone is deleted like any other
   router.delete("/:playId", ownRound, async (req, res) => {
-    if (!(await jigsawOf(req, res))) return;
     if (!(await plays.remove(idOf(req), req.params.playId))) return bad(res, "No such play.", 404);
     res.status(204).end();
   });

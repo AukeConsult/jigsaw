@@ -143,6 +143,9 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const keyIfSeen = async (c: JigsawSpec, me: string | undefined): Promise<string | undefined> => (JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)) ? (await imageAccess.keyed(c)).imageKey : undefined);
   router.use("/jigsaw/:id/plays", async (req, res, next) => {
     const c = await jigsawOfCall(req, res);
+    // taking a round away asks nothing of the picture: it may be gone, or not the person's to see any more (a package), and the round is still theirs to delete (the round route sees that it is theirs; all the
+    // rounds of a picture are its owner's alone, further down)
+    if (req.method === "DELETE") return next();
     if (!c || (!JigsawVisibilities.restricted(c.visibility) && !c.packageId)) return next();
     const me = askerOf(req);
     const linked = await byLink(c, req);
@@ -208,9 +211,13 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
       now: stores.now ?? Date.now,
     }),
   );
-  // a jigsaw goes with its pieces, rounds, hearts and files
-  const removeJigsaw = async (id: string): Promise<boolean> =>
-    (await written(jigsaw.remove(id))) && (await Promise.all([pieces.removeAll(id), plays.removeAll(id), favorites.removeAllOf(id), images.remove(id), originals.remove(id), thumbs.remove(id)]).then(() => true, () => true));
+  // a jigsaw goes with its pieces, rounds, hearts and files. What of them could not be taken away is written to the log: nobody sees it otherwise, since the jigsaw is gone all the same
+  const removeJigsaw = async (id: string): Promise<boolean> => {
+    if (!(await written(jigsaw.remove(id)))) return false;
+    const done = await Promise.allSettled([pieces.removeAll(id), plays.removeAll(id), favorites.removeAllOf(id), images.remove(id), originals.remove(id), thumbs.remove(id)]);
+    for (const one of done) if (one.status === "rejected") console.error(`Something of the jigsaw ${id} that was deleted is left`, one.reason);
+    return true;
+  };
   // everything an account has: its pictures, its rounds on others' and its hearts
   const purgeAccount = async (userId: string): Promise<void> => {
     // all its pictures, a few at a time, also more than one question gives: asked again (read anew) until there is none that has not been taken

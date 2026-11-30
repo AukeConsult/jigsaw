@@ -308,8 +308,17 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     expect(list.find((p) => p.id === own.id)?.layer).toBe(50);
     expect((await request(app).head(`/jigsaw/api/jigsaw-image/${id}`)).status).toBe(200);
 
-    // delete the jigsaw: its pieces and its picture go with it
+    // a round of it, with the places of its pieces kept under it
+    const round = await maker.post(`/jigsaw/api/jigsaw/${id}/plays`).send({ userId: account.body.id });
+    expect(round.status, round.body.error).toBe(201);
+    const rounds = getFirestore().collection(JIGSAW).doc(id).collection("plays");
+    expect((await rounds.get()).size).toBe(1);
+
+    // delete the jigsaw: its pieces, rounds and picture go with it
     expect((await maker.delete(`/jigsaw/api/jigsaw/${id}`)).status).toBe(204);
+    expect((await rounds.get()).size).toBe(0);
+    expect((await getFirestore().collectionGroup("plays").where("userId", "==", account.body.id).get()).size).toBe(0);
+    for (const kept of await rounds.doc(round.body.id).listCollections()) expect((await kept.get()).size, kept.id).toBe(0);
     expect((await getFirestore().collection(JIGSAW).doc(id).collection(JIGSAW_PIECES).get()).size).toBe(0);
     expect((await request(app).get(`/jigsaw/api/jigsaw-image/${id}`)).status).toBe(404);
   });
