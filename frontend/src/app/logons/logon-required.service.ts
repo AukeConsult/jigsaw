@@ -29,7 +29,7 @@ export class LogonRequired {
       return;
     }
     const next = /^\/(jigsaw|play)(\/|$)/.test(here) ? here : undefined;
-    if (code === 'wrong-logon' && this.auth.user()) void router.navigate(['/play/account'], { queryParams: { logon: 'wrong' } });
+    if (code === 'wrong-logon' && this.auth.user()) void router.navigate(['/play/account'], { queryParams: { logon: 'wrong', ...(next ? { next } : {}) } });
     else void router.navigate(['/login'], { queryParams: { notice: 'needlogin', ...(next ? { next } : {}) } });
   }
 }

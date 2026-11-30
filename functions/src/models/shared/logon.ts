@@ -197,3 +197,30 @@ export class LogonAccounts {
     };
   }
 }
+
+/** What a person was sent to the account page for: where they come from (`?next=`), and whether it is to lock the account (`?lock`). */
+export interface LogonErrand {
+  next: string | null;
+  lock: boolean;
+}
+
+/**
+ * **The way back after logging on.** A button that sends a person to the account page for an action says the page it is on (`?next=`, with `?lock=1` where the account must be locked first), and the person is
+ * back there as soon as that is done, by whatever way they log on or choose an account. Without a `next` they stay on the account page.
+ */
+export class LogonReturn {
+  /** a path of this site that a login may come back to (not another site, and not a protocol-relative address) */
+  static isLocalPath(url: unknown): url is string {
+    return typeof url === 'string' && /^\/(?!\/)/.test(url);
+  }
+
+  /** what the query of the account page asks for */
+  static read(query: { next?: unknown; lock?: unknown }): LogonErrand {
+    return { next: LogonReturn.isLocalPath(query.next) ? query.next : null, lock: query.lock !== undefined };
+  }
+
+  /** the page to go back to now; null while there is none, nobody with a name plays, or the account that is to be locked is not */
+  static back(errand: LogonErrand, me: { anonymous?: boolean; protected?: boolean } | null | undefined): string | null {
+    return me && !me.anonymous && (!errand.lock || me.protected) ? errand.next : null;
+  }
+}

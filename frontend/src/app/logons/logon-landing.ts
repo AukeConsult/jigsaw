@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { isLocalPath } from '../core/local-path';
 import { JigsawUserService } from '../jigsaw/jigsaw-user.service';
+import { LogonErrand, LogonReturn } from '../models/shared/logon';
 import { AuthService } from './auth.service';
 import { LogonsService } from './logons.service';
 
@@ -12,7 +12,7 @@ const INTENT_MS = 30 * 60_000;
 const ACCOUNT_PAGE = '/play/account';
 /**
  * Where a person goes when a login is done. A person who signed in from "Sign in to protect this user" has this login verified for that user at once (they asked for it by pressing that), and goes to the
- * account page, where the list of the verified logins is. A person who plays as a user already goes on, and keeps that user (the server says at the first call whether this login may use it). A person who
+ * page they were going to, or the account page, where the list of the verified logins is. A person who plays as a user already goes on, and keeps that user (the server says at the first call whether this login may use it). A person who
  * plays as nobody, or as an account without a name (who logs on has an account of their own), and whose login is verified for exactly one user plays as that user; with several, or none, they go to the account page to choose, or to make one with the login.
  */
 @Injectable({ providedIn: 'root' })
@@ -22,15 +22,21 @@ export class LogonLanding {
   private readonly router = inject(Router);
   private readonly logons = inject(LogonsService);
 
+  /** What the person is on the account page for, as its address says (`LogonReturn`); nothing on another page. */
+  private errand(): LogonErrand {
+    const url = this.router.url.split('#')[0];
+    return LogonReturn.read(url.startsWith(`${ACCOUNT_PAGE}?`) ? this.router.parseUrl(url).queryParams : {});
+  }
+
   /**
    * Where a login that is started here comes back to. A login page is left out: it goes home. **On the account page that a person was sent to on their way somewhere (`?next=`) it is that place**, not the account page:
-   * the login goes where the person was going.
+   * the login goes where the person was going (unless the account is to be locked first: then it is the account page, where that is done).
    */
   here(): string {
     const url = this.router.url.split('#')[0];
     if (url.startsWith('/login')) return '/';
-    const onward = url.startsWith(`${ACCOUNT_PAGE}?`) ? (this.router.parseUrl(url).queryParams['next'] as unknown) : null;
-    return isLocalPath(onward) ? onward : url;
+    const { next, lock } = this.errand();
+    return next && !lock ? next : url;
   }
 
   /** The page of the account, where the logins of the user are. */
@@ -38,10 +44,10 @@ export class LogonLanding {
     return ACCOUNT_PAGE;
   }
 
-  /** The person is about to sign in to have the login verified for this user (the one who plays now): `go` does it once they are signed in, and comes back to the account page. */
+  /** The person is about to sign in to have the login verified for this user (the one who plays now): `go` does it once they are signed in, and goes on to where they were going, else to the account page. */
   intend(userId: string): void {
     try {
-      localStorage.setItem(INTENT_KEY, JSON.stringify({ userId, at: Date.now() }));
+      localStorage.setItem(INTENT_KEY, JSON.stringify({ userId, back: this.errand().next, at: Date.now() }));
     } catch {
       /* no storage: the person presses Protect after signing in */
     }
@@ -49,7 +55,7 @@ export class LogonLanding {
 
   /**
    * "Sign in with another login": the login that is signed in is signed out and the person goes to the login page. With a user id (a user that has no login yet) the next login is verified for that user, as
-   * when the person signs in from "Sign in to protect this user", and whatever comes of the login the person is back at the account page, at the list of the logins. Without one, the
+   * when the person signs in from "Sign in to protect this user", and whatever comes of the login they are then at the account page or where they were going (`go`). Without one, the
    * person comes back to the page they pressed it on.
    */
   async switchLogin(verifyForUserId?: string): Promise<void> {
@@ -58,13 +64,14 @@ export class LogonLanding {
     await this.router.navigate(['/login'], { queryParams: { next: verifyForUserId ? this.accountPage() : this.here() } });
   }
 
-  /** The user the person wanted to protect, once (it is forgotten as it is read), or null when there is none or it has run out. */
-  private takeIntent(): string | null {
+  /** The user the person wanted to protect and where they were going, once (it is forgotten as it is read), or null when there is none or it has run out. */
+  private takeIntent(): { userId: string; back: string | null } | null {
     try {
       const raw = localStorage.getItem(INTENT_KEY);
       localStorage.removeItem(INTENT_KEY);
-      const wish = raw ? (JSON.parse(raw) as { userId?: unknown; at?: unknown }) : null;
-      return wish && typeof wish.userId === 'string' && typeof wish.at === 'number' && Date.now() - wish.at < INTENT_MS ? wish.userId : null;
+      const wish = raw ? (JSON.parse(raw) as { userId?: unknown; back?: unknown; at?: unknown }) : null;
+      if (!wish || typeof wish.userId !== 'string' || typeof wish.at !== 'number' || Date.now() - wish.at >= INTENT_MS) return null;
+      return { userId: wish.userId, back: LogonReturn.isLocalPath(wish.back) ? wish.back : null };
     } catch {
       return null;
     }
@@ -72,20 +79,24 @@ export class LogonLanding {
 
   async go(next: string | null): Promise<void> {
     const active = await this.users.load();
+    // in place of the login page, so Back from where the person lands does not come to it
+    const to = async (url: string, queryParams: Record<string, string | number> = {}) => void (await this.router.navigate([url], { queryParams, replaceUrl: true }));
+    const onward = async (url: string) => void (await this.router.navigateByUrl(url, { replaceUrl: true }));
     // a login that was started to verify the user (the one the person has chosen on this device: a link from outside cannot make a login verified for another user): it is verified for the user when nothing
-    // protects it yet, and whatever comes of that (it is done, it could not be done, or the user is protected already) the person is back at the account page
+    // protects it yet. Locked, the person goes where they were going; else to the account page, which says how it stands (and still knows where they were going)
     const wish = this.takeIntent();
-    if (active && wish === active.id) {
-      if (!active.protected) await this.verify(active.id);
-      return void (await this.router.navigateByUrl(ACCOUNT_PAGE));
+    if (active && wish?.userId === active.id) {
+      const locked = active.protected || (await this.verify(active.id));
+      if (!wish.back) return to(ACCOUNT_PAGE);
+      return locked ? onward(wish.back) : to(ACCOUNT_PAGE, { next: wish.back, lock: 1 });
     }
     const linked = this.auth.linked();
     // nobody, or an account without a name: not what somebody who logs on came for, so the account of the login takes its place (nothing is moved to it, and the one without a name stays on this device)
     const nobody = !active || !!active.anonymous;
-    if (nobody && linked.length === 1 && !(await this.users.selectById(linked[0].id))) return void (await this.router.navigateByUrl(this.auth.landingPath(next)));
-    // to the account page, where the accounts are chosen (it goes on to `next` where it allows that)
-    if (nobody && linked.length !== 1) return void (await this.router.navigate([ACCOUNT_PAGE], { queryParams: next ? { next } : {} }));
-    await this.router.navigateByUrl(this.auth.landingPath(next));
+    if (nobody && linked.length === 1 && !(await this.users.selectById(linked[0].id))) return onward(this.auth.landingPath(next));
+    // to the account page, where the accounts are chosen (it goes on to `next` once one plays)
+    if (nobody && linked.length !== 1) return to(ACCOUNT_PAGE, next ? { next } : {});
+    await onward(this.auth.landingPath(next));
   }
 
   /** Verifies the login that is signed in for the user. False when it could not be done (the person can press Protect on the page). */

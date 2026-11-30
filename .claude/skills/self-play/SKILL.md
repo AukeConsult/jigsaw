@@ -16,10 +16,10 @@ description: Starts the app playing a jigsaw by itself in a browser (scripts/sel
    - With a window, so the user can watch. Add `--headless --pause 0` when only the result matters (a check).
    - `--human` when the user wants it to look like a person playing: it looks through the pictures, sorts out the border, tries wrong places and builds groups before moving them home, at a person's speed (not with `--pause`; the way of playing is `scripts/self_play_human.py`). About 10 to 15 seconds a piece, so always run it in the background. A round that is going is gone on with at its own size, whatever `--pieces` says.
    - `--pieces N` when the user names a number: a picture is cut into the nearest size it offers. Say which size was played when it is not N.
-   - `--picture <id>`, `--pause <seconds>`, `--public` (the round is private without it) when asked for.
+   - `--picture <id>`, `--pause <seconds>` when asked for. Every round it plays is private.
 3. **Report** the last lines: how many pieces, how long, solved and saved or not. When it stops with an error, give the message, and find the cause before changing the script.
 
 ## Limits
-- This computer only; the script refuses any other address. Never point it at the live site.
+- `--live` plays on the public site (https://karins-jigsaw.web.app) as `claude`, which has no sign-in there either. **Only when the user asks for the public site in that request**: it makes an account and rounds that stay, in the Firebase project shared with Seven Friends. No step 1 then. Without `--live` the script runs against this computer only.
 - A login with a password (`--email`): never ask for the password or set it yourself. Give the user the commands to run in their own terminal (`$env:JIGSAW_PASSWORD = "..."`, then the script).
-- Rounds stay in the emulator. A size of a picture that `claude` has solved is not offered to it again, so runs move on to other sizes and pictures.
+- Local rounds stay in the emulator. A size of a picture that `claude` has solved is not offered to it again, so runs move on to other sizes and pictures.

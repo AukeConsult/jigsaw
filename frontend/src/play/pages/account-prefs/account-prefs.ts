@@ -74,7 +74,7 @@ import { BackLink } from '../../../app/back-link/back-link';
       @if (users.acting()) {
         {{ t('play.keptWithAccount') || 'Kept with your account, so it is the same on all your devices.' }}
       } @else {
-        {{ t('play.keptOnDevice') || 'Kept on this device.' }} <a class="link-inline" routerLink="/play/account">{{ t('play.logon') || 'Logon' }}</a>
+        {{ t('play.keptOnDevice') || 'Kept on this device.' }} <a class="link-inline" routerLink="/play/account" [queryParams]="{ next: router.url }">{{ t('play.logon') || 'Logon' }}</a>
       }
     </p>
     <!-- every choice is kept as it is made: Close only leaves the page -->
@@ -91,7 +91,8 @@ export class PlayAccountPrefs {
   protected readonly pictureEffects = inject(PictureEffects);
   protected readonly language = inject(LanguageService);
 
-  private readonly router = inject(Router);
+  /** (its url is where logging on comes back to) */
+  protected readonly router = inject(Router);
   private readonly location = inject(Location);
 
   protected close(): void {

@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { AccountLimits, PRIVATE_PICTURES_MAX, UNVERIFIED_PICTURES_MAX } from '../../models/shared/account-limits';
 import { UserLevels } from '../../models/shared/user-level';
@@ -39,7 +39,7 @@ import { JigsawUserService } from '../jigsaw-user.service';
             } @else {
               {{ t('jigsawNew.limitCount', { count: count(), max: max() }) || count() + ' of ' + max() + ' pictures used.' }}
             }
-            <a class="alert-link ms-1" routerLink="/play/account">{{ t('jigsawNew.limitVerify') || 'Lock this account with user name and password' }}</a>
+            <a class="alert-link ms-1" routerLink="/play/account" [queryParams]="{ next: router.url, lock: 1 }">{{ t('jigsawNew.limitVerify') || 'Lock this account with user name and password' }}</a>
           }
         </div>
       }
@@ -47,6 +47,8 @@ import { JigsawUserService } from '../jigsaw-user.service';
   `,
 })
 export class UploadLimit {
+  /** (its url is where locking the account comes back to) */
+  protected readonly router = inject(Router);
   private readonly users = inject(JigsawUserService);
   /** somebody who has not given a name is about to add, or has added, a picture */
   protected readonly visitor = computed(() => this.adding() && (this.users.anonymous() || (!this.users.user() && this.users.mayBecomeAnonymous())));

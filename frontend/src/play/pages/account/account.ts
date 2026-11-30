@@ -15,6 +15,7 @@ import { UserLogins } from '../../../app/logons/user-logins/user-logins';
 import { JigsawUsers, JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, USER_NAME_MAX } from '../../../app/models/shared/jigsaw-user';
 import { AccountEdit } from '../../../app/jigsaw/account-edit';
 import { BackLink } from '../../../app/back-link/back-link';
+import { LogonReturn } from '../../../app/models/shared/logon';
 
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
@@ -65,12 +66,13 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly goOn: string;
 
   constructor() {
-    // sent here to log on (`?next=`): back there as soon as somebody plays. Only a picture's page, a challenge, Add picture or a page of the admin: nothing from outside can send a person elsewhere
-    const next = inject(ActivatedRoute).snapshot.queryParamMap.get('next');
-    this.goOn = next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/challenge\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture)$/.test(next) ? next : '/'; // (not a page of the admin: that needs an account)
-    if (next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/challenge\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture|\/jigsaw(\/ai-use)?)$/.test(next)) {
+    // sent here from a page, to log on or to lock the account (`LogonReturn`): back there as soon as that is done. In place of this page, so Back there does not come here to be sent on again
+    const errand = LogonReturn.read(inject(ActivatedRoute).snapshot.queryParams);
+    this.goOn = errand.next && !errand.next.startsWith('/jigsaw') ? errand.next : '/'; // (not a page of the admin: that needs an account)
+    if (errand.next) {
       effect(() => {
-        if (this.users.acting() && !this.users.anonymous()) untracked(() => void this.router.navigateByUrl(next));
+        const back = LogonReturn.back(errand, this.users.acting());
+        if (back) untracked(() => void this.router.navigateByUrl(back, { replaceUrl: true }));
       });
     }
     // the edit page of the account that plays is open as soon as there is one (and again for another account)

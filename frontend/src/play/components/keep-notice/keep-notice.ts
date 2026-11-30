@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { NameAccount } from '../name-account/name-account';
@@ -24,7 +24,7 @@ import { NameAccount } from '../name-account/name-account';
         } @else {
           <div class="d-flex flex-wrap align-items-center gap-2">
             <button type="button" class="btn btn-primary" (click)="making.set(true)"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>{{ t('play.keep.button') || 'Make an account' }}</button>
-            <a class="btn btn-link" routerLink="/play/account">{{ t('play.logon') || 'Logon' }}</a>
+            <a class="btn btn-link" routerLink="/play/account" [queryParams]="{ next: router.url }">{{ t('play.logon') || 'Logon' }}</a>
           </div>
         }
       </div>
@@ -33,6 +33,8 @@ import { NameAccount } from '../name-account/name-account';
 })
 export class KeepNotice {
   protected readonly users = inject(JigsawUserService);
+  /** the page the notice is on: where logging on comes back to */
+  protected readonly router = inject(Router);
   /** the form of the account is open */
   protected readonly making = signal(false);
 }

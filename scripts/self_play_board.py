@@ -7,7 +7,8 @@ from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
 PIECE = 'app-jigsaw-board .placed-object[data-id="${CSS.escape(id)}"]'
 
-# the first of these pieces that the mouse can take now, and where: a point of it that nothing lies over
+# the first of these pieces that the mouse can take now, and where: a point of it that nothing lies over, with the piece a few pixels all round it (a press on the very edge of what is shown of a piece, cut
+# off at the end of the scroller, takes nothing)
 GRAB = """(ids) => {
   for (const id of ids) {
     const piece = document.querySelector(`%s`);
@@ -15,7 +16,8 @@ GRAB = """(ids) => {
     const box = piece.getBoundingClientRect();
     for (const [fx, fy] of [[0.5, 0.5], [0.3, 0.5], [0.7, 0.5], [0.5, 0.3], [0.5, 0.7], [0.25, 0.25], [0.75, 0.75]]) {
       const x = box.left + box.width * fx, y = box.top + box.height * fy;
-      if (document.elementFromPoint(x, y)?.closest('.placed-object') === piece) return { id, x, y, dx: x - box.left - box.width / 2, dy: y - box.top - box.height / 2 };
+      const here = ([across, down]) => document.elementFromPoint(x + across, y + down)?.closest('.placed-object') === piece;
+      if ([[0, 0], [-3, 0], [3, 0], [0, -3], [0, 3]].every(here)) return { id, x, y, dx: x - box.left - box.width / 2, dy: y - box.top - box.height / 2 };
     }
   }
   return null;
