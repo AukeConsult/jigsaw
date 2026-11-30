@@ -10,6 +10,10 @@ import { TtlCache } from "../common/ttl-cache";
 
 /** The most plays of one jigsaw that are listed for a user. */
 const LIST_LIMIT = 100;
+/** Everybody's rounds: about how many are answered at a time, how many are read in one question, and how many questions one answer asks at most (many may be left out: private, or of a picture that is not public). */
+const ALL_PAGE = 25;
+const ALL_READ = 50;
+const ALL_READS = 4;
 /** How many pieces are written in one Firestore batch. */
 const PIECES_BATCH = 400;
 
@@ -29,6 +33,11 @@ export interface PlayStore {
   list(jigsawId: string, userId?: string): Promise<PlaySpec[]>;
   /** the rounds of one user on every jigsaw, each with the jigsaw it is on: one question, not one for each jigsaw */
   listOfUser(userId: string): Promise<{ jigsawId: string; play: PlaySpec }[]>;
+  /**
+   * The rounds of all the players on every jigsaw in which a piece has been moved, the last worked on first: at most `limit` of those worked on before `before` (milliseconds since 1970; all when left out). `next` is
+   * what to ask `before` for the ones after them, left out when there are none. One question (it needs the index of `plays.updatedAt` over the whole collection group, see `firestore.indexes.json`).
+   */
+  latest(limit: number, before?: number): Promise<{ rounds: { jigsawId: string; play: PlaySpec }[]; next?: number }>;
   /** the play alone, without where its pieces are (a fake store may leave it out: `get` is used then) */
   playOf?(jigsawId: string, playId: string): Promise<PlaySpec | null>;
   get(jigsawId: string, playId: string): Promise<PlayRecord | null>;
@@ -57,7 +66,19 @@ export function firestorePlayStore(): PlayStore {
     return all.data().count - fresh.data().count;
   };
 
+  /** the round of a document found over the whole collection group, with its jigsaw; nothing for a `plays` that is not under a jigsaw */
+  const ofGroup = (d: FirebaseFirestore.QueryDocumentSnapshot): { jigsawId: string; play: PlaySpec }[] => {
+    const jigsaw = d.ref.parent.parent;
+    return jigsaw?.parent.id === JIGSAW ? [{ jigsawId: jigsaw.id, play: readPlay(d.id, d.data()) }] : [];
+  };
+
   const store: PlayStore = {
+    async latest(limit, before) {
+      // only a round in which a piece has been moved has `updatedAt`, so the rounds that are only opened are not read
+      const all = db().collectionGroup(PLAYS).orderBy("updatedAt", "desc");
+      const snap = await (before === undefined ? all : all.where("updatedAt", "<", before)).limit(limit).get();
+      return { rounds: snap.docs.flatMap(ofGroup), ...(snap.size === limit ? { next: snap.docs[snap.size - 1].get("updatedAt") as number } : {}) };
+    },
     async playOf(jigsawId, playId) {
       const play = await plays(jigsawId).doc(playId).get();
       return play.exists ? readPlay(playId, play.data()) : null;
@@ -92,10 +113,7 @@ export function firestorePlayStore(): PlayStore {
         // all the `plays` of the database with this user, in one question (it needs the index of `plays.userId` over the whole collection group, see `firestore.indexes.json`);
         // the jigsaw is the document above the collection, and only the plays under a jigsaw are the ones wanted
         const snap = await db().collectionGroup(PLAYS).where("userId", "==", userId).get();
-        return snap.docs.flatMap((d) => {
-          const jigsaw = d.ref.parent.parent;
-          return jigsaw?.parent.id === JIGSAW ? [{ jigsawId: jigsaw.id, play: readPlay(d.id, d.data()) }] : [];
-        });
+        return snap.docs.flatMap(ofGroup);
       } catch (err) {
         if ((err as { code?: number }).code !== 9) throw err; // 9: the index is not deployed yet (`npm run sync:firestore`): ask each jigsaw instead, which needs none
         const ids = (await db().collection(JIGSAW).select().get()).docs.map((d) => d.id);
@@ -151,6 +169,12 @@ export interface UserGame {
   jigsaw: { id: string; name: string; language?: string; translations?: Translations; imageKey?: string };
 }
 
+/** A round and the jigsaw it is a round of, as a list of rounds is answered: the round as everybody is told it, and of the jigsaw its name (in its languages) and, when given, the key of its pictures. */
+function gameOf(play: PlaySpec, { id, name, language, translations }: JigsawSpec, imageKey?: string): UserGame {
+  const words = { name, ...(language ? { language } : {}), ...(translations ? { translations: JigsawTexts.namesOnly(translations) } : {}) };
+  return { play: Plays.publicOf(play), jigsaw: { id, ...words, ...(imageKey ? { imageKey } : {}) } };
+}
+
 /**
  * The games of one user over all the jigsaws, `/jigsaw-users/:id/plays`: GET: the rounds worked on last first, from one question over the plays of every jigsaw (`PlayStore.listOfUser`).
  * Only the jigsaws of the games listed are read. At most `LIST_LIMIT` games.
@@ -185,13 +209,55 @@ export function userPlaysRouter(
     const shown = latest.filter((r) => named.has(r.jigsawId));
     // the key of the pictures is asked once for each jigsaw that has a game to show, at the same time
     const keys = new Map(await Promise.all([...named.keys()].map(async (id) => [id, deps.imageKeyFor ? await deps.imageKeyFor(named.get(id)!, me) : undefined] as const)));
-    const games = shown.map((r): UserGame => {
-      const imageKey = keys.get(r.jigsawId);
-      const { name, language, translations } = named.get(r.jigsawId)!;
-      const words = { name, ...(language ? { language } : {}), ...(translations ? { translations: JigsawTexts.namesOnly(translations) } : {}) };
-      return { play: Plays.publicOf(r.play), jigsaw: { id: r.jigsawId, ...words, ...(imageKey ? { imageKey } : {}) } };
-    });
-    res.json(games);
+    res.json(shown.map((r) => gameOf(r.play, named.get(r.jigsawId)!, keys.get(r.jigsawId))));
+  });
+  return router;
+}
+
+/**
+ * Everybody's rounds, `/jigsaw-rounds`: GET ?before=: `{games, next?}`, the rounds of all the players, the last worked on first, about `ALL_PAGE` at a time: the public ones (`Plays.listedForAll`) on the jigsaws that are
+ * listed for whoever asks, and **always their own**, private or not and whatever the jigsaw is. `next` is what to send as `before` for more; an answer can hold fewer (also none) and still have one, when much of what
+ * was read is not for the list. An admin is shown no more than others.
+ */
+export function allRoundsRouter(
+  plays: PlayStore,
+  deps: {
+    jigsaws: (ids: readonly string[]) => Promise<JigsawSpec[]>;
+    /** whether the rounds of others of this jigsaw are in the list for whoever asks (`me`): it is neither private nor hidden, and they may see it */
+    listed: (jigsaw: JigsawSpec, me: string | undefined) => Promise<boolean>;
+    /** the key of the pictures of a private or hidden jigsaw, for their own round of it */
+    imageKeyFor: (jigsaw: JigsawSpec, me: string | undefined) => Promise<string | undefined>;
+  },
+): express.Router {
+  const router = apiRouter();
+  router.get("/", async (req, res) => {
+    const before = req.query.before === undefined ? undefined : Number(req.query.before);
+    if (before !== undefined && !(Number.isSafeInteger(before) && before > 0)) return bad(res, "`before` is a time in milliseconds.");
+    const me = askerOf(req);
+    /** the jigsaws asked about so far (nothing: it is gone), and whether the rounds of others of it are listed */
+    const known = new Map<string, { jigsaw: JigsawSpec; forAll: boolean } | undefined>();
+    /** the keys of the pictures asked for so far, one for each jigsaw */
+    const keys = new Map<string, Promise<string | undefined>>();
+    const keyOf = (jigsaw: JigsawSpec) => keys.get(jigsaw.id) ?? keys.set(jigsaw.id, deps.imageKeyFor(jigsaw, me)).get(jigsaw.id)!;
+    const games: UserGame[] = [];
+    let next = before;
+    for (let asked = 0; asked < ALL_READS; asked++) {
+      const read = await plays.latest(ALL_READ, next);
+      const open = read.rounds.filter((r) => Plays.listedForAll(r.play, me));
+      const unknown = [...new Set(open.map((r) => r.jigsawId))].filter((id) => !known.has(id));
+      for (const id of unknown) known.set(id, undefined);
+      if (unknown.length) {
+        await Promise.all((await deps.jigsaws(unknown)).map(async (jigsaw) => known.set(jigsaw.id, { jigsaw, forAll: await deps.listed(jigsaw, me) })));
+      }
+      for (const r of open) {
+        const found = known.get(r.jigsawId);
+        const own = r.play.userId === me;
+        if (found && (own || found.forAll)) games.push(gameOf(r.play, found.jigsaw, own ? await keyOf(found.jigsaw) : undefined));
+      }
+      next = read.next;
+      if (next === undefined || games.length >= ALL_PAGE) break;
+    }
+    res.json({ games, ...(next !== undefined ? { next } : {}) });
   });
   return router;
 }

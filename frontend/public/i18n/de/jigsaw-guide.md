@@ -4,6 +4,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 
 ## Spielen
 
+- [Runden](/play/info/help/rounds)
 - [Vor dem Puzzle](/play/info/help/round)
 - [Das Puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
@@ -39,4 +40,4 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - Damit Bilder auf **Öffentlich zeigen** stehen und alle sie spielen können, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum.
 - Du kannst ein privates Bild auch mit Freunden teilen: Tippe darunter auf **Teilen**. Jeder, der den Link bekommt, kann es spielen. Dort, wo du den Link veröffentlichst, wird das Bild gezeigt.
 - Du kannst ohne Angabe eines Namens spielen und Bilder hinzufügen. Sie werden für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung entfernt. Gib deinen Namen an, um sie zu behalten.
-- Tippe auf der Startseite in die **Mitte** eines Bildes, um es zu spielen. Tippe an eine andere Stelle, um das Bild anzusehen oder zu ändern.
+- Tippe auf der Startseite auf ein Bild, um es zu spielen. Um ein eigenes Bild zu ändern, tippe auf der Seite, die sich öffnet, auf **Bearbeiten oder löschen** oder suche es unter **Meine Bilder**.

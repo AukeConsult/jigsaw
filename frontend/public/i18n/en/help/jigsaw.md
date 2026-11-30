@@ -9,3 +9,5 @@ Put the picture together. Everything is saved by itself.
 - **Look** changes the table, the pieces and the sound. The theme changes for the whole app; the pieces and the sound for this round only.
 - **Full screen** lets the puzzle fill the whole screen, also the next time you open a puzzle (not on an iPhone or in the Android and Windows apps).
 - An admin also sets the **Class** (A, B or C) of what is public here, and changes its **Name and categories**.
+- Opened from **Rounds**, the menu has **Back to rounds**.
+- Another player's round can only be looked at: their name is stamped on the picture. The menu then has no tools for playing.

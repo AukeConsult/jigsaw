@@ -9,3 +9,5 @@ Lägg ihop bilden. Allt sparas av sig självt.
 - **Utseende** ändrar bordet, bitarna och ljudet. Temat ändras för hela appen; bitarna och ljudet bara för den här rundan.
 - **Helskärm** låter pusslet fylla hela skärmen, även nästa gång du öppnar ett pussel (inte på iPhone eller i apparna för Android och Windows).
 - En admin anger också **Klass** (A, B eller C) för det som är offentligt här och ändrar **Namn och kategorier**.
+- Öppnat från **Omgångar** har menyn **Tillbaka till omgångar**.
+- En annan spelares runda kan bara tittas på: namnet är stämplat på bilden. Menyn har då inga verktyg för att spela.

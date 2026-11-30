@@ -9,3 +9,5 @@ Reconstitue l’image. Tout s’enregistre tout seul.
 - **Apparence** change la table, les pièces et le son. Le thème change pour toute l’appli ; les pièces et le son pour cette partie seulement.
 - **Plein écran** affiche le puzzle sur tout l’écran, aussi la prochaine fois que vous ouvrez un puzzle (pas sur iPhone ni dans les applications Android et Windows).
 - Un admin définit aussi ici la **Classe** (A, B ou C) de ce qui est public et modifie **Nom et catégories**.
+- Ouvert depuis **Parties**, le menu a **Retour aux parties**.
+- La partie d’une autre personne peut seulement être regardée : son nom est tamponné sur l’image. Le menu n’a alors aucun outil pour jouer.

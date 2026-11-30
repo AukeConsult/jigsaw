@@ -100,6 +100,8 @@ export class Helper implements OnInit, OnDestroy {
 
   /** the menu that main gives it (nothing: the helper is not shown) */
   readonly menu = input<readonly PlayMenuItem[] | null>(null);
+  /** the entries that are shown now */
+  protected readonly entries = computed(() => this.menu()?.filter((item) => (!item.fromRounds || this.view.fromRounds()) && !(item.ownRound && this.view.viewOnly())));
 
   private readonly place = inject(MenuSpot);
   /** where it was put (the left side until it has been moved or chosen) */

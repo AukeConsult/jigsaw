@@ -4,6 +4,7 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 
 ## Jugar
 
+- [Partidas](/play/info/help/rounds)
 - [Antes del puzle](/play/info/help/round)
 - [El puzle](/play/info/help/jigsaw)
 - [Filtro](/play/info/help/prefs)
@@ -39,4 +40,4 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 - Para poner imágenes en **Vista pública**, de modo que todos puedan jugarlas, hace falta que te aprueben como **Editor**: envía un correo a [karinauke2@gmail.com](mailto:karinauke2@gmail.com) y pídelo.
 - También puedes compartir una imagen privada con amigos: pulsa **Compartir** debajo de ella. Cualquiera que reciba el enlace puede jugarla. Donde publiques el enlace se muestra la imagen.
 - Puedes jugar y añadir imágenes sin dar tu nombre. Se guardan para este navegador y se eliminan tras 30 días sin uso. Da tu nombre para conservarlas.
-- En la página de inicio, pulsa el **centro** de una imagen para jugarla. Pulsa en otro punto para ver o cambiar la imagen.
+- En la página de inicio, pulsa una imagen para jugarla. Para cambiar una imagen tuya, pulsa **Editar o eliminar** en la página que se abre, o búscala en **Mis imágenes**.

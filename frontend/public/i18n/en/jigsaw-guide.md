@@ -4,6 +4,7 @@ Choose what you want to read about. The **Help** button on a page opens the help
 
 ## Play
 
+- [Rounds](/play/info/help/rounds)
 - [Before the puzzle](/play/info/help/round)
 - [The puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
@@ -39,4 +40,4 @@ Choose what you want to read about. The **Help** button on a page opens the help
 - To set pictures to **View public**, so that everybody can play them, you must be approved as **Publisher**: send an e-mail to [karinauke2@gmail.com](mailto:karinauke2@gmail.com) and ask.
 - You can also share a private picture with friends: press **Share** under it. Anybody who gets the link can play it. Where you post the link, the picture is shown.
 - You can play and add pictures without giving a name. They are kept for this browser, and removed after 30 days without use. Give your name to keep them.
-- On the home page, press the **middle** of a picture to play it. Press anywhere else on it to see or change the picture.
+- On the home page, press a picture to play it. To change a picture of your own, press **Edit or delete** on the page that opens, or find it under **My pictures**.

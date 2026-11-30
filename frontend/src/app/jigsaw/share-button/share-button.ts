@@ -23,6 +23,8 @@ export class ShareButton {
   readonly name = input('');
   /** a few words sent with the address, where the way of sharing takes words (empty: none) */
   readonly words = input('');
+  /** the button lies on a picture: it is the small see-through one (`btn-overlay`) */
+  readonly onPicture = input(false);
 
   protected readonly open = signal(false);
   protected readonly copied = signal(false);

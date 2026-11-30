@@ -9,3 +9,5 @@ Kokoa kuva. Kaikki tallentuu itsestään.
 - **Ulkoasu** vaihtaa pöydän, palat ja äänet. Teema vaihtuu koko sovellukseen; palat ja ääni vain tälle kierrokselle.
 - **Koko näyttö** täyttää palapelillä koko näytön, myös kun seuraavan kerran avaat palapelin (ei iPhonessa eikä Android- ja Windows-sovelluksissa).
 - Ylläpitäjä asettaa täällä myös julkisen sisällön **Luokan** (A, B tai C) ja muuttaa kohtaa **Nimi ja kategoriat**.
+- Kohdasta **Kierrokset** avattuna valikossa on **Takaisin kierroksiin**.
+- Toisen pelaajan kierrosta voi vain katsoa: hänen nimensä on leimattu kuvaan. Valikossa ei silloin ole pelaamisen työkaluja.

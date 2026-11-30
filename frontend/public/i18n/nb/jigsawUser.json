@@ -15,6 +15,7 @@
   "keepPlaying": "Fortsett",
   "deleteRound": "Slett",
   "couldNotDelete": "Kunne ikke slette runden: prøv igjen.",
+  "couldNotSetPrivacy": "Kunne ikke endre hvem som ser runden: prøv igjen.",
   "couldNotReach": "Fikk ikke kontakt med serveren: prøv igjen.",
   "chooseFirst": "Velg en konto først.",
   "timePlayed": "Tid brukt",

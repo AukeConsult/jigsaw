@@ -122,6 +122,25 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     }
   });
 
+  it("gives everybody's rounds a part at a time, the last worked on first, only those with a piece moved", async () => {
+    const store = firestoreJigsawStore(JIGSAW);
+    const plays = firestorePlayStore();
+    const one = await store.add(jigsaw);
+    const round = (userId: string, updatedAt?: number) => ({ jigsawId: "-", userId, userName: userId, status: "active" as const, startedAt: 1, matched: 0, total: 4, storeWidth: 0, overrides: {}, ...(updatedAt ? { updatedAt } : {}) });
+    await plays.create(one.id, round("first", 10), {});
+    await plays.create(one.id, round("last", 30), {});
+    await plays.create(one.id, round("middle", 20), {});
+    await plays.create(one.id, { ...round("opened"), fresh: true }, {});
+    const part = await plays.latest(2);
+    expect(part.rounds.map((r) => [r.jigsawId, r.play.userId])).toEqual([[one.id, "last"], [one.id, "middle"]]);
+    expect(part.next).toBe(20);
+    const rest = await plays.latest(2, part.next);
+    expect(rest.rounds.map((r) => r.play.userId)).toEqual(["first"]);
+    expect(rest.next).toBeUndefined();
+    await plays.removeAll(one.id);
+    await store.remove(one.id);
+  });
+
   it("writes every setting of a change of a user, and nothing it was not given", async () => {
     const users = firestoreUserStore();
     const made = await users.create({ username: "change-test", name: "Change", language: "en", createdAt: 1 });

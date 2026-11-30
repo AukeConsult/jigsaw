@@ -22,7 +22,7 @@ import { ImageAccess } from "./image-access";
 import { SecretSource, ViewKeys, firestoreSecret } from "./view-key";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
-import { PlayStore, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
+import { PlayStore, allRoundsRouter, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
 import { answerFailure, apiRouter, askerOf, bad } from "../common/http";
 import { findById, patchById } from "../common/document-store";
@@ -150,6 +150,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   });
   router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById));
   router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: ownsOrHas, random: stores.random }));
+  // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
+  router.use("/jigsaw-rounds", allRoundsRouter(plays, { jigsaws: jigsawsByIds, listed: async (c, me) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), imageKeyFor: (c, me) => keyIfSeen(c, me) }));
   // the owner of a jigsaw is a user that exists (chosen from the users); the author of the jigsaw is then that user's name, put there here, not taken from the request
   const stampOwner: express.RequestHandler = async (req, res, next) => {
     const body = (req.body ?? {}) as { ownerUid?: unknown; author?: unknown };

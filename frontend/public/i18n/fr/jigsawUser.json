@@ -15,6 +15,7 @@
   "keepPlaying": "Reprendre",
   "deleteRound": "Supprimer",
   "couldNotDelete": "Impossible de supprimer la partie : réessaie.",
+  "couldNotSetPrivacy": "Impossible de changer qui voit la partie : réessayez.",
   "couldNotReach": "Impossible de joindre le serveur : réessaie.",
   "chooseFirst": "Choisis d'abord un compte.",
   "timePlayed": "Temps de jeu",

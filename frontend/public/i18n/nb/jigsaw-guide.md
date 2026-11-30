@@ -4,6 +4,7 @@ Velg hva du vil lese om. **Hjelp**-knappen på en side åpner hjelpen for den si
 
 ## Spill
 
+- [Runder](/play/info/help/rounds)
 - [Før puslespillet](/play/info/help/round)
 - [Puslespillet](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
@@ -39,4 +40,4 @@ Velg hva du vil lese om. **Hjelp**-knappen på en side åpner hjelpen for den si
 - For å sette bilder til **Vis offentlig**, slik at alle kan spille dem, må du godkjennes som **Utgiver**: send en e-post til [karinauke2@gmail.com](mailto:karinauke2@gmail.com) og be om det.
 - Du kan også dele et privat bilde med venner: trykk **Del** under det. Alle som får lenken, kan spille det. Der du legger ut lenken, vises bildet.
 - Du kan spille og legge til bilder uten å oppgi navn. De lagres for denne nettleseren, og fjernes etter 30 dager uten bruk. Oppgi navnet ditt for å beholde dem.
-- På forsiden trykker du **midt** på et bilde for å spille det. Trykk ellers på det for å se eller endre bildet.
+- Trykk på et bilde på forsiden for å spille det. Vil du endre et eget bilde, trykker du **Rediger eller slett** på siden som åpnes, eller finner det under **Mine bilder**.

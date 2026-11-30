@@ -15,6 +15,7 @@
   "keepPlaying": "Verder",
   "deleteRound": "Verwijderen",
   "couldNotDelete": "De ronde kon niet worden verwijderd: probeer het opnieuw.",
+  "couldNotSetPrivacy": "Kon niet wijzigen wie de ronde ziet: probeer opnieuw.",
   "couldNotReach": "De server is niet bereikbaar: probeer het opnieuw.",
   "chooseFirst": "Kies eerst een account.",
   "timePlayed": "Speeltijd",

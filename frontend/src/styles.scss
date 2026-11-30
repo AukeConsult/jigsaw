@@ -65,6 +65,8 @@ $fs-stamp: 0.5;
 
   // a solved round (a light green, the green of the "Solved" badge)
   --app-solved-bg: #e3f4e8;
+  // a round of one's own that is private (a clear blue, the colour of private, solid so that it is seen on every page background)
+  --app-private-round-bg: #b6d4fe;
 
   // THE ONE basic size of the text: every size of text is in `rem` (or `em`), so all of it follows this. 100% is the browser's own size; the app lets the person choose another (below).
   --app-basic-font-size: 100%;
@@ -604,9 +606,10 @@ $tiles-pressed: '.tile-grid play-card > .card', '.tile-grid .feed-pressable', '.
 }
 
 // the picture on the page before the puzzle: whole, in its own shape, no wider than the page and no higher than most of the screen, so the buttons under it are near
+// the frame of the picture looked at before the puzzle: as wide as the picture is shown (never wider than the page or the picture itself, never higher than most of the screen), so what is stamped on it lies on it
 .round-picture {
-  max-width: 100%;
-  max-height: 65vh;
+  position: relative;
+  width: min(100%, var(--app-picture-width), 65vh * var(--app-picture-shape));
 }
 
 // how much a picture tile tells besides the picture, as the person of the app has chosen (`TileDetails`): `details` leaves out the description, `short` also the details under the name and the marks after it, `none` everything but the picture
@@ -1398,6 +1401,22 @@ app-puzzel-banner {
   justify-content: center;
   pointer-events: none;
   z-index: var(--app-z-controls);
+}
+
+// the stamp on another player's round, which can only be looked at: their name across the middle of the picture, seen through so the pieces under it are, as big on the screen at every scale of the board
+.player-stamp {
+  padding: 0.2em 0.8em;
+  font-size: calc(var(--app-fs-heading) / var(--app-scale, 1));
+  color: var(--bs-white);
+  background-color: rgba(var(--bs-dark-rgb), 0.45);
+  border: calc(2px / var(--app-scale, 1)) solid var(--bs-white);
+  transform: rotate(-8deg);
+}
+
+// a finished round that is another's: the note stands above the stamp, which has the middle
+app-puzzel-banner:has(.player-stamp) .finished-note {
+  position: absolute;
+  bottom: 62%;
 }
 
 .finished-note {
@@ -2264,6 +2283,11 @@ play-main .list-group {
   &.round-solved {
     background-color: var(--app-solved-bg);
   }
+
+  // one's own private round (after solved: it says so by its border and badge too)
+  &.round-private {
+    background-color: var(--app-private-round-bg);
+  }
 }
 
 .round-body {
@@ -2320,6 +2344,10 @@ play-main .list-group {
 .own-card {
   &.round-solved {
     --bs-card-bg: var(--app-solved-bg); // a solved round is painted a light green, as its row is
+  }
+
+  &.round-private {
+    --bs-card-bg: var(--app-private-round-bg); // and one's own private round blue
   }
 
   &.vis-hidden {

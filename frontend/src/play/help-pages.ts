@@ -8,6 +8,7 @@ export const HELP_PAGES = [
   'account/preferences',
   'prefs',
   'round',
+  'rounds',
   'jigsaw',
   'packages',
   'package',

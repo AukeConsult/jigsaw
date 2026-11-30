@@ -18,6 +18,12 @@ export class PuzzelView {
   /** the panel with the table and the sound of this round */
   readonly look = signal(false);
 
+  /** the puzzle that is open is another player's, only looked at (told by the page): the menu has no tools for playing then */
+  readonly viewOnly = signal(false);
+
+  /** the puzzle was opened from everybody's rounds (told by the page): the menu has the way back to them */
+  readonly fromRounds = signal(false);
+
   /** the puzzle that is open is finished (told by the page): the menu has no help picture and no border pieces then, and the board shows neither */
   readonly solved = this.helper.solved;
 

@@ -1,5 +1,5 @@
 <ng-container *transloco="let t">
-  <button type="button" class="btn btn-heading btn-outline-secondary text-nowrap share-trigger" aria-haspopup="menu" [attr.aria-expanded]="open()" (click)="press($event)"><i class="bi bi-share" aria-hidden="true"></i>{{ t('jigsawShell.share') || 'Share' }}</button>
+  <button type="button" class="btn text-nowrap share-trigger" [class.btn-overlay]="onPicture()" [class.btn-heading]="!onPicture()" [class.btn-outline-secondary]="!onPicture()" aria-haspopup="menu" [attr.aria-expanded]="open()" (click)="press($event)"><i class="bi bi-share" aria-hidden="true"></i>{{ t('jigsawShell.share') || 'Share' }}</button>
   @if (open()) {
     <ul class="dropdown-menu language-menu share-menu show" role="menu" [style.top.px]="listTop()" [style.bottom.px]="listBottom()" [attr.aria-label]="t('jigsawShell.share') || 'Share'">
       <li role="none">

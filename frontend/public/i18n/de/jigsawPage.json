@@ -29,5 +29,5 @@
   "snapTitle": "Einrast-Abstand",
   "snapHelp": "Wie nah ein Teil an seinem Platz sein muss, bevor es einrastet. Leicht: schon von weitem. Schwer: erst ganz nah dran.",
   "roundWho": "Wer sieht die Runde",
-  "roundWhoHelp": "Öffentlich zeigen: die Runde steht in der Liste der Runden des Bildes. Privat zeigen: nur du siehst sie."
+  "roundWhoHelp": "Öffentlich zeigen: die Runde steht in der Liste der Runden des Bildes und unter Runden. Privat zeigen: nur du siehst sie."
 }

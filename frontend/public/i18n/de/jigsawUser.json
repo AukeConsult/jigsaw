@@ -15,6 +15,7 @@
   "keepPlaying": "Fortsetzen",
   "deleteRound": "Löschen",
   "couldNotDelete": "Die Runde konnte nicht gelöscht werden: Versuch es noch einmal.",
+  "couldNotSetPrivacy": "Wer die Runde sieht, konnte nicht geändert werden: versuche es erneut.",
   "couldNotReach": "Der Server ist nicht erreichbar: Versuch es noch einmal.",
   "chooseFirst": "Wähl zuerst ein Konto aus.",
   "timePlayed": "Spielzeit",

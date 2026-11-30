@@ -15,6 +15,7 @@
   "keepPlaying": "Continuar",
   "deleteRound": "Eliminar",
   "couldNotDelete": "No se pudo eliminar la partida: inténtalo de nuevo.",
+  "couldNotSetPrivacy": "No se pudo cambiar quién ve la partida: inténtalo de nuevo.",
   "couldNotReach": "No se pudo conectar con el servidor: inténtalo de nuevo.",
   "chooseFirst": "Primero elige una cuenta.",
   "timePlayed": "Tiempo de juego",

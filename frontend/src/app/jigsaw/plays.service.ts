@@ -65,6 +65,11 @@ export class PlaysService {
     return asked;
   }
 
+  /** everybody's public rounds, the last worked on first, a part at a time: `next` of one answer is the `before` of the next (none: no more) */
+  ofAll(before?: number): Promise<{ games: UserGame[]; next?: number }> {
+    return firstValueFrom(this.http.get<{ games: UserGame[]; next?: number }>(`${environment.jigsawApi}/jigsaw-rounds${before === undefined ? '' : `?before=${before}`}`));
+  }
+
   /** whether anyone has started a game of the jigsaw (if not, the whole jigsaw can still be edited) */
   async played(jigsawId: string): Promise<boolean> {
     return (await this.summary(jigsawId)).played;

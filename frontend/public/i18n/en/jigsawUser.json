@@ -15,6 +15,7 @@
   "keepPlaying": "Continue",
   "deleteRound": "Delete",
   "couldNotDelete": "Could not delete the round: try again.",
+  "couldNotSetPrivacy": "Could not change who sees the round: try again.",
   "couldNotReach": "Could not reach the server: try again.",
   "chooseFirst": "Choose an account first.",
   "timePlayed": "Time played",

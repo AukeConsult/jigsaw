@@ -24,6 +24,7 @@ const PAGES: Record<string, readonly string[]> = {
   picture: ["play/pages/picture/picture.html"],
   prefs: ["play/pages/prefs/prefs.html"],
   round: ["play/pages/round/round.html"],
+  rounds: ["play/pages/rounds/rounds.html"],
 };
 
 describe("the way back", () => {

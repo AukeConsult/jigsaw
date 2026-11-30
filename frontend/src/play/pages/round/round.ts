@@ -1,22 +1,17 @@
-import { DatePipe, Location, NgTemplateOutlet } from '@angular/common';
+import { Location, NgTemplateOutlet } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
-import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
 import { BoughtService } from '../../../app/jigsaw/bought.service';
 import { FeedService } from '../../../app/jigsaw/feed.service';
-import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
 import { keepShareKey } from '../../../app/jigsaw/share-keys';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
-import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { PlaysService } from '../../../app/jigsaw/plays.service';
 import { RoundChoice } from '../../../app/jigsaw/round-choice/round-choice';
-import { snapLevelOfJigsaw } from '../../../app/jigsaw/snap-level';
 import { AuthService } from '../../../app/logons/auth.service';
-import { pieceGrid } from '../../../app/models/shared/jigsaw';
 import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { BoughtPackages } from '../../../app/models/shared/bought-package';
@@ -24,27 +19,27 @@ import { PackageItem } from '../../../app/models/shared/feed-item';
 import { PlayChoice } from '../../../app/models/shared/play';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { HaveAccount } from '../../components/have-account/have-account';
-import { SharePicture } from '../../components/share-picture/share-picture';
 import { goBack } from '../../go-back';
 import { apiError } from '../../../app/core/api-error';
 import { tr } from '../../../app/core/i18n';
-import { ArrivingPicture } from '../../../app/core/arriving-picture';
 import { BackLink } from '../../../app/back-link/back-link';
+import { ViewPicture } from '../../components/view-picture/view-picture';
 
 /**
  * The page of the route `/play/round/:id`, where **a card leads when it is pressed**: what comes before putting it together, with Cancel back to where the person came from. It is also **where a link to a picture leads** (the key of a
- * private one comes after `#`, is kept on the device and taken out of the address), and where a picture is shared from (`play-share-picture`). **Under it are the rounds that have been played of it** (`play-picture-rounds`, also other
+ * private one comes after `#`, is kept on the device and taken out of the address), and where a picture is shared from (Share, stamped on the picture). **Under it are the rounds that have been played of it** (`play-picture-rounds`, also other
  * players', to look at; not for a picture of a package the account has not got).
  * - A **picture** is cut in each round, so this is the start of a round: the player chooses the number of pieces and the difficulty (the component `app-round-choice`), and the round is
  *   started and opened (`/play/jigsaw/:id`). A picture that the player has a round going of goes straight to it.
  * - A **ready jigsaw** (cut already) is looked at first: its picture, what is told about it, and a button that opens the puzzle: Start the round, Continue (a round is going) or Look (it is solved: a jigsaw is not played twice).
  * **The owner of the picture, and an admin, have Edit or delete on top**: the page of the picture (`/play/mine/picture/:id?from=round`), which comes back here.
+ * **The name, the picture and the facts about it** (shown or hidden) are the component `play-view-picture`, on top in every version of the page.
  * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on (an account without a name is told that it has none, with the way to log on); **a start by somebody with no account here first asks whether they have one** (`play-have-account`), and No makes the account without a name of this browser (`JigsawUserService.ensure`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
  */
 @Component({
   selector: 'play-round',
-  imports: [TranslocoDirective, RouterLink, RoundChoice, CategoryTags, DatePipe, NgTemplateOutlet, SharePicture, PictureRounds, ArrivingPicture, HaveAccount, AdminClassify, BackLink],
-  providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawPlay'), provideTranslocoScope('jigsawPage'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
+  imports: [TranslocoDirective, RouterLink, RoundChoice, NgTemplateOutlet, PictureRounds, HaveAccount, AdminClassify, BackLink, ViewPicture],
+  providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawPlay'), provideTranslocoScope('jigsawPage')],
   host: { class: 'd-block' },
   templateUrl: './round.html',
 })
@@ -53,8 +48,6 @@ export class PlayRound implements OnInit {
   private readonly plays = inject(PlaysService);
   private readonly users = inject(JigsawUserService);
   private readonly auth = inject(AuthService);
-  private readonly images = inject(JigsawImageService);
-  private readonly texts = inject(JigsawWords);
   private readonly bought = inject(BoughtService);
   private readonly feed = inject(FeedService);
   private readonly language = inject(LanguageService).lang;
@@ -89,16 +82,7 @@ export class PlayRound implements OnInit {
   protected readonly crowd = signal<{ rounds: number; players: number } | null>(null);
   /** of a ready jigsaw: the player has not played it, has a round going, or has solved it */
   protected readonly played = signal<'new' | 'going' | 'solved'>('new');
-  protected readonly pieces = computed(() => {
-    const j = this.jigsaw();
-    if (!j) return 0;
-    const grid = pieceGrid(j.width, j.height, j.gridSize);
-    return grid.columns * grid.rows;
-  });
-  protected readonly level = computed(() => (this.jigsaw() ? snapLevelOfJigsaw(this.jigsaw()!) : ''));
   protected readonly jigsaw = signal<JigsawSpec | null>(null);
-  /** the name and the description in the reader's language */
-  protected readonly words = computed(() => (this.jigsaw() ? this.texts.of(this.jigsaw()!) : null));
   /** the package the picture is in, and its name in the language that is chosen ('' for a picture of no package, or until it is read) */
   private readonly pack = signal<PackageItem | null>(null);
   protected readonly packageName = computed(() => this.pack()?.titleFor(this.language()) ?? '');
@@ -106,8 +90,6 @@ export class PlayRound implements OnInit {
   protected readonly solved = signal<readonly number[]>([]);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
-  protected readonly noPicture = signal(false);
-  protected readonly pictureUrl = computed(() => (this.jigsaw() ? this.images.url(this.jigsaw()!) : ''));
 
   async ngOnInit(): Promise<void> {
     // a link to a private picture: its key is kept for the picture, and taken out of the address (so it is not left to be seen or copied by chance)

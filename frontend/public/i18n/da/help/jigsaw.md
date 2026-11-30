@@ -9,3 +9,5 @@ Saml billedet. Alt gemmes af sig selv.
 - **Udseende** ændrer bordet, brikkerne og lyden. Temaet ændres for hele appen; brikkerne og lyden kun for denne runde.
 - **Fuld skærm** lader puslespillet fylde hele skærmen, også næste gang du åbner et puslespil (ikke på iPhone eller i appsene til Android og Windows).
 - En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.
+- Åbnet fra **Runder** har menuen **Tilbage til runder**.
+- En anden spillers runde kan kun ses på: navnet er stemplet på billedet. Menuen har så ingen værktøjer til at spille.

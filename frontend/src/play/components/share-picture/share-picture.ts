@@ -20,15 +20,14 @@ import { SharePage } from '../../../app/models/shared/share-page';
   template: `
     <ng-container *transloco="let t">
       @if (link(); as url) {
-        <app-share-button [url]="url" [name]="sent().title" [words]="sent().text" />
-        @if (isPrivate()) {
-          <p class="tiny text-body-secondary mt-1 mb-0">{{ t('play.linkPlays') || 'Anybody who gets this link can see this picture and play it.' }}</p>
-          <p class="tiny text-body-secondary mb-0">{{ t('play.linkShows') || 'The picture is shown where you post the link, and can stay there after you make a new link.' }}</p>
-          @if (renewable()) {
-            <button type="button" class="link-inline tiny" [disabled]="busy()" (click)="renew()">{{ t('play.newLink') || 'Make a new link: the old one stops working' }}</button>
-            @if (renewed()) {
-              <p class="tiny text-success mb-0" role="status">{{ t('play.newLinkMade') || 'A new link is made. Share it again.' }}</p>
-            }
+        <!-- on a picture: in its upper right corner (of the frame round it, which the page positions) -->
+        <div [class]="onPicture() ? 'position-absolute top-0 end-0 m-2' : ''">
+          <app-share-button [url]="url" [name]="sent().title" [words]="sent().text" [onPicture]="onPicture()" />
+        </div>
+        @if (isPrivate() && renewable()) {
+          <button type="button" class="link-inline tiny" [disabled]="busy()" (click)="renew()">{{ t('play.newLink') || 'Make a new link: the old one stops working' }}</button>
+          @if (renewed()) {
+            <p class="tiny text-success mb-0" role="status">{{ t('play.newLinkMade') || 'A new link is made. Share it again.' }}</p>
           }
         }
       }
@@ -39,6 +38,8 @@ export class SharePicture {
   readonly jigsaw = input.required<JigsawSpec>();
   /** the page has the button that makes a new link */
   readonly renewable = input(false);
+  /** the Share button is stamped on the picture the page shows it in */
+  readonly onPicture = input(false);
 
   private readonly users = inject(JigsawUserService);
   private readonly keys = inject(ShareKeyService);

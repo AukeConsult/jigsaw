@@ -15,6 +15,7 @@
   "keepPlaying": "Jatka",
   "deleteRound": "Poista",
   "couldNotDelete": "Kierrosta ei voitu poistaa: yritä uudelleen.",
+  "couldNotSetPrivacy": "Kierroksen näkyvyyttä ei voitu muuttaa: yritä uudelleen.",
   "couldNotReach": "Palvelimeen ei saatu yhteyttä: yritä uudelleen.",
   "chooseFirst": "Valitse ensin tili.",
   "timePlayed": "Peliaika",

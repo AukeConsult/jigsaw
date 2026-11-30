@@ -9,3 +9,5 @@ Legg bildet sammen. Alt lagres av seg selv.
 - **Utseende** endrer bordet, brikkene og lyden. Temaet endres for hele appen; brikkene og lyden bare for denne runden.
 - **Fullskjerm** lar puslespillet fylle hele skjermen, også neste gang du åpner et puslespill (ikke på iPhone eller i Android- og Windows-appene).
 - En admin setter også **Klasse** (A, B eller C) på det som er offentlig her, og endrer **Navn og kategorier**.
+- Åpnet fra **Runder** har menyen **Tilbake til runder**.
+- En annen spillers runde kan bare ses på: navnet deres er stemplet på bildet. Menyen har da ingen verktøy for å spille.

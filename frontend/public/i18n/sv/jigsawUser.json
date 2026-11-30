@@ -15,6 +15,7 @@
   "keepPlaying": "Fortsätt",
   "deleteRound": "Ta bort",
   "couldNotDelete": "Kunde inte ta bort omgången: försök igen.",
+  "couldNotSetPrivacy": "Det gick inte att ändra vem som ser rundan: försök igen.",
   "couldNotReach": "Kunde inte nå servern: försök igen.",
   "chooseFirst": "Välj ett konto först.",
   "timePlayed": "Speltid",

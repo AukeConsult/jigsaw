@@ -9,3 +9,5 @@ Leg de afbeelding. Alles wordt vanzelf bewaard.
 - **Uiterlijk** verandert de tafel, de stukjes en het geluid. Het thema verandert voor de hele app; de stukjes en het geluid alleen voor deze ronde.
 - **Volledig scherm** laat de puzzel het hele scherm vullen, ook de volgende keer dat je een puzzel opent (niet op een iPhone of in de apps voor Android en Windows).
 - Een admin stelt hier ook de **Klasse** (A, B of C) van wat openbaar is in en wijzigt **Naam en categorieën**.
+- Geopend vanuit **Rondes** heeft het menu **Terug naar rondes**.
+- De ronde van een ander kun je alleen bekijken: de naam staat op de afbeelding gestempeld. Het menu heeft dan geen hulpmiddelen om te spelen.

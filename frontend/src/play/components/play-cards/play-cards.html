@@ -18,7 +18,7 @@
     @for (tile of tiles(); track tile.key) {
       <div [style.--app-tile-shape]="shapeOf(tile)">
         @if (isPicture(tile.item)) {
-          <play-card [jigsaw]="tile.item.summary" [packageName]="packageName(tile.item.summary)" [centrePlay]="true" />
+          <play-card [jigsaw]="tile.item.summary" [packageName]="packageName(tile.item.summary)" [wholeCard]="true" />
         } @else {
           <app-feed-tile [item]="tile.item" />
         }

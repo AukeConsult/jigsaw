@@ -1,0 +1,42 @@
+<ng-container *transloco="let t">
+  @let j = jigsaw();
+  <h1 class="page-title text-center text-break">{{ words().name }}</h1>
+  <!-- the picture, as wide as it is shown, so what is stamped on it (Share) lies on it -->
+  <div class="round-picture mx-auto" [style.--app-picture-shape]="j.width / j.height" [style.--app-picture-width.px]="j.width">
+    @if (!noPicture()) {
+      <img appArriving class="d-block w-100 h-auto rounded" [src]="pictureUrl()" alt="" [width]="j.width" [height]="j.height" (error)="noPicture.set(true)">
+    }
+    <play-share-picture [jigsaw]="j" [onPicture]="!noPicture()" />
+  </div>
+  <!-- the text under the picture, with no frame: its size, date, package and the facts about it in one flowing line, and the description under it -->
+  <div class="tiny text-body-secondary text-center mt-1 mb-3">
+    <div class="d-flex flex-wrap justify-content-center align-items-center column-gap-3 row-gap-1">
+      <span class="text-nowrap">{{ j.width }} × {{ j.height }} px</span>
+      @if (j.createdAt) {
+        <span class="text-nowrap"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ j.createdAt | date: 'mediumDate' }}</span>
+      }
+      @if (j.packageId) {
+        <a class="badge text-bg-warning text-decoration-none text-wrap" [routerLink]="['/play/package', j.packageId]"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ packageName() || t('play.feed.packageOne') || 'Package' }}</a>
+      }
+      @if (j.kind !== 'picture') {
+        <span class="text-nowrap"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: pieces() }) || pieces() + ' pieces' }}</span>
+        <span class="text-nowrap" [title]="t('play.difficulty') || 'Difficulty'"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>{{ t('play.snap.' + level()) || level() }}</span>
+        @if (j.timed !== false) {
+          <span class="text-nowrap"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ t('play.timed') || 'Timed' }}</span>
+        }
+      }
+      @if (j.motive) {
+        <span class="text-nowrap" [title]="t('jigsawList.motive') || 'Motive difficulty'"><i class="bi bi-bullseye me-1" aria-hidden="true"></i>{{ t('jigsawLevels.motive.' + j.motive) || j.motive }}</span>
+      }
+      @if (j.categories?.length) {
+        <app-category-tags [keys]="j.categories" />
+      }
+      @if (j.author) {
+        <span class="text-break"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ j.author }}</span>
+      }
+    </div>
+    @if (words().description; as description) {
+      <p class="text-break mt-1 mb-0">{{ description }}</p>
+    }
+  </div>
+</ng-container>

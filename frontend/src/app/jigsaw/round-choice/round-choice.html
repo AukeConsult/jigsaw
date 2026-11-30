@@ -38,7 +38,7 @@
           <input id="round-private" name="roundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="isPrivate()" (change)="setPrivate(true)">
           <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'View private' }}</label>
         </div>
-        <div class="form-text mt-1">{{ t('jigsawPage.roundWhoHelp') || 'View public: the round is in the picture’s list of rounds. View private: only you see it.' }}</div>
+        <div class="form-text mt-1">{{ t('jigsawPage.roundWhoHelp') || 'View public: the round is in the picture’s list of rounds and under Rounds. View private: only you see it.' }}</div>
       </fieldset>
     }
     <div class="form-check form-switch mt-3">

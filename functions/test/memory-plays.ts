@@ -29,6 +29,14 @@ export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRe
     async list(jigsawId, userId) {
       return [...of(jigsawId).values()].map((r) => r.play).filter((p) => !userId || p.userId === userId).sort((a, b) => b.startedAt - a.startedAt);
     },
+    async latest(limit, before) {
+      const moved = [...all.entries()]
+        .flatMap(([jigsawId, rounds]) => [...rounds.values()].map((r) => ({ jigsawId, play: r.play })))
+        .filter((r) => r.play.updatedAt !== undefined && (before === undefined || r.play.updatedAt < before))
+        .sort((a, b) => b.play.updatedAt! - a.play.updatedAt!);
+      const rounds = moved.slice(0, limit);
+      return { rounds, ...(rounds.length === limit ? { next: rounds[limit - 1].play.updatedAt } : {}) };
+    },
     async listOfUser(userId) {
       return [...all.entries()].flatMap(([jigsawId, rounds]) => [...rounds.values()].filter((r) => r.play.userId === userId).map((r) => ({ jigsawId, play: r.play })));
     },

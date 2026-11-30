@@ -14,6 +14,10 @@ export interface PlayMenuItem {
   readonly replace?: boolean;
   /** the entry is a switch of the page that is open (the puzzle, or the home page), not a link */
   readonly toggle?: PuzzelToggle | ListToggle | 'fullscreen';
+  /** the entry is there only when the puzzle was opened from everybody's rounds (`PuzzelView.fromRounds`) */
+  readonly fromRounds?: boolean;
+  /** the entry is not there on another player's round, which can only be looked at (`PuzzelView.viewOnly`) */
+  readonly ownRound?: boolean;
   /** the entry can carry a dot on its icon that says something about the app is on: `filter`, that the filter of the list has choices set */
   readonly mark?: 'filter';
   /** the entry shows its icon only, no words (they are still its title, and what a screen reader says) */
@@ -79,6 +83,12 @@ const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 /** The entry for all the packages there are to get. For everybody. */
 const PACKAGES: PlayMenuItem = { icon: 'bi-box-seam', route: '/play/packages', key: 'play.allPackages', english: 'Packages' };
 
+/** The entry to everybody's public rounds, on the home page only. */
+const ALL_ROUNDS: PlayMenuItem = { icon: 'bi-people', route: '/play/rounds', key: 'play.allRounds', english: 'Rounds' };
+
+/** In the menu of a puzzle opened from everybody's rounds: the way back to them. */
+const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/rounds', fromRounds: true, key: 'play.backToRounds', english: 'Back to rounds' };
+
 /** The entry to the help and the other info pages (the welcome, the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help opens the help of the page that is open** (`help-pages.ts`), or the whole guide where a page has none of its own. */
 const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help', key: 'play.infoHelp', english: 'Help', help: true };
 
@@ -109,12 +119,12 @@ const pageEnd: readonly PlayMenuItem[] = [PREFERENCES, HELP];
 /** The menu of the pages outside `/play/mine` (the list, the filter). */
 export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
 
-/** The menu of the pages of the packages (all of them, and one): the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
+/** The menu of the pages of the packages (all of them, and one) and of everybody's rounds: the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
 export const packagesMenu: PlayMenu = (user) => (!user ? [BRAND, ADD_PICTURE, HELP] : user.anonymous ? [BRAND, PACKAGES, MY_STUFF, LOGON, HELP] : [BRAND, PACKAGES, MY_STUFF, HELP]);
 
-/** The menu of the home page (the list): the page menu (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language. **Last, for everybody, the person icon** to the account page, which takes the place of the worded Logon here. */
+/** The menu of the home page (the list): the page menu with Rounds (everybody's) before the filter (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language. **Last, for everybody, the person icon** to the account page, which takes the place of the worded Logon here. */
 export const listMenu: PlayMenu = (user) => {
-  const entries = pageStart(user).filter((entry) => entry !== LOGON);
+  const entries = pageStart(user).flatMap((entry) => (entry === LOGON ? [] : entry === FILTER ? [ALL_ROUNDS, entry] : [entry]));
   const end = [HOME_PREFERENCES, HOME_INFO];
   if (!user) return [...entries, ...end, LANGUAGE, PERSON];
   const language = user.anonymous ? [LANGUAGE] : [];
@@ -142,16 +152,17 @@ export const infoMenu: PlayMenu = () => [
  */
 export const accountMenu: PlayMenu = (user, may) => (user ? [BRAND, { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Account' }, ...(may.levels ? [ADMIN] : []), PREFERENCES, HELP, MY_STUFF, LANGUAGE] : [BRAND, HELP, LANGUAGE]);
 
-/** The menu of the puzzle: the way home (the brand), for a user, next to it, the way to their own pages, five switches, each on or off (the help picture, the details of the round, the border pieces: only the corner and edge pieces in the store, the table, and Full screen where the browser can: `FullScreen`), and Help. */
+/** The menu of the puzzle: the way home (the brand), for one opened from everybody's rounds the way back to them, for a user, next to it, the way to their own pages, five switches, each on or off (the help picture, the details of the round, the border pieces: only the corner and edge pieces in the store, the table, and Full screen where the browser can: `FullScreen`), and Help. **On another player's round, which can only be looked at, the help picture, the border pieces, the table, Full screen and Help are not there** (`ownRound`). */
 export const jigsawMenu: PlayMenu = (user) => [
   BRAND,
+  BACK_TO_ROUNDS,
   ...(user ? [MY_STUFF] : []),
-  { icon: 'bi-image', toggle: 'help', key: 'play.puzzelHelp', english: 'Whole picture' },
+  { icon: 'bi-image', toggle: 'help', ownRound: true, key: 'play.puzzelHelp', english: 'Whole picture' },
   { icon: 'bi-card-list', toggle: 'details', key: 'play.puzzelDetails', english: 'Round' },
-  { icon: 'bi-bounding-box', toggle: 'edges', key: 'play.puzzelEdges', english: 'Edges only' },
-  { icon: 'bi-palette', toggle: 'look', key: 'play.puzzelTable', english: 'Look' },
-  { icon: 'bi-arrows-fullscreen', toggle: 'fullscreen', key: 'play.fullScreen', english: 'Full screen' },
-  HELP,
+  { icon: 'bi-bounding-box', toggle: 'edges', ownRound: true, key: 'play.puzzelEdges', english: 'Edges only' },
+  { icon: 'bi-palette', toggle: 'look', ownRound: true, key: 'play.puzzelTable', english: 'Look' },
+  { icon: 'bi-arrows-fullscreen', toggle: 'fullscreen', ownRound: true, key: 'play.fullScreen', english: 'Full screen' },
+  { ...HELP, ownRound: true },
 ];
 
 /** The menu of the page of a picture (where it is changed, and its rounds are): the way home and the way back to the list of the user's pictures. */

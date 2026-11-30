@@ -1,0 +1,17 @@
+<main class="container-fluid page-margin page-max" *transloco="let t">
+  <app-back-link class="mb-2" />
+  <h1 class="page-title">{{ t('play.allRounds') || 'Rounds' }}</h1>
+  @if (games().length) {
+    <app-round-list class="mb-3" [(games)]="games" [me]="users.player()" [players]="true" from="rounds" [(view)]="view" [(cardInfo)]="cardInfo" />
+  }
+  @if (failed()) {
+    <div class="alert alert-warning py-2 small" role="alert">{{ t('play.allRoundsFailed') || 'Could not read the rounds: try again.' }}</div>
+  }
+  @if (reading()) {
+    <div class="text-body-secondary" role="status">{{ t('play.allRoundsLoading') || 'Reading rounds…' }}</div>
+  } @else if (next() !== undefined || (failed() && !games().length)) {
+    <button type="button" class="btn btn-main btn-outline-primary" (click)="read()">{{ t('play.more') || 'Show more' }}</button>
+  } @else if (!games().length) {
+    <p class="text-body-secondary">{{ t('play.allRoundsNone') || 'No round to show yet.' }}</p>
+  }
+</main>

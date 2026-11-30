@@ -197,6 +197,14 @@ export class Plays {
   }
 
   /**
+   * Whether the round is among everybody's rounds (`/play/rounds`) for the person who asks (`me`, the UID): a piece has been moved in it, and its player has not made it private or it is their own. Of another's round the
+   * page asks more of the picture: it has to be one that is neither private nor hidden, and one whoever asks may see.
+   */
+  static listedForAll(play: Pick<PlaySpec, 'userId' | 'private' | 'fresh'>, me: string | undefined): boolean {
+    return !play.fresh && Plays.mayLookAt(play, me);
+  }
+
+  /**
    * Starts a round of a picture with the cut and the difficulty the person chose: the picture area is made `columns * grid` wide and `rows * grid` high (`JigsawCut.layoutOf`), the picture is cut into
    * pieces, and the round is started with them (see `start`). The round keeps its cut and difficulty, and its pieces are given back to be kept under it. `error` when the choice is not allowed.
    */

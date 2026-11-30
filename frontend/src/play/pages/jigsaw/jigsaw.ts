@@ -34,15 +34,19 @@ export class PlayJigsaw implements OnInit, OnDestroy {
 
   constructor() {
     effect(() => this.view.solved.set(this.round.status() === 'ready' && this.round.solved())); // a finished puzzle: the menu has no help picture and no border pieces
+    effect(() => this.view.viewOnly.set(this.round.status() === 'ready' && this.round.viewOnly())); // another player's: no tools for playing
   }
 
   ngOnDestroy(): void {
     this.view.solved.set(false);
+    this.view.viewOnly.set(false);
+    this.view.fromRounds.set(false);
     this.view.details.set(false);
     this.view.look.set(false);
   }
 
   async ngOnInit(): Promise<void> {
+    this.view.fromRounds.set(this.route.snapshot.queryParamMap.get('from') === 'rounds');
     const started = this.route.snapshot.queryParamMap.get('round'); // a round that was just started (it has no moved piece, so it is in no list): this one is opened
     if (started) {
       this.round.open(this.id, started);
