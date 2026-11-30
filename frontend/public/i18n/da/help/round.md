@@ -7,4 +7,6 @@ Se på billedet og gør en runde klar.
 - **Del** sender billedet til andre.
 - Nedenunder står de runder, der er spillet af billedet.
 - **Fortsæt** fortsætter din egen; **Se** viser en anden spillers runde, som du ikke kan ændre.
+- Vis runderne som liste eller som kort.
 - En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.
+- På en af dine egne runder sender **Udfordr** en invitation (udfordringer er ikke klar endnu). Den, der får linket, ser runden, medmindre den er privat. Er billedet dit eget og privat, kan de også se og lægge billedet.

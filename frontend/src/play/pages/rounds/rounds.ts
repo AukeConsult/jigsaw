@@ -3,16 +3,17 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { BackLink } from '../../../app/back-link/back-link';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { PlaysService, UserGame } from '../../../app/jigsaw/plays.service';
+import { LoadMore } from '../../../app/load-more/load-more';
 import { RoundList } from '../../../app/jigsaw/round-list/round-list';
 import { cardInfoPreference, viewShapePreference } from '../../../app/jigsaw/view-switch/view-switch';
 
 /**
  * The page of the route `/play/rounds`: **everybody's public rounds**, the last worked on first, as rows or cards (`app-round-list`, with who plays each). Another player's round is looked at; the user's own
- * is marked, gone on with, made public or private, or deleted, and is listed also when it is private. Which rounds are listed is the server's to say (`GET /jigsaw-rounds`); "Show more" asks for the ones before.
+ * is marked, gone on with, made public or private, or deleted, and is listed also when it is private. Which rounds are listed is the server's to say (`GET /jigsaw-rounds`); They are read a batch at a time, the older ones as the end of the list comes near (`app-load-more`, as on the home page).
  */
 @Component({
   selector: 'play-rounds',
-  imports: [TranslocoDirective, BackLink, RoundList],
+  imports: [TranslocoDirective, BackLink, RoundList, LoadMore],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './rounds.html',
@@ -37,7 +38,7 @@ export class PlayRounds implements OnInit {
     await this.read();
   }
 
-  /** Reads the first rounds, or the ones before those that are shown. */
+  /** Reads the first batch of rounds, or the one before those that are shown. */
   protected async read(): Promise<void> {
     this.reading.set(true);
     this.failed.set(false);

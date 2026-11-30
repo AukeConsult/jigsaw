@@ -5,6 +5,7 @@ Vælg, hvad du vil læse om. Knappen **Hjælp** på en side åbner hjælpen til 
 ## Spil
 
 - [Runder](/play/info/help/rounds)
+- [Udfordring](/play/info/help/challenge)
 - [Før puslespillet](/play/info/help/round)
 - [Puslespillet](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)

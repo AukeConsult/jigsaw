@@ -18,6 +18,8 @@ export interface ShareWords {
   readonly locale: string;
   /** the invitation under the picture of a shared picture */
   readonly invite: string;
+  /** the invitation of a challenge: sent with its link, and under the picture of its preview */
+  readonly challenge: string;
   /** what is said when no picture is shown (a link that does not open one) */
   readonly about: string;
   /** the words of the link on the page, for who is not sent on by itself */
@@ -25,15 +27,15 @@ export interface ShareWords {
 }
 
 const WORDS: Readonly<Record<string, ShareWords>> = {
-  en: { locale: 'en_GB', invite: "Put this picture together on Karin's jigsaw. No account needed.", about: 'Make a jigsaw puzzle from any picture and put it together on the screen.', open: 'Open the puzzle' },
-  nb: { locale: 'nb_NO', invite: "Pusle dette bildet i Karin's jigsaw. Du trenger ingen konto.", about: 'Lag et puslespill av et hvilket som helst bilde og pusle det på skjermen.', open: 'Åpne puslespillet' },
-  sv: { locale: 'sv_SE', invite: "Lägg pussel med den här bilden i Karin's jigsaw. Inget konto behövs.", about: 'Gör ett pussel av vilken bild som helst och lägg det på skärmen.', open: 'Öppna pusslet' },
-  da: { locale: 'da_DK', invite: "Læg puslespil med dette billede i Karin's jigsaw. Du behøver ingen konto.", about: 'Lav et puslespil af et hvilket som helst billede og læg det på skærmen.', open: 'Åbn puslespillet' },
-  fi: { locale: 'fi_FI', invite: "Kokoa tämä kuva palapeliksi Karin's jigsaw -sovelluksessa. Tiliä ei tarvita.", about: 'Tee mistä tahansa kuvasta palapeli ja kokoa se näytöllä.', open: 'Avaa palapeli' },
-  de: { locale: 'de_DE', invite: "Setze dieses Bild bei Karin's jigsaw zusammen. Ganz ohne Konto.", about: 'Mache aus jedem Bild ein Puzzle und setze es am Bildschirm zusammen.', open: 'Puzzle öffnen' },
-  fr: { locale: 'fr_FR', invite: "Reconstituez cette image sur Karin's jigsaw. Aucun compte nécessaire.", about: 'Faites un puzzle de n’importe quelle image et reconstituez-le à l’écran.', open: 'Ouvrir le puzzle' },
-  es: { locale: 'es_ES', invite: "Arma esta imagen en Karin's jigsaw. No necesitas cuenta.", about: 'Haz un puzle con cualquier imagen y ármalo en la pantalla.', open: 'Abrir el puzle' },
-  nl: { locale: 'nl_NL', invite: "Leg deze afbeelding als puzzel in Karin's jigsaw. Je hebt geen account nodig.", about: 'Maak van elke afbeelding een puzzel en leg hem op het scherm.', open: 'Puzzel openen' },
+  en: { locale: 'en_GB', invite: "Put this picture together on Karin's jigsaw. No account needed.", challenge: "I challenge you to this jigsaw on Karin's jigsaw.", about: 'Make a jigsaw puzzle from any picture and put it together on the screen.', open: 'Open the puzzle' },
+  nb: { locale: 'nb_NO', invite: "Pusle dette bildet i Karin's jigsaw. Du trenger ingen konto.", challenge: "Jeg utfordrer deg til dette puslespillet i Karin's jigsaw.", about: 'Lag et puslespill av et hvilket som helst bilde og pusle det på skjermen.', open: 'Åpne puslespillet' },
+  sv: { locale: 'sv_SE', invite: "Lägg pussel med den här bilden i Karin's jigsaw. Inget konto behövs.", challenge: "Jag utmanar dig med det här pusslet i Karin's jigsaw.", about: 'Gör ett pussel av vilken bild som helst och lägg det på skärmen.', open: 'Öppna pusslet' },
+  da: { locale: 'da_DK', invite: "Læg puslespil med dette billede i Karin's jigsaw. Du behøver ingen konto.", challenge: "Jeg udfordrer dig til dette puslespil i Karin's jigsaw.", about: 'Lav et puslespil af et hvilket som helst billede og læg det på skærmen.', open: 'Åbn puslespillet' },
+  fi: { locale: 'fi_FI', invite: "Kokoa tämä kuva palapeliksi Karin's jigsaw -sovelluksessa. Tiliä ei tarvita.", challenge: "Haastan sinut tähän palapeliin Karin's jigsaw -sovelluksessa.", about: 'Tee mistä tahansa kuvasta palapeli ja kokoa se näytöllä.', open: 'Avaa palapeli' },
+  de: { locale: 'de_DE', invite: "Setze dieses Bild bei Karin's jigsaw zusammen. Ganz ohne Konto.", challenge: "Ich fordere dich bei Karin's jigsaw zu diesem Puzzle heraus.", about: 'Mache aus jedem Bild ein Puzzle und setze es am Bildschirm zusammen.', open: 'Puzzle öffnen' },
+  fr: { locale: 'fr_FR', invite: "Reconstituez cette image sur Karin's jigsaw. Aucun compte nécessaire.", challenge: "Je te défie à ce puzzle sur Karin's jigsaw.", about: 'Faites un puzzle de n’importe quelle image et reconstituez-le à l’écran.', open: 'Ouvrir le puzzle' },
+  es: { locale: 'es_ES', invite: "Arma esta imagen en Karin's jigsaw. No necesitas cuenta.", challenge: "Te reto a este puzle en Karin's jigsaw.", about: 'Haz un puzle con cualquier imagen y ármalo en la pantalla.', open: 'Abrir el puzle' },
+  nl: { locale: 'nl_NL', invite: "Leg deze afbeelding als puzzel in Karin's jigsaw. Je hebt geen account nodig.", challenge: "Ik daag je uit voor deze puzzel in Karin's jigsaw.", about: 'Maak van elke afbeelding een puzzel en leg hem op het scherm.', open: 'Puzzel openen' },
 };
 
 export class SharePage {
@@ -55,6 +57,16 @@ export class SharePage {
   /** Where a person who presses the link goes: the page before the puzzle. The key goes after `#`, where the app takes it from. */
   static playPath(jigsawId: string, key?: string): string {
     return `/play/round/${encodeURIComponent(jigsawId)}${key ? `#k=${encodeURIComponent(key)}` : ''}`;
+  }
+
+  /** The link of an invitation to a challenge: the page of its preview, which shows the picture and sends a person on to the round (`challengePath`). On a private picture of the sender's own it carries the key of the link, as `link` does. */
+  static challengeLink(origin: string, jigsawId: string, playId: string, language: string, key?: string): string {
+    return `${origin}${SHARE_PATH}/${encodeURIComponent(jigsawId)}/challenge/${encodeURIComponent(playId)}?l=${encodeURIComponent(language)}${key ? `&k=${encodeURIComponent(key)}` : ''}`;
+  }
+
+  /** Where a person who presses it goes: the page that shows the round. The key goes after `#`, as in `playPath`. */
+  static challengePath(jigsawId: string, playId: string, key?: string): string {
+    return `/play/challenge/${encodeURIComponent(jigsawId)}/${encodeURIComponent(playId)}${key ? `#k=${encodeURIComponent(key)}` : ''}`;
   }
 
   /** The title and the text of the preview of a picture: its name, and the invitation with the start of its description. */

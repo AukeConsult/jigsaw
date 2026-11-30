@@ -18,6 +18,7 @@ import { PlayList } from './pages/list/list';
 import { PlayMyPictures } from './pages/my-pictures/my-pictures';
 import { PlayMyRounds } from './pages/my-rounds/my-rounds';
 import { PlayRounds } from './pages/rounds/rounds';
+import { PlayChallenge } from './pages/challenge/challenge';
 import { PlayInfo } from './pages/info/info';
 import { PlayInfoFrame } from './pages/info/info-frame';
 import { PlayPrefs } from './pages/prefs/prefs';
@@ -67,6 +68,7 @@ export const PLAY_ROUTES: Routes = [
         ],
       },
       { path: 'rounds', component: PlayRounds, title: 'Rounds', data: { menu: packagesMenu, help: helpPage('rounds') } }, // everybody's public rounds
+      { path: 'challenge/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: roundMenu, help: helpPage('challenge') } }, // where an invitation to a challenge leads: it shows the round
       { path: 'packages', component: PlayPackages, title: 'All packages', data: { menu: packagesMenu, help: helpPage('packages') } }, // every package there is to get, as tiles
       { path: 'package/:id', component: PlayPackage, title: 'Package', data: { menu: packagesMenu, help: helpPage('package') } }, // where a package tile of the home page leads: the package and its pictures
       { path: 'prefs', component: PlayPrefs, title: 'Picture preferences', data: { menu: pageMenu, help: helpPage('prefs') } },

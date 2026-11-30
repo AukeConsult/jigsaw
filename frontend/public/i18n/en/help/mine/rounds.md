@@ -6,3 +6,4 @@ Every jigsaw you have played or are playing.
 - **Delete** removes a round.
 - Show them as a list or as cards.
 - Press your name in the menu to see your account or to choose another.
+- On a round of your own, **Challenge** sends an invitation (challenges are not ready yet). Whoever gets the link sees the round, unless it is private. With a private picture of your own they can also see and play the picture.

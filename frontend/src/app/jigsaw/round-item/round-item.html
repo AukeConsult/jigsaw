@@ -1,0 +1,145 @@
+<ng-container *transloco="let t">
+  @let g = game();
+  @if (shape() === 'list') {
+    <div class="round-body">
+      @if (picture()) {
+        <div class="ratio ratio-4x3 bg-body-secondary rounded overflow-hidden round-thumb">
+          <ng-container *ngTemplateOutlet="thumb" />
+        </div>
+      }
+      <div class="round-info">
+        <!-- pressing anywhere on the row (but its buttons and choices) opens the round: the link covers the row -->
+        @if (name()) {
+          <a class="text-name text-decoration-none stretched-link" [routerLink]="link()" [queryParams]="query()">{{ name() }}</a>
+        } @else {
+          <a class="stretched-link" tabindex="-1" aria-hidden="true" [routerLink]="link()" [queryParams]="query()"></a>
+        }
+        <ng-container *ngTemplateOutlet="about" />
+      </div>
+      @if (mine()) {
+        <div class="round-visibility tiny who-choice d-flex flex-wrap column-gap-3 position-relative z-2" role="radiogroup" [attr.aria-label]="t('jigsawPage.roundWho') || 'Who sees the round'">
+          <ng-container *ngTemplateOutlet="who" />
+        </div>
+      }
+      <div class="round-actions" [class.confirming]="confirming()">
+        <ng-container *ngTemplateOutlet="confirming() ? confirm : actions" />
+      </div>
+    </div>
+    @if (error()) {
+      <div class="small text-danger" role="alert">{{ error() }}</div>
+    }
+  } @else {
+    <div class="card own-card" [class.h-100]="cardInfo() === 'info'" [class.round-solved]="g.status === 'solved'" [class.round-going]="g.status !== 'solved'" [class.round-private]="mine() && g.private">
+      <div [class.flex-grow-1]="cardInfo() === 'info'">
+        <div class="ratio ratio-4x3 bg-body-secondary overflow-hidden" [class.card-img-top]="cardInfo() === 'info'" [class.rounded]="cardInfo() === 'picture'">
+          <ng-container *ngTemplateOutlet="thumb" />
+        </div>
+        @if (cardInfo() === 'info') {
+          <div class="p-2 text-break">
+            @if (name()) {
+              <a class="d-block card-name text-name text-decoration-none stretched-link" [routerLink]="link()" [queryParams]="query()">{{ name() }}</a>
+            } @else {
+              <a class="stretched-link" tabindex="-1" aria-hidden="true" [routerLink]="link()" [queryParams]="query()"></a>
+            }
+            <ng-container *ngTemplateOutlet="about" />
+          </div>
+        } @else {
+          <a class="stretched-link" [routerLink]="link()" [queryParams]="query()" [title]="name()" [attr.aria-label]="name()"></a>
+          <!-- only the picture: going or solved is said on it, a private round of one's own is marked, and Delete lies on it -->
+          <div class="position-absolute bottom-0 start-0 m-1 pe-none">
+            <ng-container *ngTemplateOutlet="state" />
+          </div>
+          @if (mine()) {
+            @if (g.private) {
+              <span class="picture-mark badge position-absolute bottom-0 end-0 m-1 pe-none" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock" aria-hidden="true"></i></span>
+            }
+            <app-challenge-button class="position-absolute top-0 start-0 m-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
+            <button type="button" class="btn btn-overlay position-absolute top-0 end-0 m-1 z-2" [title]="t('jigsawPage.delete') || 'Delete'" [attr.aria-label]="t('jigsawPage.delete') || 'Delete'" (click)="confirming.set(true)"><i class="bi bi-trash" aria-hidden="true"></i></button>
+          }
+        }
+      </div>
+      @if (cardInfo() === 'info' && mine()) {
+        <div class="d-flex flex-column tiny who-choice px-2 pb-1" role="radiogroup" [attr.aria-label]="t('jigsawPage.roundWho') || 'Who sees the round'">
+          <ng-container *ngTemplateOutlet="who" />
+        </div>
+      }
+      @if (confirming()) {
+        <div class="d-flex flex-wrap column-gap-3 p-2 position-relative z-2">
+          <ng-container *ngTemplateOutlet="confirm" />
+        </div>
+      } @else if (cardInfo() === 'info') {
+        <div class="d-flex flex-wrap column-gap-3 px-2 pb-1 position-relative z-2">
+          <ng-container *ngTemplateOutlet="actions" />
+        </div>
+      }
+      @if (error()) {
+        <div class="small text-danger px-2 pb-1" role="alert">{{ error() }}</div>
+      }
+    </div>
+  }
+
+  <!-- what a row and a card have in common -->
+  <ng-template #thumb>
+    @if (!noPicture()) {
+      <img appArriving class="object-fit-cover" [src]="picture()" loading="lazy" decoding="async" alt="" (error)="noPicture.set(true)">
+    }
+  </ng-template>
+  <ng-template #state>
+    @if (g.status === 'solved') {
+      <span class="badge text-bg-success"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawPage.solved') || 'Solved' }}</span>
+    } @else {
+      <span class="badge text-bg-primary">{{ t('jigsawUser.playing') || 'Playing' }}</span>
+    }
+  </ng-template>
+  <!-- who plays it, going or solved and how many pieces are in place; the time played and when it was started -->
+  <ng-template #about>
+    <div class="d-flex align-items-center gap-1 flex-wrap">
+      @if (player()) {
+        @if (mine()) {
+          <span class="badge text-bg-dark"><i class="bi bi-person-fill me-1" aria-hidden="true"></i>{{ t('jigsawPage.yours') || 'Yours' }}</span>
+        } @else {
+          <span class="small text-author"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ g.userName || t('jigsawPage.someone') || 'Someone' }}</span>
+        }
+      }
+      @if (g.protected) {
+        <!-- started by a login of the account that plays it -->
+        <i class="bi bi-lock text-primary" role="img" [title]="t('jigsawPage.roundProtected') || 'Locked: started with a sign-in of this account'" [attr.aria-label]="t('jigsawPage.roundProtected') || 'Locked: started with a sign-in of this account'"></i>
+      }
+      <ng-container *ngTemplateOutlet="state" />
+      <span class="small">{{ t('jigsawPage.inPlace',{ matched: g.matched, total: g.total }) || g.matched + ' of ' + g.total + ' in place' }}</span>
+    </div>
+    <div class="tiny text-body-secondary d-flex flex-wrap column-gap-2 mt-1">
+      @if (g.elapsedMs && timed()) {
+        <span class="text-nowrap" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(g.elapsedMs) }}</span>
+      }
+      <!-- in a narrow card the line breaks between the date and the time of day, so neither sticks out -->
+      <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i><span class="text-nowrap">{{ g.startedAt | date: 'MMM d, y,' }}</span> <span class="text-nowrap">{{ g.startedAt | date: 'HH:mm' }}</span></span>
+    </div>
+  </ng-template>
+  <!-- go on with a round of the user's own and delete it; another's round, and a solved one, is looked at -->
+  <ng-template #actions>
+    @let goesOn = mine() && g.status !== 'solved';
+    <a class="link-action text-nowrap" [routerLink]="link()" [queryParams]="query()" [title]="goesOn ? (t('jigsawPage.continue') || 'Continue') : (t('jigsawPage.look') || 'Look')">
+      <i class="bi" [class.bi-play-fill]="goesOn" [class.bi-eye]="!goesOn" aria-hidden="true"></i><span class="round-action-text">@if (goesOn) { {{ t('jigsawPage.continue') || 'Continue' }} } @else { {{ t('jigsawPage.look') || 'Look' }} }</span>
+    </a>
+    @if (mine()) {
+      <app-challenge-button [jigsawId]="jigsawId()" [playId]="g.id" [asLink]="true" />
+      <button type="button" class="link-action danger text-nowrap" [title]="t('jigsawPage.delete') || 'Delete'" (click)="confirming.set(true)"><i class="bi bi-trash" aria-hidden="true"></i><span class="round-action-text">{{ t('jigsawPage.delete') || 'Delete' }}</span></button>
+    }
+  </ng-template>
+  <ng-template #confirm>
+    <button type="button" class="link-action danger" (click)="remove()">{{ t('jigsawPage.yesDelete') || 'Yes, delete' }}</button>
+    <button type="button" class="link-action" (click)="confirming.set(false)">{{ t('jigsawPage.cancel') || 'Cancel' }}</button>
+  </ng-template>
+  <!-- who sees a round of one's own, saved at once; over the link that covers the row or card -->
+  <ng-template #who>
+    <div class="form-check mb-0 position-relative z-2">
+      <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-public'" [name]="'who-' + g.id" [checked]="!g.private" [disabled]="saving()" (change)="setPrivate(false)">
+      <label class="form-check-label" [for]="'who-' + g.id + '-public'"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'View public' }}</label>
+    </div>
+    <div class="form-check mb-0 position-relative z-2">
+      <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-private'" [name]="'who-' + g.id" [checked]="!!g.private" [disabled]="saving()" (change)="setPrivate(true)">
+      <label class="form-check-label" [for]="'who-' + g.id + '-private'"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'View private' }}</label>
+    </div>
+  </ng-template>
+</ng-container>

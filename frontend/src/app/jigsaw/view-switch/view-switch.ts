@@ -1,4 +1,4 @@
-import { Component, model } from '@angular/core';
+import { Component, input, model } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { preferenceSignal } from '../../core/preferences';
 
@@ -24,7 +24,7 @@ export const cardInfoPreference = (key: string) => preferenceSignal<CardInfo>(ke
   providers: [provideTranslocoScope('jigsawUser')],
   host: { class: 'd-flex gap-4' },
   template: `<ng-container *transloco="let t">
-    @if (view() === 'cards') {
+    @if (view() === 'cards' && cardChoice()) {
       <div class="segmented" role="group" [attr.aria-label]="t('jigsawUser.cardShows') || 'What a card shows'">
         <input id="card-shows-picture" type="radio" class="btn-check" name="card-shows" autocomplete="off" [checked]="cardInfo() === 'picture'" [attr.aria-label]="t('jigsawUser.onlyPicture') || 'Only the picture'" (change)="cardInfo.set('picture')">
         <label class="btn" for="card-shows-picture" [title]="t('jigsawUser.onlyPicture') || 'Only the picture'"><i class="bi bi-image icon-md" aria-hidden="true"></i></label>
@@ -43,4 +43,6 @@ export const cardInfoPreference = (key: string) => preferenceSignal<CardInfo>(ke
 export class ViewSwitch {
   readonly view = model.required<ViewShape>();
   readonly cardInfo = model.required<CardInfo>();
+  /** the person chooses what a card shows (not where every card would show the same picture: the cards then have their info) */
+  readonly cardChoice = input(true);
 }

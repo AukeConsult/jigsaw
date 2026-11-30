@@ -6,3 +6,4 @@ Alle Puzzles, die du gespielt hast oder gerade spielst.
 - **Löschen** entfernt eine Runde.
 - Zeige sie als Liste oder als Karten.
 - Tippe im Menü auf deinen Namen, um dein Konto zu sehen oder ein anderes zu wählen.
+- Bei einer eigenen Runde verschickt **Herausfordern** eine Einladung (Herausforderungen sind noch nicht fertig). Wer den Link bekommt, sieht die Runde, außer sie ist privat. Bei einem eigenen privaten Bild kann die Person auch das Bild sehen und puzzeln.

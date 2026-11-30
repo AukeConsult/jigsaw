@@ -6,4 +6,6 @@ Modifie une de tes images et vois ses parties.
 - **Commencer à jouer** ouvre la page avant le puzzle.
 - Une fois des parties jouées, image, taille et découpe ne changent qu’après suppression des parties.
 - **Supprimer** supprime l’image et toutes ses parties.
+- Affichez les parties en liste ou en cartes.
 - Un admin définit aussi ici la **Classe** (A, B ou C) d’une image publique.
+- Sur une de vos parties, **Défier** envoie une invitation (les défis ne sont pas encore prêts). La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image.

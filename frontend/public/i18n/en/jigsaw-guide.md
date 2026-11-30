@@ -5,6 +5,7 @@ Choose what you want to read about. The **Help** button on a page opens the help
 ## Play
 
 - [Rounds](/play/info/help/rounds)
+- [Challenge](/play/info/help/challenge)
 - [Before the puzzle](/play/info/help/round)
 - [The puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)

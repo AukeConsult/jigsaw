@@ -7,4 +7,6 @@ Regarde l’image et prépare une partie.
 - **Partager** envoie l’image à d’autres.
 - En dessous figurent les parties jouées avec cette image.
 - **Reprendre** poursuit la tienne ; **Regarder** montre la partie d’un autre joueur, que tu ne peux pas modifier.
+- Affichez les parties en liste ou en cartes.
 - Un admin définit aussi ici la **Classe** (A, B ou C) de ce qui est public et modifie **Nom et catégories**.
+- Sur une de vos parties, **Défier** envoie une invitation (les défis ne sont pas encore prêts). La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image.

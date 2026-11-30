@@ -4,6 +4,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { AuthService } from '../../logons/auth.service';
 import { JigsawSpec } from '../../models/shared/jigsaw-settings';
 import { Plays } from '../../models/shared/play';
+import { ChallengeButton } from '../challenge-button/challenge-button';
 import { clockOf } from '../duration';
 import { JigsawCard } from '../jigsaw-card/jigsaw-card';
 import { JigsawService } from '../jigsaw.service';
@@ -13,7 +14,7 @@ import { PlaysService, UserGame } from '../plays.service';
 /** A band stuck to the top of the app's list with the user's rounds that are not solved: the picture of each (press it to go straight on with the round, in the puzzle of the app), and under it, in tiny text, when it was started and the time played. Scrolls sideways; shows nothing when there are no rounds. */
 @Component({
   selector: 'app-my-rounds',
-  imports: [DatePipe, TranslocoDirective, JigsawCard],
+  imports: [DatePipe, TranslocoDirective, JigsawCard, ChallengeButton],
   providers: [provideTranslocoScope('jigsawHome')],
   templateUrl: './my-rounds.html',
   host: { '(window:resize)': 'update()' },

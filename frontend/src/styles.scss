@@ -2131,6 +2131,12 @@ play-main .list-group {
   }
 }
 
+// the list of a share button is a popover (the top layer): without the browser's own placing of one in the middle
+.share-menu[popover] {
+  inset: auto 0.5rem auto auto;
+  margin: 0;
+}
+
 // the list of languages: fixed to the window at the right, so it always shows inside the view (on a very narrow window it takes the width there is)
 .language-menu {
   position: fixed;
@@ -2424,6 +2430,10 @@ play-main .list-group {
 
   .round-body:has(.round-actions:not(.confirming)) .round-info {
     padding-right: 3.5rem; // room for the icons
+  }
+
+  .round-body:has(.round-actions:not(.confirming) app-challenge-button) .round-info {
+    padding-right: 5.5rem; // one icon more, on a round of one's own
   }
 
   // a row of the user's own jigsaws has three icons and the choice of who sees it: the icons are not in the corner (they would cover the name) but at the right end of the line of the radio buttons, or under it

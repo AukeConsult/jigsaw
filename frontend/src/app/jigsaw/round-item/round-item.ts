@@ -1,0 +1,106 @@
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { Component, inject, input, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { ArrivingPicture } from '../../core/arriving-picture';
+import { tr } from '../../core/i18n';
+import { PlaySpec } from '../../models/shared/play';
+import { ChallengeButton } from '../challenge-button/challenge-button';
+import { clockOf } from '../duration';
+import { PlaysService } from '../plays.service';
+import { CardInfo, ViewShape } from '../view-switch/view-switch';
+
+/**
+ * **One round of a jigsaw, as a row or a card of a list**: the one way a round is shown, with the same rules wherever it is (under a picture, in My rounds, in everybody's rounds). It says who plays it (**Yours**, or their
+ * name; left out where all are the user's own), going or solved, how many pieces are in place, the time played and when it was started. A round of the user's own (`mine`) has Continue (or Look, for a solved one), Challenge, Delete
+ * (asked first) and who sees it, View public or View private (both saved here, at once), and a private one has a blue background; another's is only looked at. A press on the row or card opens that very round.
+ * In a list of rounds of many jigsaws it also has the picture and the name of its jigsaw. A card can show only the picture (`cardInfo`).
+ */
+@Component({
+  selector: 'app-round-item',
+  imports: [DatePipe, NgTemplateOutlet, RouterLink, TranslocoDirective, ArrivingPicture, ChallengeButton],
+  providers: [provideTranslocoScope('jigsawPage', 'jigsawUser')],
+  templateUrl: './round-item.html',
+  host: {
+    '[class.list-group-item]': "shape() === 'list'",
+    '[class.round-row]': "shape() === 'list'",
+    '[class.col]': "shape() === 'cards'",
+    '[class.round-solved]': "shape() === 'list' && game().status === 'solved'",
+    '[class.round-going]': "shape() === 'list' && game().status !== 'solved'",
+    '[class.round-private]': "shape() === 'list' && mine() && game().private",
+  },
+})
+export class RoundItem {
+  private readonly plays = inject(PlaysService);
+
+  readonly game = input.required<PlaySpec>();
+  readonly jigsawId = input.required<string>();
+  /** the round is the user's own (the others can be looked at, not changed) */
+  readonly mine = input(false);
+  /** who plays it is said (a list that can have the rounds of more than one player) */
+  readonly player = input(true);
+  /** the jigsaw has a clock: the time played is shown */
+  readonly timed = input(true);
+  /** the address of the picture of the jigsaw, and its name: for a list of rounds of many jigsaws */
+  readonly picture = input<string>();
+  readonly name = input<string>();
+  /** a row of a list, or a card of a grid; and for a card only the picture or also what is told about the round */
+  readonly shape = input<ViewShape>('list');
+  readonly cardInfo = input<CardInfo>('info');
+  /** the puzzle is told it was opened from everybody's rounds, so its menu has the way back to them */
+  readonly from = input<'rounds'>();
+
+  /** who sees the round was changed: the round as it is saved now */
+  readonly changed = output<PlaySpec>();
+  /** the round was deleted */
+  readonly removed = output<void>();
+
+  /** a time played, as a clock (`12:34`) */
+  protected readonly clock = clockOf;
+  /** the picture could not be read: its box is left empty */
+  protected readonly noPicture = signal(false);
+  /** Delete was pressed and waits for "Yes" */
+  protected readonly confirming = signal(false);
+  /** the choice of who sees it is being saved */
+  protected readonly saving = signal(false);
+  /** something was not saved or deleted */
+  protected readonly error = signal('');
+
+  /** where the round opens: the puzzle of the jigsaw */
+  protected link(): string[] {
+    return ['/play/jigsaw', this.jigsawId()];
+  }
+
+  /** the puzzle is told which round to open, and where it is opened from */
+  protected query(): { round: string; from?: 'rounds' } {
+    const from = this.from();
+    return { round: this.game().id, ...(from ? { from } : {}) };
+  }
+
+  /** The round of the user's own is deleted for good (the jigsaw and the other rounds stay). */
+  protected async remove(): Promise<void> {
+    this.confirming.set(false);
+    this.error.set('');
+    try {
+      await this.plays.remove(this.jigsawId(), this.game().id);
+      this.removed.emit();
+    } catch {
+      this.error.set(tr('jigsawUser.couldNotDelete', 'Could not delete the round: try again.'));
+    }
+  }
+
+  /** Who sees the round of the user's own: everybody (public) or only they (private); what is not saved goes back. */
+  protected async setPrivate(isPrivate: boolean): Promise<void> {
+    const round = this.game();
+    this.saving.set(true);
+    this.error.set('');
+    try {
+      this.changed.emit(await this.plays.setPrivate(this.jigsawId(), round.id, isPrivate));
+    } catch {
+      this.changed.emit({ ...round }); // the choice goes back to what is saved
+      this.error.set(tr('jigsawUser.couldNotSetPrivacy', 'Could not change who sees the round: try again.'));
+    } finally {
+      this.saving.set(false);
+    }
+  }
+}

@@ -1,7 +1,9 @@
 <ng-container *transloco="let t">
-  <button type="button" class="btn text-nowrap share-trigger" [class.btn-overlay]="onPicture()" [class.btn-heading]="!onPicture()" [class.btn-outline-secondary]="!onPicture()" aria-haspopup="menu" [attr.aria-expanded]="open()" (click)="press($event)"><i class="bi bi-share" aria-hidden="true"></i>{{ t('jigsawShell.share') || 'Share' }}</button>
+  @let words = label() || (t('jigsawShell.share') || 'Share');
+  <button type="button" class="text-nowrap share-trigger" [class.btn]="!asLink()" [class.link-action]="asLink()" [class.btn-overlay]="onPicture()" [class.btn-heading]="!onPicture() && !asLink()" [class.btn-outline-secondary]="!onPicture() && !asLink()"
+          [title]="words" [attr.aria-label]="iconOnly() ? words : null" aria-haspopup="menu" [attr.aria-expanded]="open()" (click)="press($event)"><i class="bi" [class]="icon()" aria-hidden="true"></i>@if (!iconOnly()) {<span [class.round-action-text]="asLink()">{{ words }}</span>}</button>
   @if (open()) {
-    <ul class="dropdown-menu language-menu share-menu show" role="menu" [style.top.px]="listTop()" [style.bottom.px]="listBottom()" [attr.aria-label]="t('jigsawShell.share') || 'Share'">
+    <ul #list popover="manual" class="dropdown-menu language-menu share-menu show" role="menu" [style.top.px]="listTop()" [style.bottom.px]="listBottom()" [attr.aria-label]="t('jigsawShell.share') || 'Share'">
       <li role="none">
         <button type="button" class="dropdown-item d-flex align-items-center gap-2" role="menuitem" (click)="copy()">
           <i class="bi" [class.bi-link-45deg]="!copied()" [class.bi-check-lg]="copied()" aria-hidden="true"></i>{{ copied() ? (t('jigsawShell.copied') || 'Link copied') : (t('jigsawShell.copyLink') || 'Copy link') }}

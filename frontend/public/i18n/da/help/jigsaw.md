@@ -11,3 +11,4 @@ Saml billedet. Alt gemmes af sig selv.
 - En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.
 - Åbnet fra **Runder** har menuen **Tilbage til runder**.
 - En anden spillers runde kan kun ses på: navnet er stemplet på billedet. Menuen har så ingen værktøjer til at spille.
+- På en af dine egne runder sender **Udfordr** en invitation (udfordringer er ikke klar endnu). Den, der får linket, ser runden, medmindre den er privat. Er billedet dit eget og privat, kan de også se og lægge billedet.

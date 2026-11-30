@@ -7,4 +7,6 @@ Se på bildet og gjør en runde klar.
 - **Del** sender bildet til andre.
 - Under ligger rundene som er spilt av bildet.
 - **Fortsett** fortsetter på din egen; **Se** viser runden til en annen spiller, som du ikke kan endre.
+- Vis rundene som liste eller som kort.
 - En admin setter også **Klasse** (A, B eller C) på det som er offentlig her, og endrer **Navn og kategorier**.
+- På en runde av dine egne sender **Utfordre** en invitasjon (utfordringer er ikke klare ennå). Den som får lenken, ser runden, med mindre den er privat. Er bildet ditt eget og privat, kan de også se og pusle bildet.

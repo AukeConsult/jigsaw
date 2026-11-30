@@ -2,6 +2,7 @@ import { Component, inject, output, signal } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { PlaySpec } from '../../models/shared/play';
 import { PuzzelRound } from './puzzel-round';
+import { ChallengeButton } from '../challenge-button/challenge-button';
 import { JigsawUserService } from '../jigsaw-user.service';
 
 /**
@@ -11,7 +12,7 @@ import { JigsawUserService } from '../jigsaw-user.service';
  */
 @Component({
   selector: 'app-puzzel-details',
-  imports: [TranslocoDirective],
+  imports: [TranslocoDirective, ChallengeButton],
   providers: [provideTranslocoScope('jigsawPlay'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawPage'), provideTranslocoScope('jigsawNew'), provideTranslocoScope('jigsawShell')],
   templateUrl: './puzzel-details.html',
 })

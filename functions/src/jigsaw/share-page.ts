@@ -10,6 +10,8 @@ import { apiRouter, bad } from "../common/http";
 // The page behind a link that is posted on social media, `/s/<picture>?l=<language>[&k=<key>]` (see `models/shared/share-page.ts`): what a social site reads to show a preview, and a person is sent on from it to the
 // page before the puzzle. **It shows a picture only when the link may open it**: a public one, or a private one whose key the link carries. Everything else (private with no good key, hidden, of a package, not
 // there) is answered with the same plain page of the app, so it tells nothing. The page is on the app's own address and shows what people wrote, so all of it is escaped and only its one script may run.
+// An invitation to a challenge, `/s/<picture>/challenge/<round>?l=<language>[&k=<key>]`, has the same page: it shows the picture by the same rule (public, or private with its key) and nothing of the round or its player,
+// and sends a person on to the page that shows the round, with the key.
 
 /** The one script of the page: it takes the person on. A site that makes a preview runs no script and stays to read the page. */
 const GO = "location.replace(document.getElementById('go').href)";
@@ -32,7 +34,7 @@ export interface SharePageDeps {
   now?: () => number;
 }
 
-/** The routes under `/s`: `/:id` the page, `/:id/image.jpg` the picture of its preview. */
+/** The routes under `/s`: `/:id` the page of a picture, `/:id/challenge/:playId` of an invitation to a challenge, `/:id/image.jpg` the picture of their preview. */
 export function sharePageRouter(deps: SharePageDeps): express.Router {
   const router = apiRouter();
   const card = deps.card ?? shareCard;
@@ -59,17 +61,23 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
     res.end(made);
   });
 
-  router.get("/:id", async (req, res) => {
-    const id = req.params.id;
-    const jigsaw = await shown(id, req.query.k);
+  /** What a page of a link says. `jigsaw`: the picture it may show (nothing: the plain page of the app). */
+  interface Preview {
+    jigsaw: JigsawSpec | null;
+    language: string;
+    title: string;
+    text: string;
+    /** the page itself: a site that goes to this address reads the same preview again */
+    address: string;
+    /** where a person is sent on to */
+    go: string;
+    /** the key of a private picture (only a key that opens it) */
+    key?: string;
+  }
+  const send = (res: express.Response, { jigsaw, language, title, text, address, go, key }: Preview): void => {
     const secret = !!jigsaw && JigsawVisibilities.restricted(jigsaw.visibility);
-    const key = secret ? String(req.query.k) : undefined; // only a key that opens the picture goes on
-    const language = SharePage.language(req.query.l, jigsaw);
     const words = SharePage.words(language);
-    const { title, text } = jigsaw ? SharePage.of(jigsaw, language) : { title: "Karin's jigsaw", text: words.about };
-    const address = isPictureId(id) ? SharePage.link(deps.site, id, language, key) : deps.site;
-    const image = jigsaw ? `${deps.site}${SHARE_PATH}/${id}/image.jpg${key ? `?k=${encodeURIComponent(key)}` : ""}` : `${deps.site}${APP_CARD}`;
-    const go = isPictureId(id) ? SharePage.playPath(id, key) : "/play/list";
+    const image = jigsaw ? `${deps.site}${SHARE_PATH}/${jigsaw.id}/image.jpg${key ? `?k=${encodeURIComponent(key)}` : ""}` : `${deps.site}${APP_CARD}`;
     const meta = (name: "property" | "name", of: string, value: string | number) => `<meta ${name}="${of}" content="${escapeHtml(String(value))}">`;
     res.set({
       "Content-Type": "text/html; charset=utf-8",
@@ -92,7 +100,7 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
         meta("property", "og:site_name", "Karin's jigsaw"),
         meta("property", "og:title", title),
         meta("property", "og:description", text),
-        meta("property", "og:url", address), // the page itself: a site that goes to this address reads the same preview again
+        meta("property", "og:url", address),
         meta("property", "og:locale", words.locale),
         meta("property", "og:image", image),
         meta("property", "og:image:type", jigsaw ? "image/jpeg" : "image/png"),
@@ -109,6 +117,30 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
         "",
       ].join("\n"),
     );
+  };
+
+  /** only a key that opens a private picture goes on */
+  const keyOn = (jigsaw: JigsawSpec | null, key: unknown): string | undefined => (jigsaw && JigsawVisibilities.restricted(jigsaw.visibility) ? String(key) : undefined);
+
+  router.get("/:id", async (req, res) => {
+    const id = req.params.id;
+    const jigsaw = await shown(id, req.query.k);
+    const key = keyOn(jigsaw, req.query.k);
+    const language = SharePage.language(req.query.l, jigsaw);
+    const { title, text } = jigsaw ? SharePage.of(jigsaw, language) : { title: "Karin's jigsaw", text: SharePage.words(language).about };
+    const address = isPictureId(id) ? SharePage.link(deps.site, id, language, key) : deps.site;
+    send(res, { jigsaw, language, title, text, address, go: isPictureId(id) ? SharePage.playPath(id, key) : "/play/list", key });
+  });
+
+  router.get("/:id/challenge/:playId", async (req, res) => {
+    const { id, playId } = req.params;
+    const known = isPictureId(id) && /^[A-Za-z0-9_-]{1,40}$/.test(playId);
+    const jigsaw = known ? await shown(id, req.query.k) : null;
+    const key = keyOn(jigsaw, req.query.k);
+    const language = SharePage.language(req.query.l, jigsaw);
+    const title = jigsaw ? SharePage.of(jigsaw, language).title : "Karin's jigsaw";
+    const address = known ? SharePage.challengeLink(deps.site, id, playId, language, key) : deps.site;
+    send(res, { jigsaw, language, title, text: SharePage.words(language).challenge, address, go: known ? SharePage.challengePath(id, playId, key) : "/play/list", key });
   });
 
   return router;

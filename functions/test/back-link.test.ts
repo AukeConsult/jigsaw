@@ -12,6 +12,7 @@ const PAGES: Record<string, readonly string[]> = {
   account: ["play/pages/account/account.html"],
   "account-prefs": ["play/pages/account-prefs/account-prefs.ts"],
   "add-picture": ["play/pages/add-picture/add-picture.ts"],
+  challenge: ["play/pages/challenge/challenge.html"],
   feed: ["play/pages/feed/feed-list.html", "play/pages/feed/feed-edit.html"],
   info: ["play/pages/info/info.ts"],
   many: ["app/jigsaw/jigsaw-batch/jigsaw-batch.html"],

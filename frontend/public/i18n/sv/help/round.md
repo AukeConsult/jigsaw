@@ -7,4 +7,6 @@ Titta på bilden och gör en runda klar.
 - **Dela** skickar bilden till andra.
 - Under finns rundorna som spelats av bilden.
 - **Fortsätt** fortsätter på din egen; **Titta** visar en annan spelares omgång, som du inte kan ändra.
+- Visa omgångarna som lista eller som kort.
 - En admin anger också **Klass** (A, B eller C) för det som är offentligt här och ändrar **Namn och kategorier**.
+- På en egen omgång skickar **Utmana** en inbjudan (utmaningar är inte klara än). Den som får länken ser rundan, om den inte är privat. Är bilden din egen och privat kan de också se och lägga bilden.

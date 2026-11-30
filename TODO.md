@@ -98,6 +98,10 @@ To do:
 
 Playing a round will later give a **score**. Now a round has only the pieces matched and, for a timed jigsaw, the time played (`play.ts`: `Plays`, `PlaySpec`). What is left: decide how a score is worked out (the number of pieces, the snap level, the time), keep it with the round, and show it in the lists of rounds. The help says "Scores will come later" in the section about playing (`frontend/public/i18n/<language>/jigsaw-guide.md`): change it when scores are built.
 
+## Challenges
+
+Only the way in is there: every round of one's own that is shown has **Challenge** (`app-challenge-button`), which shares a preview link (`/s/<jigsaw id>/challenge/<play id>`) leading to `/play/challenge/<jigsaw id>/<play id>`, a page that shows the round and says playing a challenge is not ready. To do: plan what a challenge is (a friend plays the same jigsaw, timed; see "Not done yet: invites" in `docs/guide/rounds-and-plays.md`, which says to read first how Seven Friends does its invites), decide whether the link should show a private round (it does not now; the owner's link opens a private picture, as Share does), and build the playing of it on that page (then change its help, `help/challenge.md`, and the lines about Challenge in the other help pages).
+
 ## Translate the texts of the new app (`play`)
 
 Done: `play.json` is made in all nine languages (en, nb, sv, da, fi, de, fr, es, nl; the words are the same as in the older scopes: round, account, sign-in, locked), `npm run check:i18n` says "Translations are in order.", and the dev build is no longer forced to English (`forcedLanguage()` is gone). The translations of the new app were written by the assistant and have not been read by native speakers.

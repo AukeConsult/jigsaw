@@ -6,4 +6,6 @@ Cambia una imagen tuya y mira sus partidas.
 - **Empezar a jugar** abre la página anterior al puzle.
 - Con partidas jugadas, imagen, tamaño y recorte solo cambian tras borrar las partidas.
 - **Eliminar** borra la imagen y todas sus partidas.
+- Muestra las partidas en lista o en tarjetas.
 - Un admin también pone aquí la **Clase** (A, B o C) de una imagen pública.
+- En una partida tuya, **Retar** envía una invitación (los retos aún no están listos). Quien reciba el enlace ve la partida, salvo que sea privada. Con una imagen privada tuya, también puede ver y montar la imagen.

@@ -5,6 +5,7 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 ## Jugar
 
 - [Partidas](/play/info/help/rounds)
+- [Reto](/play/info/help/challenge)
 - [Antes del puzle](/play/info/help/round)
 - [El puzle](/play/info/help/jigsaw)
 - [Filtro](/play/info/help/prefs)

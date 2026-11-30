@@ -1,11 +1,11 @@
-import { Component, ElementRef, OnInit, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
-import { scrollParent } from '../../../app/core/theme';
 import { FeedService, HomeTile, isPicture } from '../../../app/jigsaw/feed.service';
 import { FeedTile } from '../../../app/jigsaw/feed-tile/feed-tile';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawSearchRequest } from '../../../app/jigsaw/jigsaw.service';
+import { LoadMore } from '../../../app/load-more/load-more';
 import { PackageItem } from '../../../app/models/shared/feed-item';
 import { JigsawFilter, JigsawFilters } from '../../../app/models/shared/jigsaw-filter';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
@@ -20,7 +20,7 @@ import { PlayCard } from '../play-card/play-card';
  */
 @Component({
   selector: 'play-cards',
-  imports: [TranslocoDirective, PlayCard, FeedTile],
+  imports: [TranslocoDirective, PlayCard, FeedTile, LoadMore],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawList')],
   host: { class: 'd-block' },
   templateUrl: './play-cards.html',
@@ -67,28 +67,7 @@ export class PlayCards implements OnInit {
   /** something is chosen in the filter: an empty list then means no picture matches, not that there is none */
   protected readonly filtered = signal(false);
 
-  /** an invisible mark under the last jigsaw: when it comes into view, the next page is asked for */
-  private readonly end = viewChild<ElementRef<HTMLElement>>('end');
-  /** this browser cannot tell when the end is in view: the button for the next page is shown then */
-  protected readonly needsButton = typeof IntersectionObserver === 'undefined';
-
   constructor() {
-    // endless scroll: the mark under the list is watched while there is more; a page is asked for when it is near (400 px before it is in view), once at a time. **The pages are asked for until the
-    // screen is full**: a watcher speaks only when the mark comes near or goes away, so it is made anew for each page that has come, and says at once if the mark is still near (not after a page that
-    // failed: it would be asked for again and again)
-    effect((onCleanup) => {
-      this.tiles();
-      const mark = this.end()?.nativeElement;
-      if (!mark || !this.hasMore() || this.needsButton) return;
-      const watcher = new IntersectionObserver(
-        (seen) => {
-          if (seen.some((s) => s.isIntersecting) && !untracked(() => this.loading())) this.more();
-        },
-        { root: scrollParent(mark), rootMargin: '0px 0px 400px 0px' }, // the page that scrolls inside the window (a phone), else the window
-      );
-      watcher.observe(mark);
-      onCleanup(() => watcher.disconnect());
-    });
     // the switch My favorites of the menu: the list is asked for again, from the first page
     effect(() => {
       this.view.favorites();

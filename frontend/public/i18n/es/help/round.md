@@ -7,4 +7,6 @@ Mira la imagen y prepara una partida.
 - **Compartir** envía la imagen a otros.
 - Debajo están las partidas jugadas con la imagen.
 - **Continuar** sigue con la tuya; **Ver** muestra la partida de otro jugador, que no puedes cambiar.
+- Muestra las partidas en lista o en tarjetas.
 - Un admin también pone aquí la **Clase** (A, B o C) de lo que es público y cambia **Nombre y categorías**.
+- En una partida tuya, **Retar** envía una invitación (los retos aún no están listos). Quien reciba el enlace ve la partida, salvo que sea privada. Con una imagen privada tuya, también puede ver y montar la imagen.

@@ -12,11 +12,7 @@
         <div class="fw-semibold">{{ t('play.noPictureRounds') || 'No rounds have been played of this picture yet.' }}</div>
       </div>
     } @else {
-      <ul class="list-group">
-        @for (game of games(); track game.id) {
-          <app-round-row [game]="game" [jigsawId]="jigsawId()" [timed]="timed() && game.timed !== false" [mine]="isMine(game)" (remove)="remove(game)" />
-        }
-      </ul>
+      <app-round-list [games]="games()!" (gamesChange)="updated($event)" [me]="users.player()" [players]="true" [onePicture]="true" [timed]="timed()" [(view)]="view" />
     }
   }
 </ng-container>

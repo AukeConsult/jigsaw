@@ -9,6 +9,7 @@ export const HELP_PAGES = [
   'prefs',
   'round',
   'rounds',
+  'challenge',
   'jigsaw',
   'packages',
   'package',

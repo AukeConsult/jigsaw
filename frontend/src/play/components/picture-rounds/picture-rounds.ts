@@ -2,25 +2,25 @@ import { Component, OnInit, inject, input, output, signal } from '@angular/core'
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
-import { PlaysService } from '../../../app/jigsaw/plays.service';
-import { RoundRow } from '../../../app/jigsaw/round-row/round-row';
-import { PlaySpec } from '../../../app/models/shared/play';
+import { PlaysService, UserGame } from '../../../app/jigsaw/plays.service';
+import { RoundList } from '../../../app/jigsaw/round-list/round-list';
+import { viewShapePreference } from '../../../app/jigsaw/view-switch/view-switch';
 
 /**
- * **The rounds that have been played of one picture**, framed into the page before the puzzle (`/play/round/:id`, everybody's picture) and into the page of a picture (`/play/mine/picture/:id`): the user's own first, a row each (`app-round-row`):
- * who played it, how far, the time, and Continue or Look, and Delete for the user's own round (asked first). A round that is another player's can be looked at, never changed. A press on a row opens the puzzle in the app with that round.
+ * **The rounds that have been played of one picture**, framed into the page before the puzzle (`/play/round/:id`, everybody's picture) and into the page of a picture (`/play/mine/picture/:id`): the user's own first, as rows or cards (`app-round-list`,
+ * the same list as My rounds and everybody's rounds, so a round has the same rules).
  * Which rounds are listed is the server's to say (a private round only to its player and an admin).
  */
 @Component({
   selector: 'play-picture-rounds',
-  imports: [TranslocoDirective, RoundRow],
+  imports: [TranslocoDirective, RoundList],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './picture-rounds.html',
 })
 export class PictureRounds implements OnInit {
   private readonly plays = inject(PlaysService);
-  private readonly users = inject(JigsawUserService);
+  protected readonly users = inject(JigsawUserService);
   private readonly jigsaws = inject(JigsawService);
 
   /** the picture whose rounds these are */
@@ -32,8 +32,10 @@ export class PictureRounds implements OnInit {
   /** the picture has a clock: the time played is shown (read with the rounds) */
   protected readonly timed = signal(true);
 
-  /** the rounds, the user's own first (null: not read yet) */
-  protected readonly games = signal<PlaySpec[] | null>(null);
+  /** the rounds, each with the picture, the user's own first (null: not read yet) */
+  protected readonly games = signal<UserGame[] | null>(null);
+  /** rows or cards (kept on the device) */
+  protected readonly view = viewShapePreference('jigsaw.pictureRoundsView');
   protected readonly failed = signal(false);
 
   ngOnInit(): void {
@@ -43,11 +45,13 @@ export class PictureRounds implements OnInit {
   /** Reads the rounds (again, when the page has taken some away). */
   async load(): Promise<void> {
     await this.users.load();
-    this.timed.set((await this.jigsaws.get(this.jigsawId()).catch(() => null))?.timed !== false);
+    const id = this.jigsawId();
+    const jigsaw = await this.jigsaws.get(id).catch(() => null);
+    this.timed.set(jigsaw?.timed !== false);
     try {
-      const all = await this.plays.list(this.jigsawId());
       const me = this.users.player();
-      this.games.set([...all.filter((g) => g.userId === me), ...all.filter((g) => g.userId !== me)]);
+      const all = (await this.plays.list(id)).map((play) => ({ play, jigsaw: jigsaw ?? { id, name: '' } }));
+      this.games.set([...all.filter((g) => g.play.userId === me), ...all.filter((g) => g.play.userId !== me)]);
       this.failed.set(false);
     } catch {
       this.failed.set(true);
@@ -55,18 +59,10 @@ export class PictureRounds implements OnInit {
     }
   }
 
-  protected isMine(game: PlaySpec): boolean {
-    return game.userId === this.users.player();
-  }
-
-  /** A round of the user's own is deleted for good (the picture and the other rounds stay). */
-  protected async remove(game: PlaySpec): Promise<void> {
-    try {
-      await this.plays.remove(this.jigsawId(), game.id);
-      this.games.update((all) => (all ?? []).filter((g) => g.id !== game.id));
-      this.removed.emit();
-    } catch {
-      this.failed.set(true);
-    }
+  /** A round of the user's own was changed or deleted in the list. */
+  protected updated(games: UserGame[]): void {
+    const fewer = games.length < (this.games()?.length ?? 0);
+    this.games.set(games);
+    if (fewer) this.removed.emit();
   }
 }

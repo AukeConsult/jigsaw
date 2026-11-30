@@ -4,7 +4,8 @@ Les puzzles que d’autres font ou ont résolus, le dernier travaillé en premie
 
 - Appuyez sur une partie pour la regarder : vous ne pouvez pas déplacer ses pièces.
 - Une partie marquée **Les tiennes** est la vôtre : **Reprendre** ou **Supprimer**.
-- Appuyez sur **Afficher plus** pour des parties plus anciennes.
+- Faites défiler vers le bas pour des parties plus anciennes.
 - Affiche-les en liste ou en cartes.
 - Vos propres parties figurent toujours dans votre liste. Choisissez **Vue publique** ou **Vue privée** sur chacune.
 - Les parties des autres ne figurent que si elles sont en **Vue publique** et que tout le monde voit l’image.
+- Sur une de vos parties, **Défier** envoie une invitation (les défis ne sont pas encore prêts). La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image.

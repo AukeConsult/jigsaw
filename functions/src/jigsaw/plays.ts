@@ -11,9 +11,9 @@ import { TtlCache } from "../common/ttl-cache";
 /** The most plays of one jigsaw that are listed for a user. */
 const LIST_LIMIT = 100;
 /** Everybody's rounds: about how many are answered at a time, how many are read in one question, and how many questions one answer asks at most (many may be left out: private, or of a picture that is not public). */
-const ALL_PAGE = 25;
-const ALL_READ = 50;
-const ALL_READS = 4;
+const ALL_PAGE = 20;
+const ALL_READ = 20;
+const ALL_READS = 5;
 /** How many pieces are written in one Firestore batch. */
 const PIECES_BATCH = 400;
 

@@ -43,6 +43,11 @@
       </fieldset>
     }
 
+    <!-- invite somebody to a challenge: on a round of one's own -->
+    @if (!round.viewOnly() && round.play(); as play) {
+      <app-challenge-button class="d-block text-center mb-3" [jigsawId]="play.jigsawId" [playId]="play.id" />
+    }
+
     <!-- the buttons that start or delete a round are for the player of the round only (Bootstrap's d-flex beats the hidden attribute, so it is not rendered at all) -->
     @if (!round.viewOnly()) {
       <div class="d-grid gap-2 mb-3">

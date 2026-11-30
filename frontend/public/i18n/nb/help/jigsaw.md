@@ -11,3 +11,4 @@ Legg bildet sammen. Alt lagres av seg selv.
 - En admin setter også **Klasse** (A, B eller C) på det som er offentlig her, og endrer **Navn og kategorier**.
 - Åpnet fra **Runder** har menyen **Tilbake til runder**.
 - En annen spillers runde kan bare ses på: navnet deres er stemplet på bildet. Menyen har da ingen verktøy for å spille.
+- På en runde av dine egne sender **Utfordre** en invitasjon (utfordringer er ikke klare ennå). Den som får lenken, ser runden, med mindre den er privat. Er bildet ditt eget og privat, kan de også se og pusle bildet.

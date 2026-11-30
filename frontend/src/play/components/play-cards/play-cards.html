@@ -27,16 +27,8 @@
   </div>
 
   @if (hasMore()) {
-    <!-- endless scroll: this mark is watched, and the next page is added when it comes near; a browser that cannot watch gets the button -->
-    <div #end class="mt-3 text-center">
-      @if (loading()) {
-        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-      } @else if (needsButton) {
-        <button type="button" class="btn btn-outline-secondary" (click)="more()">{{ t('play.more') || 'Show more' }}</button>
-      } @else {
-        <span class="d-inline-block py-2">&nbsp;</span>
-      }
-    </div>
+    <!-- endless scroll: the next page is added when the end comes near -->
+    <app-load-more [loading]="loading()" [read]="tiles()" (more)="more()" />
   }
   @if (!hasContent() && !loading() && !failed()) {
     <!-- nothing to show: a soft panel in the middle with an icon, instead of a line of small text -->
