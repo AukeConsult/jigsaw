@@ -115,9 +115,8 @@ describe("the small copy of a picture", () => {
     expect((await t.get(`/thumb?k=${encodeURIComponent(key)}`)).status).toBe(200);
   });
 
-  it("is used by a browser without asking for a short time only, as the picture is; the original is always asked about", async () => {
+  it("is used by a browser without asking as long as the picture is; the original is always asked about", async () => {
     const t = await setup();
-    expect(BROWSER_KEEP_SECONDS).toBeLessThanOrEqual(60);
     for (const part of ["/thumb", ""]) {
       const first = await t.get(part);
       expect(first.headers["cache-control"], part).toBe(`private, max-age=${BROWSER_KEEP_SECONDS}`);

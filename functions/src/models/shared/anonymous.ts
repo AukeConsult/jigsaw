@@ -11,6 +11,14 @@ export class Anonymous {
     return !!account && account.name === '' && account.username === '';
   }
 
+  /**
+   * Whether the person is asked to make an account of the one that plays: it has no name, and the sign-in is verified for no account (`verifiedFor`: the accounts the login that is signed in is verified for; none when
+   * nobody is signed in; null while it is not known yet, and then nothing is asked, so it is not shown for a moment and taken away). Somebody who is signed in and verified has an account already, also while the one without a name is the one playing.
+   */
+  static asksForAccount(playing: { anonymous?: boolean } | null | undefined, verifiedFor: readonly unknown[] | null): boolean {
+    return !!playing?.anonymous && verifiedFor?.length === 0;
+  }
+
   /** How long an unused one is kept (milliseconds): `ANONYMOUS_KEEP_MS`, or what a test says in seconds (the setting `ANONYMOUS_KEEP_SECONDS`, never set where people use the app). */
   static keepMs(testSeconds?: string): number {
     const seconds = Number(testSeconds);

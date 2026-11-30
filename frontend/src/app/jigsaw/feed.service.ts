@@ -14,7 +14,7 @@ export interface HomeTile {
 
 /**
  * The tiles of the home page that are not pictures (information, offers, packages), read from the API (`GET /jigsaw-feed`), and the pages of the home page as the service
- * mixes them (`home`). The pages of the packages find their tiles here. Tiles of the app's own (made in the frontend, `source: 'local'`) would be added
+ * orders them (`home`). The pages of the packages find their tiles here. Tiles of the app's own (made in the frontend, `source: 'local'`) would be added
  * to `others` here too.
  */
 @Injectable({ providedIn: 'root' })
@@ -55,14 +55,13 @@ export class FeedService {
   }
 
   /**
-   * **A page of the home page, as the service made it** (`FeedEngine`: what is found, filtered and mixed is all decided there; the page only draws it, in this order). `seed` is the visit's number, the same on every
-   * page. Each tile has a key of its own, since a package comes more than once.
+   * **A page of the home page, as the service made it** (`FeedEngine`: what is found, filtered and ordered is all decided there; the page only draws it, in this order). Each tile has a key of its own.
    */
-  async home(request: JigsawSearchRequest, seed: number): Promise<{ tiles: HomeTile[]; hasMore: boolean }> {
-    let params = new HttpParams().set('seed', seed);
+  async home(request: JigsawSearchRequest): Promise<{ tiles: HomeTile[]; hasMore: boolean }> {
+    let params = new HttpParams();
     for (const [name, value] of Object.entries(request)) if (value !== null && value !== undefined) params = params.set(name, Array.isArray(value) ? value.join(',') : String(value));
     const found = await firstValueFrom(this.http.get<{ entries: ({ picture: JigsawSummary } | { tile: FeedItemData; at: number })[]; hasMore: boolean }>(`${environment.jigsawApi}/jigsaw-search/home`, { params }));
-    const tiles = found.entries.map((entry) => ('picture' in entry ? { key: `picture:${entry.picture.id}`, item: PictureItem.from(entry.picture) } : { key: `${entry.tile.id}@${entry.at}`, item: FeedItems.of(entry.tile) }));
+    const tiles = found.entries.map((entry) => ('picture' in entry ? { key: `picture:${entry.picture.id}`, item: PictureItem.from(entry.picture) } : { key: entry.tile.id, item: FeedItems.of(entry.tile) }));
     return { tiles, hasMore: found.hasMore };
   }
 }

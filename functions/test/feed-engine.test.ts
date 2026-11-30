@@ -115,8 +115,8 @@ async function setup() {
   const note = await tile("info", "pub", "Note");
   const sale = await tile("offers", "pub", "Sale");
 
-  const home = async (as?: string, query = "", seed = 1) => {
-    const res = await call("get", `/jigsaw-search/home?seed=${seed}&limit=100${query}`, as);
+  const home = async (as?: string, query = "") => {
+    const res = await call("get", `/jigsaw-search/home?limit=100${query}`, as);
     expect(res.status, res.body.error).toBe(200);
     return res.body as { entries: Entry[]; total: number; hasMore: boolean };
   };
@@ -172,7 +172,7 @@ describe("what a person finds on the home page", () => {
 
   it("always has the person's own packages, however few pictures there are to mix them among", async () => {
     const t = await setup();
-    const answer = await t.home("pub", "&visibilities=private,package"); // one picture: room for one package by the recipe
+    const answer = await t.home("pub", "&visibilities=private,package"); // one picture: too few to part three packages
     expect(t.names(answer)).toEqual(["Secret"]);
     expect(t.tiles(answer)).toEqual([t.ids.summer, t.ids.winter, t.ids.mineOnly].sort());
   });
@@ -287,10 +287,10 @@ describe("each choice of the filter", () => {
 });
 
 describe("reading the home page", () => {
-  const read = async (t: Awaited<ReturnType<typeof setup>>, size: number, seed: number, as?: string) => {
+  const read = async (t: Awaited<ReturnType<typeof setup>>, size: number, as?: string) => {
     const entries: Entry[] = [];
     for (let page = 1; ; page++) {
-      const res = await t.call("get", `/jigsaw-search/home?seed=${seed}&limit=${size}&page=${page}`, as);
+      const res = await t.call("get", `/jigsaw-search/home?limit=${size}&page=${page}`, as);
       expect(res.status, res.body.error).toBe(200);
       entries.push(...(res.body.entries as Entry[]));
       if (!res.body.hasMore) return entries;
@@ -301,20 +301,17 @@ describe("reading the home page", () => {
   it("page by page is the same as all at once, so nothing moves or comes twice while one scrolls", async () => {
     const t = await setup();
     for (const as of [undefined, "pub"]) {
-      for (const seed of [1, 2, 99]) {
-        const all = line(await read(t, 100, seed, as));
-        for (const size of [1, 3, 4, 5]) expect(line(await read(t, size, seed, as)), `${as}, seed ${seed}, pages of ${size}`).toBe(all);
-      }
+      const all = line(await read(t, 100, as));
+      for (const size of [1, 3, 4, 5]) expect(line(await read(t, size, as)), `${as}, pages of ${size}`).toBe(all);
     }
   });
 
-  it("has one package for every four pictures, taking turns", async () => {
+  it("has each package once, and never two after each other", async () => {
     const t = await setup();
-    const entries = await read(t, 5, 7);
+    const entries = await read(t, 5);
     const packages = entries.filter((e) => e.tile?.kind === "package");
-    expect(packages).toHaveLength(3); // 13 pictures: three full groups of four
-    expect(new Set(packages.slice(0, 2).map((e) => e.tile!.id)).size).toBe(2);
-    expect(packages[2].tile!.id).toBe(packages[0].tile!.id);
+    expect(packages.map((e) => e.tile!.id).sort()).toEqual([t.ids.summer, t.ids.winter].sort());
+    expect(entries.some((e, i) => i > 0 && e.tile?.kind === "package" && entries[i - 1].tile?.kind === "package")).toBe(false);
   });
 
   it("gives the newest picture first", async () => {
@@ -325,7 +322,7 @@ describe("reading the home page", () => {
 
   it("refuses a question that is not one", async () => {
     const t = await setup();
-    for (const query of ["seed=-1", "seed=1.5", "seed=x", "limit=0", "limit=1000", "page=0", "visibilities=hidden"]) {
+    for (const query of ["limit=0", "limit=1000", "page=0", "visibilities=hidden"]) {
       expect((await t.call("get", `/jigsaw-search/home?${query}`)).status, query).toBe(400);
     }
     expect((await t.call("get", "/jigsaw-search/home")).status).toBe(200);

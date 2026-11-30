@@ -1,97 +1,71 @@
 import { describe, expect, it } from "vitest";
-import { FEED_RECIPE, FeedItem, FeedItemData, HomeEntry, HomeFeed, InfoItem, JigsawSearch, NO_OWNER, OfferItem, PackageItem } from "../src/models";
+import { FeedItem, FeedItemData, HomeEntry, HomeFeed, InfoItem, JigsawSearch, NO_OWNER, OfferItem, PackageItem } from "../src/models";
 import type { JigsawQuery } from "../src/models";
 
 // The rules of the home page (`HomeFeed`): where the information, the offers and the packages go among the pictures, and what the filter lets through of the packages. The two things that must never fail:
-// a page read later never moves or repeats anything, and one package comes for every four pictures.
+// a page read later never moves or repeats anything, and two packages never come after each other while there are pictures to part them.
 
 const en = (title: string) => [{ language: "en", title, by: "author" as const }];
 const info = (id: string, over: Partial<FeedItemData> = {}) => new InfoItem({ id, kind: "info", masterLanguage: "en", texts: en(id), ...over });
 const offer = (id: string, over: Partial<FeedItemData> = {}) => new OfferItem({ id, kind: "offer", masterLanguage: "en", texts: en(id), link: "https://example.com", ...over });
 const pack = (id: string, over: Partial<FeedItemData> = {}) => new PackageItem({ id, kind: "package", masterLanguage: "en", texts: en(id), ...over });
 const numbers = (n: number) => Array.from({ length: n }, (_, i) => i);
+/** `n` pictures of one class, in the order of the home page: picture 0 is the newest, made at time 1000, each next one 10 earlier */
+const dated = (n: number, rank = 2) => numbers(n).map((i) => ({ rank, createdAt: 1000 - i * 10 }));
+/** a package that comes after the first `after` of those pictures: made just before the last of them */
+const at = (id: string, after: number, over: Partial<FeedItemData> = {}) => pack(id, { createdAt: 1000 - after * 10 + 5, ...over });
 
 /** the page as one line: a picture by its number, a tile by its id */
 const line = (entries: readonly HomeEntry<number>[]) => entries.map((e) => ("tile" in e ? e.tile.id : String(e.picture))).join(" ");
 /** all of it in one page */
-const whole = (total: number, tiles: readonly FeedItem[], seed = 1) => HomeFeed.page(numbers(total), { from: 0, total }, tiles, seed);
+const whole = (total: number, tiles: readonly FeedItem[], all = dated(total)) => HomeFeed.page(numbers(total), { from: 0, all }, tiles);
 /** read page by page, as the home page reads it */
-const paged = (total: number, size: number, tiles: readonly FeedItem[], seed = 1) => {
+const paged = (total: number, size: number, tiles: readonly FeedItem[]) => {
   const out: HomeEntry<number>[] = [];
-  for (let from = 0; from === 0 || from < total; from += size) out.push(...HomeFeed.page(numbers(total).slice(from, from + size), { from, total }, tiles, seed));
+  for (let from = 0; from === 0 || from < total; from += size) out.push(...HomeFeed.page(numbers(total).slice(from, from + size), { from, all: dated(total) }, tiles));
   return out;
 };
-const packagesOf = (entries: readonly HomeEntry<number>[]) => entries.flatMap((e) => ("tile" in e && e.tile.kind === "package" ? [{ id: e.tile.id, at: e.at }] : []));
+/** two packages after each other */
+const together = (entries: readonly HomeEntry<number>[]) => entries.filter((e, i) => "tile" in e && e.tile.kind === "package" && i > 0 && "tile" in entries[i - 1] && (entries[i - 1] as { tile: FeedItem }).tile.kind === "package").length;
 
 describe("a package among the pictures", () => {
-  const tiles = [pack("A"), pack("B"), pack("C")];
-
-  it("is one in each full group of four pictures", () => {
-    for (let seed = 0; seed < 50; seed++) {
-      for (const total of [4, 5, 7, 8, 12, 23, 40, 100]) {
-        const placed = packagesOf(whole(total, tiles, seed));
-        expect(placed.length, `${total} pictures, seed ${seed}`).toBe(Math.floor(total / FEED_RECIPE.picturesPerPackage));
-        placed.forEach((p, group) => {
-          expect(p.at).toBeGreaterThan(group * 4);
-          expect(p.at).toBeLessThanOrEqual(group * 4 + 4);
-        });
-      }
-    }
+  it("is in the one order of the pictures, by its date, and is there once", () => {
+    expect(line(whole(6, [at("A", 4), at("B", 1)]))).toBe("0 B 1 2 3 A 4 5");
+    expect(line(whole(3, [at("new", 0), at("old", 3)]))).toBe("new 0 1 2 old");
+    expect(line(whole(3, [pack("same", { createdAt: 990 })]))).toBe("0 1 same 2"); // the same time as a picture: after it
   });
 
-  it("comes at a place in its group that is spread evenly, so one for four on average with no pattern", () => {
-    const places = [0, 0, 0, 0];
-    for (let seed = 0; seed < 500; seed++) for (const p of packagesOf(whole(40, tiles, seed))) places[(p.at - 1) % 4]++;
-    const all = places.reduce((a, b) => a + b, 0);
-    expect(all).toBe(500 * 10);
-    for (const count of places) expect(count / all).toBeGreaterThan(0.22); // a quarter each, near enough
-    for (const count of places) expect(count / all).toBeLessThan(0.28);
+  it("is by its class before its date, as a picture is: A, then B, then C", () => {
+    // two pictures of each class, the newest first within it
+    const all = [0, 0, 1, 1, 2, 2].map((rank, i) => ({ rank, createdAt: 100 - (i % 2) * 10 }));
+    const tiles = [pack("c", { createdAt: 95 }), pack("a", { grade: "A", createdAt: 1 }), pack("b", { grade: "B", createdAt: 999 })];
+    expect(line(whole(6, tiles, all))).toBe("0 1 a 2 b 3 4 c 5"); // b is the newest of B, and waits one picture after a
   });
 
-  it("takes turns: each has had one before one comes again, and a single one comes again and again", () => {
-    const order = packagesOf(whole(36, tiles, 5)).map((p) => p.id);
-    expect(order).toHaveLength(9);
-    for (let i = 0; i + 3 <= order.length; i += 3) expect(new Set(order.slice(i, i + 3)).size).toBe(3);
-    expect(order.slice(3, 6)).toEqual(order.slice(0, 3));
-    expect(packagesOf(whole(16, [pack("A")], 5)).map((p) => p.id)).toEqual(["A", "A", "A", "A"]);
-  });
-
-  it("with a higher priority has its turn first; those of one priority in an order of the visit", () => {
-    const with5 = [pack("low1"), pack("top", { priority: 5 }), pack("low2")];
-    for (let seed = 0; seed < 20; seed++) expect(HomeFeed.turns(with5, seed)[0].id).toBe("top");
-    const firsts = new Set(numbers(60).map((seed) => HomeFeed.turns(tiles, seed)[0].id));
-    expect(firsts).toEqual(new Set(["A", "B", "C"])); // another visit, another order
-  });
-
-  it("comes once after them when there are fewer pictures than a group", () => {
-    for (const total of [1, 2, 3]) {
-      const entries = whole(total, [pack("A"), pack("B")], 3);
-      expect(packagesOf(entries), `${total} pictures`).toHaveLength(1);
-      expect("tile" in entries[entries.length - 1]).toBe(true);
-      expect(entries).toHaveLength(total + 1);
-    }
-  });
-
-  it("is there with all the others when there is no picture to mix them among", () => {
-    expect(packagesOf(whole(0, tiles, 3)).map((p) => p.id).sort()).toEqual(["A", "B", "C"]);
-  });
-
-  it("is always there when it is the person's own: one that had no turn comes after the last picture, whatever the sizes of the pages", () => {
-    const mine = new Set(["B", "C"]);
-    for (const seed of [0, 3, 99]) {
-      for (const total of [1, 3, 4, 7, 12]) {
-        const all = HomeFeed.page(numbers(total), { from: 0, total }, tiles, seed, FEED_RECIPE, mine);
-        const ids = packagesOf(all).map((p) => p.id);
-        for (const own of mine) expect(ids, `${total} pictures, seed ${seed}`).toContain(own);
-        for (const size of [1, 3, 5]) {
-          const pages: HomeEntry<number>[] = [];
-          for (let from = 0; from < total; from += size) pages.push(...HomeFeed.page(numbers(total).slice(from, from + size), { from, total }, tiles, seed, FEED_RECIPE, mine));
-          expect(line(pages)).toBe(line(all));
+  it("never comes right after another: the next one waits for a picture", () => {
+    expect(line(whole(5, [at("A", 1), at("B", 1), at("C", 1)]))).toBe("0 A 1 B 2 C 3 4");
+    for (let total = 2; total <= 12; total++) {
+      for (let packages = 1; packages <= total + 1; packages++) {
+        for (const after of [0, Math.floor(total / 2), total]) {
+          const entries = whole(total, numbers(packages).map((i) => at(`p${i}`, after)));
+          expect(together(entries), `${packages} packages after ${after} of ${total}`).toBe(0);
+          expect(entries).toHaveLength(total + packages); // none is lost, none comes twice
         }
       }
     }
-    // with room for all of them none comes twice for being the person's own
-    expect(packagesOf(HomeFeed.page(numbers(12), { from: 0, total: 12 }, tiles, 1, FEED_RECIPE, mine))).toHaveLength(3);
+  });
+
+  it("moves up among the last pictures when several would be left after the last one", () => {
+    expect(line(whole(4, [at("A", 4), at("B", 4), at("C", 4)]))).toBe("0 1 A 2 B 3 C");
+  });
+
+  it("is next to another only where there are too few pictures to part them, and all are there when there is none", () => {
+    expect(line(whole(1, [at("A", 0), at("B", 0), at("C", 0)]))).toBe("A 0 B C");
+    expect(line(whole(0, [at("B", 2), at("A", 1)]))).toBe("A B");
+  });
+
+  it("with the same class and time goes by id, and a priority or a place of its own is not used", () => {
+    expect(line(whole(4, [pack("b", { createdAt: 985 }), pack("a", { createdAt: 985, priority: 9, slot: 0 })]))).toBe("0 1 a 2 b 3");
   });
 
   it("has its pictures listed for who has added it, and stands for them for who made it (except under My favorites and Solved)", () => {
@@ -118,16 +92,6 @@ describe("a package among the pictures", () => {
     expect(chosen.owners.map((o) => o.id)).toEqual(["leif"]); // the publisher left out, the category kept
     expect(HomeFeed.counted(facets, two, { sort: "new", limit: 36, page: 1, sizes: ["small"] }).packages).toBe(0);
   });
-
-  it("does not come after a last group that is not full", () => {
-    const entries = whole(7, [pack("A")], 2);
-    expect(packagesOf(entries)).toHaveLength(1);
-    expect(packagesOf(entries)[0].at).toBeLessThanOrEqual(4);
-  });
-
-  it("has no place of its own: the one it says is not used", () => {
-    expect(line(whole(8, [pack("A", { slot: 0 })], 9))).toBe(line(whole(8, [pack("A")], 9)));
-  });
 });
 
 describe("the information and the offers among the pictures", () => {
@@ -151,35 +115,25 @@ describe("the information and the offers among the pictures", () => {
 });
 
 describe("the home page read a page at a time", () => {
-  const tiles = [info("i1"), info("i2"), info("late", { slot: 33 }), offer("o1"), offer("o2"), pack("A"), pack("B"), pack("C", { priority: 1 })];
+  const tiles = [info("i1"), info("i2"), info("late", { slot: 33 }), offer("o1"), offer("o2"), at("A", 0), at("B", 7), at("C", 7), at("D", 100)];
 
   it("is the same as all of it at once: nothing moves, is lost or comes twice, whatever the sizes", () => {
-    for (const seed of [0, 1, 7, 12345, 0x7fffffff]) {
-      for (const total of [0, 1, 3, 4, 5, 8, 19, 20, 21, 40, 57]) {
-        for (const size of [1, 2, 3, 4, 5, 7, 20, 100]) {
-          expect(line(paged(total, size, tiles, seed)), `seed ${seed}, ${total} pictures, pages of ${size}`).toBe(line(whole(total, tiles, seed)));
-        }
+    for (const total of [0, 1, 3, 4, 5, 8, 19, 20, 21, 40, 57]) {
+      for (const size of [1, 2, 3, 4, 5, 7, 20, 100]) {
+        expect(line(paged(total, size, tiles)), `${total} pictures, pages of ${size}`).toBe(line(whole(total, tiles)));
       }
     }
   });
 
-  it("keeps every picture, in its order, and gives each tile of a page a place of its own", () => {
-    for (let seed = 0; seed < 30; seed++) {
-      const entries = whole(37, tiles, seed);
-      expect(entries.flatMap((e) => ("picture" in e ? [e.picture] : []))).toEqual(numbers(37));
-      const keys = entries.flatMap((e) => ("tile" in e ? [`${e.tile.id}@${e.at}`] : []));
-      expect(new Set(keys).size).toBe(keys.length);
-    }
-  });
-
-  it("is the same for the same visit, and mixed anew for another", () => {
-    expect(line(whole(40, tiles, 4))).toBe(line(whole(40, tiles, 4)));
-    expect(new Set(numbers(10).map((seed) => line(whole(40, tiles, seed)))).size).toBeGreaterThan(5);
+  it("keeps every picture, in its order, and every tile once", () => {
+    const entries = whole(37, tiles);
+    expect(entries.flatMap((e) => ("picture" in e ? [e.picture] : []))).toEqual(numbers(37));
+    expect(entries.flatMap((e) => ("tile" in e ? [e.tile.id] : [])).sort()).toEqual(tiles.map((t) => t.id).sort());
   });
 
   it("is the pictures alone when there is nothing else, and nothing past the end", () => {
     expect(line(whole(3, []))).toBe("0 1 2");
-    expect(HomeFeed.page([], { from: 40, total: 12 }, tiles, 1)).toEqual([]);
+    expect(HomeFeed.page([], { from: 40, all: dated(12) }, tiles)).toEqual([]);
   });
 });
 

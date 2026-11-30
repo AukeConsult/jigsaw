@@ -24,7 +24,7 @@ export interface UserGame {
   play: PlaySpec;
   /** `imageKey`: the key of the pictures of a jigsaw that is private or hidden, given by the API to those who may see it (see `JigsawImageService.url`) */
   /** `noShare`: nothing of it may be shared (hidden, or of a hidden package), so no Challenge */
-  jigsaw: { id: string; name: string; language?: string; translations?: Translations; imageKey?: string; noShare?: true };
+  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; imageKey?: string; noShare?: true };
 }
 
 /** The plays of a jigsaw (one game of one user each), through the API. A play can only choose the difficulty and the look. */

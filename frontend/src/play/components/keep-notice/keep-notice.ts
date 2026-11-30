@@ -6,7 +6,7 @@ import { NameAccount } from '../name-account/name-account';
 
 /**
  * Over the lists of the user's own (My pictures, My rounds), **for an account without a name** (`models/shared/anonymous.ts`): what is there is kept for this browser only and is removed after 30 days without use, unless an
- * account is made. **Making one happens right there** (`play-name-account`: a name and an alias, and the same account, with all it has, is an account like any other). Logging on to another account moves nothing there, and that is said. Nothing for anybody else.
+ * account is made. **Making one happens right there** (`play-name-account`: a name and an alias, and the same account, with all it has, is an account like any other). Logging on to another account moves nothing there, and that is said. Nothing for anybody else, nor for somebody signed in with a login verified for an account (`Anonymous.asksForAccount`).
  */
 @Component({
   selector: 'play-keep-notice',
@@ -14,7 +14,7 @@ import { NameAccount } from '../name-account/name-account';
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
-    @if (users.anonymous()) {
+    @if (users.asksForAccount()) {
       <div class="alert alert-info" role="status" *transloco="let t">
         <p class="mb-1"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ t('play.keep.notice') || 'These are kept for this browser only, and deleted after 30 days without use. Make an account to keep them.' }}</p>
         <p class="small mb-2">{{ t('play.keep.logon') || 'Logging on to an account you already have does not move them there.' }}</p>

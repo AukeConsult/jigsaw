@@ -14,11 +14,12 @@ import { thumbnail } from "./thumbnail";
 /** The folder of the files of the jigsaws in the bucket: `jigsaw/<id>/picture`. */
 export const JIGSAW_ROOT = "jigsaw";
 /**
- * **How long a browser may use its copy of a picture without asking** (seconds): short, so what is replaced, removed or made private is soon gone from it. After that it asks, and is answered "not changed" when
- * its copy is still good.
+ * **How long a browser may use its copy of a picture without asking** (seconds): a day, the same for the picture, its small copy and the picture of an account. After that it asks, and is answered "not changed"
+ * when its copy is still good (not through Hosting: there the whole file comes again, see `docs/guide/files-and-storage.md`). A picture that is stored anew has another address (`PictureVersions`), so an old copy is never drawn for it; one that is removed or made private stays at most this long in a
+ * browser that has it.
  */
-export const BROWSER_KEEP_SECONDS = 60;
-const SHORT = `private, max-age=${BROWSER_KEEP_SECONDS}`;
+export const BROWSER_KEEP_SECONDS = 24 * 60 * 60;
+const KEPT = `private, max-age=${BROWSER_KEEP_SECONDS}`;
 /** For the original: it is read to cut the picture anew, so it is never used without asking. */
 const ASK_ALWAYS = "private, no-cache";
 /** The biggest background picture, in bytes. */
@@ -123,14 +124,14 @@ export async function readStoredFile(file: { download(): Promise<[Buffer]>; getM
 }
 
 /** A stored picture as the answer: asked for again with the tag it has (304), used by the browser without asking only as `cache` says, and never taken for anything but what it is. */
-export function sendPicture(req: express.Request, res: express.Response, picture: Picture, cache: string = SHORT): void {
+export function sendPicture(req: express.Request, res: express.Response, picture: Picture, cache: string = KEPT): void {
   if (unchanged(req, res, picture.etag, cache)) return;
   res.set({ "Content-Type": picture.mime, "Content-Length": String(picture.data.length) });
   res.end(req.method === "HEAD" ? undefined : picture.data);
 }
 
 /** Says what a picture is kept as, and answers "not changed" (304) when the browser has the one with this tag: true then. */
-function unchanged(req: express.Request, res: express.Response, tag: string, cache: string = SHORT): boolean {
+function unchanged(req: express.Request, res: express.Response, tag: string, cache: string = KEPT): boolean {
   const etag = `"${tag}"`;
   res.set({ "Cache-Control": cache, ETag: etag, "X-Content-Type-Options": "nosniff" });
   if (req.headers["if-none-match"] !== etag) return false;
@@ -145,13 +146,20 @@ export const firestoreJigsawExists = async (id: string): Promise<boolean> => doc
 export const documentExists = async (ref: DocumentReference): Promise<boolean> => (await ref.firestore.getAll(ref, { fieldMask: [] }))[0].exists;
 
 /**
- * PUT /jigsaw-image/:id: the picture of a jigsaw (the request body is the file, replacing one that is there; 404 when there is no such jigsaw).
+ * PUT /jigsaw-image/:id: the picture of a jigsaw (the request body is the file, replacing one that is there; 404 when there is no such jigsaw; the answer says `pictureAt`, the new part of its address).
  * GET (and HEAD): the file, or 404. **`/jigsaw-image/:id/original`** is the same for the whole picture it was cut from, so the cut can be made anew: **only its owner (or an admin) reads it** (the app asks that before
  * these routes), since it shows what was cut away. (Both go when the jigsaw is deleted.)
  * **GET `/jigsaw-image/:id/thumb`** is the small copy the tiles and lists show (`THUMB_MAX_SIDE`): made when it is first asked for and kept, and made anew when the picture has been replaced; the picture itself
  * when no copy can be made. Whether the browser's copy of either is still good is answered **without reading the file**.
  */
-export function jigsawImageRouter(images: ImageStore, originals: ImageStore, exists: (id: string) => Promise<boolean>, thumbs: ThumbStore): express.Router {
+export function jigsawImageRouter(
+  images: ImageStore,
+  originals: ImageStore,
+  exists: (id: string) => Promise<boolean>,
+  thumbs: ThumbStore,
+  /** a picture of a jigsaw was stored: keeps when, with the jigsaw, and says it */
+  stored: (id: string) => Promise<number>,
+): express.Router {
   const router = apiRouter();
 
   router.use("/:id", (req, res, next) => {
@@ -162,7 +170,7 @@ export function jigsawImageRouter(images: ImageStore, originals: ImageStore, exi
     next();
   });
 
-  const keep = (store: ImageStore): express.RequestHandler => async (req, res) => {
+  const keep = (store: ImageStore, kept?: (id: string) => Promise<number>): express.RequestHandler => async (req, res) => {
     const bytes = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
     if (!bytes.length) {
       bad(res, "Send the picture as the request body.");
@@ -178,9 +186,9 @@ export function jigsawImageRouter(images: ImageStore, originals: ImageStore, exi
       return;
     }
     await store.put(req.params.id, bytes, mime);
-    res.json({ mime, bytes: bytes.length, etag: etagOf(bytes) });
+    res.json({ mime, bytes: bytes.length, etag: etagOf(bytes), ...(kept ? { pictureAt: await kept(req.params.id) } : {}) });
   };
-  const give = (store: ImageStore, cache: string = SHORT): express.RequestHandler => async (req, res) => {
+  const give = (store: ImageStore, cache: string = KEPT): express.RequestHandler => async (req, res) => {
     if (req.headers["if-none-match"] && store.tag) {
       const tag = await store.tag(req.params.id);
       if (tag && req.headers["if-none-match"] === `"${tag}"`) return void unchanged(req, res, tag, cache);
@@ -216,7 +224,7 @@ export function jigsawImageRouter(images: ImageStore, originals: ImageStore, exi
     res.end(req.method === "HEAD" ? undefined : data);
   };
 
-  router.put("/:id", express.raw({ type: () => true, limit: MAX_PICTURE_BYTES }), keep(images));
+  router.put("/:id", express.raw({ type: () => true, limit: MAX_PICTURE_BYTES }), keep(images, stored));
   router.put("/:id/original", express.raw({ type: () => true, limit: MAX_ORIGINAL_BYTES }), keep(originals));
   router.get("/:id", give(images));
   router.get("/:id/thumb", small);

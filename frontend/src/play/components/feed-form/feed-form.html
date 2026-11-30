@@ -88,22 +88,22 @@
         <div class="form-text mt-0">{{ t('play.feed.visibilityHelp') || 'View public: everybody sees it. View private: only you see it, with a banner on it, so you can check how it looks. Hidden: it is not shown on the home page.' }}</div>
       </div>
 
-      <details class="more-options" [open]="advancedOpen()">
-        <summary class="link-action" (click)="$event.preventDefault(); advancedOpen.set(!advancedOpen())">{{ t('play.advanced') || 'Advanced' }}</summary>
-        <div class="row g-3 mt-1">
-          <!-- (a package has no place of its own: the packages take turns among the pictures; its priority says which comes first) -->
-          @if (kind !== 'package') {
-          <div class="col-sm-6">
-            <label class="form-label" for="feed-slot">{{ t('play.feed.slotLabel') || 'Place (after how many pictures)' }}</label>
-            <input id="feed-slot" class="form-control" type="number" min="0" step="1" [value]="slot()" (input)="slot.set($any($event.target).value)">
+      <!-- (a package has no place and no priority: it is in the one order of the pictures, by class and date) -->
+      @if (kind !== 'package') {
+        <details class="more-options" [open]="advancedOpen()">
+          <summary class="link-action" (click)="$event.preventDefault(); advancedOpen.set(!advancedOpen())">{{ t('play.advanced') || 'Advanced' }}</summary>
+          <div class="row g-3 mt-1">
+            <div class="col-sm-6">
+              <label class="form-label" for="feed-slot">{{ t('play.feed.slotLabel') || 'Place (after how many pictures)' }}</label>
+              <input id="feed-slot" class="form-control" type="number" min="0" step="1" [value]="slot()" (input)="slot.set($any($event.target).value)">
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="feed-priority">{{ t('play.feed.priorityLabel') || 'Priority' }}</label>
+              <input id="feed-priority" class="form-control" type="number" step="1" [value]="priority()" (input)="priority.set($any($event.target).value)">
+            </div>
           </div>
-          }
-          <div class="col-sm-6">
-            <label class="form-label" for="feed-priority">{{ t('play.feed.priorityLabel') || 'Priority' }}</label>
-            <input id="feed-priority" class="form-control" type="number" step="1" [value]="priority()" (input)="priority.set($any($event.target).value)">
-          </div>
-        </div>
-      </details>
+        </details>
+      }
 
       @if (failed()) {
         <div class="alert alert-danger py-2 small" role="alert">{{ t('play.feed.saveFailed') || 'Could not save it.' }} {{ error() }}</div>

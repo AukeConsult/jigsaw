@@ -1,16 +1,16 @@
-// **The rules of the home page**: the pictures a search found, with the other tiles (information, offers, packages) among them. Which tiles a filter lets through is said by each tile (`matchesFilter`); where they go is said
-// here. **The service decides it all** (`FeedEngine`) and sends the page ready to be drawn; the app only draws it.
+// **The rules of the home page**: the pictures a search found, with the other tiles (information, offers, packages) among them. Which tiles a filter lets through is said by each tile (`matchesFilter`); the order and
+// the places are said here. **The service decides it all** (`FeedEngine`) and sends the page ready to be drawn; the app only draws it.
 
 import type { FeedItem, PackageItem } from './feed-item';
 import { JigsawFacets, JigsawIndex, JigsawQuery, NO_OWNER } from './jigsaw-search';
 
-/** **How the home page is mixed**, in one place (plain data, so it can later be read from the database). */
-export interface FeedRecipe {
-  /** one package in each group of this many pictures: at a place in the group that is chosen at random, so one for this many on average */
-  picturesPerPackage: number;
+/** What the one order of the home page looks at, of a picture and of a package. */
+export interface Placed {
+  /** the class: 0 is A, so it comes first (`Grades.rank`) */
+  rank: number;
+  /** when it was made */
+  createdAt: number;
 }
-
-export const FEED_RECIPE: FeedRecipe = { picturesPerPackage: 4 };
 
 /** One tile of a page of the home page: a picture, or another tile that comes after this many pictures. */
 export type HomeEntry<P> = { picture: P } | { tile: FeedItem; at: number };
@@ -19,8 +19,8 @@ export type HomeEntry<P> = { picture: P } | { tile: FeedItem; at: number };
 export interface HomeSlice {
   /** how many pictures come before this page */
   from: number;
-  /** how many pictures there are in all */
-  total: number;
+  /** all the pictures that were found, not only those of this page: the places of the packages are counted among them */
+  all: readonly Placed[];
 }
 
 export class HomeFeed {
@@ -56,12 +56,9 @@ export class HomeFeed {
     return { ...facets, categories, visibilities, owners, packages: through({}).length };
   }
 
-  /** A number that looks random and is always the same for the same seed and key: so a visit has an order of its own, and a page read later agrees with the one read before. */
-  static pick(seed: number, key: string): number {
-    let hash = (seed ^ 0x9e3779b9) >>> 0;
-    for (let i = 0; i < key.length; i++) hash = Math.imul(hash ^ key.charCodeAt(i), 0x5bd1e995) >>> 0;
-    hash = Math.imul(hash ^ (hash >>> 15), 0x2c1b3c6d) >>> 0;
-    return (hash ^ (hash >>> 16)) >>> 0;
+  /** **The one order of the home page**, for pictures and packages alike: by class (A first), and the newest first within a class. */
+  static order(a: Placed, b: Placed): number {
+    return a.rank - b.rank || b.createdAt - a.createdAt;
   }
 
   /**
@@ -81,44 +78,35 @@ export class HomeFeed {
       .sort((a, b) => a.at - b.at || b.tile.priority - a.tile.priority || (a.tile.id < b.tile.id ? -1 : 1));
   }
 
-  /** **The packages take turns**: by class (A first), then the higher priority first, those of one class and priority in an order of this visit. */
-  static turns(tiles: readonly FeedItem[], seed: number): FeedItem[] {
-    return tiles.filter((tile) => tile.kind === 'package').sort((a, b) => a.rank - b.rank || b.priority - a.priority || HomeFeed.pick(seed, a.id) - HomeFeed.pick(seed, b.id) || (a.id < b.id ? -1 : 1));
-  }
-
   /**
-   * **Where the packages go**: one in each full group of `picturesPerPackage` pictures, after the first, second ... or last picture of the group, chosen for the group by the seed. They take turns and start over when
-   * all have had one, so a few packages come again and again. With fewer pictures than one group in all, one package comes after them. **With no picture at all (only packages are asked for, say) every package is there**. `upTo`: only the groups that start before this many pictures.
-   * **The person's own packages (`mine`: the ones they made) are always there**, since their pictures are not listed: one that no group had comes after the last picture.
+   * **Where the packages go**: each once, at its place in the one order among the pictures (with the same class and time, after the picture). **Never two packages next to each other**: one that would follow
+   * another comes after one more picture, and those that would be left together after the last picture move up among the last ones. Only where there are too few pictures to part them are packages together
+   * (all of them when only packages are asked for).
    */
-  static packages(tiles: readonly FeedItem[], total: number, seed: number, upTo: number, recipe: FeedRecipe = FEED_RECIPE, mine: ReadonlySet<string> = new Set()): { tile: FeedItem; at: number }[] {
-    const turns = HomeFeed.turns(tiles, seed);
-    if (!turns.length) return [];
-    if (total === 0) return turns.map((tile) => ({ tile, at: 0 }));
-    const size = recipe.picturesPerPackage;
-    const out: { tile: FeedItem; at: number }[] = [];
-    if (total < size) out.push({ tile: turns[0], at: total });
-    for (let group = 0; group * size < upTo && (group + 1) * size <= total; group++) {
-      out.push({ tile: turns[group % turns.length], at: group * size + 1 + (HomeFeed.pick(seed, `group:${group}`) % size) });
-    }
-    if (upTo >= total) {
-      const had = new Set(turns.slice(0, Math.max(1, Math.floor(total / size))).map((tile) => tile.id)); // the ones a group (or the one place after a few pictures) had
-      for (const tile of turns) if (mine.has(tile.id) && !had.has(tile.id)) out.push({ tile, at: total });
-    }
-    return out;
+  static packages(tiles: readonly FeedItem[], pictures: readonly Placed[]): { tile: FeedItem; at: number }[] {
+    const sorted = tiles.filter((tile): tile is PackageItem => tile.kind === 'package').sort((a, b) => HomeFeed.order(a, b) || (a.id < b.id ? -1 : 1));
+    const total = pictures.length;
+    let before = -1; // how many pictures come before the package before this one
+    return sorted.map((tile, i) => {
+      const own = pictures.filter((picture) => HomeFeed.order(picture, tile) <= 0).length;
+      const parted = Math.max(own, before + 1); // a picture after the package before it
+      const roomAfter = total - (sorted.length - 1 - i); // and one before each package that comes after it
+      before = Math.max(Math.min(parted, roomAfter), Math.min(i, total));
+      return { tile, at: before };
+    });
   }
 
   /**
    * **One page of the home page**: these pictures, with the tiles whose place is among them. A tile that comes after `at` pictures is on the page that holds the picture before it, so **a page that is read later
-   * never moves what is there**. The first page also has what comes before any picture, and the last page what would come after the last one (information and offers; a package only as `packages` says).
-   * `tiles` are the ones the filter let through, `mine` the ids of the packages the person made.
+   * never moves what is there**. The first page also has what comes before any picture, and the last page what would come after the last one. `tiles` are the ones the filter let through.
    */
-  static page<P>(pictures: readonly P[], slice: HomeSlice, tiles: readonly FeedItem[], seed: number, recipe: FeedRecipe = FEED_RECIPE, mine: ReadonlySet<string> = new Set()): HomeEntry<P>[] {
-    const { from, total } = slice;
+  static page<P>(pictures: readonly P[], slice: HomeSlice, tiles: readonly FeedItem[]): HomeEntry<P>[] {
+    const { from, all } = slice;
+    const total = all.length;
     const end = from + pictures.length;
     const first = from === 0;
     const last = end >= total;
-    const placed = [...HomeFeed.fixed(tiles).map((p) => ({ ...p, at: last ? Math.min(p.at, total) : p.at })), ...HomeFeed.packages(tiles, total, seed, end, recipe, mine)]
+    const placed = [...HomeFeed.fixed(tiles).map((p) => ({ ...p, at: last ? Math.min(p.at, total) : p.at })), ...HomeFeed.packages(tiles, all)]
       .filter(({ at }) => (at > from || (first && at === 0)) && at <= end)
       .sort((a, b) => a.at - b.at); // (the sort keeps the order the two lists have among themselves: information and offers before a package)
     const out: HomeEntry<P>[] = [];

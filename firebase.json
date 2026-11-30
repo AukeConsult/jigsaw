@@ -32,7 +32,25 @@
           ]
         },
         {
-          "source": "**/!(*.*)",
+          "source": "/@(play|login|install|jigsaw)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/@(play|login)/**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            }
+          ]
+        },
+        {
+          "source": "/jigsaw/ai-use",
           "headers": [
             {
               "key": "Cache-Control",

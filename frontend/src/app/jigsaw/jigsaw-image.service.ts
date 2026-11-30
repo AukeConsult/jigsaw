@@ -3,8 +3,8 @@ import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 
-/** What is needed to read the picture of a jigsaw: its id, and its key when it is private or hidden. */
-export type ImageOf = { id: string; imageKey?: string };
+/** What is needed to read the picture of a jigsaw: its id, when the picture was stored (`PictureVersions`), and its key when it is private or hidden. */
+export type ImageOf = { id: string; pictureAt?: number; imageKey?: string };
 
 /** The background picture of a jigsaw, kept by the API in Storage (the picture of a jigsaw is read at `url` and sent by id). */
 @Injectable({ providedIn: 'root' })
@@ -16,8 +16,8 @@ export class JigsawImageService {
   }
 
   /**
-   * when this page last sent a new picture of each jigsaw. **It is part of the picture's address**: a browser draws a picture it has drawn before under the same address again without asking the server,
-   * whatever its headers say, so a picture that was just cut anew would be shown as it was.
+   * when each picture this page sent was stored, as the API answered. **When a picture was stored is part of its address** (`pictureAt` of the jigsaw): a browser keeps a picture for a day without asking, so one
+   * that is cut anew needs another address. This is for a jigsaw the page read before it sent the picture, whose `pictureAt` is the old one.
    */
   private readonly sentAt = signal<ReadonlyMap<string, number>>(new Map());
 
@@ -35,7 +35,8 @@ export class JigsawImageService {
   }
 
   private address(jigsaw: ImageOf, part: '' | '/thumb'): string {
-    return `${this.base(jigsaw.id)}${part}?v=${this.sentAt().get(jigsaw.id) ?? 1}${jigsaw.imageKey ? `&k=${encodeURIComponent(jigsaw.imageKey)}` : ''}`;
+    const at = Math.max(jigsaw.pictureAt ?? 0, this.sentAt().get(jigsaw.id) ?? 0); // the newer of what was read and what was sent
+    return `${this.base(jigsaw.id)}${part}?v=${at || 1}${jigsaw.imageKey ? `&k=${encodeURIComponent(jigsaw.imageKey)}` : ''}`;
   }
 
   /** whether the jigsaw has a picture */
@@ -65,8 +66,8 @@ export class JigsawImageService {
 
   /** sends the picture (the file itself is the request body; the API finds out what it is) */
   async upload(id: string, file: Blob): Promise<unknown> {
-    const answer = await firstValueFrom(this.http.put(this.base(id), file, { headers: { 'Content-Type': file.type || 'application/octet-stream' } }));
-    this.sentAt.update((now) => new Map(now).set(id, Date.now()));
+    const answer = await firstValueFrom(this.http.put<{ pictureAt: number }>(this.base(id), file, { headers: { 'Content-Type': file.type || 'application/octet-stream' } }));
+    this.sentAt.update((now) => new Map(now).set(id, answer.pictureAt));
     return answer;
   }
 }

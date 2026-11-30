@@ -167,13 +167,13 @@ export interface UserGame {
   play: PlaySpec;
   /** `imageKey`: the key of the pictures, for a jigsaw that is private or hidden and that whoever asks may see (see `ImageAccess`); output only */
   /** `noShare`: nothing of it may be shared (`JigsawVisibilities.noSharing`) */
-  jigsaw: { id: string; name: string; language?: string; translations?: Translations; imageKey?: string; noShare?: true };
+  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; imageKey?: string; noShare?: true };
 }
 
 /** A round and the jigsaw it is a round of, as a list of rounds is answered: the round as everybody is told it, and of the jigsaw its name (in its languages) and, when given, the key of its pictures. */
-function gameOf(play: PlaySpec, { id, name, language, translations }: JigsawSpec, imageKey: string | undefined, noShare: boolean): UserGame {
+function gameOf(play: PlaySpec, { id, name, language, translations, pictureAt }: JigsawSpec, imageKey: string | undefined, noShare: boolean): UserGame {
   const words = { name, ...(language ? { language } : {}), ...(translations ? { translations: JigsawTexts.namesOnly(translations) } : {}) };
-  return { play: Plays.publicOf(play), jigsaw: { id, ...words, ...(imageKey ? { imageKey } : {}), ...(noShare ? { noShare: true as const } : {}) } };
+  return { play: Plays.publicOf(play), jigsaw: { id, ...words, ...(pictureAt ? { pictureAt } : {}), ...(imageKey ? { imageKey } : {}), ...(noShare ? { noShare: true as const } : {}) } };
 }
 
 /**

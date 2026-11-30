@@ -72,7 +72,7 @@ export function firestoreJigsawSearch(
 }
 
 /**
- * The routes of looking for jigsaws (mounted at `/jigsaw-search`). GET `/home` with categories, sizes, difficulties, owners, text, favorites, solved, sort, limit, page and seed: a page of the
+ * The routes of looking for jigsaws (mounted at `/jigsaw-search`). GET `/home` with categories, sizes, difficulties, owners, text, favorites, solved, sort, limit and page: a page of the
  * home page. `/facets` counts the jigsaws for each choice. Both are over what `store.load` reads. **Public jigsaws are found by everybody, and a private one only by those it is private for**:
  * its owner and each player who has a round on it (the one who asks says who they are in `X-Jigsaw-User`; an admin finds only their own). A hidden one is never found here: its owner finds it in
  * their own list (`/mine`), and it is opened by its address.
@@ -93,7 +93,7 @@ export function jigsawSearchRouter(
   tileSources?: TileSources,
 ): express.Router {
   const router = apiRouter();
-  // what a person finds, how it is filtered, mixed and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
+  // what a person finds, how it is filtered, ordered and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
   const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, keyed, packagesOf, isAdmin }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
@@ -120,13 +120,11 @@ export function jigsawSearchRouter(
     if ("error" in parsed) return bad(res, parsed.error);
     res.json(await engine.facets(askerOf(req), parsed.query));
   });
-  // a page of the home page: the pictures with the other tiles placed among them. `seed` is the visit's own number, the same on every page of it
+  // a page of the home page: the pictures with the other tiles placed among them
   router.get("/home", async (req, res) => {
     const parsed = JigsawSearch.parse(req.query as Record<string, unknown>);
     if ("error" in parsed) return bad(res, parsed.error);
-    const seed = Number(req.query.seed ?? 0);
-    if (!Number.isInteger(seed) || seed < 0 || seed > 0x7fffffff) return bad(res, "The seed is a whole number, 0 or more.");
-    res.json(await engine.home(askerOf(req), parsed.query, seed));
+    res.json(await engine.home(askerOf(req), parsed.query));
   });
   return router;
 }

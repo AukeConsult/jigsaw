@@ -5,6 +5,7 @@ import { tr } from '../core/i18n';
 import { AuthService } from '../logons/auth.service';
 import { LanguageService } from '../core/language.service';
 import { environment } from '../../environments/environment';
+import { Anonymous } from '../models/shared/anonymous';
 import { JigsawUserSpec, JigsawUsers, UserEdit, UserSettings } from '../models/shared/jigsaw-user';
 import { UserLevel, UserLevels } from '../models/shared/user-level';
 import { apiError } from '../core/api-error';
@@ -40,6 +41,9 @@ export class JigsawUserService {
   });
   /** The account that plays has neither a name nor an alias yet (`models/shared/anonymous.ts`): an account like any other; the page says "give your name" where it would show one. */
   readonly anonymous = computed(() => !!this.user()?.anonymous);
+
+  /** The person is asked to make an account of the one that plays: the card on the account page, and the notice over the user's own lists (`Anonymous.asksForAccount`). */
+  readonly asksForAccount = computed(() => Anonymous.asksForAccount(this.user(), this.auth.linkedRead() ? this.auth.linked() : null));
 
   /** No account is chosen on this device: one without a name is made when one is needed (`ensure`). (A chosen account that needs a login it has not got is not such a visitor.) */
   mayBecomeAnonymous(): boolean {

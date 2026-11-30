@@ -36,17 +36,21 @@ export class AuthService {
   /** the jigsaw users that the account that is signed in is verified for (none when nobody is signed in, or the account has not been linked to any) */
   readonly linked = signal<LinkedUser[]>([]);
 
+  /** `linked` says how it is: not while the earlier sign-in is being restored, nor while the users of a login that has come are being read */
+  readonly linkedRead = signal(false);
+
   /** Resolves once Firebase has restored (or not) the earlier sign-in. */
   readonly ready = new Promise<void>((resolve) => {
     onAuthStateChanged(
       auth,
       (user) => {
         this.user.set(user);
-        if (user) void this.loadLinked(user);
+        this.linkedRead.set(!user);
+        if (user) void this.loadLinked(user).then(() => this.linkedRead.set(true));
         else this.linked.set([]);
         resolve();
       },
-      () => resolve(), // the login did not start (a wrong Firebase setting): treated as signed out
+      () => (this.linkedRead.set(true), resolve()), // the login did not start (a wrong Firebase setting): treated as signed out
     );
     setTimeout(resolve, 4000); // never keep the app waiting for good
   });

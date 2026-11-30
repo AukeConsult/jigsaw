@@ -260,12 +260,12 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     res.json(JigsawUsers.publicOf(user)); // the e-mail address is private: it is not given back
   });
 
-  // GET /:id/picture: the picture of the account as an image (open, like the name: it is in lists); the page asks with `?v=` the time it was set, and a browser keeps it only briefly (`BROWSER_KEEP_SECONDS`)
+  // GET /:id/picture: the picture of the account as an image (open, like the name: it is in lists); the page asks with `?v=` the time it was set, and a browser keeps it as long as any picture (`BROWSER_KEEP_SECONDS`; `private`: a CDN keeps none)
   router.get("/:id/picture", async (req, res) => {
     const user = JigsawUsers.idError(req.params.id) ? null : await store.get(req.params.id);
     const picture = user?.pictureAt ? await pictures.get(req.params.id) : null;
     if (!picture) return bad(res, "No picture.", 404);
-    res.set({ "Content-Type": picture.mime, "Cache-Control": `public, max-age=${BROWSER_KEEP_SECONDS}`, ETag: picture.etag }).send(picture.data);
+    res.set({ "Content-Type": picture.mime, "Cache-Control": `private, max-age=${BROWSER_KEEP_SECONDS}`, ETag: picture.etag }).send(picture.data);
   });
 
   // POST /:id/used: the account was chosen to play as (the gate has seen that the login may); written at most once a minute

@@ -260,6 +260,11 @@ export abstract class KeptItem extends FeedItem {
     return Grades.rank(this.data);
   }
 
+  /** When it was made: its place among the pictures of its class on the home page. */
+  get createdAt(): number {
+    return this.data.createdAt ?? 0;
+  }
+
   /** Private: only its owner sees it, to check how it looks (it has a banner that says so, so it is not forgotten). */
   get isPrivate(): boolean {
     return this.data.visibility === 'owner';

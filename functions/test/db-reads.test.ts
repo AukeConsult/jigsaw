@@ -96,7 +96,7 @@ describe("what a read of the database asks for", () => {
   it("reads the tiles once for several pages of the home page, again after a few seconds, and at once after one is changed", async () => {
     const t = await setup();
     t.reset();
-    const home = () => request(t.app).get("/jigsaw/api/jigsaw-search/home?seed=1");
+    const home = () => request(t.app).get("/jigsaw/api/jigsaw-search/home");
     await home();
     await home();
     await request(t.app).get("/jigsaw/api/jigsaw-feed");

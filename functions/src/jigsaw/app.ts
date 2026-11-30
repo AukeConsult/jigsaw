@@ -17,7 +17,7 @@ import { GuestStore, firestoreGuestStore, sweepGuests, takeGuestRouter } from ".
 import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite } from "../models";
+import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions } from "../models";
 import { ImageAccess } from "./image-access";
 import { SecretSource, ViewKeys, firestoreSecret } from "./view-key";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
@@ -37,6 +37,11 @@ export const JIGSAW_API = "/jigsaw/api";
 export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; viewKeySecret?: SecretSource; shares?: ShareStore; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
+  // **an answer is asked about every time, unless its route says otherwise** (the pictures, the pages of a posted link): said here, since Hosting passes on what the function says (its header rules leave the API alone)
+  app.use((_req, res, next) => {
+    res.set("Cache-Control", "no-cache");
+    next();
+  });
   app.use(express.json({ limit: "600kb" }));
 
   const router = apiRouter();
@@ -224,7 +229,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   };
   // an account without a name that got one: its pictures and rounds say it
   const renameAccount = async (userId: string, name: string): Promise<void> => {
-    for (const owned of await search.ofOwner(userId, 50)) await written(jigsaw.update(owned.id, new JigsawSettings({ ...owned, author: name }).stored()));
+    // only the author is written: what the search gives is a summary, and saving that as the whole jigsaw would lose the rest of it
+    for (const owned of await search.ofOwner(userId, SEARCH_MAX_READ, true)) await written(patchById(jigsaw, owned.id, { set: { author: name }, remove: [] }));
     await Promise.all((await plays.listOfUser(userId)).map((r) => plays.update(r.jigsawId, r.play.id, (cur) => ({ ...cur, play: { ...cur.play, userName: name } }))));
   };
   // the rounds of a player over all the jigsaws, in one question: what the home page asks about the private pictures of others and the solved ones
@@ -268,7 +274,13 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const written = <T>(write: Promise<T>): Promise<T> => write.finally(() => (search.forget(), imageAccess.forget(), keptTiles.forget()));
   // a change of a picture, saved with the base language it got when it was made, and with its translations while its words are the same (`JigsawTexts.keptOver`): what the page sends of either is not used
   // (and with the class it had: an admin sets it by itself, and what a form sends of it is not used)
-  const saveChange = async (id: string, input: JigsawInput, before: JigsawSpec | null) => written(jigsaw.update(id, before ? Grades.keptOver(before, JigsawTexts.keptOver(before, input)) : input));
+  const saveChange = async (id: string, input: JigsawInput, before: JigsawSpec | null) => written(jigsaw.update(id, before ? PictureVersions.keptOver(before, Grades.keptOver(before, JigsawTexts.keptOver(before, input))) : input));
+  // a picture that was stored: when, is kept with the jigsaw and is part of the picture's address (`PictureVersions`), so nothing draws or cuts from a copy of an older one
+  const pictureStored = async (id: string): Promise<number> => {
+    const pictureAt = (stores.now ?? Date.now)();
+    await written(patchById(jigsaw, id, { set: { pictureAt }, remove: [] }));
+    return pictureAt;
+  };
   // whether nothing of it may be shared: it is hidden, or in a hidden package (the packages as the home page has them read, kept for some seconds)
   const noShare = async (c: JigsawSpec): Promise<boolean> =>
     JigsawVisibilities.noSharing(c, c.packageId ? ((await keptTiles.list("package", feedPackages)).find((p) => p.id === c.packageId) as { visibility?: string } | undefined) : null);
@@ -465,7 +477,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     jigsawListRouter(
       {
         // what the search has read is forgotten when a jigsaw is made, changed or deleted, so the next question sees it
-        add: async (input) => written(jigsaw.add(Grades.without(JigsawTexts.asNew(input)))),
+        add: async (input) => written(jigsaw.add(PictureVersions.without(Grades.without(JigsawTexts.asNew(input))))),
         update: async (id, input) => {
           const before = await jigsawById(id);
           const saved = await saveChange(id, input, before);
@@ -489,7 +501,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     if (!c || !(isOwnerOf(c, askerOf(req)) || (await isAdmin(askerOf(req))))) return bad(res, "No picture.", 404);
     next();
   });
-  router.use("/jigsaw-image", jigsawImageRouter(images, originals, jigsawExists, thumbs));
+  router.use("/jigsaw-image", jigsawImageRouter(images, originals, jigsawExists, thumbs, pictureStored));
   router.use("/jigsaw-pieces", jigsawPiecesRouter(pieces, jigsawExists));
   // signing in with Firebase, beside the users above (which are not changed): the account is shared with Seven Friends
   router.use("/session", logons.session);

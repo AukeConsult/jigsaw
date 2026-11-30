@@ -11,8 +11,12 @@ const USER_HEADER = "X-Jigsaw-User";
 /** Who the call says it is from (nothing when it says nobody). */
 export const askerOf = (req: express.Request): string | undefined => req.get(USER_HEADER) || undefined;
 
-/** The answer that says why not. */
-export const bad = (res: express.Response, error: string, status = 400): void => void res.status(status).json({ error });
+/** The answer that says why not. It is never kept: what a route had said of the thing it was about to give (how long to keep it, its tag) does not go with a "no". */
+export const bad = (res: express.Response, error: string, status = 400): void => {
+  res.set("Cache-Control", "no-cache");
+  res.removeHeader("ETag");
+  res.status(status).json({ error });
+};
 
 const METHODS = ["use", "get", "post", "put", "patch", "delete"] as const;
 

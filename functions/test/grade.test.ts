@@ -45,12 +45,15 @@ describe("the class of a picture or a package", () => {
     expect(JigsawSearch.mine(all, query).items.map((j) => j.id)).toEqual(["new-c", "private-kept-a", "b", "new-a", "old-c", "old-a"]);
   });
 
-  it("gives the packages their turns by class, then by priority", () => {
-    const tiles = [new PackageItem(pack("c-high", { priority: 9 })), new PackageItem(pack("a", { grade: "A" })), new PackageItem(pack("b", { grade: "B" })), new PackageItem(pack("c-low")), new PackageItem(pack("private-a", { grade: "A", visibility: "owner" }))];
-    for (let seed = 0; seed < 20; seed++) {
-      const turns = HomeFeed.turns(tiles, seed).map((t) => t.id);
-      expect(turns.slice(0, 3)).toEqual(["a", "b", "c-high"]);
-    }
+  it("orders the packages by class, then the newest first, and not by priority", () => {
+    const tiles = [
+      new PackageItem(pack("c-old", { createdAt: 1, priority: 9 })),
+      new PackageItem(pack("a", { grade: "A", createdAt: 2 })),
+      new PackageItem(pack("b", { grade: "B", createdAt: 5 })),
+      new PackageItem(pack("c-new", { createdAt: 3 })),
+      new PackageItem(pack("private-a", { grade: "A", visibility: "owner", createdAt: 4 })),
+    ];
+    expect(HomeFeed.packages(tiles, []).map((p) => p.tile.id)).toEqual(["a", "b", "private-a", "c-new", "c-old"]);
   });
 });
 

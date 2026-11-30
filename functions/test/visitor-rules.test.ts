@@ -169,6 +169,16 @@ describe("a visitor without a name", () => {
 });
 
 describe("a visitor who gives a name", () => {
+  it("V6 is asked to make an account only without a name and without a sign-in that is verified for one", () => {
+    const nameless = { anonymous: true };
+    expect(Anonymous.asksForAccount(nameless, [])).toBe(true); // nobody signed in, or a login that is verified for nothing
+    expect(Anonymous.asksForAccount(nameless, [{ id: "mine" }])).toBe(false);
+    expect(Anonymous.asksForAccount(nameless, [{ id: "one" }, { id: "two" }])).toBe(false);
+    expect(Anonymous.asksForAccount(nameless, null)).toBe(false); // the sign-in is not known yet: not shown to be taken away again
+    expect(Anonymous.asksForAccount({}, [])).toBe(false); // it has a name
+    expect(Anonymous.asksForAccount(null, [])).toBe(false); // nobody plays
+  });
+
   it("V6 keeps the same UID, with the pictures and rounds, which say the name from then on", async () => {
     const { call, add, picture, visitor, start, move, plays, jigsaws } = setup();
     const id = await visitor();

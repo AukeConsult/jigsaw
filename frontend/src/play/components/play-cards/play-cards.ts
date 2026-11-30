@@ -15,7 +15,7 @@ import { PlayListFilter, listQuestion } from '../../play-list-filter';
 import { PlayCard } from '../play-card/play-card';
 
 /**
- * **The home page: the service decides what is on it** (`FeedEngine`, through `FeedService.home`: found, filtered and mixed there), and this draws the tiles in the order they come. All the jigsaws, the newest first, as cards (no search, no list view and no count), filtered by what the preferences chose: the next page when the end comes into view. **The tiles keep the shapes of their
+ * **The home page: the service decides what is on it** (`FeedEngine`, through `FeedService.home`: found, filtered and ordered there), and this draws the tiles in the order they come. All the jigsaws, the newest first, as cards (no search, no list view and no count), filtered by what the preferences chose: the next page when the end comes into view. **The tiles keep the shapes of their
  * pictures** and lie in lines that are filled from side to side (`.tile-rows` in `styles.scss`): all a tile says here is its shape (`TileShapes`).
  */
 @Component({
@@ -41,9 +41,6 @@ export class PlayCards implements OnInit {
   protected readonly isPicture = isPicture;
   /** some of the tiles are pictures or packages (with neither, it is said that there is no picture) */
   protected readonly hasContent = computed(() => this.tiles().some((tile) => isPicture(tile.item) || tile.item instanceof PackageItem));
-  /** this visit's number: the same for every page of it, so nothing moves while one scrolls; another visit mixes anew */
-  private readonly seed = Math.floor(Math.random() * 0x7fffffff);
-
   /** the width of a tile for each unit of its height: the picture's own, and the plain one for the other tiles */
   protected shapeOf({ item }: HomeTile): number {
     return isPicture(item) ? TileShapes.of(item.summary.width, item.summary.height) : TileShapes.PLAIN;
@@ -91,7 +88,7 @@ export class PlayCards implements OnInit {
     this.loading.set(true);
     try {
       const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}) }; // only the favorites of the user, when the menu says so (nobody plays: no favorites, so everything)
-      const found = await this.feed.home(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest, this.seed);
+      const found = await this.feed.home(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest);
       if (ticket !== this.ticket) return;
       this.page = page;
       this.tiles.update((now) => {

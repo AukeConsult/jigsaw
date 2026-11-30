@@ -124,8 +124,8 @@
         </div>
       }
 
-      @if (users.anonymous()) {
-        <!-- a visitor without a name: a name and an alias, and the account they have is theirs for good, with all it has -->
+      @if (users.asksForAccount()) {
+        <!-- a visitor without a name (not for somebody signed in and verified, who has the box of their accounts below): a name and an alias, and the account they have is theirs for good, with all it has -->
         <div class="border rounded p-3">
           <p class="fw-semibold mb-1"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>{{ t('play.nameAccount.title') || 'Make your account' }}</p>
           <p class="small text-body-secondary mb-2">{{ t('play.guestKeep') || 'You are playing without a name. Make your own account to keep your pictures and rounds: they stay with it.' }}</p>

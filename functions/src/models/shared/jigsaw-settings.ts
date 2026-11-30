@@ -7,6 +7,7 @@ import { JigsawTexts, Translations } from './jigsaw-texts';
 import { JigsawMotives, MotiveLevel } from './motive';
 import { JigsawKind, JigsawKinds, PICTURE_MAX_SIDE } from './jigsaw-kind';
 import { CutShape, CutShapes } from './cut-shape';
+import { PictureVersions } from './picture-version';
 
 // A saved jigsaw: its settings, and the check of what comes from outside.
 
@@ -68,6 +69,8 @@ export interface JigsawSpec {
   visibility?: JigsawVisibility;
   /** a jigsaw: a clock counts how long each round takes (also when it says nothing: the default); `false` means no clock */
   timed?: boolean;
+  /** a jigsaw: when its picture was last stored, which is part of the picture's address (`PictureVersions`); set by the service only */
+  pictureAt?: number;
   /** a jigsaw: the name of the picture file it was made from (kept as information; not shown while playing) */
   pictureName?: string;
   /** a picture that belongs to a package: the id of the package (a package, `jigsaw-packages`, is a tile of the home page that holds pictures; they are linked by this and are not in the general list); none for an ordinary jigsaw */
@@ -120,14 +123,14 @@ export interface JigsawSpec {
 }
 
 /** What the page sends to make a jigsaw. */
-export type JigsawInput = Pick<JigsawSpec, 'name' | 'author' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'pictureName' | 'packageId' | 'description' | 'categories' | 'grade' | 'motive' | 'language' | 'translations' | 'width' | 'height' | 'gridSize' | 'gridVisible' | 'placed' | 'storeWidth' | 'snapPercent' | 'cutShape' | 'frameWidth' | 'lineWidth' | 'lineColor' | 'backColor'>;
+export type JigsawInput = Pick<JigsawSpec, 'name' | 'author' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'pictureAt' | 'pictureName' | 'packageId' | 'description' | 'categories' | 'grade' | 'motive' | 'language' | 'translations' | 'width' | 'height' | 'gridSize' | 'gridVisible' | 'placed' | 'storeWidth' | 'snapPercent' | 'cutShape' | 'frameWidth' | 'lineWidth' | 'lineColor' | 'backColor'>;
 
 /** The stored fields of a jigsaw except `placed` (the objects on its board, most of a big document) and the id: what a list that only names, counts or ranks jigsaws reads. A test keeps it in step with `JigsawInput`. */
-export const JIGSAW_HEAD_FIELDS = ['name', 'author', 'ownerUid', 'kind', 'visibility', 'timed', 'pictureName', 'packageId', 'description', 'categories', 'grade', 'motive', 'language', 'translations', 'width', 'height', 'gridSize', 'gridVisible', 'storeWidth', 'snapPercent', 'cutShape', 'frameWidth', 'lineWidth', 'lineColor', 'backColor', 'createdAt'] as const satisfies readonly (keyof JigsawInput | 'createdAt')[];
+export const JIGSAW_HEAD_FIELDS = ['name', 'author', 'ownerUid', 'kind', 'visibility', 'timed', 'pictureAt', 'pictureName', 'packageId', 'description', 'categories', 'grade', 'motive', 'language', 'translations', 'width', 'height', 'gridSize', 'gridVisible', 'storeWidth', 'snapPercent', 'cutShape', 'frameWidth', 'lineWidth', 'lineColor', 'backColor', 'createdAt'] as const satisfies readonly (keyof JigsawInput | 'createdAt')[];
 
 /** A jigsaw as it comes from outside (the page, the API): it checks itself. */
 export class JigsawSettings {
-  constructor(readonly input: { name?: unknown; author?: unknown; ownerUid?: unknown; kind?: unknown; visibility?: unknown; timed?: unknown; pictureName?: unknown; packageId?: unknown; description?: unknown; categories?: unknown; grade?: unknown; motive?: unknown; language?: unknown; translations?: unknown; width?: unknown; height?: unknown; gridSize?: unknown; gridVisible?: unknown; placed?: unknown; storeWidth?: unknown; snapPercent?: unknown; cutShape?: unknown; frameWidth?: unknown; lineWidth?: unknown; lineColor?: unknown; backColor?: unknown }) {}
+  constructor(readonly input: { name?: unknown; author?: unknown; ownerUid?: unknown; kind?: unknown; visibility?: unknown; timed?: unknown; pictureAt?: unknown; pictureName?: unknown; packageId?: unknown; description?: unknown; categories?: unknown; grade?: unknown; motive?: unknown; language?: unknown; translations?: unknown; width?: unknown; height?: unknown; gridSize?: unknown; gridVisible?: unknown; placed?: unknown; storeWidth?: unknown; snapPercent?: unknown; cutShape?: unknown; frameWidth?: unknown; lineWidth?: unknown; lineColor?: unknown; backColor?: unknown }) {}
 
   /**
    * A side of a jigsaw whose grid points are half a step in from the edge, made to fit the grid: a whole number of steps (at least one, at most
@@ -216,6 +219,7 @@ export class JigsawSettings {
       ...(picture ? { kind: 'picture' as const } : {}), // a ready jigsaw is what none says
       ...(i.visibility === 'owner' || i.visibility === 'hidden' ? { visibility: i.visibility } : {}), // `everyone` is what none says
       ...(i.timed === false ? { timed: false } : {}), // timed is what none says
+      ...(PictureVersions.kept(i.pictureAt) ? { pictureAt: PictureVersions.kept(i.pictureAt) } : {}),
       ...(typeof i.pictureName === 'string' && i.pictureName.trim() ? { pictureName: i.pictureName.trim() } : {}),
       ...(typeof i.packageId === 'string' && i.packageId ? { packageId: i.packageId } : {}),
       ...(typeof i.description === 'string' && i.description.trim() ? { description: i.description.trim() } : {}),
@@ -249,6 +253,7 @@ export class JigsawSettings {
       ...(JigsawKinds.isPicture(doc) ? { kind: 'picture' as const } : {}),
       ...(doc.visibility === 'owner' || doc.visibility === 'hidden' ? { visibility: doc.visibility } : {}),
       ...(doc.timed === false ? { timed: false } : {}),
+      ...(PictureVersions.kept(doc.pictureAt) ? { pictureAt: doc.pictureAt } : {}),
       ...(doc.pictureName ? { pictureName: doc.pictureName } : {}),
       ...(doc.packageId ? { packageId: doc.packageId } : {}),
       ...(doc.description ? { description: doc.description } : {}),

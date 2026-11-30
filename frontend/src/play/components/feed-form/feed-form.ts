@@ -167,11 +167,9 @@ export class PlayFeedForm implements OnInit {
       title: this.title(),
       text: this.text(),
       ...(this.kind === 'offer' ? { label: this.label(), link: this.link() } : {}),
-      ...(this.kind === 'package' ? { price: this.cents(), currency: this.currency(), categories: this.categories() } : { route: this.route() }),
+      ...(this.kind === 'package' ? { price: this.cents(), currency: this.currency(), categories: this.categories() } : { route: this.route(), slot: num(this.slot()), priority: num(this.priority()) }),
       from: dayToMs(this.from(), false),
       to: dayToMs(this.to(), true),
-      slot: num(this.slot()),
-      priority: num(this.priority()),
     };
   }
 
