@@ -168,6 +168,9 @@ export const jigsawMenu: PlayMenu = (user) => [
 /** The menu of the page of a picture (where it is changed, and its rounds are): the way home and the way back to the list of the user's pictures. */
 export const pictureMenu: PlayMenu = () => [BRAND, { icon: 'bi-images', route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' }, HELP];
 
+/** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a link leads to, which have their own buttons (the challenge page and the welcome page of a picture). */
+export const nullMenu: PlayMenu = () => null;
+
 /** The menu of the page where a round of a picture is started: only the way home (the brand) and Help; the page is the choice of the pieces and the difficulty. */
 export const roundMenu: PlayMenu = () => [BRAND, HELP];
 

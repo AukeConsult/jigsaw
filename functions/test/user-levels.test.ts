@@ -76,7 +76,7 @@ async function setup() {
   const jigsaws = memoryJigsaws();
   const pieces = memoryPieces();
   const plays = memoryPlays();
-  const app = createJigsawApp({ ...noTiles(), users, plays, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), viewKeySecret: TEST_KEY_SECRET, accountPictures: memoryImages(), favorites: memoryFavorites(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { verifier, accounts, directory } });
+  const app = createJigsawApp({ ...noTiles(), users, plays, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), viewKeySecret: TEST_KEY_SECRET, accountPictures: memoryImages(), favorites: memoryFavorites(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { verifier, accounts, directory }, shares: { version: async () => 0, renew: async () => undefined } });
   for (const [id, uid] of [["boss", "fb-boss"], ["boss2", "fb-boss2"], ["pub", "fb-pub"], ["plain", "fb-plain"]]) await users.changeLogons(id, () => [uid]);
   await users.update("boss", { level: "admin" });
   await users.update("boss2", { level: "admin" });
@@ -414,6 +414,17 @@ describe("an admin in an account has the rights of an admin there", () => {
     expect((await users.get("pub"))?.name).toBe("Pub renamed");
     expect((await asAdmin("put", "/jigsaw-levels/pub").send({ level: "user" })).status).toBe(200);
     expect((await users.get("pub"))?.level).toBeUndefined();
+  });
+
+  it("does not get the link of a private picture: only its owner may decide to show it", async () => {
+    const { asAdmin, call, make } = await inside("plain");
+    const theirs = (await make("plain", "plain", { visibility: "owner" })).body as JigsawSpec;
+    expect((await asAdmin("get", `/jigsaw/${theirs.id}/share`)).status).toBe(404);
+    expect((await asAdmin("post", `/jigsaw/${theirs.id}/share`)).status).toBe(404);
+    expect((await call("get", `/jigsaw/${theirs.id}/share`, "boss", "boss")).status).toBe(404); // nor as themself
+    expect((await call("get", `/jigsaw/${theirs.id}/share`, "plain", "plain")).status).toBe(200); // the owner does
+    const own = (await make("boss", "boss", { visibility: "owner" })).body as JigsawSpec;
+    expect((await call("get", `/jigsaw/${own.id}/share`, "boss", "boss")).status).toBe(200); // and an admin of a picture of their own
   });
 
   it("is only for the login of an admin: the account has no such rights with its own login", async () => {

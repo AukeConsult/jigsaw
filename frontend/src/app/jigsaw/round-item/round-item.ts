@@ -41,6 +41,8 @@ export class RoundItem {
   readonly player = input(true);
   /** the jigsaw has a clock: the time played is shown */
   readonly timed = input(true);
+  /** nothing of the jigsaw may be shared (hidden, or of a hidden package): no Challenge */
+  readonly noShare = input<boolean>();
   /** the address of the picture of the jigsaw, and its name: for a list of rounds of many jigsaws */
   readonly picture = input<string>();
   readonly name = input<string>();

@@ -63,6 +63,40 @@ describe("a picture entry", () => {
   });
 });
 
+describe("taking the challenge of a round", () => {
+  const piecesOf = async (app: Parameters<typeof request>[0], jigsawId: string, playId: string) => (await as(app, "anna").get(`${startUrl(jigsawId)}/${playId}`)).body.pieces as JigsawPiece[];
+  const edges = (pieces: JigsawPiece[]) => pieces.map(({ number, col, row, size, top, right, bottom, left, shape }) => ({ number, col, row, size, top, right, bottom, left, shape })).sort((x, y) => x.number - y.number);
+
+  it("gives exactly the same cut, difficulty and clock, with nothing in place and who sees it chosen by the taker", async () => {
+    const { app, picture } = await setup();
+    const theirs = (await as(app, "anna").post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(big, 40), timed: false, cutShape: "wave" })).body as PlaySpec;
+    const res = await as(app, "bo").post(startUrl(picture.id)).send({ userId: "bo", challengeOf: theirs.id, private: true });
+    expect(res.status).toBe(201);
+    expect(res.body).toMatchObject({ userId: "bo", cut: theirs.cut, snapPercent: 40, timed: false, private: true, total: theirs.total, fresh: true });
+    const taken = await as(app, "bo").get(`${startUrl(picture.id)}/${res.body.id}`);
+    expect(edges(taken.body.pieces)).toEqual(edges(await piecesOf(app, picture.id, theirs.id)));
+    // pressed again before a piece is moved: one round, not two
+    await as(app, "bo").post(startUrl(picture.id)).send({ userId: "bo", challengeOf: theirs.id });
+    expect((await as(app, "bo").get(`${startUrl(picture.id)}/${res.body.id}`)).status).toBe(404);
+  });
+
+  it("is refused for a private round of another and for a round that is not there", async () => {
+    const { app, picture } = await setup();
+    const secret = (await as(app, "anna").post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small), private: true })).body as PlaySpec;
+    for (const challengeOf of [secret.id, "nothing", "a/b", 7]) {
+      expect((await as(app, "bo").post(startUrl(picture.id)).send({ userId: "bo", challengeOf })).status).toBe(404);
+    }
+  });
+
+  it("starts a ready jigsaw as any round of it: it is the same for everybody", async () => {
+    const { app, ready } = await setup();
+    const theirs = (await as(app, "anna").post(startUrl(ready.id)).send({ userId: "anna" })).body as PlaySpec;
+    const res = await as(app, "bo").post(startUrl(ready.id)).send({ userId: "bo", challengeOf: theirs.id });
+    expect(res.status).toBe(201);
+    expect(res.body).not.toHaveProperty("cut");
+  });
+});
+
 describe("a round of a picture", () => {
   it("needs the number of pieces and the difficulty, and only the numbers that are offered", async () => {
     const { app, picture } = await setup();

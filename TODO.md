@@ -100,7 +100,7 @@ Playing a round will later give a **score**. Now a round has only the pieces mat
 
 ## Challenges
 
-Only the way in is there: every round of one's own that is shown has **Challenge** (`app-challenge-button`), which shares a preview link (`/s/<jigsaw id>/challenge/<play id>`) leading to `/play/challenge/<jigsaw id>/<play id>`, a page that shows the round and says playing a challenge is not ready. To do: plan what a challenge is (a friend plays the same jigsaw, timed; see "Not done yet: invites" in `docs/guide/rounds-and-plays.md`, which says to read first how Seven Friends does its invites), decide whether the link should show a private round (it does not now; the owner's link opens a private picture, as Share does), and build the playing of it on that page (then change its help, `help/challenge.md`, and the lines about Challenge in the other help pages).
+Only the way in is there: every round of one's own that is shown has **Challenge** (`app-challenge-button`), which shares a preview link (`/s/<jigsaw id>/challenge/<play id>`) leading to `/play/challenge/<jigsaw id>/<play id>`, a page with the picture, who challenges, their result and Take the challenge (a round with the exact cut of theirs). To do: plan what a challenge is (a friend plays the same jigsaw, timed; see "Not done yet: invites" in `docs/guide/rounds-and-plays.md`, which says to read first how Seven Friends does its invites), decide whether the link should show a private round (it does not now; the owner's link opens a private picture, as Share does), and build the comparing of the two results (then change its help, `help/challenge.md`).
 
 ## Translate the texts of the new app (`play`)
 

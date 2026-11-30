@@ -8,4 +8,4 @@ The puzzles others are doing and have solved, the last one worked on first.
 - Show them as a list or as cards.
 - Your own rounds are always listed for you. Choose **View public** or **View private** on each.
 - Only rounds set to **View public** of pictures that everybody sees are listed.
-- On a round of your own, **Challenge** sends an invitation (challenges are not ready yet). Whoever gets the link sees the round, unless it is private. With a private picture of your own they can also see and play the picture.
+- On a round of your own, **Challenge** sends an invitation. Whoever gets the link sees the round, unless it is private. With a private picture of your own they can also see and play the picture. Nothing hidden can be shared: no hidden picture and no hidden package.

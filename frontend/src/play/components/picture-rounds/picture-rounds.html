@@ -4,14 +4,12 @@
     @if (failed()) {
       <div class="alert alert-warning py-2 small" role="alert">{{ t('play.roundsFailed') || 'Could not read the rounds: try again.' }}</div>
     }
-    @if (games() === null) {
-      <div class="text-body-secondary" role="status">{{ t('jigsawPlay.opening') || 'Opening the jigsaw…' }}</div>
-    } @else if (!games()!.length) {
+    @if (games()?.length === 0) {
       <div class="text-center py-4 px-3 rounded-3 border bg-body bg-opacity-75" role="status">
         <i class="bi bi-play-circle icon-xl d-block mb-1 text-primary" aria-hidden="true"></i>
         <div class="fw-semibold">{{ t('play.noPictureRounds') || 'No rounds have been played of this picture yet.' }}</div>
       </div>
-    } @else {
+    } @else if (games()) {
       <app-round-list [games]="games()!" (gamesChange)="updated($event)" [me]="users.player()" [players]="true" [onePicture]="true" [timed]="timed()" [(view)]="view" />
     }
   }

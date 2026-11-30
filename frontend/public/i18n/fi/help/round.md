@@ -9,4 +9,4 @@ Katso kuvaa ja valmistele kierros.
 - **Jatka** jatkaa omaasi; **Katso** näyttää toisen pelaajan kierroksen, jota et voi muuttaa.
 - Näytä kierrokset luettelona tai kortteina.
 - Ylläpitäjä asettaa täällä myös julkisen sisällön **Luokan** (A, B tai C) ja muuttaa kohtaa **Nimi ja kategoriat**.
-- Omalla kierroksellasi **Haasta** lähettää kutsun (haasteet eivät ole vielä valmiita). Linkin saaja näkee kierroksen, ellei se ole yksityinen. Oman yksityisen kuvasi hän voi myös nähdä ja koota.
+- Omalla kierroksellasi **Haasta** lähettää kutsun. Linkin saaja näkee kierroksen, ellei se ole yksityinen. Oman yksityisen kuvasi hän voi myös nähdä ja koota. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja.

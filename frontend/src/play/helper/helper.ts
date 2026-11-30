@@ -141,8 +141,8 @@ export class Helper implements OnInit, OnDestroy {
     if (this.dragging()) return; // the drag has it: the page and its place are seen to when it is let go
     const { width, height } = this.host.nativeElement.getBoundingClientRect();
     this.reserve();
-    if (this.docked()) {
-      this.lastSize = null; // the size of the bar says nothing about the box it becomes again
+    if (this.docked() || !width) {
+      this.lastSize = null; // the size of the bar, or of a menu that is not shown (a page with none), says nothing about the box it becomes again
       return;
     }
     const before = this.lastSize;

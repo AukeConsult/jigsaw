@@ -8,4 +8,4 @@ Les puzzles que d’autres font ou ont résolus, le dernier travaillé en premie
 - Affiche-les en liste ou en cartes.
 - Vos propres parties figurent toujours dans votre liste. Choisissez **Vue publique** ou **Vue privée** sur chacune.
 - Les parties des autres ne figurent que si elles sont en **Vue publique** et que tout le monde voit l’image.
-- Sur une de vos parties, **Défier** envoie une invitation (les défis ne sont pas encore prêts). La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image.
+- Sur une de vos parties, **Défier** envoie une invitation. La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué.

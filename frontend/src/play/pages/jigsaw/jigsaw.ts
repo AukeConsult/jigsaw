@@ -1,7 +1,9 @@
-import { Component, HostListener, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { playChallenge } from '../../../app/board/snap-sound';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
+import { PlayLook } from '../../../app/jigsaw/play-look';
 import { PuzzelBoard } from '../../../app/jigsaw/puzzel/puzzel-board';
 import { PuzzelDetails } from '../../../app/jigsaw/puzzel/puzzel-details';
 import { PuzzelRound } from '../../../app/jigsaw/puzzel/puzzel-round';
@@ -28,6 +30,11 @@ export class PlayJigsaw implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly id = this.route.snapshot.paramMap.get('id') ?? '';
+  private readonly look = inject(PlayLook);
+  /** this puzzle was opened by taking a challenge, which is not said yet: it is when the puzzle is there */
+  private readonly challenged = signal(this.view.wasChallenged());
+  /** "Challenge accepted" is on the screen */
+  protected readonly accepted = signal(false);
 
   /** whether the round of the puzzle is open yet (what came of it is `round.status`) */
   protected readonly opened = signal<'opening' | 'opened'>('opening');
@@ -35,6 +42,14 @@ export class PlayJigsaw implements OnInit, OnDestroy {
   constructor() {
     effect(() => this.view.solved.set(this.round.status() === 'ready' && this.round.solved())); // a finished puzzle: the menu has no help picture and no border pieces
     effect(() => this.view.viewOnly.set(this.round.status() === 'ready' && this.round.viewOnly())); // another player's: no tools for playing
+    effect(() => {
+      if (!this.challenged() || this.round.status() !== 'ready') return;
+      untracked(() => {
+        this.challenged.set(false);
+        this.accepted.set(true);
+        if (this.look.sound()) playChallenge(); // whoever has switched sound off hears nothing
+      });
+    });
   }
 
   ngOnDestroy(): void {

@@ -1,11 +1,12 @@
 import { Component, ElementRef, HostListener, effect, inject, input, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { platformOf } from '../../core/platform';
 import { ShareLinks } from '../share-link';
 
 /**
- * The Share button: it shares the page the person is on, or the address it is given. It opens the share dialog of the device, the one each system has
- * (Android, iPhone and iPad, Mac, Windows), where the browser has it; a browser without it gets a short list: copy the link, Facebook, X, WhatsApp, e-mail. Nothing is sent anywhere until the person chooses.
+ * The Share button: it shares the page the person is on, or the address it is given. A phone or tablet opens its own share dialog. A computer gets a short list (copy the link, Facebook, X, WhatsApp, e-mail), since its dialog
+ * seldom has Facebook, with More for that dialog where the browser has one. A phone whose browser has no dialog gets the list too. Nothing is sent anywhere until the person chooses.
  */
 @Component({
   selector: 'app-share-button',
@@ -41,6 +42,8 @@ export class ShareButton {
   protected readonly listTop = signal<number | null>(48);
   protected readonly listBottom = signal<number | null>(null);
   protected services: ReturnType<typeof ShareLinks.services> = [];
+  /** what More hands to the computer's own share dialog (null: the list has no More) */
+  protected readonly more = signal<ShareData | null>(null);
   /** the address of the last press: what Copy link copies */
   private sending = '';
 
@@ -62,18 +65,13 @@ export class ShareButton {
     const { title } = this.page();
     const url = make ? await make() : this.page().url; // (a browser that then no longer lets the dialog open gets the list below)
     this.sending = url;
-    // the share dialog of the device is used wherever the browser has one (Android, iPhone and iPad, Mac with Safari, Windows with Edge or Chrome): the apps and the people the person
-    // already shares with. Only a browser without it (for example Firefox on a computer) gets the short list below.
     const data = { title, url, ...(this.words() ? { text: this.words() } : {}) };
-    if (typeof navigator.share === 'function' && (typeof navigator.canShare !== 'function' || navigator.canShare(data))) {
-      try {
-        await navigator.share(data);
-        return;
-      } catch (err) {
-        if (err instanceof DOMException && err.name === 'AbortError') return; // the person closed the dialog
-        // the dialog could not be opened: the list is the way left
-      }
-    }
+    const dialog = typeof navigator.share === 'function' && (typeof navigator.canShare !== 'function' || navigator.canShare(data));
+    // on a phone or tablet the device's own dialog has the apps and the people the person already shares with
+    const platform = platformOf(navigator.userAgent, navigator.maxTouchPoints);
+    const handheld = platform === 'android' || platform === 'ios';
+    if (handheld && dialog && (await this.fromDevice(data))) return;
+    this.more.set(!handheld && dialog ? data : null);
     const at = button.getBoundingClientRect();
     const below = at.top < window.innerHeight / 2;
     this.listTop.set(below ? Math.round(at.bottom) + 4 : null);
@@ -81,6 +79,23 @@ export class ShareButton {
     this.services = ShareLinks.services(url, this.words() || title);
     this.copied.set(false);
     this.open.update((now) => !now);
+  }
+
+  protected async pressMore(data: ShareData): Promise<void> {
+    this.open.set(false);
+    if (await this.fromDevice(data)) return;
+    this.more.set(null);
+    this.open.set(true);
+  }
+
+  /** The device's own share dialog; false when it could not be opened, and the list is then the way left (closing it is the person's choice, not a failure). */
+  private async fromDevice(data: ShareData): Promise<boolean> {
+    try {
+      await navigator.share(data);
+      return true;
+    } catch (err) {
+      return err instanceof DOMException && err.name === 'AbortError';
+    }
   }
 
   protected async copy(): Promise<void> {

@@ -1444,6 +1444,34 @@ play-jigsaw .jigsaw-play {
   height: 100%;
 }
 
+// "Challenge accepted", in the middle of the screen as the puzzle of a challenge opens: over the play, gone after ten seconds, and it never takes a click
+.challenge-accepted {
+  position: fixed;
+  inset: 0;
+  z-index: var(--app-z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
+  font-size: var(--app-fs-heading);
+  animation: challenge-accepted 10s ease both; // (only the light changes, so it also fades for those who ask for less motion)
+}
+
+@keyframes challenge-accepted {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 .play-frame {
   // the frame of the app: it covers the page, over everything on it, takes no clicks itself (only what it shows does) and shows the helper
   position: fixed;

@@ -4,7 +4,7 @@
 </div>
 <div [class]="view() === 'list' ? 'list-group' : 'row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3'" [attr.role]="view() === 'list' ? 'list' : null">
   @for (game of games(); track game.play.id) {
-    <app-round-item [game]="game.play" [jigsawId]="game.jigsaw.id" [name]="onePicture() ? undefined : texts.of(game.jigsaw).name" [picture]="onePicture() && view() === 'list' ? undefined : pictureUrl(game.jigsaw)" [mine]="game.play.userId === me()" [player]="players()" [shape]="view()" [cardInfo]="onePicture() ? 'info' : cardInfo()" [timed]="timed() && game.play.timed !== false" [from]="from()"
+    <app-round-item [game]="game.play" [jigsawId]="game.jigsaw.id" [name]="onePicture() ? undefined : texts.of(game.jigsaw).name" [picture]="onePicture() && view() === 'list' ? undefined : pictureUrl(game.jigsaw)" [mine]="game.play.userId === me()" [player]="players()" [shape]="view()" [cardInfo]="onePicture() ? 'info' : cardInfo()" [timed]="timed() && game.play.timed !== false" [from]="from()" [noShare]="game.jigsaw.noShare"
                     (changed)="changed($event)" (removed)="removed(game)" />
   }
 </div>

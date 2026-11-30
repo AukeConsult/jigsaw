@@ -47,6 +47,11 @@ export class JigsawVisibilities {
   static listed(visibility: string | undefined): boolean {
     return visibility !== 'hidden';
   }
+
+  /** **Nothing hidden is ever shared** (no Share, no Challenge, not by its owner either): not a hidden picture or jigsaw, and not a picture of a hidden package (`pack`: its package, when it is in one). */
+  static noSharing(jigsaw: { visibility?: string }, pack?: { visibility?: string } | null): boolean {
+    return jigsaw.visibility === 'hidden' || pack?.visibility === 'hidden';
+  }
 }
 
 /** A jigsaw: a name and its size in pixels. */
@@ -110,6 +115,8 @@ export interface JigsawSpec {
    * people who may see such a jigsaw, and it is made again at every answer (it runs out after some hours). A jigsaw that everybody sees has none. Not in `JigsawInput`, so `stored()` never keeps it.
    */
   imageKey?: string;
+  /** OUTPUT ONLY, never stored: nothing of it may be shared (`JigsawVisibilities.noSharing`), said by the API in the answers a page offers sharing from */
+  noShare?: true;
 }
 
 /** What the page sends to make a jigsaw. */

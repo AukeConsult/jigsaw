@@ -1,7 +1,6 @@
 # Herausforderung
 
-Die Runde, mit der dich jemand eingeladen hat.
+Jemand fordert dich heraus: das Bild und wie weit die Person kam.
 
-- Tippe auf **Ansehen**, um die Runde zu sehen.
-- Eine private Runde wird anderen nicht gezeigt.
-- Eine Herausforderung zu spielen geht noch nicht. Tippe auf **Startseite anzeigen** und spiele.
+- Tippe auf **Herausforderung annehmen**: deine Runde startet sofort, mit genau denselben Teilen, gleicher Schwierigkeit und Uhr. Läuft bei dir schon eine Runde dieses Bildes, wird diese geöffnet.
+- Eine private Runde wird anderen nicht gezeigt. Tippe auf **Runde ansehen**, um ihre anzusehen.

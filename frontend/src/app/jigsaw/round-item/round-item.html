@@ -53,7 +53,9 @@
             @if (g.private) {
               <span class="picture-mark badge position-absolute bottom-0 end-0 m-1 pe-none" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock" aria-hidden="true"></i></span>
             }
-            <app-challenge-button class="position-absolute top-0 start-0 m-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
+            @if (!noShare()) {
+              <app-challenge-button class="position-absolute top-0 start-0 m-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
+            }
             <button type="button" class="btn btn-overlay position-absolute top-0 end-0 m-1 z-2" [title]="t('jigsawPage.delete') || 'Delete'" [attr.aria-label]="t('jigsawPage.delete') || 'Delete'" (click)="confirming.set(true)"><i class="bi bi-trash" aria-hidden="true"></i></button>
           }
         }
@@ -123,7 +125,9 @@
       <i class="bi" [class.bi-play-fill]="goesOn" [class.bi-eye]="!goesOn" aria-hidden="true"></i><span class="round-action-text">@if (goesOn) { {{ t('jigsawPage.continue') || 'Continue' }} } @else { {{ t('jigsawPage.look') || 'Look' }} }</span>
     </a>
     @if (mine()) {
-      <app-challenge-button [jigsawId]="jigsawId()" [playId]="g.id" [asLink]="true" />
+      @if (!noShare()) {
+        <app-challenge-button [jigsawId]="jigsawId()" [playId]="g.id" [asLink]="true" />
+      }
       <button type="button" class="link-action danger text-nowrap" [title]="t('jigsawPage.delete') || 'Delete'" (click)="confirming.set(true)"><i class="bi bi-trash" aria-hidden="true"></i><span class="round-action-text">{{ t('jigsawPage.delete') || 'Delete' }}</span></button>
     }
   </ng-template>

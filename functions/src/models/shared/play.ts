@@ -227,6 +227,24 @@ export class Plays {
     return { play: { ...started.play, cut: { columns: layout.columns, rows: layout.rows, grid: layout.grid, ...(shape ? { shape } : {}) }, snapPercent: choice.snapPercent, ...(choice.timed === false ? { timed: false as const } : {}) }, positions: started.positions, pieces };
   }
 
+  /**
+   * Starts a round with the exact cut of another, to take its challenge: the same pieces with the same edges and shape, the same difficulty and clock; only where the pieces lie to begin with is new. `pieces` are those
+   * of the other round. Only a round with a cut of its own can be started like this (a ready jigsaw is the same for everybody as it is). Who sees the new round is not taken from the other.
+   */
+  static startLike(
+    original: Pick<PlaySpec, 'jigsawId' | 'cut' | 'snapPercent' | 'timed'>,
+    pieces: readonly JigsawPiece[],
+    user: { id: string; name: string },
+    now: number,
+    random: () => number = Math.random,
+  ): { play: Omit<PlaySpec, 'id'>; positions: PlayPositions; pieces: JigsawPiece[] } | { error: string } {
+    const { cut, snapPercent } = original;
+    if (!cut || snapPercent === undefined || !pieces.length) return { error: 'That round has no cut of its own to start from.' };
+    const started = Plays.start({ id: original.jigsawId, width: cut.columns * cut.grid, height: cut.rows * cut.grid, gridSize: cut.grid }, user, pieces, now, random);
+    if ('error' in started) return started;
+    return { play: { ...started.play, cut: { ...cut }, snapPercent, ...(original.timed === false ? { timed: false as const } : {}) }, positions: started.positions, pieces: [...pieces] };
+  }
+
   /** The number of pieces to have chosen when the round is started: the offered one nearest to the one the person chose last time, one that is not in `avoid` (sizes already solved) if there is one; none when nothing is offered. */
   static choiceNear(options: readonly PieceChoice[], wanted: number, avoid: readonly number[] = []): PieceChoice | undefined {
     const open = options.filter((o) => !avoid.includes(o.count));

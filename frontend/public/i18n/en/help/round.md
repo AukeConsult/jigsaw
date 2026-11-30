@@ -9,4 +9,4 @@ Look at the picture and get a round ready.
 - **Continue** goes on with yours; **Look** shows the round of another player, which you cannot change.
 - Show the rounds as a list or as cards.
 - An admin also sets the **Class** (A, B or C) of what is public here, and changes its **Name and categories**.
-- On a round of your own, **Challenge** sends an invitation (challenges are not ready yet). Whoever gets the link sees the round, unless it is private. With a private picture of your own they can also see and play the picture.
+- On a round of your own, **Challenge** sends an invitation. Whoever gets the link sees the round, unless it is private. With a private picture of your own they can also see and play the picture. Nothing hidden can be shared: no hidden picture and no hidden package.

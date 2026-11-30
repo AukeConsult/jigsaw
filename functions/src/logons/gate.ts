@@ -119,6 +119,8 @@ export function createGate(deps: { verifier: TokenVerifier; users: UserStore; di
         // account, with its own level (choosing it is not going into somebody else's account). The page shows the same (`JigsawUserService.admin`).
         const named = actingAs(req);
         if (viaAdmin && (!named.length || named.some((id) => { const mine = own.find((u) => u.id === id); return !mine || UserLevels.isAdmin(UserLevels.of(mine)); }))) res.locals.byAdmin = true;
+        // in somebody else's account: what is for the owner alone (the link of a private picture) is refused
+        if (viaAdmin && named.some((id) => !own.some((u) => u.id === id))) res.locals.inOthersAccount = true;
       }
       for (const id of actingAs(req)) {
         if (viaAdmin) continue;

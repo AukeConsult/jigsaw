@@ -1,4 +1,4 @@
-// The sounds of a puzzle, made by the browser itself (no sound files): a piece that clicks into place, in the style the player chose, the soft tap of a piece picked up or put down, and the little cheer halfway.
+// The sounds of a puzzle, made by the browser itself (no sound files): a piece that clicks into place, in the style the player chose, the soft tap of a piece picked up or put down, the little cheer halfway and the jingle of a challenge taken.
 // A browser plays sound only after the person has pressed something: picking up and letting go of a piece are such presses.
 
 import { SoundStyle } from '../models/shared/play-look';
@@ -78,6 +78,19 @@ export function playTap(what: 'pick' | 'drop', style: SoundStyle = 'click'): voi
     if (style === 'chime') tone(audio, now, pick ? 1046 : 784, 0.18, 0.05);
     else if (style === 'wood') tone(audio, now, pick ? 420 : 280, 0.06, 0.12, 'triangle');
     else noise(audio, now, pick ? 0.025 : 0.045, 0.14, pick ? (style === 'cardboard' ? 1500 : 3500) : style === 'cardboard' ? 700 : 1600);
+  });
+}
+
+/** Gets the sound ready while a press is being handled: a sound that is to be played only after something has been fetched is otherwise silent in some browsers (an iPhone). */
+export function wakeSound(): void {
+  sound(() => undefined);
+}
+
+/** The jingle of a challenge taken: a short fanfare, three quick notes and a held chord on top. */
+export function playChallenge(): void {
+  sound((audio, now) => {
+    [392, 523, 659].forEach((pitch, i) => tone(audio, now + i * 0.13, pitch, 0.18, 0.14, 'triangle'));
+    [523, 659, 784, 1046].forEach((pitch) => tone(audio, now + 0.42, pitch, 1.1, 0.07, 'triangle'));
   });
 }
 

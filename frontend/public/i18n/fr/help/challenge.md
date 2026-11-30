@@ -1,7 +1,6 @@
 # Défi
 
-La partie avec laquelle quelqu’un vous a invité.
+Quelqu’un vous défie : l’image et jusqu’où il est allé.
 
-- Appuyez sur **Regarder** pour voir la partie.
-- Une partie privée n’est pas montrée aux autres.
-- Il n’est pas encore possible de jouer un défi. Appuyez sur **Afficher la page d’accueil** et jouez.
+- Appuyez sur **Relever le défi** : votre partie commence aussitôt, avec exactement les mêmes pièces, la même difficulté et le même chrono. Si vous avez déjà une partie de cette image en cours, c’est elle qui s’ouvre.
+- Une partie privée n’est pas montrée aux autres. Appuyez sur **Voir la partie** pour regarder la sienne.

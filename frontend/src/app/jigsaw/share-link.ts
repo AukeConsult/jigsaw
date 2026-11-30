@@ -1,4 +1,4 @@
-/** Where an address can be shared to, for a browser that has no share dialog of its own. */
+/** Where an address can be shared to from the app's own list: on a computer, and in a browser that has no share dialog of its own. */
 export class ShareLinks {
   /** The links that open each service with the page ready to be posted. Nothing is sent anywhere until the person presses one. */
   static services(url: string, title: string): { key: 'facebook' | 'x' | 'whatsapp' | 'email'; icon: string; name: string; href: string }[] {

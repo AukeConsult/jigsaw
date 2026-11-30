@@ -9,4 +9,4 @@ Bekijk de afbeelding en maak een ronde klaar.
 - **Verder** gaat verder met de jouwe; **Kijken** toont de ronde van een andere speler, die je niet kunt veranderen.
 - Toon de rondes als lijst of als kaarten.
 - Een admin stelt hier ook de **Klasse** (A, B of C) van wat openbaar is in en wijzigt **Naam en categorieën**.
-- Bij een eigen ronde verstuurt **Uitdagen** een uitnodiging (uitdagingen zijn nog niet klaar). Wie de link krijgt, ziet de ronde, tenzij die privé is. Bij een eigen privéafbeelding kan die persoon de afbeelding ook zien en leggen.
+- Bij een eigen ronde verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet de ronde, tenzij die privé is. Bij een eigen privéafbeelding kan die persoon de afbeelding ook zien en leggen. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten.

@@ -8,4 +8,4 @@ Ret et af dine billeder og se runderne.
 - **Slet** fjerner billedet og alle runder.
 - Vis runderne som liste eller som kort.
 - En admin sætter også **Klasse** (A, B eller C) på et offentligt billede her.
-- På en af dine egne runder sender **Udfordr** en invitation (udfordringer er ikke klar endnu). Den, der får linket, ser runden, medmindre den er privat. Er billedet dit eget og privat, kan de også se og lægge billedet.
+- På en af dine egne runder sender **Udfordr** en invitation. Den, der får linket, ser runden, medmindre den er privat. Er billedet dit eget og privat, kan de også se og lægge billedet. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker.

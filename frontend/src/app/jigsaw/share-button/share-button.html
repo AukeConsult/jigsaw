@@ -14,6 +14,11 @@
           <a class="dropdown-item d-flex align-items-center gap-2" role="menuitem" [href]="s.href" target="_blank" rel="noopener noreferrer"><i class="bi" [class]="s.icon" aria-hidden="true"></i>{{ s.key === 'email' ? (t('jigsawShell.shareEmail') || 'E-mail') : s.name }}</a>
         </li>
       }
+      @if (more(); as data) {
+        <li role="none">
+          <button type="button" class="dropdown-item d-flex align-items-center gap-2" role="menuitem" (click)="pressMore(data)"><i class="bi bi-three-dots" aria-hidden="true"></i>{{ t('jigsawShell.shareMore') || 'More…' }}</button>
+        </li>
+      }
     </ul>
   }
 </ng-container>

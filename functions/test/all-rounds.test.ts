@@ -1,7 +1,7 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
-import { JigsawCut, JigsawPiece, Plays } from "../src/models";
+import { JigsawCut, JigsawPiece, JigsawVisibilities, Plays } from "../src/models";
 import type { JigsawSpec, PlaySpec } from "../src/models";
 import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
@@ -9,11 +9,11 @@ import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, m
 
 const choice = JigsawCut.pieceChoices(1200, 800)[0];
 
-async function setup() {
+async function setup(packages: { id: string; visibility: string }[] = []) {
   const jigsaws = memoryJigsaws();
   const plays = memoryPlays();
   const clock = { t: 1_000_000 };
-  const app = createJigsawApp({ now: () => clock.t, viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo") });
+  const app = createJigsawApp({ now: () => clock.t, viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), feedPackages: { list: async () => packages } as never, bought: { list: async () => [] } as never });
   const picture = async (name: string, visibility = "everyone") =>
     (await request(app).post("/jigsaw/api/jigsaw").set("X-Jigsaw-User", "anna").send({ name, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [], visibility })).body as JigsawSpec;
   /** a round with a piece moved in it, so it is worked on at `at` */
@@ -101,6 +101,39 @@ describe("everybody's rounds", () => {
     } while (next !== undefined && asks < 10);
     expect(asks).toBeGreaterThan(1);
     expect(seen).toEqual(Array.from({ length: 120 }, (_, i) => 120 - i));
+  });
+
+  it("says of a hidden picture, and of a picture of a hidden package, that nothing of it is shared", async () => {
+    expect(JigsawVisibilities.noSharing({ visibility: "hidden" })).toBe(true);
+    expect(JigsawVisibilities.noSharing({ visibility: "everyone" }, { visibility: "hidden" })).toBe(true);
+    expect(JigsawVisibilities.noSharing({ visibility: "owner" }, { visibility: "everyone" })).toBe(false);
+    expect(JigsawVisibilities.noSharing({})).toBe(false);
+    const t = await setup();
+    const hidden = await t.picture("Hidden", "hidden");
+    const open = await t.picture("Open");
+    await t.played(hidden.id, "anna", 200);
+    await t.played(open.id, "anna", 100);
+    const asked = [t.rounds("", "anna"), request(t.app).get("/jigsaw/api/jigsaw-users/anna/plays").set("X-Jigsaw-User", "anna")];
+    const [all, mine] = await Promise.all(asked);
+    for (const games of [(all.body as Answer).games, mine.body as Answer["games"]]) {
+      expect(games.map((g) => [g.jigsaw.name, (g.jigsaw as { noShare?: boolean }).noShare]).sort()).toEqual([["Hidden", true], ["Open", undefined]]);
+    }
+    const one = async (id: string) => (await request(t.app).get(`/jigsaw/api/jigsaw/${id}`).set("X-Jigsaw-User", "anna")).body as { noShare?: boolean };
+    expect((await one(hidden.id)).noShare).toBe(true);
+    expect((await one(open.id)).noShare).toBeUndefined();
+  });
+
+  it("says it of a picture of a hidden package, public as the picture itself is", async () => {
+    const t = await setup([{ id: "secret", visibility: "hidden" }, { id: "shop", visibility: "everyone" }]);
+    const add = async (name: string, packageId: string) => {
+      const { id: _made, ...picture } = await t.picture(name);
+      return (await t.jigsaws.add({ ...picture, packageId })).id;
+    };
+    const secret = await add("In a hidden package", "secret");
+    const shop = await add("In a package", "shop");
+    const noShare = async (id: string) => ((await request(t.app).get(`/jigsaw/api/jigsaw/${id}`).set("X-Jigsaw-User", "anna")).body as { noShare?: boolean }).noShare;
+    expect(await noShare(secret)).toBe(true);
+    expect(await noShare(shop)).toBeUndefined();
   });
 
   it("refuses a `before` that is not a time", async () => {

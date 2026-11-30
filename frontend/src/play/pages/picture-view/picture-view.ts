@@ -1,0 +1,56 @@
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { ArrivingPicture } from '../../../app/core/arriving-picture';
+import { LanguageService } from '../../../app/core/language.service';
+import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
+import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
+import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
+import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
+import { keepShareKey } from '../../../app/jigsaw/share-keys';
+import { AuthService } from '../../../app/logons/auth.service';
+import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
+import { SharePage } from '../../../app/models/shared/share-page';
+
+/**
+ * The page of the route `/play/pictureview/:id`, **where a posted link to a picture leads**: a welcome for somebody who may never have seen the app. It shows the picture, its name and description and the invitation of the
+ * link, with **one button, to the page before the puzzle** (`/play/round/:id`), and a small one at the bottom, Show home page. It has **no menu** (`nullMenu`), no Back and nothing else on purpose. The key of a private picture comes
+ * after `#`, is kept on the device and taken out of the address. A picture the person may not see, and one that is never shared (`noShare`), is not shown.
+ */
+@Component({
+  selector: 'play-picture-view',
+  imports: [RouterLink, TranslocoDirective, ArrivingPicture],
+  providers: [provideTranslocoScope('jigsawPlay', 'jigsawUser', 'jigsawList')],
+  host: { class: 'd-block' },
+  templateUrl: './picture-view.html',
+})
+export class PlayPictureView implements OnInit {
+  private readonly jigsaws = inject(JigsawService);
+  private readonly users = inject(JigsawUserService);
+  private readonly auth = inject(AuthService);
+  private readonly images = inject(JigsawImageService);
+  private readonly texts = inject(JigsawWords);
+  private readonly language = inject(LanguageService).lang;
+  private readonly router = inject(Router);
+  private readonly address = inject(ActivatedRoute).snapshot;
+  protected readonly id = this.address.paramMap.get('id') ?? '';
+
+  protected readonly state = signal<'reading' | 'shown' | 'missing'>('reading');
+  protected readonly jigsaw = signal<JigsawSpec | null>(null);
+  /** the name and description in the reader's language */
+  protected readonly words = computed(() => (this.jigsaw() ? this.texts.of(this.jigsaw()!) : null));
+  protected readonly pictureUrl = computed(() => (this.jigsaw() ? this.images.url(this.jigsaw()!) : ''));
+  /** the picture could not be read (a jigsaw can be made without one) */
+  protected readonly noPicture = signal(false);
+  protected readonly invite = computed(() => SharePage.words(this.language()).invite);
+
+  async ngOnInit(): Promise<void> {
+    if (keepShareKey(this.id, this.address.fragment)) await this.router.navigate(['/play/pictureview', this.id], { replaceUrl: true });
+    await this.users.load(); // who asks is known first: what may be seen depends on it
+    await this.auth.ready;
+    const jigsaw = await this.jigsaws.get(this.id).catch(() => null);
+    if (!jigsaw || jigsaw.noShare) return this.state.set('missing');
+    this.jigsaw.set(jigsaw);
+    this.state.set('shown');
+  }
+}

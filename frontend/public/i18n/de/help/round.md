@@ -9,4 +9,4 @@ Sieh dir das Bild an und bereite eine Runde vor.
 - **Fortsetzen** macht mit deiner weiter; **Ansehen** zeigt die Runde eines anderen Spielers, die du nicht ändern kannst.
 - Zeige die Runden als Liste oder als Karten.
 - Ein Admin setzt hier außerdem die **Klasse** (A, B oder C) von Öffentlichem und ändert **Name und Kategorien**.
-- Bei einer eigenen Runde verschickt **Herausfordern** eine Einladung (Herausforderungen sind noch nicht fertig). Wer den Link bekommt, sieht die Runde, außer sie ist privat. Bei einem eigenen privaten Bild kann die Person auch das Bild sehen und puzzeln.
+- Bei einer eigenen Runde verschickt **Herausfordern** eine Einladung. Wer den Link bekommt, sieht die Runde, außer sie ist privat. Bei einem eigenen privaten Bild kann die Person auch das Bild sehen und puzzeln. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete.

@@ -23,7 +23,8 @@ export interface PlayDetail {
 export interface UserGame {
   play: PlaySpec;
   /** `imageKey`: the key of the pictures of a jigsaw that is private or hidden, given by the API to those who may see it (see `JigsawImageService.url`) */
-  jigsaw: { id: string; name: string; language?: string; translations?: Translations; imageKey?: string };
+  /** `noShare`: nothing of it may be shared (hidden, or of a hidden package), so no Challenge */
+  jigsaw: { id: string; name: string; language?: string; translations?: Translations; imageKey?: string; noShare?: true };
 }
 
 /** The plays of a jigsaw (one game of one user each), through the API. A play can only choose the difficulty and the look. */
@@ -84,6 +85,12 @@ export class PlaysService {
   start(jigsawId: string, userId: string, choice?: PlayChoice): Promise<PlaySpec> {
     this.asking.clear(); // (a question on its way does not know the rounds as they are after this)
     return firstValueFrom(this.http.post<PlaySpec>(this.base(jigsawId), { userId, ...choice }));
+  }
+
+  /** takes the challenge of a round: starts one with its exact cut, difficulty and clock (a ready jigsaw is the same for everybody) */
+  startLike(jigsawId: string, userId: string, playId: string, isPrivate: boolean): Promise<PlaySpec> {
+    this.asking.clear();
+    return firstValueFrom(this.http.post<PlaySpec>(this.base(jigsawId), { userId, challengeOf: playId, ...(isPrivate ? { private: true } : {}) }));
   }
 
   /** starts this round over: the pieces are scattered anew and the time played is nothing again */

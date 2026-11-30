@@ -8,4 +8,4 @@ Cambia una imagen tuya y mira sus partidas.
 - **Eliminar** borra la imagen y todas sus partidas.
 - Muestra las partidas en lista o en tarjetas.
 - Un admin también pone aquí la **Clase** (A, B o C) de una imagen pública.
-- En una partida tuya, **Retar** envía una invitación (los retos aún no están listos). Quien reciba el enlace ve la partida, salvo que sea privada. Con una imagen privada tuya, también puede ver y montar la imagen.
+- En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida, salvo que sea privada. Con una imagen privada tuya, también puede ver y montar la imagen. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos.

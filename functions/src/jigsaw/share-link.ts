@@ -67,7 +67,7 @@ export class ShareKeys {
   }
 }
 
-/** `/jigsaw/:id/share`: GET gives the key of the picture's link, POST makes a new one (the old stops working). Its owner only (the header `X-Jigsaw-User`); for anyone else the picture's link is not there. */
+/** `/jigsaw/:id/share`: GET gives the key of the picture's link, POST makes a new one (the old stops working). Its owner only (the header `X-Jigsaw-User`); for anyone else the picture's link is not there, **an admin too, also one who has gone into the owner's account** (`inOthersAccount`, said by the gate). */
 export function shareLinkRouter(keys: ShareKeys, jigsawById: (id: string) => Promise<JigsawSpec | null>): express.Router {
   const router = apiRouter({ mergeParams: true });
   const answer = (make: (jigsawId: string) => Promise<string>): express.RequestHandler => async (req, res) => {
@@ -75,7 +75,7 @@ export function shareLinkRouter(keys: ShareKeys, jigsawById: (id: string) => Pro
       const id = String((req.params as { id?: string }).id);
       const me = askerOf(req);
       const jigsaw = isPictureId(id) ? await jigsawById(id) : null;
-      if (!jigsaw || !me || jigsaw.ownerUid !== me) return bad(res, "No such jigsaw.", 404);
+      if (!jigsaw || !me || jigsaw.ownerUid !== me || res.locals.inOthersAccount) return bad(res, "No such jigsaw.", 404);
       if (!ShareKeys.shareable(jigsaw)) return bad(res, "A hidden picture and a picture of a package have no link to send.", 409);
       res.json({ key: await make(id) });
     } catch (err) {

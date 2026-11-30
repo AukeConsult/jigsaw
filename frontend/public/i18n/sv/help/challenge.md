@@ -1,7 +1,6 @@
 # Utmaning
 
-Rundan som någon har bjudit in dig med.
+Någon utmanar dig: bilden och hur långt de kom.
 
-- Tryck på **Titta** för att se rundan.
-- En privat runda visas inte för andra.
-- Att spela en utmaning går inte än. Tryck på **Visa startsidan** och spela.
+- Tryck på **Anta utmaningen**: din runda startar direkt, med exakt samma bitar, svårighet och klocka. Har du redan en runda av den här bilden igång öppnas den.
+- En privat runda visas inte för andra. Tryck på **Titta på rundan** för att se deras.

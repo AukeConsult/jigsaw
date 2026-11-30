@@ -1,26 +1,39 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { BackLink } from '../../../app/back-link/back-link';
+import { wakeSound } from '../../../app/board/snap-sound';
+import { apiError } from '../../../app/core/api-error';
+import { ArrivingPicture } from '../../../app/core/arriving-picture';
+import { tr } from '../../../app/core/i18n';
+import { BoughtService } from '../../../app/jigsaw/bought.service';
+import { clockOf } from '../../../app/jigsaw/duration';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { PlaysService } from '../../../app/jigsaw/plays.service';
-import { RoundItem } from '../../../app/jigsaw/round-item/round-item';
+import { privateLastTime } from '../../../app/jigsaw/round-choice/round-choice';
 import { keepShareKey } from '../../../app/jigsaw/share-keys';
+import { AuthService } from '../../../app/logons/auth.service';
+import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
+import { JigsawIndex } from '../../../app/models/shared/jigsaw-search';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
-import { PlaySpec } from '../../../app/models/shared/play';
+import { PlaySpec, Plays } from '../../../app/models/shared/play';
+import { HaveAccount } from '../../components/have-account/have-account';
+import { PuzzelView } from '../../puzzel-view';
 
 /**
- * The page of the route `/play/challenge/:jigsawId/:playId`, where the invitation of the Challenge button leads: **it shows the round** (`app-round-item`, as in the lists, with the picture and its name). What may be seen is
- * the server's to say, as for any round: a private round is not shown to others, nor a round of a private picture unless the link carried its key (kept on the device and taken out of the address), and the page says so.
- * **Playing a challenge is not built yet** (`TODO.md`), which the page says too.
+ * The page of the route `/play/challenge/:jigsawId/:playId`, where the invitation of the Challenge button leads: **the picture, who challenges, the result of their round** (pieces in place or solved, the time, the number
+ * of pieces, the difficulty, the clock) **and Take the challenge**, which **starts the round at once, with the exact cut of theirs (the same pieces and edges, the difficulty, the clock; only where the pieces lie is new) and opens the puzzle: nothing is chosen** (`Plays.startLike`; who sees the round is as
+ * the person chose last time). The account is looked to as on the page before the puzzle: somebody with no account here is first asked whether they have one, an account that needs a login logs in and comes back, and a
+ * picture of a package is only for who has it. **Somebody who has a round of the picture going has that one opened by the button** (nothing new is started). It says why
+ * when it can not be taken: one's own challenge, or a picture solved at that size. What may be seen is the server's to say, as for any round: a private round is not shown to others, nothing hidden
+ * (`noShare`) to anybody, nor a round of a private picture unless the link carried its key (kept on the device and taken out of the address). **Comparing the two results is not built** (`TODO.md`).
  */
 @Component({
   selector: 'play-challenge',
-  imports: [RouterLink, TranslocoDirective, BackLink, RoundItem],
-  providers: [provideTranslocoScope('play', 'jigsawList', 'jigsawPlay')],
+  imports: [RouterLink, TranslocoDirective, ArrivingPicture, HaveAccount],
+  providers: [provideTranslocoScope('play', 'jigsawList', 'jigsawPage')],
   host: { class: 'd-block' },
   templateUrl: './challenge.html',
 })
@@ -28,23 +41,57 @@ export class PlayChallenge implements OnInit {
   private readonly jigsaws = inject(JigsawService);
   private readonly plays = inject(PlaysService);
   private readonly images = inject(JigsawImageService);
-  protected readonly users = inject(JigsawUserService);
+  private readonly users = inject(JigsawUserService);
+  private readonly auth = inject(AuthService);
+  private readonly bought = inject(BoughtService);
+  private readonly view = inject(PuzzelView);
   protected readonly texts = inject(JigsawWords);
   private readonly address = inject(ActivatedRoute).snapshot;
   private readonly router = inject(Router);
+  /** the address of this page, to come back to from logging in */
+  protected readonly here = `/play/challenge/${this.address.paramMap.get('jigsawId')}/${this.address.paramMap.get('playId')}`;
 
   protected readonly state = signal<'reading' | 'shown' | 'gone' | 'failed'>('reading');
   protected readonly jigsaw = signal<JigsawSpec | null>(null);
   protected readonly play = signal<PlaySpec | null>(null);
+  /** the rounds the person who looks has of this picture */
+  private readonly theirs = signal<readonly PlaySpec[]>([]);
+  protected readonly noPicture = signal(false);
+
+  protected readonly clock = clockOf;
+  protected readonly mine = computed(() => !!this.play() && this.play()!.userId === this.users.player());
+  protected readonly timed = computed(() => this.jigsaw()?.timed !== false && this.play()?.timed !== false);
+  protected readonly level = computed(() => JigsawIndex.levelOf(this.play()?.snapPercent ?? this.jigsaw()?.snapPercent));
+  /** what the account asks for before the round can be started: nothing, a login, or the package the picture is in */
+  protected readonly needs = signal<'logon' | 'package' | null>(null);
+  /** an account without a name plays: said, as on the page before the puzzle */
+  protected readonly nameless = computed(() => this.users.anonymous());
+  /** somebody with no account here has pressed, and is asked whether they have one */
+  protected readonly asking = signal(false);
+  protected readonly busy = signal(false);
+  protected readonly error = signal('');
+  /** the round of this picture the person has going: the button opens it, and starts no other */
+  private readonly going = computed(() => this.theirs().find((r) => r.status !== 'solved'));
+  /** why the person can not take the challenge (nothing: they can): their own, or (with no round going) solved at that size already */
+  protected readonly stopped = computed<'own' | 'solved' | null>(() => {
+    const [jigsaw, play] = [this.jigsaw(), this.play()];
+    if (!jigsaw || !play) return null;
+    if (this.mine()) return 'own';
+    return !this.going() && Plays.blockedBy(this.theirs(), JigsawKinds.isPicture(jigsaw) ? play.total : undefined) ? 'solved' : null;
+  });
 
   async ngOnInit(): Promise<void> {
     const [jigsawId, playId] = [this.address.paramMap.get('jigsawId') ?? '', this.address.paramMap.get('playId') ?? ''];
-    if (keepShareKey(jigsawId, this.address.fragment)) await this.router.navigate(['/play/challenge', jigsawId, playId], { replaceUrl: true });
+    if (keepShareKey(jigsawId, this.address.fragment)) await this.router.navigateByUrl(this.here, { replaceUrl: true });
     try {
       await this.users.load(); // who asks is known first: what may be seen depends on it
+      await this.auth.ready; // a sign-in of an earlier visit is restored first
       const jigsaw = await this.jigsaws.get(jigsawId);
       const detail = jigsaw && (await this.plays.get(jigsawId, playId).catch((err) => (err?.status === 404 ? null : Promise.reject(err))));
-      if (!jigsaw || !detail) return this.state.set('gone');
+      if (!jigsaw || jigsaw.noShare || !detail) return this.state.set('gone'); // nothing hidden is shown through an invitation, to anybody
+      const me = this.users.player();
+      if (me) this.theirs.set(await this.plays.list(jigsawId, me).catch(() => []));
+      this.needs.set(await this.askedOf(jigsaw));
       this.jigsaw.set(jigsaw);
       this.play.set(detail.play);
       this.state.set('shown');
@@ -53,7 +100,49 @@ export class PlayChallenge implements OnInit {
     }
   }
 
+  /** as on the page before the puzzle: a chosen account that needs a login logs in first, and a picture of a package is for who has it (a round that is there already is not taken away) */
+  private async askedOf(jigsaw: JigsawSpec): Promise<'logon' | 'package' | null> {
+    const account = this.users.acting();
+    if (!account) return jigsaw.packageId ? 'package' : this.users.mayBecomeAnonymous() ? null : 'logon';
+    if (this.going()) return null;
+    return (await this.bought.mayStart(jigsaw, account.id)) ? null : 'package';
+  }
+
+  /** Take the challenge: the round is started with the cut of theirs, and the puzzle opens. A round of the picture that is going is opened instead. */
+  protected async take(answered = false): Promise<void> {
+    const [jigsaw, play] = [this.jigsaw(), this.play()];
+    if (!jigsaw || !play || this.busy()) return;
+    wakeSound(); // while the press is handled: the jingle comes when the puzzle is there
+    const going = this.going();
+    if (going) return this.openRound(jigsaw.id, going.id);
+    // a short stop before an account is made for somebody who may have one
+    if (!answered && this.users.mayBecomeAnonymous()) return this.asking.set(true);
+    this.asking.set(false);
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      const me = await this.users.ensure();
+      if (!me) return void this.busy.set(false);
+      const round = await this.plays.startLike(jigsaw.id, me, play.id, privateLastTime());
+      await this.openRound(jigsaw.id, round.id);
+    } catch (err) {
+      this.error.set(apiError(err) ?? tr('jigsawPage.couldNotStart', 'Could not start a round: try again.'));
+      this.busy.set(false);
+    }
+  }
+
+  /** the puzzle of the round, welcomed as a challenge taken. The puzzle is told which round: one with no piece moved is not in the lists. */
+  private async openRound(jigsawId: string, roundId: string): Promise<void> {
+    this.view.takeChallenge();
+    await this.router.navigate(['/play/jigsaw', jigsawId], { queryParams: { round: roundId }, replaceUrl: true });
+  }
+
+  /** Yes, I have one: to the account page, and back here when an account with a name plays. */
+  protected async toAccount(): Promise<void> {
+    await this.router.navigate(['/play/account'], { queryParams: { next: this.here } });
+  }
+
   protected pictureUrl(jigsaw: JigsawSpec): string {
-    return this.images.thumbUrl(jigsaw);
+    return this.images.url(jigsaw);
   }
 }

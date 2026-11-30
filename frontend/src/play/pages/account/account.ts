@@ -65,10 +65,10 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly goOn: string;
 
   constructor() {
-    // sent here to log on (`?next=`): back there as soon as somebody plays. Only a picture's page, Add picture or a page of the admin: nothing from outside can send a person elsewhere
+    // sent here to log on (`?next=`): back there as soon as somebody plays. Only a picture's page, a challenge, Add picture or a page of the admin: nothing from outside can send a person elsewhere
     const next = inject(ActivatedRoute).snapshot.queryParamMap.get('next');
-    this.goOn = next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture)$/.test(next) ? next : '/'; // (not a page of the admin: that needs an account)
-    if (next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture|\/jigsaw(\/ai-use)?)$/.test(next)) {
+    this.goOn = next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/challenge\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture)$/.test(next) ? next : '/'; // (not a page of the admin: that needs an account)
+    if (next && /^(\/play\/round\/[A-Za-z0-9_-]+|\/play\/challenge\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+|\/play\/mine\/addpicture|\/jigsaw(\/ai-use)?)$/.test(next)) {
       effect(() => {
         if (this.users.acting() && !this.users.anonymous()) untracked(() => void this.router.navigateByUrl(next));
       });

@@ -1,7 +1,6 @@
 # Reto
 
-La partida con la que alguien te ha invitado.
+Alguien te reta: la imagen y hasta dónde llegó.
 
-- Pulsa **Ver** para ver la partida.
-- Una partida privada no se muestra a otros.
-- Todavía no se puede jugar un reto. Pulsa **Mostrar la página de inicio** y juega.
+- Pulsa **Aceptar el reto**: tu partida empieza enseguida, con exactamente las mismas piezas, dificultad y reloj. Si ya tienes una partida de esta imagen en curso, se abre esa.
+- Una partida privada no se muestra a otros. Pulsa **Ver la partida** para mirar la suya.

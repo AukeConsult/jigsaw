@@ -10,7 +10,7 @@ import { SharePage } from '../../../app/models/shared/share-page';
 /**
  * **Sending a picture to somebody** (`app-share-button` with the address of the picture): anybody sends a public one, as it is. A private one is sent by its owner only, with the key in the link: whoever gets it can see
  * and play it, and the owner can make a new link, which stops the ones sent before (`renewable`: the page has that button). A hidden picture and a picture of a package are not sent (nothing is shown).
- * **What is sent is the link of the preview** (`/s/<picture>`, `SharePage`): where it is posted, the picture, its name and a few words are shown, in the sender's language, and a press leads to the page before the puzzle.
+ * **What is sent is the link of the preview** (`/s/<picture>`, `SharePage`): where it is posted, the picture, its name and a few words are shown, in the sender's language, and a press leads to the welcome page of the picture (`/play/pictureview/<picture>`).
  */
 @Component({
   selector: 'play-share-picture',

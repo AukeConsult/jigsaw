@@ -27,6 +27,20 @@ export class PuzzelView {
   /** the puzzle that is open is finished (told by the page): the menu has no help picture and no border pieces then, and the board shows neither */
   readonly solved = this.helper.solved;
 
+  /** a challenge has just been taken: the puzzle that opens next welcomes it with a jingle and a note */
+  private challenged = false;
+
+  takeChallenge(): void {
+    this.challenged = true;
+  }
+
+  /** whether the puzzle that opens now is of a challenge just taken; asking forgets it, so it is said once */
+  wasChallenged(): boolean {
+    const was = this.challenged;
+    this.challenged = false;
+    return was;
+  }
+
   /** The switch, as a signal: on or off. */
   state(toggle: PuzzelToggle): WritableSignal<boolean> {
     return toggle === 'help' ? this.helper.helper : toggle === 'details' ? this.details : toggle === 'look' ? this.look : this.helper.edgesOnly;

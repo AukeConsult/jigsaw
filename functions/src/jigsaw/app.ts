@@ -82,7 +82,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.get("/jigsaw-users/:id", expireAnonymous(anonymous));
   router.use("/jigsaw-users/:id/take-guest", logons.identify, takeGuestRouter(guests, plays, (userId) => users.get(userId)));
   // the games of a user over all the jigsaws (before the users, whose own routes would take the address first)
-  router.use("/jigsaw-users/:id/plays", userPlaysRouter(plays, { jigsaws: jigsawsByIds, userOf: playerOf, imageKeyFor: (c, me) => keyIfSeen(c, me) }));
+  router.use("/jigsaw-users/:id/plays", userPlaysRouter(plays, { jigsaws: jigsawsByIds, userOf: playerOf, imageKeyFor: (c, me) => keyIfSeen(c, me), noShare: (c) => noShare(c) }));
   // what the AI has used for a user, kept under the user (written by the classification, read here)
   const tokenUsage = stores.tokenUsage ?? firestoreTokenUsageStore();
   router.use("/jigsaw-users/:id/token-usage", tokenUsageRouter(tokenUsage));
@@ -151,7 +151,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById));
   router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: ownsOrHas, random: stores.random }));
   // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
-  router.use("/jigsaw-rounds", allRoundsRouter(plays, { jigsaws: jigsawsByIds, listed: async (c, me) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), imageKeyFor: (c, me) => keyIfSeen(c, me) }));
+  router.use("/jigsaw-rounds", allRoundsRouter(plays, { jigsaws: jigsawsByIds, listed: async (c, me) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), imageKeyFor: (c, me) => keyIfSeen(c, me), noShare: (c) => noShare(c) }));
   // the owner of a jigsaw is a user that exists (chosen from the users); the author of the jigsaw is then that user's name, put there here, not taken from the request
   const stampOwner: express.RequestHandler = async (req, res, next) => {
     const body = (req.body ?? {}) as { ownerUid?: unknown; author?: unknown };
@@ -269,9 +269,12 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // a change of a picture, saved with the base language it got when it was made, and with its translations while its words are the same (`JigsawTexts.keptOver`): what the page sends of either is not used
   // (and with the class it had: an admin sets it by itself, and what a form sends of it is not used)
   const saveChange = async (id: string, input: JigsawInput, before: JigsawSpec | null) => written(jigsaw.update(id, before ? Grades.keptOver(before, JigsawTexts.keptOver(before, input)) : input));
+  // whether nothing of it may be shared: it is hidden, or in a hidden package (the packages as the home page has them read, kept for some seconds)
+  const noShare = async (c: JigsawSpec): Promise<boolean> =>
+    JigsawVisibilities.noSharing(c, c.packageId ? ((await keptTiles.list("package", feedPackages)).find((p) => p.id === c.packageId) as { visibility?: string } | undefined) : null);
   // only an admin is sent the class of a jigsaw
   const keyedFor = async (c: JigsawSpec, me: string | undefined): Promise<JigsawSpec> => {
-    const keyed = await imageAccess.keyed(c);
+    const keyed = { ...(await imageAccess.keyed(c)), ...((await noShare(c)) ? { noShare: true as const } : {}) };
     return (await isAdmin(me)) ? keyed : Grades.without(keyed);
   };
   // a picture that is uploaded already is chosen for a package and **moved** into it (`PackageMoves`): by somebody who may change the package, with a picture of their own. It is then public, as the pictures of a package are.

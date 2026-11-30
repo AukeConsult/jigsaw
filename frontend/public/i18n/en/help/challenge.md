@@ -1,7 +1,6 @@
 # Challenge
 
-The round somebody has invited you with.
+Somebody challenges you: the picture and how far they came.
 
-- Press **Look** to see the round.
-- A private round is not shown to others.
-- Playing a challenge is not ready yet. Press **Show home page** and play.
+- Press **Take the challenge**: your round starts at once, with exactly the same pieces, difficulty and clock. If you already have a round of this picture going, that one opens.
+- A private round is not shown to others. Press **See the round** to look at theirs.

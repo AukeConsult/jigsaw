@@ -1,58 +1,57 @@
 <ng-container *transloco="let t">
-  @switch (opened()) {
-    @case ('opening') {
-      <main class="container-fluid page-margin text-body-secondary" role="status">{{ t('jigsawPlay.opening') || 'Opening the jigsaw…' }}</main>
-    }
-    @default {
-      @switch (round.status()) {
-        @case ('loading') {
-          <main class="container-fluid page-margin text-body-secondary" role="status">{{ t('jigsawPlay.opening') || 'Opening the jigsaw…' }}</main>
-        }
-        @case ('missing') {
-          <main class="container-fluid page-margin">
-            <div class="alert alert-warning" role="alert">{{ t('jigsawPlay.noSuch') || 'There is no such jigsaw.' }} <a routerLink="/">{{ t('jigsawPlay.toJigsaws') || 'Go to the jigsaws' }}</a>.</div>
-          </main>
-        }
-        @case ('failed') {
-          <main class="container-fluid page-margin">
-            <div class="alert alert-danger" role="alert">{{ t('jigsawPlay.couldNotOpen') || 'Could not open the jigsaw.' }} <a routerLink="/">{{ t('jigsawPlay.toJigsaws') || 'Go to the jigsaws' }}</a>.</div>
-          </main>
-        }
-        @case ('ready') {
-          <!-- the puzzle fills the screen and does not scroll: the details and the board. The details and the table and sound are panels that lie over it, opened from the menu of the helper -->
-          <div class="jigsaw-play" [class.show-areas]="round.debug()">
-            <div class="jigsaw-main">
-              <app-puzzel-board />
-            </div>
-            <div class="puzzle-panels">
-              @if (view.details()) {
-                <section class="card shadow" [attr.aria-label]="t('play.puzzelDetails') || 'Round'">
-                  <div class="card-header d-flex align-items-center gap-2 py-2">
-                    <h2 class="subsection-title m-0"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>{{ t('play.puzzelDetails') || 'Round' }}</h2>
-                    <button type="button" class="btn-close ms-auto" [attr.aria-label]="t('play.puzzelClose') || 'Close'" (click)="view.details.set(false)"></button>
-                  </div>
-                  <div class="card-body">
-                    <app-puzzel-details (deleted)="onDeleted()" (own)="onOwn($event)" />
-                    <!-- an admin: also here, since a picture with a round going leads straight to the puzzle -->
-                    <app-admin-classify [picture]="round.item()" (pictureSaved)="onClassified($event)" />
-                  </div>
-                </section>
-              }
-              <!-- the table and the sound of this round: what is chosen is seen on the puzzle at once -->
-              @if (view.look()) {
-                <section class="card shadow" [attr.aria-label]="t('play.puzzelLook') || 'Look and sound'">
-                  <div class="card-header d-flex align-items-center gap-2 py-2">
-                    <h2 class="subsection-title m-0"><i class="bi bi-palette me-2" aria-hidden="true"></i>{{ t('play.puzzelLook') || 'Look and sound' }}</h2>
-                    <button type="button" class="btn-close ms-auto" [attr.aria-label]="t('play.puzzelClose') || 'Close'" (click)="view.look.set(false)"></button>
-                  </div>
-                  <div class="card-body pb-0">
-                    <app-round-look />
-                  </div>
-                </section>
-              }
-            </div>
+  @if (accepted()) {
+    <div class="challenge-accepted" role="status" (animationend)="accepted.set(false)">
+      <div class="rounded-pill shadow bg-body border border-primary text-primary fw-semibold text-center px-4 py-3">
+        <i class="bi bi-trophy-fill me-2" aria-hidden="true"></i>{{ t('play.challengeAccepted') || 'Challenge accepted!' }}
+      </div>
+    </div>
+  }
+  @if (opened() === 'opened') {
+    @switch (round.status()) {
+      @case ('missing') {
+        <main class="container-fluid page-margin">
+          <div class="alert alert-warning" role="alert">{{ t('jigsawPlay.noSuch') || 'There is no such jigsaw.' }} <a routerLink="/">{{ t('jigsawPlay.toJigsaws') || 'Go to the jigsaws' }}</a>.</div>
+        </main>
+      }
+      @case ('failed') {
+        <main class="container-fluid page-margin">
+          <div class="alert alert-danger" role="alert">{{ t('jigsawPlay.couldNotOpen') || 'Could not open the jigsaw.' }} <a routerLink="/">{{ t('jigsawPlay.toJigsaws') || 'Go to the jigsaws' }}</a>.</div>
+        </main>
+      }
+      @case ('ready') {
+        <!-- the puzzle fills the screen and does not scroll: the details and the board. The details and the table and sound are panels that lie over it, opened from the menu of the helper -->
+        <div class="jigsaw-play" [class.show-areas]="round.debug()">
+          <div class="jigsaw-main">
+            <app-puzzel-board />
           </div>
-        }
+          <div class="puzzle-panels">
+            @if (view.details()) {
+              <section class="card shadow" [attr.aria-label]="t('play.puzzelDetails') || 'Round'">
+                <div class="card-header d-flex align-items-center gap-2 py-2">
+                  <h2 class="subsection-title m-0"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>{{ t('play.puzzelDetails') || 'Round' }}</h2>
+                  <button type="button" class="btn-close ms-auto" [attr.aria-label]="t('play.puzzelClose') || 'Close'" (click)="view.details.set(false)"></button>
+                </div>
+                <div class="card-body">
+                  <app-puzzel-details (deleted)="onDeleted()" (own)="onOwn($event)" />
+                  <!-- an admin: also here, since a picture with a round going leads straight to the puzzle -->
+                  <app-admin-classify [picture]="round.item()" (pictureSaved)="onClassified($event)" />
+                </div>
+              </section>
+            }
+            <!-- the table and the sound of this round: what is chosen is seen on the puzzle at once -->
+            @if (view.look()) {
+              <section class="card shadow" [attr.aria-label]="t('play.puzzelLook') || 'Look and sound'">
+                <div class="card-header d-flex align-items-center gap-2 py-2">
+                  <h2 class="subsection-title m-0"><i class="bi bi-palette me-2" aria-hidden="true"></i>{{ t('play.puzzelLook') || 'Look and sound' }}</h2>
+                  <button type="button" class="btn-close ms-auto" [attr.aria-label]="t('play.puzzelClose') || 'Close'" (click)="view.look.set(false)"></button>
+                </div>
+                <div class="card-body pb-0">
+                  <app-round-look />
+                </div>
+              </section>
+            }
+          </div>
+        </div>
       }
     }
   }

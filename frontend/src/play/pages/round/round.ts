@@ -116,7 +116,7 @@ export class PlayRound implements OnInit {
     const rounds = me ? await this.plays.list(this.id, me).catch(() => []) : [];
     const going = rounds.some((r) => r.status !== 'solved');
     // a picture of a package the account has not got: nothing to start a round with (a round that is there already is not taken away)
-    if (!going && account && !(await this.mayStart(jigsaw, account.id))) return this.state.set('package');
+    if (!going && account && !(await this.bought.mayStart(jigsaw, account.id))) return this.state.set('package');
     if (!JigsawKinds.isPicture(jigsaw)) {
       this.played.set(going ? 'going' : rounds.length ? 'solved' : 'new');
       return this.state.set('view');
@@ -124,13 +124,6 @@ export class PlayRound implements OnInit {
     if (going) return void (await this.router.navigate(['/play/jigsaw', this.id], { replaceUrl: true })); // a round is going: it is gone on with
     this.solved.set(rounds.filter((r) => r.status === 'solved').map((r) => r.total));
     this.state.set('choose');
-  }
-
-  /** The same rule as the server's: the account has the package of the picture, owns the picture, or owns the package (to try it out). A picture in no package is for anybody. */
-  private async mayStart(jigsaw: JigsawSpec, me: string): Promise<boolean> {
-    if (BoughtPackages.mayUse(jigsaw, me, await this.bought.ids(me).catch(() => new Set<string>()))) return true;
-    const found = await this.feed.package(jigsaw.packageId!).catch(() => null);
-    return BoughtPackages.mayUse(jigsaw, me, new Set(), (found?.item as PackageItem | undefined)?.data.ownerUid);
   }
 
   /** a puzzle is about to be started by somebody with no account here, and they are asked whether they have one (the choice made waits; null: not asked now) */

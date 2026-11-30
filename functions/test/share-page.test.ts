@@ -6,7 +6,7 @@ import type { ShareStore } from "../src/jigsaw/share-link";
 import { JigsawCut, JigsawSpec, SHARE_CARD, SHARE_TEXT_MAX, SharePage, UserLevel } from "../src/models";
 import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
-// The page behind a link that is posted on social media: it tells the social site the picture, its name and a few words, only for a picture the link may open, and takes a person to the page before the puzzle.
+// The page behind a link that is posted on social media: it tells the social site the picture, its name and a few words, only for a picture the link may open, and takes a person to the welcome page of the picture.
 
 const SITE = "https://example.test";
 /** what a tag of the head says, as a site reads it (the page writes an apostrophe as an entity) */
@@ -70,7 +70,7 @@ describe("the page of a posted link", () => {
     expect(meta(got.text, "og:url")).toBe(`${SITE}/s/${p.id}?l=nb`);
     expect(meta(got.text, "og:locale")).toBe("nb_NO");
     expect(meta(got.text, "twitter:card")).toBe("summary_large_image");
-    expect(got.text).toContain(`href="/play/round/${p.id}"`);
+    expect(got.text).toContain(`href="/play/pictureview/${p.id}"`);
   });
 
   it("shows the picture of a public one in an invitation to a challenge, and takes a person to the round", async () => {
@@ -78,7 +78,7 @@ describe("the page of a posted link", () => {
     const p = await picture("everyone");
     const got = await page(`/s/${p.id}/challenge/play1?l=nb`);
     expect(got.status).toBe(200);
-    expect(meta(got.text, "og:title")).toBe("Our cat");
+    expect(meta(got.text, "og:title")).toBe("Puslespillutfordring – Our cat"); // the card alone says it is a challenge
     expect(meta(got.text, "og:description")).toBe(SharePage.words("nb").challenge);
     expect(meta(got.text, "og:image")).toBe(image(p.id));
     expect(meta(got.text, "og:url")).toBe(SharePage.challengeLink(SITE, p.id, "play1", "nb"));
@@ -90,12 +90,12 @@ describe("the page of a posted link", () => {
     const p = await picture("owner");
     const key = await keyOf(p.id);
     const got = await page(`/s/${p.id}/challenge/play1?l=nb&k=${key}`);
-    expect(meta(got.text, "og:title")).toBe("Our cat");
+    expect(meta(got.text, "og:title")).toBe("Puslespillutfordring – Our cat");
     expect(meta(got.text, "og:image")).toBe(image(p.id, `?k=${key}`));
     expect(got.text).toContain(`href="/play/challenge/${p.id}/play1#k=${key}"`);
     expect(got.headers["cache-control"]).toBe("private, no-store");
     await renew(p.id); // a new link stops the ones sent before, invitations too
-    expect(meta((await page(`/s/${p.id}/challenge/play1?k=${key}`)).text, "og:title")).toBe("Karin's jigsaw");
+    expect(meta((await page(`/s/${p.id}/challenge/play1?k=${key}`)).text, "og:title")).toBe("Puzzle challenge");
   });
 
   it("opens a public round of a private picture to who has the key, and never a private round", async () => {
@@ -114,7 +114,7 @@ describe("the page of a posted link", () => {
     const { page, picture } = setup();
     const p = await picture("owner");
     const got = await page(`/s/${p.id}/challenge/play1`);
-    expect(meta(got.text, "og:title")).toBe("Karin's jigsaw");
+    expect(meta(got.text, "og:title")).toBe("Puzzle challenge"); // nothing of the picture
     expect(meta(got.text, "og:image")).toBe(`${SITE}/images/share-card.png`);
     expect(got.text).not.toContain("Our cat");
     expect(got.text).toContain(`href="/play/challenge/${p.id}/play1"`);
@@ -146,7 +146,7 @@ describe("the page of a posted link", () => {
     const got = await page(`/s/${p.id}?l=en&k=${key}`);
     expect(meta(got.text, "og:title")).toBe("Our cat");
     expect(meta(got.text, "og:image")).toBe(image(p.id, `?k=${key}`));
-    expect(got.text).toContain(`href="/play/round/${p.id}#k=${key}"`);
+    expect(got.text).toContain(`href="/play/pictureview/${p.id}#k=${key}"`);
     expect(got.headers["cache-control"]).toBe("private, no-store");
     expect((await page(`/s/${p.id}/image.jpg?k=${key}`)).status).toBe(200);
     expect((await page(`/s/${p.id}/image.jpg`)).status).toBe(404);
@@ -223,7 +223,28 @@ describe("the page of a posted link", () => {
 });
 
 describe("the picture of a preview", () => {
-  it("is the whole picture on a small card of the shape the sites show", async () => {
+  /** the green of a card made from a red picture, at the middle of its left side and of its top: low where the picture is, high where the background is */
+  const edges = async (width: number, height: number, orientation?: number) => {
+    const { default: sharp } = await import("sharp");
+    const red = sharp({ create: { width, height, channels: 3, background: "#c00000" } }).jpeg();
+    const card = await shareCard(await (orientation ? red.withMetadata({ orientation }) : red).toBuffer());
+    const { data, info } = await sharp(card).raw().toBuffer({ resolveWithObject: true });
+    const at = (x: number, y: number) => (data[(y * info.width + x) * info.channels + 1] < 40 ? "picture" : "background");
+    return { side: at(2, info.height / 2), top: at(info.width / 2, 2) };
+  };
+
+  it("is filled by a wide picture, so it is as wide as the words under it", async () => {
+    expect(await edges(1200, 900)).toEqual({ side: "picture", top: "picture" });
+    expect(await edges(900, 1200, 6)).toEqual({ side: "picture", top: "picture" }); // a wide photo stored on its side
+  });
+
+  it("shows a tall or square picture whole, and one wider than the card too", async () => {
+    expect(await edges(900, 900)).toEqual({ side: "background", top: "picture" });
+    expect(await edges(1200, 900, 6)).toEqual({ side: "background", top: "picture" }); // a tall photo stored on its side
+    expect(await edges(3000, 1000)).toEqual({ side: "picture", top: "background" });
+  });
+
+  it("is a small card of the shape the sites show", async () => {
     const { default: sharp } = await import("sharp");
     const tall = await sharp({ create: { width: 900, height: 1800, channels: 3, background: "#c00000" } }).png().toBuffer();
     const card = await shareCard(tall);

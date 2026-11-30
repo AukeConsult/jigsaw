@@ -18,7 +18,7 @@ import { ShareKeyService } from '../share-keys';
   imports: [TranslocoDirective, ShareButton],
   providers: [provideTranslocoScope('jigsawPage')],
   host: { '(pointerdown)': 'prepare()', '(focusin)': 'prepare()' }, // asked for as the finger or the keyboard reaches the button, so it is mostly there at the press
-  template: `<app-share-button *transloco="let t" [address]="address" name="Karin's jigsaw" [words]="words()" [label]="t('jigsawPage.challenge') || 'Challenge'" icon="bi-trophy"
+  template: `<app-share-button *transloco="let t" [address]="address" [name]="title()" [words]="words()" [label]="t('jigsawPage.challenge') || 'Challenge'" icon="bi-trophy"
                               [asLink]="asLink()" [onPicture]="onPicture()" [iconOnly]="onPicture()" />`,
 })
 export class ChallengeButton {
@@ -33,7 +33,8 @@ export class ChallengeButton {
   /** it lies on a picture: only the icon */
   readonly onPicture = input(false);
 
-  /** the invitation that goes with the link, in the sender's language */
+  /** what is shared is called a challenge, and the invitation goes with the link: both in the sender's language */
+  protected readonly title = computed(() => SharePage.challengeTitle(this.language()));
   protected readonly words = computed(() => SharePage.words(this.language()).challenge);
 
   /** the key of the link, once asked for (nothing: this picture has none to send) */

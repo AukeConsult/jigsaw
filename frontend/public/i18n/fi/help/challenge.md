@@ -1,7 +1,6 @@
 # Haaste
 
-Kierros, jolla joku on kutsunut sinut.
+Joku haastaa sinut: kuva ja kuinka pitkälle hän pääsi.
 
-- Paina **Katso** nähdäksesi kierroksen.
-- Yksityistä kierrosta ei näytetä muille.
-- Haastetta ei voi vielä pelata. Paina **Näytä etusivu** ja pelaa.
+- Paina **Ota haaste vastaan**: kierroksesi alkaa heti, täsmälleen samoilla paloilla, vaikeudella ja kellolla. Jos sinulla on jo tämän kuvan kierros kesken, se avataan.
+- Yksityistä kierrosta ei näytetä muille. Paina **Katso kierros** katsoaksesi hänen kierrostaan.
