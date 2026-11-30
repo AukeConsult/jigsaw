@@ -77,10 +77,15 @@ The gate keeps an account 10 seconds (`USER_KEEP_MS`) so each call is not a read
 - **What stays:** the Firebase login and `user-account/<uid>`, which are shared with Seven Friends; the person stays signed in. The number of a picture's share link (`jigsaw-shares/<id>`) stays, as when a picture is deleted.
 - **The page** then lets the account go (also as this browser's account without a name) and goes home; what waits in the edit form is saved before the delete, so nothing is saved to an account that is gone.
 
+## Signing out
+**One way of signing out** (`LogonLanding.signOut`, which every Sign out uses; test `sign-out.test.ts`): the login, the account that plays, what the home page is filtered by and what is kept for the session go, and the app is loaded again on the account page, which is that of somebody signed out: Continue without logging on, Log in, make an account, and the open accounts. **The account without a name of this browser stays** (`jigsaw.anonId`, with the keys of the private links opened here), so the person finds what they did without a name again. The look and the language of the device stay. **A locked account nobody is signed in with is let go** when the account page is opened. Choosing another account is not signing out.
+
+**An account without a name that has been left is not taken up by itself** (a sign-out, another account chosen): it is when one is needed (a round, a picture; `ensure`) or when the person presses Continue without logging on (`resumeAnonymous`).
+
 ## Accounts without a name (anonymous)
 Somebody who plays or adds a picture without an account gets one (`models/shared/anonymous.ts`, `functions/src/jigsaw/anonymous.ts`; tests: `visitor-rules.test.ts`).
 - **An ordinary account that is not verified, with an empty name and alias** (which is what says it is one: `Anonymous.is`, told to the page as `anonymous`). It has the same rights and limits as any account that is not verified: no special rules. **Do not add one.**
-- **Made when it is first needed** (`POST /jigsaw-users/anonymous`; looking makes none), by the database like every account, and kept in the browser as `jigsaw.anonId` (and as the account that plays). `JigsawUserService.ensure` is what makes or takes it.
+- **Made when it is first needed** (`POST /jigsaw-users/anonymous`; looking makes none), by the database like every account, and kept in the browser as `jigsaw.anonId` (and as the account that plays), also through a sign-out. `JigsawUserService.ensure` is what makes or takes it.
 - **Not in the list of accounts to choose from** (the list is the accounts that have a name), so the admin's page of levels does not show it either.
 - **Giving a name is the ordinary change** (`PUT /jigsaw-users/:id {name, username}`, 409 when the alias is taken), under the same UID; its pictures and rounds then say the name.
 - **Like every account that is open, whoever knows its id can act as it.** A link to one of its pictures, or a round others can see, carries the id.
@@ -93,7 +98,7 @@ Each rule has the same number in its test: **S** = `functions/test/visitor-rules
 | | Rule | Test |
 |---|---|---|
 | V1 | Looking makes no account. | S, B |
-| V2 | An account is made only when an action needs it (saving a picture, starting a round), and only after asking "Do you already have an account?". Going on without comes first; the two choices look the same. **Before a puzzle is started it is asked of an account without a name too** (the page before the puzzle and Take the challenge, `mayHaveAccountElsewhere`); neither page has another note about the missing name. The account page has, first of all for somebody with no account and nobody signed in, **Continue without logging on** (back to the picture or Add picture they came from, else home). | B |
+| V2 | An account is made only when an action needs it (saving a picture, starting a round), and only after asking "Do you already have an account?". Going on without comes first; the two choices look the same. **Before a puzzle is started it is asked of an account without a name too** (the page before the puzzle and Take the challenge, `mayHaveAccountElsewhere`); neither page has another note about the missing name. The account page has, first of all for somebody with no account and nobody signed in, **Continue without logging on** (back to the picture or Add picture they came from, else home; the account without a name the browser has had plays again). | B |
 | V3 | It is an ordinary account that is not verified, with an empty name and alias; the database makes its UID; the browser keeps it. | S, B |
 | V4 | It has the rights and limits of any account that is not verified: at most 5 pictures, none public, no packages; sharing, the AI and rounds as for anybody. | S |
 | V5 | It is not in the list of accounts to choose from. | S |

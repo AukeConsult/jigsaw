@@ -48,9 +48,9 @@ export class MyLogonUsers {
   /** the name that shows who is signed in: the name of the login, else its address */
   protected readonly who = computed(() => this.auth.user()?.displayName || this.auth.user()?.email || '');
 
-  /** Signs the login out: the page then shows the way to sign in. */
+  /** Signs out (`LogonLanding.signOut`): the page is then that of somebody who is signed out. */
   protected async signOut(): Promise<void> {
-    await this.auth.logout();
+    await this.landing.signOut();
   }
 
   /** Signs out and goes to sign in with another login. */

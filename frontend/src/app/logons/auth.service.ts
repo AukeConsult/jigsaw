@@ -126,6 +126,15 @@ export class AuthService {
     }
   }
 
+  /** The address a sign-in link was sent to is forgotten. */
+  forgetEmail(): void {
+    try {
+      localStorage.removeItem(EMAIL_KEY);
+    } catch {
+      /* nothing to remove */
+    }
+  }
+
   isSignInLink(url: string = location.href): boolean {
     return isSignInWithEmailLink(auth, url);
   }

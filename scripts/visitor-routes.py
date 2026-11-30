@@ -53,7 +53,7 @@ with sync_playwright() as p:
         check('V12', 'the home page menu ends with a person icon, without words, to the account page', page.locator('play-helper a[href="/play/account"][aria-label="Logon"]').count() == 1)
 
         go(page, '/play/account')
-        on = page.get_by_role('link', name='Continue without logging on')
+        on = page.get_by_role('button', name='Continue without logging on')
         check('V2', 'the account page has the way on without logging on', on.count() == 1)
         on.click()
         page.wait_for_timeout(1500)

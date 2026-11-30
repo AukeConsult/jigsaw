@@ -112,7 +112,7 @@
       @if (!users.user() && !auth.user()) {
         <!-- nobody plays here, not even without a name, and nobody is signed in: first of all, the way on without logging on (rule V2) -->
         <div>
-          <a class="btn btn-lg btn-primary w-100" [routerLink]="goOn">{{ t('play.account.noLogon') || 'Continue without logging on' }}<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+          <button type="button" class="btn btn-lg btn-primary w-100" (click)="goOnWithout()">{{ t('play.account.noLogon') || 'Continue without logging on' }}<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
           <p class="form-text text-center mb-0">{{ t('play.account.noNeed') || 'You do not need an account to play and add pictures.' }}</p>
         </div>
       }

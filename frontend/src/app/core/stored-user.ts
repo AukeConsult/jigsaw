@@ -1,7 +1,7 @@
 // Which account is playing is kept in this browser (its id; the account itself is in the database). The service of the account keeps it, and the header every call carries is read from here too.
 
 const STORED_KEY = 'jigsaw.userId';
-/** the account of this browser's visitor who has not given a name (it stays here when another account is chosen, to come back to) */
+/** the account of this browser's visitor who has not given a name (it stays here when another account is chosen and through a sign-out, to come back to) */
 const ANONYMOUS_KEY = 'jigsaw.anonId';
 /** An earlier version made guests: what is kept of one is only to move its rounds into an account. */
 const GUEST_KEY = 'jigsaw.guestId';

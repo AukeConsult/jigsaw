@@ -3,9 +3,13 @@ import { JigsawFilter, JigsawFilters } from '../app/models/shared/jigsaw-filter'
 import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
 import { FilterVisibility } from '../app/models/shared/jigsaw-search';
 import { readFinderPreferences, writeFinderPreferences } from '../app/jigsaw/jigsaw-finder/finder-preferences';
+import { forgetPreference } from '../app/core/preferences';
 
 /** Where the app keeps what the picture list is filtered by, on the device (rule 12 of `CLAUDE.md`): a fast start, and it works when nobody plays. */
 const PLAY_LIST_KEY = 'play.list';
+
+/** The filter kept on this device is forgotten (a sign-out): it was the choice of the one who left. */
+export const forgetPlayList = (): void => forgetPreference(PLAY_LIST_KEY);
 
 /** how long after the last choice it is kept with the user (one choice after another is one save) */
 const SAVE_PAUSE_MS = 800;

@@ -81,6 +81,18 @@ export class JigsawUserService {
     return account.id;
   }
 
+  /** The account without a name this browser has had plays again, when there is one and no account is chosen; none is made here (that is when one is needed, `ensure`). */
+  async resumeAnonymous(): Promise<void> {
+    await this.load();
+    const mine = storedAnonymousId();
+    if (!mine || !this.mayBecomeAnonymous()) return;
+    try {
+      this.choose(await this.read(mine));
+    } catch (err) {
+      if (err instanceof HttpErrorResponse && err.status === 404) rememberAnonymousId(null); // removed after its 30 days
+    }
+  }
+
   /** The rounds of a guest an earlier version made for this browser become those of the account without a name, which is made for them. A failure leaves it for the next visit. */
   private async takeGuestRounds(guestId: string): Promise<void> {
     try {
@@ -146,11 +158,12 @@ export class JigsawUserService {
     this.loaded ??= (async () => {
       const noAdmin = this.readNoAdmin(); // asked at the same time as the user is read
       try {
-        // the account chosen here, else the one without a name this browser has
-        const id = storedUserId() ?? storedAnonymousId();
+        // the account chosen here. The one without a name this browser has is not taken up by itself once it has been left (a sign-out, another account chosen): it is when it is needed (`ensure`), or when the
+        // person goes on without logging on (`resumeAnonymous`)
+        const id = storedUserId();
         if (!id) {
           const guest = storedGuestId();
-          if (guest) await this.takeGuestRounds(guest);
+          if (guest && !storedAnonymousId()) await this.takeGuestRounds(guest);
           return this.user();
         }
         try {

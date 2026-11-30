@@ -26,3 +26,12 @@ export function writeSession(key: string, value: unknown): void {
     /* the storage cannot be written: the choice is kept while the page is open */
   }
 }
+
+/** Takes away all that is kept for the session. */
+export function clearSession(): void {
+  try {
+    sessionStorage.clear();
+  } catch {
+    /* no storage: nothing was kept */
+  }
+}

@@ -8,6 +8,7 @@ import { AuthService } from '../auth.service';
 import { LogonLanding } from '../logon-landing';
 import { LogonsService } from '../logons.service';
 import { apiError } from '../../core/api-error';
+import { AccountEdit } from '../../jigsaw/account-edit';
 
 /**
  * The logins of the user who plays, in the edit form on the page of the account (`/play/account`): the list of the Firebase accounts that are verified for it (any one of them is enough to use it; the person is signed in with one at a time). A user with no login is open to
@@ -27,6 +28,8 @@ export class UserLogins {
   private readonly logons = inject(LogonsService);
   /** the sign-in from here is to have the login verified for the user: the landing does it once the person is signed in */
   protected readonly landing = inject(LogonLanding);
+  /** the edit form this is part of, when it is */
+  private readonly form = inject(AccountEdit, { optional: true });
 
   /** the verified logins of the user, as the page may know them (null: not read yet) */
   protected readonly items = signal<UserLogon[] | null>(null);
@@ -85,9 +88,10 @@ export class UserLogins {
     return this.auth.user()?.displayName || this.auth.user()?.email || '';
   }
 
-  /** Signs the login out: the section then shows the way to sign in. */
+  /** Signs out (`LogonLanding.signOut`); what is waiting in the edit form around this is saved first. */
   protected async signOut(): Promise<void> {
-    await this.auth.logout();
+    await this.form?.flush();
+    await this.landing.signOut();
   }
 
   /** Signs out and goes to sign in with another login; that login is verified for this user when the person is back. */

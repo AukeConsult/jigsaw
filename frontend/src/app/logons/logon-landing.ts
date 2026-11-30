@@ -1,6 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { clearSession } from '../core/session-storage';
 import { JigsawUserService } from '../jigsaw/jigsaw-user.service';
+import { forgetPlayList } from '../../play/play-list-filter';
 import { LogonErrand, LogonReturn } from '../models/shared/logon';
 import { AuthService } from './auth.service';
 import { LogonsService } from './logons.service';
@@ -59,9 +61,26 @@ export class LogonLanding {
    * person comes back to the page they pressed it on.
    */
   async switchLogin(verifyForUserId?: string): Promise<void> {
+    const next = verifyForUserId ? this.accountPage() : this.here();
     if (verifyForUserId) this.intend(verifyForUserId);
+    else this.users.leave(); // the account of the login that goes is let go with it
     await this.auth.logout();
-    await this.router.navigate(['/login'], { queryParams: { next: verifyForUserId ? this.accountPage() : this.here() } });
+    await this.router.navigate(['/login'], { queryParams: { next } });
+  }
+
+  /**
+   * **Signed out is signed out**: the login, the account that plays, what the home page is filtered by and what is kept for the session. The app is then loaded again on the account page, so nothing that was
+   * read for the one who left stays in memory. **The account without a name of this browser stays** (its id, and the keys of the private links opened here), so the person finds what they did without a name
+   * again: it is not taken up by itself, but by going on without logging on. (Choosing another account is not signing out.)
+   */
+  async signOut(): Promise<void> {
+    this.users.leave();
+    this.takeIntent();
+    this.auth.forgetEmail();
+    forgetPlayList();
+    clearSession();
+    await this.auth.logout();
+    location.replace(ACCOUNT_PAGE);
   }
 
   /** The user the person wanted to protect and where they were going, once (it is forgotten as it is read), or null when there is none or it has run out. */

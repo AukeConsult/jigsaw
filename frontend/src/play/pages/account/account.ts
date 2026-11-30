@@ -83,13 +83,6 @@ export class PlayAccount implements OnInit, OnDestroy {
       editedId = id;
       untracked(() => (id ? this.edit.open() : this.edit.editing.set(false)));
     });
-    // a login that was signed in is signed out (by the button here, or in the box of the accounts): back home
-    let signedIn = !!this.auth.user();
-    effect(() => {
-      const now = !!this.auth.user();
-      if (signedIn && !now) untracked(() => void this.router.navigateByUrl('/'));
-      signedIn = now;
-    });
     // the list shows an account that was just made, or changed
     effect(() => {
       this.users.user();
@@ -106,6 +99,9 @@ export class PlayAccount implements OnInit, OnDestroy {
     try {
       this.list.set(await this.users.list());
       await this.auth.ready;
+      // a locked account nobody is signed in with is let go: the page is then that of somebody who is signed out
+      await this.users.load();
+      if (!this.auth.user() && this.users.user() && !this.users.acting()) this.users.leave();
       // a person who is not signed in sees the accounts to choose from; a signed-in person sees the box of their accounts first
       if (!this.auth.user()) this.mode.set('choose');
     } catch {
@@ -189,13 +185,15 @@ export class PlayAccount implements OnInit, OnDestroy {
     this.mode.set(this.list()?.length ? 'choose' : 'start');
   }
 
-  /** Sign out: stop playing as this account and sign out the login too (when one is signed in), and go home (`/`, the list). The account is let go first, so nothing acts as it after the login is gone. */
+  /** Continue without logging on: the account without a name this browser had plays again, with what was done with it, and the person goes on. */
+  protected async goOnWithout(): Promise<void> {
+    await this.users.resumeAnonymous();
+    await this.router.navigateByUrl(this.goOn);
+  }
+
+  /** Sign out (`LogonLanding.signOut`): what is waiting in the edit page is saved first, as the account it belongs to. */
   protected async logout(): Promise<void> {
-    this.deleting.set(null);
-    this.users.leave();
-    this.edit.editing.set(false);
-    this.mode.set(this.list()?.length ? 'choose' : 'start');
-    if (this.auth.user()) await this.auth.logout();
-    await this.router.navigateByUrl('/');
+    await this.edit.close();
+    await this.landing.signOut();
   }
 }

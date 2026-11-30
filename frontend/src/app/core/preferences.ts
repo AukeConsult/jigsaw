@@ -34,3 +34,12 @@ export function writePreference(key: string, value: unknown): void {
     /* the storage cannot be written: the choice is kept while the page is open */
   }
 }
+
+/** Takes away what is kept under this key. */
+export function forgetPreference(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* no storage: nothing was kept */
+  }
+}
