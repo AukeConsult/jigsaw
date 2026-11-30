@@ -2,7 +2,7 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, PUBLISHER } from "./memory-plays";
-import { JigsawCut, JigsawIndex, JigsawPiece, JigsawPieces, JigsawSearch, PlaySpec } from "../src/models";
+import { JigsawCut, JigsawIndex, JigsawPiece, JigsawPieces, JigsawSearch, PlaySpec, Plays } from "../src/models";
 import type { JigsawSpec, JigsawSummary } from "../src/models";
 
 // The routes of a round of a picture (it has a cut and a difficulty of its own, with its pieces under it) and of a normal round (which is as it always was).
@@ -18,7 +18,7 @@ async function setup() {
   const jigsaws = memoryJigsaws();
   const pieces = memoryPieces();
   const plays = memoryPlays();
-  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), random: seeded() });
+  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo", "cy", "di"), random: seeded() });
   const picture = (await as(app, "anna").post("/jigsaw/api/jigsaw").send({ name: "Harbour picture", kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [] })).body as JigsawSpec;
   const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
   if ("error" in cut) throw new Error(cut.error);
@@ -64,6 +64,25 @@ describe("a picture entry", () => {
 });
 
 describe("taking the challenge of a round", () => {
+  it("marks the round challenged and every round that takes it with one id, through a chain and a start over, and only those are the same cut", async () => {
+    const { app, picture } = await setup();
+    const first = (await as(app, "anna").post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(big, 40) })).body as PlaySpec;
+    expect(first).not.toHaveProperty("challengeId");
+    const second = (await as(app, "bo").post(startUrl(picture.id)).send({ userId: "bo", challengeOf: first.id })).body as PlaySpec;
+    const third = (await as(app, "cy").post(startUrl(picture.id)).send({ userId: "cy", challengeOf: second.id })).body as PlaySpec;
+    const own = (await as(app, "di").post(startUrl(picture.id)).send({ userId: "di", ...choiceOf(big, 40) })).body as PlaySpec;
+    const marked = (await as(app, "anna").get(`${startUrl(picture.id)}/${first.id}`)).body.play as PlaySpec;
+    expect([marked.challengeId, second.challengeId, third.challengeId]).toEqual([first.id, first.id, first.id]);
+    expect(own).not.toHaveProperty("challengeId");
+    expect([marked, second, third, own].map((round) => Plays.sameCut(round, third))).toEqual([true, true, true, false]);
+    const again = Plays.restart(third, Plays.jigsawFor(picture, third), await piecesOf(app, picture.id, first.id), Date.now());
+    expect("play" in again && again.play.challengeId).toBe(first.id);
+    expect(Plays.stored(third).challengeId).toBe(first.id);
+    // a ready jigsaw is cut once: its rounds have no cut of their own and are all the same
+    expect(Plays.sameCut({ id: "a" }, { id: "b" })).toBe(true);
+    expect(Plays.sameCut({ id: "a" }, first)).toBe(false);
+  });
+
   const piecesOf = async (app: Parameters<typeof request>[0], jigsawId: string, playId: string) => (await as(app, "anna").get(`${startUrl(jigsawId)}/${playId}`)).body.pieces as JigsawPiece[];
   const edges = (pieces: JigsawPiece[]) => pieces.map(({ number, col, row, size, top, right, bottom, left, shape }) => ({ number, col, row, size, top, right, bottom, left, shape })).sort((x, y) => x.number - y.number);
 
@@ -94,6 +113,12 @@ describe("taking the challenge of a round", () => {
     const res = await as(app, "bo").post(startUrl(ready.id)).send({ userId: "bo", challengeOf: theirs.id });
     expect(res.status).toBe(201);
     expect(res.body).not.toHaveProperty("cut");
+    // both rounds carry the id of the challenge, also when the taker had only opened the jigsaw before
+    expect(res.body.challengeId).toBe(theirs.id);
+    expect((await as(app, "anna").get(`${startUrl(ready.id)}/${theirs.id}`)).body.play.challengeId).toBe(theirs.id);
+    const opened = (await as(app, "cy").post(startUrl(ready.id)).send({ userId: "cy" })).body as PlaySpec;
+    const taken = await as(app, "cy").post(startUrl(ready.id)).send({ userId: "cy", challengeOf: res.body.id });
+    expect(taken.body).toMatchObject({ id: opened.id, challengeId: theirs.id });
   });
 });
 

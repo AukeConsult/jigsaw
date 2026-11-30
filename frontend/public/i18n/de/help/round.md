@@ -3,7 +3,7 @@
 Sieh dir das Bild an und bereite eine Runde vor.
 
 - Bei einem Bild: Wähle die Anzahl der **Teile** (von 24 bis 1000), wie leicht ein Teil einrastet (**Einrast-Abstand**: **Leicht**, **Mittel** oder **Schwer**) und, wenn du magst, **Mit Zeitmessung**. Außerdem **Form der Teile**.
-- **Runde starten** öffnet das Puzzle. Eine laufende Runde kannst du fortsetzen.
+- **Runde starten** öffnet das Puzzle. Eine laufende Runde kannst du fortsetzen. Ohne Konto oder ohne Namen wirst du zuerst gefragt, ob du ein Konto hast.
 - **Teilen** schickt das Bild an andere.
 - Darunter stehen die Runden, die mit diesem Bild gespielt wurden.
 - **Fortsetzen** macht mit deiner weiter; **Ansehen** zeigt die Runde eines anderen Spielers, die du nicht ändern kannst.

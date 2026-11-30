@@ -2,7 +2,7 @@
 
 Los puzles que otros están haciendo y han resuelto, primero los trabajados más recientemente.
 
-- Pulsa una partida para mirarla: no puedes mover sus piezas.
+- Pulsa una partida para ver la imagen y sus partidas. **Ver** abre el puzle de la partida de otra persona: no puedes mover sus piezas.
 - Una partida marcada **Tuya** es tuya: **Continuar** o **Eliminar**.
 - Desplázate hacia abajo para ver partidas anteriores.
 - Muéstralas en lista o en tarjetas.

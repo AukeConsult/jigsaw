@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Plays } from "../src/models";
+import { JigsawCut, JigsawPieces, Plays } from "../src/models";
 import type { PlaySpec } from "../src/models";
 
 // A round started by a login of the account that plays it is marked with that login (kept for later use) and is protected by the account; the page is told only that, never the login.
@@ -24,5 +24,18 @@ describe("a round marked with the login that plays it", () => {
     expect(open.protected).toBe(true);
     expect(JSON.stringify(open)).not.toContain("fb-a");
     expect(Plays.publicOf({ id: "q", ...play })).not.toHaveProperty("protected");
+  });
+
+  it("keeps the mark when it is started over, and gets none it did not have", () => {
+    const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
+    if ("error" in cut) throw new Error(cut.error);
+    const layout = { id: "j", width: 200, height: 150, gridSize: 50 };
+    const again = (round: PlaySpec) => {
+      const made = Plays.restart(round, layout, JigsawPieces.ofCut(cut), 9, () => 0.5);
+      if ("error" in made) throw new Error(made.error);
+      return made.play;
+    };
+    expect(again({ id: "p", ...play, logonUid: "fb-a" }).logonUid).toBe("fb-a");
+    expect(again({ id: "q", ...play })).not.toHaveProperty("logonUid");
   });
 });

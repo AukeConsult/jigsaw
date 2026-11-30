@@ -22,6 +22,7 @@ const PAGES: Record<string, readonly string[]> = {
   "package-edit": ["play/pages/package-edit/package-edit.html"],
   packages: ["play/pages/packages/packages.ts"],
   picture: ["play/pages/picture/picture.html"],
+  "picture-view": ["play/pages/picture-view/picture-view.html"], // inside the app (`/play/picture/:id`); the welcome of a posted link has none
   prefs: ["play/pages/prefs/prefs.html"],
   round: ["play/pages/round/round.html"],
   rounds: ["play/pages/rounds/rounds.html"],
@@ -30,7 +31,7 @@ const PAGES: Record<string, readonly string[]> = {
 describe("the way back", () => {
   it("is on every page: a new page is added here with it (not on the home page, the welcome page of a posted link and the challenge page, where one starts, nor on the puzzle, which fills the screen)", () => {
     const folders = readdirSync(join(app, "play", "pages")).sort();
-    expect(folders).toEqual([...Object.keys(PAGES), "challenge", "jigsaw", "list", "picture-view"].sort());
+    expect(folders).toEqual([...Object.keys(PAGES), "challenge", "jigsaw", "list"].sort());
   });
 
   it.each(Object.values(PAGES).flat().concat("app/logons/login/login.html"))("is on %s", (file) => {

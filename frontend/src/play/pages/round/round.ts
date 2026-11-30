@@ -34,7 +34,7 @@ import { ViewPicture } from '../../components/view-picture/view-picture';
  * - A **ready jigsaw** (cut already) is looked at first: its picture, what is told about it, and a button that opens the puzzle: Start the round, Continue (a round is going) or Look (it is solved: a jigsaw is not played twice).
  * **The owner of the picture, and an admin, have Edit or delete on top**: the page of the picture (`/play/mine/picture/:id?from=round`), which comes back here.
  * **The name, the picture and the facts about it** (shown or hidden) are the component `play-view-picture`, on top in every version of the page.
- * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on (an account without a name is told that it has none, with the way to log on); **a start by somebody with no account here first asks whether they have one** (`play-have-account`), and No makes the account without a name of this browser (`JigsawUserService.ensure`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
+ * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
  */
 @Component({
   selector: 'play-round',
@@ -57,8 +57,6 @@ export class PlayRound implements OnInit {
   protected readonly id = this.address.paramMap.get('id') ?? '';
   /** nobody has given a name here: a round started here is a visitor's */
   protected readonly visitor = signal(false);
-  /** the account that plays has no name yet: the page says so, with the way to log on */
-  protected readonly nameless = computed(() => this.users.anonymous());
   /** a private picture of somebody else, opened with its link: a round of it is private */
   protected readonly byLink = computed(() => this.jigsaw()?.visibility === 'owner' && this.jigsaw()?.ownerUid !== this.users.acting()?.id);
 
@@ -126,7 +124,7 @@ export class PlayRound implements OnInit {
     this.state.set('choose');
   }
 
-  /** a puzzle is about to be started by somebody with no account here, and they are asked whether they have one (the choice made waits; null: not asked now) */
+  /** a puzzle is about to be started by somebody with no account here, or one without a name, and they are asked whether they have an account (the choice made waits; null: not asked now) */
   protected readonly asking = signal<{ choice?: PlayChoice } | null>(null);
 
   /** No, continue: the account without a name is made and the round started. */
@@ -154,8 +152,8 @@ export class PlayRound implements OnInit {
   /** The round is started and opened: of a picture with the number of pieces and the difficulty the player chose. */
   protected async start(choice?: PlayChoice, answered = false): Promise<void> {
     if (this.busy()) return;
-    // a short stop before an account is made for somebody who may have one
-    if (!answered && this.users.mayBecomeAnonymous()) return this.asking.set({ choice });
+    // a short stop for somebody who may have an account from before: nothing is said of it until they have pressed
+    if (!answered && this.users.mayHaveAccountElsewhere()) return this.asking.set({ choice });
     this.asking.set(null);
     this.busy.set(true);
     this.error.set('');

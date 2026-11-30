@@ -354,9 +354,10 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     // a picture is cut in the round: the person chooses the number of pieces and the difficulty (a ready jigsaw has its own and refuses a choice)
     const body = req.body as { columns?: unknown; rows?: unknown; snapPercent?: unknown; timed?: unknown; private?: unknown; cutShape?: unknown; challengeOf?: unknown };
     if (res.locals.privateRound) body.private = true; // started through a link to a private picture: nobody else looks at it
-    // a challenge is taken with the exact cut of the other round; a ready jigsaw's round is the same for everybody, and is started as any other
+    // a challenge is taken with the exact cut of the other round; a ready jigsaw's round is the same for everybody, and is started as any other. Both rounds are marked with the id of the challenge
+    let other: PlaySpec | null = null;
     if (body.challengeOf !== undefined) {
-      const other = await challenged(req, jigsaw.id, body.challengeOf);
+      other = await challenged(req, jigsaw.id, body.challengeOf);
       if (!other) return bad(res, "No such play.", 404);
       if (other.cut) return startOfChallenge(res, jigsaw, user, other, body.private, await plays.list(jigsaw.id, user.id));
     }
@@ -369,11 +370,23 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     if (theirs.some((p) => p.status === "solved")) return bad(res, "You have solved this jigsaw: it cannot be played again.", 409);
     // opening a jigsaw again does not make another round: the player's round with no piece moved in it is the one to go on with
     const waiting = theirs.find((p) => p.fresh);
-    if (waiting) return void res.status(200).json(Plays.publicOf(waiting));
+    if (waiting && !other) return void res.status(200).json(Plays.publicOf(waiting));
+    if (waiting && other) {
+      await markChallenged(jigsaw.id, other);
+      const challengeId = Plays.challengeIdOf(other);
+      const saved = await plays.update(jigsaw.id, waiting.id, (cur) => ({ ...cur, play: { ...cur.play, challengeId } }));
+      return void res.status(200).json(Plays.publicOf(saved?.play ?? waiting));
+    }
     const started = Plays.start(jigsaw, { id: user.id, name: user.name }, await deps.pieces.list(jigsaw.id), Date.now());
     if ("error" in started) return bad(res, started.error, 409);
-    await keepStarted(res, jigsaw.id, user, started, body.private);
+    if (other) await markChallenged(jigsaw.id, other);
+    await keepStarted(res, jigsaw.id, user, other ? { ...started, play: { ...started.play, challengeId: Plays.challengeIdOf(other) } } : started, body.private);
   });
+
+  /** Marks the round a challenge was taken from with the id of that challenge (one it has already stays). */
+  const markChallenged = async (jigsawId: string, other: PlaySpec): Promise<void> => {
+    if (!other.challengeId) await plays.update(jigsawId, other.id, (cur) => ({ ...cur, play: { ...cur.play, challengeId: Plays.challengeIdOf(cur.play) } }));
+  };
 
   /** Keeps a round that was just started, private when that was asked, and answers 201 with it. A login of the account that plays marks it (its UID is kept for later use; the page is told only that the round is protected). */
   const keepStarted = async (res: express.Response, jigsawId: string, user: { id: string; name: string; firebaseUids?: string[] }, started: { play: Omit<PlaySpec, "id">; positions: PlayPositions; pieces?: JigsawPiece[] }, isPrivate: unknown): Promise<void> => {
@@ -418,6 +431,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     const started = Plays.startLike(other, await plays.roundPieces(jigsaw.id, other.id), { id: user.id, name: user.name }, Date.now(), deps.random);
     if ("error" in started) return bad(res, started.error, 409);
     await Promise.all(theirs.filter((p) => p.fresh).map((p) => plays.remove(jigsaw.id, p.id))); // nothing was moved in them: nothing is lost
+    await markChallenged(jigsaw.id, other);
     await keepStarted(res, jigsaw.id, user, started, isPrivate);
   };
 

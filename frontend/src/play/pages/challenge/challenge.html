@@ -62,15 +62,13 @@
             @if (error()) {
               <div class="alert alert-warning py-2 small mt-3" role="alert">{{ error() }}</div>
             }
-            @if (nameless()) {
-              <p class="small mt-3 mb-1">{{ t('play.guestPlays') || 'You play without a name: your rounds and pictures are kept for this browser, and removed after 30 days without use.' }}</p>
-              <a class="btn btn-sm btn-outline-primary" routerLink="/play/account" [queryParams]="{ next: here }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.logon') || 'Logon' }}</a>
-            }
           </div>
           <div class="d-flex flex-wrap justify-content-center column-gap-4 mt-3">
             <a class="link-action" [routerLink]="['/play/jigsaw', j.id]" [queryParams]="{ round: round.id }"><i class="bi bi-eye" aria-hidden="true"></i>{{ t('play.challengeSee') || 'See the round' }}</a>
           </div>
           <p class="tiny text-body-secondary text-center mt-3">{{ t('play.challengeNote') || 'Comparing the two results comes later.' }}</p>
+          <!-- the rounds played with the very same pieces, theirs among them -->
+          <play-picture-rounds class="mt-4" [jigsawId]="j.id" [sameCutAs]="round" [quiet]="true" (removed)="read()" />
         }
       }
     }

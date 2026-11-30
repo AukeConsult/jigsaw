@@ -20,19 +20,20 @@ import { JigsawIndex } from '../../../app/models/shared/jigsaw-search';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { PlaySpec, Plays } from '../../../app/models/shared/play';
 import { HaveAccount } from '../../components/have-account/have-account';
+import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { PuzzelView } from '../../puzzel-view';
 
 /**
  * The page of the route `/play/challenge/:jigsawId/:playId`, where the invitation of the Challenge button leads: **the picture, who challenges, the result of their round** (pieces in place or solved, the time, the number
  * of pieces, the difficulty, the clock) **and Take the challenge**, which **starts the round at once, with the exact cut of theirs (the same pieces and edges, the difficulty, the clock; only where the pieces lie is new) and opens the puzzle: nothing is chosen** (`Plays.startLike`; who sees the round is as
- * the person chose last time). The account is looked to as on the page before the puzzle: somebody with no account here is first asked whether they have one, an account that needs a login logs in and comes back, and a
- * picture of a package is only for who has it. **Somebody who has a round of the picture going has that one opened by the button** (nothing new is started). It says why
+ * the person chose last time). The account is looked to as on the page before the puzzle: somebody with no account here, or with one without a name, is asked after pressing whether they have an account (`play-have-account`), an account that needs a login logs in and comes back, and a
+ * picture of a package is only for who has it. **Somebody who has a round of the picture going has that one opened by the button** (nothing new is started). **Under it are the rounds played with the very same pieces** (`play-picture-rounds` with `sameCutAs`). It says why
  * when it can not be taken: one's own challenge, or a picture solved at that size. What may be seen is the server's to say, as for any round: a private round is not shown to others, nothing hidden
  * (`noShare`) to anybody, nor a round of a private picture unless the link carried its key (kept on the device and taken out of the address). **Comparing the two results is not built** (`TODO.md`).
  */
 @Component({
   selector: 'play-challenge',
-  imports: [RouterLink, TranslocoDirective, ArrivingPicture, HaveAccount],
+  imports: [RouterLink, TranslocoDirective, ArrivingPicture, HaveAccount, PictureRounds],
   providers: [provideTranslocoScope('play', 'jigsawList', 'jigsawPage')],
   host: { class: 'd-block' },
   templateUrl: './challenge.html',
@@ -64,9 +65,7 @@ export class PlayChallenge implements OnInit {
   protected readonly level = computed(() => JigsawIndex.levelOf(this.play()?.snapPercent ?? this.jigsaw()?.snapPercent));
   /** what the account asks for before the round can be started: nothing, a login, or the package the picture is in */
   protected readonly needs = signal<'logon' | 'package' | null>(null);
-  /** an account without a name plays: said, as on the page before the puzzle */
-  protected readonly nameless = computed(() => this.users.anonymous());
-  /** somebody with no account here has pressed, and is asked whether they have one */
+  /** somebody with no account here, or with one without a name, has pressed, and is asked whether they have an account */
   protected readonly asking = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -81,8 +80,13 @@ export class PlayChallenge implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
+    if (keepShareKey(this.address.paramMap.get('jigsawId') ?? '', this.address.fragment)) await this.router.navigateByUrl(this.here, { replaceUrl: true });
+    await this.read();
+  }
+
+  /** Reads the round and what the person has of the picture (again when a round of theirs was deleted in the list: it may be the challenge itself, or the one the button opened). */
+  protected async read(): Promise<void> {
     const [jigsawId, playId] = [this.address.paramMap.get('jigsawId') ?? '', this.address.paramMap.get('playId') ?? ''];
-    if (keepShareKey(jigsawId, this.address.fragment)) await this.router.navigateByUrl(this.here, { replaceUrl: true });
     try {
       await this.users.load(); // who asks is known first: what may be seen depends on it
       await this.auth.ready; // a sign-in of an earlier visit is restored first
@@ -90,7 +94,7 @@ export class PlayChallenge implements OnInit {
       const detail = jigsaw && (await this.plays.get(jigsawId, playId).catch((err) => (err?.status === 404 ? null : Promise.reject(err))));
       if (!jigsaw || jigsaw.noShare || !detail) return this.state.set('gone'); // nothing hidden is shown through an invitation, to anybody
       const me = this.users.player();
-      if (me) this.theirs.set(await this.plays.list(jigsawId, me).catch(() => []));
+      this.theirs.set(me ? await this.plays.list(jigsawId, me).catch(() => []) : []);
       this.needs.set(await this.askedOf(jigsaw));
       this.jigsaw.set(jigsaw);
       this.play.set(detail.play);
@@ -113,11 +117,11 @@ export class PlayChallenge implements OnInit {
     const [jigsaw, play] = [this.jigsaw(), this.play()];
     if (!jigsaw || !play || this.busy()) return;
     wakeSound(); // while the press is handled: the jingle comes when the puzzle is there
+    // a short stop for somebody who may have an account from before: nothing is said of it until they have pressed
+    if (!answered && this.users.mayHaveAccountElsewhere()) return this.asking.set(true);
+    this.asking.set(false);
     const going = this.going();
     if (going) return this.openRound(jigsaw.id, going.id);
-    // a short stop before an account is made for somebody who may have one
-    if (!answered && this.users.mayBecomeAnonymous()) return this.asking.set(true);
-    this.asking.set(false);
     this.busy.set(true);
     this.error.set('');
     try {

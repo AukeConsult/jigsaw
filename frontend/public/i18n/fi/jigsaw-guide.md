@@ -6,6 +6,7 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 
 - [Kierrokset](/play/info/help/rounds)
 - [Haaste](/play/info/help/challenge)
+- [Kuva ja kierrokset](/play/info/help/picture)
 - [Ennen palapeliä](/play/info/help/round)
 - [Palapeli](/play/info/help/jigsaw)
 - [Suodatin](/play/info/help/prefs)

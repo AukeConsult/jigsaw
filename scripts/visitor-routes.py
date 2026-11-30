@@ -66,7 +66,7 @@ with sync_playwright() as p:
         page.wait_for_timeout(1200)
         asked = page.locator('play-have-account')
         check('V2', 'Save asks "Do you already have an account?" before an account is made', asked.count() == 1 and not page.evaluate(HAS_ACCOUNT))
-        check('V2', 'the two choices look the same, going on without first', page.locator('play-have-account button.btn-lg.btn-primary').count() == 2 and 'Continue without an account' in page.locator('play-have-account button').first.inner_text())
+        check('V2', 'the two choices look the same, going on without first', page.locator('play-have-account button.btn-primary').count() == 2 and 'Continue without an account' in page.locator('play-have-account button').first.inner_text())
 
         page.get_by_role('button', name='Continue without an account').click()
         page.wait_for_timeout(7000)

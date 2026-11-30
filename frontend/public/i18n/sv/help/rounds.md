@@ -2,7 +2,7 @@
 
 Pusslen som andra håller på med och har löst, den senast använda först.
 
-- Tryck på en omgång för att titta på den: du kan inte flytta bitarna.
+- Tryck på en omgång för att se bilden och omgångarna av den. **Titta** öppnar pusslet i någon annans omgång: du kan inte flytta bitarna.
 - En omgång märkt **Din** är din egen: **Fortsätt** den, eller **Ta bort** den.
 - Rulla nedåt för äldre omgångar.
 - Visa dem som lista eller som kort.

@@ -2,7 +2,7 @@
 
 Die Puzzles, an denen andere arbeiten und die sie gelöst haben, die zuletzt bearbeiteten zuerst.
 
-- Tippe auf eine Runde, um sie anzusehen: die Teile kannst du nicht bewegen.
+- Tippe auf eine Runde, um das Bild und seine Runden zu sehen. **Ansehen** öffnet das Puzzle einer fremden Runde: die Teile kannst du nicht bewegen.
 - Eine Runde mit **Deine** ist deine eigene: **Fortsetzen** oder **Löschen**.
 - Scrolle nach unten für ältere Runden.
 - Zeige sie als Liste oder als Karten.

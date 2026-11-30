@@ -13,8 +13,9 @@ import { CardInfo, ViewShape } from '../view-switch/view-switch';
 /**
  * **One round of a jigsaw, as a row or a card of a list**: the one way a round is shown, with the same rules wherever it is (under a picture, in My rounds, in everybody's rounds). It says who plays it (**Yours**, or their
  * name; left out where all are the user's own), going or solved, how many pieces are in place, the time played and when it was started. A round of the user's own (`mine`) has Continue (or Look, for a solved one), Challenge, Delete
- * (asked first) and who sees it, View public or View private (both saved here, at once), and a private one has a blue background; another's is only looked at. A press on the row or card opens that very round.
- * In a list of rounds of many jigsaws it also has the picture and the name of its jigsaw. A card can show only the picture (`cardInfo`).
+ * (asked first) and who sees it, View public or View private (both saved here, at once), and a private one has a blue background; another's is only looked at. **Only Continue and Look open the puzzle**, of that very round.
+ * In a list of rounds of many jigsaws it also has the picture and the name of its jigsaw, and a press on the row or card shows the picture with its rounds (`/play/picture/:id`); under a picture, where both are
+ * there already, a press does nothing. A card can show only the picture (`cardInfo`).
  */
 @Component({
   selector: 'app-round-item',
@@ -49,6 +50,8 @@ export class RoundItem {
   /** a row of a list, or a card of a grid; and for a card only the picture or also what is told about the round */
   readonly shape = input<ViewShape>('list');
   readonly cardInfo = input<CardInfo>('info');
+  /** a press on the row or card shows the picture and its rounds (a list of rounds of many jigsaws) */
+  readonly opensPicture = input(false);
   /** the puzzle is told it was opened from everybody's rounds, so its menu has the way back to them */
   readonly from = input<'rounds'>();
 
@@ -68,7 +71,12 @@ export class RoundItem {
   /** something was not saved or deleted */
   protected readonly error = signal('');
 
-  /** where the round opens: the puzzle of the jigsaw */
+  /** where a press on the row or card leads: the picture with its rounds */
+  protected pictureLink(): string[] {
+    return ['/play/picture', this.jigsawId()];
+  }
+
+  /** where Continue and Look lead: the puzzle of the jigsaw */
   protected link(): string[] {
     return ['/play/jigsaw', this.jigsawId()];
   }

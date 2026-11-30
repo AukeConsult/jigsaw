@@ -3,6 +3,7 @@
 Alla pussel du har spelat eller håller på med.
 
 - **Fortsätt** en pågående runda, eller **Titta** på en löst.
+- Tryck på en runda för att se bilden och rundorna av den; bara **Fortsätt** och **Titta** öppnar pusslet.
 - **Ta bort** tar bort en runda.
 - Visa dem som lista eller som kort.
 - Tryck på ditt namn i menyn för att se ditt konto eller välja ett annat.

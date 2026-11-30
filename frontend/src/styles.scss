@@ -1483,6 +1483,13 @@ play-jigsaw .jigsaw-play {
   }
 }
 
+// the question "Do you already have an account?": a small box in the middle, not as wide as the page it is asked on
+play-have-account {
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+
 .feed-search {
   // the search box of the list of tiles: as wide as it needs, and not more than a line of text
   flex: 1 1 12rem;

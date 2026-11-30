@@ -94,6 +94,17 @@ describe("a private round", () => {
     expect((await get("/jigsaw/api/jigsaw-users/anna/plays", "bo")).body).toHaveLength(0);
   });
 
+  it("stays private when it is started over, and a public one stays public", async () => {
+    const { app, started, picture, base } = await setup();
+    const hidden = await started(picture.id, "anna", choiceOf(small, { private: true }));
+    const open = await started(picture.id, "bo", choiceOf(other));
+    for (const [round, userId] of [[hidden, "anna"], [open, "bo"]] as const) await request(app).post(`${base(picture.id)}/${round.id}/restart`).set("X-Jigsaw-User", userId);
+    const detail = async (id: string, userId: string) => (await request(app).get(`${base(picture.id)}/${id}`).set("X-Jigsaw-User", userId)).body.play as PlaySpec;
+    expect(await detail(hidden.id, "anna")).toMatchObject({ private: true });
+    expect(await detail(open.id, "bo")).not.toHaveProperty("private");
+    expect((await request(app).get(`${base(picture.id)}/${hidden.id}`).set("X-Jigsaw-User", "bo")).status).toBe(404);
+  });
+
   it("is made private or public again by its player only", async () => {
     const { app, started, picture, base, get, clock } = await setup();
     const round = await started(picture.id, "anna", choiceOf(small));

@@ -2,7 +2,7 @@
 
 Les puzzles que d’autres font ou ont résolus, le dernier travaillé en premier.
 
-- Appuyez sur une partie pour la regarder : vous ne pouvez pas déplacer ses pièces.
+- Appuyez sur une partie pour voir l’image et ses parties. **Regarder** ouvre le puzzle de la partie d’un autre : vous ne pouvez pas déplacer ses pièces.
 - Une partie marquée **Les tiennes** est la vôtre : **Reprendre** ou **Supprimer**.
 - Faites défiler vers le bas pour des parties plus anciennes.
 - Affiche-les en liste ou en cartes.

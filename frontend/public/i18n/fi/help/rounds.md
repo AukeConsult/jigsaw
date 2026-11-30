@@ -2,7 +2,7 @@
 
 Palapelit, joita muut tekevät ja ovat ratkaisseet, viimeksi työstetty ensin.
 
-- Paina kierrosta katsoaksesi sitä: et voi siirtää sen paloja.
+- Paina kierrosta nähdäksesi kuvan ja sen kierrokset. **Katso** avaa toisen kierroksen palapelin: et voi siirtää sen paloja.
 - Merkinnällä **Omasi** oleva kierros on omasi: **Jatka** tai **Poista** se.
 - Vieritä alaspäin nähdäksesi vanhempia kierroksia.
 - Näytä ne luettelona tai kortteina.

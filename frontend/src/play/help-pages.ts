@@ -7,6 +7,7 @@ export const HELP_PAGES = [
   'account',
   'account/preferences',
   'prefs',
+  'picture',
   'round',
   'rounds',
   'challenge',

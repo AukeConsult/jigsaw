@@ -2,5 +2,6 @@
 
 Quelqu’un vous défie : l’image et jusqu’où il est allé.
 
-- Appuyez sur **Relever le défi** : votre partie commence aussitôt, avec exactement les mêmes pièces, la même difficulté et le même chrono. Si vous avez déjà une partie de cette image en cours, c’est elle qui s’ouvre.
+- Appuyez sur **Relever le défi** : votre partie commence aussitôt, avec exactement les mêmes pièces, la même difficulté et le même chrono. Si vous avez déjà une partie de cette image en cours, c’est elle qui s’ouvre. Sans compte, ou sans nom, on vous demande ensuite si vous avez un compte.
 - Une partie privée n’est pas montrée aux autres. Appuyez sur **Voir la partie** pour regarder la sienne.
+- En dessous figurent les parties jouées avec exactement les mêmes pièces.

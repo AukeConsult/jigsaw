@@ -3,7 +3,7 @@
 Se på bildet og gjør en runde klar.
 
 - For et bilde: Velg antall **Brikker** (fra 24 til 1000), hvor lett en brikke klikker på plass (**Snap-avstand**: **Lett**, **Middels** eller **Vanskelig**) og, hvis du vil, **Tidtaking**. Også **Form på brikkene**.
-- **Start runden** åpner puslespillet. En runde som pågår kan du fortsette.
+- **Start runden** åpner puslespillet. En runde som pågår kan du fortsette. Uten konto, eller uten navn, blir du først spurt om du har en konto.
 - **Del** sender bildet til andre.
 - Under ligger rundene som er spilt av bildet.
 - **Fortsett** fortsetter på din egen; **Se** viser runden til en annen spiller, som du ikke kan endre.

@@ -1,6 +1,8 @@
 <ng-container *transloco="let t">
   @if (!quiet() || failed() || games()?.length) {
-    <h2 class="subsection-title">{{ t('play.roundsOfPicture') || 'Rounds of this picture' }}</h2>
+    <h2 class="subsection-title">
+      @if (sameCutAs()) { {{ t('play.roundsSameCut') || 'Rounds with the same pieces' }} } @else { {{ t('play.roundsOfPicture') || 'Rounds of this picture' }} }
+    </h2>
     @if (failed()) {
       <div class="alert alert-warning py-2 small" role="alert">{{ t('play.roundsFailed') || 'Could not read the rounds: try again.' }}</div>
     }

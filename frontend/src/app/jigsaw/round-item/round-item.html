@@ -8,11 +8,11 @@
         </div>
       }
       <div class="round-info">
-        <!-- pressing anywhere on the row (but its buttons and choices) opens the round: the link covers the row -->
+        <!-- in a list of rounds of many jigsaws, pressing anywhere on the row (but its buttons and choices) shows the picture and its rounds: the link covers the row -->
         @if (name()) {
-          <a class="text-name text-decoration-none stretched-link" [routerLink]="link()" [queryParams]="query()">{{ name() }}</a>
-        } @else {
-          <a class="stretched-link" tabindex="-1" aria-hidden="true" [routerLink]="link()" [queryParams]="query()"></a>
+          <a class="text-name text-decoration-none stretched-link" [routerLink]="pictureLink()">{{ name() }}</a>
+        } @else if (opensPicture()) {
+          <a class="stretched-link" tabindex="-1" aria-hidden="true" [routerLink]="pictureLink()"></a>
         }
         <ng-container *ngTemplateOutlet="about" />
       </div>
@@ -37,14 +37,14 @@
         @if (cardInfo() === 'info') {
           <div class="p-2 text-break">
             @if (name()) {
-              <a class="d-block card-name text-name text-decoration-none stretched-link" [routerLink]="link()" [queryParams]="query()">{{ name() }}</a>
-            } @else {
-              <a class="stretched-link" tabindex="-1" aria-hidden="true" [routerLink]="link()" [queryParams]="query()"></a>
+              <a class="d-block card-name text-name text-decoration-none stretched-link" [routerLink]="pictureLink()">{{ name() }}</a>
+            } @else if (opensPicture()) {
+              <a class="stretched-link" tabindex="-1" aria-hidden="true" [routerLink]="pictureLink()"></a>
             }
             <ng-container *ngTemplateOutlet="about" />
           </div>
         } @else {
-          <a class="stretched-link" [routerLink]="link()" [queryParams]="query()" [title]="name()" [attr.aria-label]="name()"></a>
+          <a class="stretched-link" [routerLink]="pictureLink()" [title]="name()" [attr.aria-label]="name()"></a>
           <!-- only the picture: going or solved is said on it, a private round of one's own is marked, and Delete lies on it -->
           <div class="position-absolute bottom-0 start-0 m-1 pe-none">
             <ng-container *ngTemplateOutlet="state" />

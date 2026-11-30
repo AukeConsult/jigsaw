@@ -2,7 +2,7 @@
 
 De puzzels waar anderen mee bezig zijn en die ze hebben opgelost, de laatst bewerkte eerst.
 
-- Tik op een ronde om haar te bekijken: je kunt de stukken niet verplaatsen.
+- Tik op een ronde om de afbeelding en de rondes ervan te zien. **Kijken** opent de puzzel van andermans ronde: je kunt de stukken niet verplaatsen.
 - Een ronde met **Van jou** is van jezelf: **Verder** of **Verwijderen**.
 - Scrol omlaag voor oudere rondes.
 - Toon ze als lijst of als kaarten.
