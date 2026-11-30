@@ -3962,6 +3962,12 @@ play-info-frame {
   overflow-wrap: anywhere;
 }
 
+// the choice of the pieces and the difficulty before a puzzle: narrower than its page (800 px at the normal text size), in the middle
+app-round-choice > form {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+
 .form-card {
   max-width: var(--app-form-width);
 
