@@ -11,7 +11,7 @@
       </li>
       @for (s of services; track s.key) {
         <li role="none">
-          <a class="dropdown-item d-flex align-items-center gap-2" role="menuitem" [href]="s.href" target="_blank" rel="noopener noreferrer"><i class="bi" [class]="s.icon" aria-hidden="true"></i>{{ s.key === 'email' ? (t('jigsawShell.shareEmail') || 'E-mail') : s.name }}</a>
+          <a class="dropdown-item d-flex align-items-center gap-2" role="menuitem" [href]="s.href" target="_blank" rel="noopener noreferrer" (click)="s.copies && copy()"><i class="bi" [class]="s.icon" aria-hidden="true"></i>{{ s.key === 'email' ? (t('jigsawShell.shareEmail') || 'E-mail') : s.name }}</a>
         </li>
       }
       @if (more(); as data) {

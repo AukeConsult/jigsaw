@@ -5,7 +5,7 @@ import { platformOf } from '../../core/platform';
 import { ShareLinks } from '../share-link';
 
 /**
- * The Share button: it shares the page the person is on, or the address it is given. A phone or tablet opens its own share dialog. A computer gets a short list (copy the link, Facebook, X, WhatsApp, e-mail), since its dialog
+ * The Share button: it shares the page the person is on, or the address it is given. A phone or tablet opens its own share dialog. A computer gets a short list (copy the link, Facebook, Messenger, Google Chat, X, WhatsApp, e-mail), since its dialog
  * seldom has Facebook, with More for that dialog where the browser has one. A phone whose browser has no dialog gets the list too. Nothing is sent anywhere until the person chooses.
  */
 @Component({
@@ -72,7 +72,7 @@ export class ShareButton {
     const below = at.top < window.innerHeight / 2;
     this.listTop.set(below ? Math.round(at.bottom) + 4 : null);
     this.listBottom.set(below ? null : Math.round(window.innerHeight - at.top) + 4);
-    this.services = ShareLinks.services(url, this.words() || title);
+    this.services = ShareLinks.services(url, this.words() || title, handheld);
     this.copied.set(false);
     this.open.update((now) => !now);
   }
