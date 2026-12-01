@@ -1359,6 +1359,11 @@ small,
       color: var(--bs-white);
       background-color: var(--app-primary);
     }
+
+    // the heart of Favorites says it is on by being filled and red (`text-danger`): no coloured ground behind it, which would hide the red
+    [role='switch'][aria-checked='true'] .bi.bi-heart-fill {
+      background-color: transparent;
+    }
   }
 }
 

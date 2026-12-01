@@ -14,6 +14,8 @@ export interface PlayMenuItem {
   readonly replace?: boolean;
   /** the entry is a switch of the page that is open (the puzzle, or the home page), not a link */
   readonly toggle?: PuzzelToggle | ListToggle | 'fullscreen';
+  /** the icon of a switch while it is on, where it is another than `icon` (the heart of Favorites is filled and red) */
+  readonly onIcon?: string;
   /** the entry is there only when the puzzle was opened from everybody's rounds (`PuzzelView.fromRounds`) */
   readonly fromRounds?: boolean;
   /** the entry is not there on another player's round, which can only be looked at (`PuzzelView.viewOnly`) */
@@ -122,14 +124,14 @@ export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
 /** The menu of the pages of the packages (all of them, and one) and of everybody's rounds: the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
 export const packagesMenu: PlayMenu = (user) => (!user ? [BRAND, ADD_PICTURE, HELP] : user.anonymous ? [BRAND, PACKAGES, MY_STUFF, LOGON, HELP] : [BRAND, PACKAGES, MY_STUFF, HELP]);
 
-/** The menu of the home page (the list): the page menu with Rounds (everybody's) before the filter (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch My favorites after the filter (shown only while there are favorites); for nobody the language. **Last, for everybody, the person icon** to the account page, which takes the place of the worded Logon here. */
+/** The menu of the home page (the list): the page menu with Rounds (everybody's) before the filter (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch Favorites after the filter (shown only while there are favorites); for nobody the language. **Last, for everybody, the person icon** to the account page, which takes the place of the worded Logon here. */
 export const listMenu: PlayMenu = (user) => {
   const entries = pageStart(user).flatMap((entry) => (entry === LOGON ? [] : entry === FILTER ? [ALL_ROUNDS, entry] : [entry]));
   const end = [HOME_PREFERENCES, HOME_INFO];
   if (!user) return [...entries, ...end, LANGUAGE, PERSON];
   const language = user.anonymous ? [LANGUAGE] : [];
   const at = entries.indexOf(FILTER) + 1;
-  return [...entries.slice(0, at), { icon: 'bi-heart', toggle: 'favorites', key: 'play.myFavorites', english: 'My favorites' }, ...entries.slice(at), ...end, ...language, PERSON];
+  return [...entries.slice(0, at), { icon: 'bi-heart', onIcon: 'bi-heart-fill text-danger', toggle: 'favorites', key: 'play.myFavorites', english: 'Favorites' }, ...entries.slice(at), ...end, ...language, PERSON];
 };
 
 /**

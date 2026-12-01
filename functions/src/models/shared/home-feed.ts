@@ -26,7 +26,7 @@ export interface HomeSlice {
 export class HomeFeed {
   /**
    * **Whether the home page lists this picture itself.** A picture of a package the person has added (`got`) is listed among the others, in the same order as they. One of a package the person made (`made`)
-   * is not: the package's own tile stands for all of them, or their list would be full of them. Under My favorites and Solved, which are what the person ticked or did themself, it is listed whoever made the
+   * is not: the package's own tile stands for all of them, or their list would be full of them. Under Favorites and Solved, which are what the person ticked or did themself, it is listed whoever made the
    * package. (Whether the person may use it at all is `BoughtPackages.mayUse`.)
    */
   static lists(picture: { packageId?: string }, only: Pick<JigsawQuery, 'favorites' | 'solved'>, got: ReadonlySet<string>, made: ReadonlySet<string>): boolean {

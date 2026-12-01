@@ -65,7 +65,7 @@ export class PlayCards implements OnInit {
   protected readonly filtered = signal(false);
 
   constructor() {
-    // the switch My favorites of the menu: the list is asked for again, from the first page
+    // the switch Favorites of the menu: the list is asked for again, from the first page
     effect(() => {
       this.view.favorites();
       untracked(() => {
