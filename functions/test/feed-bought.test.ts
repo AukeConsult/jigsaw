@@ -183,7 +183,7 @@ describe("the pictures of a package", () => {
     const rounds = (as?: string) => call("get", `/jigsaw/${inside.id}/plays`, as).then((r) => r.status);
     expect(await open()).toBe(200); // looking is not playing
     expect(await open("plain")).toBe(200);
-    expect(await rounds("plain")).toBe(404);
+    expect(await rounds("plain")).toBe(200); // its rounds are looked at too: a link to a challenge on it shows them
     expect((await call("post", `/jigsaw/${inside.id}/plays`, "plain").send({ userId: "plain" })).status).toBe(404);
     expect(await open("pub")).toBe(200);
     expect(await open("boss")).toBe(200);
@@ -192,14 +192,15 @@ describe("the pictures of a package", () => {
     expect(await rounds("plain")).toBe(200);
     expect((await call("post", `/jigsaw/${inside.id}/plays`, "plain").send({ userId: "plain" })).status).not.toBe(404);
     expect(await open("other")).toBe(200);
-    expect(await rounds("other")).toBe(404);
+    expect(await rounds("other")).toBe(200);
+    expect((await call("post", `/jigsaw/${inside.id}/plays`, "other").send({ userId: "other" })).status).toBe(404);
   });
 
-  it("are not looked at by others while the package is not on show to them", async () => {
+  it("are looked at by anybody, a private package's or an expired one's too (a link to one is sent by who has the package), but not those of a hidden package", async () => {
     const { call, pack, picture } = setup();
-    for (const extra of [{ visibility: "hidden" }, { visibility: "owner" }, { to: 5 * DAY }]) {
+    for (const [extra, status] of [[{ visibility: "hidden" }, 404], [{ visibility: "owner" }, 200], [{ to: 5 * DAY }, 200]] as const) {
       const inside = await picture(await pack(extra), "Draft");
-      expect((await call("get", `/jigsaw/${inside.id}`, "plain")).status).toBe(404);
+      expect((await call("get", `/jigsaw/${inside.id}`, "plain")).status, JSON.stringify(extra)).toBe(status);
       expect((await call("get", `/jigsaw/${inside.id}`, "pub")).status).toBe(200);
     }
   });

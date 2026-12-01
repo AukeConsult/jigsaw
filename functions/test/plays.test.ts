@@ -317,7 +317,7 @@ describe("the plays of a jigsaw", () => {
     const kept = (await jigsaws.list()).find((j) => j.id === made.id)!;
     await jigsaws.update(made.id, { ...kept, packageId: "gone-package" });
     const url = `/jigsaw/api/jigsaw/${made.id}/plays`;
-    expect((await request(app).get(`${url}/${round.id}`).set("X-Jigsaw-User", "bo")).status).toBe(404); // not to be played
+    expect((await request(app).get(`${url}/${round.id}`).set("X-Jigsaw-User", "bo")).status).toBe(200); // a picture of a package is looked at by anybody; playing it needs the package
     expect((await request(app).delete(url).set("X-Jigsaw-User", "bo")).status).toBe(403); // all the rounds are the owner's to take away
     expect((await request(app).delete(`${url}/${round.id}`).set("X-Jigsaw-User", "bo")).status).toBe(204);
     expect(await plays.get(made.id, round.id)).toBeNull();

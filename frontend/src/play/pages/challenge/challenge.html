@@ -48,9 +48,6 @@
                   @case ('solved') { {{ t('play.challengeSolvedAlready') || 'You have solved this already, so you can not take this challenge.' }} }
                 }
               </p>
-            } @else if (needs() === 'package') {
-              <p class="mb-2" role="status"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i>{{ t('play.notYourPackage') || 'This picture is in a package you do not have.' }}</p>
-              <a class="btn btn-primary" [routerLink]="['/play/package', j.packageId]"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ t('play.openPackage') || 'Open the package' }}</a>
             } @else if (needs() === 'logon') {
               <p class="mb-2" role="status">{{ t('play.puzzelLogon') || 'Log on to put the puzzle together.' }}</p>
               <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: here }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.logon') || 'Logon' }}</a>

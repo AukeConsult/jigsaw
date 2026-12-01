@@ -206,14 +206,14 @@ describe("the link of a challenge, on a private picture", () => {
     expect((await call("get", "/jigsaw-search/facets", "bo", theirs.id)).body.total).toBe(0);
   });
 
-  it("opens nothing hidden, nothing of a package and nothing of an account without a name", async () => {
+  it("opens nothing hidden and nothing of an account without a name; a picture of a package is shown like any other", async () => {
     const { call, picture, start, jigsaws, users } = setup();
     const p = await picture("owner");
     const theirs = await start(p);
     await jigsaws.update(p.id, { ...p, visibility: "hidden" });
     expect((await call("get", `/jigsaw/${p.id}`, "bo", theirs.id)).status).toBe(404);
-    await jigsaws.update(p.id, { ...p, packageId: "pack-1" });
-    expect((await call("get", `/jigsaw/${p.id}`, "bo", theirs.id)).status).toBe(404);
+    await jigsaws.update(p.id, { ...p, visibility: "owner", packageId: "pack-1" });
+    expect((await call("get", `/jigsaw/${p.id}`, "bo", theirs.id)).status).toBe(200); // the package is only needed to play it
     // an account without a name shares nothing: neither its own picture, nor a round of its own on another's
     const nameless = (await users.createAnonymous!({ language: "en", createdAt: 1 })).id;
     const own = await picture("owner", nameless);

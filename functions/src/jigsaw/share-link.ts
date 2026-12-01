@@ -10,7 +10,8 @@ import { apiRouter, askerOf, bad } from "../common/http";
 // from the id of the picture with a secret only the server has: **the key itself is never kept**. **A link cannot be stopped** (a button that made a new one was removed on 2026-12-01; the `.0` in the key is the number it
 // raised, kept so the links sent keep working): the picture is made hidden or deleted. The page sends the key with what it asks about that picture (the header `X-Jigsaw-Share`), never in the address of a call
 // to the API. **The link that is posted is the one exception** (`share-page.ts`): a social site has to read the picture for its preview, so that address carries the key (`?k=`).
-// It opens nothing of a package (those are got or bought), nothing hidden and nothing of an account without a name.
+// It opens nothing hidden and nothing of an account without a name. **A picture of a package is shared like any other: whoever has the package may send its link** (the link shows the picture and its rounds to anybody;
+// playing it needs the package, which `mayStart` of the plays checks), except for a hidden package (`noShare`, in the route below).
 //
 // **The link of a challenge opens the same, with the id of its round for a key**: whoever holds the id of a round may see its picture and play it, also when both are private. The page sends it in the header
 // `X-Jigsaw-Round`. It works while that round is there (deleting it stops it).
@@ -59,27 +60,27 @@ export class ShareKeys {
     return createHmac("sha256", await this.secret()).update(`share.${jigsawId}.0`).digest("base64url").slice(0, 32);
   }
 
-  /** Whether a link with this key opens this picture now: the right key, and a picture a link can open (not hidden, not of a package). */
-  async opens(jigsaw: { id: string; visibility?: string; packageId?: string; ownerUid?: string }, key: unknown): Promise<boolean> {
+  /** Whether a link with this key opens this picture now: the right key, and a picture a link can open (not a hidden one). */
+  async opens(jigsaw: { id: string; visibility?: string; ownerUid?: string }, key: unknown): Promise<boolean> {
     if (typeof key !== "string" || !/^[A-Za-z0-9_-]{32}$/.test(key) || !ShareKeys.shareable(jigsaw)) return false;
     return timingSafeEqual(Buffer.from(await this.keyFor(jigsaw.id)), Buffer.from(key)) && !(await this.keptToItself(jigsaw));
   }
 
   /** Whether the id of a round opens this picture now: a round of it that is there, of an account with a name, and a picture a link can open. */
-  async opensByRound(jigsaw: { id: string; visibility?: string; packageId?: string; ownerUid?: string }, playId: unknown): Promise<boolean> {
+  async opensByRound(jigsaw: { id: string; visibility?: string; ownerUid?: string }, playId: unknown): Promise<boolean> {
     if (!isPlayId(playId) || !ShareKeys.shareable(jigsaw)) return false;
     const round = await this.roundOf(jigsaw.id, playId);
     return !!round && round.userName !== "" && !(await this.keptToItself(jigsaw)); // an account without a name shares nothing
   }
 
-  /** A link can be made for a picture that is private or public: not a hidden one, and not one of a package. */
-  static shareable(jigsaw: { visibility?: string; packageId?: string }): boolean {
-    return !jigsaw.packageId && (!JigsawVisibilities.restricted(jigsaw.visibility) || jigsaw.visibility === "owner");
+  /** A link can be made for a picture that is private or public: not a hidden one. */
+  static shareable(jigsaw: { visibility?: string }): boolean {
+    return !JigsawVisibilities.restricted(jigsaw.visibility) || jigsaw.visibility === "owner";
   }
 }
 
 /** `/jigsaw/:id/share`: GET gives the key of the picture's link. Its owner only (the header `X-Jigsaw-User`); for anyone else the picture's link is not there, **an admin too, also one who has gone into the owner's account** (`inOthersAccount`, said by the gate). */
-export function shareLinkRouter(keys: ShareKeys, jigsawById: (id: string) => Promise<JigsawSpec | null>): express.Router {
+export function shareLinkRouter(keys: ShareKeys, jigsawById: (id: string) => Promise<JigsawSpec | null>, noShare: (jigsaw: JigsawSpec) => Promise<boolean>): express.Router {
   const router = apiRouter({ mergeParams: true });
   router.get("/", async (req, res) => {
     try {
@@ -87,7 +88,7 @@ export function shareLinkRouter(keys: ShareKeys, jigsawById: (id: string) => Pro
       const me = askerOf(req);
       const jigsaw = isPictureId(id) ? await jigsawById(id) : null;
       if (!jigsaw || !me || jigsaw.ownerUid !== me || res.locals.inOthersAccount) return bad(res, "No such jigsaw.", 404);
-      if (!ShareKeys.shareable(jigsaw) || (await keys.keptToItself(jigsaw))) return bad(res, "A hidden picture, a picture of a package and a picture of an account without a name have no link to send.", 409);
+      if (!ShareKeys.shareable(jigsaw) || (await noShare(jigsaw)) || (await keys.keptToItself(jigsaw))) return bad(res, "A hidden picture, a picture of a hidden package and a picture of an account without a name have no link to send.", 409);
       res.json({ key: await keys.keyFor(id) });
     } catch (err) {
       console.error("Could not make a link to a picture", err);

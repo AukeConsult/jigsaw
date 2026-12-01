@@ -9,7 +9,7 @@ import { SharePage } from '../../../app/models/shared/share-page';
 
 /**
  * **Sending a picture to somebody** (`app-share-button` with the address of the picture): anybody sends a public one, as it is. A private one is sent by its owner only, with the key in the link: whoever gets it can see
- * and play it (a link cannot be stopped: the picture is made hidden or deleted). A hidden picture and a picture of a package are not sent (nothing is shown), and **an account without a name shares nothing**.
+ * and play it (a link cannot be stopped: the picture is made hidden or deleted). A hidden picture and a picture of a hidden package are not sent (nothing is shown), and **an account without a name shares nothing**. A picture of a package is sent like any other (buying the package gives the right): the link shows it, and playing it needs the package.
  * **What is sent is the link of the preview** (`/s/<picture>`, `SharePage`): where it is posted, the picture, its name and a few words are shown, in the sender's language, and a press leads to the welcome page of the picture (`/play/pictureview/<picture>`).
  */
 @Component({
@@ -47,7 +47,7 @@ export class SharePicture {
   /** what is sent (null: this person has nothing to send of this picture) */
   protected readonly link = computed(() => {
     const jigsaw = this.jigsaw();
-    if (jigsaw.packageId || jigsaw.visibility === 'hidden' || this.users.anonymous()) return null;
+    if (jigsaw.noShare || this.users.anonymous()) return null; // (the server says it: a hidden picture, or one of a hidden package)
     const to = (key?: string) => SharePage.link(window.location.origin, jigsaw.id, key);
     if (!this.isPrivate()) return to();
     const key = this.key();

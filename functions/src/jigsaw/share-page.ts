@@ -9,10 +9,11 @@ import { TtlCache } from "../common/ttl-cache";
 import { apiRouter, bad } from "../common/http";
 
 // The page behind a link that is posted on social media, `/s/<picture>[?k=<key>]` (see `models/shared/share-page.ts`): what a social site reads to show a preview, and a person is sent on from it to the
-// welcome page of the picture. The page itself has no words to see. **It shows a picture only when the link may open it**: a public one, or a private one whose key the link carries. Everything else (private with no good key, hidden, of a package, not
-// there) is answered with the same plain page of the app, so it tells nothing. The page is on the app's own address and shows what people wrote, so all of it is escaped and only its one script may run.
-// An invitation to a challenge, `/s/<picture>/challenge/<round>`, has the same page, titled as a challenge: it shows the picture when it is public, or private and the round of the address opens it (`ShareKeys.opensByRound`;
-// the card is then read at `image.jpg?r=<round>`), nothing of the round or its player, and sends a person on to the page that shows the round.
+// welcome page of the picture. The page itself has no words to see. **It shows any picture but a hidden one**: a public one, a private one and one of a package, with no key and no round to match (the file of a picture is read by its
+// address anyway: this is not a safe, and a preview that waited for a key or a round showed the logo whenever one was missing). Everything else (hidden, or of a hidden package, of an account without a name, not there) is
+// answered with the same plain page of the app, so it tells nothing. The page is on the app's own address and shows what people wrote, so all of it is escaped and only its one script may run.
+// An invitation to a challenge, `/s/<picture>/challenge/<round>`, has the same page, titled as a challenge, with nothing of the round or its player, and sends a person on to the page that shows the round. The key of a link
+// to a picture is taken on to the app only when it is a good one (it is what the app opens the picture with).
 
 /** The one script of the page: it takes the person on. A site that makes a preview runs no script and stays to read the page. */
 const GO = "location.replace(document.getElementById('go').href)";
@@ -29,6 +30,8 @@ export interface SharePageDeps {
   site: string;
   jigsawById(id: string): Promise<JigsawSpec | null>;
   keys: ShareKeys;
+  /** whether nothing of this picture may be shared: it is hidden, or in a hidden package (`JigsawVisibilities.noSharing`) */
+  noShare(jigsaw: JigsawSpec): Promise<boolean>;
   pictures: Pick<ImageStore, "get">;
   /** the picture as the card of a preview (the tests give their own) */
   card?: (picture: Buffer) => Promise<Buffer>;
@@ -42,15 +45,14 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
   // the same card is asked for by several sites at the same moment when a link is posted: it is made once
   const cards = new TtlCache<Buffer | null>(KEEP_SECONDS * 1000, 40, deps.now);
 
-  /** the picture a link may show, or nothing: `key` of a link to the picture, or `round` of an invitation to a challenge */
-  const shown = async (id: string, { key, round }: { key?: unknown; round?: unknown }): Promise<JigsawSpec | null> => {
+  /** the picture a link may show, or nothing: any picture but a hidden one (or one of a hidden package) and one of an account without a name: a private one, and one of a package too */
+  const shown = async (id: string): Promise<JigsawSpec | null> => {
     const jigsaw = isPictureId(id) ? await deps.jigsawById(id) : null;
-    if (!jigsaw || !ShareKeys.shareable(jigsaw)) return null;
-    return !JigsawVisibilities.restricted(jigsaw.visibility) || (await deps.keys.opens(jigsaw, key)) || (await deps.keys.opensByRound(jigsaw, round)) ? jigsaw : null;
+    return jigsaw && !(await deps.noShare(jigsaw)) && !(await deps.keys.keptToItself(jigsaw)) ? jigsaw : null;
   };
 
   router.get("/:id/image.jpg", async (req, res) => {
-    const jigsaw = await shown(req.params.id, { key: req.query.k, round: req.query.r });
+    const jigsaw = await shown(req.params.id);
     if (!jigsaw) return bad(res, "No picture.", 404);
     const made = await cards.get(jigsaw.id, async () => {
       const picture = await deps.pictures.get(jigsaw.id);
@@ -72,13 +74,11 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
     address: string;
     /** where a person is sent on to */
     go: string;
-    /** what the address of the card needs to show a private picture (only what opens it): `k=<key>` or `r=<round>` */
-    query?: string;
   }
-  const send = (res: express.Response, { jigsaw, language, title, text, address, go, query }: Preview): void => {
+  const send = (res: express.Response, { jigsaw, language, title, text, address, go }: Preview): void => {
     const secret = !!jigsaw && JigsawVisibilities.restricted(jigsaw.visibility);
     const words = SharePage.words(language);
-    const image = jigsaw ? `${deps.site}${SHARE_PATH}/${jigsaw.id}/image.jpg${query ? `?${query}` : ""}` : `${deps.site}${APP_CARD}`;
+    const image = jigsaw ? `${deps.site}${SHARE_PATH}/${jigsaw.id}/image.jpg` : `${deps.site}${APP_CARD}`;
     const meta = (name: "property" | "name", of: string, value: string | number) => `<meta ${name}="${of}" content="${escapeHtml(String(value))}">`;
     res.set({
       "Content-Type": "text/html; charset=utf-8",
@@ -120,26 +120,24 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
     );
   };
 
-  const secretOf = (jigsaw: JigsawSpec | null): boolean => !!jigsaw && JigsawVisibilities.restricted(jigsaw.visibility);
-
   router.get("/:id", async (req, res) => {
     const id = req.params.id;
-    const jigsaw = await shown(id, { key: req.query.k });
-    const key = secretOf(jigsaw) ? String(req.query.k) : undefined; // only a key that opens a private picture goes on
+    const jigsaw = await shown(id);
+    const key = jigsaw && (await deps.keys.opens(jigsaw, req.query.k)) ? String(req.query.k) : undefined; // only a key that opens the picture goes on to the app
     const language = SharePage.language(jigsaw);
     const { title, text } = jigsaw ? SharePage.of(jigsaw, language) : { title: "Karin's jigsaw", text: SharePage.words(language).about };
     const address = isPictureId(id) ? SharePage.link(deps.site, id, key) : deps.site;
-    send(res, { jigsaw, language, title, text, address, go: isPictureId(id) ? SharePage.viewPath(id, key) : "/play/list", query: key && `k=${encodeURIComponent(key)}` });
+    send(res, { jigsaw, language, title, text, address, go: isPictureId(id) ? SharePage.viewPath(id, key) : "/play/list" });
   });
 
   router.get("/:id/challenge/:playId", async (req, res) => {
     const { id, playId } = req.params;
     const known = isPictureId(id) && isPlayId(playId);
-    const jigsaw = known ? await shown(id, { round: playId }) : null;
+    const jigsaw = known ? await shown(id) : null;
     const language = SharePage.language(jigsaw);
     const title = SharePage.challengeTitle(language, jigsaw);
     const address = known ? SharePage.challengeLink(deps.site, id, playId) : deps.site;
-    send(res, { jigsaw, language, title, text: SharePage.words(language).challenge, address, go: known ? SharePage.challengePath(id, playId) : "/play/list", query: secretOf(jigsaw) ? `r=${encodeURIComponent(playId)}` : undefined });
+    send(res, { jigsaw, language, title, text: SharePage.words(language).challenge, address, go: known ? SharePage.challengePath(id, playId) : "/play/list" });
   });
 
   return router;

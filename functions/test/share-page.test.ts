@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { shareCard } from "../src/jigsaw/share-card";
 import { JigsawCut, JigsawSpec, SHARE_CARD, SHARE_TEXT_MAX, SharePage, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
 
 // The page behind a link that is posted on social media: it tells the social site the picture, its name and a few words, only for a picture the link may open, and takes a person to the welcome page of the picture.
 
@@ -16,6 +16,8 @@ function setup() {
   const jigsaws = memoryJigsaws();
   const images = memoryImages();
   let translated = 0;
+  /** the packages the app knows of (a hidden one is never shown; one that is not here is not hidden) */
+  const packages: object[] = [];
   const app = createJigsawApp({
     users: memoryUsers("anna", "bo"),
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
@@ -25,6 +27,7 @@ function setup() {
     jigsawImages: images,
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
     shareSecret: TEST_KEY_SECRET,
+    feedPackages: { ...noTiles().feedPackages, list: async () => packages as never },
     site: SITE,
     shareCard: async (data) => Buffer.concat([Buffer.from("card:"), data]),
     translator: { translate: async () => { translated++; throw new Error("not for a preview"); } },
@@ -37,7 +40,7 @@ function setup() {
   };
   const keyOf = async (id: string) => (await request(app).get(`/jigsaw/api/jigsaw/${id}/share`).set("X-Jigsaw-User", "anna")).body.key as string;
   const page = (path: string) => request(app).get(path);
-  return { app, page, picture, keyOf, jigsaws, translated: () => translated };
+  return { app, page, picture, keyOf, jigsaws, packages, translated: () => translated };
 }
 
 const image = (id: string, query = "") => `${SITE}/s/${id}/image.jpg${query}`;
@@ -80,32 +83,29 @@ describe("the page of a posted link", () => {
     expect(got.text).toContain(`href="/play/challenge/${p.id}/play1"`);
   });
 
-  it("shows a private picture in an invitation to a challenge with one of its rounds: the id of the round is all it takes", async () => {
+  it("shows a private picture in an invitation to a challenge: the picture is shown where it is posted, without a key or a round to match", async () => {
     const { app, page, picture } = setup();
     const p = await picture("owner");
     const play = await started(app, p.id);
     const got = await page(`/s/${p.id}/challenge/${play}`);
     expect(meta(got.text, "og:title")).toBe("Puzzle challenge – Our cat");
-    expect(meta(got.text, "og:image")).toBe(image(p.id, `?r=${play}`));
+    expect(meta(got.text, "og:image")).toBe(image(p.id)); // the address of the card says nothing of the round
     expect(got.text).toContain(`href="/play/challenge/${p.id}/${play}"`);
     expect(got.headers["cache-control"]).toBe("private, no-store");
-    expect((await page(`/s/${p.id}/image.jpg?r=${play}`)).status).toBe(200);
-    await request(app).delete(`/jigsaw/api/jigsaw/${p.id}/plays/${play}`).set("X-Jigsaw-User", "anna"); // the round is gone: so is the invitation
-    expect(meta((await page(`/s/${p.id}/challenge/${play}`)).text, "og:title")).toBe("Puzzle challenge");
-    expect((await page(`/s/${p.id}/image.jpg?r=${play}`)).status).toBe(404);
+    expect((await page(`/s/${p.id}/image.jpg`)).status).toBe(200);
   });
 
-  it("shows nothing of a private picture in an invitation with a round that is not one of its, but still takes a person on", async () => {
+  it("shows the picture in an invitation also when the round is gone or is not one of its: a preview that waited for it would show the logo", async () => {
     const { app, page, picture } = setup();
     const p = await picture("owner");
     const elsewhere = await started(app, (await picture("owner")).id);
-    for (const play of ["play999", elsewhere]) {
+    const deleted = await started(app, p.id);
+    await request(app).delete(`/jigsaw/api/jigsaw/${p.id}/plays/${deleted}`).set("X-Jigsaw-User", "anna");
+    for (const play of ["play999", elsewhere, deleted]) {
       const got = await page(`/s/${p.id}/challenge/${play}`);
-      expect(meta(got.text, "og:title")).toBe("Puzzle challenge"); // nothing of the picture
-      expect(meta(got.text, "og:image")).toBe(`${SITE}/images/share-card.png`);
-      expect(got.text).not.toContain("Our cat");
+      expect(meta(got.text, "og:title"), play).toBe("Puzzle challenge – Our cat");
+      expect(meta(got.text, "og:image"), play).toBe(image(p.id));
       expect(got.text).toContain(`href="/play/challenge/${p.id}/${play}"`);
-      expect((await page(`/s/${p.id}/image.jpg?r=${play}`)).status).toBe(404);
     }
   });
 
@@ -137,27 +137,32 @@ describe("the page of a posted link", () => {
     expect(Buffer.from(got.body).toString()).toBe(`card:picture of ${p.id}`);
   });
 
-  it("shows a private picture only with the key of its link, and takes the key on to the app", async () => {
+  it("shows a private picture, and takes the key of its link on to the app only when the key is a good one", async () => {
     const { page, picture, keyOf } = setup();
     const p = await picture("owner");
     const key = await keyOf(p.id);
     const got = await page(`/s/${p.id}?k=${key}`);
     expect(meta(got.text, "og:title")).toBe("Our cat");
-    expect(meta(got.text, "og:image")).toBe(image(p.id, `?k=${key}`));
+    expect(meta(got.text, "og:image")).toBe(image(p.id));
+    expect(meta(got.text, "og:url")).toBe(`${SITE}/s/${p.id}?k=${key}`);
     expect(got.text).toContain(`href="/play/pictureview/${p.id}#k=${key}"`);
     expect(got.headers["cache-control"]).toBe("private, no-store");
-    expect((await page(`/s/${p.id}/image.jpg?k=${key}`)).status).toBe(200);
-    expect((await page(`/s/${p.id}/image.jpg`)).status).toBe(404);
-    expect((await page(`/s/${p.id}/image.jpg?k=${"x".repeat(32)}`)).status).toBe(404);
+    expect((await page(`/s/${p.id}/image.jpg`)).status).toBe(200); // the file of a picture is read by its address: this is not a safe
+    // no key, or a wrong one: the same preview, and nothing to take on
+    for (const query of ["", `?k=${"x".repeat(32)}`]) {
+      const plain = await page(`/s/${p.id}${query}`);
+      expect(meta(plain.text, "og:title")).toBe("Our cat");
+      expect(plain.text).toContain(`href="/play/pictureview/${p.id}"`);
+    }
   });
 
   it("says the same plain thing about every picture it may not show", async () => {
-    const { page, picture, jigsaws } = setup();
-    const own = await picture("owner");
+    const { page, picture, jigsaws, packages } = setup();
+    packages.push({ id: "pack-hidden", kind: "package", visibility: "hidden" });
     const hidden = await picture("hidden");
     const packaged = await picture("everyone");
-    await jigsaws.update(packaged.id, { ...packaged, packageId: "pack-1" });
-    for (const id of [own.id, hidden.id, packaged.id, "jigsaw-99999"]) {
+    await jigsaws.update(packaged.id, { ...packaged, packageId: "pack-hidden" });
+    for (const id of [hidden.id, packaged.id, "jigsaw-99999"]) {
       const got = await page(`/s/${id}?l=en&k=${"x".repeat(32)}`);
       expect(got.status).toBe(200);
       expect(got.text.replaceAll(id, "ID")).toBe((await page("/s/jigsaw-99999?l=en")).text.replaceAll("jigsaw-99999", "ID"));
@@ -166,6 +171,18 @@ describe("the page of a posted link", () => {
       expect(got.text).not.toContain("Our cat");
       expect((await page(`/s/${id}/image.jpg`)).status).toBe(404);
     }
+  });
+
+  it("shows a picture of a package too, in a picture link and in an invitation (one of a hidden package is in the test above)", async () => {
+    const { page, picture, jigsaws } = setup();
+    const p = await picture("everyone");
+    await jigsaws.update(p.id, { ...p, packageId: "pack-1" });
+    for (const path of [`/s/${p.id}`, `/s/${p.id}/challenge/play1`]) {
+      const got = await page(path);
+      expect(meta(got.text, "og:title"), path).toContain("Our cat");
+      expect(meta(got.text, "og:image"), path).toBe(image(p.id));
+    }
+    expect((await page(`/s/${p.id}/image.jpg`)).status).toBe(200);
   });
 
   it("escapes what people wrote, and lets only its own script run", async () => {

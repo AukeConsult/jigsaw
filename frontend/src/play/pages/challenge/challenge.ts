@@ -5,7 +5,6 @@ import { wakeSound } from '../../../app/board/snap-sound';
 import { apiError } from '../../../app/core/api-error';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
 import { tr } from '../../../app/core/i18n';
-import { BoughtService } from '../../../app/jigsaw/bought.service';
 import { clockOf } from '../../../app/jigsaw/duration';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
@@ -27,7 +26,7 @@ import { PuzzelView } from '../../puzzel-view';
  * The page of the route `/play/challenge/:jigsawId/:playId`, where the invitation of the Challenge button leads: **the picture, who challenges, the result of their round** (pieces in place or solved, the time, the number
  * of pieces, the difficulty, the clock) **and Take the challenge**, which **starts the round at once, with the exact cut of theirs (the same pieces and edges, the difficulty, the clock; only where the pieces lie is new) and opens the puzzle: nothing is chosen** (`Plays.startLike`; who sees the round is as
  * the person chose last time). The account is looked to as on the page before the puzzle: somebody with no account here, or with one without a name, is asked after pressing whether they have an account (`play-have-account`), an account that needs a login logs in and comes back, and a
- * picture of a package is only for who has it. **Somebody who has a round of the picture going has that one opened by the button** (nothing new is started). **Under it are the rounds played with the very same pieces** (`play-picture-rounds` with `sameCutAs`). It says why
+ * picture of a package needs no package here (the invitation is the right to play it). **Somebody who has a round of the picture going has that one opened by the button** (nothing new is started). **Under it are the rounds played with the very same pieces** (`play-picture-rounds` with `sameCutAs`). It says why
  * when it can not be taken: one's own challenge, or a picture solved at that size. **The link is the right to it: whoever holds the id of the round sees the round and its picture and takes the challenge, also when both are private** (the id
  * is kept on the device and sent with the calls about the picture, `keepChallengeRound`). Nothing hidden (`noShare`) is shown, nor a round of an account without a name. **Comparing the two results is not built** (`TODO.md`).
  */
@@ -44,7 +43,6 @@ export class PlayChallenge implements OnInit {
   private readonly images = inject(JigsawImageService);
   private readonly users = inject(JigsawUserService);
   private readonly auth = inject(AuthService);
-  private readonly bought = inject(BoughtService);
   private readonly view = inject(PuzzelView);
   protected readonly texts = inject(JigsawWords);
   private readonly address = inject(ActivatedRoute).snapshot;
@@ -63,8 +61,8 @@ export class PlayChallenge implements OnInit {
   protected readonly mine = computed(() => !!this.play() && this.play()!.userId === this.users.player());
   protected readonly timed = computed(() => this.jigsaw()?.timed !== false && this.play()?.timed !== false);
   protected readonly level = computed(() => JigsawIndex.levelOf(this.play()?.snapPercent ?? this.jigsaw()?.snapPercent));
-  /** what the account asks for before the round can be started: nothing, a login, or the package the picture is in */
-  protected readonly needs = signal<'logon' | 'package' | null>(null);
+  /** what the account asks for before the round can be started: nothing, or a login */
+  protected readonly needs = signal<'logon' | null>(null);
   /** somebody with no account here, or with one without a name, has pressed, and is asked whether they have an account */
   protected readonly asking = signal(false);
   protected readonly busy = signal(false);
@@ -95,7 +93,7 @@ export class PlayChallenge implements OnInit {
       if (!jigsaw || jigsaw.noShare || !detail) return this.state.set('gone'); // nothing hidden is shown through an invitation, to anybody
       const me = this.users.player();
       this.theirs.set(me ? await this.plays.list(jigsawId, me).catch(() => []) : []);
-      this.needs.set(await this.askedOf(jigsaw));
+      this.needs.set(this.askedOf());
       this.jigsaw.set(jigsaw);
       this.play.set(detail.play);
       this.state.set('shown');
@@ -104,12 +102,9 @@ export class PlayChallenge implements OnInit {
     }
   }
 
-  /** as on the page before the puzzle: a chosen account that needs a login logs in first, and a picture of a package is for who has it (a round that is there already is not taken away) */
-  private async askedOf(jigsaw: JigsawSpec): Promise<'logon' | 'package' | null> {
-    const account = this.users.acting();
-    if (!account) return jigsaw.packageId ? 'package' : this.users.mayBecomeAnonymous() ? null : 'logon';
-    if (this.going()) return null;
-    return (await this.bought.mayStart(jigsaw, account.id)) ? null : 'package';
+  /** as on the page before the puzzle: a chosen account that needs a login logs in first. **A picture of a package needs no package here: the invitation is the right to play it** */
+  private askedOf(): 'logon' | null {
+    return this.users.acting() || this.users.mayBecomeAnonymous() ? null : 'logon';
   }
 
   /** Take the challenge: the round is started with the cut of theirs, and the puzzle opens. A round of the picture that is going is opened instead. */

@@ -134,10 +134,11 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const canSee = async (c: { id: string; visibility?: string; ownerUid?: string; packageId?: string }, me: string | undefined) =>
     (await hasPicture(c, me)) && (!JigsawVisibilities.restricted(c.visibility) || isOwnerOf(c, me) || (await isAdmin(me)) || (await hasRoundOn(c, me)));
   /** the call carries what a link that opens this picture holds: the key of a link to the picture, or the id of the round of a challenge */
-  const byLink = async (c: { id: string; visibility?: string; packageId?: string }, req: express.Request) => (await shareKeys.opens(c, req.get(SHARE_HEADER))) || (await shareKeys.opensByRound(c, req.get(ROUND_HEADER)));
-  // looking at one is more than that: a picture the page of a package shows (the package is on show to the person, the picture is neither private nor hidden) is looked at by anybody; it is not found, and no round of it is started
-  const mayLook = async (c: { id: string; visibility?: string; ownerUid?: string; packageId?: string }, me: string | undefined) =>
-    (await canSee(c, me)) || (!!c.packageId && !JigsawVisibilities.restricted(c.visibility) && !!(await packageFor(c.packageId, me ?? "")));
+  const byLink = async (c: { id: string; visibility?: string; ownerUid?: string }, req: express.Request) => (await shareKeys.opens(c, req.get(SHARE_HEADER))) || (await shareKeys.opensByRound(c, req.get(ROUND_HEADER)));
+  // looking at one is more than that: a picture of a package (neither private nor hidden, in a package that is not hidden) is looked at by anybody who has its address, as a link to it is sent by whoever has the package;
+  // playing it needs the package (`mayStart`), or the challenge of a round of it
+  const mayLook = async (c: JigsawSpec, me: string | undefined) =>
+    (await canSee(c, me)) || (!!c.packageId && !JigsawVisibilities.restricted(c.visibility) && !(await noShare(c)));
   router.use("/jigsaw/:id/plays", async (req, res, next) => {
     const c = await jigsawOfCall(req, res);
     // taking a round away asks nothing of the picture: it may be gone, or not the person's to see any more (a package), and the round is still theirs to delete (the round route sees that it is theirs; all the
@@ -145,12 +146,14 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     if (req.method === "DELETE") return next();
     if (!c || (!JigsawVisibilities.restricted(c.visibility) && !c.packageId)) return next();
     const me = askerOf(req);
+    // the rounds of a picture of a package are looked at by anybody (a challenge shows its picture and its result to who has not got the package); starting one is for who has it
+    if (req.method === "GET" && c.packageId && (await mayLook(c, me))) return next();
     const linked = await byLink(c, req);
     if (!linked && !(await canSee(c, me))) return bad(res, "No such jigsaw.", 404);
     if (JigsawVisibilities.restricted(c.visibility) && req.method === "POST" && !linked && !isOwnerOf(c, me) && !(await isAdmin(me))) return bad(res, "Only its owner can start a round of a jigsaw only they see: you can go on with the round you have.", 403);
     next();
   });
-  router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById));
+  router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById, (c) => noShare(c)));
   router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: ownsOrHas, random: stores.random }));
   // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
   router.use("/jigsaw-rounds", allRoundsRouter(plays, { jigsaws: jigsawsByIds, listed: async (c, me) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), noShare: (c) => noShare(c) }));
@@ -511,7 +514,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   app.use(JIGSAW_API, router);
   // the page behind a link that is posted on social media (`share-page.ts`): not part of the API, nobody acts as anybody there
   const site = stores.site ?? (process.env.FUNCTIONS_EMULATOR === "true" ? "http://localhost:4210" : SITE_ORIGIN);
-  app.use(SHARE_PATH, sharePageRouter({ site, jigsawById, keys: shareKeys, pictures: images, card: stores.shareCard, now: stores.now }));
+  app.use(SHARE_PATH, sharePageRouter({ site, jigsawById, keys: shareKeys, noShare: (c) => noShare(c), pictures: images, card: stores.shareCard, now: stores.now }));
   app.use(answerFailure); // what nothing caught: the page is told at once, not left waiting
   return app;
 }

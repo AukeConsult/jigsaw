@@ -349,19 +349,19 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     if (me !== userId && !(await deps.mayManage?.(me))) return bad(res, "A round is started by its own player: you can not start one for another account.", 403);
     const user = await deps.userOf(userId as string);
     if (!user) return bad(res, "No such account: choose an account first.", 404);
-    // a round of a picture of a package is only for a player who has it: asked for the player of the round, not for who sends the request
-    if (deps.mayStart && !(await deps.mayStart(jigsaw, user.id))) return bad(res, "This picture is in a package you do not have: add the package to your pictures first.", 403);
-    // a picture is cut in the round: the person chooses the number of pieces and the difficulty (a ready jigsaw has its own and refuses a choice)
     const body = req.body as { columns?: unknown; rows?: unknown; snapPercent?: unknown; timed?: unknown; private?: unknown; cutShape?: unknown; challengeOf?: unknown };
-    // a round of a private or hidden jigsaw, and a round of an account without a name (which shares nothing), is private whatever is asked
-    if (Plays.onlyPrivate(jigsaw) || !user.name) body.private = true;
     // a challenge is taken with the exact cut of the other round; a ready jigsaw's round is the same for everybody, and is started as any other. Both rounds are marked with the id of the challenge
     let other: PlaySpec | null = null;
     if (body.challengeOf !== undefined) {
       other = await challenged(req, jigsaw.id, body.challengeOf);
       if (!other) return bad(res, "No such play.", 404);
-      if (other.cut) return startOfChallenge(res, jigsaw, user, other, body.private, await plays.list(jigsaw.id, user.id));
     }
+    // a round of a picture of a package is only for a player who has it (asked for the player of the round, not for who sends the request), **or who takes the challenge of a round of it**: whoever holds the id of a round may play it
+    if (!other && deps.mayStart && !(await deps.mayStart(jigsaw, user.id))) return bad(res, "This picture is in a package you do not have: add the package to your pictures first.", 403);
+    // a picture is cut in the round: the person chooses the number of pieces and the difficulty (a ready jigsaw has its own and refuses a choice)
+    // a round of a private or hidden jigsaw, and a round of an account without a name (which shares nothing), is private whatever is asked
+    if (Plays.onlyPrivate(jigsaw) || !user.name) body.private = true;
+    if (other?.cut) return startOfChallenge(res, jigsaw, user, other, body.private, await plays.list(jigsaw.id, user.id));
     const asked = body.columns !== undefined || body.rows !== undefined || body.snapPercent !== undefined ? { columns: body.columns, rows: body.rows, snapPercent: body.snapPercent, ...(body.timed !== undefined ? { timed: body.timed } : {}), ...(body.private !== undefined ? { private: body.private } : {}), ...(body.cutShape !== undefined ? { cutShape: body.cutShape } : {}) } : undefined;
     const wrong = Plays.choiceError(jigsaw, asked) || Plays.privateError(body.private);
     if (wrong) return bad(res, wrong);

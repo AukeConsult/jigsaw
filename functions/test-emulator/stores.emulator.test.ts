@@ -391,8 +391,8 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     // as a social site reads it: nothing but the addresses
     const page = await request(app).get(`/s/${id}/challenge/${round.id}`);
     expect(page.text).toContain("Only mine");
-    expect(page.text).toContain(`/s/${id}/image.jpg?r=${round.id}`);
-    const card = await request(app).get(`/s/${id}/image.jpg?r=${round.id}`);
+    expect(page.text).toContain(`/s/${id}/image.jpg"`);
+    const card = await request(app).get(`/s/${id}/image.jpg`);
     expect(card.status).toBe(200);
     expect((await sharp(card.body).metadata()).format).toBe("jpeg");
 
