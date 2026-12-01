@@ -1,0 +1,116 @@
+# Privatlivspolitik
+
+"Vi" betyder BlueBoot R&D AS, selskabet, der er nævnt nederst på siden. Vi er ansvarlige for dine personoplysninger i Karin's jigsaw. Spørgsmål og henvendelser om dine oplysninger: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser webstedet.
+
+## 1. Kort fortalt
+
+- Du kan se på billeder uden at fortælle os noget. Vores driftsleverandør logger alligevel besøget.
+- Karin's jigsaw bruger ikke cookies.
+- Vi bruger ingen værktøjer til reklame, analyse eller sporing, og vi sælger ikke dine oplysninger.
+- **En konto er åben, indtil du bekræfter den med et login. Læg ikke noget privat i en åben konto.**
+- Billeder, du tilføjer, sendes til en AI-tjeneste (OpenAI), **også private og skjulte billeder**.
+- Vores database ligger i USA.
+
+## 2. Hvad vi gemmer
+
+**Hvis du kun kigger**, opretter vi ingen konto.
+
+**Hvis du spiller eller tilføjer et billede uden at oplyse navn**, får du først besked, og så opretter vi en åben gæstekonto til din browser: et tilfældigt id, dit sprog, hvornår den blev oprettet og sidst brugt, og dine indstillinger. Din browser gemmer id'et, og vi viser det ikke til andre. Intet i sådan en konto kan deles.
+
+**Hvis du har en konto**, gemmer vi navn og alias, det du skriver om dig selv, billedet af dig, hvis du tilføjer et, sprog og indstillinger (også dit billedfilter), hvornår kontoen blev oprettet og sidst valgt, og dens niveau.
+
+**Hvis du logger ind** med Google, e-mail og adgangskode eller et link sendt på e-mail, håndteres det af Google Firebase Authentication. Vi modtager og gemmer aldrig din adgangskode. Vi gemmer en post om login: dets id, din e-mailadresse og om den er bekræftet, navn og adresse på profilbilledet, hvis login har det, telefonnummer, hvis det har et, hvordan og hvornår du loggede ind og hvor mange gange. Posten deles med Seven Friends, vores anden app, så ét login virker i begge. Vi gemmer også, hvilke logins der må bruge hver konto.
+
+**Dine billeder:** billedet, som du beskar det, en lille kopi, **hele billedet, du tilføjede** (så du kan beskære det igen), navnet på filen, du valgte, billedets navn, beskrivelse, kategorier, oversættelser, størrelse, hvem der må se det, din konto og datoer. Det, kameraet skrev i filen, fx hvor billedet blev taget, gemmer appen ikke.
+
+**Dit spil:** dine runder (hvor brikkerne ligger, tider, om de er løst eller private), favoritter, pakker du har tilføjet eller købt (dato og pris; der tages ingen betaling i dag, og vi har ingen kortoplysninger), det du udgiver som udgiver, og en opgørelse over, hvor meget AI'en er brugt på dine billeder.
+
+**Tekniske logfiler:** når din enhed taler med tjenesten, modtager vi og vores leverandør Google din IP-adresse, hvad der blev spurgt om, tidspunktet og oplysninger om browseren. Et link til et privat billede indeholder en nøgle, som derfor ses i logfilerne. For at stoppe oversvømmelser af nye gæstekonti tæller vi dem pr. IP-adresse i omkring en time uden at gemme det.
+
+**Fra andre:** hvis du logger ind med Google, får vi navn, e-mailadresse og profilbillede fra din Google-konto. Hvis nogen tilføjer et billede, du er med på, har vi det billede; du kan bede os fjerne det.
+
+## 3. Hvem der kan se hvad
+
+**En konto uden login er åben.** Enhver kan vælge en konto med navn og uden login på listen på kontosiden, se alt i den, også private billeder, ændre den og slette den. **En konto er først privat, når du har bekræftet den med et login.** En gæstekonto uden navn er ikke på listen og bruges kun fra din browser.
+
+**Hvad alle kan se om en konto med navn**, også en med login: navn, alias, billede, det du har skrevet om dig selv, sprog, indstillinger (også billedfilteret), hvornår den blev oprettet og sidst brugt, niveauet og om den kræver login. Din e-mailadresse og dit telefonnummer er ikke iblandt. De, der er logget ind på samme konto, ser hinandens navn, e-mailadresse, profilbillede og de sidste fire cifre i et telefonnummer.
+
+**Billeder**
+
+- **Offentligt:** alle, med dit navn eller alias.
+- **Privat:** du, dem der har en runde på det, alle du sender linket til, og administratorer.
+- **Skjult:** du, dem der har en runde på det, og administratorer.
+
+Alle, der kan se et billede, kan også få navnet på filen, du valgte. Hele billedet, du tilføjede, er for dig og administratorer, men i en åben konto kan alle, der bruger kontoen, se det. Et billede i en pakke kan også ses af dem, der har pakken, og billedfilen af alle, der har adressen.
+
+**Runder:** en offentlig runde viser dit navn, din fremgang og din tid til andre, der kan åbne billedet. En privat runde ses af dig og administratorer. Runder fra en konto uden navn er altid private. Med navn er en ny runde offentlig, medmindre du vælger andet.
+
+**Links, du deler:** den, der får linket til et privat billede, kan se og samle det; du kan lave et nyt link, som stopper det gamle. Et link indeholder kun det, der deles, og for et privat billede nøglen. Et udfordringslink viser billedet, dit navn og dit resultat. Et socialt websted, der viser en forhåndsvisning, beholder sin egen kopi.
+
+**Vores administratorer** kan se, ændre og slette billeder, runder og konti, også private og skjulte, for at drive tjenesten og behandle klager. De, der forvalter vores Google-projekt, har også adgang til de gemte oplysninger.
+
+## 4. Hvem andre der modtager oplysninger
+
+- **Google** (Firebase og Google Cloud) driver appen, databasen, filerne og login.
+- **OpenAI** modtager billedet, som du beskar det, og billeders navne og beskrivelser for at foreslå navn, kategorier og sværhedsgrad og for at oversætte til appens ni sprog. OpenAI får ikke dit kontonavn, id eller din e-mailadresse og ikke hele billedet, du tilføjede. Alt, der kan ses i billedet eller læses i teksten, følger med. Det sker af sig selv, når du gemmer et nyt billede, og når et navn eller en beskrivelse skal oversættes. Det kan ikke slås fra i appen. OpenAI oplyser, at de ikke træner på det, der sendes sådan, gemmer det i op til 30 dage for at opdage misbrug (længere, hvis loven kræver det), og scanner billeder for materiale med seksuelt misbrug af børn.
+- **Seven Friends**, vores anden app, deler posten om login.
+- **Sociale websteder og beskedapps** modtager det, et link, du deler, viser dem.
+
+Vi kan også blive nødt til at udlevere oplysninger, når loven kræver det.
+
+## 5. Hvor oplysningerne behandles
+
+- Databasen ligger i **USA**.
+- Billeder og andre filer ligger i **EU**.
+- Vores programkode kører i Belgien.
+- Login behandles i USA.
+- OpenAI er et amerikansk selskab.
+
+Databasen og filerne er private: appen når dem kun gennem vores egen tjeneste. Oplysninger forlader altså EØS. Google oplyser, at selskabet er certificeret under EU–US Data Privacy Framework. Spørg os om garantierne for disse overførsler.
+
+## 6. Hvorfor vi må bruge oplysningerne
+
+- **For at levere den tjeneste, du beder om** (aftale): konti, billeder, runder, deling og pakker.
+- **Vores legitime interesse:** at holde tjenesten sikker og kørende, stoppe misbrug, beskytte dem, hvis rettigheder et billede kan krænke, og bruge AI, så billeder kan findes og forstås på alle appens sprog.
+- **For at opfylde retlige forpligtelser**, når loven kræver det.
+
+Ingen lov kræver, at du giver os oplysninger. Uden konto kan du kun kigge; for at logge ind har vi brug for det, loginmåden beder om. Vi træffer ingen automatiske afgørelser om dig med retsvirkning eller tilsvarende betydelig virkning.
+
+## 7. Hvor længe vi gemmer, og sletning
+
+- Billeder, runder og konti gemmes, indtil du sletter dem. Sletter du et billede, fjernes også alles runder på det.
+- **Slet min konto** på kontosiden fjerner dine billeder (med andres runder på dem), dine runder, favoritter, tilbud og information, kontobilledet, listen over pakker og AI-opgørelsen. En udgiver sletter først sine pakker, og andre logins på kontoen fjernes først.
+- En gæstekonto uden navn kan fjernes, når den ikke har været brugt i 30 dage; det kan tage længere.
+- **Den centrale loginkonto slettes ikke sammen med puslespilskontoen**, fordi den deles af flere af vores apps. Skriv til os, hvis du vil have den slettet.
+- Logfiler over forespørgsler og fejl gemmes i 7 dage. Google gemmer nogle egne logfiler: IP-adresser i nogle måneder til drift af webstedet og nogle uger til login.
+- **Det, du sletter, bliver liggende i sikkerhedskopier af databasen i op til 30 dage**, og slettede filer kan gendannes i 7 dage. Sikkerhedskopier bruges kun til at gendanne tjenesten.
+
+En kopi af et billede kan blive liggende i op til et døgn i en browser, der har vist det, og længere hos et socialt websted, der har lavet en forhåndsvisning.
+
+## 8. Cookies og det, der gemmes på din enhed
+
+**Karin's jigsaw bruger ikke cookies.** Appen bruger browserens eget lager til at huske, hvilken konto der spiller, gæstekontoens id, dine valg på hver side (også det, du har skrevet i søgefelter), nøgler til private links, du har åbnet, dit login og lidt til besøget. Logger du ud, fjernes dit login og hvilken konto der spiller, men gæstekontoen og nøglerne til private links bliver på enheden, så tænk over det på en delt computer. Sletter du webstedets data i browseren, fjernes det hele; en gæstekonto kan så ikke findes igen.
+
+Login er Googles tjeneste. Logger du ind med Google, bruger Google sine egne cookies og regler. På telefoner, tablets og i Safari kan logindelen kontakte Google, når appen åbnes, selv om du ikke logger ind.
+
+Apps beder kun om adgang til internettet: ikke placering, kontakter, mikrofon, notifikationer eller kamera.
+
+## 9. Dine rettigheder
+
+Du kan bede om indsigt i dine oplysninger, berigtigelse, sletning, begrænsning og en kopi, du kan tage med. Skriv til [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Vi svarer inden for en måned; ved komplicerede henvendelser tillader loven to måneder mere, og så fortæller vi hvorfor.
+
+**Du kan til enhver tid gøre indsigelse mod, at vi bruger dine oplysninger på grundlag af legitim interesse, også at dine billeder sendes til AI-tjenesten, af grunde, der vedrører din situation.**
+
+Du kan klage til det norske datatilsyn (Datatilsynet) eller til myndigheden, hvor du bor.
+
+## 10. Børn
+
+Du skal være mindst **13 år** for at have en konto og logge ind. Yngre børn skal have tilladelse fra forældre eller værge. Appen kontrollerer ikke alder.
+
+## 11. Ændringer
+
+Vi kan ændre politikken. Den nyeste version findes altid i appen.
+
+*Sidst opdateret: 1. december 2026*

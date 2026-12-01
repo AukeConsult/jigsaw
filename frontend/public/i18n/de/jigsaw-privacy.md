@@ -1,0 +1,116 @@
+# Datenschutzerklärung
+
+„Wir“ bezeichnet die BlueBoot R&D AS, die unten auf dieser Seite genannt ist. Wir sind für deine personenbezogenen Daten in Karin's jigsaw verantwortlich. Fragen und Anliegen zu deinen Daten: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Windows, die die Website anzeigen.
+
+## 1. Kurz gesagt
+
+- Du kannst Bilder ansehen, ohne uns etwas zu sagen. Unser Hosting-Anbieter protokolliert den Besuch trotzdem.
+- Karin's jigsaw verwendet keine Cookies.
+- Wir verwenden keine Werbe-, Analyse- oder Tracking-Werkzeuge und verkaufen deine Daten nicht.
+- **Ein Konto ist offen, bis du es mit einer Anmeldung bestätigst. Lege nichts Privates in ein offenes Konto.**
+- Bilder, die du hinzufügst, werden an einen KI-Dienst (OpenAI) gesendet, **auch private und versteckte Bilder**.
+- Unsere Datenbank steht in den USA.
+
+## 2. Was wir speichern
+
+**Wenn du nur schaust**, legen wir kein Konto an.
+
+**Wenn du ohne Namen spielst oder ein Bild hinzufügst**, wirst du zuerst darauf hingewiesen, und dann legen wir für deinen Browser ein offenes Gastkonto an: eine zufällige ID, deine Sprache, wann es angelegt und zuletzt genutzt wurde, und deine Einstellungen. Dein Browser bewahrt die ID auf, und wir zeigen sie anderen nicht. Aus einem solchen Konto kann nichts geteilt werden.
+
+**Wenn du ein Konto hast**, speichern wir Namen und Alias, was du über dich schreibst, dein Bild, falls du eines hinzufügst, Sprache und Einstellungen (auch deinen Bildfilter), wann das Konto angelegt und zuletzt gewählt wurde, und seine Stufe.
+
+**Wenn du dich anmeldest** mit Google, E-Mail und Passwort oder einem per E-Mail gesendeten Link, übernimmt das Google Firebase Authentication. Wir erhalten und speichern dein Passwort nie. Wir speichern einen Eintrag zur Anmeldung: ihre ID, deine E-Mail-Adresse und ob sie bestätigt ist, Name und Adresse des Profilbilds, falls die Anmeldung sie hat, deine Telefonnummer, falls sie eine hat, wie und wann du dich angemeldet hast und wie oft. Dieser Eintrag wird mit Seven Friends, unserer anderen App, geteilt, damit eine Anmeldung in beiden gilt. Wir speichern auch, welche Anmeldungen ein Konto nutzen dürfen.
+
+**Deine Bilder:** das Bild, wie du es zugeschnitten hast, eine kleine Kopie, **das ganze hinzugefügte Bild** (damit du es neu zuschneiden kannst), den Namen der gewählten Datei, Name, Beschreibung, Kategorien, Übersetzungen, Größe, wer es sehen darf, dein Konto und Daten. Was die Kamera in die Datei geschrieben hat, etwa den Aufnahmeort, speichert die App nicht.
+
+**Dein Spiel:** deine Runden (wo die Teile liegen, Zeiten, ob gelöst oder privat), Favoriten, hinzugefügte oder gekaufte Pakete (Datum und Preis; derzeit wird keine Zahlung eingezogen, und wir haben keine Kartendaten), was du als Herausgeber veröffentlichst, und eine Aufzeichnung, wie viel die KI für deine Bilder genutzt wurde.
+
+**Technische Protokolle:** Wenn dein Gerät mit dem Dienst spricht, erhalten wir und unser Anbieter Google deine IP-Adresse, die Anfrage, die Zeit und Angaben zum Browser. Ein Link zu einem privaten Bild enthält einen Schlüssel, der deshalb in den Protokollen erscheint. Um Fluten neuer Gastkonten zu stoppen, zählen wir sie etwa eine Stunde lang je IP-Adresse, ohne dies zu speichern.
+
+**Von anderen:** Meldest du dich mit Google an, erhalten wir Name, E-Mail-Adresse und Profilbild aus deinem Google-Konto. Fügt jemand ein Bild hinzu, auf dem du zu sehen bist, haben wir dieses Bild; du kannst verlangen, dass wir es entfernen.
+
+## 3. Wer was sehen kann
+
+**Ein Konto ohne Anmeldung ist offen.** Jeder kann ein Konto mit Namen und ohne Anmeldung aus der Liste auf der Kontoseite wählen, alles darin sehen, auch private Bilder, es ändern und löschen. **Privat ist ein Konto erst, wenn du es mit einer Anmeldung bestätigt hast.** Ein Gastkonto ohne Namen steht nicht in der Liste und wird nur von deinem Browser aus genutzt.
+
+**Was jeder über ein Konto mit Namen sehen kann**, auch über eines mit Anmeldung: Name, Alias, Bild, was du über dich geschrieben hast, Sprache, Einstellungen (auch den Bildfilter), wann es angelegt und zuletzt genutzt wurde, die Stufe und ob es eine Anmeldung braucht. E-Mail-Adresse und Telefonnummer gehören nicht dazu. Wer am selben Konto angemeldet ist, sieht gegenseitig Name, E-Mail-Adresse, Profilbild und die letzten vier Ziffern einer Telefonnummer.
+
+**Bilder**
+
+- **Öffentlich:** alle, mit deinem Namen oder Alias.
+- **Privat:** du, wer eine Runde darauf hat, wem du den Link schickst, und Administratoren.
+- **Versteckt:** du, wer eine Runde darauf hat, und Administratoren.
+
+Wer ein Bild sehen kann, kann auch den Namen der gewählten Datei erhalten. Das ganze hinzugefügte Bild ist für dich und Administratoren, in einem offenen Konto aber für alle, die das Konto nutzen. Ein Bild in einem Paket kann auch sehen, wer das Paket hat, und die Bilddatei jeder, der ihre Adresse hat.
+
+**Runden:** Eine öffentliche Runde zeigt deinen Namen, deinen Fortschritt und deine Zeit allen, die das Bild öffnen können. Eine private Runde sehen du und Administratoren. Runden eines Kontos ohne Namen sind immer privat. Mit Namen ist eine neue Runde öffentlich, wenn du nichts anderes wählst.
+
+**Geteilte Links:** Wer den Link zu einem privaten Bild erhält, kann es ansehen und puzzeln; du kannst einen neuen Link erstellen, der den alten sperrt. Ein Link enthält nur das Geteilte und bei einem privaten Bild den Schlüssel. Ein Herausforderungslink zeigt das Bild, deinen Namen und dein Ergebnis. Eine soziale Website, die eine Vorschau zeigt, behält ihre eigene Kopie.
+
+**Unsere Administratoren** können Bilder, Runden und Konten sehen, ändern und löschen, auch private und versteckte, um den Dienst zu betreiben und Beschwerden zu bearbeiten. Wer unser Google-Projekt verwaltet, kann ebenfalls auf die gespeicherten Daten zugreifen.
+
+## 4. Wer sonst Daten erhält
+
+- **Google** (Firebase und Google Cloud) betreibt App, Datenbank, Dateien und Anmeldung.
+- **OpenAI** erhält das Bild, wie du es zugeschnitten hast, sowie Namen und Beschreibungen von Bildern, um Name, Kategorien und Schwierigkeit vorzuschlagen und in die neun Sprachen der App zu übersetzen. OpenAI erhält weder deinen Kontonamen, deine ID oder E-Mail-Adresse noch das ganze hinzugefügte Bild. Alles, was im Bild zu sehen oder im Text zu lesen ist, geht mit. Das geschieht von selbst, wenn du ein neues Bild speicherst und wenn ein Name oder eine Beschreibung übersetzt werden muss. In der App lässt es sich nicht abschalten. OpenAI gibt an, mit so gesendeten Daten nicht zu trainieren, sie bis zu 30 Tage zur Missbrauchserkennung aufzubewahren (länger, wenn das Gesetz es verlangt) und Bilder auf Darstellungen sexuellen Kindesmissbrauchs zu prüfen.
+- **Seven Friends**, unsere andere App, nutzt den Anmeldeeintrag mit.
+- **Soziale Websites und Nachrichten-Apps** erhalten, was ein von dir geteilter Link ihnen zeigt.
+
+Wir müssen Daten auch herausgeben, wenn das Gesetz es verlangt.
+
+## 5. Wo die Daten verarbeitet werden
+
+- Die Datenbank steht in den **USA**.
+- Bilder und andere Dateien liegen in der **Europäischen Union**.
+- Unser Programmcode läuft in Belgien.
+- Die Anmeldung wird in den USA verarbeitet.
+- OpenAI ist ein US-Unternehmen.
+
+Datenbank und Dateien sind privat: Die App erreicht sie nur über unseren eigenen Dienst. Daten verlassen also den Europäischen Wirtschaftsraum. Google gibt an, nach dem EU-US Data Privacy Framework zertifiziert zu sein. Frag uns nach den Garantien für diese Übermittlungen.
+
+## 6. Warum wir die Daten verwenden dürfen
+
+- **Um den von dir gewünschten Dienst zu erbringen** (Vertrag): Konten, Bilder, Runden, Teilen und Pakete.
+- **Unser berechtigtes Interesse:** den Dienst sicher und am Laufen zu halten, Missbrauch zu stoppen, Menschen zu schützen, deren Rechte ein Bild verletzen kann, und KI einzusetzen, damit Bilder in allen Sprachen der App gefunden und verstanden werden.
+- **Um rechtliche Pflichten zu erfüllen**, wenn das Gesetz es verlangt.
+
+Kein Gesetz verpflichtet dich, uns Daten zu geben. Ohne Konto kannst du nur schauen; zum Anmelden brauchen wir, was die Anmeldeart verlangt. Wir treffen keine automatisierten Entscheidungen über dich mit rechtlicher oder ähnlich erheblicher Wirkung.
+
+## 7. Wie lange wir speichern, und Löschen
+
+- Bilder, Runden und Konten bleiben, bis du sie löschst. Löschst du ein Bild, werden auch die Runden aller darauf entfernt.
+- **Mein Konto löschen** auf der Kontoseite entfernt deine Bilder (mit den Runden anderer darauf), deine Runden, Favoriten, Angebote und Informationen, das Kontobild, die Paketliste und die KI-Aufzeichnungen. Ein Herausgeber löscht zuerst seine Pakete, und andere Anmeldungen am Konto werden zuerst entfernt.
+- Ein Gastkonto ohne Namen kann entfernt werden, wenn es 30 Tage nicht genutzt wurde; es kann länger dauern.
+- **Das zentrale Anmeldekonto wird nicht mit dem Puzzlekonto gelöscht**, weil mehrere unserer Apps es nutzen. Schreib uns, wenn du es gelöscht haben möchtest.
+- Anfrage- und Fehlerprotokolle werden 7 Tage aufbewahrt. Google bewahrt eigene Protokolle auf: IP-Adressen einige Monate für das Hosting und einige Wochen für die Anmeldung.
+- **Was du löschst, bleibt bis zu 30 Tage in Sicherungskopien der Datenbank**, und gelöschte Dateien lassen sich 7 Tage lang wiederherstellen. Sicherungskopien werden nur zur Wiederherstellung des Dienstes verwendet.
+
+Eine Kopie eines Bildes kann bis zu einen Tag in einem Browser bleiben, der es gezeigt hat, und länger bei einer sozialen Website, die eine Vorschau erstellt hat.
+
+## 8. Cookies und was auf deinem Gerät gespeichert wird
+
+**Karin's jigsaw verwendet keine Cookies.** Die App nutzt den eigenen Speicher des Browsers, um zu behalten, welches Konto spielt, die ID deines Gastkontos, deine Auswahl auf jeder Seite (auch Eingaben in Suchfeldern), Schlüssel geöffneter privater Links, deine Anmeldung und einiges für den Besuch. Beim Abmelden werden die Anmeldung und das spielende Konto entfernt, das Gastkonto und die Schlüssel privater Links bleiben aber auf dem Gerät – denk daran bei einem geteilten Computer. Das Löschen der Website-Daten im Browser entfernt alles; ein Gastkonto lässt sich dann nicht wiederfinden.
+
+Die Anmeldung ist ein Dienst von Google. Meldest du dich mit Google an, nutzt Google eigene Cookies und Regeln. Auf Telefonen, Tablets und in Safari kann der Anmeldeteil beim Öffnen der App Google kontaktieren, auch wenn du dich nicht anmeldest.
+
+Die Apps verlangen nur Zugriff auf das Internet: nicht auf Standort, Kontakte, Mikrofon, Benachrichtigungen oder Kamera.
+
+## 9. Deine Rechte
+
+Du kannst Auskunft über deine Daten, Berichtigung, Löschung, Einschränkung und eine Kopie zum Mitnehmen verlangen. Schreib an [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Wir antworten innerhalb eines Monats; bei komplizierten Anliegen erlaubt das Gesetz zwei weitere Monate, und dann sagen wir warum.
+
+**Du kannst jederzeit aus Gründen, die sich aus deiner Situation ergeben, der Verwendung deiner Daten aufgrund berechtigten Interesses widersprechen, auch dem Senden deiner Bilder an den KI-Dienst.**
+
+Du kannst dich bei der norwegischen Datenschutzbehörde (Datatilsynet) oder bei der Behörde an deinem Wohnort beschweren.
+
+## 10. Kinder
+
+Für ein Konto und die Anmeldung musst du mindestens **13 Jahre** alt sein. Jüngere Kinder brauchen die Erlaubnis eines Elternteils oder Sorgeberechtigten. Die App prüft das Alter nicht.
+
+## 11. Änderungen
+
+Wir können diese Erklärung ändern. Die neueste Fassung steht immer in der App.
+
+*Zuletzt aktualisiert: 1. Dezember 2026*

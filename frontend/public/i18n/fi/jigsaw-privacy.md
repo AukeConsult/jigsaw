@@ -1,0 +1,116 @@
+# Tietosuojaseloste
+
+”Me” tarkoittaa yritystä BlueBoot R&D AS, joka mainitaan sivun alareunassa. Vastaamme henkilötiedoistasi Karin's jigsaw -sovelluksessa. Kysymykset ja pyynnöt tiedoistasi: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jotka näyttävät sivuston.
+
+## 1. Lyhyesti
+
+- Voit katsella kuvia kertomatta meille mitään. Palveluntarjoajamme kirjaa silti käynnin lokiin.
+- Karin's jigsaw ei käytä evästeitä.
+- Emme käytä mainonta-, analytiikka- tai seurantatyökaluja emmekä myy tietojasi.
+- **Tili on avoin, kunnes vahvistat sen kirjautumisella. Älä laita avoimelle tilille mitään yksityistä.**
+- Lisäämäsi kuvat lähetetään tekoälypalveluun (OpenAI), **myös yksityiset ja piilotetut kuvat**.
+- Tietokantamme on Yhdysvalloissa.
+
+## 2. Mitä tallennamme
+
+**Jos vain katselet**, emme tee tiliä.
+
+**Jos pelaat tai lisäät kuvan antamatta nimeä**, saat ensin tiedon siitä, ja sitten teemme selaimellesi avoimen vierastilin: satunnainen tunniste, kielesi, milloin tili tehtiin ja milloin sitä viimeksi käytettiin sekä asetuksesi. Selaimesi säilyttää tunnisteen, emmekä näytä sitä muille. Tällaiselta tililtä ei voi jakaa mitään.
+
+**Jos sinulla on tili**, tallennamme nimen ja aliaksen, mitä kirjoitat itsestäsi, kuvasi, jos lisäät sellaisen, kielen ja asetukset (myös kuvasuodattimesi), milloin tili tehtiin ja viimeksi valittiin sekä sen tason.
+
+**Jos kirjaudut sisään** Googlella, sähköpostilla ja salasanalla tai sähköpostiin lähetetyllä linkillä, kirjautumisen hoitaa Google Firebase Authentication. Emme koskaan saa emmekä tallenna salasanaasi. Tallennamme kirjautumisesta tietueen: tunniste, sähköpostiosoite ja onko se vahvistettu, nimi ja profiilikuvan osoite, jos kirjautumisessa on ne, puhelinnumero, jos siinä on sellainen, miten ja milloin kirjauduit ja kuinka monta kertaa. Tietue on yhteinen toisen sovelluksemme Seven Friendsin kanssa, joten yksi kirjautuminen toimii molemmissa. Tallennamme myös, mitkä kirjautumiset saavat käyttää kutakin tiliä.
+
+**Kuvasi:** rajaamasi kuva, pieni kopio, **koko lisäämäsi kuva** (jotta voit rajata sen uudelleen), valitsemasi tiedoston nimi, kuvan nimi, kuvaus, luokat, käännökset, koko, kuka saa nähdä sen, tilisi ja päivämäärät. Sitä, mitä kamera kirjoitti tiedostoon, esimerkiksi kuvauspaikkaa, sovellus ei tallenna.
+
+**Pelaamisesi:** kierroksesi (missä palat ovat, ajat, onko ratkaistu tai yksityinen), suosikit, lisäämäsi tai ostamasi paketit (päivämäärä ja hinta; maksuja ei nyt oteta, eikä meillä ole korttitietoja), mitä julkaiset julkaisijana sekä tieto siitä, kuinka paljon tekoälyä on käytetty kuviisi.
+
+**Tekniset lokit:** kun laitteesi on yhteydessä palveluun, me ja palveluntarjoajamme Google saamme IP-osoitteesi, mitä pyydettiin, ajan ja tietoja selaimesta. Linkki yksityiseen kuvaan sisältää avaimen, joka näkyy siksi lokeissa. Uusien vierastilien tulvan estämiseksi laskemme niitä IP-osoitteittain noin tunnin ajan tallentamatta tietoa.
+
+**Muilta:** jos kirjaudut Googlella, saamme nimen, sähköpostiosoitteen ja profiilikuvan Google-tililtäsi. Jos joku lisää kuvan, jossa näyt, meillä on se kuva; voit pyytää meitä poistamaan sen.
+
+## 3. Kuka näkee mitä
+
+**Tili ilman kirjautumista on avoin.** Kuka tahansa voi valita tilisivun luettelosta nimellisen tilin, jolla ei ole kirjautumista, nähdä kaiken siinä, myös yksityiset kuvat, muuttaa sitä ja poistaa sen. **Tili on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.** Nimetön vierastili ei ole luettelossa, ja sitä käytetään vain sinun selaimestasi.
+
+**Mitä kuka tahansa näkee nimellisestä tilistä**, myös kirjautumisella suojatusta: nimi, alias, kuva, mitä olet kirjoittanut itsestäsi, kieli, asetukset (myös kuvasuodatin), milloin tili tehtiin ja sitä viimeksi käytettiin, sen taso ja vaatiiko se kirjautumisen. Sähköpostiosoitteesi ja puhelinnumerosi eivät kuulu näihin. Samalle tilille kirjautuneet näkevät toistensa nimen, sähköpostiosoitteen, profiilikuvan ja puhelinnumeron neljä viimeistä numeroa.
+
+**Kuvat**
+
+- **Julkinen:** kaikki, nimesi tai aliaksesi kanssa.
+- **Yksityinen:** sinä, ne joilla on siitä kierros, kaikki joille lähetät linkin, ja ylläpitäjät.
+- **Piilotettu:** sinä, ne joilla on siitä kierros, ja ylläpitäjät.
+
+Jokainen, joka näkee kuvan, voi saada myös valitsemasi tiedoston nimen. Koko lisäämäsi kuva on sinulle ja ylläpitäjille, mutta avoimella tilillä kaikki tiliä käyttävät näkevät sen. Paketissa olevan kuvan näkevät myös ne, joilla on paketti, ja kuvatiedoston jokainen, jolla on sen osoite.
+
+**Kierrokset:** julkinen kierros näyttää nimesi, edistymisesi ja aikasi muille, jotka voivat avata kuvan. Yksityisen kierroksen näet sinä ja ylläpitäjät. Nimettömän tilin kierrokset ovat aina yksityisiä. Nimellisellä tilillä uusi kierros on julkinen, ellet valitse toisin.
+
+**Jakamasi linkit:** yksityisen kuvan linkin saaja voi katsoa ja koota sen; voit tehdä uuden linkin, joka lopettaa vanhan toiminnan. Linkissä on vain jaettava kohde ja yksityisellä kuvalla avain. Haastelinkki näyttää kuvan, nimesi ja tuloksesi. Esikatselun näyttävä sosiaalisen median sivusto säilyttää oman kopionsa.
+
+**Ylläpitäjämme** voivat nähdä, muuttaa ja poistaa kuvia, kierroksia ja tilejä, myös yksityisiä ja piilotettuja, palvelun ylläpitämiseksi ja valitusten käsittelemiseksi. Google-projektiamme hallinnoivat pääsevät myös tallennettuihin tietoihin.
+
+## 4. Ketkä muut saavat tietoja
+
+- **Google** (Firebase ja Google Cloud) ylläpitää sovellusta, tietokantaa, tiedostoja ja kirjautumista.
+- **OpenAI** saa rajaamasi kuvan sekä kuvien nimet ja kuvaukset ehdottaakseen nimeä, luokkia ja vaikeustasoa ja kääntääkseen sovelluksen yhdeksälle kielelle. OpenAI ei saa tilisi nimeä, tunnistetta tai sähköpostiosoitetta eikä koko lisäämääsi kuvaa. Kaikki kuvassa näkyvä tai tekstissä luettava kulkee mukana. Tämä tapahtuu itsestään, kun tallennat uuden kuvan ja kun nimi tai kuvaus pitää kääntää. Sitä ei voi kytkeä sovelluksessa pois. OpenAI ilmoittaa, ettei se kouluta malleja näin lähetetyllä aineistolla, säilyttää sitä enintään 30 päivää väärinkäytösten havaitsemiseksi (pidempään, jos laki vaatii) ja tarkistaa kuvat lasten seksuaalisen hyväksikäytön aineiston varalta.
+- **Seven Friends**, toinen sovelluksemme, käyttää samaa kirjautumistietuetta.
+- **Sosiaalisen median sivustot ja viestisovellukset** saavat sen, mitä jakamasi linkki näyttää niille.
+
+Voimme myös joutua luovuttamaan tietoja, kun laki vaatii.
+
+## 5. Missä tietoja käsitellään
+
+- Tietokanta on **Yhdysvalloissa**.
+- Kuvat ja muut tiedostot ovat **EU:ssa**.
+- Ohjelmakoodimme toimii Belgiassa.
+- Kirjautuminen käsitellään Yhdysvalloissa.
+- OpenAI on yhdysvaltalainen yritys.
+
+Tietokanta ja tiedostot ovat yksityisiä: sovellus pääsee niihin vain oman palvelumme kautta. Tietoja siirtyy siis ETA:n ulkopuolelle. Google ilmoittaa olevansa sertifioitu EU:n ja Yhdysvaltojen tietosuojakehyksessä (Data Privacy Framework). Kysy meiltä näiden siirtojen suojatoimista.
+
+## 6. Miksi saamme käyttää tietoja
+
+- **Pyytämäsi palvelun tarjoamiseksi** (sopimus): tilit, kuvat, kierrokset, jakaminen ja paketit.
+- **Oikeutettu etumme:** palvelun pitäminen turvallisena ja toiminnassa, väärinkäytösten estäminen, niiden suojaaminen, joiden oikeuksia kuva voi loukata, ja tekoälyn käyttäminen, jotta kuvat löytyvät ja ymmärretään kaikilla sovelluksen kielillä.
+- **Lakisääteisten velvoitteiden täyttämiseksi**, kun laki vaatii.
+
+Mikään laki ei vaadi sinua antamaan meille tietoja. Ilman tiliä voit vain katsella; kirjautumiseen tarvitsemme sen, mitä kirjautumistapa pyytää. Emme tee sinusta automaattisia päätöksiä, joilla olisi oikeudellisia tai vastaavan merkittäviä vaikutuksia.
+
+## 7. Kuinka kauan säilytämme, ja poistaminen
+
+- Kuvat, kierrokset ja tilit säilytetään, kunnes poistat ne. Kun poistat kuvan, myös kaikkien kierrokset siitä poistuvat.
+- **Poista tilini** tilisivulla poistaa kuvasi (ja muiden kierrokset niistä), kierroksesi, suosikit, tarjoukset ja tiedotteet, tilikuvan, pakettiluettelon ja tekoälyn käyttötiedot. Julkaisija poistaa ensin pakettinsa, ja tilin muut kirjautumiset poistetaan ensin.
+- Nimetön vierastili voidaan poistaa, kun sitä ei ole käytetty 30 päivään; poisto voi kestää pidempään.
+- **Keskitettyä kirjautumistiliä ei poisteta palapelitilin mukana**, koska useat sovelluksemme käyttävät sitä. Kirjoita meille, jos haluat sen poistettavan.
+- Pyyntö- ja virhelokit säilytetään 7 päivää. Google säilyttää omia lokejaan: IP-osoitteita muutaman kuukauden sivuston ylläpitoa varten ja muutaman viikon kirjautumista varten.
+- **Poistamasi tiedot säilyvät tietokannan varmuuskopioissa enintään 30 päivää**, ja poistetut tiedostot voidaan palauttaa 7 päivän ajan. Varmuuskopioita käytetään vain palvelun palauttamiseen.
+
+Kuvan kopio voi säilyä enintään vuorokauden selaimessa, joka on näyttänyt sen, ja pidempään esikatselun tehneellä sosiaalisen median sivustolla.
+
+## 8. Evästeet ja laitteellesi tallennettavat tiedot
+
+**Karin's jigsaw ei käytä evästeitä.** Sovellus käyttää selaimen omaa tallennustilaa muistaakseen, mikä tili pelaa, vierastilin tunnisteen, valintasi kullakin sivulla (myös hakukenttiin kirjoittamasi), avaamiesi yksityisten linkkien avaimet, kirjautumisesi ja joitakin käyntiä koskevia tietoja. Uloskirjautuminen poistaa kirjautumisen ja tiedon pelaavasta tilistä, mutta vierastili ja yksityisten linkkien avaimet jäävät laitteelle, joten muista tämä jaetulla tietokoneella. Sivuston tietojen tyhjentäminen selaimessa poistaa kaiken; vierastiliä ei sen jälkeen voi löytää uudelleen.
+
+Kirjautuminen on Googlen palvelu. Jos kirjaudut Googlella, Google käyttää omia evästeitään ja sääntöjään. Puhelimilla, tableteilla ja Safarissa kirjautumisosa voi ottaa yhteyttä Googleen, kun sovellus avataan, vaikka et kirjautuisi.
+
+Sovellukset pyytävät vain internetyhteyttä: eivät sijaintia, yhteystietoja, mikrofonia, ilmoituksia tai kameraa.
+
+## 9. Oikeutesi
+
+Voit pyytää pääsyä tietoihisi, oikaisua, poistamista, käsittelyn rajoittamista ja kopiota, jonka voit siirtää. Kirjoita osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Vastaamme kuukauden kuluessa; monimutkaisissa pyynnöissä laki sallii kaksi lisäkuukautta, ja silloin kerromme syyn.
+
+**Voit milloin tahansa vastustaa tietojesi käyttöä oikeutetun edun perusteella, myös kuviesi lähettämistä tekoälypalveluun, tilanteeseesi liittyvistä syistä.**
+
+Voit tehdä valituksen Norjan tietosuojaviranomaiselle (Datatilsynet) tai asuinpaikkasi viranomaiselle.
+
+## 10. Lapset
+
+Sinun on oltava vähintään **13-vuotias**, jotta voit pitää tiliä ja kirjautua. Nuorempi lapsi tarvitsee vanhemman tai huoltajan luvan. Sovellus ei tarkista ikää.
+
+## 11. Muutokset
+
+Voimme muuttaa selostetta. Uusin versio on aina sovelluksessa.
+
+*Päivitetty viimeksi: 1. joulukuuta 2026*

@@ -1,0 +1,116 @@
+# Privacyverklaring
+
+"Wij" betekent BlueBoot R&D AS, het bedrijf dat onderaan deze pagina staat. Wij zijn verantwoordelijk voor je persoonsgegevens in Karin's jigsaw. Vragen en verzoeken over je gegevens: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows, die de website tonen.
+
+## 1. In het kort
+
+- Je kunt afbeeldingen bekijken zonder ons iets te vertellen. Onze hostingprovider legt het bezoek wel vast.
+- Karin's jigsaw gebruikt geen cookies.
+- We gebruiken geen reclame-, analyse- of volgsystemen en we verkopen je gegevens niet.
+- **Een account is open totdat je het met een login bevestigt. Zet niets privé in een open account.**
+- Afbeeldingen die je toevoegt, worden naar een AI-dienst (OpenAI) gestuurd, **ook privé- en verborgen afbeeldingen**.
+- Onze database staat in de Verenigde Staten.
+
+## 2. Wat we bewaren
+
+**Als je alleen kijkt**, maken we geen account.
+
+**Als je speelt of een afbeelding toevoegt zonder naam op te geven**, krijg je dat eerst te horen, en dan maken we een open gastaccount voor je browser: een willekeurige id, je taal, wanneer het is gemaakt en voor het laatst gebruikt, en je instellingen. Je browser bewaart de id en wij tonen die niet aan anderen. Niets in zo'n account kan worden gedeeld.
+
+**Als je een account hebt**, bewaren we naam en alias, wat je over jezelf schrijft, je afbeelding als je er een toevoegt, taal en instellingen (ook je afbeeldingenfilter), wanneer het account is gemaakt en voor het laatst gekozen, en het niveau.
+
+**Als je inlogt** met Google, e-mail en wachtwoord of een per e-mail gestuurde link, regelt Google Firebase Authentication dat. We ontvangen en bewaren je wachtwoord nooit. We bewaren een gegevensregel over de login: de id, je e-mailadres en of het bevestigd is, naam en adres van de profielfoto als de login die heeft, je telefoonnummer als die er een heeft, hoe en wanneer je inlogde en hoe vaak. Deze regel wordt gedeeld met Seven Friends, onze andere app, zodat één login in beide werkt. We bewaren ook welke logins elk account mogen gebruiken.
+
+**Je afbeeldingen:** de afbeelding zoals je die hebt uitgesneden, een kleine kopie, **de hele afbeelding die je toevoegde** (zodat je opnieuw kunt uitsnijden), de naam van het gekozen bestand, naam, beschrijving, categorieën, vertalingen, formaat, wie haar mag zien, je account en datums. Wat de camera in het bestand schreef, zoals waar de foto is gemaakt, bewaart de app niet.
+
+**Je spel:** je rondes (waar de stukjes liggen, tijden, of ze opgelost of privé zijn), favorieten, pakketten die je hebt toegevoegd of gekocht (datum en prijs; er wordt nu niets betaald en we hebben geen kaartgegevens), wat je als uitgever publiceert, en een overzicht van hoeveel de AI voor je afbeeldingen is gebruikt.
+
+**Technische logboeken:** als je apparaat met de dienst praat, ontvangen wij en onze leverancier Google je IP-adres, wat werd gevraagd, de tijd en informatie over de browser. Een link naar een privé-afbeelding bevat een sleutel, die daarom in de logboeken staat. Om stortvloeden van nieuwe gastaccounts te stoppen, tellen we ze ongeveer een uur per IP-adres zonder dit op te slaan.
+
+**Van anderen:** log je in met Google, dan krijgen we naam, e-mailadres en profielfoto uit je Google-account. Voegt iemand een afbeelding toe waarop jij staat, dan hebben wij die afbeelding; je kunt ons vragen haar te verwijderen.
+
+## 3. Wie wat kan zien
+
+**Een account zonder login is open.** Iedereen kan in de lijst op de accountpagina een account met naam en zonder login kiezen, alles erin zien, ook privé-afbeeldingen, het wijzigen en verwijderen. **Een account is pas privé nadat je het met een login hebt bevestigd.** Een gastaccount zonder naam staat niet in die lijst en wordt alleen vanuit jouw browser gebruikt.
+
+**Wat iedereen kan zien van een account met naam**, ook een account met login: naam, alias, afbeelding, wat je over jezelf schreef, taal, instellingen (ook het afbeeldingenfilter), wanneer het is gemaakt en voor het laatst gebruikt, het niveau en of een login nodig is. Je e-mailadres en telefoonnummer horen daar niet bij. Wie op hetzelfde account is ingelogd, ziet elkaars naam, e-mailadres, profielfoto en de laatste vier cijfers van een telefoonnummer.
+
+**Afbeeldingen**
+
+- **Openbaar:** iedereen, met je naam of alias.
+- **Privé:** jij, wie er een ronde op heeft, iedereen aan wie je de link stuurt, en beheerders.
+- **Verborgen:** jij, wie er een ronde op heeft, en beheerders.
+
+Wie een afbeelding kan zien, kan ook de naam van het gekozen bestand krijgen. De hele toegevoegde afbeelding is voor jou en beheerders, maar in een open account kan iedereen die het account gebruikt haar zien. Een afbeelding in een pakket is ook zichtbaar voor wie het pakket heeft, en het bestand voor iedereen die het adres heeft.
+
+**Rondes:** een openbare ronde toont je naam, voortgang en tijd aan anderen die de afbeelding kunnen openen. Een privéronde zien jij en beheerders. Rondes van een account zonder naam zijn altijd privé. Met naam is een nieuwe ronde openbaar, tenzij je anders kiest.
+
+**Links die je deelt:** wie de link naar een privé-afbeelding krijgt, kan haar bekijken en leggen; je kunt een nieuwe link maken, die de oude stopt. Een link bevat alleen wat gedeeld wordt en bij een privé-afbeelding de sleutel. Een uitdagingslink toont de afbeelding, je naam en je resultaat. Een sociale site die een voorbeeld toont, houdt een eigen kopie.
+
+**Onze beheerders** kunnen afbeeldingen, rondes en accounts zien, wijzigen en verwijderen, ook privé en verborgen, om de dienst te laten werken en klachten te behandelen. Wie ons Google-project beheert, kan ook bij de bewaarde gegevens.
+
+## 4. Wie verder gegevens ontvangt
+
+- **Google** (Firebase en Google Cloud) host de app, de database, de bestanden en het inloggen.
+- **OpenAI** ontvangt de afbeelding zoals je die hebt uitgesneden en namen en beschrijvingen van afbeeldingen, om een naam, categorieën en moeilijkheid voor te stellen en naar de negen talen van de app te vertalen. OpenAI ontvangt niet je accountnaam, id of e-mailadres en niet de hele toegevoegde afbeelding. Alles wat op de afbeelding te zien of in de tekst te lezen is, gaat mee. Dit gebeurt vanzelf als je een nieuwe afbeelding opslaat en als een naam of beschrijving vertaald moet worden. In de app kun je het niet uitzetten. OpenAI verklaart niet te trainen met wat zo wordt gestuurd, het tot 30 dagen te bewaren om misbruik te ontdekken (langer als de wet dat eist) en afbeeldingen te controleren op materiaal van seksueel kindermisbruik.
+- **Seven Friends**, onze andere app, deelt de gegevensregel over de login.
+- **Sociale sites en berichtenapps** ontvangen wat een link die je deelt hun toont.
+
+We kunnen ook verplicht zijn gegevens te verstrekken als de wet dat eist.
+
+## 5. Waar de gegevens worden verwerkt
+
+- De database staat in de **Verenigde Staten**.
+- Afbeeldingen en andere bestanden staan in de **Europese Unie**.
+- Onze programmacode draait in België.
+- Inloggen wordt in de Verenigde Staten verwerkt.
+- OpenAI is een Amerikaans bedrijf.
+
+De database en de bestanden zijn privé: de app bereikt ze alleen via onze eigen dienst. Gegevens verlaten dus de Europese Economische Ruimte. Google verklaart gecertificeerd te zijn onder het EU-VS Data Privacy Framework. Vraag ons naar de waarborgen voor deze doorgiften.
+
+## 6. Waarom we de gegevens mogen gebruiken
+
+- **Om de dienst te leveren waar je om vraagt** (overeenkomst): accounts, afbeeldingen, rondes, delen en pakketten.
+- **Ons gerechtvaardigd belang:** de dienst veilig en draaiend houden, misbruik stoppen, mensen beschermen wier rechten een afbeelding kan schenden, en AI gebruiken zodat afbeeldingen in alle talen van de app gevonden en begrepen kunnen worden.
+- **Om wettelijke plichten na te komen** als de wet dat eist.
+
+Geen wet verplicht je ons gegevens te geven. Zonder account kun je alleen kijken; om in te loggen hebben we nodig wat de inlogmanier vraagt. We nemen geen geautomatiseerde besluiten over je met rechtsgevolgen of vergelijkbaar aanzienlijke gevolgen.
+
+## 7. Hoe lang we bewaren, en verwijderen
+
+- Afbeeldingen, rondes en accounts blijven tot je ze verwijdert. Verwijder je een afbeelding, dan verdwijnen ook ieders rondes erop.
+- **Mijn account verwijderen**, op de accountpagina, verwijdert je afbeeldingen (met de rondes van anderen erop), je rondes, favorieten, aanbiedingen en informatie, de accountafbeelding, de pakkettenlijst en de AI-overzichten. Een uitgever verwijdert eerst zijn pakketten, en andere logins op het account worden eerst verwijderd.
+- Een gastaccount zonder naam kan worden verwijderd als het 30 dagen niet is gebruikt; het kan langer duren.
+- **Het centrale inlogaccount wordt niet met het puzzelaccount verwijderd**, omdat meerdere van onze apps het gebruiken. Schrijf ons als je het verwijderd wilt hebben.
+- Logboeken van verzoeken en fouten worden 7 dagen bewaard. Google bewaart eigen logboeken: IP-adressen enkele maanden voor de hosting en enkele weken voor het inloggen.
+- **Wat je verwijdert, blijft tot 30 dagen in back-ups van de database**, en verwijderde bestanden kunnen 7 dagen worden hersteld. Back-ups worden alleen gebruikt om de dienst te herstellen.
+
+Een kopie van een afbeelding kan tot een dag in een browser blijven die haar heeft getoond, en langer bij een sociale site die een voorbeeld heeft gemaakt.
+
+## 8. Cookies en wat op je apparaat wordt bewaard
+
+**Karin's jigsaw gebruikt geen cookies.** De app gebruikt de eigen opslag van de browser om te onthouden welk account speelt, de id van je gastaccount, je keuzes op elke pagina (ook wat je in zoekvelden typte), sleutels van geopende privélinks, je login en iets voor het bezoek. Uitloggen verwijdert je login en welk account speelt, maar het gastaccount en de sleutels van privélinks blijven op het apparaat; denk daaraan op een gedeelde computer. De sitegegevens in de browser wissen verwijdert alles; een gastaccount is dan niet meer terug te vinden.
+
+Inloggen is een dienst van Google. Log je in met Google, dan gebruikt Google eigen cookies en regels. Op telefoons, tablets en in Safari kan het inlogdeel contact maken met Google als de app opent, ook als je niet inlogt.
+
+De apps vragen alleen toegang tot internet: niet tot locatie, contacten, microfoon, meldingen of camera.
+
+## 9. Je rechten
+
+Je kunt vragen om inzage in je gegevens, rectificatie, verwijdering, beperking en een kopie om mee te nemen. Schrijf naar [karinauke2@gmail.com](mailto:karinauke2@gmail.com). We antwoorden binnen een maand; bij ingewikkelde verzoeken staat de wet twee maanden extra toe, en dan zeggen we waarom.
+
+**Je kunt altijd, om redenen die met jouw situatie te maken hebben, bezwaar maken tegen het gebruik van je gegevens op grond van gerechtvaardigd belang, ook tegen het sturen van je afbeeldingen naar de AI-dienst.**
+
+Je kunt een klacht indienen bij de Noorse toezichthouder voor gegevensbescherming (Datatilsynet) of bij de autoriteit waar je woont.
+
+## 10. Kinderen
+
+Je moet minstens **13 jaar** zijn om een account te hebben en in te loggen. Een jonger kind heeft toestemming van een ouder of voogd nodig. De app controleert leeftijden niet.
+
+## 11. Wijzigingen
+
+We kunnen deze verklaring wijzigen. De nieuwste versie staat altijd in de app.
+
+*Laatst bijgewerkt: 1 december 2026*
