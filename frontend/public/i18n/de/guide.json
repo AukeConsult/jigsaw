@@ -2,9 +2,6 @@
   "failed": "Die Hilfe konnte nicht geladen werden.",
   "opening": "Die Hilfe wird geöffnet…",
   "tabGuide": "Hilfe",
-  "tabAbout": "Über",
-  "tabTerms": "Bedingungen",
   "version": "Version",
-  "devBuild": "Entwicklungsversion",
-  "tabInstall": "Installieren"
+  "devBuild": "Entwicklungsversion"
 }

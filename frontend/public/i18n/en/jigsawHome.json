@@ -8,7 +8,10 @@
   "timePlayed": "Time played",
   "imageAlt": "A woman with a colourful parasol on a fort terrace, green hills and a town behind her",
   "welcomeIntro": "Enjoy my jigsaws, play them and have fun, or use your own picture to make your own.",
+  "welcomeBack": "Welcome back!",
+  "welcomeBackIntro": "Good to see you again. Carry on with a round you have going, or pick a new picture.",
   "step1": "Press a picture on the home page.",
+  "stepPieces": "Choose the number of pieces.",
   "step2": "Drag the pieces to where they belong.",
   "step3": "Want your own? Make one from a picture:",
   "makeOwn": "Make a jigsaw"

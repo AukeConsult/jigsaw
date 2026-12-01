@@ -139,10 +139,8 @@
   "infoTerms": "Voorwaarden",
   "infoInstall": "Installeren",
   "howToPlayTitle": "Zo speel je",
-  "howToPlay": "Druk op een afbeelding om een ronde te starten. De stukjes liggen verspreid rond de afbeelding: sleep ze naar de plek waar ze horen, en stukjes die passen klikken aan elkaar. Alles wordt vanzelf opgeslagen, dus je kunt altijd stoppen en later terugkomen. In het menu staan een hulpafbeelding, de details van de ronde en de randstukjes om je te helpen.",
-  "howHome": "Het logo met het huisje bovenaan het menu brengt je naar huis, naar de afbeeldingen: druk hier op het logo en je gaat erheen.",
-  "howMenu": "Het menu zweeft boven de pagina: sleep het naar een plek waar het niet in de weg zit. Het verandert mee met de pagina waarop je bent.",
-  "howDock": "Sleep het menu naar een rand van het venster en het blijft daar als balk. Sleep het weg om het weer te laten zweven.",
+  "howToPlay": "Als je een afbeelding en een moeilijkheid hebt gekozen, liggen de stukjes rond de afbeelding. Sleep ze naar hun plek: een stukje dicht bij zijn plek klikt vast, en stukjes die passen blijven aan elkaar zitten. In het menu toont Hele afbeelding het voltooide plaatje en Alleen rand alleen de randstukjes. Alles wordt vanzelf opgeslagen, dus je kunt altijd stoppen en later doorgaan.",
+  "howHome": "Het logo met het huisje brengt je altijd naar huis.",
   "howHomeLink": "Naar huis",
   "feedInfo": "Informatie",
   "feedOffers": "Aanbiedingen",
@@ -303,5 +301,6 @@
   "close": "Sluiten",
   "infoBack": "Terug",
   "editOrDelete": "Bewerken of verwijderen",
+  "showPictures": "Toon afbeeldingen",
   "piecesAndEffects": "Stukjes en effecten"
 }

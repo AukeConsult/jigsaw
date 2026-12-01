@@ -8,7 +8,10 @@
   "timePlayed": "Spielzeit",
   "imageAlt": "Eine Frau mit einem bunten Sonnenschirm auf einer Festungsterrasse, dahinter grüne Hügel und eine Stadt",
   "welcomeIntro": "Genieße meine Puzzles, spiele sie und hab Spaß, oder nimm dein eigenes Bild und mach dein eigenes.",
+  "welcomeBack": "Willkommen zurück!",
+  "welcomeBackIntro": "Schön, dich wiederzusehen. Spiele eine begonnene Runde weiter oder wähle ein neues Bild.",
   "step1": "Tippe auf der Startseite auf ein Bild.",
+  "stepPieces": "Wähle die Anzahl der Teile.",
   "step2": "Ziehe die Teile an ihren Platz.",
   "step3": "Du willst ein eigenes? Mach eins aus einem Bild:",
   "makeOwn": "Puzzle erstellen"

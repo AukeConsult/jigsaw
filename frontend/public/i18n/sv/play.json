@@ -139,10 +139,8 @@
   "infoTerms": "Villkor",
   "infoInstall": "Installera",
   "howToPlayTitle": "Så här spelar du",
-  "howToPlay": "Tryck på en bild för att starta en omgång. Bitarna är utspridda runt bilden: dra dem dit de hör hemma, och bitar som passar klickar ihop. Allt sparas av sig självt, så du kan sluta och komma tillbaka när som helst. Menyn har en hjälpbild, detaljerna om omgången och kantbitarna som hjälp.",
-  "howHome": "Loggan med det lilla huset högst upp i menyn tar dig hem, till bilderna: tryck på loggan här så kommer du dit.",
-  "howMenu": "Menyn flyter ovanpå sidan: dra den dit den inte är i vägen. Den ändras med sidan du är på.",
-  "howDock": "Dra menyn till en kant av fönstret så ligger den kvar där som en list. Dra bort den så flyter den igen.",
+  "howToPlay": "När du har valt bild och svårighetsgrad ligger bitarna runt bilden. Dra dem dit de hör hemma: en bit nära sin plats klickar fast, och bitar som passar sitter ihop. I menyn visar Hela bilden den färdiga bilden och Bara kanten bara kantbitarna. Allt sparas av sig självt, så du kan sluta och fortsätta när som helst.",
+  "howHome": "Loggan med det lilla huset tar dig alltid hem.",
   "howHomeLink": "Gå hem",
   "feedInfo": "Information",
   "feedOffers": "Erbjudanden",
@@ -303,5 +301,6 @@
   "close": "Stäng",
   "infoBack": "Tillbaka",
   "editOrDelete": "Redigera eller ta bort",
+  "showPictures": "Visa bilder",
   "piecesAndEffects": "Bitar och effekter"
 }

@@ -8,7 +8,10 @@
   "timePlayed": "Peliaika",
   "imageAlt": "Nainen värikkään päivänvarjon kanssa linnoituksen terassilla, takanaan vihreitä kukkuloita ja kaupunki",
   "welcomeIntro": "Nauti palapeleistäni, pelaa niitä ja pidä hauskaa, tai käytä omaa kuvaasi ja tee omasi.",
+  "welcomeBack": "Tervetuloa takaisin!",
+  "welcomeBackIntro": "Mukava nähdä taas. Jatka kesken olevaa kierrosta tai valitse uusi kuva.",
   "step1": "Paina kuvaa etusivulla.",
+  "stepPieces": "Valitse palojen määrä.",
   "step2": "Vedä palat paikoilleen.",
   "step3": "Haluatko oman? Tee sellainen kuvasta:",
   "makeOwn": "Tee palapeli"

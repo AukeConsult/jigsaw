@@ -139,10 +139,8 @@
   "infoTerms": "Condiciones",
   "infoInstall": "Instalar",
   "howToPlayTitle": "Cómo jugar",
-  "howToPlay": "Pulsa una imagen para empezar una partida. Las piezas están esparcidas alrededor de la imagen: arrástralas a su sitio, y las piezas que encajan se enganchan. Todo se guarda solo, así que puedes parar y volver cuando quieras. El menú tiene una imagen de ayuda, los detalles de la partida y las piezas de borde para ayudarte.",
-  "howHome": "El logotipo con la casita en la parte superior del menú te lleva a casa, a las imágenes: pulsa aquí el logotipo y vas allí.",
-  "howMenu": "El menú flota sobre la página: arrástralo adonde no moleste. Cambia con la página en la que estás.",
-  "howDock": "Arrastra el menú hasta un borde de la ventana y se queda allí como una barra. Sepáralo para que vuelva a flotar.",
+  "howToPlay": "Cuando hayas elegido imagen y dificultad, las piezas están alrededor de la imagen. Arrástralas a su sitio: una pieza cerca de su lugar encaja, y las piezas que casan quedan unidas. En el menú, Imagen entera muestra la imagen terminada y Solo bordes muestra solo las piezas del borde. Todo se guarda solo, así que puedes parar y seguir cuando quieras.",
+  "howHome": "El logo con la casita siempre te lleva al inicio.",
   "howHomeLink": "Ir a casa",
   "feedInfo": "Información",
   "feedOffers": "Ofertas",
@@ -303,5 +301,6 @@
   "close": "Cerrar",
   "infoBack": "Volver",
   "editOrDelete": "Editar o eliminar",
+  "showPictures": "Mostrar imágenes",
   "piecesAndEffects": "Piezas y efectos"
 }

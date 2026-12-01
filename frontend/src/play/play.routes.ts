@@ -16,6 +16,8 @@ import { PlayFeedList } from './pages/feed/feed-list';
 import { PlayPicture } from './pages/picture/picture';
 import { PlayPictureView } from './pages/picture-view/picture-view';
 import { PlayList } from './pages/list/list';
+import { PlaySplash } from './pages/splash/splash';
+import { welcomeGuard } from './welcome-splash';
 import { PlayMyPictures } from './pages/my-pictures/my-pictures';
 import { PlayMyRounds } from './pages/my-rounds/my-rounds';
 import { PlayRounds } from './pages/rounds/rounds';
@@ -42,7 +44,8 @@ export const PLAY_ROUTES: Routes = [
     title: 'Play',
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'list' }, // /play goes to the list
-      { path: 'list', component: PlayList, title: 'Pictures', data: { menu: listMenu } },
+      { path: 'list', component: PlayList, title: 'Pictures', canActivate: [welcomeGuard], data: { menu: listMenu } }, // the welcome splash first, when it has not been shown for a day
+      { path: 'splash', component: PlaySplash, title: 'Welcome', data: { menu: nullMenu } }, // the welcome splash: nothing but the welcome, no menu
       {
         path: 'account', // the account and its preferences: both show the account menu
         data: { menu: accountMenu },

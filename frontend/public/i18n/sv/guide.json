@@ -2,9 +2,6 @@
   "failed": "Kunde inte läsa hjälpen.",
   "opening": "Öppnar hjälpen…",
   "tabGuide": "Hjälp",
-  "tabAbout": "Om",
-  "tabTerms": "Villkor",
   "version": "Version",
-  "devBuild": "utvecklingsbygge",
-  "tabInstall": "Installera"
+  "devBuild": "utvecklingsbygge"
 }

@@ -2,9 +2,6 @@
   "failed": "Could not load the help.",
   "opening": "Opening the help…",
   "tabGuide": "Help",
-  "tabAbout": "About",
-  "tabTerms": "Terms",
   "version": "Version",
-  "devBuild": "development build",
-  "tabInstall": "Install"
+  "devBuild": "development build"
 }

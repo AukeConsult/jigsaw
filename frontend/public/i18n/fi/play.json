@@ -139,10 +139,8 @@
   "infoTerms": "Ehdot",
   "infoInstall": "Asenna",
   "howToPlayTitle": "Näin pelaat",
-  "howToPlay": "Aloita kierros painamalla kuvaa. Palat on ripoteltu kuvan ympärille: vedä ne paikoilleen, ja yhteensopivat palat napsahtavat yhteen. Kaikki tallentuu itsestään, joten voit lopettaa ja palata milloin tahansa. Valikossa on apukuva, kierroksen tiedot ja reunapalat apunasi.",
-  "howHome": "Valikon yläreunan logo pienine taloineen vie sinut kotiin, kuviin: paina tästä logoa, niin pääset sinne.",
-  "howMenu": "Valikko leijuu sivun päällä: vedä se pois tieltä. Se muuttuu sen mukaan, millä sivulla olet.",
-  "howDock": "Vedä valikko ikkunan mihin tahansa reunaan, niin se jää siihen palkiksi. Vedä se irti, niin se kelluu taas.",
+  "howToPlay": "Kun olet valinnut kuvan ja vaikeustason, palat ovat kuvan ympärillä. Vedä ne paikoilleen: lähellä paikkaansa oleva pala napsahtaa kohdalleen, ja yhteensopivat palat tarttuvat toisiinsa. Valikossa Koko kuva näyttää valmiin kuvan ja Vain reunat näyttää vain reunapalat. Kaikki tallentuu itsestään, joten voit lopettaa ja jatkaa milloin tahansa.",
+  "howHome": "Logo, jossa on pieni talo, vie sinut aina kotiin.",
   "howHomeLink": "Mene kotiin",
   "feedInfo": "Tiedotteet",
   "feedOffers": "Tarjoukset",
@@ -303,5 +301,6 @@
   "close": "Sulje",
   "infoBack": "Takaisin",
   "editOrDelete": "Muokkaa tai poista",
+  "showPictures": "Näytä kuvat",
   "piecesAndEffects": "Palat ja tehosteet"
 }

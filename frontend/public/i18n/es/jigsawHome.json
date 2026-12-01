@@ -8,7 +8,10 @@
   "timePlayed": "Tiempo de juego",
   "imageAlt": "Una mujer con una sombrilla de colores en la terraza de un fuerte, con colinas verdes y una ciudad detrás",
   "welcomeIntro": "Disfruta de mis puzles, juega y diviértete, o usa tu propia imagen para hacer el tuyo.",
+  "welcomeBack": "¡Hola de nuevo!",
+  "welcomeBackIntro": "Me alegra verte otra vez. Continúa una partida empezada o elige una imagen nueva.",
   "step1": "Pulsa una imagen en la página de inicio.",
+  "stepPieces": "Elige el número de piezas.",
   "step2": "Arrastra las piezas a su sitio.",
   "step3": "¿Quieres uno propio? Haz uno a partir de una imagen:",
   "makeOwn": "Hacer un puzle"

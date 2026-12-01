@@ -29,6 +29,7 @@ def menu(page):
 
 def visit(browser):
     page = browser.new_context(viewport={'width': 1100, 'height': 800}, locale='en-US').new_page()
+    page.add_init_script("sessionStorage.setItem('play.welcomeShownAt', String(Date.now()))")  # the welcome splash would open instead of the home page
     for route in ('**/translate**', '**/classify**'):
         page.route(route, lambda r: r.fulfill(status=503, content_type='application/json', body='{"error":"no AI in this walk"}'))
     return page

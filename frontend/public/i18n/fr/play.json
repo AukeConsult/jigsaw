@@ -139,10 +139,8 @@
   "infoTerms": "Conditions",
   "infoInstall": "Installer",
   "howToPlayTitle": "Comment jouer",
-  "howToPlay": "Appuie sur une image pour commencer une partie. Les pièces sont éparpillées autour de l'image : fais-les glisser à leur place, et les pièces qui vont ensemble s'emboîtent. Tout est enregistré tout seul, tu peux donc t'arrêter et revenir quand tu veux. Le menu a une image d'aide, les détails de la partie et les pièces de bord pour t'aider.",
-  "howHome": "Le logo avec la petite maison en haut du menu te ramène à l'accueil, aux images : appuie sur le logo ici et tu y vas.",
-  "howMenu": "Le menu flotte au-dessus de la page : fais-le glisser là où il ne gêne pas. Il change avec la page où tu es.",
-  "howDock": "Fais glisser le menu vers un bord de la fenêtre et il y reste sous forme de barre. Éloigne-le pour qu'il flotte à nouveau.",
+  "howToPlay": "Quand tu as choisi une image et une difficulté, les pièces sont autour de l’image. Fais-les glisser à leur place : une pièce près de sa place s’emboîte, et les pièces qui vont ensemble restent liées. Dans le menu, Image entière montre l’image terminée et Bord seul montre seulement les pièces du bord. Tout est enregistré tout seul, tu peux donc t’arrêter et continuer quand tu veux.",
+  "howHome": "Le logo avec la petite maison te ramène toujours à l’accueil.",
   "howHomeLink": "Aller à l'accueil",
   "feedInfo": "Informations",
   "feedOffers": "Offres",
@@ -303,5 +301,6 @@
   "close": "Fermer",
   "infoBack": "Retour",
   "editOrDelete": "Modifier ou supprimer",
+  "showPictures": "Afficher les images",
   "piecesAndEffects": "Pièces et effets"
 }

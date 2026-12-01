@@ -11,6 +11,10 @@ Taking a photo to make a picture of is switched off for now: nothing in the app 
 - **The native apps ask for no camera** (commented out, each with a TODO): `NSCameraUsageDescription` in `Info.plist`, the camera app query in `AndroidManifest.xml`, and the camera in `PermissionRequested` of `MainWindow.xaml.cs`. They reach people with a new build.
 - **The help** (`jigsaw-guide.md`) no longer says "or take a photo".
 
+## Welcome splash: set its life back to a day
+
+For a test, `WelcomeSplash.TTL_MS` (`welcome-splash.ts`) is 5 minutes. **Set it back to a day, `24 * 60 * 60 * 1000`, before a deploy**, and the same in `functions/test/welcome-splash.test.ts`; then take this chapter away.
+
 ## Future account settings
 
 The settings of how a round looks are not chosen in a round any more: they will be in the account settings (the preferences, `/play/account/preferences`, `frontend/src/play/pages/account-prefs/`), where the person chooses them once, for every round.

@@ -139,10 +139,8 @@
   "infoTerms": "Terms",
   "infoInstall": "Install",
   "howToPlayTitle": "How to play",
-  "howToPlay": "Press a picture to start a round. The pieces are scattered round the picture: drag them to where they belong, and pieces that fit click together. Everything is saved by itself, so you can stop and come back any time. The menu has a help picture, the details of the round and the border pieces to help you.",
-  "howHome": "The logo with the little house at the top of the menu takes you home, to the pictures: press the logo here and you go there.",
-  "howMenu": "The menu floats over the page: drag it to where it is out of the way. It changes with the page you are on.",
-  "howDock": "Drag the menu to any edge of the window and it stays there as a bar. Drag it away to let it float again.",
+  "howToPlay": "When you have chosen a picture and a difficulty, the pieces lie round the picture. Drag them to where they belong: a piece close to its place clicks in, and pieces that fit stick together. In the menu, Whole picture shows the finished picture and Edges only shows just the border pieces. Everything is saved by itself, so you can stop and continue any time.",
+  "howHome": "The logo with the little house always takes you home.",
   "howHomeLink": "Go home",
   "feedInfo": "Information",
   "feedOffers": "Offers",
@@ -303,5 +301,6 @@
   "close": "Close",
   "infoBack": "Back",
   "editOrDelete": "Edit or delete",
+  "showPictures": "Show pictures",
   "piecesAndEffects": "Pieces and effects"
 }

@@ -53,7 +53,7 @@ export interface MenuMay {
 // **A menu is kept small**: it takes room from the page, so it has what is used where it is shown, six entries or so besides the name of the app. What is chosen once (the language, what the home page shows) is a preference. **The
 // last entry of every menu is Help** (on the home page it is Info, to the welcome; **the language, where a menu has it, is at the very bottom**, and the home page has the person icon after it) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
 
-/** The first entry of every menu: the name of the app, "Karin's jigsaw" with the logo, and it goes home (`/`, the list). So the name is on every page, inside the helper. */
+/** The first entry of every menu: the name of the app, "Karin's jigsaw" with the logo, and it goes home (`/`). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
 
 /** The entry "Logon", to the account page: for a visitor whose account has no name yet. (Somebody with no account at all has Add picture in its place.) */
@@ -168,7 +168,7 @@ export const jigsawMenu: PlayMenu = (user) => [
 /** The menu of the page of a picture (where it is changed, and its rounds are): the way home and the way back to the list of the user's pictures. */
 export const pictureMenu: PlayMenu = () => [BRAND, { icon: 'bi-images', route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' }, HELP];
 
-/** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a link leads to, which have their own buttons (the challenge page and the welcome page of a picture). */
+/** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a visit begins on, which have their own buttons (the challenge page, the welcome page of a picture and the welcome splash). */
 export const nullMenu: PlayMenu = () => null;
 
 /** The menu of the page where a round of a picture is started: only the way home (the brand) and Help; the page is the choice of the pieces and the difficulty. */

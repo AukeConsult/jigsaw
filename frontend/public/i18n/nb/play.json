@@ -139,10 +139,8 @@
   "infoTerms": "Vilkår",
   "infoInstall": "Installer",
   "howToPlayTitle": "Slik spiller du",
-  "howToPlay": "Trykk på et bilde for å starte en runde. Brikkene er spredt rundt bildet: dra dem dit de hører hjemme, og brikker som passer, klikker sammen. Alt lagres av seg selv, så du kan stoppe og komme tilbake når som helst. Menyen har et hjelpebilde, detaljene om runden og kantbrikkene som hjelp.",
-  "howHome": "Logoen med det lille huset øverst i menyen tar deg hjem, til bildene: trykk på logoen her, så kommer du dit.",
-  "howMenu": "Menyen flyter over siden: dra den dit den ikke er i veien. Den endrer seg med siden du er på.",
-  "howDock": "Dra menyen til en kant av vinduet, så blir den liggende der som en linje. Dra den bort for å la den flyte igjen.",
+  "howToPlay": "Når du har valgt bilde og vanskelighetsgrad, ligger brikkene rundt bildet. Dra dem dit de hører hjemme: en brikke nær plassen sin klikker på plass, og brikker som passer, henger sammen. I menyen viser Hele bildet det ferdige bildet, og Bare kant viser bare kantbrikkene. Alt lagres av seg selv, så du kan stoppe og fortsette når som helst.",
+  "howHome": "Logoen med det lille huset tar deg alltid hjem.",
   "howHomeLink": "Gå hjem",
   "feedInfo": "Informasjon",
   "feedOffers": "Tilbud",
@@ -303,5 +301,6 @@
   "close": "Lukk",
   "infoBack": "Tilbake",
   "editOrDelete": "Rediger eller slett",
+  "showPictures": "Vis bilder",
   "piecesAndEffects": "Brikker og effekter"
 }

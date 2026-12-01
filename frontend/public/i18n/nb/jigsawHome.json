@@ -8,7 +8,10 @@
   "timePlayed": "Spilletid",
   "imageAlt": "En kvinne med en fargerik parasoll på en festningsterrasse, med grønne åser og en by bak seg",
   "welcomeIntro": "Nyt puslespillene mine, spill dem og ha det gøy, eller bruk ditt eget bilde og lag ditt eget.",
+  "welcomeBack": "Velkommen tilbake!",
+  "welcomeBackIntro": "Så hyggelig å se deg igjen. Fortsett en runde du holder på med, eller velg et nytt bilde.",
   "step1": "Trykk på et bilde på forsiden.",
+  "stepPieces": "Velg antall brikker.",
   "step2": "Dra brikkene dit de hører hjemme.",
   "step3": "Vil du ha ditt eget? Lag et av et bilde:",
   "makeOwn": "Lag et puslespill"

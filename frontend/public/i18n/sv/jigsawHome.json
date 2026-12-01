@@ -8,7 +8,10 @@
   "timePlayed": "Speltid",
   "imageAlt": "En kvinna med ett färgglatt parasoll på en fästningsterrass, med gröna kullar och en stad bakom sig",
   "welcomeIntro": "Njut av mina pussel, spela dem och ha kul, eller använd din egen bild och gör ditt eget.",
+  "welcomeBack": "Välkommen tillbaka!",
+  "welcomeBackIntro": "Kul att se dig igen. Fortsätt en omgång du håller på med, eller välj en ny bild.",
   "step1": "Tryck på en bild på startsidan.",
+  "stepPieces": "Välj antal bitar.",
   "step2": "Dra bitarna dit de hör hemma.",
   "step3": "Vill du ha ett eget? Gör ett av en bild:",
   "makeOwn": "Gör ett pussel"

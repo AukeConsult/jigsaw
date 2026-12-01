@@ -8,7 +8,10 @@
   "timePlayed": "Temps de jeu",
   "imageAlt": "Une femme avec une ombrelle colorée sur la terrasse d'un fort, des collines vertes et une ville derrière elle",
   "welcomeIntro": "Profitez de mes puzzles, jouez-y et amusez-vous, ou utilisez votre propre image pour faire le vôtre.",
+  "welcomeBack": "Bon retour !",
+  "welcomeBackIntro": "Ravie de te revoir. Continue une partie en cours ou choisis une nouvelle image.",
   "step1": "Appuyez sur une image sur la page d’accueil.",
+  "stepPieces": "Choisis le nombre de pièces.",
   "step2": "Glisse les pièces à leur place.",
   "step3": "Envie du tien ? Fais-en un à partir d'une image :",
   "makeOwn": "Faire un puzzle"

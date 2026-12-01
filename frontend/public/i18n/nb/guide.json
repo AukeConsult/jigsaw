@@ -2,9 +2,6 @@
   "failed": "Kunne ikke laste hjelpen.",
   "opening": "Åpner hjelpen…",
   "tabGuide": "Hjelp",
-  "tabAbout": "Om",
-  "tabTerms": "Vilkår",
   "version": "Versjon",
-  "devBuild": "utviklingsbygg",
-  "tabInstall": "Installer"
+  "devBuild": "utviklingsbygg"
 }

@@ -139,10 +139,8 @@
   "infoTerms": "Bedingungen",
   "infoInstall": "Installieren",
   "howToPlayTitle": "So spielst du",
-  "howToPlay": "Drücke auf ein Bild, um eine Runde zu starten. Die Teile liegen rund um das Bild verstreut: Zieh sie an ihren Platz, und Teile, die zusammenpassen, rasten ein. Alles wird von selbst gespeichert, du kannst also jederzeit aufhören und wiederkommen. Das Menü hat ein Hilfsbild, die Details der Runde und die Randteile als Hilfe.",
-  "howHome": "Das Logo mit dem kleinen Haus oben im Menü bringt dich nach Hause, zu den Bildern: Drücke hier auf das Logo, dann bist du dort.",
-  "howMenu": "Das Menü schwebt über der Seite: Zieh es dorthin, wo es nicht im Weg ist. Es ändert sich mit der Seite, auf der du bist.",
-  "howDock": "Zieh das Menü an einen Rand des Fensters, dann bleibt es dort als Leiste. Zieh es weg, und es schwebt wieder.",
+  "howToPlay": "Wenn du Bild und Schwierigkeit gewählt hast, liegen die Teile rund um das Bild. Zieh sie an ihren Platz: Ein Teil nah an seinem Platz rastet ein, und Teile, die zusammenpassen, haften aneinander. Im Menü zeigt Ganzes Bild das fertige Bild und Nur Rand nur die Randteile. Alles wird von selbst gespeichert, du kannst also jederzeit aufhören und weitermachen.",
+  "howHome": "Das Logo mit dem kleinen Haus bringt dich immer nach Hause.",
   "howHomeLink": "Nach Hause",
   "feedInfo": "Information",
   "feedOffers": "Angebote",
@@ -303,5 +301,6 @@
   "close": "Schließen",
   "infoBack": "Zurück",
   "editOrDelete": "Bearbeiten oder löschen",
+  "showPictures": "Bilder anzeigen",
   "piecesAndEffects": "Teile und Effekte"
 }

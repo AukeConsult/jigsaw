@@ -2,9 +2,6 @@
   "failed": "Impossible de charger l’aide.",
   "opening": "Ouverture de l’aide…",
   "tabGuide": "Aide",
-  "tabAbout": "À propos",
-  "tabTerms": "Conditions",
   "version": "Version",
-  "devBuild": "version de développement",
-  "tabInstall": "Installer"
+  "devBuild": "version de développement"
 }
