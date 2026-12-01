@@ -3,6 +3,7 @@
   "haveAccountHelp": "Si ya tienes una, por ejemplo de otro dispositivo, úsala para que tus imágenes y partidas estén juntas.",
   "haveAccountNo": "Continúo sin cuenta",
   "haveAccountYes": "Sí, tengo una",
+  "guestOpen": "Sin cuenta, lo que juegas y subes se añade a una cuenta de invitado abierta en este dispositivo. No tiene contraseña y nada de ella se puede compartir. Crea una cuenta para compartir. Una cuenta solo es privada cuando la verificas con un inicio de sesión.",
   "signInFirst": "Tu cuenta está bloqueada: inicia sesión antes de guardar la imagen en ella.",
   "signIn": "Iniciar sesión",
   "terms": "Condiciones de uso",

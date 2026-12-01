@@ -7,6 +7,7 @@ import { tr } from '../../core/i18n';
 import { PlaySpec } from '../../models/shared/play';
 import { ChallengeButton } from '../challenge-button/challenge-button';
 import { clockOf } from '../duration';
+import { JigsawUserService } from '../jigsaw-user.service';
 import { PlaysService } from '../plays.service';
 import { CardInfo, ViewShape } from '../view-switch/view-switch';
 
@@ -33,6 +34,8 @@ import { CardInfo, ViewShape } from '../view-switch/view-switch';
 })
 export class RoundItem {
   private readonly plays = inject(PlaysService);
+  /** an account without a name shares nothing: its rounds are its own, and there is no choice of who sees them */
+  protected readonly nameless = inject(JigsawUserService).anonymous;
 
   readonly game = input.required<PlaySpec>();
   readonly jigsawId = input.required<string>();

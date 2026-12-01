@@ -8,4 +8,4 @@ Puslespillene andre holder på med og har løst, den sist brukte først.
 - Vis dem som liste eller som kort.
 - Dine egne runder står alltid i listen din. Velg **Vis offentlig** eller **Vis privat** på hver.
 - Andres runder står her bare når de er satt til **Vis offentlig** og bildet er et alle ser.
-- På en runde av dine egne sender **Utfordre** en invitasjon. Den som får lenken, ser runden, med mindre den er privat. Er bildet ditt eget og privat, kan de også se og pusle bildet. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker.
+- På en runde av dine egne sender **Utfordre** en invitasjon. Den som får lenken, ser runden, med mindre den er privat. Er bildet ditt eget og privat, kan de også se og pusle bildet. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting.

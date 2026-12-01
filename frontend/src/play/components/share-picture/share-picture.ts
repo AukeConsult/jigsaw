@@ -9,7 +9,7 @@ import { SharePage } from '../../../app/models/shared/share-page';
 
 /**
  * **Sending a picture to somebody** (`app-share-button` with the address of the picture): anybody sends a public one, as it is. A private one is sent by its owner only, with the key in the link: whoever gets it can see
- * and play it, and the owner can make a new link, which stops the ones sent before (`renewable`: the page has that button). A hidden picture and a picture of a package are not sent (nothing is shown).
+ * and play it, and the owner can make a new link, which stops the ones sent before (`renewable`: the page has that button). A hidden picture and a picture of a package are not sent (nothing is shown), and **an account without a name shares nothing**.
  * **What is sent is the link of the preview** (`/s/<picture>`, `SharePage`): where it is posted, the picture, its name and a few words are shown, in the sender's language, and a press leads to the welcome page of the picture (`/play/pictureview/<picture>`).
  */
 @Component({
@@ -57,8 +57,8 @@ export class SharePicture {
   /** what is sent (null: this person has nothing to send of this picture) */
   protected readonly link = computed(() => {
     const jigsaw = this.jigsaw();
-    if (jigsaw.packageId || jigsaw.visibility === 'hidden') return null;
-    const to = (key?: string) => SharePage.link(window.location.origin, jigsaw.id, this.language(), key);
+    if (jigsaw.packageId || jigsaw.visibility === 'hidden' || this.users.anonymous()) return null;
+    const to = (key?: string) => SharePage.link(window.location.origin, jigsaw.id, key);
     if (!this.isPrivate()) return to();
     const key = this.key();
     return key ? to(key) : null;
@@ -70,7 +70,7 @@ export class SharePicture {
       const me = this.users.acting()?.id;
       untracked(() => {
         this.key.set(null);
-        if (jigsaw.visibility === 'owner' && !jigsaw.packageId && me && jigsaw.ownerUid === me) void this.keys.key(jigsaw.id).then((key) => this.key.set(key), () => undefined);
+        if (jigsaw.visibility === 'owner' && !jigsaw.packageId && me && jigsaw.ownerUid === me && !this.users.anonymous()) void this.keys.key(jigsaw.id).then((key) => this.key.set(key), () => undefined);
       });
     });
   }

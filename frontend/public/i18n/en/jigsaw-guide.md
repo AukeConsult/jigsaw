@@ -41,5 +41,5 @@ Choose what you want to read about. The **Help** button on a page opens the help
 
 - To set pictures to **View public**, so that everybody can play them, you must be approved as **Publisher**: send an e-mail to [karinauke2@gmail.com](mailto:karinauke2@gmail.com) and ask.
 - You can also share a private picture with friends: press **Share** under it. Anybody who gets the link can play it. Where you post the link, the picture is shown.
-- You can play and add pictures without giving a name. They are kept for this browser, and removed after 30 days without use. Give your name to keep them.
+- You can play and add pictures without giving a name. They are kept for this browser, and removed after 30 days without use. Give your name to keep them. An account without a name shares nothing. An account with a name is private only after you verify it with a sign-in.
 - On the home page, press a picture to play it. To change a picture of your own, press **Edit or delete** on the page that opens, or find it under **My pictures**.

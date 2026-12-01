@@ -67,9 +67,9 @@
   },
   "userLogins": {
     "title": "Proteger la cuenta con usuario y contraseña",
-    "openNoLogin": "Esta cuenta está abierta a todos.",
+    "openNoLogin": "Esta cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Verifícala con un inicio de sesión para hacerla privada.",
     "signIn": "Bloquear esta cuenta con usuario y contraseña",
-    "openSignedIn": "Esta cuenta está abierta a todos. Bloquéala con tu usuario y contraseña, y solo tú podrás usarla.",
+    "openSignedIn": "Esta cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Bloquéala con tu inicio de sesión para hacerla privada.",
     "protect": "Bloquear esta cuenta con mi usuario y contraseña",
     "onlyThese": "Esta cuenta está bloqueada. Solo estos inicios de sesión pueden usarla, uno cada vez.",
     "loading": "Buscando los inicios de sesión…",

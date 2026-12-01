@@ -291,7 +291,7 @@ export class JigsawSearch {
     const owners = new Map<string, { id: string; name: string; count: number }>();
     for (const j of without('owners')) {
       const id = j.ownerUid ?? NO_OWNER; // a jigsaw with no owner is counted too, so that the owners add up to all the jigsaws
-      const seen = owners.get(id) ?? { id, name: j.ownerUid ? j.author?.trim() || j.ownerUid : '', count: 0 };
+      const seen = owners.get(id) ?? { id, name: j.ownerUid ? j.author?.trim() || '' : '', count: 0 }; // never the id for a name: ids are not shown
       seen.count++;
       owners.set(id, seen);
     }

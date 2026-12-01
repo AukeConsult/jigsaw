@@ -11,4 +11,4 @@ Put the picture together. Everything is saved by itself.
 - An admin also sets the **Class** (A, B or C) of what is public here, and changes its **Name and categories**.
 - Opened from **Rounds**, the menu has **Back to rounds**.
 - Another player's round can only be looked at: their name is stamped on the picture. The menu then has no tools for playing.
-- On a round of your own, **Challenge** sends an invitation. Whoever gets the link sees the round, unless it is private. With a private picture of your own they can also see and play the picture. Nothing hidden can be shared: no hidden picture and no hidden package.
+- On a round of your own, **Challenge** sends an invitation. Whoever gets the link sees the round, unless it is private. With a private picture of your own they can also see and play the picture. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing.

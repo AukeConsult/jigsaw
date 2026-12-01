@@ -11,4 +11,4 @@ Lägg ihop bilden. Allt sparas av sig självt.
 - En admin anger också **Klass** (A, B eller C) för det som är offentligt här och ändrar **Namn och kategorier**.
 - Öppnat från **Omgångar** har menyn **Tillbaka till omgångar**.
 - En annan spelares runda kan bara tittas på: namnet är stämplat på bilden. Menyn har då inga verktyg för att spela.
-- På en egen omgång skickar **Utmana** en inbjudan. Den som får länken ser rundan, om den inte är privat. Är bilden din egen och privat kan de också se och lägga bilden. Inget dolt kan delas: inga dolda bilder och inga dolda paket.
+- På en egen omgång skickar **Utmana** en inbjudan. Den som får länken ser rundan, om den inte är privat. Är bilden din egen och privat kan de också se och lägga bilden. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting.

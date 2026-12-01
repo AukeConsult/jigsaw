@@ -1,4 +1,5 @@
 {
+  "openAccount": "Una cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Solo es privada cuando la verificas con un inicio de sesión.",
   "nameAccount": {"title":"Crea tu cuenta","button":"Crear mi cuenta"},
   "keep": {"notice":"Se guardan solo para este navegador y se borran tras 30 días sin uso. Crea una cuenta para conservarlas.","logon":"Iniciar sesión en una cuenta que ya tienes no las traslada allí.","button":"Crear cuenta"},
   "packagesHelp": {
@@ -53,7 +54,7 @@
     "easy": "Fácil"
   },
   "account": {
-    "activeBadge": "Activa",
+    "activeBadge": "Activa", "openBadge": "Abierta a todos",
     "chooseAnother": "Elegir otra cuenta",
     "logout": "Cerrar sesión",
     "deleteMine": "Eliminar mi cuenta",
@@ -63,7 +64,7 @@
     "startTitle": "¿Cómo te llamas?",
     "lookingUsers": "Buscando las cuentas…",
     "notVerified": "{{ name }} está bloqueada para otros inicios de sesión. Has iniciado sesión con otro, así que no puedes jugar con ella. Inicia sesión con el correcto, o usa un código de enlace.",
-    "startHelp": "Escribe tu nombre y pulsa el botón: creas una cuenta nueva abierta a todos. Puedes bloquearla más tarde con un inicio de sesión.",
+    "startHelp": "Escribe tu nombre y pulsa el botón: creas una cuenta nueva. Está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Solo es privada cuando la verificas con un inicio de sesión.",
     "yourName": "Tu nombre",
     "sameName": "Ya hay alguien que se llama {{ name }}. ¿Eres tú?",
     "thatIsMe": "Sí, soy yo",
@@ -136,7 +137,7 @@
   "helpAll": "Todos los temas de ayuda",
   "infoHelp": "Ayuda",
   "infoAbout": "Acerca de",
-  "infoTerms": "Condiciones",
+  "infoTerms": "Condiciones", "infoPrivacy": "Privacidad",
   "infoInstall": "Instalar",
   "howToPlayTitle": "Cómo jugar",
   "howToPlay": "Cuando hayas elegido imagen y dificultad, las piezas están alrededor de la imagen. Arrástralas a su sitio: una pieza cerca de su lugar encaja, y las piezas que casan quedan unidas. En el menú, Imagen entera muestra la imagen terminada y Solo bordes muestra solo las piezas del borde. Todo se guarda solo, así que puedes parar y seguir cuando quieras.",

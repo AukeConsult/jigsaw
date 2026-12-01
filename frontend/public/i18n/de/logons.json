@@ -67,9 +67,9 @@
   },
   "userLogins": {
     "title": "Konto mit Benutzername und Passwort sichern",
-    "openNoLogin": "Dieses Konto ist für alle offen.",
+    "openNoLogin": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Bestätige es mit einer Anmeldung, um es privat zu machen.",
     "signIn": "Dieses Konto mit Benutzername und Passwort sperren",
-    "openSignedIn": "Dieses Konto ist für alle offen. Sperre es mit deinem Benutzernamen und Passwort, dann kannst nur du es nutzen.",
+    "openSignedIn": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Sperre es mit deiner Anmeldung, um es privat zu machen.",
     "protect": "Dieses Konto mit meinem Benutzernamen und Passwort sperren",
     "onlyThese": "Dieses Konto ist gesperrt. Nur diese Anmeldungen können es benutzen, eine nach der anderen.",
     "loading": "Die Anmeldungen werden gesucht…",

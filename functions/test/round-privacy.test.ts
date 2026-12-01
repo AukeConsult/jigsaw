@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawCut, JigsawPiece, JigsawPieces, Plays, DEFAULT_PREFERENCES } from "../src/models";
 import type { JigsawSpec, PlaySpec } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, standIn } from "./memory-plays";
 
 // A round is public (in the list of rounds on the front page, and among the rounds of its jigsaw for everybody) or private (only its player sees it). It is chosen when the round is started
 // and can be changed by its player later. A private round is never on the front page, whoever asks.
@@ -80,9 +80,10 @@ describe("a private round", () => {
     const { started, picture, base, get } = await setup();
     const mine = await started(picture.id, "anna", choiceOf(small, { private: true }));
     await started(picture.id, "bo", choiceOf(other));
-    expect(((await get(base(picture.id), "anna")).body as PlaySpec[]).map((p) => p.userId).sort()).toEqual(["anna", "bo"]);
+    const bo = await standIn("bo"); // what others are told in place of the id
+    expect(((await get(base(picture.id), "anna")).body as PlaySpec[]).map((p) => p.userId).sort()).toEqual(["anna", bo]);
     expect(((await get(base(picture.id), "bo")).body as PlaySpec[]).map((p) => p.userId)).toEqual(["bo"]);
-    expect(((await get(base(picture.id))).body as PlaySpec[]).map((p) => p.userId)).toEqual(["bo"]);
+    expect(((await get(base(picture.id))).body as PlaySpec[]).map((p) => p.userId)).toEqual([bo]);
     expect((await get(`${base(picture.id)}/${mine.id}`, "bo")).status).toBe(404); // not opened by its address either
     expect((await get(`${base(picture.id)}/${mine.id}`, "anna")).status).toBe(200);
   });

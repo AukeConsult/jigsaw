@@ -2,7 +2,7 @@ import { JigsawLanguages } from './language';
 import { JigsawTexts, Worded } from './jigsaw-texts';
 
 // **The link that is posted on social media.** A social site reads the page behind a link to show a preview of it, and runs no script: the app's own page tells it nothing about the picture. So the link
-// points to a small page of the API (`/s/<picture>?l=<language>`) that carries the preview (the picture, its name and a few words) and sends a person on to the welcome page of the picture. The words of that page
+// points to a small page of the API (`/s/<picture>`) that carries the preview (the picture, its name and a few words) and sends a person on to the welcome page of the picture. The words of that page
 // are here, since the API makes it and the Share button of the app sends the same invitation with it.
 
 /** Where the page of a posted link is: `/s/<picture>` (Hosting sends it to the API). */
@@ -44,14 +44,14 @@ export class SharePage {
     return WORDS[language] ?? WORDS['en'];
   }
 
-  /** The language of the page: the one the link says, else the one the picture's words are written in. */
-  static language(asked: unknown, picture?: { language?: string } | null): string {
-    return JigsawLanguages.is(asked) ? asked : JigsawLanguages.of(picture);
+  /** The language of the page: the one the picture's words are written in (a link says nothing about who sends it). */
+  static language(picture?: { language?: string } | null): string {
+    return JigsawLanguages.of(picture);
   }
 
-  /** The link that is sent: the page of the preview, in the sender's language; a private picture's carries the key of the link, which the preview is read with. */
-  static link(origin: string, jigsawId: string, language: string, key?: string): string {
-    return `${origin}${SHARE_PATH}/${encodeURIComponent(jigsawId)}?l=${encodeURIComponent(language)}${key ? `&k=${encodeURIComponent(key)}` : ''}`;
+  /** The link that is sent: the page of the preview. **A link holds what is shared and nothing else**; a private picture's carries the key of the link, which opens that picture and the preview is read with. */
+  static link(origin: string, jigsawId: string, key?: string): string {
+    return `${origin}${SHARE_PATH}/${encodeURIComponent(jigsawId)}${key ? `?k=${encodeURIComponent(key)}` : ''}`;
   }
 
   /** Where a person who presses the link goes: the welcome page of the picture, which leads on to the page before the puzzle. The key goes after `#`, where the app takes it from. */
@@ -60,8 +60,8 @@ export class SharePage {
   }
 
   /** The link of an invitation to a challenge: the page of its preview, which shows the picture and sends a person on to the round (`challengePath`). On a private picture of the sender's own it carries the key of the link, as `link` does. */
-  static challengeLink(origin: string, jigsawId: string, playId: string, language: string, key?: string): string {
-    return `${origin}${SHARE_PATH}/${encodeURIComponent(jigsawId)}/challenge/${encodeURIComponent(playId)}?l=${encodeURIComponent(language)}${key ? `&k=${encodeURIComponent(key)}` : ''}`;
+  static challengeLink(origin: string, jigsawId: string, playId: string, key?: string): string {
+    return `${origin}${SHARE_PATH}/${encodeURIComponent(jigsawId)}/challenge/${encodeURIComponent(playId)}${key ? `?k=${encodeURIComponent(key)}` : ''}`;
   }
 
   /** Where a person who presses it goes: the page that shows the round. The key goes after `#`, as in `viewPath`. */

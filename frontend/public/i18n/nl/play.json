@@ -1,4 +1,5 @@
 {
+  "openAccount": "Een account is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Het is pas privé nadat je het met een login hebt bevestigd.",
   "nameAccount": {"title":"Maak je account","button":"Mijn account maken"},
   "keep": {"notice":"Deze worden alleen voor deze browser bewaard en na 30 dagen zonder gebruik verwijderd. Maak een account om ze te houden.","logon":"Inloggen op een account dat je al hebt verplaatst ze niet daarheen.","button":"Account maken"},
   "packagesHelp": {
@@ -53,7 +54,7 @@
     "easy": "Makkelijk"
   },
   "account": {
-    "activeBadge": "Actief",
+    "activeBadge": "Actief", "openBadge": "Open voor iedereen",
     "chooseAnother": "Ander account kiezen",
     "logout": "Uitloggen",
     "deleteMine": "Mijn account verwijderen",
@@ -63,7 +64,7 @@
     "startTitle": "Hoe heet je?",
     "lookingUsers": "Accounts zoeken…",
     "notVerified": "{{ name }} is vergrendeld voor andere logins. Je bent ingelogd met een andere login, dus je kunt er niet mee spelen. Log in met de juiste, of gebruik een koppelcode.",
-    "startHelp": "Typ je naam en druk op de knop: je maakt een nieuw account dat voor iedereen open is. Je kunt het later vergrendelen met een login.",
+    "startHelp": "Typ je naam en druk op de knop: je maakt een nieuw account. Het is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Het is pas privé nadat je het met een login hebt bevestigd.",
     "yourName": "Je naam",
     "sameName": "Er is al iemand die {{ name }} heet. Ben jij dat?",
     "thatIsMe": "Ja, dat ben ik",
@@ -136,7 +137,7 @@
   "helpAll": "Alle hulponderwerpen",
   "infoHelp": "Help",
   "infoAbout": "Over",
-  "infoTerms": "Voorwaarden",
+  "infoTerms": "Voorwaarden", "infoPrivacy": "Privacy",
   "infoInstall": "Installeren",
   "howToPlayTitle": "Zo speel je",
   "howToPlay": "Als je een afbeelding en een moeilijkheid hebt gekozen, liggen de stukjes rond de afbeelding. Sleep ze naar hun plek: een stukje dicht bij zijn plek klikt vast, en stukjes die passen blijven aan elkaar zitten. In het menu toont Hele afbeelding het voltooide plaatje en Alleen rand alleen de randstukjes. Alles wordt vanzelf opgeslagen, dus je kunt altijd stoppen en later doorgaan.",

@@ -70,6 +70,7 @@ export const PLAY_ROUTES: Routes = [
           { matcher: (url) => (url[0]?.path === 'help' ? { consumed: url } : null), redirectTo: '/play/info/help' }, // a name that is none of them: the whole guide
           { path: 'about', component: PlayInfo, title: 'About', data: { doc: 'about' } },
           { path: 'terms', component: PlayInfo, title: 'Terms of use', data: { doc: 'terms' } },
+          { path: 'privacy', component: PlayInfo, title: 'Privacy', data: { doc: 'privacy' } },
           { path: 'install', component: PlayInfo, title: 'Install', data: { doc: 'install' } },
         ],
       },

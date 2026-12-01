@@ -5,7 +5,7 @@ import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import { configuredTranslator, openAiTranslator, readTranslations, Translator } from "../src/jigsaw/translator";
 import { FeedItemData, FeedItemInput, JIGSAW_LANGUAGES, UserLevel } from "../src/models";
 import type { AiUsage, TokenUsageSpec } from "../src/models";
-import { memoryUsers } from "./memory-plays";
+import { memoryUsers, TEST_KEY_SECRET } from "./memory-plays";
 import { AiFailed, AiUnavailable } from "../src/common/openai-chat";
 
 // Publishers and admins write the information and the offers of the home page: their own (an admin any), with the words in the master language that the author writes and in the others that the AI makes
@@ -70,6 +70,7 @@ function setup(mode: "ok" | "unavailable" | "failed" = "ok") {
   const translator = fakeTranslator(mode);
   const kept: { userId: string; usage: Omit<TokenUsageSpec, "id"> }[] = [];
   const app = createJigsawApp({
+    viewKeySecret: TEST_KEY_SECRET,
     users: memoryUsers("boss", "pub", "pub2", "plain"),
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
     feedInfo,

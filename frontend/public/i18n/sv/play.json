@@ -1,4 +1,5 @@
 {
+  "openAccount": "Ett konto är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Det är privat först när du har verifierat det med en inloggning.",
   "nameAccount": {"title":"Skapa ditt konto","button":"Skapa mitt konto"},
   "keep": {"notice":"Dessa sparas bara för den här webbläsaren och raderas efter 30 dagar utan användning. Skapa ett konto för att behålla dem.","logon":"Loggar du in på ett konto du redan har flyttas de inte dit.","button":"Skapa konto"},
   "packagesHelp": {
@@ -53,7 +54,7 @@
     "easy": "Lätt"
   },
   "account": {
-    "activeBadge": "Aktiv",
+    "activeBadge": "Aktiv", "openBadge": "Öppet för alla",
     "chooseAnother": "Välj ett annat konto",
     "logout": "Logga ut",
     "deleteMine": "Ta bort mitt konto",
@@ -63,7 +64,7 @@
     "startTitle": "Vad heter du?",
     "lookingUsers": "Letar efter kontona…",
     "notVerified": "{{ name }} är låst till andra inloggningar. Du är inloggad med en annan inloggning, så du kan inte spela med det. Logga in med rätt inloggning, eller använd en länkkod.",
-    "startHelp": "Skriv ditt namn och tryck på knappen: du skapar ett nytt konto som är öppet för alla. Du kan låsa det senare med en inloggning.",
+    "startHelp": "Skriv ditt namn och tryck på knappen: du skapar ett nytt konto. Det är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Det är privat först när du har verifierat det med en inloggning.",
     "yourName": "Ditt namn",
     "sameName": "Det finns redan någon som heter {{ name }}. Är det du?",
     "thatIsMe": "Ja, det är jag",
@@ -136,7 +137,7 @@
   "helpAll": "Alla hjälpämnen",
   "infoHelp": "Hjälp",
   "infoAbout": "Om",
-  "infoTerms": "Villkor",
+  "infoTerms": "Villkor", "infoPrivacy": "Integritet",
   "infoInstall": "Installera",
   "howToPlayTitle": "Så här spelar du",
   "howToPlay": "När du har valt bild och svårighetsgrad ligger bitarna runt bilden. Dra dem dit de hör hemma: en bit nära sin plats klickar fast, och bitar som passar sitter ihop. I menyn visar Hela bilden den färdiga bilden och Bara kanten bara kantbitarna. Allt sparas av sig självt, så du kan sluta och fortsätta när som helst.",

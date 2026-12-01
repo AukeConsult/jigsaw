@@ -69,6 +69,8 @@ with sync_playwright() as p:
         check('V2', 'Save asks "Do you already have an account?" before an account is made', asked.count() == 1 and not page.evaluate(HAS_ACCOUNT))
         check('V2', 'the two choices look the same, going on without first', page.locator('play-have-account button.btn-primary').count() == 2 and 'Continue without an account' in page.locator('play-have-account button').first.inner_text())
 
+        check('V2', 'the question says that it all goes to an open guest account', 'open guest account' in asked.inner_text())
+
         page.get_by_role('button', name='Continue without an account').click()
         page.wait_for_timeout(7000)
         uid = page.evaluate("localStorage.getItem('jigsaw.userId')")
@@ -102,6 +104,7 @@ with sync_playwright() as p:
         page.locator('#name-account-name').fill(name)
         alias = page.locator('#name-account-alias').input_value()
         check('V6', 'the form is right in the notice, and the alias follows the name', page.url.endswith('/play/mine/rounds') and alias == name.lower().replace(' ', '-'))
+        check('V6', 'the form says the account is open until it is verified with a sign-in', 'private only after you verify it' in page.locator('play-name-account').inner_text())
         page.get_by_role('button', name='Make my account').click()
         page.wait_for_timeout(3500)
         me = page.evaluate("async (id) => await (await fetch('/jigsaw/api/jigsaw-users/' + id)).json()", uid)

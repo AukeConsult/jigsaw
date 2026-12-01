@@ -3,6 +3,7 @@ import type { UserStore } from "../src/jigsaw/jigsaw-users";
 import { etagOf } from "../src/jigsaw/jigsaw-image";
 import type { ImageStore, Picture, ThumbStore } from "../src/jigsaw/jigsaw-image";
 import type { PlayRecord, PlayStore } from "../src/jigsaw/plays";
+import { PublicIds } from "../src/jigsaw/public-ids";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import type { FavoriteStore } from "../src/jigsaw/jigsaw-favorites";
@@ -151,6 +152,9 @@ export function memoryImages(): ImageStore & { files: Map<string, Picture> } {
 
 /** the secret of the keys of the pictures, in a test: the app asks Firestore for it when it is not given one */
 export const TEST_KEY_SECRET = async (): Promise<string> => "test-secret-test-secret-test-secret-1";
+
+/** what somebody else is told in place of an account's id, by an app that has the test secret */
+export const standIn = (id: string): Promise<string> => new PublicIds(TEST_KEY_SECRET).standIn(id);
 
 /** the jigsaws in memory: what the collection `jigsaw` is in the app (ids are long enough for the routes of pictures and pieces) */
 export function memoryJigsaws(): JigsawStore {

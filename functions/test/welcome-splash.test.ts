@@ -10,7 +10,7 @@ describe("the welcome splash", () => {
 
   it("is due when it has not been shown in the session, and again after a day", () => {
     const now = 1_800_000_000_000;
-    expect(WelcomeSplash.TTL_MS).toBe(5 * 60 * 1000); // for a test, for now: a day again afterwards (TODO.md)
+    expect(WelcomeSplash.TTL_MS).toBe(24 * 60 * 60 * 1000);
     expect(WelcomeSplash.isDue(null, now)).toBe(true);
     expect(WelcomeSplash.isDue(now, now)).toBe(false);
     expect(WelcomeSplash.isDue(now - WelcomeSplash.TTL_MS + 1, now)).toBe(false);

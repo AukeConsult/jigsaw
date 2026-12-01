@@ -1,4 +1,5 @@
 {
+  "openAccount": "Tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Se on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.",
   "nameAccount": {"title":"Tee tilisi","button":"Tee tilini"},
   "keep": {"notice":"Nämä säilytetään vain tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Tee tili säilyttääksesi ne.","logon":"Jos kirjaudut jo olemassa olevalle tilille, niitä ei siirretä sinne.","button":"Tee tili"},
   "packagesHelp": {
@@ -53,7 +54,7 @@
     "easy": "Helppo"
   },
   "account": {
-    "activeBadge": "Aktiivinen",
+    "activeBadge": "Aktiivinen", "openBadge": "Avoin kaikille",
     "chooseAnother": "Valitse toinen tili",
     "logout": "Kirjaudu ulos",
     "deleteMine": "Poista tilini",
@@ -63,7 +64,7 @@
     "startTitle": "Mikä sinun nimesi on?",
     "lookingUsers": "Etsitään tilejä…",
     "notVerified": "{{ name }} on lukittu muihin kirjautumisiin. Olet kirjautunut toisella kirjautumisella, joten et voi pelata sillä. Kirjaudu oikealla kirjautumisella tai käytä linkkikoodia.",
-    "startHelp": "Kirjoita nimesi ja paina painiketta: luot uuden tilin, joka on kaikille avoin. Voit lukita sen myöhemmin kirjautumisella.",
+    "startHelp": "Kirjoita nimesi ja paina painiketta: luot uuden tilin. Se on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Se on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.",
     "yourName": "Nimesi",
     "sameName": "Joku nimeltä {{ name }} on jo olemassa. Oletko se sinä?",
     "thatIsMe": "Kyllä, se olen minä",
@@ -136,7 +137,7 @@
   "helpAll": "Kaikki ohjeaiheet",
   "infoHelp": "Ohje",
   "infoAbout": "Tietoa",
-  "infoTerms": "Ehdot",
+  "infoTerms": "Ehdot", "infoPrivacy": "Tietosuoja",
   "infoInstall": "Asenna",
   "howToPlayTitle": "Näin pelaat",
   "howToPlay": "Kun olet valinnut kuvan ja vaikeustason, palat ovat kuvan ympärillä. Vedä ne paikoilleen: lähellä paikkaansa oleva pala napsahtaa kohdalleen, ja yhteensopivat palat tarttuvat toisiinsa. Valikossa Koko kuva näyttää valmiin kuvan ja Vain reunat näyttää vain reunapalat. Kaikki tallentuu itsestään, joten voit lopettaa ja jatkaa milloin tahansa.",

@@ -11,4 +11,4 @@ Reconstitue l’image. Tout s’enregistre tout seul.
 - Un admin définit aussi ici la **Classe** (A, B ou C) de ce qui est public et modifie **Nom et catégories**.
 - Ouvert depuis **Parties**, le menu a **Retour aux parties**.
 - La partie d’une autre personne peut seulement être regardée : son nom est tamponné sur l’image. Le menu n’a alors aucun outil pour jouer.
-- Sur une de vos parties, **Défier** envoie une invitation. La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué.
+- Sur une de vos parties, **Défier** envoie une invitation. La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué. Un compte sans nom ne partage rien.

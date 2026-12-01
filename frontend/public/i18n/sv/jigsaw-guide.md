@@ -41,5 +41,5 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 
 - För att sätta bilder till **Visa offentligt**, så att alla kan spela dem, måste du godkännas som **Utgivare**: skicka ett e-postmeddelande till [karinauke2@gmail.com](mailto:karinauke2@gmail.com) och be om det.
 - Du kan också dela en privat bild med vänner: tryck på **Dela** under den. Alla som får länken kan spela den. Där du lägger ut länken visas bilden.
-- Du kan spela och lägga till bilder utan att ange namn. De sparas för den här webbläsaren och tas bort efter 30 dagar utan användning. Ange ditt namn för att behålla dem.
+- Du kan spela och lägga till bilder utan att ange namn. De sparas för den här webbläsaren och tas bort efter 30 dagar utan användning. Ange ditt namn för att behålla dem. Ett konto utan namn delar ingenting. Ett konto med namn är privat först när du har verifierat det med en inloggning.
 - Tryck på en bild på startsidan för att spela den. Vill du ändra en egen bild trycker du på **Redigera eller ta bort** på sidan som öppnas, eller hittar den under **Mina bilder**.

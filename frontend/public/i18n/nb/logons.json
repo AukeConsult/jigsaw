@@ -67,9 +67,9 @@
   },
   "userLogins": {
     "title": "Sikre kontoen med brukernavn og passord",
-    "openNoLogin": "Denne kontoen er åpen for alle.",
+    "openNoLogin": "Denne kontoen er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Bekreft den med en innlogging for å gjøre den privat.",
     "signIn": "Lås denne kontoen med brukernavn og passord",
-    "openSignedIn": "Denne kontoen er åpen for alle. Lås den med brukernavnet og passordet ditt, så er det bare du som kan bruke den.",
+    "openSignedIn": "Denne kontoen er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Lås den med innloggingen din for å gjøre den privat.",
     "protect": "Lås denne kontoen med mitt brukernavn og passord",
     "onlyThese": "Denne kontoen er låst. Bare disse innloggingene kan bruke den, én om gangen.",
     "loading": "Leter etter innloggingene…",

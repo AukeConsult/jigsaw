@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
-import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER, standIn } from "./memory-plays";
 import { JigsawSettings, JigsawCut, JigsawPiece, JigsawPieces, JigsawUsers, PlayPositions, PlaySpec, Plays } from "../src/models";
 import type { JigsawSpec } from "../src/models";
 
@@ -57,11 +57,11 @@ const anna = (app: Parameters<typeof request>[0]) => request.agent(app).set("X-J
 /** a jigsaw of 4 × 3 pieces with its pieces, in an app with memory stores */
 /** A round as a player really makes one: it is started, and then a piece is moved (a round nobody has moved a piece in is not a round yet: it is not listed). */
 async function started(app: Parameters<typeof request>[0], jigsawId: string, body: { userId: string; [key: string]: unknown }): Promise<PlaySpec> {
-  const play = (await request(app).post(`/jigsaw/api/jigsaw/${jigsawId}/plays`).send(body)).body as PlaySpec;
+  const play = (await request(app).post(`/jigsaw/api/jigsaw/${jigsawId}/plays`).set("X-Jigsaw-User", body.userId).send(body)).body as PlaySpec; // as the app does: one is told one's own id
   const detail = (await request(app).get(`/jigsaw/api/jigsaw/${jigsawId}/plays/${play.id}`)).body as { pieces: JigsawPiece[] };
   const first = detail.pieces[0];
   await request(app).patch(`/jigsaw/api/jigsaw/${jigsawId}/plays/${play.id}/positions`).set("X-Jigsaw-User", body.userId).send({ moves: [{ id: first.id, centerX: first.centerX, centerY: first.centerY, layer: first.layer }] });
-  return (await request(app).get(`/jigsaw/api/jigsaw/${jigsawId}/plays/${play.id}`)).body.play as PlaySpec;
+  return (await request(app).get(`/jigsaw/api/jigsaw/${jigsawId}/plays/${play.id}`).set("X-Jigsaw-User", body.userId)).body.play as PlaySpec;
 }
 
 async function setup(stores: Partial<Parameters<typeof createJigsawApp>[0]> = {}) {
@@ -124,7 +124,7 @@ describe("the moves of a play", () => {
 describe("the plays of a jigsaw", () => {
   it("starts a play for a user: the pieces scattered, nothing in place, the difficulty copied from the jigsaw", async () => {
     const { app, made, plays } = await setup();
-    const res = await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).send({ userId: "anna" });
+    const res = await anna(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).send({ userId: "anna" });
     expect(res.status).toBe(201);
     expect(res.body).toMatchObject({ jigsawId: made.id, userId: "anna", userName: "Anna", status: "active", matched: 0, total: 12, overrides: {} });
     expect(plays.all.get(made.id)!.size).toBe(1);
@@ -139,7 +139,7 @@ describe("the plays of a jigsaw", () => {
     const play = (await started(app, made.id, { userId: "anna", userName: "Somebody else" }));
     expect(play.userId).toBe("anna");
     expect(play.userName).toBe("Anna"); // the name comes from the user, not from the request
-    expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays?userId=anna`)).body[0]).toMatchObject({ userId: "anna", userName: "Anna" });
+    expect((await anna(app).get(`/jigsaw/api/jigsaw/${made.id}/plays?userId=anna`)).body[0]).toMatchObject({ userId: "anna", userName: "Anna" });
     expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays?userId=Anna`)).body).toEqual([]); // the UID, not a spelling of the name
     expect(Plays.stored({ ...play, userName: undefined as unknown as string }).userName).toBe(""); // a game from before the name was kept
   });
@@ -438,7 +438,7 @@ describe("the games of a user", () => {
     await new Promise((r) => setTimeout(r, 5));
     const later = await start(second.id, "anna");
     await start(made.id, "bo");
-    const res = await request(app).get("/jigsaw/api/jigsaw-users/anna/plays");
+    const res = await anna(app).get("/jigsaw/api/jigsaw-users/anna/plays");
     expect(res.status).toBe(200);
     expect(res.body.map((g: { play: PlaySpec; jigsaw: { id: string; name: string } }) => [g.play.id, g.jigsaw.name])).toEqual([[later.id, "Second"], [first.id, "Harbour"]]);
     for (const g of res.body) expect(g.play.userId).toBe("anna");
@@ -620,7 +620,7 @@ describe("the owner of a jigsaw", () => {
     expect(made.status).toBe(201);
     expect(made.body).toMatchObject({ ownerUid: "anna", author: "Anna" }); // the name comes from the user, not from the request
     const changed = await anna(a).put(`/jigsaw/api/jigsaw/${made.body.id}`).set("X-Jigsaw-User", "anna").send({ ...settings, ownerUid: "bo" });
-    expect(changed.body).toMatchObject({ ownerUid: "bo", author: "Bo" });
+    expect(changed.body).toMatchObject({ ownerUid: await standIn("bo"), author: "Bo" }); // it is another's now: the id is not told
   });
 
   it("is the only one who changes or deletes the jigsaw; a jigsaw from before owners is any account's; the owner can hand it over", async () => {
@@ -638,7 +638,7 @@ describe("the owner of a jigsaw", () => {
     }
     expect((await put("anna")).status).toBe(200);
     expect((await anna(a).delete(`/jigsaw/api/jigsaw/${made.id}`).set("X-Jigsaw-User", "bo")).status).toBe(403);
-    expect((await put("anna", { ...settings, ownerUid: "bo" })).body).toMatchObject({ ownerUid: "bo", author: "Bo" }); // handed over
+    expect((await put("anna", { ...settings, ownerUid: "bo" })).body).toMatchObject({ ownerUid: await standIn("bo"), author: "Bo" }); // handed over
     expect((await put("anna", { ...settings, ownerUid: "bo" })).status).toBe(403); // and it is no longer the old owner's
     expect((await put("bo", { ...settings, ownerUid: "bo" })).status).toBe(200);
     const old = await jigsaws.add(new JigsawSettings({ ...settings, author: "Karin" }).stored()); // no owner
@@ -796,7 +796,7 @@ describe("starting a round over", () => {
     await anna(app).patch(`${url}/${play.id}/positions`).send({ moves: [], elapsedMs: 12_000 });
     expect((await request(app).post(`${url}/${play.id}/restart`).set("X-Jigsaw-User", "bo")).status).toBe(403);
     expect((await anna(app).post(`${url}/${play.id}/restart`)).status).toBe(200);
-    const after = (await request(app).get(`${url}/${play.id}`)).body.play as PlaySpec;
+    const after = (await anna(app).get(`${url}/${play.id}`)).body.play as PlaySpec;
     expect(after.id).toBe(play.id); // the same round, not another
     expect(after.userId).toBe("anna");
     expect(after.elapsedMs).toBeUndefined();

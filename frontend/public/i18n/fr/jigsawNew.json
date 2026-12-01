@@ -3,6 +3,7 @@
   "haveAccountHelp": "Si tu en as un, par exemple sur un autre appareil, utilise-le pour que tes images et tes parties restent ensemble.",
   "haveAccountNo": "Je continue sans compte",
   "haveAccountYes": "Oui, j’en ai un",
+  "guestOpen": "Sans compte, ce que tu joues et envoies est ajouté à un compte invité ouvert sur cet appareil. Il n’a pas de mot de passe et rien ne peut y être partagé. Crée un compte pour partager. Un compte n’est privé qu’après vérification par une connexion.",
   "signInFirst": "Ton compte est verrouillé : connecte-toi avant d’y enregistrer l’image.",
   "signIn": "Se connecter",
   "terms": "Conditions d’utilisation",

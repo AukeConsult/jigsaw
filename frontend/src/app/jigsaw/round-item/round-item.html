@@ -137,13 +137,15 @@
   </ng-template>
   <!-- who sees a round of one's own, saved at once; over the link that covers the row or card -->
   <ng-template #who>
-    <div class="form-check mb-0 position-relative z-2">
-      <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-public'" [name]="'who-' + g.id" [checked]="!g.private" [disabled]="saving()" (change)="setPrivate(false)">
-      <label class="form-check-label" [for]="'who-' + g.id + '-public'"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'View public' }}</label>
-    </div>
-    <div class="form-check mb-0 position-relative z-2">
-      <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-private'" [name]="'who-' + g.id" [checked]="!!g.private" [disabled]="saving()" (change)="setPrivate(true)">
-      <label class="form-check-label" [for]="'who-' + g.id + '-private'"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'View private' }}</label>
-    </div>
+    @if (!nameless()) {
+      <div class="form-check mb-0 position-relative z-2">
+        <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-public'" [name]="'who-' + g.id" [checked]="!g.private" [disabled]="saving()" (change)="setPrivate(false)">
+        <label class="form-check-label" [for]="'who-' + g.id + '-public'"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'View public' }}</label>
+      </div>
+      <div class="form-check mb-0 position-relative z-2">
+        <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-private'" [name]="'who-' + g.id" [checked]="!!g.private" [disabled]="saving()" (change)="setPrivate(true)">
+        <label class="form-check-label" [for]="'who-' + g.id + '-private'"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'View private' }}</label>
+      </div>
+    }
   </ng-template>
 </ng-container>

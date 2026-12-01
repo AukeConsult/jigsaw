@@ -41,7 +41,7 @@ export class PictureForm implements OnInit, OnDestroy {
   protected readonly mayBecomeAnonymous = () => this.users.mayBecomeAnonymous();
   private readonly router = inject(Router);
   private readonly held = inject(HeldPicture);
-  /** Save was pressed by somebody with no account here: they are asked whether they have one, before one is made for them */
+  /** Save was pressed by somebody with no account here, or with one without a name: they are asked whether they have one, and told that the picture goes to an open guest account */
   protected readonly asking = signal(false);
   /** the account chosen here is locked and nobody is signed in: it signs in before the picture is saved to it */
   protected readonly mustSignIn = () => !!this.users.user() && !this.users.acting();
@@ -151,10 +151,10 @@ export class PictureForm implements OnInit, OnDestroy {
     await this.router.navigate(['/play/account'], { queryParams: { next: '/play/mine/addpicture' } });
   }
 
-  /** Save was pressed: somebody with no account here is asked first. */
+  /** Save was pressed: somebody with no account here, or with one without a name, is asked first, as before a puzzle is started. */
   protected async pressSave(): Promise<void> {
     await this.users.load();
-    if (this.users.mayBecomeAnonymous()) return this.asking.set(true);
+    if (this.users.mayHaveAccountElsewhere()) return this.asking.set(true);
     await this.save();
   }
 

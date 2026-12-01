@@ -6,7 +6,7 @@ import { JigsawUsers, USERNAME_MAX, USERNAME_MIN, USER_NAME_MAX } from '../../..
 
 /**
  * **Making an account of the one without a name** (`models/shared/anonymous.ts`): the visitor gives a name and an alias, and the account they have is from then on an account like any other that is not verified, with all it has
- * (the same UID; its pictures and rounds say the name). The alias follows the name as it is typed, until the person writes one of their own. Framed by the notice over the user's own lists and by the account page.
+ * (the same UID; its pictures and rounds say the name). **The form says before the press that the account is open to anyone until it is verified with a sign-in.** The alias follows the name as it is typed, until the person writes one of their own. Framed by the notice over the user's own lists and by the account page.
  */
 @Component({
   selector: 'play-name-account',
@@ -26,6 +26,7 @@ import { JigsawUsers, USERNAME_MAX, USERNAME_MIN, USER_NAME_MAX } from '../../..
       @if (error()) {
         <div class="alert alert-warning py-2 small mb-0" role="alert">{{ error() }}</div>
       }
+      <div class="alert alert-warning py-2 small mb-0"><i class="bi bi-unlock me-1" aria-hidden="true"></i>{{ t('play.openAccount') || 'An account is open to anyone: anybody can pick it, see everything in it and delete it. It is private only after you verify it with a sign-in.' }}</div>
       <button type="submit" class="btn btn-primary" [disabled]="busy() || !name().trim()"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('play.nameAccount.button') || 'Make my account' }}</button>
     </form>
   `,

@@ -67,9 +67,9 @@
   },
   "userLogins": {
     "title": "Account beveiligen met gebruikersnaam en wachtwoord",
-    "openNoLogin": "Dit account is open voor iedereen.",
+    "openNoLogin": "Dit account is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Bevestig het met een login om het privé te maken.",
     "signIn": "Dit account vergrendelen met gebruikersnaam en wachtwoord",
-    "openSignedIn": "Dit account is open voor iedereen. Vergrendel het met je gebruikersnaam en wachtwoord, dan kun alleen jij het gebruiken.",
+    "openSignedIn": "Dit account is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Vergrendel het met je login om het privé te maken.",
     "protect": "Dit account vergrendelen met mijn gebruikersnaam en wachtwoord",
     "onlyThese": "Dit account is vergrendeld. Alleen deze logins kunnen het gebruiken, één tegelijk.",
     "loading": "De logins worden opgezocht…",

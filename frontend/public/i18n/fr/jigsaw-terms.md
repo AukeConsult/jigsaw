@@ -18,19 +18,22 @@ Vous ne pouvez ajouter que des images dont la publication est légale. En ajouta
 - les personnes reconnaissables ont donné leur accord et, pour les enfants, leurs parents ou tuteurs,
 - elle ne contient rien d’illégal, d’injurieux, de haineux ou de sexuellement explicite, ni rien qui porte atteinte à la vie privée d’autrui.
 
-Vous êtes seul responsable des images que vous ajoutez. Si une image viole le droit d’auteur, la vie privée ou d’autres droits de quelqu’un, le risque et les réclamations sont à votre charge.
+Vous êtes seul responsable des images que vous ajoutez. Si une image viole le droit d’auteur, la vie privée ou d’autres droits de quelqu’un, le risque et les réclamations sont à votre charge. Il faut avoir au moins 13 ans pour avoir un compte et se connecter ; un enfant plus jeune a besoin de l’autorisation d’un parent ou tuteur.
 
 ## 4. Comment nous utilisons vos images
 
 Nous ne vendons jamais vos images nous-mêmes et nous ne les utilisons que pour faire fonctionner l’application. Si vous êtes éditeur et les proposez dans un lot, elles sont vendues à votre demande et en votre nom. Pour faire fonctionner l’application :
 
 - les images sont stockées chez notre hébergeur (Google Firebase),
-- en plus du cadrage, nous conservons l’image entière que vous avez ajoutée, pour que vous puissiez la recadrer ; vous seul et nos administrateurs pouvez la voir en entier, ce que l’appareil photo a inscrit dans le fichier (comme le lieu de prise de vue) n’est pas gardé, et elle est supprimée quand vous supprimez l’image,
-- une image ajoutée peut être envoyée à un service d’IA (OpenAI) qui propose un nom et des catégories, de même que son nom et sa description pour les traduire dans les autres langues de l’application,
+- en plus du cadrage, nous conservons l’image entière que vous avez ajoutée, pour que vous puissiez la recadrer ; vous seul et nos administrateurs pouvez la voir en entier (dans un compte sans connexion, quiconque utilise le compte le peut), ce que l’appareil photo a inscrit dans le fichier (comme le lieu de prise de vue) n’est pas gardé, et elle est supprimée quand vous supprimez l’image,
+- une image ajoutée, même privée ou masquée, est envoyée à un service d’IA (OpenAI) qui propose un nom et des catégories, de même que son nom et sa description pour les traduire dans les autres langues de l’application,
 - une image que vous rendez publique, partagez ou placez dans un lot peut être vue et jouée par d’autres,
-- lorsque vous jouez ou ajoutez des images sans donner de nom, nous créons un compte sans nom pour votre navigateur ; il est supprimé avec ses parties et ses images après 30 jours sans utilisation,
+- lorsque vous jouez ou ajoutez des images sans donner de nom, nous créons un compte invité ouvert pour votre navigateur ; rien n’y peut être partagé, et il peut être supprimé avec ses parties et ses images après 30 jours sans utilisation,
 - un lien créé avec Partager affiche l’image là où vous le publiez, et ce site en garde sa propre copie,
-- nos administrateurs peuvent consulter, modifier ou supprimer des images lorsque c’est nécessaire pour assurer le service ou traiter des plaintes.
+- un compte est ouvert tant que vous ne l’avez pas vérifié par une connexion : n’importe qui peut choisir un compte ouvert avec un nom, voir tout ce qu’il contient, le modifier et le supprimer,
+- nos administrateurs peuvent consulter, modifier ou supprimer des images, des parties et des comptes, même privés ou masqués, pour assurer le service ou traiter des plaintes.
+
+Le traitement des données personnelles est expliqué dans la [déclaration de confidentialité](/play/info/privacy).
 
 ## 5. Lots vendus par des éditeurs
 
@@ -50,7 +53,7 @@ Nous pouvons supprimer une image ou un lot, ou fermer un compte, qui enfreint ce
 
 Vous pouvez supprimer vos propres images à tout moment.
 
-Vous pouvez supprimer votre compte à tout moment, sur la page du compte. Ses images, ses puzzles prêts et ses parties sont supprimés avec lui, y compris ce que d’autres ont joué sur ses images, et les lots que vous avez ajoutés ou achetés disparaissent aussi. Cette action est irréversible. Un éditeur supprime d’abord ses propres lots.
+Vous pouvez supprimer votre compte à tout moment, sur la page du compte. Ses images, ses puzzles prêts et ses parties sont supprimés avec lui, y compris ce que d’autres ont joué sur ses images, et les lots que vous avez ajoutés ou achetés disparaissent aussi. Cette action est irréversible. Un éditeur supprime d’abord ses propres lots. Le compte de connexion central, que plusieurs de nos applications partagent, n’est pas supprimé avec lui ; écrivez-nous si vous voulez qu’il le soit.
 
 **Si un lot que vous avez acheté, ou une image qu’il contient, est supprimé, vous êtes remboursé.** Cela vaut que la suppression vienne de nous ou de l’éditeur. Vous récupérez le prix total du lot. Le remboursement est à la charge de l’éditeur.
 
@@ -62,4 +65,4 @@ Si vous estimez qu’une image viole vos droits, écrivez à [karinauke2@gmail.c
 
 Nous pouvons mettre à jour ces conditions. La version la plus récente se trouve toujours dans l’application.
 
-*Dernière mise à jour : 29 novembre 2026*
+*Dernière mise à jour : 1er décembre 2026*

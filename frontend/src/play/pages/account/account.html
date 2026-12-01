@@ -12,6 +12,10 @@
             <span class="small fw-normal text-body-secondary text-break">{{ me.username }}</span>
           </span>
           <span class="badge text-bg-success fw-normal align-self-center">{{ t('play.account.activeBadge') || 'Active' }}</span>
+          @if (!me.protected) {
+            <!-- no sign-in is verified for it: said on top, where it is seen at once (the Sign-ins below say what it means and have the way to lock it) -->
+            <span class="badge text-bg-warning fw-normal align-self-center"><i class="bi bi-unlock me-1" aria-hidden="true"></i>{{ t('play.account.openBadge') || 'Open to anyone' }}</span>
+          }
           <!-- the level of the account: user, publisher or admin (what it may do beyond playing) -->
           <span class="badge text-bg-secondary fw-normal align-self-center" [title]="t('userLevels.help.' + users.level()) || ''">{{ t('userLevels.level.' + users.level()) || users.level() }}</span>
         </h1>
@@ -142,7 +146,7 @@
         <!-- a person who is new only says their name: the alias is made from it. A signed-in person makes a new account in the box above, so there is no name to type then -->
         @if (!auth.user()) {
           <form class="vstack gap-2" (submit)="$event.preventDefault(); startNow()">
-            <p class="text-body-secondary mb-0">{{ t('play.account.startHelp') || 'Type your name and press the button: you make a new account that is open to anyone. You can lock it later with a sign-in.' }}</p>
+            <p class="text-body-secondary mb-0">{{ t('play.account.startHelp') || 'Type your name and press the button: you make a new account. It is open to anyone: anybody can pick it, see everything in it and delete it. It is private only after you verify it with a sign-in.' }}</p>
             <label class="form-label mb-0" for="play-first-name">{{ t('play.account.yourName') || 'Your name' }}</label>
             <input id="play-first-name" name="name" class="form-control form-control-lg text-input-name" type="text" autocomplete="name" [attr.maxlength]="nameMax" required [value]="name()" (input)="name.set($any($event.target).value); sameUsers.set([])">
             @if (startError() && !sameUsers().length) {

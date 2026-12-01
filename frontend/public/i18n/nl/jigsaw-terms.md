@@ -18,19 +18,22 @@ Je mag alleen foto's toevoegen die je legaal mag publiceren. Door een foto toe t
 - herkenbare personen toestemming hebben gegeven, en bij kinderen hun ouders of voogden,
 - hij niets illegaals, beledigends, haatdragends of seksueel expliciets bevat, en niets dat de privacy van een ander schendt.
 
-Alleen jij bent verantwoordelijk voor de foto's die je toevoegt. Als een foto het auteursrecht, de privacy of andere rechten van iemand schendt, zijn het risico en eventuele claims voor jou.
+Alleen jij bent verantwoordelijk voor de foto's die je toevoegt. Als een foto het auteursrecht, de privacy of andere rechten van iemand schendt, zijn het risico en eventuele claims voor jou. Je moet minstens 13 jaar zijn om een account te hebben en in te loggen; een jonger kind heeft toestemming van een ouder of voogd nodig.
 
 ## 4. Hoe wij je foto's gebruiken
 
 Wij verkopen je foto's nooit zelf en gebruiken ze alleen om de app te laten werken. Als je uitgever bent en ze in een pakket aanbiedt, worden ze op jouw verzoek en namens jou verkocht. Om de app te laten werken:
 
 - worden foto's opgeslagen bij onze hostingprovider (Google Firebase),
-- bewaren we naast de uitsnede ook de hele foto die je toevoegde, zodat je haar opnieuw kunt bijsnijden; alleen jij en onze beheerders kunnen de hele foto zien, wat de camera in het bestand schreef (zoals waar de foto is genomen) wordt niet bewaard, en ze wordt verwijderd als je de foto verwijdert,
-- kan een foto die je toevoegt naar een AI-dienst (OpenAI) worden gestuurd die een naam en categorieën voorstelt, en de naam en beschrijving om ze naar de andere talen van de app te vertalen,
+- bewaren we naast de uitsnede ook de hele foto die je toevoegde, zodat je haar opnieuw kunt bijsnijden; alleen jij en onze beheerders kunnen de hele foto zien (in een account zonder login iedereen die het account gebruikt), wat de camera in het bestand schreef (zoals waar de foto is genomen) wordt niet bewaard, en ze wordt verwijderd als je de foto verwijdert,
+- wordt een foto die je toevoegt, ook een privé- of verborgen foto, naar een AI-dienst (OpenAI) gestuurd die een naam en categorieën voorstelt, en de naam en beschrijving om ze naar de andere talen van de app te vertalen,
 - kan een foto die je openbaar maakt, deelt of in een pakket zet door anderen worden bekeken en gespeeld,
-- als je speelt of afbeeldingen toevoegt zonder een naam op te geven, maken we een account zonder naam voor je browser; het wordt met zijn rondes en afbeeldingen na 30 dagen zonder gebruik verwijderd,
+- als je speelt of afbeeldingen toevoegt zonder een naam op te geven, maken we een open gastaccount voor je browser; niets daarin kan worden gedeeld, en het kan met zijn rondes en afbeeldingen worden verwijderd als het 30 dagen niet is gebruikt,
 - een link die je met Delen maakt, toont de foto waar je hem plaatst, en die site bewaart een eigen kopie,
-- kunnen onze beheerders foto's bekijken, wijzigen of verwijderen wanneer dat nodig is om de dienst te draaien of klachten te behandelen.
+- is een account open totdat je het met een login bevestigt: iedereen kan een open account met naam kiezen, alles erin zien, het wijzigen en verwijderen,
+- kunnen onze beheerders foto's, rondes en accounts bekijken, wijzigen of verwijderen, ook privé en verborgen, om de dienst te draaien of klachten te behandelen.
+
+Hoe we met persoonsgegevens omgaan, staat in de [privacyverklaring](/play/info/privacy).
 
 ## 5. Pakketten die uitgevers verkopen
 
@@ -50,7 +53,7 @@ Wij mogen een foto of een pakket verwijderen, of een account sluiten, dat deze v
 
 Je kunt je eigen foto's altijd verwijderen.
 
-Je kunt je account altijd verwijderen, op de accountpagina. De afbeeldingen, kant-en-klare puzzels en rondes worden mee verwijderd, ook wat anderen op de afbeeldingen hebben gespeeld, en de pakketten die je hebt toegevoegd of gekocht zijn dan ook weg. Dit kan niet ongedaan worden gemaakt. Een uitgever verwijdert eerst zijn eigen pakketten.
+Je kunt je account altijd verwijderen, op de accountpagina. De afbeeldingen, kant-en-klare puzzels en rondes worden mee verwijderd, ook wat anderen op de afbeeldingen hebben gespeeld, en de pakketten die je hebt toegevoegd of gekocht zijn dan ook weg. Dit kan niet ongedaan worden gemaakt. Een uitgever verwijdert eerst zijn eigen pakketten. Het centrale inlogaccount, dat meerdere van onze apps delen, wordt niet mee verwijderd; schrijf ons als je het verwijderd wilt hebben.
 
 **Als een pakket dat je hebt gekocht, of een foto daarin, wordt verwijderd, krijg je je geld terug.** Dat geldt zowel wanneer wij het verwijderen als wanneer de uitgever dat doet. Je krijgt de volledige prijs van het pakket terug. De uitgever draagt de terugbetaling.
 
@@ -62,4 +65,4 @@ Als je vindt dat een foto jouw rechten schendt, schrijf dan naar [karinauke2@gma
 
 Wij kunnen deze voorwaarden aanpassen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 29 november 2026*
+*Laatst bijgewerkt: 1 december 2026*

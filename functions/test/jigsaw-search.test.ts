@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import { firestoreJigsawSearch, type JigsawSearchStore, type SearchCollectionLike } from "../src/jigsaw/jigsaw-search";
 import { JigsawIndex, JigsawSearch, NO_OWNER, SEARCH_MAX_READ, SEARCH_MAX_TEXT, SEARCH_PAGE, SUMMARY_FIELDS } from "../src/models";
 import type { JigsawQuery, JigsawSpec, JigsawSummary } from "../src/models";
-import { TEST_KEY_SECRET, memoryPlays, memoryUsers, noTiles, PUBLISHER } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryPlays, memoryUsers, noTiles, PUBLISHER, standIn } from "./memory-plays";
 
 /** a jigsaw of these pieces (a grid of 50, so 800 × 600 is 16 × 12 = 192 pieces) */
 const jigsaw = (id: string, over: Partial<JigsawSpec> = {}): JigsawSpec => ({ id, name: id, width: 800, height: 600, gridSize: 50, gridVisible: false, placed: [], createdAt: 1, ...over });
@@ -389,13 +389,14 @@ describe("the route", () => {
     expect(all.total).toBe(4); // not the private one
     expect(all.categories).toEqual({ nature: 1, "nature/forest": 1, family: 1 });
     expect(all.sizes).toEqual({ large: 3, small: 1 });
-    expect(all.owners).toEqual([{ id: "u1", name: "Ann", count: 1 }, { id: "u2", name: "Zoe", count: 2 }, { id: "~none", name: "", count: 1 }]); // the one with no owner is counted, last; not the private one
+    const [u1, u2] = [await standIn("u1"), await standIn("u2")]; // nobody's id is told to somebody else
+    expect(all.owners).toEqual([{ id: u1, name: "Ann", count: 1 }, { id: u2, name: "Zoe", count: 2 }, { id: "~none", name: "", count: 1 }]); // the one with no owner is counted, last; not the private one
     const sum = (counts: Record<string, number>) => Object.values(counts).reduce((a: number, b: number) => a + b, 0);
     expect([sum(all.sizes), sum(all.difficulties), all.owners.reduce((a: number, o: { count: number }) => a + o.count, 0)]).toEqual([4, 4, 4]); // each adds up to all
     // with the rest kept and the list itself not: an owner ticked does not take the other owners away
     const zoe = (await get(app, "/facets?owners=u2")).body;
     expect(zoe.total).toBe(2);
-    expect(zoe.owners.map((o: { id: string }) => o.id)).toEqual(["u1", "u2", "~none"]);
+    expect(zoe.owners.map((o: { id: string }) => o.id)).toEqual([u1, u2, "~none"]);
     expect(zoe.categories).toEqual({ nature: 1, "nature/forest": 1 }); // the categories of Zoe's jigsaws
     expect((await get(app, "/facets?sizes=tiny")).status).toBe(400);
     expect((await get(app, "/facets", "u3")).body.total).toBe(5); // the private one is seen by its owner

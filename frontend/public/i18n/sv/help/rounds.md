@@ -8,4 +8,4 @@ Pusslen som andra håller på med och har löst, den senast använda först.
 - Visa dem som lista eller som kort.
 - Dina egna omgångar finns alltid i din lista. Välj **Visa offentligt** eller **Visa privat** på varje.
 - Andras omgångar finns här bara när de är inställda på **Visa offentligt** och bilden kan ses av alla.
-- På en egen omgång skickar **Utmana** en inbjudan. Den som får länken ser rundan, om den inte är privat. Är bilden din egen och privat kan de också se och lägga bilden. Inget dolt kan delas: inga dolda bilder och inga dolda paket.
+- På en egen omgång skickar **Utmana** en inbjudan. Den som får länken ser rundan, om den inte är privat. Är bilden din egen och privat kan de också se och lägga bilden. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting.

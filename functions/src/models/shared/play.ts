@@ -196,16 +196,21 @@ export class Plays {
     return (look ? { ...rest, look: PlayLooks.stored(look) } : rest) as T;
   }
 
+  /** Whether the round is its player's alone: it is marked so, or its player has no name (**an account without a name shares nothing**). */
+  static isPrivate(play: Pick<PlaySpec, 'private' | 'userName'>): boolean {
+    return !!play.private || play.userName === '';
+  }
+
   /** Whether the person who asks (`me`, the UID) may see the round: a public round by anybody, a private one by its player (an admin has a way too: `admin`). */
-  static mayLookAt(play: Pick<PlaySpec, 'userId' | 'private'>, me: string | undefined, admin = false): boolean {
-    return !play.private || admin || (!!me && play.userId === me);
+  static mayLookAt(play: Pick<PlaySpec, 'userId' | 'private' | 'userName'>, me: string | undefined, admin = false): boolean {
+    return !Plays.isPrivate(play) || admin || (!!me && play.userId === me);
   }
 
   /**
    * Whether the round is among everybody's rounds (`/play/rounds`) for the person who asks (`me`, the UID): a piece has been moved in it, and its player has not made it private or it is their own. Of another's round the
    * page asks more of the picture: it has to be one that is neither private nor hidden, and one whoever asks may see.
    */
-  static listedForAll(play: Pick<PlaySpec, 'userId' | 'private' | 'fresh'>, me: string | undefined): boolean {
+  static listedForAll(play: Pick<PlaySpec, 'userId' | 'private' | 'userName' | 'fresh'>, me: string | undefined): boolean {
     return !play.fresh && Plays.mayLookAt(play, me);
   }
 
@@ -431,7 +436,7 @@ export class Plays {
   /** The round as the API tells it: without the login that started it (`protected` says there was one). */
   static publicOf(play: PlaySpec): PlaySpec {
     const { logonUid, ...open } = play;
-    return logonUid ? { ...open, protected: true } : open;
+    return { ...open, ...(Plays.isPrivate(open) ? { private: true as const } : {}), ...(logonUid ? { protected: true } : {}) };
   }
 
   /** The round marked with the login that is playing it (a login of the account it is played by), for later use; unchanged when the login is not one of the account's. */

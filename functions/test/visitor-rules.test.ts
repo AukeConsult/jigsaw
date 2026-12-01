@@ -133,14 +133,13 @@ describe("a visitor without a name", () => {
     expect((await call("get", "/jigsaw-users")).body.map((u: { id: string }) => u.id)).toEqual(["anna", "bo", "boss"]);
   });
 
-  it("V4 has the rights and limits of an account that is not verified: a few pictures, none public, a link to send and the AI", async () => {
+  it("V4 has the rights and limits of an account that is not verified: a few pictures, none public, and the AI", async () => {
     const { call, add, visitor, asked } = setup();
     const id = await visitor();
     expect((await add(id, "everyone")).status).toBe(403);
     const mine = (await add(id)).body as JigsawSpec;
     expect((await call("get", `/jigsaw/${mine.id}`, id)).status).toBe(200);
     expect((await call("get", `/jigsaw/${mine.id}`, "bo")).status).toBe(404); // private, like anybody else's
-    expect((await call("post", `/jigsaw/${mine.id}/share`, id)).status).toBe(200);
     await call("put", `/jigsaw-image/${mine.id}`, id).set("Content-Type", "image/jpeg").send(Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(40, 7)]));
     expect((await call("post", `/jigsaw/${mine.id}/classify?apply=true`, id)).status).toBeLessThan(300);
     expect(asked).toEqual(["classify"]);
@@ -148,16 +147,35 @@ describe("a visitor without a name", () => {
     expect((await add(id)).status).toBe(403);
   });
 
-  it("V4 plays rounds like anybody: listed for others unless made private", async () => {
-    const { call, picture, visitor, start, move } = setup();
+  it("V15 shares nothing: no link to send, and its rounds are its own", async () => {
+    const { call, add, picture, visitor, start, move } = setup();
     const id = await visitor();
+    const mine = (await add(id)).body as JigsawSpec;
+    expect((await call("post", `/jigsaw/${mine.id}/share`, id)).status).toBe(409);
+    expect((await call("get", `/jigsaw/${mine.id}/share`, id)).status).toBe(409);
     const p = await picture();
     const started = await start(p.id, id);
     expect(started.status).toBe(201);
+    expect(started.body.private).toBe(true); // nothing said: private all the same
     await move(p.id, started.body.id, id);
-    expect((await call("get", `/jigsaw/${p.id}/plays`, "bo")).body).toHaveLength(1);
-    expect((await call("patch", `/jigsaw/${p.id}/plays/${started.body.id}/privacy`, id).send({ private: true })).status).toBe(200);
     expect((await call("get", `/jigsaw/${p.id}/plays`, "bo")).body).toEqual([]);
+    expect((await call("get", `/jigsaw/${p.id}/plays/${started.body.id}`, "bo")).status).toBe(404);
+    expect(JSON.stringify((await call("get", "/jigsaw-rounds")).body)).not.toContain(id);
+    expect((await call("patch", `/jigsaw/${p.id}/plays/${started.body.id}/privacy`, id).send({ private: false })).status).toBe(409);
+  });
+
+  it("V15 hides a round made public by an earlier version, and keeps it private when the account gets a name", async () => {
+    const { call, picture, visitor, start, move, plays } = setup();
+    const id = await visitor();
+    const p = await picture();
+    const round = (await start(p.id, id)).body as PlaySpec;
+    await move(p.id, round.id, id);
+    await plays.update(p.id, round.id, (cur) => ({ ...cur, play: { ...cur.play, private: undefined } }));
+    expect((await call("get", `/jigsaw/${p.id}/plays`, "bo")).body).toEqual([]);
+    expect((await call("put", `/jigsaw-users/${id}`, id).send({ name: "Kari", username: "kari" })).status).toBe(200);
+    expect((await call("get", `/jigsaw/${p.id}/plays`, "bo")).body).toEqual([]); // still its player's alone
+    expect((await call("patch", `/jigsaw/${p.id}/plays/${round.id}/privacy`, id).send({ private: false })).status).toBe(200); // who has a name may show it
+    expect((await call("get", `/jigsaw/${p.id}/plays`, "bo")).body).toHaveLength(1);
   });
 
   it("V9 gets an account of its own at most so often from one address", async () => {

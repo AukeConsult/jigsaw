@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawCut, JigsawPiece, JigsawVisibilities, Plays } from "../src/models";
 import type { JigsawSpec, PlaySpec } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, standIn } from "./memory-plays";
 
 // Everybody's rounds (`GET /jigsaw-rounds`, the page `/play/rounds`): the rounds that are not private, of pictures that are neither private nor hidden, and always the asker's own; the last worked on first.
 
@@ -47,10 +47,11 @@ describe("everybody's rounds", () => {
     await t.played(forest.id, "bo", 200);
     await t.played(harbour.id, "bo", 300, { private: true });
     const shown = async (as?: string) => ((await t.rounds("", as)).body as Answer).games.map((g) => [g.jigsaw.name, g.play.userId]);
-    const everybody = [["Forest", "bo"], ["Harbour", "anna"]];
-    expect(await shown()).toEqual(everybody);
-    expect(await shown("anna")).toEqual(everybody);
-    expect(await shown("bo")).toEqual([["Harbour", "bo"], ...everybody]);
+    // (one's own id is told as it is, another's never)
+    const [anna, bo] = [await standIn("anna"), await standIn("bo")];
+    expect(await shown()).toEqual([["Forest", bo], ["Harbour", anna]]);
+    expect(await shown("anna")).toEqual([["Forest", bo], ["Harbour", "anna"]]);
+    expect(await shown("bo")).toEqual([["Harbour", "bo"], ["Forest", "bo"], ["Harbour", anna]]);
     expect(((await t.rounds()).body as Answer).next).toBeUndefined();
   });
 

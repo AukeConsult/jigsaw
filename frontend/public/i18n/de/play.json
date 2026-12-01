@@ -1,4 +1,5 @@
 {
+  "openAccount": "Ein Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Privat ist es erst, wenn du es mit einer Anmeldung bestätigt hast.",
   "nameAccount": {"title":"Lege dein Konto an","button":"Mein Konto anlegen"},
   "keep": {"notice":"Diese werden nur für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung gelöscht. Lege ein Konto an, um sie zu behalten.","logon":"Meldest du dich bei einem vorhandenen Konto an, werden sie nicht dorthin verschoben.","button":"Konto anlegen"},
   "packagesHelp": {
@@ -53,7 +54,7 @@
     "easy": "Leicht"
   },
   "account": {
-    "activeBadge": "Aktiv",
+    "activeBadge": "Aktiv", "openBadge": "Für alle offen",
     "chooseAnother": "Anderes Konto wählen",
     "logout": "Abmelden",
     "deleteMine": "Mein Konto löschen",
@@ -63,7 +64,7 @@
     "startTitle": "Wie heißt du?",
     "lookingUsers": "Konten werden gesucht…",
     "notVerified": "{{ name }} ist für andere Anmeldungen gesperrt. Du bist mit einer anderen Anmeldung angemeldet und kannst damit nicht spielen. Melde dich mit der richtigen an oder nutze einen Verknüpfungscode.",
-    "startHelp": "Gib deinen Namen ein und drücke den Knopf: Du erstellst ein neues Konto, das für alle offen ist. Du kannst es später mit einer Anmeldung sperren.",
+    "startHelp": "Gib deinen Namen ein und drücke den Knopf: Du erstellst ein neues Konto. Es ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Privat ist es erst, wenn du es mit einer Anmeldung bestätigt hast.",
     "yourName": "Dein Name",
     "sameName": "Es gibt schon jemanden namens {{ name }}. Bist du das?",
     "thatIsMe": "Ja, das bin ich",
@@ -136,7 +137,7 @@
   "helpAll": "Alle Hilfethemen",
   "infoHelp": "Hilfe",
   "infoAbout": "Über",
-  "infoTerms": "Bedingungen",
+  "infoTerms": "Bedingungen", "infoPrivacy": "Datenschutz",
   "infoInstall": "Installieren",
   "howToPlayTitle": "So spielst du",
   "howToPlay": "Wenn du Bild und Schwierigkeit gewählt hast, liegen die Teile rund um das Bild. Zieh sie an ihren Platz: Ein Teil nah an seinem Platz rastet ein, und Teile, die zusammenpassen, haften aneinander. Im Menü zeigt Ganzes Bild das fertige Bild und Nur Rand nur die Randteile. Alles wird von selbst gespeichert, du kannst also jederzeit aufhören und weitermachen.",

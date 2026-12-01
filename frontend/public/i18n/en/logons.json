@@ -67,9 +67,9 @@
   },
   "userLogins": {
     "title": "Secure account with user name and password",
-    "openNoLogin": "This account is open to everyone.",
+    "openNoLogin": "This account is open to anyone: anybody can pick it, see everything in it and delete it. Verify it with a sign-in to make it private.",
     "signIn": "Lock this account with user name and password",
-    "openSignedIn": "This account is open to everyone. Lock it with your user name and password, and only you can use it.",
+    "openSignedIn": "This account is open to anyone: anybody can pick it, see everything in it and delete it. Lock it with your sign-in to make it private.",
     "protect": "Lock this account with my user name and password",
     "onlyThese": "This account is locked. Only these sign-ins can use it, one at a time.",
     "loading": "Looking for the sign-ins…",

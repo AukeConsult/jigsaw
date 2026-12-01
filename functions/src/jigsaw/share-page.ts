@@ -7,10 +7,10 @@ import { shareCard } from "./share-card";
 import { TtlCache } from "../common/ttl-cache";
 import { apiRouter, bad } from "../common/http";
 
-// The page behind a link that is posted on social media, `/s/<picture>?l=<language>[&k=<key>]` (see `models/shared/share-page.ts`): what a social site reads to show a preview, and a person is sent on from it to the
+// The page behind a link that is posted on social media, `/s/<picture>[?k=<key>]` (see `models/shared/share-page.ts`): what a social site reads to show a preview, and a person is sent on from it to the
 // welcome page of the picture. The page itself has no words to see. **It shows a picture only when the link may open it**: a public one, or a private one whose key the link carries. Everything else (private with no good key, hidden, of a package, not
 // there) is answered with the same plain page of the app, so it tells nothing. The page is on the app's own address and shows what people wrote, so all of it is escaped and only its one script may run.
-// An invitation to a challenge, `/s/<picture>/challenge/<round>?l=<language>[&k=<key>]`, has the same page, titled as a challenge: it shows the picture by the same rule (public, or private with its key) and nothing of the round or its player,
+// An invitation to a challenge, `/s/<picture>/challenge/<round>[?k=<key>]`, has the same page, titled as a challenge: it shows the picture by the same rule (public, or private with its key) and nothing of the round or its player,
 // and sends a person on to the page that shows the round, with the key.
 
 /** The one script of the page: it takes the person on. A site that makes a preview runs no script and stays to read the page. */
@@ -126,9 +126,9 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
     const id = req.params.id;
     const jigsaw = await shown(id, req.query.k);
     const key = keyOn(jigsaw, req.query.k);
-    const language = SharePage.language(req.query.l, jigsaw);
+    const language = SharePage.language(jigsaw);
     const { title, text } = jigsaw ? SharePage.of(jigsaw, language) : { title: "Karin's jigsaw", text: SharePage.words(language).about };
-    const address = isPictureId(id) ? SharePage.link(deps.site, id, language, key) : deps.site;
+    const address = isPictureId(id) ? SharePage.link(deps.site, id, key) : deps.site;
     send(res, { jigsaw, language, title, text, address, go: isPictureId(id) ? SharePage.viewPath(id, key) : "/play/list", key });
   });
 
@@ -137,9 +137,9 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
     const known = isPictureId(id) && /^[A-Za-z0-9_-]{1,40}$/.test(playId);
     const jigsaw = known ? await shown(id, req.query.k) : null;
     const key = keyOn(jigsaw, req.query.k);
-    const language = SharePage.language(req.query.l, jigsaw);
+    const language = SharePage.language(jigsaw);
     const title = SharePage.challengeTitle(language, jigsaw);
-    const address = known ? SharePage.challengeLink(deps.site, id, playId, language, key) : deps.site;
+    const address = known ? SharePage.challengeLink(deps.site, id, playId, key) : deps.site;
     send(res, { jigsaw, language, title, text: SharePage.words(language).challenge, address, go: known ? SharePage.challengePath(id, playId, key) : "/play/list", key });
   });
 

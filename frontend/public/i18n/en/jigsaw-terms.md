@@ -18,19 +18,22 @@ You may only add pictures that are legal to publish. By adding a picture you con
 - people who can be recognised in it have agreed, and for children, their parents or guardians,
 - it contains nothing illegal, abusive, hateful or sexually explicit, and nothing that violates another person's privacy.
 
-You alone are responsible for the pictures you add. If a picture violates someone's copyright, privacy or other rights, the risk and any claims are yours.
+You alone are responsible for the pictures you add. If a picture violates someone's copyright, privacy or other rights, the risk and any claims are yours. You must be at least 13 to have an account and sign in; a younger child needs the permission of a parent or guardian.
 
 ## 4. How we use your pictures
 
 We never sell your pictures ourselves, and we use them only to run the app. If you are a publisher and offer them in a package, they are sold at your request and on your behalf. To run the app:
 
 - pictures are stored with our hosting provider (Google Firebase),
-- besides the part you cut out, we keep the whole picture you added, so you can cut it again; only you and our administrators can see the whole picture, what the camera wrote into the file (such as where it was taken) is not kept, and it is removed when you delete the picture,
-- a picture you add may be sent to an AI service (OpenAI) to suggest a name and categories, and its name and description to translate them into the other languages of the app,
+- besides the part you cut out, we keep the whole picture you added, so you can cut it again; only you and our administrators can see the whole picture (in an account without a sign-in, anyone who uses the account can see it), what the camera wrote into the file (such as where it was taken) is not kept, and it is removed when you delete the picture,
+- a picture you add, private and hidden ones too, is sent to an AI service (OpenAI) to suggest a name and categories, and its name and description to translate them into the other languages of the app,
 - a picture you make public, share or put in a package can be seen and played by others,
-- when you play or add pictures without giving a name, we make an account with no name for your browser; it is removed with its rounds and pictures after 30 days without use,
+- when you play or add pictures without giving a name, we make an open guest account for your browser; nothing in it can be shared, and it may be removed with its rounds and pictures once it has not been used for 30 days,
 - a link made with Share shows the picture where you post it, and that site keeps its own copy,
-- our administrators can view, change or remove pictures when needed to run the service or handle complaints.
+- an account is open until you verify it with a sign-in: anyone can pick an open account with a name, see everything in it, change it and delete it,
+- our administrators can view, change or remove pictures, rounds and accounts, private and hidden ones too, to run the service or handle complaints.
+
+How we handle personal data is explained in the [privacy statement](/play/info/privacy).
 
 ## 5. Packages sold by publishers
 
@@ -50,7 +53,7 @@ We may remove a picture or a package, or close an account, that breaks these ter
 
 You can delete your own pictures at any time.
 
-You can delete your account at any time, on the account page. Its pictures, ready jigsaws and rounds are removed with it, also what others have played on its pictures, and the packages you have added or bought are gone too. This cannot be undone. A publisher deletes their own packages first.
+You can delete your account at any time, on the account page. Its pictures, ready jigsaws and rounds are removed with it, also what others have played on its pictures, and the packages you have added or bought are gone too. This cannot be undone. A publisher deletes their own packages first. The central sign-in account, which several of our apps share, is not deleted with it; write to us if you want it deleted.
 
 **If a package you have bought, or a picture in it, is removed, you get your money back.** This applies whether we remove it or the publisher does. You get back the full price of the package. The publisher covers the refund.
 
@@ -62,4 +65,4 @@ If you believe a picture violates your rights, write to [karinauke2@gmail.com](m
 
 We may update these terms. The newest version is always in the app.
 
-*Last updated: 29 November 2026*
+*Last updated: 1 December 2026*

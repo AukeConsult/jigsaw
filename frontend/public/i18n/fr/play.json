@@ -1,4 +1,5 @@
 {
+  "openAccount": "Un compte est ouvert à tous : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer. Il n’est privé qu’après vérification par une connexion.",
   "nameAccount": {"title":"Crée ton compte","button":"Créer mon compte"},
   "keep": {"notice":"Elles sont gardées pour ce navigateur seulement, et supprimées après 30 jours sans utilisation. Crée un compte pour les garder.","logon":"Te connecter à un compte existant ne les y déplace pas.","button":"Créer un compte"},
   "packagesHelp": {
@@ -53,7 +54,7 @@
     "easy": "Facile"
   },
   "account": {
-    "activeBadge": "Actif",
+    "activeBadge": "Actif", "openBadge": "Ouvert à tous",
     "chooseAnother": "Choisir un autre compte",
     "logout": "Se déconnecter",
     "deleteMine": "Supprimer mon compte",
@@ -63,7 +64,7 @@
     "startTitle": "Comment t'appelles-tu ?",
     "lookingUsers": "Recherche des comptes…",
     "notVerified": "{{ name }} est verrouillé pour d'autres connexions. Tu es connecté avec une autre connexion, donc tu ne peux pas jouer avec. Connecte-toi avec la bonne, ou utilise un code de liaison.",
-    "startHelp": "Écris ton nom et appuie sur le bouton : tu crées un nouveau compte ouvert à tous. Tu pourras le verrouiller plus tard avec une connexion.",
+    "startHelp": "Écris ton nom et appuie sur le bouton : tu crées un nouveau compte. Il est ouvert à tous : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer. Il n’est privé qu’après vérification par une connexion.",
     "yourName": "Ton nom",
     "sameName": "Il y a déjà quelqu'un qui s'appelle {{ name }}. C'est toi ?",
     "thatIsMe": "Oui, c'est moi",
@@ -136,7 +137,7 @@
   "helpAll": "Tous les sujets d’aide",
   "infoHelp": "Aide",
   "infoAbout": "À propos",
-  "infoTerms": "Conditions",
+  "infoTerms": "Conditions", "infoPrivacy": "Confidentialité",
   "infoInstall": "Installer",
   "howToPlayTitle": "Comment jouer",
   "howToPlay": "Quand tu as choisi une image et une difficulté, les pièces sont autour de l’image. Fais-les glisser à leur place : une pièce près de sa place s’emboîte, et les pièces qui vont ensemble restent liées. Dans le menu, Image entière montre l’image terminée et Bord seul montre seulement les pièces du bord. Tout est enregistré tout seul, tu peux donc t’arrêter et continuer quand tu veux.",

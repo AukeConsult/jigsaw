@@ -7,8 +7,8 @@ import { LanguageService } from '../core/language.service';
 import { renderMarkdown } from '../core/markdown';
 
 /**
- * **A user guide, shown from its Markdown file** (the document, with no page round it: the app's info page frames it, at `/play/info/help`, `/play/info/about` and `/play/info/terms`): the guide of the language chosen
- * (`i18n/<language>/<name>`), else the English one. Which guide is the input `name` (`jigsaw-guide.md`, `jigsaw-about.md`, `jigsaw-terms.md`, and `jigsaw-company.md`, the fine print under the info pages).
+ * **A user guide, shown from its Markdown file** (the document, with no page round it: the app's info page frames it, at `/play/info/help`, `/play/info/about`, `/play/info/terms` and `/play/info/privacy`): the guide of the language chosen
+ * (`i18n/<language>/<name>`), else the English one. Which guide is the input `name` (`jigsaw-guide.md`, `jigsaw-about.md`, `jigsaw-terms.md`, `jigsaw-privacy.md`, and `jigsaw-company.md`, the fine print under the info pages).
  */
 @Component({
   selector: 'app-guide-document',

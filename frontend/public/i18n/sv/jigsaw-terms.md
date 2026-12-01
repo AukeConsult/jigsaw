@@ -18,19 +18,22 @@ Du får bara lägga in bilder som det är lagligt att publicera. När du lägger
 - personer som går att känna igen på den har samtyckt, och för barn deras föräldrar eller vårdnadshavare,
 - den inte innehåller något olagligt, kränkande, hatiskt eller sexuellt explicit, och inget som kränker någon annans integritet.
 
-Du ensam ansvarar för bilderna du lägger in. Om en bild kränker någons upphovsrätt, integritet eller andra rättigheter bär du risken och eventuella krav.
+Du ensam ansvarar för bilderna du lägger in. Om en bild kränker någons upphovsrätt, integritet eller andra rättigheter bär du risken och eventuella krav. Du måste vara minst 13 år för att ha ett konto och logga in; yngre barn behöver en förälders eller vårdnadshavares tillstånd.
 
 ## 4. Hur vi använder dina bilder
 
 Vi säljer aldrig dina bilder själva, och vi använder dem bara för att driva appen. Om du är utgivare och erbjuder dem i ett paket säljs de på din begäran och för din räkning. För att driva appen:
 
 - lagras bilderna hos vår driftsleverantör (Google Firebase),
-- sparar vi förutom utsnittet hela bilden du lade in, så att du kan beskära den på nytt; bara du och våra administratörer kan se hela bilden, det kameran skrev in i filen (som var den togs) sparas inte, och den tas bort när du tar bort bilden,
-- kan en bild du lägger in skickas till en AI-tjänst (OpenAI) som föreslår namn och kategorier, och namnet och beskrivningen för att översätta dem till appens andra språk,
+- sparar vi förutom utsnittet hela bilden du lade in, så att du kan beskära den på nytt; bara du och våra administratörer kan se hela bilden (i ett konto utan inloggning kan alla som använder kontot se den), det kameran skrev in i filen (som var den togs) sparas inte, och den tas bort när du tar bort bilden,
+- skickas en bild du lägger in, även privata och dolda, till en AI-tjänst (OpenAI) som föreslår namn och kategorier, och namnet och beskrivningen för att översätta dem till appens andra språk,
 - kan en bild du gör offentlig, delar eller lägger i ett paket ses och spelas av andra,
-- när du spelar eller lägger till bilder utan att ange namn skapar vi ett konto utan namn för din webbläsare; det tas bort med sina rundor och bilder efter 30 dagar utan användning,
+- när du spelar eller lägger till bilder utan att ange namn skapar vi ett öppet gästkonto för din webbläsare; inget i det kan delas, och det kan tas bort med sina rundor och bilder när det inte använts på 30 dagar,
 - en länk som görs med Dela visar bilden där du lägger ut den, och den webbplatsen behåller en egen kopia,
-- kan våra administratörer se, ändra eller ta bort bilder när det behövs för att driva tjänsten eller hantera klagomål.
+- är ett konto öppet tills du verifierar det med en inloggning: vem som helst kan välja ett öppet konto med namn, se allt i det, ändra det och radera det,
+- kan våra administratörer se, ändra eller ta bort bilder, rundor och konton, även privata och dolda, för att driva tjänsten eller hantera klagomål.
+
+Hur vi hanterar personuppgifter står i [integritetspolicyn](/play/info/privacy).
 
 ## 5. Paket som säljs av utgivare
 
@@ -50,7 +53,7 @@ Vi får ta bort en bild eller ett paket, eller stänga ett konto, som bryter mot
 
 Du kan när som helst radera dina egna bilder.
 
-Du kan när som helst radera ditt konto, på kontosidan. Dess bilder, färdiga pussel och rundor tas bort med det, även det andra har spelat på bilderna, och de paket du har lagt till eller köpt försvinner också. Det går inte att ångra. En utgivare raderar först sina egna paket.
+Du kan när som helst radera ditt konto, på kontosidan. Dess bilder, färdiga pussel och rundor tas bort med det, även det andra har spelat på bilderna, och de paket du har lagt till eller köpt försvinner också. Det går inte att ångra. En utgivare raderar först sina egna paket. Det centrala inloggningskontot, som flera av våra appar delar, raderas inte med det; skriv till oss om du vill få det raderat.
 
 **Om ett paket du har köpt, eller en bild i det, tas bort får du pengarna tillbaka.** Det gäller oavsett om det är vi eller utgivaren som tar bort det. Du får tillbaka hela priset för paketet. Utgivaren står för återbetalningen.
 
@@ -62,4 +65,4 @@ Om du anser att en bild kränker dina rättigheter, skriv till [karinauke2@gmail
 
 Vi kan uppdatera dessa villkor. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 29 november 2026*
+*Senast uppdaterad: 1 december 2026*

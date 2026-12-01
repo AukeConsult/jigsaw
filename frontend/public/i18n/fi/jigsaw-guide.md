@@ -41,5 +41,5 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 
 - Jotta voit valita kuville **Näytä julkisena** ja kaikki voisivat pelata niitä, tilisi tason pitää olla **Julkaisija**: lähetä sähköpostia osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com) ja pyydä sitä.
 - Voit jakaa yksityisen kuvan myös ystävien kanssa: paina sen alla **Jaa**. Jokainen, joka saa linkin, voi pelata sitä. Kuva näkyy siellä, minne julkaiset linkin.
-- Voit pelata ja lisätä kuvia antamatta nimeä. Ne säilytetään tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Anna nimesi säilyttääksesi ne.
+- Voit pelata ja lisätä kuvia antamatta nimeä. Ne säilytetään tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Anna nimesi säilyttääksesi ne. Nimetön tili ei jaa mitään. Nimellinen tili on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.
 - Paina etusivulla kuvaa pelataksesi sitä. Jos haluat muuttaa omaa kuvaasi, paina avautuvalla sivulla **Muokkaa tai poista** tai etsi se kohdasta **Omat kuvani**.

@@ -11,4 +11,4 @@ Setze das Bild zusammen. Alles wird von selbst gespeichert.
 - Ein Admin setzt hier außerdem die **Klasse** (A, B oder C) von Öffentlichem und ändert **Name und Kategorien**.
 - Aus **Runden** geöffnet, hat das Menü **Zurück zu den Runden**.
 - Die Runde einer anderen Person kann nur angesehen werden: ihr Name ist auf das Bild gestempelt. Das Menü hat dann keine Werkzeuge zum Spielen.
-- Bei einer eigenen Runde verschickt **Herausfordern** eine Einladung. Wer den Link bekommt, sieht die Runde, außer sie ist privat. Bei einem eigenen privaten Bild kann die Person auch das Bild sehen und puzzeln. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete.
+- Bei einer eigenen Runde verschickt **Herausfordern** eine Einladung. Wer den Link bekommt, sieht die Runde, außer sie ist privat. Bei einem eigenen privaten Bild kann die Person auch das Bild sehen und puzzeln. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts.

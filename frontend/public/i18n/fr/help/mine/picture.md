@@ -8,4 +8,4 @@ Modifie une de tes images et vois ses parties.
 - **Supprimer** supprime l’image et toutes ses parties.
 - Affichez les parties en liste ou en cartes.
 - Un admin définit aussi ici la **Classe** (A, B ou C) d’une image publique.
-- Sur une de vos parties, **Défier** envoie une invitation. La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué.
+- Sur une de vos parties, **Défier** envoie une invitation. La personne qui reçoit le lien voit la partie, sauf si elle est privée. Avec une image privée à vous, elle peut aussi voir et reconstituer l’image. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué. Un compte sans nom ne partage rien.

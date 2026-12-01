@@ -18,19 +18,22 @@ Du kan bare legge inn bilder som det er lovlig å publisere. Når du legger inn 
 - personer som kan gjenkjennes på det, har samtykket, og for barn deres foreldre eller foresatte,
 - det ikke inneholder noe ulovlig, krenkende, hatefullt eller seksuelt eksplisitt, og ikke noe som krenker andres personvern.
 
-Du alene er ansvarlig for bildene du legger inn. Hvis et bilde krenker noens opphavsrett, personvern eller andre rettigheter, er risikoen og eventuelle krav dine.
+Du alene er ansvarlig for bildene du legger inn. Hvis et bilde krenker noens opphavsrett, personvern eller andre rettigheter, er risikoen og eventuelle krav dine. Du må være minst 13 år for å ha en konto og logge inn; yngre barn trenger tillatelse fra foreldre eller foresatte.
 
 ## 4. Hvordan vi bruker bildene dine
 
 Vi selger aldri bildene dine selv, og vi bruker dem bare til å drive appen. Hvis du er utgiver og tilbyr dem i en pakke, selges de på din forespørsel og på dine vegne. For å drive appen:
 
 - lagres bildene hos vår driftsleverandør (Google Firebase),
-- tar vi i tillegg til utsnittet vare på hele bildet du la inn, så du kan beskjære det på nytt; bare du og våre administratorer kan se hele bildet, det kameraet skrev inn i filen (som hvor det ble tatt) lagres ikke, og det fjernes når du sletter bildet,
-- kan et bilde du legger inn, bli sendt til en KI-tjeneste (OpenAI) som foreslår navn og kategorier, og navnet og beskrivelsen for å oversette dem til de andre språkene i appen,
+- tar vi i tillegg til utsnittet vare på hele bildet du la inn, så du kan beskjære det på nytt; bare du og våre administratorer kan se hele bildet (i en konto uten innlogging kan alle som bruker kontoen, se det), det kameraet skrev inn i filen (som hvor det ble tatt) lagres ikke, og det fjernes når du sletter bildet,
+- sendes et bilde du legger inn, også private og skjulte, til en KI-tjeneste (OpenAI) som foreslår navn og kategorier, og navnet og beskrivelsen for å oversette dem til de andre språkene i appen,
 - kan et bilde du gjør offentlig, deler eller legger i en pakke, ses og spilles av andre,
-- når du spiller eller legger til bilder uten å oppgi navn, lager vi en konto uten navn for nettleseren din; den fjernes med sine runder og bilder etter 30 dager uten bruk,
+- når du spiller eller legger til bilder uten å oppgi navn, lager vi en åpen gjestekonto for nettleseren din; ingenting i den kan deles, og den kan fjernes med sine runder og bilder når den ikke har vært brukt på 30 dager,
 - en lenke laget med Del viser bildet der du legger den ut, og det nettstedet beholder sin egen kopi,
-- kan våre administratorer se, endre eller fjerne bilder når det trengs for å drive tjenesten eller behandle klager.
+- er en konto åpen til du bekrefter den med en innlogging: hvem som helst kan velge en åpen konto med navn, se alt i den, endre den og slette den,
+- kan våre administratorer se, endre eller fjerne bilder, runder og kontoer, også private og skjulte, for å drive tjenesten eller behandle klager.
+
+Hvordan vi behandler personopplysninger, står i [personvernerklæringen](/play/info/privacy).
 
 ## 5. Pakker som selges av utgivere
 
@@ -50,7 +53,7 @@ Vi kan fjerne et bilde eller en pakke, eller stenge en konto, som bryter disse v
 
 Du kan når som helst slette dine egne bilder.
 
-Du kan når som helst slette kontoen din, på kontosiden. Bildene, de ferdige puslespillene og rundene dens fjernes sammen med den, også det andre har spilt på bildene, og pakkene du har lagt til eller kjøpt, blir også borte. Dette kan ikke angres. En utgiver sletter sine egne pakker først.
+Du kan når som helst slette kontoen din, på kontosiden. Bildene, de ferdige puslespillene og rundene dens fjernes sammen med den, også det andre har spilt på bildene, og pakkene du har lagt til eller kjøpt, blir også borte. Dette kan ikke angres. En utgiver sletter sine egne pakker først. Den sentrale innloggingskontoen, som flere av appene våre deler, slettes ikke sammen med den; skriv til oss hvis du vil ha den slettet.
 
 **Hvis en pakke du har kjøpt, eller et bilde i den, blir fjernet, får du pengene tilbake.** Det gjelder enten det er vi eller utgiveren som fjerner det. Du får tilbake hele prisen for pakken. Utgiveren dekker tilbakebetalingen.
 
@@ -62,4 +65,4 @@ Hvis du mener at et bilde krenker dine rettigheter, skriv til [karinauke2@gmail.
 
 Vi kan oppdatere disse vilkårene. Den nyeste versjonen ligger alltid i appen.
 
-*Sist oppdatert: 29. november 2026*
+*Sist oppdatert: 1. desember 2026*

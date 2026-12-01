@@ -353,7 +353,8 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     if (deps.mayStart && !(await deps.mayStart(jigsaw, user.id))) return bad(res, "This picture is in a package you do not have: add the package to your pictures first.", 403);
     // a picture is cut in the round: the person chooses the number of pieces and the difficulty (a ready jigsaw has its own and refuses a choice)
     const body = req.body as { columns?: unknown; rows?: unknown; snapPercent?: unknown; timed?: unknown; private?: unknown; cutShape?: unknown; challengeOf?: unknown };
-    if (res.locals.privateRound) body.private = true; // started through a link to a private picture: nobody else looks at it
+    // started through a link to a private picture, or by an account without a name (which shares nothing): nobody else looks at it
+    if (res.locals.privateRound || !user.name) body.private = true;
     // a challenge is taken with the exact cut of the other round; a ready jigsaw's round is the same for everybody, and is started as any other. Both rounds are marked with the id of the challenge
     let other: PlaySpec | null = null;
     if (body.challengeOf !== undefined) {
@@ -521,6 +522,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     if (!(await jigsawOf(req, res))) return;
     const flag = (req.body as { private?: unknown } | undefined)?.private;
     if (typeof flag !== "boolean") return bad(res, "Say whether the round is private: yes or no.");
+    if (flag === false && (res.locals.round as PlaySpec | undefined)?.userName === "") return bad(res, "An account without a name shares nothing: make an account first.", 409);
     await changePlay(req, res, (play) => Plays.withPrivacy(play, flag));
   });
 

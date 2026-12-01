@@ -18,19 +18,22 @@ Saat lisätä vain kuvia, jotka on laillista julkaista. Lisäämällä kuvan vak
 - siitä tunnistettavat henkilöt ovat antaneet suostumuksensa, ja lasten kohdalla heidän vanhempansa tai huoltajansa,
 - siinä ei ole mitään laitonta, loukkaavaa, vihamielistä tai seksuaalisesti avointa eikä mitään, mikä loukkaa toisen yksityisyyttä.
 
-Vastaat yksin lisäämistäsi kuvista. Jos kuva loukkaa jonkun tekijänoikeutta, yksityisyyttä tai muita oikeuksia, riski ja mahdolliset vaatimukset ovat sinun.
+Vastaat yksin lisäämistäsi kuvista. Jos kuva loukkaa jonkun tekijänoikeutta, yksityisyyttä tai muita oikeuksia, riski ja mahdolliset vaatimukset ovat sinun. Sinun on oltava vähintään 13-vuotias, jotta voit pitää tiliä ja kirjautua; nuorempi lapsi tarvitsee vanhemman tai huoltajan luvan.
 
 ## 4. Miten käytämme kuviasi
 
 Emme koskaan itse myy kuviasi, ja käytämme niitä vain sovelluksen toimintaan. Jos olet julkaisija ja tarjoat niitä paketissa, ne myydään pyynnöstäsi ja puolestasi. Sovelluksen toimintaa varten:
 
 - kuvat tallennetaan palveluntarjoajallemme (Google Firebase),
-- säilytämme rajatun osan lisäksi koko lisäämäsi kuvan, jotta voit rajata sen uudelleen; vain sinä ja ylläpitäjämme voimme nähdä koko kuvan, kameran tiedostoon kirjoittamia tietoja (kuten kuvauspaikkaa) ei säilytetä, ja koko kuva poistetaan, kun poistat kuvan,
-- lisäämäsi kuva voidaan lähettää tekoälypalveluun (OpenAI), joka ehdottaa nimeä ja luokkia, ja nimi ja kuvaus käännettäviksi sovelluksen muille kielille,
+- säilytämme rajatun osan lisäksi koko lisäämäsi kuvan, jotta voit rajata sen uudelleen; vain sinä ja ylläpitäjämme voimme nähdä koko kuvan (tilillä, jolla ei ole kirjautumista, kaikki tiliä käyttävät näkevät sen), kameran tiedostoon kirjoittamia tietoja (kuten kuvauspaikkaa) ei säilytetä, ja koko kuva poistetaan, kun poistat kuvan,
+- lisäämäsi kuva, myös yksityinen ja piilotettu, lähetetään tekoälypalveluun (OpenAI), joka ehdottaa nimeä ja luokkia, ja nimi ja kuvaus käännettäviksi sovelluksen muille kielille,
 - muut voivat nähdä ja pelata kuvaa, jonka teet julkiseksi, jaat tai lisäät pakettiin,
-- kun pelaat tai lisäät kuvia antamatta nimeä, teemme selaimellesi nimettömän tilin; se poistetaan kierroksineen ja kuvineen 30 päivän käyttämättömyyden jälkeen,
+- kun pelaat tai lisäät kuvia antamatta nimeä, teemme selaimellesi avoimen vierastilin; siltä ei voi jakaa mitään, ja se voidaan poistaa kierroksineen ja kuvineen, kun sitä ei ole käytetty 30 päivään,
 - Jaa-toiminnolla tehty linkki näyttää kuvan siellä, minne julkaiset sen, ja se sivusto säilyttää oman kopionsa,
-- ylläpitäjämme voivat katsella, muuttaa tai poistaa kuvia, kun palvelun ylläpito tai valitusten käsittely sitä vaatii.
+- tili on avoin, kunnes vahvistat sen kirjautumisella: kuka tahansa voi valita avoimen nimellisen tilin, nähdä kaiken siinä, muuttaa sitä ja poistaa sen,
+- ylläpitäjämme voivat katsella, muuttaa tai poistaa kuvia, kierroksia ja tilejä, myös yksityisiä ja piilotettuja, palvelun ylläpitämiseksi tai valitusten käsittelemiseksi.
+
+Henkilötietojen käsittelystä kerrotaan [tietosuojaselosteessa](/play/info/privacy).
 
 ## 5. Julkaisijoiden myymät paketit
 
@@ -50,7 +53,7 @@ Voimme poistaa kuvan tai paketin tai sulkea tilin, joka rikkoo näitä ehtoja ta
 
 Voit poistaa omat kuvasi milloin tahansa.
 
-Voit poistaa tilisi milloin tahansa tilisivulla. Sen kuvat, valmiit palapelit ja kierrokset poistetaan tilin mukana, myös se, mitä muut ovat kuvilla pelanneet, ja lisäämäsi tai ostamasi paketit katoavat myös. Tätä ei voi perua. Julkaisija poistaa ensin omat pakettinsa.
+Voit poistaa tilisi milloin tahansa tilisivulla. Sen kuvat, valmiit palapelit ja kierrokset poistetaan tilin mukana, myös se, mitä muut ovat kuvilla pelanneet, ja lisäämäsi tai ostamasi paketit katoavat myös. Tätä ei voi perua. Julkaisija poistaa ensin omat pakettinsa. Keskitettyä kirjautumistiliä, jota useat sovelluksemme käyttävät, ei poisteta sen mukana; kirjoita meille, jos haluat sen poistettavan.
 
 **Jos ostamasi paketti tai sen kuva poistetaan, saat rahasi takaisin.** Tämä koskee sekä meidän että julkaisijan tekemää poistoa. Saat takaisin paketin koko hinnan. Julkaisija maksaa hyvityksen.
 
@@ -62,4 +65,4 @@ Jos katsot, että kuva loukkaa oikeuksiasi, kirjoita osoitteeseen [karinauke2@gm
 
 Voimme päivittää näitä ehtoja. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 29. marraskuuta 2026*
+*Päivitetty viimeksi: 1. joulukuuta 2026*

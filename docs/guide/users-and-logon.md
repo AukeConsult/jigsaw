@@ -88,11 +88,12 @@ The gate keeps an account 10 seconds (`USER_KEEP_MS`) so each call is not a read
 
 ## Accounts without a name (anonymous)
 Somebody who plays or adds a picture without an account gets one (`models/shared/anonymous.ts`, `functions/src/jigsaw/anonymous.ts`; tests: `visitor-rules.test.ts`).
-- **An ordinary account that is not verified, with an empty name and alias** (which is what says it is one: `Anonymous.is`, told to the page as `anonymous`). It has the same rights and limits as any account that is not verified: no special rules. **Do not add one.**
+- **It is open on purpose** (decided 2026-12-01): no password, for fast and simple use, by the person's own choice; the question before playing or saving a picture says so (V2).
+- **An ordinary account that is not verified, with an empty name and alias** (which is what says it is one: `Anonymous.is`, told to the page as `anonymous`). It has the same rights and limits as any account that is not verified, **with one special rule: it shares nothing** (V15, decided 2026-12-01). Do not add another.
 - **Made when it is first needed** (`POST /jigsaw-users/anonymous`; looking makes none), by the database like every account, and kept in the browser as `jigsaw.anonId` (and as the account that plays), also through a sign-out. `JigsawUserService.ensure` is what makes or takes it.
 - **Not in the list of accounts to choose from** (the list is the accounts that have a name), so the admin's page of levels does not show it either.
 - **Giving a name is the ordinary change** (`PUT /jigsaw-users/:id {name, username}`, 409 when the alias is taken), under the same UID; its pictures and rounds then say the name.
-- **Like every account that is open, whoever knows its id can act as it.** A link to one of its pictures, or a round others can see, carries the id.
+- **Like every account that is open, whoever knows its id can act as it, so no answer says it to anybody else** (see "No answer says another account's id"): it is shared with nobody, and kept by the browser alone.
 - **Removed with its pictures, rounds and hearts after 30 days without use** (a few each time a new one is made; one that has a sign-in is kept). 20 new ones an hour from one address and 500 on one instance (a brake, not an exact limit).
 - **The guests of an earlier version** (`jigsaw-guests`, ids `guest.…`) are made no more: on the next visit a guest's rounds are moved into an account without a name (`POST /jigsaw-users/:id/take-guest`), and old ones are removed as before (90 days).
 
@@ -102,9 +103,9 @@ Each rule has the same number in its test: **S** = `functions/test/visitor-rules
 | | Rule | Test |
 |---|---|---|
 | V1 | Looking makes no account. | S, B |
-| V2 | An account is made only when an action needs it (saving a picture, starting a round), and only after asking "Do you already have an account?". Going on without comes first; the two choices look the same. **Before a puzzle is started it is asked of an account without a name too** (the page before the puzzle and Take the challenge, `mayHaveAccountElsewhere`); neither page has another note about the missing name. The account page has, first of all for somebody with no account and nobody signed in, **Continue without logging on** (back to the picture or Add picture they came from, else home; the account without a name the browser has had plays again). | B |
+| V2 | An account is made only when an action needs it (saving a picture, starting a round), and only after asking "Do you already have an account?". Going on without comes first; the two choices look the same. **Before a puzzle is started or a picture is saved it is asked of an account without a name too** (the page before the puzzle, Take the challenge and Add picture, `mayHaveAccountElsewhere`); **the question says that going on adds what is played and uploaded to an open guest account**; neither page has another note about the missing name. The account page has, first of all for somebody with no account and nobody signed in, **Continue without logging on** (back to the picture or Add picture they came from, else home; the account without a name the browser has had plays again). | B |
 | V3 | It is an ordinary account that is not verified, with an empty name and alias; the database makes its UID; the browser keeps it. | S, B |
-| V4 | It has the rights and limits of any account that is not verified: at most 5 pictures, none public, no packages; sharing, the AI and rounds as for anybody. | S |
+| V4 | It has the rights and limits of any account that is not verified: at most 5 pictures, none public, no packages; the AI and rounds as for anybody (but see V15). | S |
 | V5 | It is not in the list of accounts to choose from. | S |
 | V6 | Making an account is giving it a name and an alias, right where it is asked for: the same UID, an account that is not verified from then on; its pictures and rounds say the name; an alias somebody has is refused. **It is not asked of somebody signed in with a login that is verified for an account**, also while the one without a name plays (`Anonymous.asksForAccount`). | S, B |
 | V7 | Logging on to another account moves nothing to it, and the page says so. | S, B |
@@ -115,6 +116,13 @@ Each rule has the same number in its test: **S** = `functions/test/visitor-rules
 | V12 | Logon is asked for when an action needs it, always. The menu of somebody with no account has Add picture where Logon was and the Filter, and no Packages; an account without a name has Logon. The home page menu ends, for everybody, with a person icon without words to the same page, and has no worded Logon. | B |
 | V13 | A locked account nobody is signed in with can not be saved to: it signs in first. | S |
 | V14 | After Save of a new picture the person stays on the picture (its page), and Start playing there leads to the puzzle. | B |
+| V15 | **It shares nothing:** no link of a picture of its own (409, and one sent earlier opens nothing for somebody new), no Share or Challenge on any page, and its rounds are private whatever is asked (`Plays.isPrivate`), also those an earlier version made public; they stay private when it gets a name, until the person shows them. | S |
+
+## An account is private only when it is verified with a sign-in
+Decided 2026-12-01: **every account with no verified sign-in is open, and that is said clearly wherever it matters**: in the question before playing or saving without a name (`play-have-account`), in the form that names an account (`play-name-account`), in "Make my own account", as a badge on top of the account page and in its Sign-ins, in the help and the guide. A new way of making or naming an account says it too.
+
+## No answer says another account's id
+For an account that needs no login the id is all it takes to act as it. So **every answer of the API has a stand-in (`p.<…>`) in place of the id of any account but the asker's own** (`functions/src/jigsaw/public-ids.ts`: the fields `userId`, `ownerUid` and `owners`; an admin is told them all). The same account always has the same stand-in, so names are looked up (`?ids=`) and the filter by publisher works (`?owners=`): only the server turns one back, and only there; as the account that acts it is nobody's. **The one exception is the directory of accounts** (`GET /jigsaw-users`, by alias): an open account is there to be chosen (decided 2026-12-01: the list is kept). Test: `functions/test/public-ids.test.ts`. A new field of an answer that holds an account id has one of those names.
 
 ## Limits of an account that is not verified
 **An account with no verified login:**

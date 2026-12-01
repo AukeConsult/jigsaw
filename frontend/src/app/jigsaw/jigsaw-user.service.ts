@@ -50,7 +50,7 @@ export class JigsawUserService {
     return !this.user() && !storedUserId();
   }
 
-  /** Whether somebody here may have an account from before, and so is asked before a puzzle is started (`play-have-account`): no account is chosen, or the one that plays has no name. */
+  /** Whether somebody here may have an account from before, and so is asked before a puzzle is started or a picture is saved (`play-have-account`): no account is chosen, or the one that plays has no name. */
   mayHaveAccountElsewhere(): boolean {
     return this.mayBecomeAnonymous() || this.anonymous();
   }

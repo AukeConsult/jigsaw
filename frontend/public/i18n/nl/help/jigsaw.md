@@ -11,4 +11,4 @@ Leg de afbeelding. Alles wordt vanzelf bewaard.
 - Een admin stelt hier ook de **Klasse** (A, B of C) van wat openbaar is in en wijzigt **Naam en categorieën**.
 - Geopend vanuit **Rondes** heeft het menu **Terug naar rondes**.
 - De ronde van een ander kun je alleen bekijken: de naam staat op de afbeelding gestempeld. Het menu heeft dan geen hulpmiddelen om te spelen.
-- Bij een eigen ronde verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet de ronde, tenzij die privé is. Bij een eigen privéafbeelding kan die persoon de afbeelding ook zien en leggen. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten.
+- Bij een eigen ronde verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet de ronde, tenzij die privé is. Bij een eigen privéafbeelding kan die persoon de afbeelding ook zien en leggen. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets.

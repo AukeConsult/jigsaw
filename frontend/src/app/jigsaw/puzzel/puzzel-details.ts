@@ -19,6 +19,8 @@ import { JigsawUserService } from '../jigsaw-user.service';
 export class PuzzelDetails {
   protected readonly round = inject(PuzzelRound);
   private readonly users = inject(JigsawUserService);
+  /** an account without a name shares nothing: no choice of who sees the round, no Challenge */
+  protected readonly nameless = this.users.anonymous;
 
   /** the round was deleted for good */
   readonly deleted = output<void>();

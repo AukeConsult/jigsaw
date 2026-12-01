@@ -1,4 +1,5 @@
 {
+  "openAccount": "En konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Den er først privat, når du har bekræftet den med et login.",
   "nameAccount": {"title":"Opret din konto","button":"Opret min konto"},
   "keep": {"notice":"Disse gemmes kun til denne browser og slettes efter 30 dage uden brug. Opret en konto for at beholde dem.","logon":"Logger du ind på en konto, du allerede har, flyttes de ikke dertil.","button":"Opret konto"},
   "packagesHelp": {
@@ -53,7 +54,7 @@
     "easy": "Let"
   },
   "account": {
-    "activeBadge": "Aktiv",
+    "activeBadge": "Aktiv", "openBadge": "Åben for alle",
     "chooseAnother": "Vælg en anden konto",
     "logout": "Log ud",
     "deleteMine": "Slet min konto",
@@ -63,7 +64,7 @@
     "startTitle": "Hvad hedder du?",
     "lookingUsers": "Leder efter kontiene…",
     "notVerified": "{{ name }} er låst til andre logins. Du er logget ind med et andet login, så du kan ikke spille med den. Log ind med det rigtige, eller brug en linkkode.",
-    "startHelp": "Skriv dit navn og tryk på knappen: du opretter en ny konto, som er åben for alle. Du kan låse den senere med et login.",
+    "startHelp": "Skriv dit navn og tryk på knappen: du opretter en ny konto. Den er åben for alle: enhver kan vælge den, se alt i den og slette den. Den er først privat, når du har bekræftet den med et login.",
     "yourName": "Dit navn",
     "sameName": "Der er allerede en, der hedder {{ name }}. Er det dig?",
     "thatIsMe": "Ja, det er mig",
@@ -136,7 +137,7 @@
   "helpAll": "Alle hjælpeemner",
   "infoHelp": "Hjælp",
   "infoAbout": "Om",
-  "infoTerms": "Vilkår",
+  "infoTerms": "Vilkår", "infoPrivacy": "Privatliv",
   "infoInstall": "Installer",
   "howToPlayTitle": "Sådan spiller du",
   "howToPlay": "Når du har valgt billede og sværhedsgrad, ligger brikkerne rundt om billedet. Træk dem derhen, hvor de hører hjemme: en brik tæt på sin plads klikker på plads, og brikker, der passer, hænger sammen. I menuen viser Hele billedet det færdige billede, og Kun kanten viser kun kantbrikkerne. Alt gemmes af sig selv, så du kan holde pause og fortsætte når som helst.",

@@ -67,9 +67,9 @@
   },
   "userLogins": {
     "title": "Skydda kontot med användarnamn och lösenord",
-    "openNoLogin": "Det här kontot är öppet för alla.",
+    "openNoLogin": "Det här kontot är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Verifiera det med en inloggning för att göra det privat.",
     "signIn": "Lås det här kontot med användarnamn och lösenord",
-    "openSignedIn": "Det här kontot är öppet för alla. Lås det med ditt användarnamn och lösenord, så kan bara du använda det.",
+    "openSignedIn": "Det här kontot är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Lås det med din inloggning för att göra det privat.",
     "protect": "Lås det här kontot med mitt användarnamn och lösenord",
     "onlyThese": "Det här kontot är låst. Bara de här inloggningarna kan använda det, en i taget.",
     "loading": "Letar efter inloggningarna…",

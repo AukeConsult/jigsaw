@@ -41,5 +41,5 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 
 - Om afbeeldingen op **Openbaar tonen** te zetten, zodat iedereen ze kan spelen, moet je als **Uitgever** worden goedgekeurd: stuur een e-mail naar [karinauke2@gmail.com](mailto:karinauke2@gmail.com) en vraag erom.
 - Je kunt een privé-afbeelding ook met vrienden delen: tik eronder op **Delen**. Iedereen die de link krijgt, kan hem spelen. Waar je de link plaatst, is de afbeelding te zien.
-- Je kunt spelen en afbeeldingen toevoegen zonder je naam op te geven. Ze worden voor deze browser bewaard en na 30 dagen zonder gebruik verwijderd. Geef je naam om ze te houden.
+- Je kunt spelen en afbeeldingen toevoegen zonder je naam op te geven. Ze worden voor deze browser bewaard en na 30 dagen zonder gebruik verwijderd. Geef je naam om ze te houden. Een account zonder naam deelt niets. Een account met een naam is pas privé nadat je het met een login hebt bevestigd.
 - Druk op de startpagina op een afbeelding om haar te spelen. Wil je een eigen afbeelding wijzigen, druk dan op **Bewerken of verwijderen** op de pagina die opengaat, of zoek haar onder **Mijn afbeeldingen**.

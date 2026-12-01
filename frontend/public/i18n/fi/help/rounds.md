@@ -8,4 +8,4 @@ Palapelit, joita muut tekevät ja ovat ratkaisseet, viimeksi työstetty ensin.
 - Näytä ne luettelona tai kortteina.
 - Omat kierroksesi näkyvät listallasi aina. Valitse jokaiselle **Näytä julkisena** tai **Näytä yksityisenä**.
 - Muiden kierrokset näkyvät vain, kun niiden valinta on **Näytä julkisena** ja kaikki näkevät kuvan.
-- Omalla kierroksellasi **Haasta** lähettää kutsun. Linkin saaja näkee kierroksen, ellei se ole yksityinen. Oman yksityisen kuvasi hän voi myös nähdä ja koota. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja.
+- Omalla kierroksellasi **Haasta** lähettää kutsun. Linkin saaja näkee kierroksen, ellei se ole yksityinen. Oman yksityisen kuvasi hän voi myös nähdä ja koota. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja. Nimetön tili ei jaa mitään.

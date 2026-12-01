@@ -11,10 +11,6 @@ Taking a photo to make a picture of is switched off for now: nothing in the app 
 - **The native apps ask for no camera** (commented out, each with a TODO): `NSCameraUsageDescription` in `Info.plist`, the camera app query in `AndroidManifest.xml`, and the camera in `PermissionRequested` of `MainWindow.xaml.cs`. They reach people with a new build.
 - **The help** (`jigsaw-guide.md`) no longer says "or take a photo".
 
-## Welcome splash: set its life back to a day
-
-For a test, `WelcomeSplash.TTL_MS` (`welcome-splash.ts`) is 5 minutes. **Set it back to a day, `24 * 60 * 60 * 1000`, before a deploy**, and the same in `functions/test/welcome-splash.test.ts`; then take this chapter away.
-
 ## Future account settings
 
 The settings of how a round looks are not chosen in a round any more: they will be in the account settings (the preferences, `/play/account/preferences`, `frontend/src/play/pages/account-prefs/`), where the person chooses them once, for every round.
@@ -39,6 +35,15 @@ To do:
 - [ ] Decide what an account's choice means for a round that has chosen for itself (the round's own choice, the account's, or the jigsaw's), and write it in `docs/guide/rounds-and-plays.md`.
 - [ ] Use the account's choice when a round is drawn (`puzzel-round.ts`), and remove what is left of the round-level choice (`overrides`, `PlayOverrides`, `Plays.effective`) if it is not needed.
 - [ ] Remember the choice on the device too (`readPreference`/`writePreference`, rule 12 in `CLAUDE.md`), so it is there before the account is read.
+
+## The central account: mark which apps use it, then delete
+
+Deleting an account here removes everything made in this app, but not the sign-in and `user-account/<uid>`: they are shared by several apps (decided 2026-12-01: not deleted from here for now). The privacy statement (`jigsaw-privacy.md`) says so.
+
+To do:
+
+- [ ] Mark on the central account which apps use it (agree it with Seven Friends; the jigsaw writes only the sign-in fields of `user-account` now).
+- [ ] Let a person delete the central account when no other app uses it, and until then decide how a request to delete it is handled by hand.
 
 ## Style sheets
 

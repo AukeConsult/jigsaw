@@ -61,14 +61,14 @@ describe("the page of a posted link", () => {
   it("tells the picture, its name and the invitation of a public picture", async () => {
     const { page, picture } = setup();
     const p = await picture("everyone");
-    const got = await page(`/s/${p.id}?l=nb`);
+    const got = await page(`/s/${p.id}`);
     expect(got.status).toBe(200);
     expect(got.headers["content-type"]).toContain("text/html");
     expect(meta(got.text, "og:title")).toBe("Our cat");
-    expect(meta(got.text, "og:description")).toBe(`${SharePage.words("nb").invite} On the stairs.`);
+    expect(meta(got.text, "og:description")).toBe(`${SharePage.words("en").invite} On the stairs.`);
     expect(meta(got.text, "og:image")).toBe(image(p.id));
-    expect(meta(got.text, "og:url")).toBe(`${SITE}/s/${p.id}?l=nb`);
-    expect(meta(got.text, "og:locale")).toBe("nb_NO");
+    expect(meta(got.text, "og:url")).toBe(`${SITE}/s/${p.id}`);
+    expect(meta(got.text, "og:locale")).toBe("en_GB");
     expect(meta(got.text, "twitter:card")).toBe("summary_large_image");
     expect(got.text).toContain(`href="/play/pictureview/${p.id}"`);
   });
@@ -76,12 +76,12 @@ describe("the page of a posted link", () => {
   it("shows the picture of a public one in an invitation to a challenge, and takes a person to the round", async () => {
     const { page, picture } = setup();
     const p = await picture("everyone");
-    const got = await page(`/s/${p.id}/challenge/play1?l=nb`);
+    const got = await page(`/s/${p.id}/challenge/play1`);
     expect(got.status).toBe(200);
-    expect(meta(got.text, "og:title")).toBe("Puslespillutfordring – Our cat"); // the card alone says it is a challenge
-    expect(meta(got.text, "og:description")).toBe(SharePage.words("nb").challenge);
+    expect(meta(got.text, "og:title")).toBe("Puzzle challenge – Our cat"); // the card alone says it is a challenge
+    expect(meta(got.text, "og:description")).toBe(SharePage.words("en").challenge);
     expect(meta(got.text, "og:image")).toBe(image(p.id));
-    expect(meta(got.text, "og:url")).toBe(SharePage.challengeLink(SITE, p.id, "play1", "nb"));
+    expect(meta(got.text, "og:url")).toBe(SharePage.challengeLink(SITE, p.id, "play1"));
     expect(got.text).toContain(`href="/play/challenge/${p.id}/play1"`);
   });
 
@@ -89,8 +89,8 @@ describe("the page of a posted link", () => {
     const { page, picture, keyOf, renew } = setup();
     const p = await picture("owner");
     const key = await keyOf(p.id);
-    const got = await page(`/s/${p.id}/challenge/play1?l=nb&k=${key}`);
-    expect(meta(got.text, "og:title")).toBe("Puslespillutfordring – Our cat");
+    const got = await page(`/s/${p.id}/challenge/play1?k=${key}`);
+    expect(meta(got.text, "og:title")).toBe("Puzzle challenge – Our cat");
     expect(meta(got.text, "og:image")).toBe(image(p.id, `?k=${key}`));
     expect(got.text).toContain(`href="/play/challenge/${p.id}/play1#k=${key}"`);
     expect(got.headers["cache-control"]).toBe("private, no-store");
@@ -143,7 +143,7 @@ describe("the page of a posted link", () => {
     const { page, picture, keyOf } = setup();
     const p = await picture("owner");
     const key = await keyOf(p.id);
-    const got = await page(`/s/${p.id}?l=en&k=${key}`);
+    const got = await page(`/s/${p.id}?k=${key}`);
     expect(meta(got.text, "og:title")).toBe("Our cat");
     expect(meta(got.text, "og:image")).toBe(image(p.id, `?k=${key}`));
     expect(got.text).toContain(`href="/play/pictureview/${p.id}#k=${key}"`);
@@ -198,15 +198,13 @@ describe("the page of a posted link", () => {
     expect(got.text).not.toContain("alert(1)");
   });
 
-  it("is in the language of the link, with the translation of the words, and never asks the AI", async () => {
+  it("is in the language the picture is written in, with the translation of the words, and never asks the AI", async () => {
     const { page, picture, jigsaws, translated } = setup();
-    const p = await picture("everyone", { language: "en" });
-    await jigsaws.update(p.id, { ...p, translations: { de: { name: "Unsere Katze", description: "Auf der Treppe." } } });
-    expect(meta((await page(`/s/${p.id}?l=de`)).text, "og:title")).toBe("Unsere Katze");
-    const french = await page(`/s/${p.id}?l=fr`);
-    expect(meta(french.text, "og:title")).toBe("Our cat"); // not translated: as written
-    expect(french.text).toContain('<html lang="fr">');
-    expect(meta((await page(`/s/${p.id}`)).text, "og:locale")).toBe("en_GB"); // no language said: the picture's
+    const p = await picture("everyone", { language: "de", name: "Unsere Katze" });
+    await jigsaws.update(p.id, { ...p, translations: { en: { name: "Our cat in English", description: "" } } });
+    const got = await page(`/s/${p.id}`);
+    expect(meta(got.text, "og:title")).toBe("Unsere Katze");
+    expect(meta(got.text, "og:locale")).toBe("de_DE");
     expect(translated()).toBe(0);
   });
 
@@ -216,9 +214,10 @@ describe("the page of a posted link", () => {
     expect(text.endsWith("…")).toBe(true);
   });
 
-  it("is linked to with the language, and the key of a private picture", () => {
-    expect(SharePage.link("https://a.b", "abcd1234", "sv")).toBe("https://a.b/s/abcd1234?l=sv");
-    expect(SharePage.link("https://a.b", "abcd1234", "sv", "KEY")).toBe("https://a.b/s/abcd1234?l=sv&k=KEY");
+  it("is linked to with what is shared and nothing else, and the key of a private picture", () => {
+    expect(SharePage.link("https://a.b", "abcd1234")).toBe("https://a.b/s/abcd1234");
+    expect(SharePage.link("https://a.b", "abcd1234", "KEY")).toBe("https://a.b/s/abcd1234?k=KEY");
+    expect(SharePage.challengeLink("https://a.b", "abcd1234", "play1")).toBe("https://a.b/s/abcd1234/challenge/play1");
   });
 });
 

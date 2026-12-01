@@ -20,6 +20,7 @@ import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pi
 import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions } from "../models";
 import { ImageAccess } from "./image-access";
 import { SecretSource, ViewKeys, firestoreSecret } from "./view-key";
+import { PublicIds, hideAccountIds } from "./public-ids";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
 import { PlayStore, allRoundsRouter, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
@@ -77,6 +78,9 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // the level of an account (user, publisher, admin): what it may do beyond playing; it counts only for an account that needs a login, which the gate has checked (`UserLevels.of`)
   const levels = stores.levels ?? userLevels(users, stores.now);
   const isAdmin = async (me: string | undefined) => UserLevels.isAdmin(await levels.of(me));
+  // the secret of the keys: of the pictures, of the links, and of the stand-ins for account ids
+  const viewSecret = stores.viewKeySecret ?? firestoreSecret();
+  router.use(hideAccountIds(new PublicIds(viewSecret), isAdmin)); // no answer says another account's id (`public-ids.ts`)
   router.use("/jigsaw-levels", userLevelRouter(users, levels, logons.forget));
   const playerOf = (userId: string) => users.get(userId);
   // the account of a visitor without a name (`anonymous.ts`): an account like any other, made when first needed; the guests of an earlier version are moved into one
@@ -124,8 +128,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   };
   const packagesOfAccount = boughtRouter({ bought, packageFor, accountOf: async (userId) => (await users.get(userId)) ?? null, isAdmin: (me) => isAdmin(me), now: stores.now ?? Date.now });
   // a link to a private picture opens it for whoever has the link (`share-link.ts`)
-  const viewSecret = stores.viewKeySecret ?? firestoreSecret();
-  const shareKeys = new ShareKeys(viewSecret, stores.shares ?? firestoreShareStore());
+  const shareKeys = new ShareKeys(viewSecret, stores.shares ?? firestoreShareStore(), async (ownerUid) => Anonymous.is(await users.get(ownerUid))); // an account without a name shares nothing
   // A jigsaw only its owner sees (`visibility: "owner"`) is seen by its owner and by the players who have a round on it (they keep what they started); nobody else sees it,
   // its rounds either. A player who is not the owner cannot start another round of it. (The header `X-Jigsaw-User` is the UID of who asks.)
   const isOwnerOf = (c: { ownerUid?: string }, me: string | undefined) => !!me && c.ownerUid === me;
@@ -234,11 +237,11 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     await Promise.all((await plays.listOfUser(userId)).map((r) => plays.remove(r.jigsawId, r.play.id)));
     await Promise.all((await favorites.list(userId)).map((jigsawId) => favorites.remove(userId, jigsawId)));
   };
-  // an account without a name that got one: its pictures and rounds say it
+  // an account without a name that got one: its pictures and rounds say it (the rounds made without one stay private)
   const renameAccount = async (userId: string, name: string): Promise<void> => {
     // only the author is written: what the search gives is a summary, and saving that as the whole jigsaw would lose the rest of it
     for (const owned of await search.ofOwner(userId, SEARCH_MAX_READ, true)) await written(patchById(jigsaw, owned.id, { set: { author: name }, remove: [] }));
-    await Promise.all((await plays.listOfUser(userId)).map((r) => plays.update(r.jigsawId, r.play.id, (cur) => ({ ...cur, play: { ...cur.play, userName: name } }))));
+    await Promise.all((await plays.listOfUser(userId)).map((r) => plays.update(r.jigsawId, r.play.id, (cur) => ({ ...cur, play: { ...cur.play, userName: name, private: true as const } }))));
   };
   // the rounds of a player over all the jigsaws, in one question: what the home page asks about the private pictures of others and the solved ones
   const roundsOf = async (userId: string) => (await plays.listOfUser(userId)).map((r) => ({ jigsawId: r.jigsawId, solved: r.play.status === "solved" }));

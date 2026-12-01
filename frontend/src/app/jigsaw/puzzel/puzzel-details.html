@@ -31,7 +31,7 @@
     }
 
     <!-- who sees the round, for its player: public (others see it among the rounds of the picture) or private (only the player); saved at once -->
-    @if (!round.viewOnly() && round.play(); as play) {
+    @if (!round.viewOnly() && !nameless() && round.play(); as play) {
       <fieldset class="mb-3">
         <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the round' }}</legend>
         <div class="d-flex flex-wrap gap-2">
@@ -44,7 +44,7 @@
     }
 
     <!-- invite somebody to a challenge: on a round of one's own -->
-    @if (!round.viewOnly() && !round.item()?.noShare && round.play(); as play) {
+    @if (!round.viewOnly() && !nameless() && !round.item()?.noShare && round.play(); as play) {
       <app-challenge-button class="d-block text-center mb-3" [jigsawId]="play.jigsawId" [playId]="play.id" />
     }
 

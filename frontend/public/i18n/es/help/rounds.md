@@ -8,4 +8,4 @@ Los puzles que otros están haciendo y han resuelto, primero los trabajados más
 - Muéstralas en lista o en tarjetas.
 - Tus propias partidas siempre aparecen en tu lista. Elige **Vista pública** o **Vista privada** en cada una.
 - Las partidas de otros solo aparecen si están en **Vista pública** y todos ven la imagen.
-- En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida, salvo que sea privada. Con una imagen privada tuya, también puede ver y montar la imagen. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos.
+- En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida, salvo que sea privada. Con una imagen privada tuya, también puede ver y montar la imagen. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada.
