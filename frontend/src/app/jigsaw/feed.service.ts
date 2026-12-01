@@ -45,10 +45,10 @@ export class FeedService {
   }
 
   /** A package with all its public pictures, whether the account has got it and may play them (for its page); null when there is no such package. */
-  async package(id: string): Promise<{ item: FeedItem; pictures: JigsawSummary[]; bought: boolean } | null> {
+  async package(id: string): Promise<{ item: FeedItem; pictures: JigsawSummary[]; bought: boolean; expired: boolean } | null> {
     try {
-      const found = await firstValueFrom(this.http.get<{ item: FeedItemData; pictures: JigsawSummary[]; bought: boolean }>(`${environment.jigsawApi}/jigsaw-feed/package/${encodeURIComponent(id)}`));
-      return { item: FeedItems.of(found.item), pictures: found.pictures, bought: found.bought };
+      const found = await firstValueFrom(this.http.get<{ item: FeedItemData; pictures: JigsawSummary[]; bought: boolean; expired?: boolean }>(`${environment.jigsawApi}/jigsaw-feed/package/${encodeURIComponent(id)}`));
+      return { item: FeedItems.of(found.item), pictures: found.pictures, bought: found.bought, expired: !!found.expired };
     } catch {
       return null;
     }

@@ -74,7 +74,7 @@
       @if (jigsaw(); as j) {
         <!-- the choice of the pieces and the difficulty, which starts the round -->
         <!-- (hidden, not taken away, while the question is asked: what was chosen stays) -->
-        <app-round-choice [class.d-none]="!!asking()" [jigsaw]="j" [solved]="solved()" [busy]="busy()" [askWho]="!byLink() && !visitor()" (chosen)="start($event)" (cancelled)="back()" />
+        <app-round-choice [class.d-none]="!!asking()" [jigsaw]="j" [solved]="solved()" [busy]="busy()" [askWho]="!visitor()" (chosen)="start($event)" (cancelled)="back()" />
         @if (asking()) {
           <play-have-account [busy]="busy()" (continued)="asVisitor()" (existing)="toAccount()" />
         }

@@ -7,4 +7,4 @@ Alle puzzels die je hebt gespeeld of aan het spelen bent.
 - **Verwijderen** haalt een ronde weg.
 - Toon ze als lijst of als kaarten.
 - Tik in het menu op je naam om je account te zien of een ander te kiezen.
-- Bij een eigen ronde verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet de ronde, tenzij die privé is. Bij een eigen privéafbeelding kan die persoon de afbeelding ook zien en leggen. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets.
+- Bij een eigen ronde verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet de ronde en de afbeelding en kan haar leggen, ook als ze privé zijn. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets.

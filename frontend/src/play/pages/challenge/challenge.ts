@@ -13,7 +13,7 @@ import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { PlaysService } from '../../../app/jigsaw/plays.service';
 import { privateLastTime } from '../../../app/jigsaw/round-choice/round-choice';
-import { keepShareKey } from '../../../app/jigsaw/share-keys';
+import { keepChallengeRound } from '../../../app/jigsaw/share-keys';
 import { AuthService } from '../../../app/logons/auth.service';
 import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
 import { JigsawIndex } from '../../../app/models/shared/jigsaw-search';
@@ -28,8 +28,8 @@ import { PuzzelView } from '../../puzzel-view';
  * of pieces, the difficulty, the clock) **and Take the challenge**, which **starts the round at once, with the exact cut of theirs (the same pieces and edges, the difficulty, the clock; only where the pieces lie is new) and opens the puzzle: nothing is chosen** (`Plays.startLike`; who sees the round is as
  * the person chose last time). The account is looked to as on the page before the puzzle: somebody with no account here, or with one without a name, is asked after pressing whether they have an account (`play-have-account`), an account that needs a login logs in and comes back, and a
  * picture of a package is only for who has it. **Somebody who has a round of the picture going has that one opened by the button** (nothing new is started). **Under it are the rounds played with the very same pieces** (`play-picture-rounds` with `sameCutAs`). It says why
- * when it can not be taken: one's own challenge, or a picture solved at that size. What may be seen is the server's to say, as for any round: a private round is not shown to others, nothing hidden
- * (`noShare`) to anybody, nor a round of a private picture unless the link carried its key (kept on the device and taken out of the address). **Comparing the two results is not built** (`TODO.md`).
+ * when it can not be taken: one's own challenge, or a picture solved at that size. **The link is the right to it: whoever holds the id of the round sees the round and its picture and takes the challenge, also when both are private** (the id
+ * is kept on the device and sent with the calls about the picture, `keepChallengeRound`). Nothing hidden (`noShare`) is shown, nor a round of an account without a name. **Comparing the two results is not built** (`TODO.md`).
  */
 @Component({
   selector: 'play-challenge',
@@ -80,7 +80,7 @@ export class PlayChallenge implements OnInit {
   });
 
   async ngOnInit(): Promise<void> {
-    if (keepShareKey(this.address.paramMap.get('jigsawId') ?? '', this.address.fragment)) await this.router.navigateByUrl(this.here, { replaceUrl: true });
+    keepChallengeRound(this.address.paramMap.get('jigsawId') ?? '', this.address.paramMap.get('playId') ?? ''); // before anything of the picture is asked for
     await this.read();
   }
 

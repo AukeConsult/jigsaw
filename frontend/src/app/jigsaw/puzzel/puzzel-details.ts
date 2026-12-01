@@ -1,6 +1,6 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { PlaySpec } from '../../models/shared/play';
+import { PlaySpec, Plays } from '../../models/shared/play';
 import { PuzzelRound } from './puzzel-round';
 import { ChallengeButton } from '../challenge-button/challenge-button';
 import { JigsawUserService } from '../jigsaw-user.service';
@@ -21,6 +21,8 @@ export class PuzzelDetails {
   private readonly users = inject(JigsawUserService);
   /** an account without a name shares nothing: no choice of who sees the round, no Challenge */
   protected readonly nameless = this.users.anonymous;
+  /** the picture is private or hidden: its rounds are private, with no choice */
+  protected readonly onlyPrivate = computed(() => Plays.onlyPrivate(this.round.item()));
 
   /** the round was deleted for good */
   readonly deleted = output<void>();

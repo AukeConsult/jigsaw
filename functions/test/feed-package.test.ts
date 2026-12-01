@@ -55,7 +55,7 @@ function setup() {
     jigsawPieces: memoryPieces(),
     plays: memoryPlays(),
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
-    viewKeySecret: TEST_KEY_SECRET,
+    shareSecret: TEST_KEY_SECRET,
     accountPictures: memoryImages(),
     jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
     feedInfo: memoryFeed(),
@@ -280,6 +280,63 @@ describe("a package that is private or hidden", () => {
     expect((await call("get", `/jigsaw-feed/package/${secret}`)).status).toBe(404);
     expect((await call("get", `/jigsaw-feed/package/${secret}`, "pub2")).status).toBe(404);
     expect((await call("get", `/jigsaw-feed/package/${gone}`, "pub")).status).toBe(404);
+  });
+
+  it("is still opened by its owner and an admin when its time is past (or not come), with its pictures, and by nobody else; a hidden one by nobody", async () => {
+    const { call, picture } = setup();
+    const day = 24 * 60 * 60 * 1000;
+    const old = (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Old", to: NOW - day })).body.item.id as string;
+    const later = (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Later", from: NOW + day })).body.item.id as string;
+    const gone = (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Gone", to: NOW - day, visibility: "hidden" })).body.item.id as string;
+    await picture("pub", { packageId: old, name: "Inside" });
+    for (const id of [old, later]) {
+      for (const as of ["pub", "boss"]) {
+        const found = await call("get", `/jigsaw-feed/package/${id}`, as);
+        expect(found.status, `${id} ${as}`).toBe(200);
+      }
+      for (const as of [undefined, "pub2", "plain"]) expect((await call("get", `/jigsaw-feed/package/${id}`, as)).status, `${id} ${as}`).toBe(404);
+    }
+    expect(((await call("get", `/jigsaw-feed/package/${old}`, "pub")).body.pictures as JigsawSpec[]).map((p) => p.name)).toEqual(["Inside"]);
+    // the page is told that its time is past (it says so on top), never the days
+    for (const as of ["pub", "boss"]) {
+      const answer = (await call("get", `/jigsaw-feed/package/${old}`, as)).body;
+      expect(answer.expired, as).toBe(true);
+      expect(answer.item, as).not.toHaveProperty("to");
+    }
+    const live = (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Live", to: NOW + day })).body.item.id as string;
+    expect((await call("get", `/jigsaw-feed/package/${live}`, "pub")).body).not.toHaveProperty("expired");
+    for (const as of ["pub", "boss"]) expect((await call("get", `/jigsaw-feed/package/${gone}`, as)).status).toBe(404);
+  });
+
+  it("is on the home page only between the day it is shown from and the day it expires: never before, never after, not for its owner or an admin either", async () => {
+    const { call, picture } = setup();
+    const day = 24 * 60 * 60 * 1000;
+    const ids = {
+      old: (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Old", to: NOW - day })).body.item.id as string,
+      later: (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Later", from: NOW + day })).body.item.id as string,
+      now: (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Now", from: NOW - day, to: NOW + day })).body.item.id as string,
+    };
+    for (const id of Object.values(ids)) await picture("pub", { packageId: id, name: `In ${id}` });
+    for (const as of [undefined, "pub", "pub2", "boss"]) {
+      const feed = ((await call("get", "/jigsaw-feed", as)).body.items as FeedItemData[]).map((i) => i.texts[0].title);
+      expect(feed, `feed ${as}`).toEqual(["Now"]);
+      const home = (await call("get", "/jigsaw-search/home?limit=50", as)).body.entries as { tile?: FeedItemData }[];
+      expect(home.flatMap((e) => (e.tile ? [e.tile.texts[0].title] : [])), `home ${as}`).toEqual(["Now"]);
+    }
+  });
+
+  it("leaves the pictures of a package whose time is past out of the list of its owner's pictures, and keeps the others", async () => {
+    const { call, picture } = setup();
+    const day = 24 * 60 * 60 * 1000;
+    const old = (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Old", to: NOW - day })).body.item.id as string;
+    const live = (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Live" })).body.item.id as string;
+    await picture("pub", { packageId: old, name: "Of the old" });
+    await picture("pub", { packageId: live, name: "Of the live" });
+    await picture("pub", { name: "Alone" });
+    const names = async () => ((await call("get", "/jigsaw-search/mine?limit=50", "pub")).body.items as { name: string }[]).map((p) => p.name).sort();
+    expect(await names()).toEqual(["Alone", "Of the live"]);
+    // they are still on the page of the package, for its owner (where they are taken out or deleted)
+    expect(((await call("get", `/jigsaw-packages/${old}/pictures`, "pub")).body.pictures as { name: string }[]).map((p) => p.name)).toEqual(["Of the old"]);
   });
 });
 

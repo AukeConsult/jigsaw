@@ -36,6 +36,11 @@ export class FeedTile {
   protected readonly action = computed<FeedAction>(() => this.item().action());
   /** the alias of the account a package is from, or '' */
   protected readonly alias = computed(() => this.aliases.of(this.pack()?.data.ownerUid));
+  /** the time of the tile is past (its owner is shown it all the same, in the list of what they made): a red border says so */
+  protected readonly expired = computed(() => {
+    const item = this.item();
+    return item instanceof KeptItem && item.status(Date.now()) === 'expired';
+  });
   /** the tile is private: only its owner sees it, and a banner says so */
   protected readonly private = computed(() => {
     const item = this.item();

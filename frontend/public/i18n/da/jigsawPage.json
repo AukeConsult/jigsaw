@@ -30,5 +30,5 @@
   "snapTitle": "Snap-afstand",
   "snapHelp": "Hvor tæt en brik skal være på sin plads, før den klikker på plads. Let: langt væk. Svær: kun lige ved siden af.",
   "roundWho": "Hvem ser runden",
-  "roundWhoHelp": "Vis offentligt: runden er på billedets liste over runder og under Runder. Vis privat: kun du ser den."
+  "roundWhoHelp": "Vis offentligt: runden er på billedets liste over runder og under Runder. Vis privat: den står kun på dine lister; den, der får en udfordring til den, kan se den."
 }

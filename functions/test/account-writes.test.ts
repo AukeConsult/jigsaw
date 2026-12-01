@@ -24,7 +24,7 @@ function setup() {
     jigsawPieces: pieces,
     plays: memoryPlays(),
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
-    viewKeySecret: TEST_KEY_SECRET,
+    shareSecret: TEST_KEY_SECRET,
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
     classifier,
   });

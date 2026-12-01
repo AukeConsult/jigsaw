@@ -45,7 +45,7 @@ function setup() {
   const users = memoryUsers("anna");
   const accountPictures = memoryImages();
   const withPicture = { ...users, get: async (id: string) => { const user = await users.get(id); return user ? { ...user, pictureAt: 1 } : null; } };
-  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users: withPicture, accountPictures, plays, jigsaw: jigsaws, jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawExists: async () => true, now: () => clock.now });
+  const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users: withPicture, accountPictures, plays, jigsaw: jigsaws, jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawExists: async () => true, now: () => clock.now });
   const as = (call: request.Test) => call.set("X-Jigsaw-User", "anna");
   const make = async (more: object = {}) => (await as(request(app).post("/jigsaw/api/jigsaw")).send({ ...NEW, ...more })).body.id as string;
   const upload = async (id: string, part = "") => as(request(app).put(`/jigsaw/api/jigsaw-image/${id}${part}`)).set("Content-Type", "image/jpeg").send(await photo());

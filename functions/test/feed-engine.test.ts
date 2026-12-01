@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
 import { BoughtPackage, FeedItemData, FeedItemInput, JigsawSpec, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, standIn } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // The home page as the service decides it (`FeedEngine`, `GET /jigsaw-search/home`), through the whole app: who sees what, what each choice of the filter gives, and that reading page by page is the same as
 // all of it at once. The rules of the places are tested by themselves in `home-feed.test.ts`.
@@ -61,7 +61,7 @@ async function setup() {
     jigsawOriginals: memoryImages(),
     plays: memoryPlays(),
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
-    viewKeySecret: TEST_KEY_SECRET,
+    shareSecret: TEST_KEY_SECRET,
     accountPictures: memoryImages(),
     jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
     feedInfo: memoryFeed(),
@@ -228,7 +228,7 @@ describe("each choice of the filter", () => {
     // pub has the two packages beside their public pictures; boss has pictures only
     const pubPictures = (await t.home(undefined, "&owners=pub")).total;
     const owners = await counts();
-    const [pub, boss] = [await standIn("pub"), await standIn("boss")]; // nobody's id is told to somebody else
+    const [pub, boss] = ["pub", "boss"];
     expect(owners.find((o) => o.id === pub)?.count).toBe(pubPictures + 2);
     expect(owners.find((o) => o.id === boss)?.count).toBe((await t.home(undefined, "&owners=boss")).total);
     expect((await t.home(undefined, `&owners=${pub}`)).total).toBe(pubPictures); // and what is told can be asked by

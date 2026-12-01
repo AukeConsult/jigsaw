@@ -1530,6 +1530,12 @@ play-have-account {
   --bs-card-border-color: var(--bs-warning);
 }
 
+.feed-expired {
+  // a tile whose time is past (in the list of what its owner made): a red border, after the private one so that it wins
+  --bs-card-border-color: var(--bs-danger);
+  border-width: 0.1875rem;
+}
+
 // the words of the banner are shown only where the tile is wide enough for them: on a narrow one they would stand letter under letter, high above the tile, and the yellow lock alone says it. (`em`: a larger
 // chosen text asks for a wider tile.)
 .private-banner {
@@ -2366,14 +2372,19 @@ play-main .list-group {
   }
 }
 
-// who sees a jigsaw of the user's own is told by the colour of its row, or of its card (`.own-card`, below)
+// who sees a jigsaw of the user's own is told by the colour of its row, or of its card (`.own-card`, below), and by a border: **private yellow** (as a private picture is on the home page, `.card-private`), **hidden dashed grey**.
+// A row has it as an outline inside it (the borders of a list are shared between the rows, and a ticked row has its own shadow).
 .list-group-item {
   &.vis-hidden {
     --bs-list-group-bg: var(--app-vis-hidden-bg);
+    outline: 0.1875rem dashed var(--bs-secondary);
+    outline-offset: -0.1875rem;
   }
 
   &.vis-private {
     --bs-list-group-bg: var(--app-vis-private-bg);
+    outline: 0.1875rem solid var(--bs-warning);
+    outline-offset: -0.1875rem;
   }
 
   &.vis-public {
@@ -2397,10 +2408,14 @@ play-main .list-group {
 
   &.vis-hidden {
     --bs-card-bg: var(--app-vis-hidden-bg);
+    --bs-card-border-color: var(--bs-secondary);
+    border: 0.1875rem dashed var(--bs-secondary);
   }
 
   &.vis-private {
     --bs-card-bg: var(--app-vis-private-bg);
+    --bs-card-border-color: var(--bs-warning);
+    border-width: 0.1875rem;
   }
 
   &.vis-public {

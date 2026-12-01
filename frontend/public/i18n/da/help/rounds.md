@@ -6,6 +6,6 @@ De puslespil, andre er i gang med og har løst, den senest brugte først.
 - En runde mærket **Din** er din egen: **Fortsæt** den, eller **Slet** den.
 - Rul ned for ældre runder.
 - Vis dem som liste eller som kort.
-- Dine egne runder er altid på din liste. Vælg **Vis offentligt** eller **Vis privat** på hver.
+- Dine egne runder er altid på din liste. Vælg **Vis offentligt** eller **Vis privat** på hver; en runde med et privat billede er altid privat.
 - Andres runder er kun på listen, når de er sat til **Vis offentligt**, og billedet kan ses af alle.
-- På en af dine egne runder sender **Udfordr** en invitation. Den, der får linket, ser runden, medmindre den er privat. Er billedet dit eget og privat, kan de også se og lægge billedet. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting.
+- På en af dine egne runder sender **Udfordr** en invitation. Den, der får linket, ser runden og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting.

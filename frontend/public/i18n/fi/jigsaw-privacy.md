@@ -10,6 +10,7 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 - Karin's jigsaw ei käytä evästeitä.
 - Emme käytä mainonta-, analytiikka- tai seurantatyökaluja emmekä myy tietojasi.
 - **Tili on avoin, kunnes vahvistat sen kirjautumisella. Älä laita avoimelle tilille mitään yksityistä.**
+- **Tämä ei ole kuvien kassakaappi: kaikki lisäämäsi kuvat, myös yksityiset, voi nähdä se, jolla on suora linkki kuvaan tai sen kierrokseen.**
 - Lisäämäsi kuvat lähetetään tekoälypalveluun (OpenAI), **myös yksityiset ja piilotetut kuvat**.
 - Tietokantamme on Yhdysvalloissa.
 
@@ -27,7 +28,7 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 **Pelaamisesi:** kierroksesi (missä palat ovat, ajat, onko ratkaistu tai yksityinen), suosikit, lisäämäsi tai ostamasi paketit (päivämäärä ja hinta; maksuja ei nyt oteta, eikä meillä ole korttitietoja), mitä julkaiset julkaisijana sekä tieto siitä, kuinka paljon tekoälyä on käytetty kuviisi.
 
-**Tekniset lokit:** kun laitteesi on yhteydessä palveluun, me ja palveluntarjoajamme Google saamme IP-osoitteesi, mitä pyydettiin, ajan ja tietoja selaimesta. Linkki yksityiseen kuvaan sisältää avaimen, joka näkyy siksi lokeissa. Uusien vierastilien tulvan estämiseksi laskemme niitä IP-osoitteittain noin tunnin ajan tallentamatta tietoa.
+**Tekniset lokit:** kun laitteesi on yhteydessä palveluun, me ja palveluntarjoajamme Google saamme IP-osoitteesi, mitä pyydettiin, ajan ja tietoja selaimesta. Linkki yksityiseen kuvaan sisältää avaimen, joka näkyy siksi lokeissa. Haastelinkki sisältää kierroksen tunnisteen, joka näkyy niissä myös. Uusien vierastilien tulvan estämiseksi laskemme niitä IP-osoitteittain noin tunnin ajan tallentamatta tietoa.
 
 **Muilta:** jos kirjaudut Googlella, saamme nimen, sähköpostiosoitteen ja profiilikuvan Google-tililtäsi. Jos joku lisää kuvan, jossa näyt, meillä on se kuva; voit pyytää meitä poistamaan sen.
 
@@ -45,9 +46,9 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 Jokainen, joka näkee kuvan, voi saada myös valitsemasi tiedoston nimen. Koko lisäämäsi kuva on sinulle ja ylläpitäjille, mutta avoimella tilillä kaikki tiliä käyttävät näkevät sen. Paketissa olevan kuvan näkevät myös ne, joilla on paketti, ja kuvatiedoston jokainen, jolla on sen osoite.
 
-**Kierrokset:** julkinen kierros näyttää nimesi, edistymisesi ja aikasi muille, jotka voivat avata kuvan. Yksityisen kierroksen näet sinä ja ylläpitäjät. Nimettömän tilin kierrokset ovat aina yksityisiä. Nimellisellä tilillä uusi kierros on julkinen, ellet valitse toisin.
+**Kierrokset:** julkinen kierros näyttää nimesi, edistymisesi ja aikasi muille, jotka voivat avata kuvan. Yksityinen kierros näkyy vain sinun ja ylläpitäjien listoilla, mutta sen haastelinkin saaja voi nähdä kierroksen ja kuvan ja koota sen. Yksityisen kuvan kierros on aina yksityinen. Nimettömän tilin kierrokset ovat aina yksityisiä. Nimellisellä tilillä uusi kierros on julkinen, ellet valitse toisin.
 
-**Jakamasi linkit:** yksityisen kuvan linkin saaja voi katsoa ja koota sen; voit tehdä uuden linkin, joka lopettaa vanhan toiminnan. Linkissä on vain jaettava kohde ja yksityisellä kuvalla avain. Haastelinkki näyttää kuvan, nimesi ja tuloksesi. Esikatselun näyttävä sosiaalisen median sivusto säilyttää oman kopionsa.
+**Jakamasi linkit:** yksityisen kuvan linkin saaja voi katsoa ja koota sen. Linkissä on vain jaettava kohde ja yksityisellä kuvalla avain. Haastelinkki näyttää kuvan, nimesi ja tuloksesi ja antaa linkin haltijan pelata, vaikka kuva tai kierros olisi yksityinen; sen voi välittää eteenpäin, ja vain kierroksen poistaminen pysäyttää sen. Esikatselun näyttävä sosiaalisen median sivusto säilyttää oman kopionsa.
 
 **Ylläpitäjämme** voivat nähdä, muuttaa ja poistaa kuvia, kierroksia ja tilejä, myös yksityisiä ja piilotettuja, palvelun ylläpitämiseksi ja valitusten käsittelemiseksi. Google-projektiamme hallinnoivat pääsevät myös tallennettuihin tietoihin.
 
@@ -91,7 +92,7 @@ Kuvan kopio voi säilyä enintään vuorokauden selaimessa, joka on näyttänyt 
 
 ## 8. Evästeet ja laitteellesi tallennettavat tiedot
 
-**Karin's jigsaw ei käytä evästeitä.** Sovellus käyttää selaimen omaa tallennustilaa muistaakseen, mikä tili pelaa, vierastilin tunnisteen, valintasi kullakin sivulla (myös hakukenttiin kirjoittamasi), avaamiesi yksityisten linkkien avaimet, kirjautumisesi ja joitakin käyntiä koskevia tietoja. Uloskirjautuminen poistaa kirjautumisen ja tiedon pelaavasta tilistä, mutta vierastili ja yksityisten linkkien avaimet jäävät laitteelle, joten muista tämä jaetulla tietokoneella. Sivuston tietojen tyhjentäminen selaimessa poistaa kaiken; vierastiliä ei sen jälkeen voi löytää uudelleen.
+**Karin's jigsaw ei käytä evästeitä.** Sovellus käyttää selaimen omaa tallennustilaa muistaakseen, mikä tili pelaa, vierastilin tunnisteen, valintasi kullakin sivulla (myös hakukenttiin kirjoittamasi), avaamiesi yksityisten linkkien avaimet ja haastelinkkien tunnisteet, kirjautumisesi ja joitakin käyntiä koskevia tietoja. Uloskirjautuminen poistaa kirjautumisen ja tiedon pelaavasta tilistä, mutta vierastili ja yksityisten linkkien avaimet jäävät laitteelle, joten muista tämä jaetulla tietokoneella. Sivuston tietojen tyhjentäminen selaimessa poistaa kaiken; vierastiliä ei sen jälkeen voi löytää uudelleen.
 
 Kirjautuminen on Googlen palvelu. Jos kirjaudut Googlella, Google käyttää omia evästeitään ja sääntöjään. Puhelimilla, tableteilla ja Safarissa kirjautumisosa voi ottaa yhteyttä Googleen, kun sovellus avataan, vaikka et kirjautuisi.
 

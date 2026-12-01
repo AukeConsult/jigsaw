@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawCut, JigsawPiece, JigsawVisibilities, Plays } from "../src/models";
 import type { JigsawSpec, PlaySpec } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, standIn } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // Everybody's rounds (`GET /jigsaw-rounds`, the page `/play/rounds`): the rounds that are not private, of pictures that are neither private nor hidden, and always the asker's own; the last worked on first.
 
@@ -13,7 +13,7 @@ async function setup(packages: { id: string; visibility: string }[] = []) {
   const jigsaws = memoryJigsaws();
   const plays = memoryPlays();
   const clock = { t: 1_000_000 };
-  const app = createJigsawApp({ now: () => clock.t, viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), feedPackages: { list: async () => packages } as never, bought: { list: async () => [] } as never });
+  const app = createJigsawApp({ now: () => clock.t, shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), feedPackages: { list: async () => packages } as never, bought: { list: async () => [] } as never });
   const picture = async (name: string, visibility = "everyone") =>
     (await request(app).post("/jigsaw/api/jigsaw").set("X-Jigsaw-User", "anna").send({ name, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [], visibility })).body as JigsawSpec;
   /** a round with a piece moved in it, so it is worked on at `at` */
@@ -29,7 +29,7 @@ async function setup(packages: { id: string; visibility: string }[] = []) {
   return { app, jigsaws, plays, picture, played, rounds };
 }
 
-type Answer = { games: { play: PlaySpec; jigsaw: { id: string; name: string; imageKey?: string } }[]; next?: number };
+type Answer = { games: { play: PlaySpec; jigsaw: { id: string; name: string } }[]; next?: number };
 
 describe("everybody's rounds", () => {
   it("is a round with a piece moved that is not private, or is one's own", () => {
@@ -47,8 +47,7 @@ describe("everybody's rounds", () => {
     await t.played(forest.id, "bo", 200);
     await t.played(harbour.id, "bo", 300, { private: true });
     const shown = async (as?: string) => ((await t.rounds("", as)).body as Answer).games.map((g) => [g.jigsaw.name, g.play.userId]);
-    // (one's own id is told as it is, another's never)
-    const [anna, bo] = [await standIn("anna"), await standIn("bo")];
+    const [anna, bo] = ["anna", "bo"];
     expect(await shown()).toEqual([["Forest", bo], ["Harbour", anna]]);
     expect(await shown("anna")).toEqual([["Forest", bo], ["Harbour", "anna"]]);
     expect(await shown("bo")).toEqual([["Harbour", "bo"], ["Forest", "bo"], ["Harbour", anna]]);
@@ -82,7 +81,6 @@ describe("everybody's rounds", () => {
     expect(((await t.rounds()).body as Answer).games).toEqual([]);
     const mine = ((await t.rounds("", "anna")).body as Answer).games;
     expect(mine.map((g) => g.jigsaw.name)).toEqual(["Hidden", "Own"]);
-    expect(mine.every((g) => !!g.jigsaw.imageKey)).toBe(true);
   });
 
   it("gives them a part at a time, each once", async () => {

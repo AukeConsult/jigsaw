@@ -30,7 +30,7 @@ async function setup() {
   const packages: FeedStore = { ...feeds.feedPackages, list: async () => [] };
   const summaries = async () => (await jigsaws.list()).map((j) => JigsawIndex.summaryOf(j.id, j as unknown as Record<string, unknown>));
   const app = createJigsawApp({
-    viewKeySecret: TEST_KEY_SECRET,
+    shareSecret: TEST_KEY_SECRET,
     levels: PUBLISHER,
     users: counting(users, asked, "users"),
     jigsaw: counting(jigsaws, asked, "jigsaws"),
@@ -126,7 +126,7 @@ describe("what a read of the database asks for", () => {
     const t = await setup();
     let reads = 0;
     const jigsaws = memoryJigsaws();
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("anna"), plays: memoryPlays(), jigsaw: { ...jigsaws, get: async (id) => (reads++, (await jigsaws.list()).find((j) => j.id === id) ?? null) } });
+    const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("anna"), plays: memoryPlays(), jigsaw: { ...jigsaws, get: async (id) => (reads++, (await jigsaws.list()).find((j) => j.id === id) ?? null) } });
     const made = (await request(app).post("/jigsaw/api/jigsaw").set("X-Jigsaw-User", "anna").send({ ...t.base, name: "Mine", ownerUid: "anna" })).body as JigsawSpec;
     reads = 0;
     expect((await request(app).put(`/jigsaw/api/jigsaw/${made.id}`).set("X-Jigsaw-User", "anna").send({ ...t.base, name: "Renamed", ownerUid: "anna", visibility: "owner", categories: ["recommended"] })).status).toBe(200);
@@ -142,7 +142,7 @@ describe("what a read of the database asks for", () => {
     const plays = memoryPlays();
     await plays.create(old.id, round("bo"), {});
     await plays.create("gone", round("bo"), {}); // its jigsaw is not there any more
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, users: memoryUsers("bo"), plays, jigsaw: { ...jigsaws, list: async () => [], byIds: async (ids) => (wanted.push([...ids].sort()), (await jigsaws.list()).filter((j) => ids.includes(j.id))) } });
+    const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, users: memoryUsers("bo"), plays, jigsaw: { ...jigsaws, list: async () => [], byIds: async (ids) => (wanted.push([...ids].sort()), (await jigsaws.list()).filter((j) => ids.includes(j.id))) } });
     const res = await request(app).get("/jigsaw/api/jigsaw-users/bo/plays").set("X-Jigsaw-User", "bo");
     expect((res.body as { jigsaw: { name: string } }[]).map((g) => g.jigsaw.name)).toEqual(["Old one"]);
     expect(wanted).toEqual([[old.id, "gone"].sort()]);
@@ -152,7 +152,7 @@ describe("what a read of the database asks for", () => {
     let all = 0;
     let admins = 0;
     const users = memoryUsers("anna", "bo");
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, plays: memoryPlays(), jigsaw: memoryJigsaws(), users: { ...users, list: async () => (all++, users.list()), admins: async () => (admins++, [] as Awaited<ReturnType<typeof users.list>>) } });
+    const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, plays: memoryPlays(), jigsaw: memoryJigsaws(), users: { ...users, list: async () => (all++, users.list()), admins: async () => (admins++, [] as Awaited<ReturnType<typeof users.list>>) } });
     expect((await request(app).get("/jigsaw/api/jigsaw-levels/open")).body).toEqual({ open: true });
     expect([admins, all]).toEqual([1, 0]);
   });
@@ -163,7 +163,7 @@ describe("what a read of the database asks for", () => {
     const wanted: string[][] = [];
     const users = memoryUsers("anna", "bo", "cy");
     const app = createJigsawApp({
-      viewKeySecret: TEST_KEY_SECRET,
+      shareSecret: TEST_KEY_SECRET,
       plays: memoryPlays(),
       jigsaw: memoryJigsaws(),
       users: { ...users, list: async () => (all++, users.list()), byIds: async (ids) => (wanted.push([...ids]), (await users.list()).filter((u) => ids.includes(u.id))) },
@@ -182,7 +182,7 @@ describe("what a read of the database asks for", () => {
   });
 
   it("asks for each account by itself when the store cannot ask for several", async () => {
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, plays: memoryPlays(), jigsaw: memoryJigsaws(), users: memoryUsers("anna", "bo") });
+    const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, plays: memoryPlays(), jigsaw: memoryJigsaws(), users: memoryUsers("anna", "bo") });
     expect(((await request(app).get("/jigsaw/api/jigsaw-users?ids=bo,nobody")).body as { id: string }[]).map((u) => u.id)).toEqual(["bo"]);
   });
 });

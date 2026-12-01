@@ -70,7 +70,7 @@ function setup(mode: "ok" | "unavailable" | "failed" = "ok") {
   const translator = fakeTranslator(mode);
   const kept: { userId: string; usage: Omit<TokenUsageSpec, "id"> }[] = [];
   const app = createJigsawApp({
-    viewKeySecret: TEST_KEY_SECRET,
+    shareSecret: TEST_KEY_SECRET,
     users: memoryUsers("boss", "pub", "pub2", "plain"),
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
     feedInfo,

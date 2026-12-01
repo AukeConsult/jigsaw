@@ -375,4 +375,36 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     await api("delete", `/jigsaw/${picture.body.id}`, second, "tok-b");
     for (const id of [first, second, open]) await api("delete", `/jigsaw-users/${id}`, id === second ? second : undefined, id === second ? "tok-b" : undefined); // what the test made is taken away again
   });
+
+  it("opens a private picture and a private round to who has the link of a challenge, and shows the picture where it is posted", async () => {
+    const app = createJigsawApp({ levels: { of: async () => "user", forget() {} } }); // the real stores, with the real way a round is found by its id
+    const { default: sharp } = await import("sharp");
+    const jpeg = await sharp({ create: { width: 200, height: 150, channels: 3, background: "#c00000" } }).jpeg().toBuffer();
+    const owner = (await request(app).post("/jigsaw/api/jigsaw-users").send({ username: `sharer_${Date.now()}`, name: "Sharer" })).body.id as string;
+    const mine = request.agent(app).set("X-Jigsaw-User", owner);
+    const id = (await mine.post("/jigsaw/api/jigsaw").send({ name: "Only mine", kind: "picture", width: 200, height: 150, gridSize: 0, gridVisible: false, placed: [], ownerUid: owner, visibility: "owner" })).body.id as string;
+    expect((await mine.put(`/jigsaw/api/jigsaw-image/${id}`).set("Content-Type", "image/jpeg").send(jpeg)).status).toBe(200);
+    const [size] = JigsawCut.pieceChoices(200, 150);
+    const round = (await mine.post(`/jigsaw/api/jigsaw/${id}/plays`).send({ userId: owner, columns: size.columns, rows: size.rows, snapPercent: 25 })).body as { id: string; private?: boolean };
+    expect(round.private).toBe(true);
+
+    // as a social site reads it: nothing but the addresses
+    const page = await request(app).get(`/s/${id}/challenge/${round.id}`);
+    expect(page.text).toContain("Only mine");
+    expect(page.text).toContain(`/s/${id}/image.jpg?r=${round.id}`);
+    const card = await request(app).get(`/s/${id}/image.jpg?r=${round.id}`);
+    expect(card.status).toBe(200);
+    expect((await sharp(card.body).metadata()).format).toBe("jpeg");
+
+    // as a friend: an account without a name, with the id of the round
+    const friend = (await request(app).post("/jigsaw/api/jigsaw-users/anonymous").send({ language: "en" })).body.id as string;
+    const link = { "X-Jigsaw-User": friend, "X-Jigsaw-Round": round.id };
+    expect((await request(app).get(`/jigsaw/api/jigsaw/${id}`).set("X-Jigsaw-User", friend)).status).toBe(404);
+    expect((await request(app).get(`/jigsaw/api/jigsaw/${id}`).set(link)).status).toBe(200);
+    expect((await request(app).get(`/jigsaw/api/jigsaw/${id}/plays/${round.id}`).set(link)).status).toBe(200);
+    const taken = await request(app).post(`/jigsaw/api/jigsaw/${id}/plays`).set(link).send({ userId: friend, challengeOf: round.id });
+    expect(taken.status, taken.body.error).toBe(201);
+    expect((await request(app).get(`/jigsaw/api/jigsaw/${id}`).set("X-Jigsaw-User", friend)).status).toBe(200); // a player of it from now on
+    expect((await mine.delete(`/jigsaw/api/jigsaw/${id}`)).status).toBe(204);
+  });
 });

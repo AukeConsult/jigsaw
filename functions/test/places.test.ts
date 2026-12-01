@@ -62,7 +62,7 @@ describe("the API and a round saved before", () => {
     const jigsaws = memoryJigsaws();
     const stores = memoryPieces();
     const plays = memoryPlays();
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: stores, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna") });
+    const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: stores, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna") });
     const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
     if ("error" in cut) throw new Error(cut.error);
     const made = (await anna(app).post("/jigsaw/api/jigsaw").send({ name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25 })).body as JigsawSpec;

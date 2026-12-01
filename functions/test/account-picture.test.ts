@@ -23,7 +23,7 @@ describe("the picture of an account", () => {
     const users = memoryUsers("u1");
     let time = 5_000;
     const pictures = memoryImages();
-    const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: none, accountPictures: pictures, viewKeySecret: TEST_KEY_SECRET, now: () => time });
+    const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: none, accountPictures: pictures, shareSecret: TEST_KEY_SECRET, now: () => time });
     expect((await request(app).get("/jigsaw/api/jigsaw-users/u1/picture")).status).toBe(404);
     expect((await request(app).put("/jigsaw/api/jigsaw-users/u1").send({ picture: "nonsense" })).status).toBe(400);
     const put = await request(app).put("/jigsaw/api/jigsaw-users/u1").send({ picture: PICTURE });

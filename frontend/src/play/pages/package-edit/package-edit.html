@@ -11,6 +11,9 @@
       <h1 class="page-title mb-0 text-break"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ heading() || (id ? '' : (t('play.feed.newPackage') || 'New package')) }}</h1>
       @if (page.item()) {
         <span class="badge text-bg-light border">{{ price() || (t('play.feed.free') || 'Free') }}</span>
+        @if (expired()) {
+          <span class="badge text-bg-danger"><i class="bi bi-calendar-x me-1" aria-hidden="true"></i>{{ t('play.feed.status.expired') || 'Expired' }}</span>
+        }
       }
     </div>
     <!-- the two parts of a package, numbered in the order a new one is made -->

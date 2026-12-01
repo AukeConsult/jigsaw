@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawCut, JigsawPiece, JigsawPieces, Plays, DEFAULT_PREFERENCES } from "../src/models";
 import type { JigsawSpec, PlaySpec } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, standIn } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // A round is public (in the list of rounds on the front page, and among the rounds of its jigsaw for everybody) or private (only its player sees it). It is chosen when the round is started
 // and can be changed by its player later. A private round is never on the front page, whoever asks.
@@ -18,7 +18,7 @@ async function setup() {
   const pieces = memoryPieces();
   const plays = memoryPlays();
   const clock = { t: 1_000_000 }; // the list of rounds is kept 15 seconds for each person: a test moves the clock on to see a change
-  const app = createJigsawApp({ now: () => clock.t, viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo") });
+  const app = createJigsawApp({ now: () => clock.t, shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo") });
   const anna = () => request.agent(app).set("X-Jigsaw-User", "anna"); // making a jigsaw needs an account
   const picture = (await anna().post("/jigsaw/api/jigsaw").send({ name: "Harbour picture", kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [] })).body as JigsawSpec;
   const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
@@ -28,7 +28,7 @@ async function setup() {
   const base = (id: string) => `/jigsaw/api/jigsaw/${id}/plays`;
   /** a round as a player makes one: started, and a piece moved in it (a round nobody moved a piece in is not listed) */
   const started = async (jigsawId: string, userId: string, body: Record<string, unknown> = {}): Promise<PlaySpec> => {
-    const res = await request(app).post(base(jigsawId)).send({ userId, ...body });
+    const res = await request(app).post(base(jigsawId)).set("X-Jigsaw-User", userId).send({ userId, ...body });
     expect(res.status).toBeLessThan(300);
     const play = res.body as PlaySpec;
     const detail = (await request(app).get(`${base(jigsawId)}/${play.id}`).set("X-Jigsaw-User", userId)).body as { pieces: JigsawPiece[] };
@@ -49,11 +49,11 @@ describe("Plays (the model)", () => {
     expect(Plays.privateError(undefined)).toBe("");
     expect(Plays.privateError(true)).toBe("");
     expect(Plays.privateError("yes")).toMatch(/private/);
-    expect(Plays.mayLookAt({ userId: "u" }, undefined)).toBe(true);
-    expect(Plays.mayLookAt({ userId: "u", private: true }, "u")).toBe(true);
-    expect(Plays.mayLookAt({ userId: "u", private: true }, "v")).toBe(false);
-    expect(Plays.mayLookAt({ userId: "u", private: true }, undefined)).toBe(false);
-    expect(Plays.mayLookAt({ userId: "u", private: true }, "v", true)).toBe(true); // an admin
+    expect(Plays.mayList({ userId: "u" }, undefined)).toBe(true);
+    expect(Plays.mayList({ userId: "u", private: true }, "u")).toBe(true);
+    expect(Plays.mayList({ userId: "u", private: true }, "v")).toBe(false);
+    expect(Plays.mayList({ userId: "u", private: true }, undefined)).toBe(false);
+    expect(Plays.mayList({ userId: "u", private: true }, "v", true)).toBe(true); // an admin
   });
 
   it("keeps the mark when it is stored, and only when it is private", () => {
@@ -73,18 +73,17 @@ describe("a private round", () => {
   it("is chosen for a ready jigsaw too, and refused when it is not a yes or a no", async () => {
     const { app, ready, base, started } = await setup();
     expect(await started(ready.id, "anna", { private: true })).toMatchObject({ private: true });
-    expect((await request(app).post(base(ready.id)).send({ userId: "bo", private: "yes" })).status).toBe(400);
+    expect((await request(app).post(base(ready.id)).set("X-Jigsaw-User", "bo").send({ userId: "bo", private: "yes" })).status).toBe(400);
   });
 
   it("is seen among the rounds of its jigsaw by its player only", async () => {
     const { started, picture, base, get } = await setup();
     const mine = await started(picture.id, "anna", choiceOf(small, { private: true }));
     await started(picture.id, "bo", choiceOf(other));
-    const bo = await standIn("bo"); // what others are told in place of the id
-    expect(((await get(base(picture.id), "anna")).body as PlaySpec[]).map((p) => p.userId).sort()).toEqual(["anna", bo]);
+    expect(((await get(base(picture.id), "anna")).body as PlaySpec[]).map((p) => p.userId).sort()).toEqual(["anna", "bo"]);
     expect(((await get(base(picture.id), "bo")).body as PlaySpec[]).map((p) => p.userId)).toEqual(["bo"]);
-    expect(((await get(base(picture.id))).body as PlaySpec[]).map((p) => p.userId)).toEqual([bo]);
-    expect((await get(`${base(picture.id)}/${mine.id}`, "bo")).status).toBe(404); // not opened by its address either
+    expect(((await get(base(picture.id))).body as PlaySpec[]).map((p) => p.userId)).toEqual(["bo"]);
+    expect((await get(`${base(picture.id)}/${mine.id}`, "bo")).status).toBe(200); // by its address: whoever holds its id may look (the link of a challenge)
     expect((await get(`${base(picture.id)}/${mine.id}`, "anna")).status).toBe(200);
   });
 
@@ -103,7 +102,7 @@ describe("a private round", () => {
     const detail = async (id: string, userId: string) => (await request(app).get(`${base(picture.id)}/${id}`).set("X-Jigsaw-User", userId)).body.play as PlaySpec;
     expect(await detail(hidden.id, "anna")).toMatchObject({ private: true });
     expect(await detail(open.id, "bo")).not.toHaveProperty("private");
-    expect((await request(app).get(`${base(picture.id)}/${hidden.id}`).set("X-Jigsaw-User", "bo")).status).toBe(404);
+    expect((await request(app).patch(`${base(picture.id)}/${hidden.id}/privacy`).set("X-Jigsaw-User", "bo").send({ private: false })).status).toBe(403); // looking is not changing
   });
 
   it("is made private or public again by its player only", async () => {

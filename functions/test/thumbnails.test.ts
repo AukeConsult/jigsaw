@@ -46,7 +46,7 @@ async function setup(visibility?: "owner") {
   const id = "picture-aaaaaaaa";
   await jigsaws.update(made.id, made);
   const kept = { ...jigsaws, list: async () => (await jigsaws.list()).map((j) => ({ ...j, id })), get: async (wanted: string) => (wanted === id ? { ...(await jigsaws.list())[0], id } : null), remove: async () => true };
-  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("anna"), plays: memoryPlays(), jigsaw: kept, jigsawImages: pictures.store, jigsawOriginals: originals.store, jigsawThumbs: thumbs, jigsawExists: async () => true });
+  const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("anna"), plays: memoryPlays(), jigsaw: kept, jigsawImages: pictures.store, jigsawOriginals: originals.store, jigsawThumbs: thumbs, jigsawExists: async () => true });
   pictures.files.set(id, await photo(2400, 1800));
   const get = (part: string, headers: Record<string, string> = {}) => request(app).get(`/jigsaw/api/jigsaw-image/${id}${part}`).set(headers).buffer(true).parse((res, done) => {
     const chunks: Buffer[] = [];
@@ -104,15 +104,6 @@ describe("the small copy of a picture", () => {
     expect(t.thumbs.files.size).toBe(0);
     t.pictures.files.delete(t.id);
     expect((await t.get("/thumb")).status).toBe(404);
-  });
-
-  it("is as private as the picture: read only with the key", async () => {
-    const t = await setup("owner");
-    expect((await t.get("/thumb")).status).toBe(404);
-    expect((await t.get("/thumb?k=made-up")).status).toBe(404);
-    const key = (await request(t.app).get(`/jigsaw/api/jigsaw/${t.id}`).set("X-Jigsaw-User", "anna")).body.imageKey as string;
-    expect(key).toBeTruthy();
-    expect((await t.get(`/thumb?k=${encodeURIComponent(key)}`)).status).toBe(200);
   });
 
   it("is used by a browser without asking as long as the picture is; the original is always asked about", async () => {

@@ -10,6 +10,7 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 - Karin's jigsaw n'utilise pas de cookies.
 - Nous n'utilisons aucun outil de publicité, d'analyse ou de suivi, et nous ne vendons pas tes données.
 - **Un compte est ouvert tant que tu ne l'as pas vérifié par une connexion. Ne mets rien de privé dans un compte ouvert.**
+- **Ce n'est pas un coffre-fort pour les images : toute image que tu ajoutes, même privée, peut être vue par quiconque a un lien direct vers elle ou vers une de ses parties.**
 - Les images que tu ajoutes sont envoyées à un service d'IA (OpenAI), **y compris les images privées et masquées**.
 - Notre base de données se trouve aux États-Unis.
 
@@ -27,7 +28,7 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 
 **Ton jeu :** tes parties (position des pièces, durées, résolues ou privées), les favoris, les lots ajoutés ou achetés (date et prix ; aucun paiement n'est encaissé aujourd'hui et nous n'avons aucune donnée de carte), ce que tu publies en tant qu'éditeur, et un relevé de l'utilisation de l'IA pour tes images.
 
-**Journaux techniques :** quand ton appareil communique avec le service, nous et notre fournisseur Google recevons ton adresse IP, la demande, l'heure et des informations sur le navigateur. Un lien vers une image privée contient une clé, qui apparaît donc dans les journaux. Pour arrêter les afflux de nouveaux comptes invités, nous les comptons par adresse IP pendant environ une heure sans l'enregistrer.
+**Journaux techniques :** quand ton appareil communique avec le service, nous et notre fournisseur Google recevons ton adresse IP, la demande, l'heure et des informations sur le navigateur. Un lien vers une image privée contient une clé, qui apparaît donc dans les journaux. Un lien de défi contient l'identifiant de sa partie, qui y apparaît aussi. Pour arrêter les afflux de nouveaux comptes invités, nous les comptons par adresse IP pendant environ une heure sans l'enregistrer.
 
 **Provenant d'autres personnes :** si tu te connectes avec Google, nous recevons le nom, l'adresse e-mail et la photo de profil de ton compte Google. Si quelqu'un ajoute une image où tu apparais, nous avons cette image ; tu peux nous demander de la retirer.
 
@@ -45,9 +46,9 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 
 Toute personne qui peut voir une image peut aussi recevoir le nom du fichier choisi. L'image entière ajoutée est réservée à toi et aux administrateurs, mais dans un compte ouvert, quiconque utilise le compte peut la voir. Une image d'un lot est aussi visible pour ceux qui ont le lot, et son fichier pour quiconque en a l'adresse.
 
-**Parties :** une partie publique montre ton nom, ta progression et ton temps à ceux qui peuvent ouvrir l'image. Une partie privée est visible par toi et les administrateurs. Les parties d'un compte sans nom sont toujours privées. Avec un nom, une nouvelle partie est publique sauf si tu choisis autrement.
+**Parties :** une partie publique montre ton nom, ta progression et ton temps à ceux qui peuvent ouvrir l'image. Une partie privée ne figure que dans tes listes et celles des administrateurs, mais celui qui reçoit un lien de défi vers elle peut la voir, voir l'image et la reconstituer. Une partie d'une image privée est toujours privée. Les parties d'un compte sans nom sont toujours privées. Avec un nom, une nouvelle partie est publique sauf si tu choisis autrement.
 
-**Liens partagés :** celui qui reçoit le lien d'une image privée peut la regarder et la reconstituer ; tu peux créer un nouveau lien, qui bloque l'ancien. Un lien ne contient que ce qui est partagé et, pour une image privée, sa clé. Un lien de défi montre l'image, ton nom et ton résultat. Un réseau social qui affiche un aperçu en garde sa propre copie.
+**Liens partagés :** celui qui reçoit le lien d'une image privée peut la regarder et la reconstituer. Un lien ne contient que ce qui est partagé et, pour une image privée, sa clé. Un lien de défi montre l'image, ton nom et ton résultat et permet à celui qui l'a de jouer, même quand l'image ou la partie est privée ; il peut être transmis, et seule la suppression de la partie le bloque. Un réseau social qui affiche un aperçu en garde sa propre copie.
 
 **Nos administrateurs** peuvent voir, modifier et supprimer des images, des parties et des comptes, même privés et masqués, pour faire fonctionner le service et traiter les réclamations. Les personnes qui gèrent notre projet Google peuvent aussi accéder aux données conservées.
 
@@ -91,7 +92,7 @@ Une copie d'une image peut rester jusqu'à un jour dans un navigateur qui l'a af
 
 ## 8. Cookies et ce qui est conservé sur ton appareil
 
-**Karin's jigsaw n'utilise pas de cookies.** L'application utilise le stockage propre du navigateur pour se souvenir du compte qui joue, de l'identifiant de ton compte invité, de tes choix sur chaque page (y compris ce que tu as saisi dans les champs de recherche), des clés des liens privés ouverts, de ta connexion et de quelques éléments de la visite. La déconnexion retire ta connexion et le compte qui joue, mais le compte invité et les clés des liens privés restent sur l'appareil : penses-y sur un ordinateur partagé. Effacer les données du site dans le navigateur retire tout ; un compte invité ne peut alors plus être retrouvé.
+**Karin's jigsaw n'utilise pas de cookies.** L'application utilise le stockage propre du navigateur pour se souvenir du compte qui joue, de l'identifiant de ton compte invité, de tes choix sur chaque page (y compris ce que tu as saisi dans les champs de recherche), des clés des liens privés et des identifiants des liens de défi ouverts, de ta connexion et de quelques éléments de la visite. La déconnexion retire ta connexion et le compte qui joue, mais le compte invité et les clés des liens privés restent sur l'appareil : penses-y sur un ordinateur partagé. Effacer les données du site dans le navigateur retire tout ; un compte invité ne peut alors plus être retrouvé.
 
 La connexion est un service de Google. Si tu te connectes avec Google, Google utilise ses propres cookies et règles. Sur téléphone, tablette et dans Safari, le module de connexion peut contacter Google à l'ouverture de l'application, même si tu ne te connectes pas.
 

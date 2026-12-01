@@ -43,8 +43,10 @@ export class RoundChoice {
   /** the numbers of pieces the person has solved this picture at (not offered again) */
   readonly solved = input<readonly number[]>([]);
   readonly busy = input(false);
-  /** who sees the round is asked (not for a round through a link to a private picture: it is private) */
+  /** who sees the round is asked (not of somebody without a name: their rounds are private) */
   readonly askWho = input(true);
+  /** nor for a private or hidden picture: its rounds are private */
+  protected readonly asks = computed(() => this.askWho() && !Plays.onlyPrivate(this.jigsaw()));
 
   readonly chosen = output<PlayChoice>();
   readonly cancelled = output<void>();

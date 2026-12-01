@@ -30,5 +30,5 @@
   "snapTitle": "Aimantation",
   "snapHelp": "À quelle distance de sa place une pièce s'enclenche. Facile : de loin. Difficile : seulement tout près.",
   "roundWho": "Qui voit la partie",
-  "roundWhoHelp": "Vue publique : la partie est dans la liste des parties de l’image et sous Parties. Vue privée : vous seul la voyez."
+  "roundWhoHelp": "Vue publique : la partie est dans la liste des parties de l’image et sous Parties. Vue privée : elle ne figure que dans vos listes ; la personne qui reçoit un défi sur elle peut la voir."
 }

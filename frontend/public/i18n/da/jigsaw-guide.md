@@ -41,5 +41,6 @@ Vælg, hvad du vil læse om. Knappen **Hjælp** på en side åbner hjælpen til 
 
 - For at sætte billeder til **Vis offentligt**, så alle kan spille dem, skal du godkendes som **Udgiver**: send en e-mail til [karinauke2@gmail.com](mailto:karinauke2@gmail.com) og bed om det.
 - Du kan også dele et privat billede med venner: tryk på **Del** under det. Alle, der får linket, kan spille det. Der, hvor du slår linket op, vises billedet.
+- **Karin's jigsaw er ikke et pengeskab.** Et privat billede står ikke på andres lister, men den, der har et direkte link til det eller til en runde med det, kan se det, og et link kan sendes videre.
 - Du kan spille og tilføje billeder uden at angive navn. De gemmes til denne browser og fjernes efter 30 dage uden brug. Angiv dit navn for at beholde dem. En konto uden navn deler ingenting. En konto med navn er først privat, når du har bekræftet den med et login.
 - Tryk på et billede på forsiden for at spille det. Vil du ændre et eget billede, trykker du på **Rediger eller slet** på siden, der åbnes, eller finder det under **Mine billeder**.

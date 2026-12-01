@@ -17,7 +17,7 @@ describe("a call that fails", () => {
   const update = vi.fn(async () => null);
   const jigsaw: JigsawStore = { list: down, get: down, add: down, update, remove: down };
   const users = { ...memoryUsers("u1"), list: down, get: down };
-  const app = createJigsawApp({ jigsaw, users, plays: memoryPlays(), viewKeySecret: TEST_KEY_SECRET });
+  const app = createJigsawApp({ jigsaw, users, plays: memoryPlays(), shareSecret: TEST_KEY_SECRET });
 
   it("is answered 503, in a route of the app and in a route of a router in it", async () => {
     for (const path of ["/jigsaw/api/jigsaw/j1", "/jigsaw/api/jigsaw-users", "/jigsaw/api/jigsaw-users/u1"]) {
@@ -28,7 +28,7 @@ describe("a call that fails", () => {
   });
 
   it("stops at a check that fails, before anything is changed", async () => {
-    const known = createJigsawApp({ jigsaw, users: memoryUsers("u1"), plays: memoryPlays(), viewKeySecret: TEST_KEY_SECRET }); // the account is there; the jigsaws are not
+    const known = createJigsawApp({ jigsaw, users: memoryUsers("u1"), plays: memoryPlays(), shareSecret: TEST_KEY_SECRET }); // the account is there; the jigsaws are not
     const res = await request(known).put("/jigsaw/api/jigsaw/j1").set("X-Jigsaw-User", "u1").send({ name: "x" });
     expect(res.status).toBe(503);
     expect(update).not.toHaveBeenCalled();

@@ -319,10 +319,15 @@ export function jigsawFeedRouter(
       const me = askerOf(req);
       const bought = !!access && (await access.ids(me)).has(req.params.id);
       let item = (await read(me)).find((i) => i.kind === "package" && i.id === req.params.id);
-      if (!item && bought) item = (await keptPackage(req.params.id)) ?? undefined; // what a person has got stays theirs to look at
+      if (!item) {
+        // what a person has got stays theirs to look at, and so does their own package whose time is past or not come (an admin may look at any): not a hidden one, which nobody sees
+        const kept = await keptPackage(req.params.id);
+        const own = !!kept && kept.data.visibility !== "hidden" && ((!!me && kept.data.ownerUid === me) || (await isAdmin(me)));
+        if (kept && (bought || own)) item = kept;
+      }
       if (!item || !pictures) return bad(res, "No such package.", 404);
       const found = shownPictures(await pictures.list(item.id));
-      res.json({ item: await sent(item, me), pictures: (await isAdmin(me)) ? found : found.map((picture) => Grades.without(picture)), bought });
+      res.json({ item: await sent(item, me), pictures: (await isAdmin(me)) ? found : found.map((picture) => Grades.without(picture)), bought, ...(item.status(now()) === "expired" ? { expired: true } : {}) }); // (that its time is past, which its page says on top; never the days)
     } catch (err) {
       console.error("Could not read a package", err);
       bad(res, "Try again.", 503);

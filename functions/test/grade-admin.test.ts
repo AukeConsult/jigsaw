@@ -46,7 +46,7 @@ async function setup() {
   const users = memoryUsers("boss", "pub", "plain", "free");
   const jigsaws = memoryJigsaws();
   const packages = memoryFeed();
-  const app = createJigsawApp({ ...noTiles(), feedPackages: packages, packagePictures: { list: async () => [] }, translator: { translate: async () => ({ made: {} }) }, users, plays: memoryPlays(), jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async () => true, viewKeySecret: TEST_KEY_SECRET, accountPictures: memoryImages(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { verifier, accounts, directory } });
+  const app = createJigsawApp({ ...noTiles(), feedPackages: packages, packagePictures: { list: async () => [] }, translator: { translate: async () => ({ made: {} }) }, users, plays: memoryPlays(), jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async () => true, shareSecret: TEST_KEY_SECRET, accountPictures: memoryImages(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { verifier, accounts, directory } });
   for (const [id, uid] of [["boss", "fb-boss"], ["pub", "fb-pub"], ["plain", "fb-plain"]]) await users.changeLogons(id, () => [uid]);
   await users.update("boss", { level: "admin" });
   await users.update("pub", { level: "publisher" });

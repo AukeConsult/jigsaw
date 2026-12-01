@@ -6,6 +6,6 @@ Pusslen som andra håller på med och har löst, den senast använda först.
 - En omgång märkt **Din** är din egen: **Fortsätt** den, eller **Ta bort** den.
 - Rulla nedåt för äldre omgångar.
 - Visa dem som lista eller som kort.
-- Dina egna omgångar finns alltid i din lista. Välj **Visa offentligt** eller **Visa privat** på varje.
+- Dina egna omgångar finns alltid i din lista. Välj **Visa offentligt** eller **Visa privat** på varje; en omgång av en privat bild är alltid privat.
 - Andras omgångar finns här bara när de är inställda på **Visa offentligt** och bilden kan ses av alla.
-- På en egen omgång skickar **Utmana** en inbjudan. Den som får länken ser rundan, om den inte är privat. Är bilden din egen och privat kan de också se och lägga bilden. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting.
+- På en egen omgång skickar **Utmana** en inbjudan. Den som får länken ser rundan och bilden och kan lägga den, även när de är privata. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting.

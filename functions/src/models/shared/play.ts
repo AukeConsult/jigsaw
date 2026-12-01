@@ -1,5 +1,5 @@
 import { PlayLookSetup, PlayLooks } from './play-look';
-import { JigsawSettings, JigsawSpec } from './jigsaw-settings';
+import { JigsawSettings, JigsawSpec, JigsawVisibilities } from './jigsaw-settings';
 import { JigsawKinds } from './jigsaw-kind';
 import { DIFFICULTIES } from './jigsaw-search';
 import { JigsawCut, JigsawPiece, JigsawPieces, PieceChoice, PieceMove, JIGSAW_MAX_PIECES } from './jigsaw';
@@ -196,14 +196,30 @@ export class Plays {
     return (look ? { ...rest, look: PlayLooks.stored(look) } : rest) as T;
   }
 
-  /** Whether the round is its player's alone: it is marked so, or its player has no name (**an account without a name shares nothing**). */
-  static isPrivate(play: Pick<PlaySpec, 'private' | 'userName'>): boolean {
-    return !!play.private || play.userName === '';
+  /** Whether every round of this jigsaw is private: **a round of a private or hidden picture is never public**. */
+  static onlyPrivate(jigsaw?: { visibility?: string } | null): boolean {
+    return JigsawVisibilities.restricted(jigsaw?.visibility);
   }
 
-  /** Whether the person who asks (`me`, the UID) may see the round: a public round by anybody, a private one by its player (an admin has a way too: `admin`). */
-  static mayLookAt(play: Pick<PlaySpec, 'userId' | 'private' | 'userName'>, me: string | undefined, admin = false): boolean {
-    return !Plays.isPrivate(play) || admin || (!!me && play.userId === me);
+  /**
+   * Whether the round is private: it is marked so, its player has no name (**an account without a name shares nothing**), or its jigsaw is private or hidden (`onlyPrivate`; decided when it is read, so a round that was
+   * public before its picture was made private is private as long as the picture is).
+   */
+  static isPrivate(play: Pick<PlaySpec, 'private' | 'userName'>, jigsaw?: { visibility?: string } | null): boolean {
+    return !!play.private || play.userName === '' || Plays.onlyPrivate(jigsaw);
+  }
+
+  /** Whether the round is **listed** for the person who asks (`me`, the UID): a public round for anybody, a private one for its player (and an admin: `admin`). */
+  static mayList(play: Pick<PlaySpec, 'userId' | 'private' | 'userName'>, me: string | undefined, admin = false, jigsaw?: { visibility?: string } | null): boolean {
+    return !Plays.isPrivate(play, jigsaw) || admin || (!!me && play.userId === me);
+  }
+
+  /**
+   * Whether the person who asks may open the round **by its address**, to look at it or take its challenge: **whoever holds the id of a round may**, also a private one (the link of a challenge). Only the round of an account
+   * without a name is its player's (and an admin's): it shares nothing. (Whether the picture may be seen at all is asked before, `app.ts`.)
+   */
+  static mayOpen(play: Pick<PlaySpec, 'userId' | 'userName'>, me: string | undefined, admin = false): boolean {
+    return play.userName !== '' || admin || (!!me && play.userId === me);
   }
 
   /**
@@ -211,7 +227,7 @@ export class Plays {
    * page asks more of the picture: it has to be one that is neither private nor hidden, and one whoever asks may see.
    */
   static listedForAll(play: Pick<PlaySpec, 'userId' | 'private' | 'userName' | 'fresh'>, me: string | undefined): boolean {
-    return !play.fresh && Plays.mayLookAt(play, me);
+    return !play.fresh && Plays.mayList(play, me);
   }
 
   /**
@@ -434,9 +450,9 @@ export class Plays {
   }
 
   /** The round as the API tells it: without the login that started it (`protected` says there was one). */
-  static publicOf(play: PlaySpec): PlaySpec {
+  static publicOf(play: PlaySpec, jigsaw?: { visibility?: string } | null): PlaySpec {
     const { logonUid, ...open } = play;
-    return { ...open, ...(Plays.isPrivate(open) ? { private: true as const } : {}), ...(logonUid ? { protected: true } : {}) };
+    return { ...open, ...(Plays.isPrivate(open, jigsaw) ? { private: true as const } : {}), ...(logonUid ? { protected: true } : {}) };
   }
 
   /** The round marked with the login that is playing it (a login of the account it is played by), for later use; unchanged when the login is not one of the account's. */

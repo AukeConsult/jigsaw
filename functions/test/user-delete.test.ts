@@ -43,7 +43,7 @@ function setup({ packages = [] as string[] } = {}) {
   const feedInfo = tiles("u1", "u2");
   const feedOffers = tiles("u2", "u1");
   const app = createJigsawApp({
-    users, plays, favorites, feedInfo, feedOffers, feedPackages: tiles(...packages), accountPictures, viewKeySecret: TEST_KEY_SECRET,
+    users, plays, favorites, feedInfo, feedOffers, feedPackages: tiles(...packages), accountPictures, shareSecret: TEST_KEY_SECRET,
     jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawImages: images, jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(),
     jigsawSearch: { load: async () => [], ofOwner: async (owner) => (await jigsaws.list()).filter((j) => j.ownerUid === owner).slice(0, AT_ONCE) as never, forget() {} },
     logons: { verifier, accounts, directory, codes: { async create() {}, async consume() { return false; } } },

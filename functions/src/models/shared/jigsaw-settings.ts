@@ -113,11 +113,6 @@ export interface JigsawSpec {
   backColor?: string;
   /** milliseconds since 1970 */
   createdAt: number;
-  /**
-   * OUTPUT ONLY, never stored: the key that lets the page read the picture of a jigsaw that is private or hidden (it is put on `?k=` of the address of the picture). The API adds it, in an answer, for the
-   * people who may see such a jigsaw, and it is made again at every answer (it runs out after some hours). A jigsaw that everybody sees has none. Not in `JigsawInput`, so `stored()` never keeps it.
-   */
-  imageKey?: string;
   /** OUTPUT ONLY, never stored: nothing of it may be shared (`JigsawVisibilities.noSharing`), said by the API in the answers a page offers sharing from */
   noShare?: true;
 }

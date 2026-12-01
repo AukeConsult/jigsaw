@@ -1,23 +1,10 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
-import type { ShareStore } from "../src/jigsaw/share-link";
 import { JigsawSpec, PlaySpec, UserLevel } from "../src/models";
 import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
 
-// The owner of a private picture sends a link to it: whoever has the link may see that picture and play it, and nothing else. A new link stops the old one.
-
-function memoryShares(): ShareStore {
-  const versions = new Map<string, number>();
-  return {
-    async version(id) {
-      return versions.get(id) ?? 0;
-    },
-    async renew(id) {
-      versions.set(id, (versions.get(id) ?? 0) + 1);
-    },
-  };
-}
+// The owner of a private picture sends a link to it: whoever has the link may see that picture and play it, and nothing else.
 
 function setup() {
   const levels: Record<string, UserLevel> = { boss: "admin" };
@@ -30,8 +17,7 @@ function setup() {
     plays: memoryPlays(),
     jigsawImages: memoryImages(),
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
-    viewKeySecret: TEST_KEY_SECRET,
-    shares: memoryShares(),
+    shareSecret: TEST_KEY_SECRET,
     feedInfo: noTiles().feedInfo,
     feedOffers: noTiles().feedOffers,
     feedPackages: noTiles().feedPackages,
@@ -62,7 +48,7 @@ describe("a link to a private picture", () => {
     }
   });
 
-  it("opens the picture and its file for whoever has it, also without an account", async () => {
+  it("opens the picture for whoever has it, also without an account", async () => {
     const { call, picture, keyOf } = setup();
     const p = await picture("owner");
     const key = await keyOf(p.id);
@@ -70,7 +56,6 @@ describe("a link to a private picture", () => {
     expect((await call("get", `/jigsaw/${p.id}`)).status).toBe(404);
     const seen = await call("get", `/jigsaw/${p.id}`, undefined, key);
     expect(seen.status).toBe(200);
-    expect(seen.body.imageKey).toBeTruthy(); // the key the picture itself is read with
     expect((await call("get", `/jigsaw/${p.id}`, "bo", "x".repeat(32))).status).toBe(404);
   });
 
@@ -91,18 +76,6 @@ describe("a link to a private picture", () => {
     const p = await picture("owner");
     const other = await picture("owner");
     expect((await call("get", `/jigsaw/${other.id}`, "bo", await keyOf(p.id))).status).toBe(404);
-  });
-
-  it("stops working when the owner makes a new one", async () => {
-    const { call, picture, keyOf, choice } = setup();
-    const p = await picture("owner");
-    const old = await keyOf(p.id);
-    const renewed = (await call("post", `/jigsaw/${p.id}/share`, "anna")).body.key as string;
-    expect(renewed).not.toBe(old);
-    expect(await keyOf(p.id)).toBe(renewed);
-    expect((await call("get", `/jigsaw/${p.id}`, "bo", old)).status).toBe(404);
-    expect((await call("post", `/jigsaw/${p.id}/plays`, "bo", old).send({ userId: "bo", ...choice })).status).toBe(404);
-    expect((await call("get", `/jigsaw/${p.id}`, "bo", renewed)).status).toBe(200);
   });
 
   it("gives no right to change or delete the picture, and does not put it in any list", async () => {

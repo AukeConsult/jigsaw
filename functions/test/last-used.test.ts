@@ -24,7 +24,7 @@ describe("choosing an account", () => {
   it("writes down when, once a minute at most, and the list tells it", async () => {
     const users = memoryUsers("u1");
     let time = 1_000_000;
-    const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: none, viewKeySecret: TEST_KEY_SECRET, now: () => time });
+    const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: none, shareSecret: TEST_KEY_SECRET, now: () => time });
     expect((await request(app).post("/jigsaw/api/jigsaw-users/u1/used")).status).toBe(204);
     expect((await users.get("u1"))?.lastUsedAt).toBe(1_000_000);
     time += 30_000;

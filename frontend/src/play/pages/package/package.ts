@@ -44,6 +44,8 @@ export class PlayPackage {
     const me = this.users.acting();
     return !!pack && !!me && this.users.mayPublish() && FeedItems.mayChange(pack.data, me.id, this.users.isAdmin()) && !BoughtPackages.asBuyer(this.had(), pack.data.ownerUid, me.id);
   });
+  /** the time of the package is past (its owner, an admin and who has got it open it all the same): said on top, as the server says it */
+  protected readonly expired = signal(false);
   /** who has published it: the name of its owner's account, or '' */
   protected readonly publisher = computed(() => this.accounts.nameOf(this.item()?.data.ownerUid));
   protected readonly pictures = signal<JigsawSummary[]>([]);
@@ -79,6 +81,7 @@ export class PlayPackage {
       this.item.set(found.item as PackageItem);
       this.pictures.set(found.pictures);
       this.had.set(found.bought);
+      this.expired.set(found.expired);
     }
     this.loading.set(false);
   }

@@ -4,7 +4,7 @@
       <div class="alert alert-warning py-2 small" role="alert">{{ t('play.roundsFailed') || 'Could not read the rounds: try again.' }}</div>
     }
     @case ('gone') {
-      <div class="alert alert-warning" role="alert">{{ t('play.challengeGone') || 'This round can not be shown: it may be private or deleted.' }}</div>
+      <div class="alert alert-warning" role="alert">{{ t('play.challengeGone') || 'This round can not be shown: it may be deleted or hidden.' }}</div>
     }
     @case ('shown') {
       @if (jigsaw(); as j) {

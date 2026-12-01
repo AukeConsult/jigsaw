@@ -29,6 +29,8 @@ export class PlayPackageEdit {
   private readonly router = inject(Router);
 
   protected readonly heading = computed(() => this.page.item()?.titleFor(this.language()) ?? '');
+  /** the time of the package is past: said on top */
+  protected readonly expired = computed(() => this.page.item()?.status(Date.now()) === 'expired');
   protected readonly price = computed(() => {
     const item = this.page.item();
     return item && !item.isFree ? priceText(item.price, item.currency, this.language()) : '';

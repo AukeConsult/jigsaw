@@ -6,6 +6,8 @@
 
 Karin's jigsaw wordt aangeboden zoals het is. Je gebruikt het op eigen risico. Wij beloven niet dat het altijd beschikbaar of foutloos is, of dat foto's, rondes of instellingen nooit verloren gaan. Bewaar een eigen kopie van foto's die je dierbaar zijn. Voor zover de wet het toestaat, zijn wij niet aansprakelijk voor verlies of schade door het gebruik van de app.
 
+**Karin's jigsaw is geen kluis voor afbeeldingen.** Elke afbeelding die je toevoegt, kan door anderen worden gezien, ook een privé-afbeelding: wie een directe link naar de afbeelding of naar een ronde ervan heeft, kan haar zien, en een link kan worden doorgestuurd. Voeg geen afbeelding toe die anderen nooit mogen zien.
+
 ## 2. Je foto's zijn van jou
 
 Je houdt het eigendom en de rechten die je hebt op de foto's die je toevoegt. Door een foto toe te voegen krijgen wij er geen eigendom van.

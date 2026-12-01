@@ -29,7 +29,7 @@ function setup(over: Partial<JigsawSpec> = {}, translate?: Translator["translate
       return { made: Object.fromEntries(to.map((l) => [l, { title: `${l}: ${words.title}`, ...(words.text ? { text: `${l}: ${words.text}` } : {}) }])), usage: { provider: "openai", model: "m", inputTokens: 10, outputTokens: 20, totalTokens: 30 } as never };
     },
   };
-  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: store as never, translator, plays: memoryPlays(), users: memoryUsers("u1", "u2"), tokenUsage: { add: async (_u: string, u: Omit<TokenUsageSpec, "id">) => void used.push(u), list: async () => [] } as never });
+  const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: store as never, translator, plays: memoryPlays(), users: memoryUsers("u1", "u2"), tokenUsage: { add: async (_u: string, u: Omit<TokenUsageSpec, "id">) => void used.push(u), list: async () => [] } as never });
   return { app, asked, used, saved: () => now };
 }
 const ask = (a: ReturnType<typeof setup>, who = "u2", id = "pic12345") => request(a.app).post(`/jigsaw/api/jigsaw/${id}/translate`).set("X-Jigsaw-User", who);

@@ -5,7 +5,7 @@ import type { BoughtStore } from "../src/jigsaw/jigsaw-bought";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
 import { BoughtPackage, BoughtPackages, FeedItemData, FeedItemInput, FeedItems, JigsawSpec, UserLevel, PackageItem } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, standIn } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // A package is got (a free one) or bought: it is then kept under the account (`bought-packages`), and its pictures are in the account's search, and the account may open and play them. Nobody else finds or
 // opens them (but their owner, and an admin). No money is taken: payment is not built.
@@ -76,7 +76,7 @@ function setup() {
     jigsawPieces: memoryPieces(),
     plays: memoryPlays(),
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
-    viewKeySecret: TEST_KEY_SECRET,
+    shareSecret: TEST_KEY_SECRET,
     accountPictures: memoryImages(),
     jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
@@ -268,7 +268,7 @@ describe("the home page and a package that is got", () => {
     for (const [path, as] of asked) {
       const sent = await told(path, as);
       expect(sent.texts[0].title, path).toBe("Forests");
-      expect(sent.ownerUid, path).toBe(as === "pub" || as === "boss" ? "pub" : await standIn("pub")); // the publisher and an admin alone are told the id
+      expect(sent.ownerUid, path).toBe("pub");
       for (const hidden of ["from", "to", "priority", "slot", "visibility", "createdAt", "updatedAt", "sourceHash"]) expect(sent, `${path} ${as}: ${hidden}`).not.toHaveProperty(hidden);
     }
     // the editor's own route, for who may change it, has it all

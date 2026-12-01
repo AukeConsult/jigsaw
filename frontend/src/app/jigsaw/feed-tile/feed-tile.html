@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
 <!-- (the title of a tile is written as the name on a picture card, `card-name text-name`) one frame for every kind: the same look as a card (border, round corners), so a tile and a picture card sit in one grid; what is inside is the kind's own. Like a picture card it is only as high as what it holds, and its words are the tiny size -->
-<div class="card feed-tile" [class.feed-package]="!!pack()" [class.feed-private]="private()" [class.feed-pressable]="pressable()" [attr.role]="pressable() ? 'link' : null" [attr.tabindex]="pressable() ? 0 : null" (click)="pressable() && press()" (keydown.enter)="pressable() && press()">
+<div class="card feed-tile" [class.feed-package]="!!pack()" [class.feed-private]="private()" [class.feed-expired]="expired()" [class.feed-pressable]="pressable()" [attr.role]="pressable() ? 'link' : null" [attr.tabindex]="pressable() ? 0 : null" (click)="pressable() && press()" (keydown.enter)="pressable() && press()">
   <!-- (the room round what is told follows the width of the tile, `.feed-tile`) -->
   <div class="card-body d-flex flex-column gap-1">
     @if (offer(); as o) {

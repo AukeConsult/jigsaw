@@ -57,8 +57,6 @@ export class PlayRound implements OnInit {
   protected readonly id = this.address.paramMap.get('id') ?? '';
   /** nobody has given a name here: a round started here is a visitor's */
   protected readonly visitor = signal(false);
-  /** a private picture of somebody else, opened with its link: a round of it is private */
-  protected readonly byLink = computed(() => this.jigsaw()?.visibility === 'owner' && this.jigsaw()?.ownerUid !== this.users.acting()?.id);
 
   /** what the page is: being opened, the choice of a round of a picture, the look at a ready jigsaw, a picture of a package the account has not got, the look of somebody whose account needs a login, or there is no such jigsaw */
   protected readonly state = signal<'opening' | 'choose' | 'view' | 'package' | 'logon' | 'missing'>('opening');

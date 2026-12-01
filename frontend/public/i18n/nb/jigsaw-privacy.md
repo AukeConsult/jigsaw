@@ -10,6 +10,7 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 - Karin's jigsaw bruker ikke informasjonskapsler.
 - Vi bruker ingen reklame-, analyse- eller sporingsverktøy, og vi selger ikke opplysningene dine.
 - **En konto er åpen til du bekrefter den med en innlogging. Ikke legg noe privat i en åpen konto.**
+- **Dette er ikke en safe for bilder: alle bilder du legger til, kan bli sett av andre, også private, av den som har en direkte lenke til bildet eller til en runde med det.**
 - Bilder du legger inn, sendes til en KI-tjeneste (OpenAI), **også private og skjulte bilder**.
 - Databasen vår ligger i USA.
 
@@ -27,7 +28,7 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 
 **Spillingen din:** rundene dine (hvor brikkene ligger, tider, om de er løst eller private), favoritter, pakkene du har lagt til eller kjøpt (dato og pris; det tas ingen betaling i dag, og vi har ingen kortopplysninger), det du publiserer som utgiver, og en oversikt over hvor mye KI-en er brukt på bildene dine.
 
-**Tekniske logger:** når enheten din snakker med tjenesten, mottar vi og leverandøren vår Google IP-adressen din, hva det ble spurt om, tidspunktet og opplysninger om nettleseren. En lenke til et privat bilde inneholder en nøkkel, som derfor vises i loggene. For å stoppe oversvømmelser av nye gjestekontoer teller vi dem per IP-adresse i omtrent en time uten å lagre det.
+**Tekniske logger:** når enheten din snakker med tjenesten, mottar vi og leverandøren vår Google IP-adressen din, hva det ble spurt om, tidspunktet og opplysninger om nettleseren. En lenke til et privat bilde inneholder en nøkkel, som derfor vises i loggene. En utfordringslenke inneholder rundens id, som også vises der. For å stoppe oversvømmelser av nye gjestekontoer teller vi dem per IP-adresse i omtrent en time uten å lagre det.
 
 **Fra andre:** hvis du logger inn med Google, får vi navn, e-postadresse og profilbilde fra Google-kontoen din. Hvis noen legger inn et bilde du er med på, har vi det bildet; du kan be oss fjerne det.
 
@@ -45,9 +46,9 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 
 Alle som kan se et bilde, kan også få navnet på filen du valgte. Hele bildet du la inn, er for deg og administratorer, men i en åpen konto kan alle som bruker kontoen, se det. Et bilde i en pakke kan også ses av dem som har pakken, og bildefilen av alle som har adressen.
 
-**Runder:** en offentlig runde viser navnet, framgangen og tiden din til andre som kan åpne bildet. En privat runde ses av deg og administratorer. Runder fra en konto uten navn er alltid private. Med navn er en ny runde offentlig hvis du ikke velger noe annet.
+**Runder:** en offentlig runde viser navnet, framgangen og tiden din til andre som kan åpne bildet. En privat runde står bare i listene til deg og administratorer, men den som får en utfordringslenke til den, kan se den og bildet og pusle det. En runde med et privat bilde er alltid privat. Runder fra en konto uten navn er alltid private. Med navn er en ny runde offentlig hvis du ikke velger noe annet.
 
-**Lenker du deler:** den som får lenken til et privat bilde, kan se og pusle det; du kan lage en ny lenke, som stopper den gamle. En lenke inneholder bare det som deles, og for et privat bilde nøkkelen. En utfordringslenke viser bildet, navnet ditt og resultatet ditt. Et sosialt nettsted som viser en forhåndsvisning, beholder sin egen kopi.
+**Lenker du deler:** den som får lenken til et privat bilde, kan se og pusle det. En lenke inneholder bare det som deles, og for et privat bilde nøkkelen. En utfordringslenke viser bildet, navnet ditt og resultatet ditt og lar den som har den pusle, også når bildet eller runden er privat; den kan sendes videre, og bare det å slette runden stopper den. Et sosialt nettsted som viser en forhåndsvisning, beholder sin egen kopi.
 
 **Administratorene våre** kan se, endre og slette bilder, runder og kontoer, også private og skjulte, for å drive tjenesten og behandle klager. De som forvalter Google-prosjektet vårt, har også tilgang til de lagrede opplysningene.
 
@@ -91,7 +92,7 @@ En kopi av et bilde kan bli liggende i inntil et døgn i en nettleser som har vi
 
 ## 8. Informasjonskapsler og det som lagres på enheten din
 
-**Karin's jigsaw bruker ikke informasjonskapsler.** Appen bruker nettleserens egen lagring til å huske hvilken konto som spiller, id-en til gjestekontoen, valgene dine på hver side (også det du har skrevet i søkefelt), nøkler til private lenker du har åpnet, innloggingen din og noe for besøket. Logger du ut, fjernes innloggingen og hvilken konto som spiller, men gjestekontoen og nøklene til private lenker blir liggende på enheten, så tenk på det på en delt datamaskin. Sletter du nettstedets data i nettleseren, fjernes alt; en gjestekonto kan da ikke finnes igjen.
+**Karin's jigsaw bruker ikke informasjonskapsler.** Appen bruker nettleserens egen lagring til å huske hvilken konto som spiller, id-en til gjestekontoen, valgene dine på hver side (også det du har skrevet i søkefelt), nøkler til private lenker og id-er fra utfordringslenker du har åpnet, innloggingen din og noe for besøket. Logger du ut, fjernes innloggingen og hvilken konto som spiller, men gjestekontoen og nøklene til private lenker blir liggende på enheten, så tenk på det på en delt datamaskin. Sletter du nettstedets data i nettleseren, fjernes alt; en gjestekonto kan da ikke finnes igjen.
 
 Innloggingen er Googles tjeneste. Logger du inn med Google, bruker Google sine egne informasjonskapsler og regler. På telefoner, nettbrett og i Safari kan innloggingsdelen kontakte Google når appen åpnes, selv om du ikke logger inn.
 

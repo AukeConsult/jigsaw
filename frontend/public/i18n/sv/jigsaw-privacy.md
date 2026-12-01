@@ -10,6 +10,7 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 - Karin's jigsaw använder inga kakor.
 - Vi använder inga verktyg för reklam, analys eller spårning, och vi säljer inte dina uppgifter.
 - **Ett konto är öppet tills du verifierar det med en inloggning. Lägg inget privat i ett öppet konto.**
+- **Det här är inget kassaskåp för bilder: alla bilder du lägger till kan ses av andra, även privata, av den som har en direktlänk till bilden eller till en omgång av den.**
 - Bilder som du lägger till skickas till en AI-tjänst (OpenAI), **även privata och dolda bilder**.
 - Vår databas finns i USA.
 
@@ -27,7 +28,7 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 **Ditt spelande:** dina omgångar (var bitarna ligger, tider, om de är lösta eller privata), favoriter, paket du lagt till eller köpt (datum och pris; ingen betalning tas i dag och vi har inga kortuppgifter), det du publicerar som utgivare och en uppgift om hur mycket AI:n använts för dina bilder.
 
-**Tekniska loggar:** när din enhet pratar med tjänsten tar vi och vår leverantör Google emot din IP-adress, vad som efterfrågades, tiden och uppgifter om webbläsaren. En länk till en privat bild innehåller en nyckel, som därför syns i loggarna. För att stoppa översvämningar av nya gästkonton räknar vi dem per IP-adress i ungefär en timme utan att spara det.
+**Tekniska loggar:** när din enhet pratar med tjänsten tar vi och vår leverantör Google emot din IP-adress, vad som efterfrågades, tiden och uppgifter om webbläsaren. En länk till en privat bild innehåller en nyckel, som därför syns i loggarna. En utmaningslänk innehåller omgångens id, som också syns där. För att stoppa översvämningar av nya gästkonton räknar vi dem per IP-adress i ungefär en timme utan att spara det.
 
 **Från andra:** om du loggar in med Google får vi namn, e-postadress och profilbild från ditt Google-konto. Om någon lägger till en bild där du syns har vi den bilden; du kan be oss ta bort den.
 
@@ -45,9 +46,9 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 Alla som kan se en bild kan också få namnet på filen du valde. Hela bilden du lade till är för dig och administratörer, men i ett öppet konto kan alla som använder kontot se den. En bild i ett paket kan också ses av dem som har paketet, och bildfilen av alla som har adressen.
 
-**Omgångar:** en offentlig omgång visar ditt namn, dina framsteg och din tid för andra som kan öppna bilden. En privat omgång ses av dig och administratörer. Omgångar från ett konto utan namn är alltid privata. Med namn är en ny omgång offentlig om du inte väljer annat.
+**Omgångar:** en offentlig omgång visar ditt namn, dina framsteg och din tid för andra som kan öppna bilden. En privat omgång står bara i listorna för dig och administratörer, men den som får en utmaningslänk till den kan se den och bilden och lägga den. En omgång av en privat bild är alltid privat. Omgångar från ett konto utan namn är alltid privata. Med namn är en ny omgång offentlig om du inte väljer annat.
 
-**Länkar du delar:** den som får länken till en privat bild kan se och lägga den; du kan skapa en ny länk, som stoppar den gamla. En länk innehåller bara det som delas och, för en privat bild, nyckeln. En utmaningslänk visar bilden, ditt namn och ditt resultat. En social webbplats som visar en förhandsvisning behåller sin egen kopia.
+**Länkar du delar:** den som får länken till en privat bild kan se och lägga den. En länk innehåller bara det som delas och, för en privat bild, nyckeln. En utmaningslänk visar bilden, ditt namn och ditt resultat och låter den som har den lägga pusslet, även när bilden eller omgången är privat; den kan skickas vidare, och bara att ta bort omgången stoppar den. En social webbplats som visar en förhandsvisning behåller sin egen kopia.
 
 **Våra administratörer** kan se, ändra och radera bilder, omgångar och konton, även privata och dolda, för att driva tjänsten och hantera klagomål. De som förvaltar vårt Google-projekt kan också nå de sparade uppgifterna.
 
@@ -91,7 +92,7 @@ En kopia av en bild kan finnas kvar i upp till ett dygn i en webbläsare som vis
 
 ## 8. Kakor och det som sparas på din enhet
 
-**Karin's jigsaw använder inga kakor.** Appen använder webbläsarens egen lagring för att minnas vilket konto som spelar, gästkontots id, dina val på varje sida (även det du skrivit i sökfält), nycklar till privata länkar du öppnat, din inloggning och något för besöket. Loggar du ut tas inloggningen och vilket konto som spelar bort, men gästkontot och nycklarna till privata länkar finns kvar på enheten, så tänk på det på en delad dator. Rensar du webbplatsens data i webbläsaren tas allt bort; ett gästkonto kan då inte hittas igen.
+**Karin's jigsaw använder inga kakor.** Appen använder webbläsarens egen lagring för att minnas vilket konto som spelar, gästkontots id, dina val på varje sida (även det du skrivit i sökfält), nycklar till privata länkar och id:n från utmaningslänkar du öppnat, din inloggning och något för besöket. Loggar du ut tas inloggningen och vilket konto som spelar bort, men gästkontot och nycklarna till privata länkar finns kvar på enheten, så tänk på det på en delad dator. Rensar du webbplatsens data i webbläsaren tas allt bort; ett gästkonto kan då inte hittas igen.
 
 Inloggningen är Googles tjänst. Loggar du in med Google använder Google sina egna kakor och regler. På telefoner, surfplattor och i Safari kan inloggningsdelen kontakta Google när appen öppnas, även om du inte loggar in.
 

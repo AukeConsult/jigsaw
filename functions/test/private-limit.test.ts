@@ -32,7 +32,7 @@ describe("the limit on pictures that are not public", () => {
       levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
       jigsaw: jigsaws,
       jigsawExists: async () => true,
-      viewKeySecret: TEST_KEY_SECRET,
+      shareSecret: TEST_KEY_SECRET,
       jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
       favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
     });
@@ -80,7 +80,7 @@ describe("the limit on recommended pictures", () => {
       jigsawPieces: memoryPieces(),
       plays: memoryPlays(),
       jigsawExists: async () => true,
-      viewKeySecret: TEST_KEY_SECRET,
+      shareSecret: TEST_KEY_SECRET,
       jigsawSearch: { load: async () => jigsaws.list() as never, ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u) as never, forget() {} },
       favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
     });

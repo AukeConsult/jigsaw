@@ -21,7 +21,7 @@ describe("the text about oneself", () => {
   });
 
   it("is saved with the account and told with it", async () => {
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, jigsaw: memoryJigsaws(), users: memoryUsers("anna") });
+    const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, jigsaw: memoryJigsaws(), users: memoryUsers("anna") });
     const saved = await request(app).put("/jigsaw/api/jigsaw-users/anna").set("X-Jigsaw-User", "anna").send({ bio: "Puzzles and gardens" });
     expect(saved.status).toBe(200);
     expect(saved.body.bio).toBe("Puzzles and gardens");

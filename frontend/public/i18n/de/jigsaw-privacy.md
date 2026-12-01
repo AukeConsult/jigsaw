@@ -10,6 +10,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 - Karin's jigsaw verwendet keine Cookies.
 - Wir verwenden keine Werbe-, Analyse- oder Tracking-Werkzeuge und verkaufen deine Daten nicht.
 - **Ein Konto ist offen, bis du es mit einer Anmeldung bestätigst. Lege nichts Privates in ein offenes Konto.**
+- **Dies ist kein Tresor für Bilder: Jedes Bild, das du hinzufügst, auch ein privates, kann von allen gesehen werden, die einen direkten Link zum Bild oder zu einer Runde davon haben.**
 - Bilder, die du hinzufügst, werden an einen KI-Dienst (OpenAI) gesendet, **auch private und versteckte Bilder**.
 - Unsere Datenbank steht in den USA.
 
@@ -27,7 +28,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Dein Spiel:** deine Runden (wo die Teile liegen, Zeiten, ob gelöst oder privat), Favoriten, hinzugefügte oder gekaufte Pakete (Datum und Preis; derzeit wird keine Zahlung eingezogen, und wir haben keine Kartendaten), was du als Herausgeber veröffentlichst, und eine Aufzeichnung, wie viel die KI für deine Bilder genutzt wurde.
 
-**Technische Protokolle:** Wenn dein Gerät mit dem Dienst spricht, erhalten wir und unser Anbieter Google deine IP-Adresse, die Anfrage, die Zeit und Angaben zum Browser. Ein Link zu einem privaten Bild enthält einen Schlüssel, der deshalb in den Protokollen erscheint. Um Fluten neuer Gastkonten zu stoppen, zählen wir sie etwa eine Stunde lang je IP-Adresse, ohne dies zu speichern.
+**Technische Protokolle:** Wenn dein Gerät mit dem Dienst spricht, erhalten wir und unser Anbieter Google deine IP-Adresse, die Anfrage, die Zeit und Angaben zum Browser. Ein Link zu einem privaten Bild enthält einen Schlüssel, der deshalb in den Protokollen erscheint. Ein Herausforderungslink enthält die ID seiner Runde, die dort ebenfalls erscheint. Um Fluten neuer Gastkonten zu stoppen, zählen wir sie etwa eine Stunde lang je IP-Adresse, ohne dies zu speichern.
 
 **Von anderen:** Meldest du dich mit Google an, erhalten wir Name, E-Mail-Adresse und Profilbild aus deinem Google-Konto. Fügt jemand ein Bild hinzu, auf dem du zu sehen bist, haben wir dieses Bild; du kannst verlangen, dass wir es entfernen.
 
@@ -45,9 +46,9 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 Wer ein Bild sehen kann, kann auch den Namen der gewählten Datei erhalten. Das ganze hinzugefügte Bild ist für dich und Administratoren, in einem offenen Konto aber für alle, die das Konto nutzen. Ein Bild in einem Paket kann auch sehen, wer das Paket hat, und die Bilddatei jeder, der ihre Adresse hat.
 
-**Runden:** Eine öffentliche Runde zeigt deinen Namen, deinen Fortschritt und deine Zeit allen, die das Bild öffnen können. Eine private Runde sehen du und Administratoren. Runden eines Kontos ohne Namen sind immer privat. Mit Namen ist eine neue Runde öffentlich, wenn du nichts anderes wählst.
+**Runden:** Eine öffentliche Runde zeigt deinen Namen, deinen Fortschritt und deine Zeit allen, die das Bild öffnen können. Eine private Runde steht nur in den Listen von dir und Administratoren, aber wer einen Herausforderungslink dazu bekommt, kann sie und das Bild sehen und puzzeln. Eine Runde eines privaten Bildes ist immer privat. Runden eines Kontos ohne Namen sind immer privat. Mit Namen ist eine neue Runde öffentlich, wenn du nichts anderes wählst.
 
-**Geteilte Links:** Wer den Link zu einem privaten Bild erhält, kann es ansehen und puzzeln; du kannst einen neuen Link erstellen, der den alten sperrt. Ein Link enthält nur das Geteilte und bei einem privaten Bild den Schlüssel. Ein Herausforderungslink zeigt das Bild, deinen Namen und dein Ergebnis. Eine soziale Website, die eine Vorschau zeigt, behält ihre eigene Kopie.
+**Geteilte Links:** Wer den Link zu einem privaten Bild erhält, kann es ansehen und puzzeln. Ein Link enthält nur das Geteilte und bei einem privaten Bild den Schlüssel. Ein Herausforderungslink zeigt das Bild, deinen Namen und dein Ergebnis und lässt jeden mit dem Link puzzeln, auch wenn das Bild oder die Runde privat ist; er kann weitergegeben werden, und nur das Löschen der Runde sperrt ihn. Eine soziale Website, die eine Vorschau zeigt, behält ihre eigene Kopie.
 
 **Unsere Administratoren** können Bilder, Runden und Konten sehen, ändern und löschen, auch private und versteckte, um den Dienst zu betreiben und Beschwerden zu bearbeiten. Wer unser Google-Projekt verwaltet, kann ebenfalls auf die gespeicherten Daten zugreifen.
 
@@ -91,7 +92,7 @@ Eine Kopie eines Bildes kann bis zu einen Tag in einem Browser bleiben, der es g
 
 ## 8. Cookies und was auf deinem Gerät gespeichert wird
 
-**Karin's jigsaw verwendet keine Cookies.** Die App nutzt den eigenen Speicher des Browsers, um zu behalten, welches Konto spielt, die ID deines Gastkontos, deine Auswahl auf jeder Seite (auch Eingaben in Suchfeldern), Schlüssel geöffneter privater Links, deine Anmeldung und einiges für den Besuch. Beim Abmelden werden die Anmeldung und das spielende Konto entfernt, das Gastkonto und die Schlüssel privater Links bleiben aber auf dem Gerät – denk daran bei einem geteilten Computer. Das Löschen der Website-Daten im Browser entfernt alles; ein Gastkonto lässt sich dann nicht wiederfinden.
+**Karin's jigsaw verwendet keine Cookies.** Die App nutzt den eigenen Speicher des Browsers, um zu behalten, welches Konto spielt, die ID deines Gastkontos, deine Auswahl auf jeder Seite (auch Eingaben in Suchfeldern), Schlüssel geöffneter privater Links und IDs geöffneter Herausforderungslinks, deine Anmeldung und einiges für den Besuch. Beim Abmelden werden die Anmeldung und das spielende Konto entfernt, das Gastkonto und die Schlüssel privater Links bleiben aber auf dem Gerät – denk daran bei einem geteilten Computer. Das Löschen der Website-Daten im Browser entfernt alles; ein Gastkonto lässt sich dann nicht wiederfinden.
 
 Die Anmeldung ist ein Dienst von Google. Meldest du dich mit Google an, nutzt Google eigene Cookies und Regeln. Auf Telefonen, Tablets und in Safari kann der Anmeldeteil beim Öffnen der App Google kontaktieren, auch wenn du dich nicht anmeldest.
 

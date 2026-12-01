@@ -18,7 +18,7 @@ async function setup() {
   const jigsaws = memoryJigsaws();
   const pieces = memoryPieces();
   const plays = memoryPlays();
-  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo", "cy", "di"), random: seeded() });
+  const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo", "cy", "di"), random: seeded() });
   const picture = (await as(app, "anna").post("/jigsaw/api/jigsaw").send({ name: "Harbour picture", kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [] })).body as JigsawSpec;
   const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
   if ("error" in cut) throw new Error(cut.error);
@@ -63,6 +63,24 @@ describe("a picture entry", () => {
   });
 });
 
+describe("who a round is started for", () => {
+  it("is the account that asks: nobody starts one in another's name, or reads the one it has", async () => {
+    const { app, picture, ready, plays } = await setup();
+    for (const [jigsaw, choice] of [[picture, choiceOf(small)], [ready, {}]] as const) {
+      const theirs = await as(app, "bo").post(startUrl(jigsaw.id)).send({ userId: "bo", ...choice });
+      expect(theirs.status).toBe(201);
+      for (const call of [as(app, "cy").post(startUrl(jigsaw.id)), request(app).post(startUrl(jigsaw.id))]) {
+        const res = await call.send({ userId: "bo", ...choice });
+        expect(res.status).toBe(403);
+        expect(JSON.stringify(res.body)).not.toContain(theirs.body.id);
+      }
+      expect((await plays.list(jigsaw.id)).length).toBe(1);
+      expect((await as(app, "cy").post(startUrl(jigsaw.id)).send({ userId: "cy", challengeOf: theirs.body.id })).status).toBe(201);
+      expect((await as(app, "cy").post(startUrl(jigsaw.id)).send({ userId: "di", challengeOf: theirs.body.id })).status).toBe(403);
+    }
+  });
+});
+
 describe("taking the challenge of a round", () => {
   it("marks the round challenged and every round that takes it with one id, through a chain and a start over, and only those are the same cut", async () => {
     const { app, picture } = await setup();
@@ -99,12 +117,13 @@ describe("taking the challenge of a round", () => {
     expect((await as(app, "bo").get(`${startUrl(picture.id)}/${res.body.id}`)).status).toBe(404);
   });
 
-  it("is refused for a private round of another and for a round that is not there", async () => {
+  it("is taken of a private round by whoever holds its id, and refused for a round that is not there", async () => {
     const { app, picture } = await setup();
     const secret = (await as(app, "anna").post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small), private: true })).body as PlaySpec;
-    for (const challengeOf of [secret.id, "nothing", "a/b", 7]) {
+    for (const challengeOf of ["nothing", "a/b", 7]) {
       expect((await as(app, "bo").post(startUrl(picture.id)).send({ userId: "bo", challengeOf })).status).toBe(404);
     }
+    expect((await as(app, "bo").post(startUrl(picture.id)).send({ userId: "bo", challengeOf: secret.id })).status).toBe(201);
   });
 
   it("starts a ready jigsaw as any round of it: it is the same for everybody", async () => {
@@ -125,14 +144,14 @@ describe("taking the challenge of a round", () => {
 describe("a round of a picture", () => {
   it("needs the number of pieces and the difficulty, and only the numbers that are offered", async () => {
     const { app, picture } = await setup();
-    expect((await request(app).post(startUrl(picture.id)).send({ userId: "anna" })).status).toBe(400);
-    expect((await request(app).post(startUrl(picture.id)).send({ userId: "anna", columns: 7, rows: 5, snapPercent: 25 })).status).toBe(400);
-    expect((await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small), snapPercent: 33 })).status).toBe(400);
+    expect((await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).status).toBe(400);
+    expect((await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", columns: 7, rows: 5, snapPercent: 25 })).status).toBe(400);
+    expect((await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(small), snapPercent: 33 })).status).toBe(400);
   });
 
   it("is cut as chosen, keeps its cut and difficulty, and is played with the pieces kept under it", async () => {
     const { app, picture, pieces } = await setup();
-    const res = await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small, 10) });
+    const res = await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(small, 10) });
     expect(res.status).toBe(201);
     const play = res.body as PlaySpec;
     expect(play).toMatchObject({ total: small.count, snapPercent: 10, cut: { columns: small.columns, rows: small.rows }, fresh: true });
@@ -154,8 +173,8 @@ describe("a round of a picture", () => {
 
   it("gives two accounts the same picture at two sizes", async () => {
     const { app, picture } = await setup();
-    const a = (await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small) })).body as PlaySpec;
-    const b = (await request(app).post(startUrl(picture.id)).send({ userId: "bo", ...choiceOf(big, 40) })).body as PlaySpec;
+    const a = (await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(small) })).body as PlaySpec;
+    const b = (await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "bo").send({ userId: "bo", ...choiceOf(big, 40) })).body as PlaySpec;
     expect(a.total).toBe(small.count);
     expect(b.total).toBe(big.count);
     const pa = (await request(app).get(`${startUrl(picture.id)}/${a.id}`)).body.pieces as JigsawPiece[];
@@ -166,11 +185,11 @@ describe("a round of a picture", () => {
 
   it("goes on with a round only opened when the choice is the same, and replaces it when it is not", async () => {
     const { app, picture, plays } = await setup();
-    const first = await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small) });
-    const same = await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small) });
+    const first = await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(small) });
+    const same = await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(small) });
     expect(same.status).toBe(200);
     expect(same.body.id).toBe(first.body.id);
-    const other = await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(big) });
+    const other = await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(big) });
     expect(other.status).toBe(201);
     expect(other.body.id).not.toBe(first.body.id);
     expect(await plays.list(picture.id, "anna")).toHaveLength(1);
@@ -178,24 +197,24 @@ describe("a round of a picture", () => {
 
   it("is not started while another round of the picture is going, and not again at a size that was solved", async () => {
     const { app, picture, plays } = await setup();
-    const play = (await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small) })).body as PlaySpec;
+    const play = (await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(small) })).body as PlaySpec;
     const first = (await request(app).get(`${startUrl(picture.id)}/${play.id}`)).body.pieces[0] as JigsawPiece;
     await as(app, "anna").patch(`${startUrl(picture.id)}/${play.id}/positions`).send({ moves: [{ id: first.id, centerX: first.centerX, centerY: first.centerY, layer: first.layer }] });
-    const going = await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(big) });
+    const going = await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(big) });
     expect(going.status).toBe(409);
     expect(going.body.error).toMatch(/going/);
     await plays.update(picture.id, play.id, (cur) => ({ ...cur, play: { ...cur.play, status: "solved" } }));
-    const same = await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(small) });
+    const same = await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(small) });
     expect(same.status).toBe(409);
     expect(same.body.error).toMatch(/solved/);
-    expect((await request(app).post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(big) })).status).toBe(201);
+    expect((await request(app).post(startUrl(picture.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", ...choiceOf(big) })).status).toBe(201);
   });
 });
 
 describe("a normal round, with no cut of its own, is as it always was", () => {
   it("is started with no choice, answers as before, and reads the pieces of the jigsaw", async () => {
     const { app, ready, pieces } = await setup();
-    const res = await request(app).post(startUrl(ready.id)).send({ userId: "anna" });
+    const res = await request(app).post(startUrl(ready.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna" });
     expect(res.status).toBe(201);
     expect(res.body).not.toHaveProperty("cut");
     expect(res.body).not.toHaveProperty("snapPercent");
@@ -208,7 +227,7 @@ describe("a normal round, with no cut of its own, is as it always was", () => {
 
   it("refuses a choice: the number of pieces and the difficulty are the jigsaw's", async () => {
     const { app, ready } = await setup();
-    expect((await request(app).post(startUrl(ready.id)).send({ userId: "anna", columns: 4, rows: 3, snapPercent: 10 })).status).toBe(400);
+    expect((await request(app).post(startUrl(ready.id)).set("X-Jigsaw-User", "anna").send({ userId: "anna", columns: 4, rows: 3, snapPercent: 10 })).status).toBe(400);
   });
 });
 

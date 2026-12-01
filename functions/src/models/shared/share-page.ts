@@ -59,14 +59,14 @@ export class SharePage {
     return `/play/pictureview/${encodeURIComponent(jigsawId)}${key ? `#k=${encodeURIComponent(key)}` : ''}`;
   }
 
-  /** The link of an invitation to a challenge: the page of its preview, which shows the picture and sends a person on to the round (`challengePath`). On a private picture of the sender's own it carries the key of the link, as `link` does. */
-  static challengeLink(origin: string, jigsawId: string, playId: string, key?: string): string {
-    return `${origin}${SHARE_PATH}/${encodeURIComponent(jigsawId)}/challenge/${encodeURIComponent(playId)}${key ? `?k=${encodeURIComponent(key)}` : ''}`;
+  /** The link of an invitation to a challenge: the page of its preview, which shows the picture and sends a person on to the round (`challengePath`). **The id of the round is all it takes**, also for a private picture. */
+  static challengeLink(origin: string, jigsawId: string, playId: string): string {
+    return `${origin}${SHARE_PATH}/${encodeURIComponent(jigsawId)}/challenge/${encodeURIComponent(playId)}`;
   }
 
-  /** Where a person who presses it goes: the page that shows the round. The key goes after `#`, as in `viewPath`. */
-  static challengePath(jigsawId: string, playId: string, key?: string): string {
-    return `/play/challenge/${encodeURIComponent(jigsawId)}/${encodeURIComponent(playId)}${key ? `#k=${encodeURIComponent(key)}` : ''}`;
+  /** Where a person who presses it goes: the page that shows the round. */
+  static challengePath(jigsawId: string, playId: string): string {
+    return `/play/challenge/${encodeURIComponent(jigsawId)}/${encodeURIComponent(playId)}`;
   }
 
   /** The title of the preview of a challenge: that it is one, which a post with only the card must say by itself, and the name of the picture when the link may show it. */

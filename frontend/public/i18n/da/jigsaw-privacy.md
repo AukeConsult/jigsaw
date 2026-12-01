@@ -10,6 +10,7 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 - Karin's jigsaw bruger ikke cookies.
 - Vi bruger ingen værktøjer til reklame, analyse eller sporing, og vi sælger ikke dine oplysninger.
 - **En konto er åben, indtil du bekræfter den med et login. Læg ikke noget privat i en åben konto.**
+- **Dette er ikke et pengeskab til billeder: alle billeder, du tilføjer, kan ses af andre, også private, af den, der har et direkte link til billedet eller til en runde med det.**
 - Billeder, du tilføjer, sendes til en AI-tjeneste (OpenAI), **også private og skjulte billeder**.
 - Vores database ligger i USA.
 
@@ -27,7 +28,7 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 
 **Dit spil:** dine runder (hvor brikkerne ligger, tider, om de er løst eller private), favoritter, pakker du har tilføjet eller købt (dato og pris; der tages ingen betaling i dag, og vi har ingen kortoplysninger), det du udgiver som udgiver, og en opgørelse over, hvor meget AI'en er brugt på dine billeder.
 
-**Tekniske logfiler:** når din enhed taler med tjenesten, modtager vi og vores leverandør Google din IP-adresse, hvad der blev spurgt om, tidspunktet og oplysninger om browseren. Et link til et privat billede indeholder en nøgle, som derfor ses i logfilerne. For at stoppe oversvømmelser af nye gæstekonti tæller vi dem pr. IP-adresse i omkring en time uden at gemme det.
+**Tekniske logfiler:** når din enhed taler med tjenesten, modtager vi og vores leverandør Google din IP-adresse, hvad der blev spurgt om, tidspunktet og oplysninger om browseren. Et link til et privat billede indeholder en nøgle, som derfor ses i logfilerne. Et udfordringslink indeholder rundens id, som også ses der. For at stoppe oversvømmelser af nye gæstekonti tæller vi dem pr. IP-adresse i omkring en time uden at gemme det.
 
 **Fra andre:** hvis du logger ind med Google, får vi navn, e-mailadresse og profilbillede fra din Google-konto. Hvis nogen tilføjer et billede, du er med på, har vi det billede; du kan bede os fjerne det.
 
@@ -45,9 +46,9 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 
 Alle, der kan se et billede, kan også få navnet på filen, du valgte. Hele billedet, du tilføjede, er for dig og administratorer, men i en åben konto kan alle, der bruger kontoen, se det. Et billede i en pakke kan også ses af dem, der har pakken, og billedfilen af alle, der har adressen.
 
-**Runder:** en offentlig runde viser dit navn, din fremgang og din tid til andre, der kan åbne billedet. En privat runde ses af dig og administratorer. Runder fra en konto uden navn er altid private. Med navn er en ny runde offentlig, medmindre du vælger andet.
+**Runder:** en offentlig runde viser dit navn, din fremgang og din tid til andre, der kan åbne billedet. En privat runde står kun på listerne for dig og administratorer, men den, der får et udfordringslink til den, kan se den og billedet og samle det. En runde med et privat billede er altid privat. Runder fra en konto uden navn er altid private. Med navn er en ny runde offentlig, medmindre du vælger andet.
 
-**Links, du deler:** den, der får linket til et privat billede, kan se og samle det; du kan lave et nyt link, som stopper det gamle. Et link indeholder kun det, der deles, og for et privat billede nøglen. Et udfordringslink viser billedet, dit navn og dit resultat. Et socialt websted, der viser en forhåndsvisning, beholder sin egen kopi.
+**Links, du deler:** den, der får linket til et privat billede, kan se og samle det. Et link indeholder kun det, der deles, og for et privat billede nøglen. Et udfordringslink viser billedet, dit navn og dit resultat og lader den, der har det, spille, også når billedet eller runden er privat; det kan sendes videre, og kun det at slette runden stopper det. Et socialt websted, der viser en forhåndsvisning, beholder sin egen kopi.
 
 **Vores administratorer** kan se, ændre og slette billeder, runder og konti, også private og skjulte, for at drive tjenesten og behandle klager. De, der forvalter vores Google-projekt, har også adgang til de gemte oplysninger.
 
@@ -91,7 +92,7 @@ En kopi af et billede kan blive liggende i op til et døgn i en browser, der har
 
 ## 8. Cookies og det, der gemmes på din enhed
 
-**Karin's jigsaw bruger ikke cookies.** Appen bruger browserens eget lager til at huske, hvilken konto der spiller, gæstekontoens id, dine valg på hver side (også det, du har skrevet i søgefelter), nøgler til private links, du har åbnet, dit login og lidt til besøget. Logger du ud, fjernes dit login og hvilken konto der spiller, men gæstekontoen og nøglerne til private links bliver på enheden, så tænk over det på en delt computer. Sletter du webstedets data i browseren, fjernes det hele; en gæstekonto kan så ikke findes igen.
+**Karin's jigsaw bruger ikke cookies.** Appen bruger browserens eget lager til at huske, hvilken konto der spiller, gæstekontoens id, dine valg på hver side (også det, du har skrevet i søgefelter), nøgler til private links og id'er fra udfordringslinks, du har åbnet, dit login og lidt til besøget. Logger du ud, fjernes dit login og hvilken konto der spiller, men gæstekontoen og nøglerne til private links bliver på enheden, så tænk over det på en delt computer. Sletter du webstedets data i browseren, fjernes det hele; en gæstekonto kan så ikke findes igen.
 
 Login er Googles tjeneste. Logger du ind med Google, bruger Google sine egne cookies og regler. På telefoner, tablets og i Safari kan logindelen kontakte Google, når appen åbnes, selv om du ikke logger ind.
 

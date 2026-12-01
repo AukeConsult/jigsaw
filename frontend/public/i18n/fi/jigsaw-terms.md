@@ -6,6 +6,8 @@
 
 Karin's jigsaw tarjotaan sellaisenaan. Käytät sitä omalla vastuullasi. Emme lupaa, että se on aina käytettävissä tai virheetön, tai että kuvat, kierrokset tai asetukset eivät koskaan häviä. Säilytä oma kopio sinulle tärkeistä kuvista. Lain sallimissa rajoissa emme vastaa sovelluksen käytöstä aiheutuvista menetyksistä tai vahingoista.
 
+**Karin's jigsaw ei ole kuvien kassakaappi.** Muut voivat nähdä minkä tahansa lisäämäsi kuvan, myös yksityisen: se, jolla on suora linkki kuvaan tai sen kierrokseen, voi nähdä sen, ja linkin voi välittää eteenpäin. Älä lisää kuvaa, jota muut eivät saa koskaan nähdä.
+
 ## 2. Kuvasi ovat sinun
 
 Sinulle jäävät omistusoikeus ja muut oikeudet, jotka sinulla on lisäämiisi kuviin. Kuvan lisääminen ei anna meille sen omistusoikeutta.

@@ -70,7 +70,7 @@ function setup() {
   const users = memoryUsers("u1", "u2", "u3");
   const { state, directory } = fakeDirectory();
   const clock = { now: 1_000_000 };
-  const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: noJigsaws, viewKeySecret: TEST_KEY_SECRET, now: () => clock.now, logons: { verifier: fakeVerifier, accounts, codes: memoryCodes(), directory, now: () => clock.now } });
+  const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: noJigsaws, shareSecret: TEST_KEY_SECRET, now: () => clock.now, logons: { verifier: fakeVerifier, accounts, codes: memoryCodes(), directory, now: () => clock.now } });
   /** u1 is verified by these accounts from the start */
   const protect = (id: string, ...uids: string[]) => users.changeLogons(id, () => uids);
   const logonsOf = async (id: string) => JigsawUsers.logonsOf(await users.get(id));

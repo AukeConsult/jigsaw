@@ -43,7 +43,7 @@ function setup() {
     plays: memoryPlays(),
     jigsawImages: memoryImages(),
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
-    viewKeySecret: TEST_KEY_SECRET,
+    shareSecret: TEST_KEY_SECRET,
     ...noTiles(),
   });
   const visitor = async () => (await request(app).post("/jigsaw/api/jigsaw-users/anonymous").send({ language: "en" }).expect(201)).body.id as string;

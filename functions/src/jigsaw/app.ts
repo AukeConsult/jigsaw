@@ -1,5 +1,5 @@
 import cors from "cors";
-import { SHARE_HEADER, ShareKeys, ShareStore, firestoreShareStore, shareLinkRouter } from "./share-link";
+import { SHARE_HEADER, SecretSource, ShareKeys, firestoreSecret, shareLinkRouter } from "./share-link";
 import express from "express";
 import { JigsawStore, jigsawListRouter, firestoreJigsawStore } from "../common/jigsaw-list";
 import { JigsawSearchStore, firestoreJigsawSearch, jigsawSearchRouter } from "./jigsaw-search";
@@ -18,14 +18,11 @@ import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
 import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions } from "../models";
-import { ImageAccess } from "./image-access";
-import { SecretSource, ViewKeys, firestoreSecret } from "./view-key";
-import { PublicIds, hideAccountIds } from "./public-ids";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
 import { PlayStore, allRoundsRouter, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
-import { answerFailure, apiRouter, askerOf, bad } from "../common/http";
+import { answerFailure, apiRouter, askerOf, bad, ROUND_HEADER } from "../common/http";
 import { findById, patchById } from "../common/document-store";
 
 /** How many pictures of an account that is deleted are taken away at the same time. */
@@ -35,7 +32,7 @@ const PURGE_AT_ONCE = 10;
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; viewKeySecret?: SecretSource; shares?: ShareStore; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   // **an answer is asked about every time, unless its route says otherwise** (the pictures, the pages of a posted link): said here, since Hosting passes on what the function says (its header rules leave the API alone)
@@ -78,9 +75,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // the level of an account (user, publisher, admin): what it may do beyond playing; it counts only for an account that needs a login, which the gate has checked (`UserLevels.of`)
   const levels = stores.levels ?? userLevels(users, stores.now);
   const isAdmin = async (me: string | undefined) => UserLevels.isAdmin(await levels.of(me));
-  // the secret of the keys: of the pictures, of the links, and of the stand-ins for account ids
-  const viewSecret = stores.viewKeySecret ?? firestoreSecret();
-  router.use(hideAccountIds(new PublicIds(viewSecret), isAdmin)); // no answer says another account's id (`public-ids.ts`)
+  // the secret of the keys of the links to private pictures
+  const shareSecret = stores.shareSecret ?? firestoreSecret();
   router.use("/jigsaw-levels", userLevelRouter(users, levels, logons.forget));
   const playerOf = (userId: string) => users.get(userId);
   // the account of a visitor without a name (`anonymous.ts`): an account like any other, made when first needed; the guests of an earlier version are moved into one
@@ -91,7 +87,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.get("/jigsaw-users/:id", expireAnonymous(anonymous));
   router.use("/jigsaw-users/:id/take-guest", logons.identify, takeGuestRouter(guests, plays, (userId) => users.get(userId)));
   // the games of a user over all the jigsaws (before the users, whose own routes would take the address first)
-  router.use("/jigsaw-users/:id/plays", userPlaysRouter(plays, { jigsaws: jigsawsByIds, userOf: playerOf, imageKeyFor: (c, me) => keyIfSeen(c, me), noShare: (c) => noShare(c) }));
+  router.use("/jigsaw-users/:id/plays", userPlaysRouter(plays, { jigsaws: jigsawsByIds, userOf: playerOf, noShare: (c) => noShare(c) }));
   // what the AI has used for a user, kept under the user (written by the classification, read here)
   const tokenUsage = stores.tokenUsage ?? firestoreTokenUsageStore();
   router.use("/jigsaw-users/:id/token-usage", tokenUsageRouter(tokenUsage));
@@ -128,7 +124,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   };
   const packagesOfAccount = boughtRouter({ bought, packageFor, accountOf: async (userId) => (await users.get(userId)) ?? null, isAdmin: (me) => isAdmin(me), now: stores.now ?? Date.now });
   // a link to a private picture opens it for whoever has the link (`share-link.ts`)
-  const shareKeys = new ShareKeys(viewSecret, stores.shares ?? firestoreShareStore(), async (ownerUid) => Anonymous.is(await users.get(ownerUid))); // an account without a name shares nothing
+  const shareKeys = new ShareKeys(shareSecret, async (ownerUid) => Anonymous.is(await users.get(ownerUid)), // an account without a name shares nothing
+    async (jigsawId, playId) => (plays.playOf ? plays.playOf(jigsawId, playId) : ((await plays.get(jigsawId, playId))?.play ?? null)));
   // A jigsaw only its owner sees (`visibility: "owner"`) is seen by its owner and by the players who have a round on it (they keep what they started); nobody else sees it,
   // its rounds either. A player who is not the owner cannot start another round of it. (The header `X-Jigsaw-User` is the UID of who asks.)
   const isOwnerOf = (c: { ownerUid?: string }, me: string | undefined) => !!me && c.ownerUid === me;
@@ -136,14 +133,11 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // an admin sees all pictures: also the private ones of others (a hidden one is never in a list, but is opened by its address
   const canSee = async (c: { id: string; visibility?: string; ownerUid?: string; packageId?: string }, me: string | undefined) =>
     (await hasPicture(c, me)) && (!JigsawVisibilities.restricted(c.visibility) || isOwnerOf(c, me) || (await isAdmin(me)) || (await hasRoundOn(c, me)));
-  /** the call carries the key of a link that opens this picture */
-  const byLink = (c: { id: string; visibility?: string; packageId?: string }, req: express.Request) => shareKeys.opens(c, req.get(SHARE_HEADER));
+  /** the call carries what a link that opens this picture holds: the key of a link to the picture, or the id of the round of a challenge */
+  const byLink = async (c: { id: string; visibility?: string; packageId?: string }, req: express.Request) => (await shareKeys.opens(c, req.get(SHARE_HEADER))) || (await shareKeys.opensByRound(c, req.get(ROUND_HEADER)));
   // looking at one is more than that: a picture the page of a package shows (the package is on show to the person, the picture is neither private nor hidden) is looked at by anybody; it is not found, and no round of it is started
   const mayLook = async (c: { id: string; visibility?: string; ownerUid?: string; packageId?: string }, me: string | undefined) =>
     (await canSee(c, me)) || (!!c.packageId && !JigsawVisibilities.restricted(c.visibility) && !!(await packageFor(c.packageId, me ?? "")));
-  // the pictures of a jigsaw that is private or hidden are read with a key that the answers about it give to those who may see it (`ImageAccess`): the key is made at each answer and never kept
-  const imageAccess = new ImageAccess(new ViewKeys(viewSecret, stores.now), async (id) => (await jigsawById(id))?.visibility);
-  const keyIfSeen = async (c: JigsawSpec, me: string | undefined): Promise<string | undefined> => (JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)) ? (await imageAccess.keyed(c)).imageKey : undefined);
   router.use("/jigsaw/:id/plays", async (req, res, next) => {
     const c = await jigsawOfCall(req, res);
     // taking a round away asks nothing of the picture: it may be gone, or not the person's to see any more (a package), and the round is still theirs to delete (the round route sees that it is theirs; all the
@@ -153,16 +147,13 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     const me = askerOf(req);
     const linked = await byLink(c, req);
     if (!linked && !(await canSee(c, me))) return bad(res, "No such jigsaw.", 404);
-    if (JigsawVisibilities.restricted(c.visibility) && req.method === "POST" && !isOwnerOf(c, me) && !(await isAdmin(me))) {
-      if (!linked) return bad(res, "Only its owner can start a round of a jigsaw only they see: you can go on with the round you have.", 403);
-      res.locals.privateRound = true; // a round through a link is the player's own: nobody else looks at it
-    }
+    if (JigsawVisibilities.restricted(c.visibility) && req.method === "POST" && !linked && !isOwnerOf(c, me) && !(await isAdmin(me))) return bad(res, "Only its owner can start a round of a jigsaw only they see: you can go on with the round you have.", 403);
     next();
   });
   router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById));
   router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: ownsOrHas, random: stores.random }));
   // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
-  router.use("/jigsaw-rounds", allRoundsRouter(plays, { jigsaws: jigsawsByIds, listed: async (c, me) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), imageKeyFor: (c, me) => keyIfSeen(c, me), noShare: (c) => noShare(c) }));
+  router.use("/jigsaw-rounds", allRoundsRouter(plays, { jigsaws: jigsawsByIds, listed: async (c, me) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), noShare: (c) => noShare(c) }));
   // the owner of a jigsaw is a user that exists (chosen from the users); the author of the jigsaw is then that user's name, put there here, not taken from the request
   const stampOwner: express.RequestHandler = async (req, res, next) => {
     const body = (req.body ?? {}) as { ownerUid?: unknown; author?: unknown };
@@ -269,10 +260,14 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     ids: (me) => bought.ids(me),
     find: packageById,
   }));
-  router.use("/jigsaw-search", jigsawSearchRouter(search, () => (users.ids ? users.ids() : users.list().then((all) => all.map((u) => u.id))), (userId) => favorites.list(userId), roundsOf, imageAccess.keyed, async (userId) => {
+  router.use("/jigsaw-search", jigsawSearchRouter(search, () => (users.ids ? users.ids() : users.list().then((all) => all.map((u) => u.id))), (userId) => favorites.list(userId), roundsOf, async (userId) => {
     // what the home page lists of packages' pictures hangs on both: added (listed) and made (the tile stands for them)
     const [got, packages] = await Promise.all([bought.ids(userId), userId ? keptTiles.list("package", feedPackages) : Promise.resolve([])]);
     return { got, made: new Set(packages.filter((p) => (p as { ownerUid?: string }).ownerUid === userId).map((p) => p.id)) };
+  }, async () => {
+    // the packages whose time is past: their pictures are not in the list of the owner's pictures (they are looked at on the page of the package)
+    const now = (stores.now ?? Date.now)();
+    return new Set((await keptTiles.list("package", feedPackages)).filter((p) => FeedItems.of(p).status(now) === "expired").map((p) => p.id));
   }, isAdmin, {
     documents: tileDocuments,
     packagePictures: tilePictures,
@@ -281,7 +276,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     random: stores.random ?? Math.random,
   }));
   // a picture that was made, changed or deleted: what was read of the pictures is not used again, once the write is made
-  const written = <T>(write: Promise<T>): Promise<T> => write.finally(() => (search.forget(), imageAccess.forget(), keptTiles.forget()));
+  const written = <T>(write: Promise<T>): Promise<T> => write.finally(() => (search.forget(), keptTiles.forget()));
   // a change of a picture, saved with the base language it got when it was made, and with its translations while its words are the same (`JigsawTexts.keptOver`): what the page sends of either is not used
   // (and with the class it had: an admin sets it by itself, and what a form sends of it is not used)
   const saveChange = async (id: string, input: JigsawInput, before: JigsawSpec | null) => written(jigsaw.update(id, before ? PictureVersions.keptOver(before, Grades.keptOver(before, JigsawTexts.keptOver(before, input))) : input));
@@ -294,10 +289,10 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // whether nothing of it may be shared: it is hidden, or in a hidden package (the packages as the home page has them read, kept for some seconds)
   const noShare = async (c: JigsawSpec): Promise<boolean> =>
     JigsawVisibilities.noSharing(c, c.packageId ? ((await keptTiles.list("package", feedPackages)).find((p) => p.id === c.packageId) as { visibility?: string } | undefined) : null);
-  // only an admin is sent the class of a jigsaw
-  const keyedFor = async (c: JigsawSpec, me: string | undefined): Promise<JigsawSpec> => {
-    const keyed = { ...(await imageAccess.keyed(c)), ...((await noShare(c)) ? { noShare: true as const } : {}) };
-    return (await isAdmin(me)) ? keyed : Grades.without(keyed);
+  // a jigsaw as an answer: with `noShare` when nothing of it may be shared, and only an admin is sent its class
+  const told = async (c: JigsawSpec, me: string | undefined): Promise<JigsawSpec> => {
+    const answer = (await noShare(c)) ? { ...c, noShare: true as const } : c;
+    return (await isAdmin(me)) ? answer : Grades.without(answer);
   };
   // a picture that is uploaded already is chosen for a package and **moved** into it (`PackageMoves`): by somebody who may change the package, with a picture of their own. It is then public, as the pictures of a package are.
   router.put("/jigsaw/:id/package", accountOnly, async (req, res) => {
@@ -480,7 +475,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.patch("/jigsaw/:id", accountOnly, mayPatch, recommendedLimit, async (req, res) => {
     const id = String(req.params.id);
     if (!(await written(patchById(jigsaw, id, res.locals.write as FieldWrite)))) return bad(res, "No such jigsaw.", 404);
-    res.json(await keyedFor((await jigsawById(id))!, askerOf(req)));
+    res.json(await told((await jigsawById(id))!, askerOf(req)));
   });
   router.use(
     "/jigsaw",
@@ -500,12 +495,10 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
         remove: (id) => removeJigsaw(id),
       },
       async (c, me, req) => (!!req && (await byLink(c, req))) || (await mayLook(c, me)), // one jigsaw by its id: a link opens it too
-      keyedFor,
+      told,
     ),
   );
-  // the picture of a jigsaw that is private or hidden is read only with its key (a jigsaw that everybody sees has none); this is before the route that gives it
-  router.get(["/jigsaw-image/:id", "/jigsaw-image/:id/thumb"], imageAccess.guard); // the small copy is as private as the picture
-  // the original shows what was cut away: its owner's and an admin's alone (not opened by a link or the key of a picture)
+  // the original shows what was cut away: its owner's and an admin's alone (not opened by a link)
   router.get("/jigsaw-image/:id/original", async (req, res, next) => {
     const c = await jigsawById(req.params.id);
     if (!c || !(isOwnerOf(c, askerOf(req)) || (await isAdmin(askerOf(req))))) return bad(res, "No picture.", 404);

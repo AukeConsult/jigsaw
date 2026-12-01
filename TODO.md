@@ -84,7 +84,6 @@ To do:
 Built (the rule is in `docs/guide/users-and-logon.md`). What is left:
 
 - [ ] **The limits are a brake, not a lock**: anybody can make a new account (`POST /jigsaw-users`) and, for one with no verified login, act as it by its id.
-- [ ] **A picture and pieces are not checked for the owner**: `PUT /jigsaw-image/:id` and `PUT /jigsaw-pieces/:id` ask for an account, but any account can replace them on another's jigsaw that is not played.
 - [ ] A jigsaw can be given to another account (`ownerUid`) by whoever may write it, also a new one: it then counts against that account's limit, not the maker's.
 
 ## Levels (user, publisher, admin)
@@ -109,7 +108,7 @@ Playing a round will later give a **score**. Now a round has only the pieces mat
 
 ## Challenges
 
-Only the way in is there: every round of one's own that is shown has **Challenge** (`app-challenge-button`), which shares a preview link (`/s/<jigsaw id>/challenge/<play id>`) leading to `/play/challenge/<jigsaw id>/<play id>`, a page with the picture, who challenges, their result and Take the challenge (a round with the exact cut of theirs). To do: plan what a challenge is (a friend plays the same jigsaw, timed; see "Not done yet: invites" in `docs/guide/rounds-and-plays.md`, which says to read first how Seven Friends does its invites), decide whether the link should show a private round (it does not now; the owner's link opens a private picture, as Share does), and build the comparing of the two results (then change its help, `help/challenge.md`).
+Only the way in is there: every round of one's own that is shown has **Challenge** (`app-challenge-button`), which shares a preview link (`/s/<jigsaw id>/challenge/<play id>`) leading to `/play/challenge/<jigsaw id>/<play id>`, a page with the picture, who challenges, their result and Take the challenge (a round with the exact cut of theirs). To do: plan what a challenge is (a friend plays the same jigsaw, timed; see "Not done yet: invites" in `docs/guide/rounds-and-plays.md`, which says to read first how Seven Friends does its invites), and build the comparing of the two results (then change its help, `help/challenge.md`).
 
 ## Translate the texts of the new app (`play`)
 

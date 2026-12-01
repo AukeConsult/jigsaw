@@ -20,8 +20,6 @@ export class ShareButton {
 
   /** what is shared instead of the page the person is on (empty: the page) */
   readonly url = input('');
-  /** the address is made when the button is pressed, in place of `url` (it has to be asked for first) */
-  readonly address = input<(() => Promise<string>) | null>(null);
   /** the name of what is shared (empty: the title of the page) */
   readonly name = input('');
   /** a few words sent with the address, where the way of sharing takes words (empty: none) */
@@ -61,9 +59,7 @@ export class ShareButton {
 
   protected async press(event: MouseEvent): Promise<void> {
     const button = event.currentTarget as HTMLElement; // (the event has no button any more once something has been waited for)
-    const make = this.address();
-    const { title } = this.page();
-    const url = make ? await make() : this.page().url; // (a browser that then no longer lets the dialog open gets the list below)
+    const { title, url } = this.page();
     this.sending = url;
     const data = { title, url, ...(this.words() ? { text: this.words() } : {}) };
     const dialog = typeof navigator.share === 'function' && (typeof navigator.canShare !== 'function' || navigator.canShare(data));

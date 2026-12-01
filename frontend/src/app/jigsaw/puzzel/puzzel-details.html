@@ -30,8 +30,8 @@
       <div class="alert py-1 px-2 small" [class.alert-success]="msg.kind === 'success'" [class.alert-danger]="msg.kind === 'danger'" role="status">{{ msg.text }}</div>
     }
 
-    <!-- who sees the round, for its player: public (others see it among the rounds of the picture) or private (only the player); saved at once -->
-    @if (!round.viewOnly() && !nameless() && round.play(); as play) {
+    <!-- who sees the round, for its player: public (others see it among the rounds of the picture) or private (listed for the player only); saved at once. No choice for a private or hidden picture: its rounds are private -->
+    @if (!round.viewOnly() && !nameless() && !onlyPrivate() && round.play(); as play) {
       <fieldset class="mb-3">
         <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the round' }}</legend>
         <div class="d-flex flex-wrap gap-2">

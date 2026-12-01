@@ -30,5 +30,5 @@
   "snapTitle": "Snap",
   "snapHelp": "How close a piece must be to its place before it snaps in. Easy: from far away. Hard: only right next to it.",
   "roundWho": "Who sees the round",
-  "roundWhoHelp": "View public: the round is in the picture's list of rounds and under Rounds. View private: only you see it."
+  "roundWhoHelp": "View public: the round is in the picture's list of rounds and under Rounds. View private: it is listed for you only; whoever gets a challenge to it can see it."
 }

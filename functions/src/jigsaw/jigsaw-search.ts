@@ -83,10 +83,10 @@ export function jigsawSearchRouter(
   favorites: (userId: string) => Promise<string[]>,
   /** the rounds of a player, over all the jigsaws */
   roundsOf: FeedSources["roundsOf"],
-  /** a jigsaw of the answer for somebody who may see it: with the key of its pictures when it is private or hidden */
-  keyed: (jigsaw: JigsawSummary) => Promise<JigsawSummary>,
   /** the packages of the person: got or bought, and made */
   packagesOf: FeedSources["packagesOf"],
+  /** the packages whose time is past: their pictures are not in the list of the owner's pictures */
+  expiredPackages: () => Promise<ReadonlySet<string>>,
   /** only an admin is sent the class */
   isAdmin: FeedSources["isAdmin"],
   /** the other tiles of the home page (none: the home page is the pictures alone) */
@@ -94,7 +94,7 @@ export function jigsawSearchRouter(
 ): express.Router {
   const router = apiRouter();
   // what a person finds, how it is filtered, ordered and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
-  const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, keyed, packagesOf, isAdmin }, tileSources);
+  const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, packagesOf, isAdmin }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
   router.get("/mine", async (req, res) => {
@@ -108,11 +108,13 @@ export function jigsawSearchRouter(
     // (`movable`: only the pictures that can be chosen for a package, `PackageMoves`)
     // opening the list (its first page, no words) reads it anew: what was kept a moment ago may lack a picture that was just saved, since another instance of the function saved it; paging and typing use what was kept
     const opening = parsed.query.page === 1 && !parsed.query.text;
-    const own = (await store.ofOwner(me, SEARCH_MAX_READ, opening)).filter((j) => !req.query.movable || PackageMoves.may(j, me));
+    // (the pictures of a package whose time is past are not in the list: they are on the page of the package; it is asked only when a picture is in a package)
+    const read = await store.ofOwner(me, SEARCH_MAX_READ, opening);
+    const expired = read.some((j) => j.packageId) ? await expiredPackages() : new Set<string>();
+    const own = read.filter((j) => !(j.packageId && expired.has(j.packageId)) && (!req.query.movable || PackageMoves.may(j, me)));
     const answer = JigsawSearch.mine(own, parsed.query, shownOnly);
     // with the descriptions: this list shows them, and changes them where they are read (a list without them would offer to write one over the one there is)
-    const items = await Promise.all(answer.items.map((summary) => keyed(summary)));
-    res.json({ ...answer, items: (await isAdmin(me)) ? items : items.map((summary) => Grades.without(summary)) });
+    res.json({ ...answer, items: (await isAdmin(me)) ? answer.items : answer.items.map((summary) => Grades.without(summary)) });
   });
   // how many jigsaws there are for each choice of the filter, with the rest of it kept (what the Find page shows beside each tick)
   router.get("/facets", async (req, res) => {

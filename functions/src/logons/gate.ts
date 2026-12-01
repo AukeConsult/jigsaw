@@ -4,7 +4,7 @@ import { JigsawUserSpec, JigsawUsers, LogonToken, UserLevels } from "../models";
 import { AccountDirectory } from "./account-directory";
 import { TokenVerifier, verifiedToken } from "./require-auth";
 import { TtlCache } from "../common/ttl-cache";
-import { askerOf, bad } from "../common/http";
+import { ROUND_HEADER, askerOf, bad } from "../common/http";
 
 // The gate in front of the API: a jigsaw user that has verified Firebase accounts is used only by somebody signed in with one of them. The token is sent with every call (when somebody is signed
 // in) and this decides, from the user the call acts as, whether it is needed: a user with no verified account ignores it, as before. The user a call acts as is the one in the header `X-Jigsaw-User`
@@ -44,13 +44,16 @@ function open(req: Request): boolean {
 
 /**
  * A read that is not about the user (a jigsaw, its picture, the search, the rounds of a jigsaw): it can be answered for nobody, so a user that needs a login but is not signed in can still LOOK.
- * What is the user's own is not here (the routes of one user, the favorites, "your jigsaws") and neither is opening a round (`/jigsaw/:id/plays/:playId`): those need the login.
+ * What is the user's own is not here (the routes of one user, the favorites, "your jigsaws") and neither is opening a round (`/jigsaw/:id/plays/:playId`): those need the login, **except the round of the link the call
+ * holds** (`ROUND_HEADER`: what is linked is open to anybody). Asking for the words of a picture in a language (`translate`) changes nothing of anybody's and is looking too.
  */
 function looking(req: Request): boolean {
-  if (req.method !== "GET" && req.method !== "HEAD") return false;
   const p = req.path;
+  if (req.method === "POST" && /^\/jigsaw\/[^/]+\/translate\/?$/.test(p)) return true;
+  if (req.method !== "GET" && req.method !== "HEAD") return false;
   if (/^\/jigsaw-users(\/|$)/.test(p) || p.startsWith("/jigsaw-favorites") || p.startsWith("/jigsaw-search/mine") || p.startsWith("/session")) return false;
-  if (/^\/jigsaw\/[^/]+\/plays\/[^/]+/.test(p)) return false; // entering a round
+  const round = /^\/jigsaw\/[^/]+\/plays\/([^/]+)/.exec(p)?.[1];
+  if (round) return req.get(ROUND_HEADER) === round; // entering a round
   return true;
 }
 

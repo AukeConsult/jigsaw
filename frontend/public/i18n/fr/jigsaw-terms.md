@@ -6,6 +6,8 @@
 
 Karin's jigsaw est fourni en l’état. Vous l’utilisez à vos propres risques. Nous ne promettons pas qu’il soit toujours disponible ou sans erreurs, ni que les images, les parties ou les réglages ne soient jamais perdus. Gardez votre propre copie des images auxquelles vous tenez. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes ou dommages liés à l’utilisation de l’application.
 
+**Karin's jigsaw n’est pas un coffre-fort pour les images.** Toute image que vous ajoutez peut être vue par d’autres, même privée : la personne qui a un lien direct vers elle, ou vers une de ses parties, peut la voir, et un lien peut être transmis. N’ajoutez pas d’image que d’autres ne doivent jamais voir.
+
 ## 2. Vos images restent les vôtres
 
 Vous conservez la propriété et les droits que vous détenez sur les images que vous ajoutez. L’ajout d’une image ne nous en donne pas la propriété.

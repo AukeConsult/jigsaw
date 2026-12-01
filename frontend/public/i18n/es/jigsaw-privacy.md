@@ -10,6 +10,7 @@ Esta declaración abarca el sitio web y las aplicaciones para Android, iPhone y 
 - Karin's jigsaw no usa cookies.
 - No usamos herramientas de publicidad, análisis ni rastreo, y no vendemos tus datos.
 - **Una cuenta está abierta hasta que la verificas con un inicio de sesión. No pongas nada privado en una cuenta abierta.**
+- **Esto no es una caja fuerte para imágenes: cualquier imagen que añadas, también privada, puede verla quien tenga un enlace directo a ella o a una partida de ella.**
 - Las imágenes que añades se envían a un servicio de IA (OpenAI), **también las privadas y las ocultas**.
 - Nuestra base de datos está en Estados Unidos.
 
@@ -27,7 +28,7 @@ Esta declaración abarca el sitio web y las aplicaciones para Android, iPhone y 
 
 **Tu juego:** tus partidas (dónde están las piezas, tiempos, si están resueltas o son privadas), favoritos, los paquetes añadidos o comprados (fecha y precio; hoy no se cobra nada y no tenemos datos de tarjetas), lo que publicas como editor y un registro de cuánto se ha usado la IA con tus imágenes.
 
-**Registros técnicos:** cuando tu dispositivo se comunica con el servicio, nosotros y nuestro proveedor Google recibimos tu dirección IP, lo que se pidió, la hora e información del navegador. Un enlace a una imagen privada contiene una clave, que por tanto aparece en los registros. Para frenar avalanchas de nuevas cuentas de invitado, las contamos por dirección IP durante una hora aproximadamente sin guardarlo.
+**Registros técnicos:** cuando tu dispositivo se comunica con el servicio, nosotros y nuestro proveedor Google recibimos tu dirección IP, lo que se pidió, la hora e información del navegador. Un enlace a una imagen privada contiene una clave, que por tanto aparece en los registros. Un enlace de reto contiene el identificador de su partida, que también aparece en ellos. Para frenar avalanchas de nuevas cuentas de invitado, las contamos por dirección IP durante una hora aproximadamente sin guardarlo.
 
 **De otras personas:** si inicias sesión con Google, recibimos el nombre, el correo y la foto de perfil de tu cuenta de Google. Si alguien añade una imagen en la que apareces, tenemos esa imagen; puedes pedirnos que la retiremos.
 
@@ -45,9 +46,9 @@ Esta declaración abarca el sitio web y las aplicaciones para Android, iPhone y 
 
 Quien puede ver una imagen también puede recibir el nombre del archivo elegido. La imagen entera que añadiste es para ti y los administradores, pero en una cuenta abierta puede verla cualquiera que use la cuenta. Una imagen de un paquete también la ven quienes tienen el paquete, y su archivo cualquiera que tenga la dirección.
 
-**Partidas:** una partida pública muestra tu nombre, tu avance y tu tiempo a quienes pueden abrir la imagen. Una privada la ven tú y los administradores. Las partidas de una cuenta sin nombre son siempre privadas. Con nombre, una partida nueva es pública salvo que elijas otra cosa.
+**Partidas:** una partida pública muestra tu nombre, tu avance y tu tiempo a quienes pueden abrir la imagen. Una privada solo aparece en tus listas y en las de los administradores, pero quien recibe un enlace de reto sobre ella puede verla, ver la imagen y armarla. Una partida de una imagen privada es siempre privada. Las partidas de una cuenta sin nombre son siempre privadas. Con nombre, una partida nueva es pública salvo que elijas otra cosa.
 
-**Enlaces que compartes:** quien recibe el enlace de una imagen privada puede verla y armarla; puedes crear un enlace nuevo, que anula el anterior. Un enlace contiene solo lo que se comparte y, en una imagen privada, su clave. Un enlace de reto muestra la imagen, tu nombre y tu resultado. Una red social que muestra una vista previa guarda su propia copia.
+**Enlaces que compartes:** quien recibe el enlace de una imagen privada puede verla y armarla. Un enlace contiene solo lo que se comparte y, en una imagen privada, su clave. Un enlace de reto muestra la imagen, tu nombre y tu resultado y permite jugar a quien lo tiene, aunque la imagen o la partida sea privada; puede reenviarse, y solo borrar la partida lo anula. Una red social que muestra una vista previa guarda su propia copia.
 
 **Nuestros administradores** pueden ver, cambiar y borrar imágenes, partidas y cuentas, también privadas y ocultas, para gestionar el servicio y atender reclamaciones. Quienes administran nuestro proyecto de Google también pueden acceder a los datos guardados.
 
@@ -91,7 +92,7 @@ Una copia de una imagen puede quedar hasta un día en un navegador que la haya m
 
 ## 8. Cookies y lo que se guarda en tu dispositivo
 
-**Karin's jigsaw no usa cookies.** La aplicación usa el almacenamiento propio del navegador para recordar qué cuenta juega, el identificador de tu cuenta de invitado, tus elecciones en cada página (también lo que escribiste en los buscadores), las claves de los enlaces privados que abriste, tu inicio de sesión y algunas cosas de la visita. Al cerrar sesión se quitan el inicio de sesión y la cuenta que juega, pero la cuenta de invitado y las claves de enlaces privados siguen en el dispositivo: tenlo en cuenta en un ordenador compartido. Borrar los datos del sitio en el navegador lo elimina todo; entonces una cuenta de invitado no se puede recuperar.
+**Karin's jigsaw no usa cookies.** La aplicación usa el almacenamiento propio del navegador para recordar qué cuenta juega, el identificador de tu cuenta de invitado, tus elecciones en cada página (también lo que escribiste en los buscadores), las claves de los enlaces privados y los identificadores de los enlaces de reto que abriste, tu inicio de sesión y algunas cosas de la visita. Al cerrar sesión se quitan el inicio de sesión y la cuenta que juega, pero la cuenta de invitado y las claves de enlaces privados siguen en el dispositivo: tenlo en cuenta en un ordenador compartido. Borrar los datos del sitio en el navegador lo elimina todo; entonces una cuenta de invitado no se puede recuperar.
 
 El inicio de sesión es un servicio de Google. Si inicias sesión con Google, Google usa sus propias cookies y normas. En teléfonos, tabletas y en Safari, el módulo de inicio de sesión puede contactar con Google al abrir la aplicación, aunque no inicies sesión.
 

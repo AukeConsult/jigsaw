@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
-import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER, standIn } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER } from "./memory-plays";
 import { JigsawSettings, JigsawCut, JigsawPiece, JigsawPieces, JigsawUsers, PlayPositions, PlaySpec, Plays } from "../src/models";
 import type { JigsawSpec } from "../src/models";
 
@@ -69,7 +69,7 @@ async function setup(stores: Partial<Parameters<typeof createJigsawApp>[0]> = {}
   const pieces = memoryPieces();
   const plays = memoryPlays();
   let time = 1000;
-  const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), ...stores });
+  const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), ...stores });
   const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
   if ("error" in cut) throw new Error(cut.error);
   const settings = { name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25, lineWidth: 1, lineColor: "#212529", backColor: "#ffffff" };
@@ -165,8 +165,8 @@ describe("the plays of a jigsaw", () => {
   it("checks the user and the jigsaw", async () => {
     const { app, made } = await setup();
     for (const userId of [undefined, "", "a b", "x".repeat(129), 5]) expect((await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).send({ userId })).status).toBe(400);
-    expect((await request(app).post(`/jigsaw/api/jigsaw/nothing/plays`).send({ userId: "anna" })).status).toBe(404);
-    const stranger = await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).send({ userId: "nobody" });
+    expect((await request(app).post(`/jigsaw/api/jigsaw/nothing/plays`).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).status).toBe(404);
+    const stranger = await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).set("X-Jigsaw-User", "nobody").send({ userId: "nobody" });
     expect(stranger.status).toBe(404); // a play is played by a user that exists
     expect(stranger.body.error).toContain("No such account");
     expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays/nothing`)).status).toBe(404);
@@ -176,7 +176,7 @@ describe("the plays of a jigsaw", () => {
   it("will not start a play of a jigsaw that has no pieces", async () => {
     const { app, pieces, made } = await setup();
     await pieces.removeAll(made.id);
-    expect((await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).send({ userId: "anna" })).status).toBe(409);
+    expect((await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).status).toBe(409);
   });
 
   it("plays with the look a round already has of its own, and the other rounds with the jigsaw's", async () => {
@@ -245,7 +245,7 @@ describe("the plays of a jigsaw", () => {
     const { app, made } = await setup();
     const url = `/jigsaw/api/jigsaw/${made.id}/plays`;
     expect((await request(app).get(`${url}/summary`)).body).toEqual({ played: false, rounds: 0, players: 0 });
-    const opened = (await request(app).post(url).send({ userId: "anna" })).body as PlaySpec;
+    const opened = (await request(app).post(url).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).body as PlaySpec;
     expect((await request(app).get(`${url}/summary`)).body).toEqual({ played: false, rounds: 0, players: 0 }); // only opened: not played
     const play = await started(app, made.id, { userId: "anna" });
     expect(play.id).toBe(opened.id); // the round that was only opened is the one that is played
@@ -258,8 +258,8 @@ describe("the plays of a jigsaw", () => {
   it("does not make a round by opening the jigsaw: the round is not listed, and opening again does not make another, until a piece is moved", async () => {
     const { app, made } = await setup();
     const url = `/jigsaw/api/jigsaw/${made.id}/plays`;
-    const first = (await request(app).post(url).send({ userId: "anna" })).body as PlaySpec;
-    const again = await request(app).post(url).send({ userId: "anna" });
+    const first = (await request(app).post(url).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).body as PlaySpec;
+    const again = await request(app).post(url).set("X-Jigsaw-User", "anna").send({ userId: "anna" });
     expect(again.status).toBe(200);
     expect(again.body.id).toBe(first.id);
     expect((await request(app).get(url)).body).toEqual([]);
@@ -270,13 +270,13 @@ describe("the plays of a jigsaw", () => {
     const played = await started(app, made.id, { userId: "anna" });
     expect(played.fresh).toBeUndefined();
     expect((await request(app).get(url)).body).toHaveLength(1);
-    expect((await request(app).post(url).send({ userId: "anna" })).status).toBe(201); // a new round after one that is played
+    expect((await request(app).post(url).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).status).toBe(201); // a new round after one that is played
     expect((await request(app).get(url)).body).toHaveLength(1); // that one is only opened
   });
 
   it("takes the rounds that are only opened away when the size of a jigsaw that has not been played is changed", async () => {
     const { app, made, plays } = await setup();
-    const opened = (await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).send({ userId: "anna" })).body as PlaySpec;
+    const opened = (await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).body as PlaySpec;
     expect((await anna(app).put(`/jigsaw/api/jigsaw/${made.id}`).send({ ...made, width: 250 })).status).toBe(200);
     expect(await plays.get(made.id, opened.id)).toBeNull();
   });
@@ -355,7 +355,7 @@ describe("a timed jigsaw", () => {
 
   it("is timed unless it says it is not, and only knows yes and no", async () => {
     const jigsaws = memoryJigsaws();
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, users: memoryUsers("anna"), plays: memoryPlays() });
+    const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, users: memoryUsers("anna"), plays: memoryPlays() });
     const timed = (await anna(app).post("/jigsaw/api/jigsaw").send(settings)).body as JigsawSpec;
     expect(timed.timed).toBeUndefined(); // no word: timed
     const untimed = (await anna(app).post("/jigsaw/api/jigsaw").send({ ...settings, timed: false })).body as JigsawSpec;
@@ -369,7 +369,7 @@ describe("a timed jigsaw", () => {
 
 describe("who sees a jigsaw", () => {
   const settings = { name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [] };
-  const app = (jigsaws = memoryJigsaws()) => createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, users: memoryUsers("anna", "bob"), plays: memoryPlays() });
+  const app = (jigsaws = memoryJigsaws()) => createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, users: memoryUsers("anna", "bob"), plays: memoryPlays() });
 
   it("shows a jigsaw its owner keeps to themselves to the owner only; the others to everyone", async () => {
     const jigsaws = memoryJigsaws();
@@ -402,7 +402,7 @@ describe("who sees a jigsaw", () => {
 
 describe("deleting a jigsaw", () => {
   const settings = { name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [] };
-  const app = (jigsaws = memoryJigsaws()) => createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, users: memoryUsers("anna", "bob"), plays: memoryPlays() });
+  const app = (jigsaws = memoryJigsaws()) => createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, users: memoryUsers("anna", "bob"), plays: memoryPlays() });
 
   it("can be done by the owner only, when the jigsaw has an owner", async () => {
     const jigsaws = memoryJigsaws();
@@ -525,7 +525,7 @@ describe("a jigsaw that has been played", () => {
   it("is kept by the owner rule first: somebody else is told it is not theirs, not that it was played", async () => {
     const jigsaws = memoryJigsaws();
     const plays = memoryPlays();
-    const a = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo") });
+    const a = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo") });
     const made = (await anna(a).post("/jigsaw/api/jigsaw").send({ name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], ownerUid: "anna" })).body as JigsawSpec;
     await plays.create(made.id, { jigsawId: made.id, userId: "anna", userName: "Anna", status: "active", startedAt: 1, matched: 0, total: 0, storeWidth: 0, overrides: {} }, {});
     const wider = { name: "Harbour", width: 400, height: 150, gridSize: 50, gridVisible: false, placed: [], ownerUid: "anna" };
@@ -548,7 +548,7 @@ describe("a jigsaw only its owner sees", () => {
     const jigsaws = memoryJigsaws();
     const pieces = memoryPieces();
     const plays = memoryPlays();
-    const app = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo", "cy") });
+    const app = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo", "cy") });
     const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
     if ("error" in cut) throw new Error(cut.error);
     const settings = { name: "Secret", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [], storeWidth: cut.storeWidth, snapPercent: 25, ownerUid: "anna", visibility: "owner" };
@@ -612,7 +612,7 @@ describe("the positions of a play", () => {
 
 describe("the owner of a jigsaw", () => {
   const settings = { name: "Harbour", width: 200, height: 150, gridSize: 50, gridVisible: false, placed: [] };
-  const app = (jigsaws = memoryJigsaws()) => createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, users: memoryUsers("anna", "bo"), plays: memoryPlays() });
+  const app = (jigsaws = memoryJigsaws()) => createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, users: memoryUsers("anna", "bo"), plays: memoryPlays() });
 
   it("is a user that exists, and the author of the jigsaw is then that user's name", async () => {
     const a = app();
@@ -620,7 +620,7 @@ describe("the owner of a jigsaw", () => {
     expect(made.status).toBe(201);
     expect(made.body).toMatchObject({ ownerUid: "anna", author: "Anna" }); // the name comes from the user, not from the request
     const changed = await anna(a).put(`/jigsaw/api/jigsaw/${made.body.id}`).set("X-Jigsaw-User", "anna").send({ ...settings, ownerUid: "bo" });
-    expect(changed.body).toMatchObject({ ownerUid: await standIn("bo"), author: "Bo" }); // it is another's now: the id is not told
+    expect(changed.body).toMatchObject({ ownerUid: "bo", author: "Bo" });
   });
 
   it("is the only one who changes or deletes the jigsaw; a jigsaw from before owners is any account's; the owner can hand it over", async () => {
@@ -638,7 +638,7 @@ describe("the owner of a jigsaw", () => {
     }
     expect((await put("anna")).status).toBe(200);
     expect((await anna(a).delete(`/jigsaw/api/jigsaw/${made.id}`).set("X-Jigsaw-User", "bo")).status).toBe(403);
-    expect((await put("anna", { ...settings, ownerUid: "bo" })).body).toMatchObject({ ownerUid: await standIn("bo"), author: "Bo" }); // handed over
+    expect((await put("anna", { ...settings, ownerUid: "bo" })).body).toMatchObject({ ownerUid: "bo", author: "Bo" }); // handed over
     expect((await put("anna", { ...settings, ownerUid: "bo" })).status).toBe(403); // and it is no longer the old owner's
     expect((await put("bo", { ...settings, ownerUid: "bo" })).status).toBe(200);
     const old = await jigsaws.add(new JigsawSettings({ ...settings, author: "Karin" }).stored()); // no owner
@@ -675,7 +675,7 @@ describe("the owner of a jigsaw", () => {
 });
 
 describe("the users of the jigsaws", () => {
-  const app = () => createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("anna") });
+  const app = () => createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("anna") });
 
   it("makes a user with a UID of its own, from a chosen user name and a name", async () => {
     const a = app();
@@ -718,7 +718,7 @@ describe("the users of the jigsaws", () => {
 
   it("changes only what the request says: the name, the alias", async () => {
     const users = memoryUsers("anna", "bo");
-    const a = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users });
+    const a = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users });
     const named = await request(a).put("/jigsaw/api/jigsaw-users/anna").send({ name: " Anna B " });
     expect(named.body).toMatchObject({ id: "anna", username: "anna", name: "Anna B" });
     const renamed = await request(a).put("/jigsaw/api/jigsaw-users/anna").send({ username: "Anna_B" });
@@ -728,7 +728,7 @@ describe("the users of the jigsaws", () => {
   });
 
   it("refuses a user name that another user has, and a change that says nothing or is not allowed", async () => {
-    const a = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("anna", "bob") });
+    const a = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("anna", "bob") });
     const taken = await request(a).put("/jigsaw/api/jigsaw-users/anna").send({ username: "BOB" });
     expect(taken.status).toBe(409);
     expect(taken.body.error).toContain("taken");
@@ -738,13 +738,13 @@ describe("the users of the jigsaws", () => {
   });
 
   it("lists the users by name, to choose who plays from", async () => {
-    const a = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("zed", "anna") });
+    const a = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers("zed", "anna") });
     await request(a).post("/jigsaw/api/jigsaw-users").send({ username: "karin", name: "karin" });
     const list = await request(a).get("/jigsaw/api/jigsaw-users");
     expect(list.status).toBe(200);
     expect(list.body.map((u: { name: string }) => u.name)).toEqual(["Anna", "karin", "Zed"]);
     for (const user of list.body) expect(Object.keys(user).sort()).toEqual(["createdAt", "id", "language", "name", "username"]);
-    expect((await request(createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers() })).get("/jigsaw/api/jigsaw-users")).body).toEqual([]);
+    expect((await request(createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers() })).get("/jigsaw/api/jigsaw-users")).body).toEqual([]);
   });
 
   it("reads a user an earlier version made (the user name was the id, no username field) with the id as the user name", () => {
@@ -753,7 +753,7 @@ describe("the users of the jigsaws", () => {
   });
 
   it("has a language: none until the user chooses (the app is then in the language of the browser), chosen when the user is made or changed, and only one of the languages of the app", async () => {
-    const a = createJigsawApp({ viewKeySecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers() });
+    const a = createJigsawApp({ shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, users: memoryUsers() });
     const made = await request(a).post("/jigsaw/api/jigsaw-users").send({ username: "ola", name: "Ola", language: "nb" });
     expect([made.status, made.body.language]).toEqual([201, "nb"]);
     const refused = await request(a).post("/jigsaw/api/jigsaw-users").send({ username: "pia", name: "Pia", language: "xx" });
@@ -820,7 +820,7 @@ describe("a jigsaw that is solved is not played twice", () => {
     expect(again.body.error).toMatch(/solved/);
     expect((await anna(app).post(`${url}/${play.id}/restart`)).status).toBe(409); // a solved round is not played over
     expect(((await request(app).get(`${url}/${play.id}`)).body.play as PlaySpec).status).toBe("solved"); // and is still solved
-    expect((await request(app).post(url).send({ userId: "bo" })).status).toBe(201); // somebody else may play it
+    expect((await request(app).post(url).set("X-Jigsaw-User", "bo").send({ userId: "bo" })).status).toBe(201); // somebody else may play it
     // deleting the solved round is the way to play it again
     expect((await anna(app).delete(`${url}/${play.id}`)).status).toBeLessThan(300);
     expect((await anna(app).post(url).send({ userId: "anna" })).status).toBe(201);

@@ -28,8 +28,8 @@
         <app-cut-shape-choice name="round-cut" [value]="cutShape()" (valueChange)="setCutShape($event)" />
       </div>
     </div>
-    @if (askWho()) {
-      <!-- who sees the round: public (others see it among the rounds of the picture) or private (only its player) -->
+    @if (asks()) {
+      <!-- who sees the round: public (others see it among the rounds of the picture) or private (it is listed for its player only) -->
       <fieldset class="mt-3">
         <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the round' }}</legend>
         <div class="d-flex flex-wrap gap-2">
@@ -38,7 +38,7 @@
           <input id="round-private" name="roundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="isPrivate()" (change)="setPrivate(true)">
           <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'View private' }}</label>
         </div>
-        <div class="form-text mt-1">{{ t('jigsawPage.roundWhoHelp') || 'View public: the round is in the picture’s list of rounds and under Rounds. View private: only you see it.' }}</div>
+        <div class="form-text mt-1">{{ t('jigsawPage.roundWhoHelp') || 'View public: the round is in the picture’s list of rounds and under Rounds. View private: it is listed for you only; whoever gets a challenge to it can see it.' }}</div>
       </fieldset>
     }
     <div class="form-check form-switch mt-3">

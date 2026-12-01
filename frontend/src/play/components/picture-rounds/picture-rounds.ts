@@ -11,7 +11,7 @@ import { PlaySpec, Plays } from '../../../app/models/shared/play';
  * **The rounds that have been played of one picture**, framed into the page before the puzzle (`/play/round/:id`, everybody's picture) and into the page of a picture (`/play/mine/picture/:id`): the user's own first, as rows or cards (`app-round-list`,
  * the same list as My rounds and everybody's rounds, so a round has the same rules).
  * The challenge page (`/play/challenge/...`) frames it too, with only the rounds played with the same pieces as the challenge (`sameCutAs`).
- * Which rounds are listed is the server's to say (a private round only to its player and an admin).
+ * Which rounds are listed is the server's to say (a private round only to its player and an admin; every round of a private or hidden picture is private).
  */
 @Component({
   selector: 'play-picture-rounds',
@@ -56,7 +56,8 @@ export class PictureRounds implements OnInit {
       const me = this.users.player();
       const like = this.sameCutAs();
       const listed = (await this.plays.list(id)).filter((play) => !like || Plays.sameCut(play, like));
-      const all = listed.map((play) => ({ play, jigsaw: jigsaw ?? { id, name: '' } }));
+      const of = jigsaw ? { ...jigsaw, ...(Plays.onlyPrivate(jigsaw) ? { onlyPrivate: true as const } : {}) } : { id, name: '' };
+      const all = listed.map((play) => ({ play, jigsaw: of }));
       this.games.set([...all.filter((g) => g.play.userId === me), ...all.filter((g) => g.play.userId !== me)]);
       this.failed.set(false);
     } catch {

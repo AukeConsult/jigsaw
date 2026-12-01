@@ -3,8 +3,8 @@ import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 
-/** What is needed to read the picture of a jigsaw: its id, when the picture was stored (`PictureVersions`), and its key when it is private or hidden. */
-export type ImageOf = { id: string; pictureAt?: number; imageKey?: string };
+/** What is needed to read the picture of a jigsaw: its id, and when the picture was stored (`PictureVersions`). */
+export type ImageOf = { id: string; pictureAt?: number };
 
 /** The background picture of a jigsaw, kept by the API in Storage (the picture of a jigsaw is read at `url` and sent by id). */
 @Injectable({ providedIn: 'root' })
@@ -21,10 +21,7 @@ export class JigsawImageService {
    */
   private readonly sentAt = signal<ReadonlyMap<string, number>>(new Map());
 
-  /**
-   * where the picture can be read. A jigsaw that is private or hidden has an `imageKey`, which the API gave with
-   * the jigsaw to those who may see it: it goes on the address, since a picture is read with `<img src>`, which cannot say who asks. The key is only ever put on an address here, never kept.
-   */
+  /** where the picture can be read: by its id, whoever knows it (the address of a picture is no secret: this is not a safe) */
   url(jigsaw: ImageOf): string {
     return this.address(jigsaw, '');
   }
@@ -36,7 +33,7 @@ export class JigsawImageService {
 
   private address(jigsaw: ImageOf, part: '' | '/thumb'): string {
     const at = Math.max(jigsaw.pictureAt ?? 0, this.sentAt().get(jigsaw.id) ?? 0); // the newer of what was read and what was sent
-    return `${this.base(jigsaw.id)}${part}?v=${at || 1}${jigsaw.imageKey ? `&k=${encodeURIComponent(jigsaw.imageKey)}` : ''}`;
+    return `${this.base(jigsaw.id)}${part}?v=${at || 1}`;
   }
 
   /** whether the jigsaw has a picture */

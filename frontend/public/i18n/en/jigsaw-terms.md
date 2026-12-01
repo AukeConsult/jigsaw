@@ -6,6 +6,8 @@
 
 Karin's jigsaw is provided as it is. You use it at your own risk. We do not promise that it is always available or free of errors, or that pictures, rounds or settings are never lost. Keep your own copy of any picture you care about. As far as the law allows, we are not liable for loss or damage from using the app.
 
+**Karin's jigsaw is not a safe for pictures.** Any picture you add may be seen by others, also a private one: whoever has a direct link to it, or to a round of it, can see it, and a link can be passed on. Do not add a picture that others must never see.
+
 ## 2. Your pictures are yours
 
 You keep the ownership and rights you have in the pictures you add. Adding a picture does not give us ownership of it.

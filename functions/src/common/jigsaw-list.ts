@@ -54,8 +54,8 @@ export function jigsawListRouter(
   store: JigsawStore,
   /** whether the person may see this one jigsaw (the request may carry the key of a link that opens it) */
   canSee: (jigsaw: JigsawSpec, me: string | undefined, req?: express.Request) => Promise<boolean>,
-  /** the jigsaw as an answer for somebody who may see it: with the key of its pictures when it is private or hidden (it is never kept), and without what is not for them */
-  keyed: (jigsaw: JigsawSpec, me: string | undefined) => Promise<JigsawSpec>,
+  /** the jigsaw as an answer for somebody who may see it: without what is not for them */
+  told: (jigsaw: JigsawSpec, me: string | undefined) => Promise<JigsawSpec>,
 ): express.Router {
   const router = apiRouter();
 
@@ -63,7 +63,7 @@ export function jigsawListRouter(
   router.get("/:id", async (req, res) => {
     const one = await findById(store, req.params.id);
     if (!one || !(await canSee(one, askerOf(req), req))) return bad(res, "No such jigsaw.", 404);
-    res.json(await keyed(one, askerOf(req)));
+    res.json(await told(one, askerOf(req)));
   });
 
   router.post("/", async (req, res) => {
@@ -72,7 +72,7 @@ export function jigsawListRouter(
       bad(res, read.error);
       return;
     }
-    res.status(201).json(await keyed(await store.add(read.input), askerOf(req)));
+    res.status(201).json(await told(await store.add(read.input), askerOf(req)));
   });
 
   router.put("/:id", async (req, res) => {
@@ -86,7 +86,7 @@ export function jigsawListRouter(
       bad(res, "No such jigsaw.", 404);
       return;
     }
-    res.json(await keyed(saved, askerOf(req)));
+    res.json(await told(saved, askerOf(req)));
   });
 
   router.delete("/:id", async (req, res) => {

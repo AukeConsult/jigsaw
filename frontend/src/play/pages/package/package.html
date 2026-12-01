@@ -9,6 +9,9 @@
     <h1 class="page-title mb-1"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ pack.titleFor(language()) }}</h1>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <span class="badge text-bg-light border">{{ price(pack) || (t('play.feed.free') || 'Free') }}</span>
+      @if (expired()) {
+        <span class="badge text-bg-danger"><i class="bi bi-calendar-x me-1" aria-hidden="true"></i>{{ t('play.feed.status.expired') || 'Expired' }}</span>
+      }
       <span class="small text-body-secondary"><i class="bi bi-images" aria-hidden="true"></i> {{ pictures().length === 1 ? (t('play.feed.pictureOne') || '1 picture') : (t('play.feed.pictureCount', { count: pictures().length }) || pictures().length + ' pictures') }}</span>
       @if (publisher()) {
         <span class="small text-body-secondary text-break" [title]="t('play.feed.publisher') || 'Publisher'"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ publisher() }}</span>

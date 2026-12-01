@@ -30,5 +30,5 @@
   "snapTitle": "Napsahdusetäisyys",
   "snapHelp": "Kuinka lähellä paikkaansa palan täytyy olla, ennen kuin se napsahtaa paikalleen. Helppo: kaukaa. Vaikea: vasta aivan vieressä.",
   "roundWho": "Kuka näkee kierroksen",
-  "roundWhoHelp": "Näytä julkisena: kierros on kuvan kierroslistalla ja kohdassa Kierrokset. Näytä yksityisenä: vain sinä näet sen."
+  "roundWhoHelp": "Näytä julkisena: kierros on kuvan kierroslistalla ja kohdassa Kierrokset. Näytä yksityisenä: se on vain sinun listoillasi; sen haasteen saaja voi nähdä sen."
 }

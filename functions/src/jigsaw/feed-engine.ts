@@ -11,8 +11,6 @@ export interface FeedSources {
   favorites(userId: string): Promise<string[]>;
   /** the rounds of a player over all the jigsaws, in one question */
   roundsOf(userId: string): Promise<readonly { jigsawId: string; solved: boolean }[]>;
-  /** a jigsaw of an answer for somebody who may see it: with the key of its pictures when it is private or hidden */
-  keyed(jigsaw: JigsawSummary): Promise<JigsawSummary>;
   /** whether the person is an admin: only an admin is sent the class */
   isAdmin(me: string | undefined): Promise<boolean>;
   /** the packages of the person: the ones they have got or bought, and the ones they made */
@@ -52,7 +50,7 @@ export class FeedEngine {
 
   /**
    * Fetch and allow: the pictures the person finds, the newest first: the public ones and the private ones that are the person's (owner or player); never a hidden one. Of the pictures of packages, those of a
-   * package the person has added, and none of a package they made: its tile stands for them (`HomeFeed.lists`; with `favorites` or `solved` those are among them too). With `favorites`, those the person
+   * package the person has added (whatever its time: what a person has got stays theirs), and none of a package they made: its tile stands for them (`HomeFeed.lists`; with `favorites` or `solved` those are among them too). With `favorites`, those the person
    * has ticked, with `solved`, those the person has solved (none for nobody).
    */
   private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved">): Promise<JigsawSummary[]> {
@@ -77,10 +75,6 @@ export class FeedEngine {
   /** Fetch, allow and filter the pictures: all that match, the newest first. */
   private async found(me: string | undefined, query: JigsawQuery): Promise<JigsawSummary[]> {
     return (await this.pictures(me, query)).filter((j) => JigsawSearch.matches(j, query));
-  }
-
-  private keyed(items: readonly JigsawSummary[]): Promise<JigsawSummary[]> {
-    return Promise.all(items.map((summary) => this.sources.keyed(summary)));
   }
 
   /** The counts of a filter, over what the home page shows: the pictures and the packages. */
@@ -114,7 +108,7 @@ export class FeedEngine {
     const [found, tiles] = await Promise.all([this.found(me, query), this.tiles(me, (tile) => tile.matchesFilter(query), admin)]);
     const page = JigsawSearch.page(found, query, (jigsaw) => Grades.rank(jigsaw));
     const sent = new Map(tiles.map((t) => [t.tile.id, t.sent]));
-    const shown = await this.keyed(page.items);
+    const shown = page.items;
     const all = found.map((jigsaw) => ({ rank: Grades.rank(jigsaw), createdAt: jigsaw.createdAt }));
     const entries = HomeFeed.page(admin ? shown : shown.map((summary) => Grades.without(summary)), { from: (query.page - 1) * query.limit, all }, tiles.map((t) => t.tile));
     return { entries: entries.map((entry) => ("tile" in entry ? { tile: sent.get(entry.tile.id)!, at: entry.at } : entry)), total: page.total, hasMore: page.hasMore };

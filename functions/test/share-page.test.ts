@@ -2,7 +2,6 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { shareCard } from "../src/jigsaw/share-card";
-import type { ShareStore } from "../src/jigsaw/share-link";
 import { JigsawCut, JigsawSpec, SHARE_CARD, SHARE_TEXT_MAX, SharePage, UserLevel } from "../src/models";
 import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
@@ -13,8 +12,6 @@ const SITE = "https://example.test";
 const meta = (html: string, name: string) => new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)">`).exec(html)?.[1].replaceAll("&#39;", "'");
 
 function setup() {
-  const versions = new Map<string, number>();
-  const shares: ShareStore = { version: async (id) => versions.get(id) ?? 0, renew: async (id) => void versions.set(id, (versions.get(id) ?? 0) + 1) };
   const levels: Record<string, UserLevel> = { anna: "publisher" };
   const jigsaws = memoryJigsaws();
   const images = memoryImages();
@@ -27,8 +24,7 @@ function setup() {
     plays: memoryPlays(),
     jigsawImages: images,
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
-    viewKeySecret: TEST_KEY_SECRET,
-    shares,
+    shareSecret: TEST_KEY_SECRET,
     site: SITE,
     shareCard: async (data) => Buffer.concat([Buffer.from("card:"), data]),
     translator: { translate: async () => { translated++; throw new Error("not for a preview"); } },
@@ -40,9 +36,8 @@ function setup() {
     return made.body;
   };
   const keyOf = async (id: string) => (await request(app).get(`/jigsaw/api/jigsaw/${id}/share`).set("X-Jigsaw-User", "anna")).body.key as string;
-  const renew = (id: string) => request(app).post(`/jigsaw/api/jigsaw/${id}/share`).set("X-Jigsaw-User", "anna");
   const page = (path: string) => request(app).get(path);
-  return { app, page, picture, keyOf, renew, jigsaws, translated: () => translated };
+  return { app, page, picture, keyOf, jigsaws, translated: () => translated };
 }
 
 const image = (id: string, query = "") => `${SITE}/s/${id}/image.jpg${query}`;
@@ -85,39 +80,42 @@ describe("the page of a posted link", () => {
     expect(got.text).toContain(`href="/play/challenge/${p.id}/play1"`);
   });
 
-  it("shows a private picture in an invitation to a challenge that carries its key, and hands the key on", async () => {
-    const { page, picture, keyOf, renew } = setup();
+  it("shows a private picture in an invitation to a challenge with one of its rounds: the id of the round is all it takes", async () => {
+    const { app, page, picture } = setup();
     const p = await picture("owner");
-    const key = await keyOf(p.id);
-    const got = await page(`/s/${p.id}/challenge/play1?k=${key}`);
-    expect(meta(got.text, "og:title")).toBe("Puzzle challenge – Our cat");
-    expect(meta(got.text, "og:image")).toBe(image(p.id, `?k=${key}`));
-    expect(got.text).toContain(`href="/play/challenge/${p.id}/play1#k=${key}"`);
-    expect(got.headers["cache-control"]).toBe("private, no-store");
-    await renew(p.id); // a new link stops the ones sent before, invitations too
-    expect(meta((await page(`/s/${p.id}/challenge/play1?k=${key}`)).text, "og:title")).toBe("Puzzle challenge");
-  });
-
-  it("opens a public round of a private picture to who has the key, and never a private round", async () => {
-    const { app, picture, keyOf } = setup();
-    const p = await picture("owner");
-    const key = await keyOf(p.id);
     const play = await started(app, p.id);
-    const look = (play: string, k?: string) => request(app).get(`/jigsaw/api/jigsaw/${p.id}/plays/${play}`).set("X-Jigsaw-User", "bo").set(k ? { "X-Jigsaw-Share": k } : {});
-    expect((await look(play)).status).toBe(404);
-    expect((await look(play, key)).status).toBe(200);
-    await request(app).patch(`/jigsaw/api/jigsaw/${p.id}/plays/${play}/privacy`).set("X-Jigsaw-User", "anna").send({ private: true });
-    expect((await look(play, key)).status).toBe(404);
+    const got = await page(`/s/${p.id}/challenge/${play}`);
+    expect(meta(got.text, "og:title")).toBe("Puzzle challenge – Our cat");
+    expect(meta(got.text, "og:image")).toBe(image(p.id, `?r=${play}`));
+    expect(got.text).toContain(`href="/play/challenge/${p.id}/${play}"`);
+    expect(got.headers["cache-control"]).toBe("private, no-store");
+    expect((await page(`/s/${p.id}/image.jpg?r=${play}`)).status).toBe(200);
+    await request(app).delete(`/jigsaw/api/jigsaw/${p.id}/plays/${play}`).set("X-Jigsaw-User", "anna"); // the round is gone: so is the invitation
+    expect(meta((await page(`/s/${p.id}/challenge/${play}`)).text, "og:title")).toBe("Puzzle challenge");
+    expect((await page(`/s/${p.id}/image.jpg?r=${play}`)).status).toBe(404);
   });
 
-  it("shows nothing of a private picture in an invitation to a challenge without its key, but still takes a person to the round", async () => {
-    const { page, picture } = setup();
+  it("shows nothing of a private picture in an invitation with a round that is not one of its, but still takes a person on", async () => {
+    const { app, page, picture } = setup();
     const p = await picture("owner");
-    const got = await page(`/s/${p.id}/challenge/play1`);
-    expect(meta(got.text, "og:title")).toBe("Puzzle challenge"); // nothing of the picture
-    expect(meta(got.text, "og:image")).toBe(`${SITE}/images/share-card.png`);
-    expect(got.text).not.toContain("Our cat");
-    expect(got.text).toContain(`href="/play/challenge/${p.id}/play1"`);
+    const elsewhere = await started(app, (await picture("owner")).id);
+    for (const play of ["play999", elsewhere]) {
+      const got = await page(`/s/${p.id}/challenge/${play}`);
+      expect(meta(got.text, "og:title")).toBe("Puzzle challenge"); // nothing of the picture
+      expect(meta(got.text, "og:image")).toBe(`${SITE}/images/share-card.png`);
+      expect(got.text).not.toContain("Our cat");
+      expect(got.text).toContain(`href="/play/challenge/${p.id}/${play}"`);
+      expect((await page(`/s/${p.id}/image.jpg?r=${play}`)).status).toBe(404);
+    }
+  });
+
+  it("shows nothing of a hidden picture in an invitation, also with its round", async () => {
+    const { app, page, picture, jigsaws } = setup();
+    const p = await picture("owner");
+    const play = await started(app, p.id);
+    await jigsaws.update(p.id, { ...p, visibility: "hidden" });
+    expect(meta((await page(`/s/${p.id}/challenge/${play}`)).text, "og:title")).toBe("Puzzle challenge");
+    expect((await page(`/s/${p.id}/image.jpg?r=${play}`)).status).toBe(404);
   });
 
   it("sends nobody to a round that is no id", async () => {
@@ -151,16 +149,6 @@ describe("the page of a posted link", () => {
     expect((await page(`/s/${p.id}/image.jpg?k=${key}`)).status).toBe(200);
     expect((await page(`/s/${p.id}/image.jpg`)).status).toBe(404);
     expect((await page(`/s/${p.id}/image.jpg?k=${"x".repeat(32)}`)).status).toBe(404);
-  });
-
-  it("stops showing it when the owner makes a new link", async () => {
-    const { page, picture, keyOf, renew } = setup();
-    const p = await picture("owner");
-    const old = await keyOf(p.id);
-    expect((await page(`/s/${p.id}/image.jpg?k=${old}`)).status).toBe(200);
-    await renew(p.id);
-    expect((await page(`/s/${p.id}/image.jpg?k=${old}`)).status).toBe(404); // also when the card was made a moment ago
-    expect(meta((await page(`/s/${p.id}?k=${old}`)).text, "og:title")).toBe("Karin's jigsaw");
   });
 
   it("says the same plain thing about every picture it may not show", async () => {

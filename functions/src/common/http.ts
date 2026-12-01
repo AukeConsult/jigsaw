@@ -8,6 +8,9 @@ import express from "express";
 /** The header every call says who asks with: the id of the account that plays. */
 const USER_HEADER = "X-Jigsaw-User";
 
+/** The header a call carries the id of the round of a challenge link in: the right to that round (`share-link.ts`). */
+export const ROUND_HEADER = "X-Jigsaw-Round";
+
 /** Who the call says it is from (nothing when it says nobody). */
 export const askerOf = (req: express.Request): string | undefined => req.get(USER_HEADER) || undefined;
 

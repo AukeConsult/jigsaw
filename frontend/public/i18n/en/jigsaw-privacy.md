@@ -10,6 +10,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 - Karin's jigsaw does not use cookies.
 - We use no advertising, analytics or tracking tools, and we do not sell your data.
 - **An account is open until you verify it with a sign-in. Do not put anything private in an open account.**
+- **This is not a safe for pictures: any picture you add may be seen by others, private ones too, by whoever has a direct link to it or to a round of it.**
 - Pictures you add are sent to an AI service (OpenAI), **private and hidden pictures too**.
 - Our database is in the United States.
 
@@ -27,7 +28,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **Your play:** your rounds (where the pieces lie, times, whether solved or private), favorites, the packages you have added or bought (date and price; no payment is taken today and we hold no card details), what you publish as a publisher, and a record of how much the AI has been used for your pictures.
 
-**Technical logs:** when your device talks to the service, we and our provider Google receive your IP address, what was asked for, the time and information about your browser. A link to a private picture contains its key, which therefore appears in the logs. To stop floods of new guest accounts, we count them by IP address for about an hour without saving it.
+**Technical logs:** when your device talks to the service, we and our provider Google receive your IP address, what was asked for, the time and information about your browser. A link to a private picture contains its key, which therefore appears in the logs. A challenge link contains the id of its round, which appears there too. To stop floods of new guest accounts, we count them by IP address for about an hour without saving it.
 
 **From others:** if you sign in with Google, we get your name, e-mail address and profile picture from your Google account. If somebody adds a picture you appear in, we have that picture; you may ask us to remove it.
 
@@ -45,9 +46,9 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 Anyone who can see a picture can also receive the name of the file you chose. The whole picture you added is for you and administrators, except that in an open account anyone who uses the account can see it. A picture in a package can also be seen by those who have the package, and its picture file by anyone who has its address.
 
-**Rounds:** a public round shows your name, progress and time to others who can open the picture. A private round is seen by you and administrators. Rounds of an account without a name are always private. With a name, a new round is public unless you choose otherwise.
+**Rounds:** a public round shows your name, progress and time to others who can open the picture. A private round is listed only for you and administrators, but whoever gets a challenge link to it can see it and its picture and play it. A round of a private picture is always private. Rounds of an account without a name are always private. With a name, a new round is public unless you choose otherwise.
 
-**Links you share:** whoever gets the link to a private picture can look at it and play it; you can make a new link, which stops the old one. A link contains only what is shared, and for a private picture its key. A challenge link shows the picture, your name and your result. A social site that shows a preview keeps its own copy.
+**Links you share:** whoever gets the link to a private picture can look at it and play it. A link contains only what is shared, and for a private picture its key. A challenge link shows the picture, your name and your result and lets whoever has it play, also when the picture or the round is private; it can be passed on, and only deleting the round stops it. A social site that shows a preview keeps its own copy.
 
 **Our administrators** can see, change and delete pictures, rounds and accounts, private and hidden ones too, to run the service and handle complaints. Those who manage our Google project can also reach the stored data.
 
@@ -91,7 +92,7 @@ A copy of a picture can stay for up to a day in a browser that has shown it, and
 
 ## 8. Cookies and what is kept on your device
 
-**Karin's jigsaw does not use cookies.** It uses your browser's own storage to remember which account is playing, the id of your guest account, your choices on each page (including what you typed in search fields), keys of private links you have opened, your sign-in, and a few things for the visit. Signing out removes your sign-in and which account is playing, but your guest account and the keys of private links stay on the device, so think of that on a shared computer. Clearing the site's data in your browser removes all of it; a guest account can then not be found again.
+**Karin's jigsaw does not use cookies.** It uses your browser's own storage to remember which account is playing, the id of your guest account, your choices on each page (including what you typed in search fields), keys of private links and ids of challenge links you have opened, your sign-in, and a few things for the visit. Signing out removes your sign-in and which account is playing, but your guest account and the keys of private links stay on the device, so think of that on a shared computer. Clearing the site's data in your browser removes all of it; a guest account can then not be found again.
 
 Sign-in is Google's service. If you sign in with Google, Google uses its own cookies and rules. On phones, tablets and in Safari, the sign-in part may contact Google when the app opens, even if you do not sign in.
 

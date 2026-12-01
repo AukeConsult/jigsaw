@@ -10,6 +10,7 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 - Karin's jigsaw gebruikt geen cookies.
 - We gebruiken geen reclame-, analyse- of volgsystemen en we verkopen je gegevens niet.
 - **Een account is open totdat je het met een login bevestigt. Zet niets privé in een open account.**
+- **Dit is geen kluis voor afbeeldingen: elke afbeelding die je toevoegt, ook een privé-afbeelding, kan worden gezien door wie een directe link naar de afbeelding of naar een ronde ervan heeft.**
 - Afbeeldingen die je toevoegt, worden naar een AI-dienst (OpenAI) gestuurd, **ook privé- en verborgen afbeeldingen**.
 - Onze database staat in de Verenigde Staten.
 
@@ -27,7 +28,7 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 **Je spel:** je rondes (waar de stukjes liggen, tijden, of ze opgelost of privé zijn), favorieten, pakketten die je hebt toegevoegd of gekocht (datum en prijs; er wordt nu niets betaald en we hebben geen kaartgegevens), wat je als uitgever publiceert, en een overzicht van hoeveel de AI voor je afbeeldingen is gebruikt.
 
-**Technische logboeken:** als je apparaat met de dienst praat, ontvangen wij en onze leverancier Google je IP-adres, wat werd gevraagd, de tijd en informatie over de browser. Een link naar een privé-afbeelding bevat een sleutel, die daarom in de logboeken staat. Om stortvloeden van nieuwe gastaccounts te stoppen, tellen we ze ongeveer een uur per IP-adres zonder dit op te slaan.
+**Technische logboeken:** als je apparaat met de dienst praat, ontvangen wij en onze leverancier Google je IP-adres, wat werd gevraagd, de tijd en informatie over de browser. Een link naar een privé-afbeelding bevat een sleutel, die daarom in de logboeken staat. Een uitdagingslink bevat de id van de ronde, die daar ook in staat. Om stortvloeden van nieuwe gastaccounts te stoppen, tellen we ze ongeveer een uur per IP-adres zonder dit op te slaan.
 
 **Van anderen:** log je in met Google, dan krijgen we naam, e-mailadres en profielfoto uit je Google-account. Voegt iemand een afbeelding toe waarop jij staat, dan hebben wij die afbeelding; je kunt ons vragen haar te verwijderen.
 
@@ -45,9 +46,9 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 Wie een afbeelding kan zien, kan ook de naam van het gekozen bestand krijgen. De hele toegevoegde afbeelding is voor jou en beheerders, maar in een open account kan iedereen die het account gebruikt haar zien. Een afbeelding in een pakket is ook zichtbaar voor wie het pakket heeft, en het bestand voor iedereen die het adres heeft.
 
-**Rondes:** een openbare ronde toont je naam, voortgang en tijd aan anderen die de afbeelding kunnen openen. Een privéronde zien jij en beheerders. Rondes van een account zonder naam zijn altijd privé. Met naam is een nieuwe ronde openbaar, tenzij je anders kiest.
+**Rondes:** een openbare ronde toont je naam, voortgang en tijd aan anderen die de afbeelding kunnen openen. Een privéronde staat alleen in de lijsten van jou en beheerders, maar wie er een uitdagingslink naar krijgt, kan haar en de afbeelding zien en leggen. Een ronde van een privéafbeelding is altijd privé. Rondes van een account zonder naam zijn altijd privé. Met naam is een nieuwe ronde openbaar, tenzij je anders kiest.
 
-**Links die je deelt:** wie de link naar een privé-afbeelding krijgt, kan haar bekijken en leggen; je kunt een nieuwe link maken, die de oude stopt. Een link bevat alleen wat gedeeld wordt en bij een privé-afbeelding de sleutel. Een uitdagingslink toont de afbeelding, je naam en je resultaat. Een sociale site die een voorbeeld toont, houdt een eigen kopie.
+**Links die je deelt:** wie de link naar een privé-afbeelding krijgt, kan haar bekijken en leggen. Een link bevat alleen wat gedeeld wordt en bij een privé-afbeelding de sleutel. Een uitdagingslink toont de afbeelding, je naam en je resultaat en laat wie de link heeft spelen, ook als de afbeelding of de ronde privé is; hij kan worden doorgestuurd, en alleen de ronde verwijderen stopt hem. Een sociale site die een voorbeeld toont, houdt een eigen kopie.
 
 **Onze beheerders** kunnen afbeeldingen, rondes en accounts zien, wijzigen en verwijderen, ook privé en verborgen, om de dienst te laten werken en klachten te behandelen. Wie ons Google-project beheert, kan ook bij de bewaarde gegevens.
 
@@ -91,7 +92,7 @@ Een kopie van een afbeelding kan tot een dag in een browser blijven die haar hee
 
 ## 8. Cookies en wat op je apparaat wordt bewaard
 
-**Karin's jigsaw gebruikt geen cookies.** De app gebruikt de eigen opslag van de browser om te onthouden welk account speelt, de id van je gastaccount, je keuzes op elke pagina (ook wat je in zoekvelden typte), sleutels van geopende privélinks, je login en iets voor het bezoek. Uitloggen verwijdert je login en welk account speelt, maar het gastaccount en de sleutels van privélinks blijven op het apparaat; denk daaraan op een gedeelde computer. De sitegegevens in de browser wissen verwijdert alles; een gastaccount is dan niet meer terug te vinden.
+**Karin's jigsaw gebruikt geen cookies.** De app gebruikt de eigen opslag van de browser om te onthouden welk account speelt, de id van je gastaccount, je keuzes op elke pagina (ook wat je in zoekvelden typte), sleutels van geopende privélinks en id's van geopende uitdagingslinks, je login en iets voor het bezoek. Uitloggen verwijdert je login en welk account speelt, maar het gastaccount en de sleutels van privélinks blijven op het apparaat; denk daaraan op een gedeelde computer. De sitegegevens in de browser wissen verwijdert alles; een gastaccount is dan niet meer terug te vinden.
 
 Inloggen is een dienst van Google. Log je in met Google, dan gebruikt Google eigen cookies en regels. Op telefoons, tablets en in Safari kan het inlogdeel contact maken met Google als de app opent, ook als je niet inlogt.
 

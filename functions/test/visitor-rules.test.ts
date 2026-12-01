@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { Classifier } from "../src/jigsaw/classifier";
 import type { GuestStore } from "../src/jigsaw/guests";
-import type { ShareStore } from "../src/jigsaw/share-link";
 import { ANONYMOUS_KEEP_MS, AccountLimits, Anonymous, GUEST_KEEP_MS, Guests, GuestSpec, JigsawSpec, PlaySpec, UNVERIFIED_PICTURES_MAX, UserLevel } from "../src/models";
 import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
 
@@ -27,7 +26,6 @@ function setup() {
   const plays = memoryPlays();
   const guests = memoryGuests();
   const users = memoryUsers("anna", "bo", "boss");
-  const shares: ShareStore = { version: async () => 0, renew: async () => {} };
   const asked: string[] = [];
   const classifier = { classify: async () => (asked.push("classify"), { categories: [], name: "River" }) } as unknown as Classifier;
   const app = createJigsawApp({
@@ -42,8 +40,7 @@ function setup() {
     plays,
     jigsawImages: memoryImages(),
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
-    viewKeySecret: TEST_KEY_SECRET,
-    shares,
+    shareSecret: TEST_KEY_SECRET,
     now: () => time,
     feedInfo: noTiles().feedInfo,
     feedOffers: noTiles().feedOffers,
@@ -151,7 +148,6 @@ describe("a visitor without a name", () => {
     const { call, add, picture, visitor, start, move } = setup();
     const id = await visitor();
     const mine = (await add(id)).body as JigsawSpec;
-    expect((await call("post", `/jigsaw/${mine.id}/share`, id)).status).toBe(409);
     expect((await call("get", `/jigsaw/${mine.id}/share`, id)).status).toBe(409);
     const p = await picture();
     const started = await start(p.id, id);
