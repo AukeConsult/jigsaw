@@ -56,6 +56,15 @@ export class UserLevels {
   }
 
   /**
+   * **The admin who is inside the account that plays**, or null. An admin is inside an account only after **choosing** to go into it (`into`: its id), never because it happens to be the one playing when an
+   * admin's sign-in is there (an account without a name, an open account chosen from the list). `linked`: the accounts the sign-in is verified for; those are the person's own, and nobody is "inside" them.
+   */
+  static adminInside<T extends { id: string; level?: unknown }>(linked: readonly T[], playing: { id: string } | null | undefined, into: string | null): T | null {
+    const admin = linked.find((u) => UserLevels.isAdmin(UserLevels.stored(u)));
+    return admin && playing && into === playing.id && !linked.some((u) => u.id === playing.id) ? admin : null;
+  }
+
+  /**
    * The reason a jigsaw may not get the visibility asked for, or '': public (`everyone`, which is also what none says) is for publishers; private and hidden are for anybody. A jigsaw that is
    * public already (`was`) may stay public, so its owner can still change its name; `was` is null for a new one.
    */

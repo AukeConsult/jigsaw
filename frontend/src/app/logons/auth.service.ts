@@ -16,8 +16,9 @@ import {
   updateProfile,
 } from 'firebase/auth';
 import { environment } from '../../environments/environment';
+import { activeForLogin } from '../core/stored-user';
 import { tr } from '../core/i18n';
-import { LinkedUser, LogonReturn, LogonSession } from '../models/shared/logon';
+import { LinkedUser, LoginSent, LogonErrand, LogonReturn, LogonSession } from '../models/shared/logon';
 import { auth } from './firebase';
 
 /** Where the email is kept between asking for a sign-in link and opening it (the same device). */
@@ -43,10 +44,10 @@ export class AuthService {
     onAuthStateChanged(
       auth,
       (user) => {
+        if (user?.uid !== this.user()?.uid) this.linked.set([]); // the accounts of one sign-in are never taken for another's
         this.user.set(user);
         this.linkedRead.set(!user);
         if (user) void this.loadLinked(user).then(() => this.linkedRead.set(true));
-        else this.linked.set([]);
         resolve();
       },
       () => (this.linkedRead.set(true), resolve()), // the login did not start (a wrong Firebase setting): treated as signed out
@@ -64,7 +65,7 @@ export class AuthService {
 
   /** The login of a request that must be sent at once (the page is being closed or hidden, so nothing can be waited for): the header `authTokenInterceptor` adds, or none when nobody is signed in. */
   headersNow(): { Authorization?: string } {
-    return this.idToken ? { Authorization: `Bearer ${this.idToken}` } : {};
+    return this.idToken && LoginSent.goesWith('/jigsaw', activeForLogin(this.user()?.uid ?? null)) ? { Authorization: `Bearer ${this.idToken}` } : {}; // (a round is what is saved this way)
   }
 
   private async keepToken(user: User | null): Promise<void> {
@@ -115,9 +116,10 @@ export class AuthService {
     return sendPasswordResetEmail(auth, email);
   }
 
-  /** Step 1 of the sign-in link: email a link; opening it brings the person to `/login/link`, with where they were going (`next`) in the address, since the link may open in another tab. */
-  async sendSignInLink(email: string, next: string | null = null): Promise<void> {
-    const url = `${location.origin}/login/link${LogonReturn.isLocalPath(next) ? `?next=${encodeURIComponent(next)}` : ''}`;
+  /** Step 1 of the sign-in link: email a link; opening it brings the person to `/login/link`, with what they were doing in the address, since the link may open in another tab. */
+  async sendSignInLink(email: string, errand: LogonErrand): Promise<void> {
+    const query = new URLSearchParams(LogonReturn.query(errand)).toString();
+    const url = `${location.origin}/login/link${query ? `?${query}` : ''}`;
     await sendSignInLinkToEmail(auth, email, { url, handleCodeInApp: true });
     try {
       localStorage.setItem(EMAIL_KEY, email); // so the page the link opens does not have to ask again
@@ -158,11 +160,6 @@ export class AuthService {
     await this.finishLogin(user);
   }
 
-  /** Where to go after signing in: the page the person came from (only an address inside the app), else home. */
-  landingPath(next: string | null): string {
-    return LogonReturn.isLocalPath(next) ? next : '/';
-  }
-
   logout(): Promise<void> {
     return signOut(auth);
   }
@@ -172,7 +169,8 @@ export class AuthService {
     if (!user) return;
     try {
       const res = await fetch(`${environment.jigsawApi}/session`, { headers: { Authorization: `Bearer ${await user.getIdToken()}` } });
-      if (res.ok) this.linked.set(((await res.json()) as { users: LinkedUser[] }).users);
+      const users = res.ok ? ((await res.json()) as { users: LinkedUser[] }).users : null;
+      if (users && auth.currentUser?.uid === user.uid) this.linked.set(users); // an answer that comes after a sign-out is nobody's
     } catch {
       /* the list is read again at the next change */
     }

@@ -9,7 +9,7 @@ import { Anonymous } from '../models/shared/anonymous';
 import { JigsawUserSpec, JigsawUsers, UserEdit, UserSettings } from '../models/shared/jigsaw-user';
 import { UserLevel, UserLevels } from '../models/shared/user-level';
 import { apiError } from '../core/api-error';
-import { forgetGuestId, rememberAnonymousId, rememberUserId, storedAnonymousId, storedGuestId, storedUserId } from '../core/stored-user';
+import { forgetGuestId, AdminInto, rememberAdminInto, rememberAnonymousId, rememberOpenId, rememberUserId, storedAdminInto, storedAnonymousId, storedGuestId, storedUserId } from '../core/stored-user';
 import { LogonsService } from '../logons/logons.service';
 import { savesArrived } from './saves-in-flight';
 
@@ -107,18 +107,24 @@ export class JigsawUserService {
 
   /**
    * The account of the signed-in login that is a real admin (null: the login is no admin's, or nobody is signed in). The key of an admin is the login itself: the Bearer token that every call carries, and the server
-   * sees from it that the login is verified for an admin account (`createGate`). The page knows the same from the session (`AuthService.linked`, each account with its level). Nothing is stored or cleaned up.
+   * sees from it that the login is verified for an admin account (`createGate`). The page knows the same from the session (`AuthService.linked`, each account with its level).
    */
   private readonly adminAccount = computed(() => this.auth.linked().find((u) => UserLevels.isAdmin(UserLevels.of({ level: u.level, protected: true }))) ?? null);
+  /** the account an admin chose to go into (`openAs`) and the sign-in that did, as it is kept */
+  private readonly into = signal(storedAdminInto());
   /**
-   * The admin who is in the account that plays (null: nobody is): the login is an admin's and the account that plays is **not one this login is verified for**. An account that the login is verified for is the person's own, so choosing it
-   * (also another account of the same login) is not going into somebody's account: it has its own level, and there is no band and no way back. Only an admin who goes into an account that is not theirs (`openAs`) is "in" it.
-   * Worked out each time from what is true now.
+   * The sign-in that is there now has stepped into the account that plays, and it is not one of its own. Another sign-in (this device, another tab) never inherits the step. What belongs to the account's own
+   * sign-ins is not shown while it is so (the server keeps an admin out of it, and locking the account to the admin's sign-in would take it from its owner).
    */
-  readonly admin = computed(() => {
-    const account = this.adminAccount();
+  readonly steppedIn = computed(() => {
+    const into = this.into();
     const me = this.user();
-    return account && me && account.id !== me.id && !this.auth.linked().some((u) => u.id === me.id) ? { id: account.id, name: account.name } : null;
+    return !!into && !!me && into.account === me.id && into.by === this.auth.user()?.uid && !this.auth.linked().some((u) => u.id === me.id);
+  });
+  /** The admin who is in the account that plays (null: nobody is), by `UserLevels.adminInside`: only after choosing to go into it. Worked out each time from what is true now. */
+  readonly admin = computed(() => {
+    const account = UserLevels.adminInside(this.auth.linked(), this.user(), this.steppedIn() ? this.user()!.id : null);
+    return account ? { id: account.id, name: account.name } : null;
   });
   /** What the user who plays may do beyond playing (`UserLevels.of`: it counts only for an account that needs a login). Only for what the page shows: the server decides what is allowed. */
   readonly level = computed<UserLevel>(() => (this.admin() ? 'admin' : UserLevels.of(this.user()))); // an admin who is in an account has the rights of an admin there
@@ -169,7 +175,7 @@ export class JigsawUserService {
         try {
           const user = await this.read(id);
           rememberUserId(user.id);
-          this.user.set(user);
+          this.show(user);
           this.language.use(user.language); // the app is shown in the language of the user
           if (user.anonymous) void firstValueFrom(this.http.post(`${this.url(user.id)}/used`, {})).catch(() => undefined); // it is still used: not to be removed
           return user;
@@ -250,7 +256,7 @@ export class JigsawUserService {
   async changeAccount(id: string, change: { name?: string; username?: string }): Promise<{ user: JigsawUserSpec } | { error: string }> {
     try {
       const user = await firstValueFrom(this.http.put<JigsawUserSpec>(this.url(id), change));
-      if (user.id === this.user()?.id) this.user.set(user);
+      if (user.id === this.user()?.id) this.show(user);
       return { user };
     } catch (err) {
       return { error: reasonOf(err) };
@@ -262,12 +268,13 @@ export class JigsawUserService {
    * (the Bearer token of the admin's own login, which every call carries) and the server lets that login act as the account, except for the account's logins. The reason when it is not allowed, or ''.
    */
   async openAs(id: string): Promise<string> {
-    // only a login that is an admin's goes into an account; nothing is kept for it: the page plays as the account, and every call carries the admin's own login
-    if (!this.adminAccount() || this.user()?.id === id) return tr('userLevels.into.notAllowed', 'Only an admin can go into an account.');
+    // only a login that is an admin's goes into an account: the page plays as the account and keeps that this was chosen; every call carries the admin's own login
+    if (!this.adminAccount()) return tr('userLevels.into.notAllowed', 'Only an admin can go into an account.');
     try {
       const account = await this.read(id);
+      this.goneInto({ account: account.id, by: this.auth.user()!.uid });
       rememberUserId(account.id);
-      this.user.set(account);
+      this.show(account);
       this.loaded = Promise.resolve(account);
       return '';
     } catch (err) {
@@ -286,7 +293,7 @@ export class JigsawUserService {
   async setLevel(id: string, level: UserLevel): Promise<{ user: JigsawUserSpec } | { error: string }> {
     try {
       const user = await firstValueFrom(this.http.put<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-levels/${encodeURIComponent(id)}`, { level }));
-      if (user.id === this.user()?.id) this.user.set(user); // an admin who changes their own level is told at once
+      if (user.id === this.user()?.id) this.show(user); // an admin who changes their own level is told at once
       void this.readNoAdmin(); // the first admin may have been made
       void this.auth.loadLinked(); // the levels of the accounts of this login: a login that has just become an admin's is one at once
       return { user };
@@ -330,7 +337,7 @@ export class JigsawUserService {
     const me = this.user();
     if (!me) return;
     try {
-      this.user.set(await this.read(me.id));
+      this.show(await this.read(me.id));
     } catch {
       /* it is read again at the next visit */
     }
@@ -345,7 +352,7 @@ export class JigsawUserService {
     if (!me) return tr('jigsawUser.chooseFirst', 'Choose an account first.');
     try {
       const saved = await firstValueFrom(this.http.put<JigsawUserSpec>(this.url(me.id), change));
-      this.user.set(saved);
+      this.show(saved);
       this.language.use(saved.language);
       return '';
     } catch (err) {
@@ -373,19 +380,32 @@ export class JigsawUserService {
     await this.auth.loadLinked(); // it is not an account of the sign-in any more
   }
 
+  /** Every change of the active account goes through here: it also keeps whether that account needs no sign-in, so none is sent with its calls (`LoginSent`). */
+  private show(user: JigsawUserSpec | null): void {
+    rememberOpenId(user && !user.protected ? user.id : null);
+    this.user.set(user);
+  }
+
+  private goneInto(into: AdminInto | null): void {
+    rememberAdminInto(into);
+    this.into.set(into);
+  }
+
   /** Stops playing as this user (the user stays in the database). */
   leave(): void {
+    this.goneInto(null);
     rememberUserId(null);
-    this.user.set(null);
+    this.show(null);
     this.loaded = Promise.resolve(null);
   }
 
   private choose(user: JigsawUserSpec): void {
+    this.goneInto(null);
     rememberUserId(user.id);
     if (user.anonymous) rememberAnonymousId(user.id);
     // the account was chosen: the lists put it first the next time (a failure is not worth telling the person about)
     void firstValueFrom(this.http.post(`${this.url(user.id)}/used`, {})).catch(() => undefined);
-    this.user.set(user);
+    this.show(user);
     this.language.use(user.language); // the app is shown in the language of the user
     this.loaded = Promise.resolve(user);
   }

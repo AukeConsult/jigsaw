@@ -44,6 +44,6 @@ describe("signing out", () => {
   });
 
   it("keeps the way back when somebody signed in is sent on from a sign-in page", () => {
-    expect(front("app/logons/auth.guard.ts")).toContain("LogonReturn.isLocalPath(next) ? { next } : {}");
+    expect(front("app/logons/auth.guard.ts")).toContain("LogonReturn.query(LogonReturn.read(route.queryParams))");
   });
 });

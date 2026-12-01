@@ -10,6 +10,19 @@ describe("the way back after logging on", () => {
   const locked = { protected: true };
   const asked = (query: { next?: unknown; lock?: unknown }) => LogonReturn.read(query);
 
+  it("is never the account page or a sign-in page: a way back inside a way back would end there", () => {
+    for (const next of ["/play/account", "/play/account?next=/play/package/p1&lock=1", "/login", "/login/link?next=/play/list"]) {
+      expect(asked({ next }).next, next).toBeNull();
+    }
+    for (const next of ["/play/account/preferences", "/play/accounts", "/loginout"]) expect(asked({ next }).next, next).toBe(next);
+  });
+
+  it("is said again as it is, for the next page on the way", () => {
+    expect(LogonReturn.query(asked({ next: "/play/package/p1", lock: "1" }))).toEqual({ next: "/play/package/p1", lock: "1" });
+    expect(LogonReturn.query(asked({ next: "/play/list" }))).toEqual({ next: "/play/list" });
+    expect(LogonReturn.query(asked({ lock: "1" }))).toEqual({});
+  });
+
   it("goes back as soon as an account with a name plays, to any page of this site", () => {
     for (const next of ["/play/package/p1", "/play/round/a", "/play/mine/pictures", "/play/account/preferences", "/jigsaw"]) {
       expect(LogonReturn.back(asked({ next }), named), next).toBe(next);
@@ -48,5 +61,24 @@ describe("the way back after logging on", () => {
       expect(links.length, file).toBeGreaterThan(0);
       for (const link of links) expect(link, file).toMatch(/next:/);
     }
+  });
+});
+
+describe("logging on", () => {
+  const front = (file: string) => readFileSync(join(__dirname, "../../frontend/src", file), "utf8").replace(/\r\n/g, "\n");
+  const go = () => {
+    const code = front("app/logons/logon-landing.ts");
+    const from = code.indexOf("async go(errand: LogonErrand)");
+    return code.slice(from, code.indexOf("\n  }", from));
+  };
+
+  it("chooses nothing: what played is let go, and the person chooses on the account page", () => {
+    expect(go()).toContain("this.users.leave();");
+    expect(go()).not.toMatch(/selectById|select\(|openAs|playAs|ensure|resumeAnonymous|linked/);
+  });
+
+  it("is held in one place: every sign-in page hands the errand to it as it is", () => {
+    for (const file of ["app/logons/login/login.ts", "app/logons/login-link/login-link.ts"]) expect(front(file), file).toContain("this.landing.go(this.errand)");
+    expect(front("app/logons/login-email/login-email.ts")).toContain("sendSignInLink(email, this.errand)");
   });
 });

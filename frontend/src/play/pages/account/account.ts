@@ -16,6 +16,8 @@ import { JigsawUsers, JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, 
 import { AccountEdit } from '../../../app/jigsaw/account-edit';
 import { BackLink } from '../../../app/back-link/back-link';
 import { LogonReturn } from '../../../app/models/shared/logon';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
@@ -62,19 +64,15 @@ export class PlayAccount implements OnInit, OnDestroy {
   /** the account that is asked about before it is deleted (kept here, not read from who plays: the question stays while the account goes) */
   protected readonly deleting = signal<JigsawUserSpec | null>(null);
   protected readonly saveWaiting = () => this.edit.flush();
-  /** where "Continue without logging on" leads: back to the picture or Add picture one was sent here from, else home */
-  protected readonly goOn: string;
+  /** what the person was sent here for, as the address says it now (the page stays when only the query changes) */
+  private readonly errand = toSignal(inject(ActivatedRoute).queryParams.pipe(map((query) => LogonReturn.read(query))), { initialValue: LogonReturn.read({}) });
 
   constructor() {
-    // sent here from a page, to log on or to lock the account (`LogonReturn`): back there as soon as that is done. In place of this page, so Back there does not come here to be sent on again
-    const errand = LogonReturn.read(inject(ActivatedRoute).snapshot.queryParams);
-    this.goOn = errand.next && !errand.next.startsWith('/jigsaw') ? errand.next : '/'; // (not a page of the admin: that needs an account)
-    if (errand.next) {
-      effect(() => {
-        const back = LogonReturn.back(errand, this.users.acting());
-        if (back) untracked(() => void this.router.navigateByUrl(back, { replaceUrl: true }));
-      });
-    }
+    // sent here from a page, to log on or to lock the account (`LogonReturn`): back there as soon as that is done, which takes a choice here. In place of this page, so Back there does not come here to be sent on
+    effect(() => {
+      const back = LogonReturn.back(this.errand(), this.users.acting());
+      if (back) untracked(() => void this.router.navigateByUrl(back, { replaceUrl: true }));
+    });
     // the edit page of the account that plays is open as soon as there is one (and again for another account)
     let editedId: string | null = null;
     effect(() => {
@@ -133,7 +131,7 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected async pick(user: JigsawUserSpec): Promise<void> {
     this.blocked.set(null);
     const result = await this.users.playAs(user);
-    if (result === 'logon') await this.router.navigate(['/login'], { queryParams: { next: this.landing.here(), notice: 'needlogin' } }); // the login page says the account is locked, and the person comes back to this page
+    if (result === 'logon') await this.router.navigate(['/login'], { queryParams: { ...this.landing.errandQuery(), notice: 'needlogin' } }); // the login page says the account is locked, and the person comes back to this page
     else if (result === 'blocked') this.blocked.set({ name: user.name });
   }
 
@@ -188,7 +186,8 @@ export class PlayAccount implements OnInit, OnDestroy {
   /** Continue without logging on: the account without a name this browser had plays again, with what was done with it, and the person goes on. */
   protected async goOnWithout(): Promise<void> {
     await this.users.resumeAnonymous();
-    await this.router.navigateByUrl(this.goOn);
+    const next = this.errand().next;
+    await this.router.navigateByUrl(next && !next.startsWith('/jigsaw') ? next : '/'); // (not a page of the admin: that needs an account)
   }
 
   /** Sign out (`LogonLanding.signOut`): what is waiting in the edit page is saved first, as the account it belongs to. */

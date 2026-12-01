@@ -4,7 +4,7 @@
     <h2 class="form-section"><i class="bi bi-shield-lock" aria-hidden="true"></i>{{ t('logons.userLogins.title') || 'Secure account with user name and password' }}</h2>
     @if (!auth.user()) {
       <p class="alert alert-warning d-flex gap-2 py-2 " role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>{{ t('logons.userLogins.openNoLogin') || 'This account is open to everyone.' }}</span></p>
-      <a class="btn btn-outline-primary" routerLink="/login" [queryParams]="{ next: landing.accountPage() }" (click)="landing.intend(me.id)"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('logons.userLogins.signIn') || 'Lock this account with user name and password' }}</a>
+      <a class="btn btn-outline-primary" routerLink="/login" [queryParams]="landing.errandQuery()" (click)="landing.intend(me.id)"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('logons.userLogins.signIn') || 'Lock this account with user name and password' }}</a>
     } @else if (!me.protected) {
       <p class="alert alert-warning d-flex gap-2 py-2 mb-3" role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i><span>{{ t('logons.userLogins.openSignedIn') || 'This account is open to everyone. Lock it with your user name and password, and only you can use it.' }}</span></p>
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">

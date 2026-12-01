@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AppUpdate } from './core/app-update';
+import { onAccountChangedElsewhere } from './core/stored-user';
 
 /**
  * The root of Karin's jigsaw: it only holds the page that is open (the app, the admin or signing in: each brings its own frame, see `app.routes.ts`).
@@ -13,9 +14,10 @@ import { AppUpdate } from './core/app-update';
   host: { '(document:contextmenu)': 'noBrowserMenu($event)' },
 })
 export class App {
-  /** starts to look for a newer version of the web app */
+  /** starts to look for a newer version of the web app, and loads it again when another tab changes which account is active */
   constructor() {
     inject(AppUpdate);
+    onAccountChangedElsewhere(() => location.reload());
   }
 
   protected noBrowserMenu(event: Event): void {

@@ -78,8 +78,10 @@
               <div class="form-text">{{ t('play.edit.languageHelp') || 'The language the app is shown in for you, and the default language for the names and descriptions of your jigsaws.' }}</div>
             </div>
           </div>
-          <!-- the Firebase logins that verify this account: the real component, with the list of them and what can be done with it -->
-          <app-user-logins />
+          <!-- the Firebase logins that verify this account: the real component, with the list of them and what can be done with it. Not for an admin who has stepped into the account: they are the account's own -->
+          @if (!users.steppedIn()) {
+            <app-user-logins />
+          }
           @if (edit.error()) {
             <div class="alert alert-warning py-2 small mb-0" role="alert">{{ edit.error() }}</div>
           }

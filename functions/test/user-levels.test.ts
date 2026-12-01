@@ -93,6 +93,30 @@ async function setup() {
   return { app, users, jigsaws, pieces, plays, call, make, settings };
 }
 
+describe("an admin inside an account (what the page shows)", () => {
+  const admin = { id: "boss", level: "admin" };
+  const own = { id: "mine" };
+  const linked = [own, admin];
+
+  it("is not there because an account happens to play when the admin signs in: nothing was chosen", () => {
+    expect(UserLevels.adminInside(linked, { id: "nameless" }, null)).toBeNull(); // the account without a name
+    expect(UserLevels.adminInside(linked, { id: "open" }, null)).toBeNull(); // an open account from the list
+    expect(UserLevels.adminInside(linked, null, null)).toBeNull();
+  });
+
+  it("is there after choosing to go into the account, and only that one", () => {
+    expect(UserLevels.adminInside(linked, { id: "other" }, "other")).toBe(admin);
+    expect(UserLevels.adminInside(linked, { id: "open" }, "other")).toBeNull(); // what was gone into before
+  });
+
+  it("is never there in an account of the sign-in itself, or without an admin's sign-in", () => {
+    expect(UserLevels.adminInside(linked, own, "mine")).toBeNull();
+    expect(UserLevels.adminInside(linked, admin, "boss")).toBeNull();
+    expect(UserLevels.adminInside([own], { id: "other" }, "other")).toBeNull();
+    expect(UserLevels.adminInside([], { id: "other" }, "other")).toBeNull();
+  });
+});
+
 describe("who may make a jigsaw public", () => {
   it("is a publisher or an admin: an account makes private or hidden jigsaws", async () => {
     const { make } = await setup();
@@ -364,20 +388,34 @@ describe("an admin acts as another account with nothing but the admin's own logi
     expect((await call("delete", "/jigsaw-users/plain", "boss", "boss")).status).toBe(204);
   });
 
-  it("is accepted on every call and on every item, also a call that names no account at all", async () => {
+  it("is accepted on every call and on every item, once an account is chosen", async () => {
     const { call, make, settings, users } = await setup();
     const secret = (await make("plain", "plain", { visibility: "owner" })).body as JigsawSpec;
     const open = (await make("pub", "pub")).body as JigsawSpec;
-    // no `X-Jigsaw-User` at all: the login is what counts
-    expect((await call("get", `/jigsaw/${secret.id}`, undefined, "boss")).status).toBe(200); // another's private jigsaw
-    expect((await call("put", `/jigsaw/${open.id}`, undefined, "boss").send({ ...settings, ownerUid: "pub", name: "By an admin login" })).status).toBe(200);
-    expect((await call("put", "/jigsaw-users/plain", undefined, "boss").send({ name: "Renamed with no header" })).status).toBe(200);
-    expect((await call("put", "/jigsaw-levels/pub", undefined, "boss").send({ level: "user" })).status).toBe(200);
-    expect((await call("delete", `/jigsaw/${secret.id}`, undefined, "boss")).status).toBe(204);
-    expect((await users.get("plain"))?.name).toBe("Renamed with no header");
+    // the admin's own account is the chosen one, and the login is the key
+    expect((await call("get", `/jigsaw/${secret.id}`, "boss", "boss")).status).toBe(200); // another's private jigsaw
+    expect((await call("put", `/jigsaw/${open.id}`, "boss", "boss").send({ ...settings, ownerUid: "pub", name: "By an admin login" })).status).toBe(200);
+    expect((await call("put", "/jigsaw-users/plain", "boss", "boss").send({ name: "Renamed by an admin" })).status).toBe(200);
+    expect((await call("put", "/jigsaw-levels/pub", "boss", "boss").send({ level: "user" })).status).toBe(200);
+    expect((await call("delete", `/jigsaw/${secret.id}`, "boss", "boss")).status).toBe(204);
+    expect((await users.get("plain"))?.name).toBe("Renamed by an admin");
     // the same calls with a login that is no admin's: nothing of it
-    expect((await call("put", "/jigsaw-levels/pub", undefined, "pub").send({ level: "admin" })).status).toBe(403);
-    expect((await call("delete", `/jigsaw/${open.id}`, undefined, "plain")).status).toBe(403);
+    expect((await call("put", "/jigsaw-levels/pub", "pub", "pub").send({ level: "admin" })).status).toBe(403);
+    expect((await call("delete", `/jigsaw/${open.id}`, "plain", "plain")).status).toBe(403);
+  });
+
+  it("gives no rights while no account is chosen: logging on alone is no choice", async () => {
+    const { call, make, settings, users } = await setup();
+    const secret = (await make("plain", "plain", { visibility: "owner" })).body as JigsawSpec;
+    const open = (await make("pub", "pub")).body as JigsawSpec;
+    // the admin's login comes, and no `X-Jigsaw-User`
+    expect((await call("get", `/jigsaw/${secret.id}`, undefined, "boss")).status).toBe(404); // another's private jigsaw is not seen
+    expect((await call("put", `/jigsaw/${open.id}`, undefined, "boss").send({ ...settings, ownerUid: "pub", name: "No" })).status).not.toBe(200);
+    expect((await call("put", "/jigsaw-users/plain", undefined, "boss").send({ name: "No" })).status).toBe(403); // the account in the address needs its own login
+    expect((await call("put", "/jigsaw-levels/pub", undefined, "boss").send({ level: "user" })).status).toBe(403);
+    expect((await call("delete", `/jigsaw/${secret.id}`, undefined, "boss")).status).not.toBe(204);
+    expect((await users.get("plain"))?.name).not.toBe("No");
+    expect((await users.get("pub"))?.level).toBe("publisher");
   });
 
   it("has nothing else to carry: a call that says it is an admin in a header of its own is no more than a call without it", async () => {

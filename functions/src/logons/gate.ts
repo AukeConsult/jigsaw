@@ -12,7 +12,8 @@ import { askerOf, bad } from "../common/http";
 //   - no token (or a bad one) for a user that needs a login: 401 `logon-required`;
 //   - a good token for an account that is not one of the user's: 403 `wrong-logon`;
 //   - a question that cannot be answered (Firebase is not there): 503, never a way through.
-// An admin can act as any account: the key is the admin's own login, the Bearer token that comes with every call. When that login is verified for an account that is a real admin (it needs a login, and
+// An admin can act as any account: the key is the admin's own login, the Bearer token that comes with every call, **together with a chosen account** (`X-Jigsaw-User`): until one is chosen the login of an
+// admin is a login like any other. When that login is verified for an account that is a real admin (it needs a login, and
 // has the level), the call is answered as the account in `X-Jigsaw-User` (or in the address), without the login of that account. The logins of the account (`/jigsaw-users/:id/logons`) are not opened that way.
 // A verified account that no longer exists in Firebase is taken from the list when it is found out (an account deleted in Seven Friends, say); a user whose every account is gone is free again, with
 // everything it has.
@@ -111,14 +112,16 @@ export function createGate(deps: { verifier: TokenVerifier; users: UserStore; di
       // An admin: the login that comes (the Bearer token, the admin's own key) is verified for an account that is a real admin. Then the call is answered as the account it acts as, with the rights of an
       // admin (`res.locals.byAdmin`: every level is admin for this call, `intoAccount`), whatever login that account needs. The logins of the account are not opened that way.
       let viaAdmin = false;
-      if (req.get("Authorization") && !ownLogins(req)) {
+      // no chosen account, no admin: logging on alone gives no rights (the account is chosen by the person, and says so in the header)
+      const chosen = askerOf(req);
+      if (req.get("Authorization") && chosen && !JigsawUsers.idError(chosen) && !ownLogins(req)) {
         const who = await token();
         const own = who ? await accountsOfLogin(who.uid) : [];
         viaAdmin = own.some((u) => UserLevels.isAdmin(UserLevels.of(u)));
-        // For the whole call: every level is admin for it, also when no account is named. **Not** when the call acts as another account the login is verified for and that is no admin: that is the person's own
+        // For the whole call: every level is admin for it. **Not** when the call acts as another account the login is verified for and that is no admin: that is the person's own
         // account, with its own level (choosing it is not going into somebody else's account). The page shows the same (`JigsawUserService.admin`).
         const named = actingAs(req);
-        if (viaAdmin && (!named.length || named.some((id) => { const mine = own.find((u) => u.id === id); return !mine || UserLevels.isAdmin(UserLevels.of(mine)); }))) res.locals.byAdmin = true;
+        if (viaAdmin && named.some((id) => { const mine = own.find((u) => u.id === id); return !mine || UserLevels.isAdmin(UserLevels.of(mine)); })) res.locals.byAdmin = true;
         // in somebody else's account: what is for the owner alone (the link of a private picture) is refused
         if (viaAdmin && named.some((id) => !own.some((u) => u.id === id))) res.locals.inOthersAccount = true;
       }

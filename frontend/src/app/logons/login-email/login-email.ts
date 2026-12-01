@@ -4,6 +4,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
 import { authMessage } from '../auth-errors';
 import { AuthService } from '../auth.service';
+import { LogonReturn } from '../../models/shared/logon';
 
 /** Sign in without a password: we email a link, and opening it signs the person in. */
 @Component({
@@ -14,8 +15,8 @@ import { AuthService } from '../auth.service';
 })
 export class LoginEmail {
   private readonly auth = inject(AuthService);
-  /** where the person was going when they came to log on: the link brings them there */
-  private readonly next = inject(ActivatedRoute).snapshot.queryParamMap.get('next');
+  /** what the person was doing when they came to log on: the link carries it */
+  private readonly errand = LogonReturn.read(inject(ActivatedRoute).snapshot.queryParams);
 
   protected readonly email = signal('');
   protected readonly busy = signal(false);
@@ -32,7 +33,7 @@ export class LoginEmail {
     this.busy.set(true);
     this.error.set(null);
     try {
-      await this.auth.sendSignInLink(email, this.next);
+      await this.auth.sendSignInLink(email, this.errand);
       this.sentTo.set(email);
     } catch (err) {
       this.error.set(authMessage(err, tr('logons.loginEmail.sendFailed', 'Could not send the link. Please try again.')));

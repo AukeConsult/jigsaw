@@ -4,7 +4,7 @@
 #   python scripts/self-play.py                          watch it play
 #   python scripts/self-play.py --human                  as a person: looks through the pictures, and sorts, tries, groups and thinks at a person's speed (self_play_human.py)
 #   python scripts/self-play.py --pieces 48 --pause 1    the size nearest 48 that the picture offers, one second between the pieces
-#   python scripts/self-play.py --email test@example.com   log on and play as the account of that login instead; the password is read from JIGSAW_PASSWORD
+#   python scripts/self-play.py --email test@example.com   log on and play as the first account of that login instead; the password is read from JIGSAW_PASSWORD
 #   python scripts/self-play.py --live --human           on the public site, as "claude" (no e-mail or password)
 #
 # Needs Python with Playwright (pip install playwright; playwright install chromium) and, without --live, the dev server and the emulators running (npm run dev; the page at http://localhost:4210).
@@ -95,10 +95,12 @@ def log_on(page, hand, args):
     hand.type(page.locator('app-login input[type=password]'), os.environ['JIGSAW_PASSWORD'])
     hand.click(page.locator('app-login button[type=submit]'))
     try:
+        # logging on chooses nothing: the first account of the login is chosen on the account page, which goes on to the list
         page.wait_for_url(lambda url: '/login' not in url, timeout=20000)
+        hand.click(page.locator('app-my-logon-users .list-group button.list-group-item-action').first)
         page.wait_for_function("!!localStorage.getItem('jigsaw.userId')", timeout=10000)
     except PlaywrightTimeout:
-        sys.exit('Could not log on: the e-mail or password was refused, or the login does not have exactly one account.')
+        sys.exit('Could not log on: the e-mail or password was refused, or the login has no account.')
     print('Logged on as', args.email)
 
 

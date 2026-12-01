@@ -91,6 +91,8 @@ export class MyLogonUsers {
     const name = this.newName();
     this.newUser.set(null);
     await this.run(async () => {
+      // the first account of a sign-in takes over what was done without a name on this device, when there is such an account
+      if (!this.auth.linked().length) await this.users.resumeAnonymous();
       let made = await this.users.createFromName(name, undefined, false, true);
       if (made.takenUsername) made = await this.users.createFromName(name, undefined, true, true);
       if (made.error) throw new Error(made.error);

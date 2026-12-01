@@ -214,9 +214,18 @@ export class LogonReturn {
     return typeof url === 'string' && /^\/(?!\/)/.test(url);
   }
 
-  /** what the query of the account page asks for */
+  /**
+   * What a query asks for (the account page and the sign-in pages carry the same). The account page and the sign-in pages are never where one goes back to: a way back inside a way back would end on the page
+   * that has it.
+   */
   static read(query: { next?: unknown; lock?: unknown }): LogonErrand {
-    return { next: LogonReturn.isLocalPath(query.next) ? query.next : null, lock: query.lock !== undefined };
+    const next = LogonReturn.isLocalPath(query.next) && !/^\/(login(?=[/?#]|$)|play\/account(?=[?#]|$))/.test(query.next) ? query.next : null;
+    return { next, lock: query.lock !== undefined };
+  }
+
+  /** The query that says it again, for the next page on the way. */
+  static query(errand: LogonErrand): { next?: string; lock?: string } {
+    return errand.next ? { next: errand.next, ...(errand.lock ? { lock: '1' } : {}) } : {};
   }
 
   /** the page to go back to now; null while there is none, nobody with a name plays, or the account that is to be locked is not */
@@ -224,3 +233,26 @@ export class LogonReturn {
     return me && !me.anonymous && (!errand.lock || me.protected) ? errand.next : null;
   }
 }
+
+/** The account that is active, as far as the sign-in of a call goes. */
+export interface ActiveAccount {
+  /** its id; null: none is chosen */
+  id: string | null;
+  /** it needs no sign-in: an open account, or one without a name */
+  open: boolean;
+  /** an admin chose to go into it */
+  entered: boolean;
+}
+
+/**
+ * **Whether the sign-in goes with a call to the API.** A sign-in may be an admin's, and **admin follows the active account strictly**: while the active account needs no sign-in, or none is chosen, none is sent,
+ * unless an admin chose to go into the account. The calls about whose accounts these are (reading or removing an account, its sign-ins, making one) always carry it: that is what a sign-in is for.
+ */
+export class LoginSent {
+  /** `path`: the address of the call after the base of the API, as `/jigsaw-users/abc` */
+  static goesWith(path: string, active: ActiveAccount): boolean {
+    const needsNone = !active.id || (active.open && !active.entered);
+    return !needsNone || /^\/jigsaw-users(\/[^/?]+(\/logons(\/[^?]*)?)?)?\/?(\?|$)/.test(path);
+  }
+}
+

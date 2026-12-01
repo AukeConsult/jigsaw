@@ -9,7 +9,7 @@
     <div class="border rounded p-3 mb-3">
       <p class="fw-semibold mb-1"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ t('logons.myUsers.loginTitle') || 'Log in to your account' }}</p>
       <p class="text-body-secondary mb-2">{{ t('logons.myUsers.loginHelp') || 'With your email and password, or with Google.' }}</p>
-      <a class="btn btn-primary w-100" routerLink="/login" [queryParams]="{ next: landing.here() }"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>{{ t('logons.myUsers.signInLink') || 'Log in' }}</a>
+      <a class="btn btn-primary w-100" routerLink="/login" [queryParams]="landing.errandQuery()"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>{{ t('logons.myUsers.signInLink') || 'Log in' }}</a>
     </div>
   } @else {
     <div class="border rounded p-3 mb-3">
