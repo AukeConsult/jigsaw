@@ -267,7 +267,6 @@
   "fonts": {
     "standard": "Standard",
     "clear": "Lisible",
-    "serif": "Avec empattements",
     "playful": "Ludique"
   },
   "tileSize": "Taille des vignettes",

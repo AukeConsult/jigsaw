@@ -6,7 +6,7 @@
     "path": "../client-wrappers/android"
   },
   "server": {
-    "url": "https://karins-jigsaw.web.app/play",
+    "url": "https://karins-jigsaw.web.app/",
     "cleartext": false
   },
   "plugins": {

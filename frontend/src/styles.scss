@@ -75,7 +75,6 @@ $fs-stamp: 0.5;
   // THE ONE basic family of the letters (`--app-font-sans`): everything takes it. The person may choose another of these; they are fonts the device has, nothing is fetched.
   --app-font-standard: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif;
   --app-font-clear: Verdana, Tahoma, 'DejaVu Sans', 'Noto Sans', sans-serif;
-  --app-font-serif: Georgia, 'Noto Serif', 'DejaVu Serif', 'Times New Roman', serif;
   --app-font-playful: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', casual, cursive;
   --app-font-sans: var(--app-font-standard);
   --app-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
@@ -261,7 +260,7 @@ $fs-stamp: 0.5;
   }
 }
 
-@each $font in "clear", "serif", "playful" {
+@each $font in "clear", "playful" {
   :root:has(play-main[data-font='#{$font}']) {
     --app-font-sans: var(--app-font-#{$font});
   }
@@ -293,7 +292,7 @@ textarea { // (a button and a field do not take the spacing of the page by thems
 .btn[data-font-sample='clear'] {
   @include open-spacing;
 }
-@each $font in "standard", "clear", "serif", "playful" {
+@each $font in "standard", "clear", "playful" {
   .btn[data-font-sample='#{$font}'] {
     font-family: var(--app-font-#{$font});
   }

@@ -267,7 +267,6 @@
   "fonts": {
     "standard": "Estándar",
     "clear": "Clara",
-    "serif": "Con serifa",
     "playful": "Divertida"
   },
   "tileSize": "Tamaño de las fichas",

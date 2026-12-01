@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_PREFERENCES, JigsawUsers, PIECE_EFFECTS, PIECE_STYLES, PlayLooks, SOUND_STYLES, TABLES } from "../src/models";
+import { DEFAULT_PREFERENCES, JigsawUsers, PIECE_EFFECTS, PIECE_STYLES, PlayLooks, SOUND_STYLES, TABLES, seasonOf } from "../src/models";
 
 // How a person likes the play area is a preference of the account: only a known choice is taken and kept.
 
@@ -7,9 +7,14 @@ const DEFAULT_PLAY_LOOK = DEFAULT_PREFERENCES.playLook;
 const whole = { ...DEFAULT_PLAY_LOOK, table: "wood" as const, sound: false };
 
 describe("the play area as a preference of the account", () => {
-  it("begins in spring with bevelled pieces, some effects and a chime for somebody who has chosen nothing", () => {
-    expect(DEFAULT_PLAY_LOOK).toEqual({ table: "spring", sound: true, pieces: "bevel", effects: ["lean", "ring", "border", "halfway", "confetti"], soundStyle: "chime" });
+  it("begins in the season with classic pieces, some effects and a chime for somebody who has chosen nothing", () => {
+    expect(DEFAULT_PLAY_LOOK).toEqual({ table: seasonOf(new Date()), sound: true, pieces: "classic", effects: ["bounce", "flash", "halfway", "confetti"], soundStyle: "chime" });
     expect(PlayLooks.stored(DEFAULT_PLAY_LOOK)).toEqual(DEFAULT_PLAY_LOOK); // each effect is known, once and in the order of the list
+  });
+
+  it("has the theme of the season, by the month", () => {
+    const month = (m: number) => seasonOf(new Date(2026, m, 15));
+    expect(Array.from({ length: 12 }, (_, m) => month(m))).toEqual(["winter", "winter", "spring", "spring", "spring", "summer", "summer", "summer", "autumn", "autumn", "autumn", "winter"]);
   });
 
   it("takes a table that is known with the sound on or off, and nothing else", () => {

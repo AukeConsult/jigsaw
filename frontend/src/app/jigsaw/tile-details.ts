@@ -7,7 +7,7 @@ import { accountChoice } from './kept-with-account';
 
 const KEY = 'jigsaw.tileDetails';
 
-/** **How much the picture tiles tell** (`TileDetailLevels`: none, short, details or full): on the device, and with the account that plays (`tileDetails`). Everything until the player chooses less. */
+/** **How much the picture tiles tell** (`TileDetailLevels`: none, short, details or full): on the device, and with the account that plays (`tileDetails`). As `DEFAULT_PREFERENCES` says until the player chooses. */
 @Injectable({ providedIn: 'root' })
 export class TileDetails {
   private readonly users = inject(JigsawUserService);

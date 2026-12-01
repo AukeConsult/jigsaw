@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { JigsawUsers, TileDetailLevels } from "../src/models";
+import { DEFAULT_PREFERENCES, JigsawUsers, TileDetailLevels } from "../src/models";
 
 // How much the picture tiles tell is a preference of the account: none, short, details or full.
 
@@ -17,5 +17,6 @@ describe("how much the tiles tell as a preference of the account", () => {
     expect(JigsawUsers.fromStored("a", { tileDetails: "none" }).tileDetails).toBe("none");
     expect(JigsawUsers.fromStored("a", { tileDetails: "x" as never }).tileDetails).toBeUndefined();
     expect(JigsawUsers.fromStored("a", {}).tileDetails).toBeUndefined();
+    expect(DEFAULT_PREFERENCES.tileDetails).toBe("short"); // what who has chosen nothing sees
   });
 });

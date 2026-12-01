@@ -267,7 +267,6 @@
   "fonts": {
     "standard": "Standard",
     "clear": "Clear",
-    "serif": "Serif",
     "playful": "Playful"
   },
   "tileSize": "Tile size",

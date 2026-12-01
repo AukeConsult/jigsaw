@@ -24,6 +24,7 @@ export * from './home-feed';
 export * from './bought-package';
 export * from './account-limits';
 export * from './play-look';
+export * from './season';
 export * from './text-look';
 export * from './part-size';
 export * from './tile-shape';

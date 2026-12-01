@@ -42,7 +42,7 @@ export interface JigsawUserSpec {
   textLook?: TextLookSetup;
   /** how big the user likes the picture tiles (`PartSizes`); none until the user has chosen */
   tileSize?: PartSize;
-  /** how much the picture tiles tell besides the picture (`TileDetailLevels`); none until the user has chosen, and then they tell everything */
+  /** how much the picture tiles tell besides the picture (`TileDetailLevels`); none until the user has chosen, and then as `DEFAULT_PREFERENCES` says */
   tileDetails?: TileDetail;
   /** where the menu of the app is (`MenuPlaces`); none until the user has moved or chosen it */
   menuPlace?: MenuPlace;

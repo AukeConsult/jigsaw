@@ -11,7 +11,7 @@ The native apps that wrap the live web app (`frontend/`). The web app stays the 
 Run everything from the project root with the npm scripts (`android:sync`, `android:open`, `android:config`, `ios:sync`, `ios:open`, `ios:config`, `windows:run`, `windows:release`, `windows:msix`). The scripts are in `scripts/`. Capacitor finds the two folders through `frontend/capacitor.config.json` (`android.path`, `ios.path`).
 
 ## Always the play module
-Every wrapper opens `https://karins-jigsaw.web.app/play` (the app, `frontend/src/play/`, where everything a player does is; `/jigsaw` is only the admin): `server.url` in `frontend/capacitor.config.json` (Android and iOS; `android:sync` and `ios:sync` copy it into the apps) and `AppUrl` in `windows/MainWindow.xaml.cs`. Change them together.
+Every wrapper opens the root of the site, `https://karins-jigsaw.web.app/`, where a visit begins (it goes to the app, `frontend/src/play/`, with the welcome splash first): `server.url` in `frontend/capacitor.config.json` (Android and iOS; `android:sync` and `ios:sync` copy it into the apps) and `AppUrl` in `windows/MainWindow.xaml.cs`. Change them together.
 
 ## What was changed from the Seven Friends copy
 - **TODO: Take a photo is switched off** (`TODO.md`): the apps ask for no permission but the internet. What is said about the camera below is how it is when it is back.

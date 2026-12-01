@@ -6,7 +6,7 @@ export const TEXT_SIZES = ['small', 'normal', 'large', 'larger'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
 
 /** the basic kind of letters */
-export const FONTS = ['standard', 'clear', 'serif', 'playful'] as const;
+export const FONTS = ['standard', 'clear', 'playful'] as const;
 export type Font = (typeof FONTS)[number];
 
 export interface TextLookSetup {
