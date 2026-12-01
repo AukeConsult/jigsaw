@@ -9,7 +9,7 @@ import { SharePage } from '../../../app/models/shared/share-page';
 
 /**
  * **Sending a picture to somebody** (`app-share-button` with the address of the picture): anybody sends a public one, as it is. A private one is sent by its owner only, with the key in the link: whoever gets it can see
- * and play it (a link cannot be stopped: the picture is made hidden or deleted). A hidden picture and a picture of a hidden package are not sent (nothing is shown), and **an account without a name shares nothing**. A picture of a package is sent like any other (buying the package gives the right): the link shows it, and playing it needs the package.
+ * and play it (a link cannot be stopped: the picture is made hidden or deleted). A hidden picture and a picture of a hidden package are not sent (nothing is shown), and **an account without a name shares nothing**. A picture of a package is sent by whoever has the package (buying it gives the right), with its key like a private one: the link shows it to anybody, and whoever holds the key plays it without the package.
  * **What is sent is the link of the preview** (`/s/<picture>`, `SharePage`): where it is posted, the picture, its name and a few words are shown, in the sender's language, and a press leads to the welcome page of the picture (`/play/pictureview/<picture>`).
  */
 @Component({
@@ -38,6 +38,8 @@ export class SharePicture {
   private readonly language = inject(LanguageService).lang;
 
   protected readonly isPrivate = computed(() => this.jigsaw().visibility === 'owner');
+  /** a private picture, or one of a package, is sent with its key: whoever holds it opens the picture and plays it (a package is not needed then) */
+  private readonly keyed = computed(() => this.isPrivate() || !!this.jigsaw().packageId);
   /** the key of a private picture of one's own (read when the page opens, so pressing Share opens the device's dialog at once) */
   private readonly key = signal<string | null>(null);
 
@@ -49,7 +51,7 @@ export class SharePicture {
     const jigsaw = this.jigsaw();
     if (jigsaw.noShare || this.users.anonymous()) return null; // (the server says it: a hidden picture, or one of a hidden package)
     const to = (key?: string) => SharePage.link(window.location.origin, jigsaw.id, key);
-    if (!this.isPrivate()) return to();
+    if (!this.keyed()) return to();
     const key = this.key();
     return key ? to(key) : null;
   });
@@ -59,7 +61,7 @@ export class SharePicture {
   private readonly ownPrivate = computed(() => {
     const jigsaw = this.jigsaw();
     const me = this.users.acting()?.id;
-    return jigsaw.visibility === 'owner' && !jigsaw.packageId && !!me && jigsaw.ownerUid === me && !this.users.anonymous();
+    return (!!jigsaw.packageId || (jigsaw.visibility === 'owner' && jigsaw.ownerUid === me)) && !!me && !this.users.anonymous(); // (the server gives the key of a package to who has it, and to nobody else)
   });
 
   constructor() {

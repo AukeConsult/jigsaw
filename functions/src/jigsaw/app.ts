@@ -136,7 +136,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   /** the call carries what a link that opens this picture holds: the key of a link to the picture, or the id of the round of a challenge */
   const byLink = async (c: { id: string; visibility?: string; ownerUid?: string }, req: express.Request) => (await shareKeys.opens(c, req.get(SHARE_HEADER))) || (await shareKeys.opensByRound(c, req.get(ROUND_HEADER)));
   // looking at one is more than that: a picture of a package (neither private nor hidden, in a package that is not hidden) is looked at by anybody who has its address, as a link to it is sent by whoever has the package;
-  // playing it needs the package (`mayStart`), or the challenge of a round of it
+  // playing it needs the package, or a link to it (`mayStart`)
   const mayLook = async (c: JigsawSpec, me: string | undefined) =>
     (await canSee(c, me)) || (!!c.packageId && !JigsawVisibilities.restricted(c.visibility) && !(await noShare(c)));
   router.use("/jigsaw/:id/plays", async (req, res, next) => {
@@ -146,15 +146,15 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     if (req.method === "DELETE") return next();
     if (!c || (!JigsawVisibilities.restricted(c.visibility) && !c.packageId)) return next();
     const me = askerOf(req);
-    // the rounds of a picture of a package are looked at by anybody (a challenge shows its picture and its result to who has not got the package); starting one is for who has it
+    // the rounds of a picture of a package are looked at by anybody (a challenge shows its picture and its result to who has not got the package); starting one is for who has it, or holds a link (below)
     if (req.method === "GET" && c.packageId && (await mayLook(c, me))) return next();
     const linked = await byLink(c, req);
     if (!linked && !(await canSee(c, me))) return bad(res, "No such jigsaw.", 404);
     if (JigsawVisibilities.restricted(c.visibility) && req.method === "POST" && !linked && !isOwnerOf(c, me) && !(await isAdmin(me))) return bad(res, "Only its owner can start a round of a jigsaw only they see: you can go on with the round you have.", 403);
     next();
   });
-  router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById, (c) => noShare(c)));
-  router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: ownsOrHas, random: stores.random }));
+  router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById, async (c, me) => c.ownerUid === me || (!!c.packageId && (await ownsOrHas(c, me))), (c) => noShare(c)));
+  router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: async (c, userId, req) => (await ownsOrHas(c, userId)) || (await byLink(c, req)), random: stores.random }));
   // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
   router.use("/jigsaw-rounds", allRoundsRouter(plays, { jigsaws: jigsawsByIds, listed: async (c, me) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), noShare: (c) => noShare(c) }));
   // the owner of a jigsaw is a user that exists (chosen from the users); the author of the jigsaw is then that user's name, put there here, not taken from the request

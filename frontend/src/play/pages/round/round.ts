@@ -6,7 +6,7 @@ import { LanguageService } from '../../../app/core/language.service';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { BoughtService } from '../../../app/jigsaw/bought.service';
 import { FeedService } from '../../../app/jigsaw/feed.service';
-import { keepShareKey } from '../../../app/jigsaw/share-keys';
+import { holdsLink, keepShareKey } from '../../../app/jigsaw/share-keys';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { PlaysService } from '../../../app/jigsaw/plays.service';
@@ -106,12 +106,13 @@ export class PlayRound implements OnInit {
     if (jigsaw.packageId && account) void this.bought.ids(account.id).then((ids) => this.hasPackage.set(ids.has(jigsaw.packageId!)), () => undefined);
     const nobody = !account && this.users.mayBecomeAnonymous();
     this.visitor.set(nobody || this.users.anonymous());
-    // a chosen account that needs a login first, or a picture of a package and no account: they may look
-    if (!account && (!nobody || jigsaw.packageId)) return this.state.set(jigsaw.packageId ? 'package' : 'logon');
+    // a chosen account that needs a login first, or a picture of a package and no account (and no link to it): they may look
+    const gated = !!jigsaw.packageId && !holdsLink(jigsaw.id);
+    if (!account && (!nobody || gated)) return this.state.set(gated ? 'package' : 'logon');
     const me = this.users.player(); // (null: a visitor who has no account yet)
     const rounds = me ? await this.plays.list(this.id, me).catch(() => []) : [];
     const going = rounds.some((r) => r.status !== 'solved');
-    // a picture of a package the account has not got: nothing to start a round with (a round that is there already is not taken away)
+    // a picture of a package the account has not got (and holds no link to): nothing to start a round with (a round that is there already is not taken away)
     if (!going && account && !(await this.bought.mayStart(jigsaw, account.id))) return this.state.set('package');
     if (!JigsawKinds.isPicture(jigsaw)) {
       this.played.set(going ? 'going' : rounds.length ? 'solved' : 'new');

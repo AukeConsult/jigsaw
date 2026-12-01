@@ -27,6 +27,11 @@ export function keepChallengeRound(jigsawId: string, playId: string): void {
   if (ROUND.test(playId)) writePreference(ROUNDS, { ...kept(ROUNDS, ROUND), [jigsawId]: playId });
 }
 
+/** Whether a link to this picture was opened on this device (its key, or the round of a challenge): it opens the picture for whoever holds it, also when it is in a package they have not got. */
+export function holdsLink(jigsawId: string): boolean {
+  return !!kept(KEPT, KEY)[jigsawId] || !!kept(ROUNDS, ROUND)[jigsawId];
+}
+
 /** Every call about one picture (`/jigsaw/:id...`) carries what the link it was opened with holds, when there is one: its key, or the round of a challenge. */
 export const shareKeyInterceptor: HttpInterceptorFn = (req, next) => {
   const about = `${environment.jigsawApi}/jigsaw/`;

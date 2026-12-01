@@ -6,6 +6,7 @@ import { BoughtPackages } from '../models/shared/bought-package';
 import { PackageItem } from '../models/shared/feed-item';
 import { JigsawSpec } from '../models/shared/jigsaw-settings';
 import { FeedService } from './feed.service';
+import { holdsLink } from './share-keys';
 
 /** The packages an account has got or bought (`/jigsaw-users/:id/bought-packages`). Only the account itself asks. Nothing is charged: payment is not built. */
 @Injectable({ providedIn: 'root' })
@@ -22,8 +23,9 @@ export class BoughtService {
     return new Set((await firstValueFrom(this.http.get<{ packageIds: string[] }>(this.base(userId)))).packageIds);
   }
 
-  /** Whether the account may start a round of the picture. The same rule as the server's: it has the package of the picture, owns the picture, or owns the package (to try it out). A picture in no package is for anybody. */
+  /** Whether the account may start a round of the picture. The same rule as the server's: it has the package of the picture, owns the picture, or owns the package (to try it out). A picture in no package is for anybody. **A link to the picture opens it too** (its key, or the round of a challenge, kept on the device). */
   async mayStart(jigsaw: JigsawSpec, account: string): Promise<boolean> {
+    if (holdsLink(jigsaw.id)) return true;
     if (BoughtPackages.mayUse(jigsaw, account, await this.ids(account).catch(() => new Set<string>()))) return true;
     const found = await this.feed.package(jigsaw.packageId!).catch(() => null);
     return BoughtPackages.mayUse(jigsaw, account, new Set(), (found?.item as PackageItem | undefined)?.data.ownerUid);

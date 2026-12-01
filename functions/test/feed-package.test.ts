@@ -48,8 +48,9 @@ function setup() {
   const feedPackages = memoryFeed();
   /** the pictures of a package, read from the jigsaws that are kept (the real one asks Firestore for `packageId`) */
   const packagePictures: PackagePictures = { list: async (packageId) => ((await jigsaws.list()) as JigsawSpec[]).filter((j) => j.packageId === packageId).sort((a, b) => b.createdAt - a.createdAt) };
+  const users = memoryUsers("boss", "pub", "pub2", "plain");
   const app = createJigsawApp({
-    users: memoryUsers("boss", "pub", "pub2", "plain"),
+    users,
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
     jigsaw: jigsaws,
     jigsawPieces: memoryPieces(),
@@ -76,7 +77,7 @@ function setup() {
   };
   const settings = { name: "Harbour", kind: "picture", width: 200, height: 150, gridSize: 0, gridVisible: false, placed: [] };
   const picture = (as: string, extra: Record<string, unknown> = {}) => call("post", "/jigsaw", as).send({ ...settings, ownerUid: as, ...extra });
-  return { call, picture, jigsaws, feedPackages };
+  return { call, picture, jigsaws, feedPackages, users };
 }
 
 const pack = { masterLanguage: "en", title: "Summer holidays", text: "Pictures of sun and sea.", visibility: "everyone" };
@@ -347,9 +348,35 @@ describe("a package that is private or hidden", () => {
     const inHid = (await picture("pub", { packageId: hid })).body.id as string;
     expect((await call("get", `/jigsaw/${inOpen}/share`, "pub")).status).toBe(200);
     expect((await call("get", `/jigsaw/${inHid}/share`, "pub")).status).toBe(409);
+    // a stranger has no key to send; the key of a package's picture is a link: whoever holds it starts a round without the package, the key of nothing else does
+    expect((await call("get", `/jigsaw/${inOpen}/share`, "plain")).status).toBe(404);
+    const key = (await call("get", `/jigsaw/${inOpen}/share`, "pub")).body.key as string;
+    const [size] = JigsawCut.pieceChoices(200, 150);
+    const start = (id: string, headers: object = {}) => call("post", `/jigsaw/${id}/plays`, "plain").set(headers).send({ userId: "plain", columns: size.columns, rows: size.rows, snapPercent: 25 });
+    expect((await start(inOpen)).status).toBe(404); // entering the package's picture without the package or a link
+    expect((await start(inOpen, { "X-Jigsaw-Share": "x".repeat(32) })).status).toBe(404);
+    expect((await start(inHid, { "X-Jigsaw-Share": key })).status).toBe(404);
+    expect((await start(inOpen, { "X-Jigsaw-Share": key })).status).toBe(201);
   });
 
-  it("lets anybody look at the rounds of a picture of a package, expired too, and start one only with the package or an invitation; nothing of a hidden package", async () => {
+  it("lets a guest account with no name take a challenge on a picture of a package, and play the round it gets", async () => {
+    const { call, picture, users } = setup();
+    const [size] = JigsawCut.pieceChoices(200, 150);
+    const choice = { columns: size.columns, rows: size.rows, snapPercent: 25 };
+    const open = (await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Open" })).body.item.id as string;
+    const inside = (await picture("pub", { packageId: open })).body.id as string;
+    const theirs = (await call("post", `/jigsaw/${inside}/plays`, "pub").send({ userId: "pub", ...choice })).body.id as string;
+    const guest = (await users.createAnonymous!({ language: "en", createdAt: 1 })).id;
+    const asGuest = (method: "get" | "post" | "patch", path: string) => call(method as never, path, guest).set("X-Jigsaw-Round", theirs);
+    expect((await asGuest("get", `/jigsaw/${inside}`)).status).toBe(200);
+    expect((await asGuest("get", `/jigsaw/${inside}/plays/${theirs}`)).status).toBe(200);
+    const taken = await asGuest("post", `/jigsaw/${inside}/plays`).send({ userId: guest, challengeOf: theirs });
+    expect(taken.status, JSON.stringify(taken.body)).toBeLessThan(300);
+    const mine = taken.body.id as string;
+    expect((await asGuest("get", `/jigsaw/${inside}/plays/${mine}`)).status).toBe(200);
+  });
+
+  it("lets anybody look at the rounds of a picture of a package, expired too, and start one only with the package or a link to it; nothing of a hidden package", async () => {
     const { call, picture } = setup();
     const [size] = JigsawCut.pieceChoices(200, 150);
     const choice = { columns: size.columns, rows: size.rows, snapPercent: 25 };
@@ -367,12 +394,10 @@ describe("a package that is private or hidden", () => {
       expect((await call("get", `/jigsaw/${inOld}/plays/${two}`, as)).status, `${as} old`).toBe(200);
       expect((await call("get", `/jigsaw/${inHid}/plays/${three}`, as)).status, `${as} hidden`).toBe(404);
     }
-    // to play it the package is needed, or the invitation of a round of it (whoever holds the id of a round may play it)
-    expect((await call("post", `/jigsaw/${inOpen}/plays`, "plain").send({ userId: "plain" })).status).toBe(404);
-    expect((await call("post", `/jigsaw/${inOpen}/plays`, "plain").set("X-Jigsaw-Round", one).send({ userId: "plain" })).status).toBe(403);
+    // to play it the package is needed, or a link to it (the id of a round of it is one): a plain start is not let in, a challenge is taken
+    expect((await call("post", `/jigsaw/${inOpen}/plays`, "plain").send({ userId: "plain", ...choice })).status).toBe(404);
     const taken = await call("post", `/jigsaw/${inOpen}/plays`, "plain").set("X-Jigsaw-Round", one).send({ userId: "plain", challengeOf: one });
     expect(taken.status).toBeLessThan(300);
-    expect(taken.body.userId ?? taken.body.id).toBeTruthy();
   });
 });
 
