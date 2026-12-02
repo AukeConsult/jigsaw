@@ -2,6 +2,8 @@ import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AppUpdate } from './core/app-update';
 import { onAccountChangedElsewhere } from './core/stored-user';
+import { LogonLanding } from './logons/logon-landing';
+import { LogonReturn } from './models/shared/logon';
 
 /**
  * The root of Karin's jigsaw: it only holds the page that is open (the app, the admin or signing in: each brings its own frame, see `app.routes.ts`).
@@ -18,6 +20,7 @@ export class App {
   constructor() {
     inject(AppUpdate);
     onAccountChangedElsewhere(() => location.reload());
+    void inject(LogonLanding).completeRedirect(LogonReturn.read(Object.fromEntries(new URLSearchParams(location.search)))); // (finishes a sign-in that went to Google and back)
   }
 
   protected noBrowserMenu(event: Event): void {

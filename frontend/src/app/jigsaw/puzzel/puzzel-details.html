@@ -44,7 +44,7 @@
     }
 
     <!-- invite somebody to a challenge: on a round of one's own -->
-    @if (!round.viewOnly() && !nameless() && !round.item()?.noShare && round.play(); as play) {
+    @if (!round.viewOnly() && !round.item()?.noShare && round.play(); as play) {
       <app-challenge-button class="d-block text-center mb-3" [jigsawId]="play.jigsawId" [playId]="play.id" />
     }
 

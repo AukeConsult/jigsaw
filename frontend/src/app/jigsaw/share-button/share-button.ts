@@ -2,15 +2,18 @@ import { Component, ElementRef, HostListener, effect, inject, input, signal, vie
 import { Router } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { platformOf } from '../../core/platform';
+import { NameAccount } from '../../../play/components/name-account/name-account';
 import { ShareLinks } from '../share-link';
 
 /**
  * The Share button: it shares the page the person is on, or the address it is given. A phone or tablet opens its own share dialog. A computer gets a short list (copy the link, Facebook, Messenger, Google Chat, X, WhatsApp, e-mail), since its dialog
  * seldom has Facebook, with More for that dialog where the browser has one. A phone whose browser has no dialog gets the list too. Nothing is sent anywhere until the person chooses.
+ * **For an account without a name (`needsAccount`) the press opens, in the same place, the form that makes the account** (`play-name-account`): such an account shares nothing, so the button asks for what it needs
+ * where it is needed, and is the ordinary Share button once the account has its name.
  */
 @Component({
   selector: 'app-share-button',
-  imports: [TranslocoDirective],
+  imports: [TranslocoDirective, NameAccount],
   providers: [provideTranslocoScope('jigsawShell')],
   templateUrl: './share-button.html',
   host: { class: 'position-relative' },
@@ -33,6 +36,8 @@ export class ShareButton {
   readonly asLink = input(false);
   /** only the icon is shown (the words are the tooltip) */
   readonly iconOnly = input(false);
+  /** the account has no name, so it shares nothing yet: the press asks to make an account instead */
+  readonly needsAccount = input(false);
 
   protected readonly open = signal(false);
   protected readonly copied = signal(false);
@@ -59,6 +64,11 @@ export class ShareButton {
 
   protected async press(event: MouseEvent): Promise<void> {
     const button = event.currentTarget as HTMLElement; // (the event has no button any more once something has been waited for)
+    if (this.needsAccount()) {
+      this.place(button);
+      this.open.update((now) => !now);
+      return;
+    }
     const { title, url } = this.page();
     this.sending = url;
     const data = { title, url, ...(this.words() ? { text: this.words() } : {}) };
@@ -68,13 +78,18 @@ export class ShareButton {
     const handheld = platform === 'android' || platform === 'ios';
     if (handheld && dialog && (await this.fromDevice(data))) return;
     this.more.set(!handheld && dialog ? data : null);
+    this.place(button);
+    this.services = ShareLinks.services(url, this.words() || title, handheld);
+    this.copied.set(false);
+    this.open.update((now) => !now);
+  }
+
+  /** where the list starts: just under the button, or just over it when the button is in the lower half of the window */
+  private place(button: HTMLElement): void {
     const at = button.getBoundingClientRect();
     const below = at.top < window.innerHeight / 2;
     this.listTop.set(below ? Math.round(at.bottom) + 4 : null);
     this.listBottom.set(below ? null : Math.round(window.innerHeight - at.top) + 4);
-    this.services = ShareLinks.services(url, this.words() || title, handheld);
-    this.copied.set(false);
-    this.open.update((now) => !now);
   }
 
   protected async pressMore(data: ShareData): Promise<void> {

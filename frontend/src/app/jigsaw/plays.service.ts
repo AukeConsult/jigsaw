@@ -26,6 +26,17 @@ export interface UserGame {
   jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true };
 }
 
+/** One challenge of the list of challenges (the finished rounds of one picture with the same number of pieces and difficulty): the rounds the asker may see, the shortest time first, and the round the card leads to (`/play/challenge/:jigsawId/:leadId`). `more`: how many rounds there are besides those shown. */
+export interface ChallengeCard {
+  /** what makes the rounds one challenge: the number of pieces and the difficulty (the snap range in percent) */
+  pieces: number;
+  snapPercent: number;
+  leadId: string;
+  jigsaw: UserGame['jigsaw'];
+  rounds: PlaySpec[];
+  more: number;
+}
+
 /** The plays of a jigsaw (one game of one user each), through the API. A play can only choose the difficulty and the look. */
 @Injectable({ providedIn: 'root' })
 export class PlaysService {
@@ -68,6 +79,11 @@ export class PlaysService {
   /** everybody's public rounds, the last worked on first, a part at a time: `next` of one answer is the `before` of the next (none: no more) */
   ofAll(before?: number): Promise<{ games: UserGame[]; next?: number }> {
     return firstValueFrom(this.http.get<{ games: UserGame[]; next?: number }>(`${environment.jigsawApi}/jigsaw-rounds${before === undefined ? '' : `?before=${before}`}`));
+  }
+
+  /** everybody's challenges, one entry for each, the one with the latest work first, a part at a time: `next` of one answer is the `before` of the next (none: no more) */
+  challengesOfAll(before?: number): Promise<{ challenges: ChallengeCard[]; next?: number }> {
+    return firstValueFrom(this.http.get<{ challenges: ChallengeCard[]; next?: number }>(`${environment.jigsawApi}/jigsaw-challenges${before === undefined ? '' : `?before=${before}`}`));
   }
 
   /** whether anyone has started a game of the jigsaw (if not, the whole jigsaw can still be edited) */

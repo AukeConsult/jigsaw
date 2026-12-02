@@ -2,6 +2,8 @@
 
 De puzzels waar anderen mee bezig zijn en die ze hebben opgelost, de laatst bewerkte eerst.
 
+- De pagina heeft bovenaan twee tabs, **Rondes** en **Uitdagingen**: de tab die je het laatst gebruikte staat open.
+- **Uitdagingen** toont één kaart per uitdaging: de afbeelding en wie haar heeft aangenomen, elk met de eigen tijd, de kortste eerst. Tik op een kaart om de uitdaging te openen en aan te nemen. Rondes van dezelfde afbeelding met evenveel stukken en dezelfde moeilijkheid vormen een uitdaging, vanaf twee rondes, en je ziet dezelfde rondes als onder **Rondes**. Elk zegt hoeveel stukken en welke moeilijkheid. Alleen afgeronde rondes tellen.
 - Tik op een ronde om de afbeelding en de rondes ervan te zien. **Kijken** opent de puzzel van andermans ronde: je kunt de stukken niet verplaatsen.
 - Een ronde met **Van jou** is van jezelf: **Verder** of **Verwijderen**.
 - Scrol omlaag voor oudere rondes.

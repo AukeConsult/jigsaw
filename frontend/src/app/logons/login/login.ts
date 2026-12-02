@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, effect } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
@@ -34,6 +34,14 @@ export class Login {
   protected readonly info = signal<string | null>(null);
   /** a sign-in with email and password was turned down: the person may not have an account yet, so creating one is offered clearly */
   protected readonly rejected = signal(false);
+
+  constructor() {
+    // a sign-in that went to Google and back failed
+    effect(() => {
+      const failed = this.auth.redirectError();
+      if (failed) this.error.set(failed);
+    });
+  }
 
   protected toggleMode(): void {
     this.mode.update((m) => (m === 'signin' ? 'signup' : 'signin'));

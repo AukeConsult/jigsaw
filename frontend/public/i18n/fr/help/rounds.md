@@ -2,6 +2,8 @@
 
 Les puzzles que d’autres font ou ont résolus, le dernier travaillé en premier.
 
+- La page a deux onglets en haut, **Parties** et **Défis** : celui que vous avez utilisé en dernier est ouvert.
+- **Défis** montre une carte par défi : l’image et les personnes qui l’ont relevé, chacune avec son temps, le plus court en premier. Appuyez sur une carte pour ouvrir le défi et le relever. Les parties de la même image avec le même nombre de pièces et la même difficulté forment un défi, à partir de deux parties, et vous voyez les mêmes parties que sous **Parties**. Chacun indique combien de pièces et quelle difficulté. Seules les parties terminées comptent.
 - Appuyez sur une partie pour voir l’image et ses parties. **Regarder** ouvre le puzzle de la partie d’un autre : vous ne pouvez pas déplacer ses pièces.
 - Une partie marquée **Les tiennes** est la vôtre : **Reprendre** ou **Supprimer**.
 - Faites défiler vers le bas pour des parties plus anciennes.

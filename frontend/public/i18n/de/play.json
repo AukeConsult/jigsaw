@@ -1,7 +1,7 @@
 {
   "openAccount": "Ein Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Privat ist es erst, wenn du es mit einer Anmeldung bestätigt hast.",
   "nameAccount": {"title":"Lege dein Konto an","button":"Mein Konto anlegen"},
-  "keep": {"notice":"Diese werden nur für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung gelöscht. Lege ein Konto an, um sie zu behalten.","logon":"Meldest du dich bei einem vorhandenen Konto an, werden sie nicht dorthin verschoben.","button":"Konto anlegen"},
+  "keep": {"notice":"Diese werden nur für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung gelöscht. Lege ein Konto an, um sie zu behalten und teilen zu können.","logon":"Meldest du dich bei einem vorhandenen Konto an, werden sie nicht dorthin verschoben.","button":"Konto anlegen"},
   "packagesHelp": {
     "lead": "Ein Paket ist eine Sammlung von Bildern, die andere kostenlos bekommen oder kaufen können.",
     "how": "So geht es",
@@ -38,6 +38,12 @@
   "allRoundsNone": "Noch keine Runde zu zeigen.",
   "allRoundsLoading": "Runden werden geladen…",
   "allRoundsFailed": "Die Runden konnten nicht geladen werden: versuche es erneut.",
+  "allRoundsTabRounds": "Runden",
+  "allRoundsTabChallenges": "Herausforderungen",
+  "challengesNone": "Noch keine Herausforderung zu zeigen.",
+  "challengesLoading": "Herausforderungen werden geladen…",
+  "challengesFailed": "Die Herausforderungen konnten nicht geladen werden: versuche es erneut.",
+  "challengesMore": "und {{ count }} weitere",
   "none": "Noch keine Bilder.",
   "playName": "{{ name }} anzeigen",
   "solvedByYou": "Das hast du gelöst",

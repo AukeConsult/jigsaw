@@ -22,7 +22,7 @@ A jigsaw is `everyone` (public), `owner` (private) or `hidden`. The server decid
 | **changed, its picture or pieces changed, deleted** | its owner or an admin | its owner or an admin | its owner or an admin |
 | **shared (Share, Challenge)** | anybody (Challenge: of their own round) | its owner (Share), a player of their own round (Challenge: the link opens the picture and the round) | **never, by nobody** |
 
-**An account without a name shares nothing** (`users-and-logon.md`, V15).
+**An account without a name shares nothing** (`users-and-logon.md`, V15); **its Share and Challenge buttons ask it to make an account** instead of being hidden, since nothing is hidden from somebody who could do it after logging on.
 
 **Nothing hidden is ever shared** (`JigsawVisibilities.noSharing`): a hidden picture or jigsaw, and **a picture of a hidden package**. The server says so in the answers a page offers sharing from (`noShare`, output only: one jigsaw, the rounds of a user, everybody's rounds), the pages then have no Challenge, and the page of an invitation shows nothing of it, to anybody. A hidden package has no Share either (packages have none).
 

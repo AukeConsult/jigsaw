@@ -1,7 +1,7 @@
 {
   "openAccount": "An account is open to anyone: anybody can pick it, see everything in it and delete it. It is private only after you verify it with a sign-in.",
   "nameAccount": {"title":"Make your account","button":"Make my account"},
-  "keep": {"notice":"These are kept for this browser only, and deleted after 30 days without use. Make an account to keep them.","logon":"Logging on to an account you already have does not move them there.","button":"Make an account"},
+  "keep": {"notice":"These are kept for this browser only, and deleted after 30 days without use. Make an account to keep them, and to be able to share.","logon":"Logging on to an account you already have does not move them there.","button":"Make an account"},
   "packagesHelp": {
     "lead": "A package is a collection of pictures that others can get for free or buy.",
     "how": "How to do it",
@@ -38,6 +38,12 @@
   "allRoundsNone": "No round to show yet.",
   "allRoundsLoading": "Reading rounds…",
   "allRoundsFailed": "Could not read the rounds: try again.",
+  "allRoundsTabRounds": "Rounds",
+  "allRoundsTabChallenges": "Challenges",
+  "challengesNone": "No challenge to show yet.",
+  "challengesLoading": "Reading challenges…",
+  "challengesFailed": "Could not read the challenges: try again.",
+  "challengesMore": "and {{ count }} more",
   "none": "No picture yet.",
   "playName": "Show {{ name }}",
   "solvedByYou": "You have solved this",

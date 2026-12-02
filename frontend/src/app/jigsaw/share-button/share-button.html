@@ -4,20 +4,27 @@
           [title]="words" [attr.aria-label]="iconOnly() ? words : null" aria-haspopup="menu" [attr.aria-expanded]="open()" (click)="press($event)"><i class="bi" [class]="icon()" aria-hidden="true"></i>@if (!iconOnly()) {<span [class.round-action-text]="asLink()">{{ words }}</span>}</button>
   @if (open()) {
     <ul #list popover="manual" class="dropdown-menu language-menu share-menu show" role="menu" [style.top.px]="listTop()" [style.bottom.px]="listBottom()" [attr.aria-label]="t('jigsawShell.share') || 'Share'">
-      <li role="none">
-        <button type="button" class="dropdown-item d-flex align-items-center gap-2" role="menuitem" (click)="copy()">
-          <i class="bi" [class.bi-link-45deg]="!copied()" [class.bi-check-lg]="copied()" aria-hidden="true"></i>{{ copied() ? (t('jigsawShell.copied') || 'Link copied') : (t('jigsawShell.copyLink') || 'Copy link') }}
-        </button>
-      </li>
-      @for (s of services; track s.key) {
-        <li role="none">
-          <a class="dropdown-item d-flex align-items-center gap-2" role="menuitem" [href]="s.href" target="_blank" rel="noopener noreferrer" (click)="s.copies && copy()"><i class="bi" [class]="s.icon" aria-hidden="true"></i>{{ s.key === 'email' ? (t('jigsawShell.shareEmail') || 'E-mail') : s.name }}</a>
+      @if (needsAccount()) {
+        <li role="none" class="px-3 py-2 share-account">
+          <p class="small mb-2">{{ t('jigsawShell.shareNeedsAccount') || 'Make an account to share. Then you can send links to pictures and challenges.' }}</p>
+          <play-name-account (done)="open.set(false)" />
         </li>
-      }
-      @if (more(); as data) {
+      } @else {
         <li role="none">
-          <button type="button" class="dropdown-item d-flex align-items-center gap-2" role="menuitem" (click)="pressMore(data)"><i class="bi bi-three-dots" aria-hidden="true"></i>{{ t('jigsawShell.shareMore') || 'More…' }}</button>
+          <button type="button" class="dropdown-item d-flex align-items-center gap-2" role="menuitem" (click)="copy()">
+            <i class="bi" [class.bi-link-45deg]="!copied()" [class.bi-check-lg]="copied()" aria-hidden="true"></i>{{ copied() ? (t('jigsawShell.copied') || 'Link copied') : (t('jigsawShell.copyLink') || 'Copy link') }}
+          </button>
         </li>
+        @for (s of services; track s.key) {
+          <li role="none">
+            <a class="dropdown-item d-flex align-items-center gap-2" role="menuitem" [href]="s.href" target="_blank" rel="noopener noreferrer" (click)="s.copies && copy()"><i class="bi" [class]="s.icon" aria-hidden="true"></i>{{ s.key === 'email' ? (t('jigsawShell.shareEmail') || 'E-mail') : s.name }}</a>
+          </li>
+        }
+        @if (more(); as data) {
+          <li role="none">
+            <button type="button" class="dropdown-item d-flex align-items-center gap-2" role="menuitem" (click)="pressMore(data)"><i class="bi bi-three-dots" aria-hidden="true"></i>{{ t('jigsawShell.shareMore') || 'More…' }}</button>
+          </li>
+        }
       }
     </ul>
   }

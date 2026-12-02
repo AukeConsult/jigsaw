@@ -1,19 +1,28 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { BackLink } from '../../../app/back-link/back-link';
+import { preferenceSignal } from '../../../app/core/preferences';
+import { ChallengeList } from '../../../app/jigsaw/challenge-list/challenge-list';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
-import { PlaysService, UserGame } from '../../../app/jigsaw/plays.service';
-import { LoadMore } from '../../../app/load-more/load-more';
+import { ChallengeCard, PlaysService, UserGame } from '../../../app/jigsaw/plays.service';
 import { RoundList } from '../../../app/jigsaw/round-list/round-list';
 import { cardInfoPreference, viewShapePreference } from '../../../app/jigsaw/view-switch/view-switch';
+import { Batches } from '../../../app/load-more/batches';
+import { LoadMore } from '../../../app/load-more/load-more';
+
+/** The two tabs of the page: the rounds themselves, and the challenges they are linked by. */
+const TABS = ['rounds', 'challenges'] as const;
+type Tab = (typeof TABS)[number];
 
 /**
- * The page of the route `/play/rounds`: **everybody's public rounds**, the last worked on first, as rows or cards (`app-round-list`, with who plays each). Another player's round is looked at; the user's own
- * is marked, gone on with, made public or private, or deleted, and is listed also when it is private. Which rounds are listed is the server's to say (`GET /jigsaw-rounds`); They are read a batch at a time, the older ones as the end of the list comes near (`app-load-more`, as on the home page).
+ * The page of the route `/play/rounds`: **everybody's public rounds**, with two tabs at the top. **Rounds** (the one chosen last is open): the rounds the last worked on first, as rows or cards (`app-round-list`, with who plays each); another
+ * player's round is looked at; the user's own is marked, gone on with, made public or private, or deleted, and is listed also when it is private. **Challenges**: one entry for each challenge, as rows or cards like the rounds (`app-challenge-list`: the picture, the number of pieces and the difficulty, and the people who played it, the shortest
+ * time first; a press leads to the challenge). Which rounds and challenges are listed is the server's to say (`GET /jigsaw-rounds`, `GET /jigsaw-challenges`); each tab is read a batch at a time, the older ones as the end of the list comes near
+ * (`app-load-more`, as on the home page), and a tab is not read before it is opened.
  */
 @Component({
   selector: 'play-rounds',
-  imports: [TranslocoDirective, BackLink, RoundList, LoadMore],
+  imports: [TranslocoDirective, BackLink, RoundList, ChallengeList, LoadMore],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './rounds.html',
@@ -22,33 +31,40 @@ export class PlayRounds implements OnInit {
   private readonly plays = inject(PlaysService);
   protected readonly users = inject(JigsawUserService);
 
+  /** the tab that is open (kept on the device) */
+  protected readonly tab = preferenceSignal<Tab>('jigsaw.allRoundsTab', 'rounds', (v): v is Tab => TABS.some((t) => t === v));
   /** rows or cards, and what a card shows (kept on the device) */
   protected readonly view = viewShapePreference('jigsaw.allRoundsView');
   protected readonly cardInfo = cardInfoPreference('jigsaw.allRoundsCardInfo');
+  /** the same two choices for the challenges (kept on the device) */
+  protected readonly challengeView = viewShapePreference('jigsaw.allChallengesView');
+  protected readonly challengeCardInfo = cardInfoPreference('jigsaw.allChallengesCardInfo');
 
-  /** the rounds read so far */
-  protected readonly games = signal<UserGame[]>([]);
-  /** what to ask for the rounds before them (nothing: there are no more) */
-  protected readonly next = signal<number | undefined>(undefined);
-  protected readonly reading = signal(true);
-  protected readonly failed = signal(false);
+  protected readonly rounds = new Batches<UserGame>(async (before) => {
+    const { games, next } = await this.plays.ofAll(before);
+    return { items: games, next };
+  });
+  protected readonly challenges = new Batches<ChallengeCard>(async (before) => {
+    const { challenges, next } = await this.plays.challengesOfAll(before);
+    return { items: challenges, next };
+  });
+
+  protected readonly tabs = TABS;
 
   async ngOnInit(): Promise<void> {
     await this.users.load(); // who asks is known first: the user's own rounds are marked
-    await this.read();
+    await this.open(this.tab());
   }
 
-  /** Reads the first batch of rounds, or the one before those that are shown. */
-  protected async read(): Promise<void> {
-    this.reading.set(true);
-    this.failed.set(false);
-    try {
-      const { games, next } = await this.plays.ofAll(this.next());
-      this.games.update((now) => [...now, ...games]);
-      this.next.set(next);
-    } catch {
-      this.failed.set(true);
-    }
-    this.reading.set(false);
+  /** Opens a tab, and reads its first batch the first time it is opened. */
+  protected async open(tab: Tab): Promise<void> {
+    this.tab.set(tab);
+    const list = tab === 'rounds' ? this.rounds : this.challenges;
+    if (!list.started()) await list.read();
+  }
+
+  /** the rounds read so far, as the list of rounds changes them (one is made private, or deleted) */
+  protected setGames(games: UserGame[]): void {
+    this.rounds.items.set(games);
   }
 }

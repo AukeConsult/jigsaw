@@ -724,7 +724,7 @@ play-main[data-tile-details='none'] .tile-picture {
   }
 }
 
-// the numbered tabs of a page (the two parts of a package): each is framed in the colour of the app, and the one that is not open has a solid ground, so it is seen as a button on any theme (the open one is filled)
+// the tabs of a page (the two parts of a package, numbered; the two lists of everybody's rounds): each is framed in the colour of the app, and the one that is not open has a solid ground, so it is seen as a button on any theme (the open one is filled)
 .step-tabs .nav-link {
   border: 2px solid var(--app-primary);
 

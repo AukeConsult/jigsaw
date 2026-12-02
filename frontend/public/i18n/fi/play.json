@@ -1,7 +1,7 @@
 {
   "openAccount": "Tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Se on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.",
   "nameAccount": {"title":"Tee tilisi","button":"Tee tilini"},
-  "keep": {"notice":"Nämä säilytetään vain tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Tee tili säilyttääksesi ne.","logon":"Jos kirjaudut jo olemassa olevalle tilille, niitä ei siirretä sinne.","button":"Tee tili"},
+  "keep": {"notice":"Nämä säilytetään vain tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Tee tili säilyttääksesi ne ja voidaksesi jakaa.","logon":"Jos kirjaudut jo olemassa olevalle tilille, niitä ei siirretä sinne.","button":"Tee tili"},
   "packagesHelp": {
     "lead": "Paketti on kokoelma kuvia, jonka muut voivat saada ilmaiseksi tai ostaa.",
     "how": "Näin teet sen",
@@ -38,6 +38,12 @@
   "allRoundsNone": "Ei vielä näytettäviä kierroksia.",
   "allRoundsLoading": "Luetaan kierroksia…",
   "allRoundsFailed": "Kierroksia ei voitu lukea: yritä uudelleen.",
+  "allRoundsTabRounds": "Kierrokset",
+  "allRoundsTabChallenges": "Haasteet",
+  "challengesNone": "Ei vielä näytettäviä haasteita.",
+  "challengesLoading": "Luetaan haasteita…",
+  "challengesFailed": "Haasteita ei voitu lukea: yritä uudelleen.",
+  "challengesMore": "ja {{ count }} muuta",
   "none": "Ei vielä kuvia.",
   "playName": "Näytä {{ name }}",
   "solvedByYou": "Olet ratkaissut tämän",

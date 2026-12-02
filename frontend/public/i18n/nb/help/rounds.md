@@ -2,6 +2,8 @@
 
 Puslespillene andre holder på med og har løst, den sist brukte først.
 
+- Siden har to faner øverst, **Runder** og **Utfordringer**: den du brukte sist, er åpen.
+- **Utfordringer** viser ett kort for hver utfordring: bildet og de som har tatt den, hver med sin tid, den korteste først. Trykk på et kort for å åpne utfordringen og ta den. Runder av samme bilde med like mange brikker og samme vanskelighetsgrad er én utfordring, fra to runder og oppover, og du ser de samme rundene som under **Runder**. Hver sier hvor mange brikker og hvilken vanskelighetsgrad. Bare ferdige runder teller.
 - Trykk på en runde for å se bildet og rundene av det. **Se** åpner puslespillet i en annens runde: du kan ikke flytte brikkene.
 - En runde merket **Din** er din egen: **Fortsett** den, eller **Slett** den.
 - Rull nedover for eldre runder.

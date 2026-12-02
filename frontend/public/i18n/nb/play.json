@@ -1,7 +1,7 @@
 {
   "openAccount": "En konto er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Den er privat først når du har bekreftet den med en innlogging.",
   "nameAccount": {"title":"Lag kontoen din","button":"Lag kontoen min"},
-  "keep": {"notice":"Disse lagres bare for denne nettleseren, og slettes etter 30 dager uten bruk. Lag en konto for å beholde dem.","logon":"Logger du inn på en konto du har fra før, flyttes de ikke dit.","button":"Lag konto"},
+  "keep": {"notice":"Disse lagres bare for denne nettleseren, og slettes etter 30 dager uten bruk. Lag en konto for å beholde dem og for å kunne dele.","logon":"Logger du inn på en konto du har fra før, flyttes de ikke dit.","button":"Lag konto"},
   "packagesHelp": {
     "lead": "En pakke er en samling bilder som andre kan få gratis eller kjøpe.",
     "how": "Slik gjør du det",
@@ -38,6 +38,12 @@
   "allRoundsNone": "Ingen runde å vise ennå.",
   "allRoundsLoading": "Leser runder…",
   "allRoundsFailed": "Kunne ikke lese rundene: prøv igjen.",
+  "allRoundsTabRounds": "Runder",
+  "allRoundsTabChallenges": "Utfordringer",
+  "challengesNone": "Ingen utfordring å vise ennå.",
+  "challengesLoading": "Leser utfordringer…",
+  "challengesFailed": "Kunne ikke lese utfordringene: prøv igjen.",
+  "challengesMore": "og {{ count }} til",
   "none": "Ingen bilder ennå.",
   "playName": "Vis {{ name }}",
   "solvedByYou": "Du har løst dette",

@@ -9,7 +9,7 @@ import { firestorePieceStore } from "../src/jigsaw/jigsaw-pieces";
 import { firestorePlayStore } from "../src/jigsaw/plays";
 import { firestoreUserStore } from "../src/jigsaw/jigsaw-users";
 import { firestoreJigsawSearch } from "../src/jigsaw/jigsaw-search";
-import { DEFAULT_OBJECT, JIGSAW, JIGSAW_PIECES, JigsawCut, JigsawPieces, JigsawFilters, DEFAULT_PREFERENCES } from "../src/models";
+import { Challenges, DEFAULT_OBJECT, JIGSAW, JIGSAW_PIECES, JigsawCut, JigsawPieces, JigsawFilters, DEFAULT_PREFERENCES } from "../src/models";
 
 // The real stores on the real Firestore emulator (npm run test:emulator, which starts it). The other tests use a small fake collection.
 describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firestore emulator", () => {
@@ -137,6 +137,30 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const rest = await plays.latest(2, part.next);
     expect(rest.rounds.map((r) => r.play.userId)).toEqual(["first"]);
     expect(rest.next).toBeUndefined();
+    await plays.removeAll(one.id);
+    await store.remove(one.id);
+  });
+
+  it("reads the rounds of a challenge with only the fields the list uses (`select`), and the latest rounds the same way, and they still make a challenge", async () => {
+    const store = firestoreJigsawStore(JIGSAW);
+    const plays = firestorePlayStore();
+    const one = await store.add(jigsaw);
+    const round = (userId: string, total: number, updatedAt: number, elapsedMs: number) => ({
+      jigsawId: "-", userId, userName: userId, status: "solved" as const, startedAt: 1, solvedAt: updatedAt, updatedAt, elapsedMs, matched: total, total, storeWidth: 777, overrides: {}, cut: { columns: 2, rows: 2, grid: 50 }, snapPercent: 25,
+    });
+    await plays.create(one.id, round("slow", 4, 20, 90_000), {});
+    await plays.create(one.id, round("fast", 4, 30, 60_000), {});
+    await plays.create(one.id, round("other", 9, 40, 10_000), {});
+    const same = await plays.ofSize(one.id, 4);
+    expect(same.map((p) => p.userId).sort()).toEqual(["fast", "slow"]); // only this number of pieces
+    expect(same.every((p) => p.storeWidth === undefined && p.cut === undefined)).toBe(true); // what the list does not use is not read
+    const [fast] = Challenges.ranked(same);
+    expect(fast).toMatchObject({ userId: "fast", elapsedMs: 60_000, total: 4, snapPercent: 25 });
+    expect(Challenges.listing({ id: one.id, snapPercent: 25 }, same)?.rounds.map((p) => p.userId)).toEqual(["fast", "slow"]);
+    const part = await plays.latest(2, undefined, Challenges.FIELDS);
+    expect(part.rounds.map((r) => r.play.userId)).toEqual(["other", "fast"]);
+    expect(part.rounds.every((r) => r.play.storeWidth === undefined)).toBe(true);
+    expect(part.next).toBe(30); // `updatedAt` is read too: it is what the next part is asked from
     await plays.removeAll(one.id);
     await store.remove(one.id);
   });

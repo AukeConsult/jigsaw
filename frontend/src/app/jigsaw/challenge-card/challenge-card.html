@@ -1,0 +1,72 @@
+<ng-container *transloco="let t">
+  @let c = challenge();
+  @if (shape() === 'list') {
+    <div class="round-body">
+      <div class="ratio ratio-4x3 bg-body-secondary rounded overflow-hidden round-thumb">
+        <ng-container *ngTemplateOutlet="thumb" />
+      </div>
+      <div class="round-info">
+        <!-- pressing anywhere on the row leads to the challenge: the link covers the row -->
+        <a class="text-name text-decoration-none stretched-link" [routerLink]="link()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ texts.of(c.jigsaw).name }}</a>
+        <ng-container *ngTemplateOutlet="facts" />
+        <ng-container *ngTemplateOutlet="players" />
+      </div>
+    </div>
+  } @else {
+    <div class="card own-card h-100">
+      <div class="ratio ratio-4x3 bg-body-secondary overflow-hidden" [class.card-img-top]="cardInfo() === 'info'" [class.rounded]="cardInfo() === 'picture'">
+        <ng-container *ngTemplateOutlet="thumb" />
+      </div>
+      @if (cardInfo() === 'info') {
+        <div class="p-2 text-break">
+          <a class="d-block card-name text-name text-decoration-none stretched-link" [routerLink]="link()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ texts.of(c.jigsaw).name }}</a>
+          <ng-container *ngTemplateOutlet="facts" />
+          <ng-container *ngTemplateOutlet="players" />
+        </div>
+      } @else {
+        <a class="stretched-link" [routerLink]="link()" [title]="texts.of(c.jigsaw).name" [attr.aria-label]="texts.of(c.jigsaw).name"></a>
+        <!-- only the picture: the number of pieces is said on it -->
+        <div class="position-absolute bottom-0 start-0 m-1 pe-none">
+          <span class="badge text-bg-primary"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: c.pieces }) || c.pieces + ' pieces' }}</span>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- what a row and a card have in common -->
+  <ng-template #thumb>
+    @if (!noPicture()) {
+      <img appArriving class="object-fit-cover" [src]="pictureUrl()" loading="lazy" decoding="async" alt="" (error)="noPicture.set(true)">
+    }
+  </ng-template>
+  <!-- what makes the rounds one challenge: the number of pieces and the difficulty -->
+  <ng-template #facts>
+    <div class="tiny text-body-secondary d-flex flex-wrap column-gap-2 mt-1">
+      <span class="text-nowrap"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: c.pieces }) || c.pieces + ' pieces' }}</span>
+      <span class="text-nowrap" [title]="t('play.difficulty') || 'Difficulty'"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>{{ t('play.snap.' + level()) || level() }}</span>
+    </div>
+  </ng-template>
+  <!-- the people who played it, the shortest time first: all in the tiny size -->
+  <ng-template #players>
+    <ol class="tiny list-unstyled mb-0 mt-1">
+      @for (r of c.rounds; track r.id; let i = $index) {
+        <li class="d-flex flex-wrap align-items-baseline column-gap-2">
+          <span class="text-body-secondary">{{ i + 1 }}.</span>
+          @if (r.userId === me()) {
+            <span class="badge text-bg-dark"><i class="bi bi-person-fill me-1" aria-hidden="true"></i>{{ t('jigsawPage.yours') || 'Yours' }}</span>
+          } @else {
+            <span class="text-author">{{ r.userName || t('jigsawPage.someone') || 'Someone' }}</span>
+          }
+          @if (r.elapsedMs && r.timed !== false) {
+            <span class="ms-auto text-nowrap" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(r.elapsedMs) }}</span>
+          } @else {
+            <span class="ms-auto badge text-bg-success"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawPage.solved') || 'Solved' }}</span>
+          }
+        </li>
+      }
+    </ol>
+    @if (c.more) {
+      <div class="tiny text-body-secondary mt-1">{{ t('play.challengesMore', { count: c.more }) || 'and ' + c.more + ' more' }}</div>
+    }
+  </ng-template>
+</ng-container>

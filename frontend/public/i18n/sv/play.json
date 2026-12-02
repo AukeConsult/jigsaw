@@ -1,7 +1,7 @@
 {
   "openAccount": "Ett konto är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Det är privat först när du har verifierat det med en inloggning.",
   "nameAccount": {"title":"Skapa ditt konto","button":"Skapa mitt konto"},
-  "keep": {"notice":"Dessa sparas bara för den här webbläsaren och raderas efter 30 dagar utan användning. Skapa ett konto för att behålla dem.","logon":"Loggar du in på ett konto du redan har flyttas de inte dit.","button":"Skapa konto"},
+  "keep": {"notice":"Dessa sparas bara för den här webbläsaren och raderas efter 30 dagar utan användning. Skapa ett konto för att behålla dem och för att kunna dela.","logon":"Loggar du in på ett konto du redan har flyttas de inte dit.","button":"Skapa konto"},
   "packagesHelp": {
     "lead": "Ett paket är en samling bilder som andra kan få gratis eller köpa.",
     "how": "Så här gör du",
@@ -38,6 +38,12 @@
   "allRoundsNone": "Ingen omgång att visa ännu.",
   "allRoundsLoading": "Läser omgångar…",
   "allRoundsFailed": "Det gick inte att läsa omgångarna: försök igen.",
+  "allRoundsTabRounds": "Omgångar",
+  "allRoundsTabChallenges": "Utmaningar",
+  "challengesNone": "Ingen utmaning att visa ännu.",
+  "challengesLoading": "Läser utmaningar…",
+  "challengesFailed": "Det gick inte att läsa utmaningarna: försök igen.",
+  "challengesMore": "och {{ count }} till",
   "none": "Inga bilder ännu.",
   "playName": "Visa {{ name }}",
   "solvedByYou": "Du har löst den här",

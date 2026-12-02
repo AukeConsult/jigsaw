@@ -1,0 +1,9 @@
+<!-- rows or cards, and for cards only the picture or also what is told about the challenge (both kept on the device) -->
+<div class="d-flex justify-content-end mb-2">
+  <app-view-switch [(view)]="view" [(cardInfo)]="cardInfo" />
+</div>
+<div [class]="view() === 'list' ? 'list-group' : 'row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3'" [attr.role]="view() === 'list' ? 'list' : null">
+  @for (challenge of challenges(); track challenge.leadId) {
+    <app-challenge-card [challenge]="challenge" [me]="me()" [shape]="view()" [cardInfo]="cardInfo()" />
+  }
+</div>

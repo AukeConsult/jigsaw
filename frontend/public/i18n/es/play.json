@@ -1,7 +1,7 @@
 {
   "openAccount": "Una cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Solo es privada cuando la verificas con un inicio de sesión.",
   "nameAccount": {"title":"Crea tu cuenta","button":"Crear mi cuenta"},
-  "keep": {"notice":"Se guardan solo para este navegador y se borran tras 30 días sin uso. Crea una cuenta para conservarlas.","logon":"Iniciar sesión en una cuenta que ya tienes no las traslada allí.","button":"Crear cuenta"},
+  "keep": {"notice":"Se guardan solo para este navegador y se borran tras 30 días sin uso. Crea una cuenta para conservarlas y poder compartir.","logon":"Iniciar sesión en una cuenta que ya tienes no las traslada allí.","button":"Crear cuenta"},
   "packagesHelp": {
     "lead": "Un paquete es una colección de imágenes que otros pueden obtener gratis o comprar.",
     "how": "Cómo se hace",
@@ -38,6 +38,12 @@
   "allRoundsNone": "Todavía no hay ninguna partida que mostrar.",
   "allRoundsLoading": "Leyendo partidas…",
   "allRoundsFailed": "No se pudieron leer las partidas: inténtalo de nuevo.",
+  "allRoundsTabRounds": "Partidas",
+  "allRoundsTabChallenges": "Retos",
+  "challengesNone": "Aún no hay ningún reto que mostrar.",
+  "challengesLoading": "Leyendo los retos…",
+  "challengesFailed": "No se pudieron leer los retos: inténtalo de nuevo.",
+  "challengesMore": "y {{ count }} más",
   "none": "Aún no hay imágenes.",
   "playName": "Mostrar {{ name }}",
   "solvedByYou": "Has resuelto esta",

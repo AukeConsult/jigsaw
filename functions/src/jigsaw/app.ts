@@ -20,7 +20,8 @@ import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pi
 import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions } from "../models";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
-import { PlayStore, allRoundsRouter, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
+import { allRoundsRouter, challengesRouter } from "./all-rounds";
+import { PlayStore, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
 import { answerFailure, apiRouter, askerOf, bad, ROUND_HEADER } from "../common/http";
 import { findById, patchById } from "../common/document-store";
@@ -156,7 +157,10 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById, async (c, me) => c.ownerUid === me || (!!c.packageId && (await ownsOrHas(c, me))), (c) => noShare(c)));
   router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: async (c, userId, req) => (await ownsOrHas(c, userId)) || (await byLink(c, req)), random: stores.random }));
   // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
-  router.use("/jigsaw-rounds", allRoundsRouter(plays, { jigsaws: jigsawsByIds, listed: async (c, me) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), noShare: (c) => noShare(c) }));
+  const roundLists = { jigsaws: jigsawsByIds, listed: async (c: JigsawSpec, me: string | undefined) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), noShare: (c: JigsawSpec) => noShare(c) };
+  router.use("/jigsaw-rounds", allRoundsRouter(plays, roundLists));
+  // everybody's challenges (the second tab of `/play/rounds`): one entry for each challenge, with the rounds of it the asker may see by the same rule
+  router.use("/jigsaw-challenges", challengesRouter(plays, roundLists));
   // the owner of a jigsaw is a user that exists (chosen from the users); the author of the jigsaw is then that user's name, put there here, not taken from the request
   const stampOwner: express.RequestHandler = async (req, res, next) => {
     const body = (req.body ?? {}) as { ownerUid?: unknown; author?: unknown };

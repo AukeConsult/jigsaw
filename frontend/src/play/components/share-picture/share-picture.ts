@@ -9,7 +9,7 @@ import { SharePage } from '../../../app/models/shared/share-page';
 
 /**
  * **Sending a picture to somebody** (`app-share-button` with the address of the picture): anybody sends a public one, as it is. A private one is sent by its owner only, with the key in the link: whoever gets it can see
- * and play it (a link cannot be stopped: the picture is made hidden or deleted). A hidden picture and a picture of a hidden package are not sent (nothing is shown), and **an account without a name shares nothing**. A picture of a package is sent by whoever has the package (buying it gives the right), with its key like a private one: the link shows it to anybody, and whoever holds the key plays it without the package.
+ * and play it (a link cannot be stopped: the picture is made hidden or deleted). A hidden picture and a picture of a hidden package are not sent (nothing is shown), and **an account without a name shares nothing: its Share asks it to make an account first**. A picture of a package is sent by whoever has the package (buying it gives the right), with its key like a private one: the link shows it to anybody, and whoever holds the key plays it without the package.
  * **What is sent is the link of the preview** (`/s/<picture>`, `SharePage`): where it is posted, the picture, its name and a few words are shown, in the sender's language, and a press leads to the welcome page of the picture (`/play/pictureview/<picture>`).
  */
 @Component({
@@ -19,10 +19,10 @@ import { SharePage } from '../../../app/models/shared/share-page';
   host: { class: 'd-block text-center' },
   template: `
     <ng-container *transloco="let t">
-      @if (link(); as url) {
+      @if (asks() || link()) {
         <!-- on a picture: in its upper right corner (of the frame round it, which the page positions) -->
         <div [class]="onPicture() ? 'position-absolute top-0 end-0 m-2' : ''">
-          <app-share-button [url]="url" [name]="sent().title" [words]="sent().text" [onPicture]="onPicture()" />
+          <app-share-button [url]="link() ?? ''" [name]="sent().title" [words]="sent().text" [onPicture]="onPicture()" [needsAccount]="asks()" />
         </div>
       }
     </ng-container>
@@ -46,10 +46,13 @@ export class SharePicture {
   /** the name and the invitation that go with the link, in the sender's language */
   protected readonly sent = computed(() => SharePage.of(this.jigsaw(), this.language()));
 
+  /** an account without a name is shown Share all the same: it asks to make an account (what may be shared is not hidden from somebody who could share it after that) */
+  protected readonly asks = computed(() => !this.jigsaw().noShare && this.users.anonymous());
+
   /** what is sent (null: this person has nothing to send of this picture) */
   protected readonly link = computed(() => {
     const jigsaw = this.jigsaw();
-    if (jigsaw.noShare || this.users.anonymous()) return null; // (the server says it: a hidden picture, or one of a hidden package)
+    if (jigsaw.noShare || this.users.anonymous()) return null; // (the server says it: a hidden picture, or one of a hidden package; an account without a name shares nothing, `asks`)
     const to = (key?: string) => SharePage.link(window.location.origin, jigsaw.id, key);
     if (!this.keyed()) return to();
     const key = this.key();

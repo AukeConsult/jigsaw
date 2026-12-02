@@ -32,11 +32,15 @@ export function isInWrapper(win: Window = window): boolean {
   return !!host.Capacitor?.isNativePlatform?.() || !!host.chrome?.webview || /; wv\)/.test(win.navigator.userAgent);
 }
 
+/** The page runs as an installed app (put on the home screen, or installed from the browser), not in a browser tab. */
+export function isInstalled(win: Window = window): boolean {
+  return (win.navigator as Navigator & { standalone?: boolean }).standalone === true || !!win.matchMedia?.('(display-mode: standalone)').matches;
+}
+
 /**
  * The web app is already running as an app: the Android app (Capacitor, or any Android web view), the Windows app (WebView2), or a web app put on the home screen or
  * installed from the browser (standalone). Then there is nothing to install, so the install page and its hint have nothing to offer.
  */
 export function isInApp(win: Window = window): boolean {
-  const standalone = (win.navigator as Navigator & { standalone?: boolean }).standalone === true || !!win.matchMedia?.('(display-mode: standalone)').matches;
-  return isInWrapper(win) || standalone;
+  return isInWrapper(win) || isInstalled(win);
 }
