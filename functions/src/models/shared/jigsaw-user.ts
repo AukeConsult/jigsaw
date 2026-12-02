@@ -233,7 +233,7 @@ export class JigsawUsers {
       change.tileSize = body.tileSize;
     }
     if (body.tileDetails !== undefined) {
-      if (!TileDetailLevels.is(body.tileDetails)) return { error: 'Choose how much the tiles show: none, short, details or full.' };
+      if (!TileDetailLevels.is(body.tileDetails)) return { error: 'Choose how much the tiles show: none, short or details.' };
       change.tileDetails = body.tileDetails;
     }
     if (body.menuPlace !== undefined) {

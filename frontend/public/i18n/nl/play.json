@@ -286,8 +286,7 @@
   "detailLevels": {
     "none": "Geen",
     "short": "Kort",
-    "details": "Details",
-    "full": "Volledig"
+    "details": "Details"
   },
   "publish": "Publiceren",
   "puzzelTable": "Uiterlijk",

@@ -286,8 +286,7 @@
   "detailLevels": {
     "none": "Ei mitään",
     "short": "Lyhyt",
-    "details": "Tiedot",
-    "full": "Täydet"
+    "details": "Tiedot"
   },
   "publish": "Julkaise",
   "puzzelTable": "Ulkoasu",

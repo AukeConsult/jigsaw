@@ -286,8 +286,7 @@
   "detailLevels": {
     "none": "Aucun",
     "short": "Court",
-    "details": "Détails",
-    "full": "Complet"
+    "details": "Détails"
   },
   "publish": "Publier",
   "puzzelTable": "Apparence",

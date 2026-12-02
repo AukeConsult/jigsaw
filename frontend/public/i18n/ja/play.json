@@ -286,8 +286,7 @@
   "detailLevels": {
     "none": "なし",
     "short": "簡易",
-    "details": "詳細",
-    "full": "すべて"
+    "details": "詳細"
   },
   "publish": "パブリッシュ",
   "puzzelTable": "見た目",

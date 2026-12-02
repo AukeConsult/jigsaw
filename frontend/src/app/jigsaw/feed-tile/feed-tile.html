@@ -12,15 +12,21 @@
       }
     } @else if (pack(); as k) {
       <!-- a package: a picture of its collection (another each time), the title, the words, whether it is free or its price, and how many pictures it holds -->
-      @if (cover(); as src) {
-        @if (!noCover()) {
-          <div class="feed-cover ratio ratio-4x3 bg-body-secondary rounded-2 overflow-hidden">
-            <img appArriving class="object-fit-cover" [src]="src" loading="lazy" decoding="async" alt="" (error)="noCover.set(true)">
-          </div>
+      <div class="position-relative tile-marks">
+        @if (cover(); as src) {
+          @if (!noCover()) {
+            <div class="feed-cover ratio ratio-4x3 bg-body-secondary rounded-2 overflow-hidden">
+              <img appArriving class="object-fit-cover" [src]="src" loading="lazy" decoding="async" alt="" (error)="noCover.set(true)">
+            </div>
+          }
+        } @else {
+          <i class="bi bi-box-seam icon-xl text-primary" aria-hidden="true"></i>
         }
-      } @else {
-        <i class="bi bi-box-seam icon-xl text-primary" aria-hidden="true"></i>
-      }
+        @if (had()) {
+          <!-- the account has this package: a blue ring with a check on the picture, in the corner (the words are its tooltip and what a screen reader says) -->
+          <span class="have-mark position-absolute top-0 end-0 m-1" role="img" [title]="t('play.feed.yours') || 'In my pictures'" [attr.aria-label]="t('play.feed.yours') || 'In my pictures'"><i class="bi bi-check-lg" aria-hidden="true"></i></span>
+        }
+      </div>
       <div class="card-name text-name text-break align-self-start"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ k.titleFor(language()) }}</div>
       @if (k.textFor(language())) {
         <div class="tiny text-body-secondary">{{ k.textFor(language()) }}</div>
@@ -28,11 +34,8 @@
       <div class="d-flex flex-wrap align-items-center gap-2">
         <span class="badge" [class.text-bg-success]="k.isFree" [class.text-bg-warning]="!k.isFree">{{ k.isFree ? (t('play.feed.free') || 'Free') : price() }}</span>
         <span class="tiny text-body-secondary"><i class="bi bi-images" aria-hidden="true"></i> {{ k.data.pictureCount ?? 0 }}</span>
-        <!-- to the right: that the account has it, and the alias of the account it is from, stamped as on a picture -->
+        <!-- to the right: the alias of the account it is from, stamped as on a picture -->
         <span class="d-flex align-items-center gap-2 ms-auto min-w-0">
-          @if (had()) {
-            <span class="badge text-bg-primary text-wrap"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('play.feed.yours') || 'In my pictures' }}</span>
-          }
           @if (alias(); as from) {
             <span class="stamp badge picture-mark text-truncate"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ from }}</span>
           }

@@ -7,7 +7,7 @@ import { TILE_DETAILS } from '../../../app/models/shared/tile-details';
 import { ListView } from '../../list-view';
 
 /**
- * The choices that are only about the home page: how big the picture tiles are (`PartSizeChoice`), how much they tell (`TileDetails`: none, short, details or full) and whether the rounds that are going are on its top
+ * The choices that are only about the home page: how big the picture tiles are (`PartSizeChoice`), how much they tell (`TileDetails`: none, short or details) and whether the rounds that are going are on its top
  * (`ListView`). The preferences have them under Home page, and the panel of the home page (`play-home-panel`) too.
  */
 @Component({

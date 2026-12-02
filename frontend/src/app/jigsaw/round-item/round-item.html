@@ -70,7 +70,7 @@
           <ng-container *ngTemplateOutlet="confirm" />
         </div>
       } @else if (cardInfo() === 'info') {
-        <div class="d-flex flex-wrap column-gap-3 px-2 pb-1 position-relative z-2">
+        <div class="round-card-actions d-flex flex-wrap column-gap-3 px-2 pb-1 position-relative z-2">
           <ng-container *ngTemplateOutlet="actions" />
         </div>
       }
@@ -114,8 +114,8 @@
       @if (g.elapsedMs && timed()) {
         <span class="text-nowrap" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(g.elapsedMs) }}</span>
       }
-      <!-- in a narrow card the line breaks between the date and the time of day, so neither sticks out -->
-      <span><i class="bi bi-calendar3 me-1" aria-hidden="true"></i><span class="text-nowrap">{{ g.startedAt | date: 'MMM d, y,' }}</span> <span class="text-nowrap">{{ g.startedAt | date: 'HH:mm' }}</span></span>
+      <!-- in a narrow card the line breaks between the date and the time of day, so neither sticks out (the little calendar stays with the date) -->
+      <span><span class="text-nowrap"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ g.startedAt | date: 'MMM d, y,' }}</span> <span class="text-nowrap">{{ g.startedAt | date: 'HH:mm' }}</span></span>
     </div>
   </ng-template>
   <!-- go on with a round of the user's own and delete it; another's round, and a solved one, is looked at -->
@@ -140,11 +140,11 @@
     @if (!nameless() && !onlyPrivate()) {
       <div class="form-check mb-0 position-relative z-2">
         <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-public'" [name]="'who-' + g.id" [checked]="!g.private" [disabled]="saving()" (change)="setPrivate(false)">
-        <label class="form-check-label" [for]="'who-' + g.id + '-public'"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'View public' }}</label>
+        <label class="form-check-label" [for]="'who-' + g.id + '-public'" [title]="t('jigsawUser.visibilityEveryone') || 'View public'"><i class="bi bi-globe2 me-1" aria-hidden="true"></i><span class="round-who-text">{{ t('jigsawUser.visibilityEveryone') || 'View public' }}</span></label>
       </div>
       <div class="form-check mb-0 position-relative z-2">
         <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-private'" [name]="'who-' + g.id" [checked]="!!g.private" [disabled]="saving()" (change)="setPrivate(true)">
-        <label class="form-check-label" [for]="'who-' + g.id + '-private'"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'View private' }}</label>
+        <label class="form-check-label" [for]="'who-' + g.id + '-private'" [title]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock me-1" aria-hidden="true"></i><span class="round-who-text">{{ t('jigsawUser.visibilityOwner') || 'View private' }}</span></label>
       </div>
     }
   </ng-template>

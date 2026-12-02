@@ -286,8 +286,7 @@
   "detailLevels": {
     "none": "Nessuno",
     "short": "Breve",
-    "details": "Dettagli",
-    "full": "Completo"
+    "details": "Dettagli"
   },
   "publish": "Pubblica",
   "puzzelTable": "Aspetto",

@@ -4,7 +4,7 @@ import { TileDetails } from '../tile-details';
 import { TILE_DETAILS, TileDetail } from '../../models/shared/tile-details';
 
 /** the icon of each level: the more it tells, the more text */
-const ICONS: Record<TileDetail, string> = { none: 'bi-image', short: 'bi-card-heading', details: 'bi-card-text', full: 'bi-text-paragraph' };
+const ICONS: Record<TileDetail, string> = { none: 'bi-image', short: 'bi-card-heading', details: 'bi-card-text' };
 
 /**
  * **A quick choice of how much the picture tiles tell, only icons** (on the top of the home page, beside the tile size): the same choice as Details on the picture tiles in the preferences (`TileDetails`: on the device and with the account),

@@ -42,8 +42,8 @@
   <!-- what makes the rounds one challenge: the number of pieces and the difficulty -->
   <ng-template #facts>
     <div class="tiny text-body-secondary d-flex flex-wrap column-gap-2 mt-1">
-      <span class="text-nowrap"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: c.pieces }) || c.pieces + ' pieces' }}</span>
-      <span class="text-nowrap" [title]="t('play.difficulty') || 'Difficulty'"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>{{ t('play.snap.' + level()) || level() }}</span>
+      <span><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: c.pieces }) || c.pieces + ' pieces' }}</span>
+      <span [title]="t('play.difficulty') || 'Difficulty'"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>{{ t('play.snap.' + level()) || level() }}</span>
     </div>
   </ng-template>
   <!-- the people who played it, the shortest time first: all in the tiny size -->

@@ -410,7 +410,6 @@ textarea { // (a button and a field do not take the spacing of the page by thems
 
   @container (max-width: 7em) {
     play-card .tile-text > .tiny,
-    play-card .tile-description,
     play-card .tile-details {
       display: none !important;
     }
@@ -615,9 +614,8 @@ $tiles-pressed: '.tile-grid play-card > .card', '.tile-grid .feed-pressable', '.
   width: min(100%, var(--app-picture-width), 65vh * var(--app-picture-shape));
 }
 
-// how much a picture tile tells besides the picture, as the person of the app has chosen (`TileDetails`): `details` leaves out the description, `short` also the details under the name and the marks after it, `none` everything but the picture
+// how much a picture tile tells besides the picture, as the person of the app has chosen (`TileDetails`): `details` shows the details under the name and the marks after it, `short` leaves them out, `none` everything but the picture
 play-main[data-tile-details='short'] .tile-details,
-play-main:is([data-tile-details='short'], [data-tile-details='details']) play-card .tile-description,
 play-main[data-tile-details='none'] .tile-text {
   display: none;
 }
@@ -856,6 +854,18 @@ small,
   margin-inline: auto;
 }
 
+.have-mark {
+  // a small blue ring with a check, in the top right corner of a package's picture: the account has the package (the box is the size of the other marks, `.tile-marks`)
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--bs-primary);
+  background: color-mix(in srgb, var(--bs-body-bg) 85%, transparent);
+  color: var(--bs-primary);
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
 .solved-mark {
   // a small green round mark with a check, in the top right corner of a card's picture (right: 0.25rem from the edge, or left of the heart: its size and place are set with the other marks, `.tile-marks`)
   right: 0;
@@ -876,7 +886,8 @@ small,
 
   // every mark is the same box, whatever is in it (a square button, or the round check)
   .btn-overlay,
-  .solved-mark {
+  .solved-mark,
+  .have-mark {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2342,6 +2353,12 @@ play-main .list-group {
   min-width: 0;
 }
 
+// a box for words to look for: it takes what is left of its line, but never less than 10rem (then the order goes under it, not on top of what is typed)
+.search-grow {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
 .min-w-0 {
   min-width: 0; // a part of a row that may shrink (and wrap its text) instead of pushing the buttons out
 }
@@ -2490,40 +2507,98 @@ play-main .list-group {
   }
 }
 
-// a narrow row: the actions are only icons, in the upper right corner of the row (the words are the tooltips); what asks "are you sure" keeps its words and its own line
+// a row of a round that is narrower than 36rem: the row is a small grid: the picture and the name on the top, what is told under them over the whole width (not in a narrow column beside the picture, with the actions squeezing it), then the choice of who
+// sees the round with the actions at its right, only icons (the words are the tooltips). What asks "are you sure" keeps its words and its own line.
+@container (max-width: 35.99rem) {
+  .round-row:not(.admin-row) {
+    .round-body {
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr) auto;
+      align-items: center;
+    }
+
+    .round-info {
+      display: contents; // its parts (the name, the lines of what is told) are the cells
+      overflow-wrap: anywhere;
+
+      > a {
+        grid-column: 2 / -1;
+      }
+
+      > :not(a) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .round-thumb {
+      grid-column: 1;
+      width: auto;
+    }
+
+    // a row with no choice of who sees it (another player's round): the actions stand at the right end of the last line of what is told, not on a line of their own
+    .round-body:not(:has(.round-visibility)) .round-info > :last-child {
+      grid-column: 1 / span 2;
+    }
+
+    .round-visibility {
+      grid-column: 1 / span 2;
+    }
+
+    .round-actions {
+      grid-column: 3;
+      justify-self: end;
+    }
+
+    .round-actions:not(.confirming) {
+      flex: 0 0 auto;
+
+      .round-action-text {
+        display: none;
+      }
+    }
+
+    .round-actions.confirming {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+}
+
+// a narrow row of the user's own jigsaws: the actions are only icons, at the right end of the line of the radio buttons, or under it
 @container (max-width: 21.99rem) {
-  .round-actions:not(.confirming) {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.75rem;
+  .admin-row .round-actions:not(.confirming) {
+    position: relative;
+    order: 6;
+    margin-left: auto;
     flex: 0 0 auto;
 
     .round-action-text {
       display: none;
     }
   }
+}
 
-  .round-body:has(.round-actions:not(.confirming)) .round-info {
-    padding-right: 3.5rem; // room for the icons
+// the actions of a card of a round: on a narrow card (two in a line on a phone) they are only icons, the words are the tooltips, so they stay on one line
+.round-card-actions {
+  container-type: inline-size;
+}
+
+@container (max-width: 17.5rem) {
+  .round-card-actions .round-action-text {
+    display: none;
   }
+}
 
-  .round-body:has(.round-actions:not(.confirming) app-challenge-button) .round-info {
-    padding-right: 5.5rem; // one icon more, on a round of one's own
+// a very narrow row: the choice of who sees the round is only its two icons (the words are the tooltips and what a screen reader says), so the icons of the actions fit on the same line
+@container (max-width: 19.99rem) {
+  .round-row:not(.admin-row) .round-who-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-
-  // a row of the user's own jigsaws has three icons and the choice of who sees it: the icons are not in the corner (they would cover the name) but at the right end of the line of the radio buttons, or under it
-  .admin-row .round-actions:not(.confirming) {
-    position: relative;
-    top: auto;
-    right: auto;
-    order: 6;
-    margin-left: auto;
-  }
-
-  .admin-row .round-body:has(.round-actions:not(.confirming)) .round-info {
-    padding-right: 0;
-  }
-
 }
 
 // a row of the user's own jigsaws, at every width: the tick box in the upper left corner (a small area, not a strip), then the picture, and the name beside it, all from the same top edge

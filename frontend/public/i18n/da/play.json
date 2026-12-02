@@ -286,8 +286,7 @@
   "detailLevels": {
     "none": "Ingen",
     "short": "Kort",
-    "details": "Detaljer",
-    "full": "Fuldt"
+    "details": "Detaljer"
   },
   "publish": "Udgiv",
   "puzzelTable": "Udseende",

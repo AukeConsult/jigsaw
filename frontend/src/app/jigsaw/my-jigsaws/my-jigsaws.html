@@ -16,8 +16,8 @@
         </div>
       } @else {
         <!-- find and put in order: words in the name, and the order (kept on the device) -->
-        <div class="d-flex flex-nowrap align-items-center gap-2 mb-2">
-          <input type="search" size="1" class="form-control form-control-sm flex-grow-1" name="jigsaw-text" autocomplete="off" [attr.aria-label]="t('jigsawUser.searchJigsaws') || 'Search your pictures'" [attr.placeholder]="t('jigsawUser.searchJigsaws') || 'Search your pictures'"
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <input type="search" size="1" class="form-control form-control-sm search-grow" name="jigsaw-text" autocomplete="off" [attr.aria-label]="t('jigsawUser.searchJigsaws') || 'Search your pictures'" [attr.placeholder]="t('jigsawUser.searchJigsaws') || 'Search your pictures'"
                  [ngModel]="jigsawText()" (ngModelChange)="jigsawText.set($event)">
           <!-- the order is only for the whole list: while words are typed the matches are what is shown, so the choice of order is not -->
           @if (!jigsawText().trim()) {

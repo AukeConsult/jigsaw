@@ -286,8 +286,7 @@
   "detailLevels": {
     "none": "Inga",
     "short": "Kort",
-    "details": "Detaljer",
-    "full": "Fullständigt"
+    "details": "Detaljer"
   },
   "publish": "Publicera",
   "puzzelTable": "Utseende",

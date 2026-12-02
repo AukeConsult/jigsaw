@@ -1,7 +1,6 @@
 <ng-container *transloco="let t">
   @let item = jigsaw();
   @let name = words().name;
-  @let description = words().description;
   <!-- a private picture (only its owner sees it) has a border, so it is not forgotten and left private -->
   <div class="card" [class.card-private]="item.visibility === 'owner'" [title]="item.visibility === 'owner' ? (t('play.onlyYou') || 'Only you see it') : ''" (click)="pressedBeside($event)">
     <!-- the picture: pressed, it opens (as the name does) -->
@@ -53,10 +52,6 @@
           <span class="text-nowrap" [title]="t('play.piecesShort', { count: pieces() }) || pieces() + ' pieces'"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: pieces() }) || pieces() + ' pieces' }}</span>
           <span class="ms-2 text-nowrap" [title]="t('play.difficulty') || 'Difficulty'"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>{{ t('play.snap.' + level()) || level() }}</span>
         </div>
-      }
-      <!-- the description: only with the full grade -->
-      @if (description) {
-        <div class="tile-description text-body-secondary tiny mt-1">{{ description }}</div>
       }
       <!-- the details, which the player of the app can leave out (`tile-details`, as the marks after the name are): the categories and when it was added; only what is filled in -->
       <div class="tile-details text-body-secondary tiny">
