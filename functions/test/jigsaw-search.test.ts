@@ -546,6 +546,17 @@ describe("the route of one user's jigsaws", () => {
     expect((await mineOf("")).status).toBe(401);
   });
 
+  it("narrows to the pictures the user has ticked with a heart (`favorites=true`), also in the counts, and only among their own", async () => {
+    const hearts = { async list(user: string) { return user === "u1" ? ["a", "d", "c"] : []; }, async add() {}, async remove() {}, async removeAllOf() {} }; // "c" is another user's: not in this list
+    const withHearts = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(owned), plays: memoryPlays(), users: memoryUsers("u1", "u2"), favorites: hearts });
+    const res = await request(withHearts).get("/jigsaw/api/jigsaw-search/mine?favorites=true").set("X-Jigsaw-User", "u1");
+    expect(res.status).toBe(200);
+    expect(ids(res.body.items)).toEqual(["d", "a"]);
+    expect(res.body.counts.all).toBe(2);
+    expect(ids((await request(withHearts).get("/jigsaw/api/jigsaw-search/mine?favorites=true").set("X-Jigsaw-User", "u2")).body.items)).toEqual([]);
+    expect(ids((await request(withHearts).get("/jigsaw/api/jigsaw-search/mine").set("X-Jigsaw-User", "u1")).body.items)).toEqual(["d", "b", "a"]); // not asked: all of them
+  });
+
   it("gives the description, in every language it is kept in: the list shows it and changes it where it is read, so it must never seem to have none", async () => {
     const said = [jigsaw("a", { ownerUid: "u1", description: "A cold morning", translations: { nb: { name: "Brygge", description: "En kald morgen" } } })];
     const own = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(said), plays: memoryPlays(), users: memoryUsers("u1") });

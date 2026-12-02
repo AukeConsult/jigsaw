@@ -5,7 +5,6 @@ import { filter, map } from 'rxjs';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { isBoolean, readPreference, writePreference } from '../../app/core/preferences';
 import { MenuSpot, Spot } from './menu-spot';
-import { FavoritesService } from '../../app/jigsaw/favorites.service';
 import { FullScreen } from '../full-screen';
 import { LanguageSelect } from '../../app/jigsaw/language-select/language-select';
 import { ListView } from '../list-view';
@@ -53,7 +52,6 @@ export class Helper implements OnInit, OnDestroy {
   protected readonly view = inject(PuzzelView);
   private readonly listView = inject(ListView);
   private readonly screen = inject(FullScreen);
-  private readonly favorites = inject(FavoritesService);
   private readonly listFilter = inject(PlayListFilter);
   private readonly router = inject(Router);
   /**
@@ -66,10 +64,9 @@ export class Helper implements OnInit, OnDestroy {
   /** the filter of the list has some choice set: its entry has a dot, so a list that is short for that reason is not a riddle */
   protected readonly filterOn = computed(() => JigsawFilters.isOn(this.listFilter.filter()));
 
-  /** a switch that is not offered now: Full screen where the browser cannot, the help picture and the border pieces of a puzzle that is finished, and Favorites when the user has no favorites (while the list is only the favorites the switch stays, or there would be no way back) */
+  /** a switch that is not offered now: Full screen where the browser cannot, the help picture and the border pieces of a puzzle that is finished */
   protected hidden(toggle: NonNullable<PlayMenuItem['toggle']>): boolean {
     if (toggle === 'fullscreen') return !this.screen.available;
-    if (toggle === 'favorites') return this.favorites.ids().size === 0 && !this.listView.favorites();
     return (toggle === 'help' || toggle === 'edges') && this.view.solved();
   }
 
@@ -88,7 +85,7 @@ export class Helper implements OnInit, OnDestroy {
   /** the switch, as a signal: the entry says which page it is a switch of (the puzzle, or the home page) */
   private stateOf(toggle: Exclude<NonNullable<PlayMenuItem['toggle']>, 'fullscreen'>): WritableSignal<boolean> {
     if (toggle === 'homePrefs') return this.listView.prefs;
-    return toggle === 'favorites' ? this.listView.favorites : this.view.state(toggle as PuzzelToggle);
+    return this.view.state(toggle as PuzzelToggle);
   }
 
   private readonly photo = inject(PhotoShot);

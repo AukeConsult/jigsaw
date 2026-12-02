@@ -55,6 +55,7 @@
         <p class="small text-body-secondary"><i class="bi bi-lock" aria-hidden="true"></i> {{ t('play.feed.lockedHint') || 'Add the package to my pictures to play them.' }}</p>
       }
       <!-- the pictures in their own shapes, in lines, as on the home page -->
+      <div class="d-flex justify-content-end mb-2"><app-tile-size-switch /></div>
       <div class="tile-grid tile-rows">
         @for (picture of revealed.shown(); track picture.id) {
           <div [style.--app-tile-shape]="shapeOf(picture)"><play-card [jigsaw]="picture" [locked]="locked(picture)" [ownedIn]="owns() ? pack.id : null" [stamp]="false" /></div>

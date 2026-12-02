@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { Batches } from '../../load-more/batches';
@@ -29,24 +29,26 @@ export class MyRoundList {
   protected readonly games = signal<Batches<UserGame> | null>(null);
 
   constructor() {
-    // a new list is read when a user plays (and again when another user is chosen)
+    // a new list is read when a user plays (and again when another user is chosen). Only who plays is watched: reading the list looks at its own signals, which must not start this over (`untracked`).
     effect(() => {
       const me = this.users.user();
-      if (me) {
-        const batches = new Batches<UserGame>((before) => this.plays.ofUserBatch(me.id, before).then(({ games, next }) => ({ items: games, next })));
-        this.games.set(batches);
-        void batches.read();
-      }
-      // nobody (a visitor with no account, or one whose account is gone): there are none to look for
-      else {
-        this.games.set(null);
-        void this.users.load().then((found) => {
-          if (found || this.users.user()) return;
-          const none = new Batches<UserGame>(async () => ({ items: [] }));
-          this.games.set(none);
-          void none.read();
-        });
-      }
+      untracked(() => {
+        if (me) {
+          const batches = new Batches<UserGame>((before) => this.plays.ofUserBatch(me.id, before).then(({ games, next }) => ({ items: games, next })));
+          this.games.set(batches);
+          void batches.read();
+        }
+        // nobody (a visitor with no account, or one whose account is gone): there are none to look for
+        else {
+          this.games.set(null);
+          void this.users.load().then((found) => {
+            if (found || this.users.user()) return;
+            const none = new Batches<UserGame>(async () => ({ items: [] }));
+            this.games.set(none);
+            void none.read();
+          });
+        }
+      });
     });
   }
 }

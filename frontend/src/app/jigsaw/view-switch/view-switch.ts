@@ -24,7 +24,7 @@ export const cardInfoPreference = (key: string) => preferenceSignal<CardInfo>(ke
   providers: [provideTranslocoScope('jigsawUser')],
   host: { class: 'd-flex gap-4' },
   template: `<ng-container *transloco="let t">
-    @if (view() === 'cards' && cardChoice()) {
+    @if (view() === 'cards' && cardChoice() && show() !== 'view') {
       <div class="segmented" role="group" [attr.aria-label]="t('jigsawUser.cardShows') || 'What a card shows'">
         <input id="card-shows-picture" type="radio" class="btn-check" name="card-shows" autocomplete="off" [checked]="cardInfo() === 'picture'" [attr.aria-label]="t('jigsawUser.onlyPicture') || 'Only the picture'" (change)="cardInfo.set('picture')">
         <label class="btn" for="card-shows-picture" [title]="t('jigsawUser.onlyPicture') || 'Only the picture'"><i class="bi bi-image icon-md" aria-hidden="true"></i></label>
@@ -32,12 +32,16 @@ export const cardInfoPreference = (key: string) => preferenceSignal<CardInfo>(ke
         <label class="btn" for="card-shows-info" [title]="t('jigsawUser.withInfo') || 'With info'"><i class="bi bi-card-text icon-md" aria-hidden="true"></i></label>
       </div>
     }
+    @if (show() !== 'cardInfo') {
     <div class="segmented" role="group" [attr.aria-label]="t('jigsawUser.view') || 'View'">
       <input id="view-list" type="radio" class="btn-check" name="view" autocomplete="off" [checked]="view() === 'list'" [attr.aria-label]="t('jigsawUser.viewList') || 'List'" (change)="view.set('list')">
       <label class="btn" for="view-list" [title]="t('jigsawUser.viewList') || 'List'"><i class="bi bi-list-ul icon-md" aria-hidden="true"></i></label>
+      @if (cardsButton()) {
       <input id="view-cards" type="radio" class="btn-check" name="view" autocomplete="off" [checked]="view() === 'cards'" [attr.aria-label]="t('jigsawUser.viewCards') || 'Cards'" (change)="view.set('cards')">
       <label class="btn" for="view-cards" [title]="t('jigsawUser.viewCards') || 'Cards'"><i class="bi bi-grid-fill icon-md" aria-hidden="true"></i></label>
+      }
     </div>
+    }
   </ng-container>`,
 })
 export class ViewSwitch {
@@ -45,4 +49,8 @@ export class ViewSwitch {
   readonly cardInfo = model.required<CardInfo>();
   /** the person chooses what a card shows (not where every card would show the same picture: the cards then have their info) */
   readonly cardChoice = input(true);
+  /** the icon for cards is there (not where the tile size icons beside it mean cards already: My pictures) */
+  readonly cardsButton = input(true);
+  /** which part of the switch is drawn: both (to begin with), only what a card shows, or only rows or cards; a page that wants the two apart (My pictures) draws it twice, one of each */
+  readonly show = input<'both' | 'cardInfo' | 'view'>('both');
 }

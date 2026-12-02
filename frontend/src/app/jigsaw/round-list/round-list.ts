@@ -3,6 +3,7 @@ import { ImageOf, JigsawImageService } from '../jigsaw-image.service';
 import { JigsawWords } from '../jigsaw-words.service';
 import { UserGame } from '../plays.service';
 import { RoundItem } from '../round-item/round-item';
+import { TileSizeSwitch } from '../tile-size-switch/tile-size-switch';
 import { CardInfo, ViewShape, ViewSwitch } from '../view-switch/view-switch';
 import { PlaySpec } from '../../models/shared/play';
 
@@ -12,7 +13,7 @@ import { PlaySpec } from '../../models/shared/play';
  */
 @Component({
   selector: 'app-round-list',
-  imports: [ViewSwitch, RoundItem],
+  imports: [ViewSwitch, RoundItem, TileSizeSwitch],
   host: { class: 'd-block' },
   templateUrl: './round-list.html',
 })

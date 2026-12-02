@@ -30,7 +30,7 @@ export class PlayCards implements OnInit {
   protected readonly users = inject(JigsawUserService);
   private readonly list = inject(PlayListFilter);
   private readonly feed = inject(FeedService);
-  /** what the home page shows, as the menu of the helper has it: here, whether only the favorites are listed */
+  /** what the home page shows: here, whether only the favorites are listed (the heart on the top of the page) */
   protected readonly view = inject(ListView);
 
   /** how many jigsaws a page of the answer has */
@@ -67,7 +67,7 @@ export class PlayCards implements OnInit {
   protected readonly filtered = signal(false);
 
   constructor() {
-    // the switch Favorites of the menu: the list is asked for again, from the first page
+    // the heart Favorites on the top of the page: the list is asked for again, from the first page
     effect(() => {
       this.view.favorites();
       untracked(() => {
@@ -89,7 +89,7 @@ export class PlayCards implements OnInit {
     const ticket = ++this.ticket;
     this.loading.set(true);
     try {
-      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}) }; // only the favorites of the user, when the menu says so (nobody plays: no favorites, so everything)
+      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}) }; // only the favorites of the user, when the heart says so (nobody plays: no favorites, so everything)
       const found = await this.feed.home(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest);
       if (ticket !== this.ticket) return;
       this.page = page;

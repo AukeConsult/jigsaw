@@ -7,6 +7,7 @@ import { FeedService } from '../../../app/jigsaw/feed.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { FeedItem, FeedItemData, FeedItems } from '../../../app/models/shared/feed-item';
 import { BackLink } from '../../../app/back-link/back-link';
+import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
 import { LoadMore } from '../../../app/load-more/load-more';
 import { Revealed } from '../../../app/load-more/revealed';
 
@@ -16,7 +17,7 @@ import { Revealed } from '../../../app/load-more/revealed';
  */
 @Component({
   selector: 'play-my-packages',
-  imports: [TranslocoDirective, RouterLink, FeedTile, BackLink, LoadMore],
+  imports: [TranslocoDirective, RouterLink, FeedTile, BackLink, LoadMore, TileSizeSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `<main class="container-fluid page-margin" *transloco="let t">
@@ -25,6 +26,7 @@ import { Revealed } from '../../../app/load-more/revealed';
     @if (got() === null) {
       <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
     } @else {
+      <div class="d-flex justify-content-end mb-2"><app-tile-size-switch /></div>
       @for (part of shownParts(); track part.key) {
         <section class="mb-4">
           <h2 class="subsection-title">{{ t(part.key) || part.english }}</h2>

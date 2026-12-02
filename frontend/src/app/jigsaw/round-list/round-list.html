@@ -1,6 +1,8 @@
 <!-- rows or cards, and for cards only the picture or also what is told about the round (both kept on the device) -->
-<div class="d-flex justify-content-end mb-2">
-  <app-view-switch [(view)]="view" [(cardInfo)]="cardInfo" [cardChoice]="!onePicture()" />
+<div class="d-flex align-items-center justify-content-end gap-2 mb-2">
+  <app-view-switch show="cardInfo" [(view)]="view" [(cardInfo)]="cardInfo" [cardChoice]="!onePicture()" />
+  <app-tile-size-switch [active]="view() === 'cards'" (picked)="view.set('cards')" />
+  <app-view-switch show="view" [(view)]="view" [(cardInfo)]="cardInfo" [cardsButton]="false" />
 </div>
 <div [class]="view() === 'list' ? 'list-group' : 'row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3'" [attr.role]="view() === 'list' ? 'list' : null">
   @for (game of games(); track game.play.id) {

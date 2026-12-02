@@ -4,12 +4,12 @@ import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
 import { accountChoice } from '../app/jigsaw/kept-with-account';
 import { DEFAULT_PREFERENCES } from '../app/models/shared/default-preferences';
 
-/** The switches of the home page that the menu of the helper has: only the user's favorites, and the preferences of the page. */
-export type ListToggle = 'favorites' | 'homePrefs';
+/** The switches of the home page that the menu of the helper has: the preferences of the page. */
+export type ListToggle = 'homePrefs';
 
 /**
  * **What the home page shows**: the band of the rounds that are going on the top of the list (`app-my-rounds`; a switch of the preferences) and whether the list shows only the pictures the user has
- * ticked as favorites (a switch of the menu of the helper; the filter `favorites` of the search). Kept on the device (rule 12 of `CLAUDE.md`); the switch of the rounds with the account too.
+ * ticked as favorites (an icon on the top of the page, `app-favorites-switch`; the filter `favorites` of the search). Kept on the device (rule 12 of `CLAUDE.md`); the switch of the rounds with the account too.
  */
 @Injectable({ providedIn: 'root' })
 export class ListView {

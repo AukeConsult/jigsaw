@@ -37,7 +37,6 @@ export class LoadMore {
   constructor() {
     afterRenderEffect((onCleanup) => {
       this.read();
-      this.loading(); // also when a batch has just been read: the mark is looked at anew, so a list whose end is still in view goes on at once
       if (this.needsButton) return;
       const watcher = new IntersectionObserver(
         (seen) => {

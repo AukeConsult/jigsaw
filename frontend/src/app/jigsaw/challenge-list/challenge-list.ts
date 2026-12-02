@@ -1,6 +1,7 @@
 import { Component, input, model } from '@angular/core';
 import { ChallengeCardView } from '../challenge-card/challenge-card';
 import { ChallengeCard } from '../plays.service';
+import { TileSizeSwitch } from '../tile-size-switch/tile-size-switch';
 import { CardInfo, ViewShape, ViewSwitch } from '../view-switch/view-switch';
 
 /**
@@ -9,7 +10,7 @@ import { CardInfo, ViewShape, ViewSwitch } from '../view-switch/view-switch';
  */
 @Component({
   selector: 'app-challenge-list',
-  imports: [ViewSwitch, ChallengeCardView],
+  imports: [ViewSwitch, ChallengeCardView, TileSizeSwitch],
   host: { class: 'd-block' },
   templateUrl: './challenge-list.html',
 })

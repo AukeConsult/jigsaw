@@ -111,7 +111,9 @@ export function jigsawSearchRouter(
     // (the pictures of a package whose time is past are not in the list: they are on the page of the package; it is asked only when a picture is in a package)
     const read = await store.ofOwner(me, SEARCH_MAX_READ, opening);
     const expired = read.some((j) => j.packageId) ? await expiredPackages() : new Set<string>();
-    const own = read.filter((j) => !(j.packageId && expired.has(j.packageId)) && (!req.query.movable || PackageMoves.may(j, me)));
+    // (`favorites`: only the ones the user has ticked with a heart)
+    const favored = parsed.query.favorites ? new Set(await favorites(me)) : undefined;
+    const own = read.filter((j) => !(j.packageId && expired.has(j.packageId)) && (!req.query.movable || PackageMoves.may(j, me)) && (!favored || favored.has(j.id)));
     const answer = JigsawSearch.mine(own, parsed.query, shownOnly);
     // with the descriptions: this list shows them, and changes them where they are read (a list without them would offer to write one over the one there is)
     res.json({ ...answer, items: (await isAdmin(me)) ? answer.items : answer.items.map((summary) => Grades.without(summary)) });

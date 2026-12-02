@@ -5,6 +5,7 @@ import { FeedService } from '../../../app/jigsaw/feed.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { FeedItem, PackageItem } from '../../../app/models/shared/feed-item';
 import { BackLink } from '../../../app/back-link/back-link';
+import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
 import { LoadMore } from '../../../app/load-more/load-more';
 import { Revealed } from '../../../app/load-more/revealed';
 
@@ -14,7 +15,7 @@ import { Revealed } from '../../../app/load-more/revealed';
  */
 @Component({
   selector: 'play-packages',
-  imports: [TranslocoDirective, FeedTile, BackLink, LoadMore],
+  imports: [TranslocoDirective, FeedTile, BackLink, LoadMore, TileSizeSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -26,6 +27,7 @@ import { Revealed } from '../../../app/load-more/revealed';
       } @else if (!packages().length) {
         <p class="text-body-secondary text-center py-4">{{ t('play.feed.noPackages') || 'There are no packages yet.' }}</p>
       } @else {
+        <div class="d-flex justify-content-end mb-2"><app-tile-size-switch /></div>
         <div class="row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3">
           @for (pack of revealed.shown(); track pack.id) {
             <div class="col"><app-feed-tile [item]="pack" [had]="pack.had" /></div>

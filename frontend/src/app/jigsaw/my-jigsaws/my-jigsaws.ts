@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { apiError } from '../../core/api-error';
 import { tr } from '../../core/i18n';
-import { preferenceSignal } from '../../core/preferences';
+import { isBoolean, preferenceSignal } from '../../core/preferences';
 import { pieceGrid } from '../../models/shared/jigsaw';
 import { JigsawKinds } from '../../models/shared/jigsaw-kind';
 import { JigsawCategories } from '../../models/shared/category';
@@ -25,6 +25,8 @@ import { PackageMark } from '../package-mark/package-mark';
 import { ViewSwitch, cardInfoPreference, viewShapePreference } from '../view-switch/view-switch';
 import { ArrivingPicture } from '../../core/arriving-picture';
 import { LoadMore } from '../../load-more/load-more';
+import { FavoritesSwitch } from '../favorites-switch/favorites-switch';
+import { TileSizeSwitch } from '../tile-size-switch/tile-size-switch';
 
 /** how the list of the user's jigsaws is put in order */
 export const JIGSAW_SORTS = ['new', 'old', 'name'] as const;
@@ -40,7 +42,7 @@ export type VisibilityFilter = (typeof VISIBILITY_FILTERS)[number];
  */
 @Component({
   selector: 'app-my-jigsaws',
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore, FavoritesSwitch, TileSizeSwitch],
   providers: [provideTranslocoScope('jigsawUser'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   templateUrl: './my-jigsaws.html',
 })
@@ -75,6 +77,7 @@ export class MyJigsaws {
       this.appliedText();
       this.sort();
       this.shownFilter();
+      this.onlyFavorites();
       untracked(() => {
         if (me?.id !== this.mineFor) {
           this.mineFor = me?.id ?? '';
@@ -114,6 +117,8 @@ export class MyJigsaws {
   /** the order of the list (kept on the device) */
   readonly sort = preferenceSignal<JigsawSort>('jigsaw.userSort', 'new', (v): v is JigsawSort => JIGSAW_SORTS.some((s) => s === v));
   protected readonly sorts = JIGSAW_SORTS;
+  /** only the pictures the user has ticked with a heart (kept on the device; the heart on the top of the list) */
+  readonly onlyFavorites = preferenceSignal('jigsaw.userFavorites', false, isBoolean);
   /** rows or cards (kept on the device) */
   readonly view = viewShapePreference('jigsaw.userView');
   /** what a card shows (kept on the device) */
@@ -218,7 +223,7 @@ export class MyJigsaws {
         }
         return next;
       });
-      if (!this.appliedText().trim() && this.visibilityCounts().all <= 0) this.hasJigsaws.set(false);
+      if (!this.appliedText().trim() && !this.onlyFavorites() && this.visibilityCounts().all <= 0) this.hasJigsaws.set(false);
     }
   }
 
@@ -317,7 +322,7 @@ export class MyJigsaws {
     const visibility = this.shownFilter();
     const sort: SearchSort = this.sort(); // the order has the names the server knows
     try {
-      const answer = await this.jigsaws.mineSearch(userId, { ...(text ? { text } : {}), sort, ...(visibility !== 'all' ? { visibility } : {}), limit: MyJigsaws.PAGE, page });
+      const answer = await this.jigsaws.mineSearch(userId, { ...(text ? { text } : {}), sort, ...(visibility !== 'all' ? { visibility } : {}), ...(this.onlyFavorites() ? { favorites: true as const } : {}), limit: MyJigsaws.PAGE, page });
       if (ticket !== this.mineTicket || this.users.user()?.id !== userId) return;
       this.minePage = page;
       this.mineFailed.set(false);
@@ -325,7 +330,7 @@ export class MyJigsaws {
       this.mineTotal.set(answer.total);
       this.mineHasMore.set(answer.hasMore);
       this.visibilityCounts.set(answer.counts);
-      if (!text) this.hasJigsaws.set(answer.counts.all > 0);
+      if (!text && !this.onlyFavorites()) this.hasJigsaws.set(answer.counts.all > 0); // (with only the favorites, an empty list is not "no pictures at all")
     } catch {
       if (ticket !== this.mineTicket) return;
       if (page === 1) this.mine.set([]);

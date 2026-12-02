@@ -16,8 +16,6 @@ export interface PlayMenuItem {
   readonly replace?: boolean;
   /** the entry is a switch of the page that is open (the puzzle, or the home page), not a link */
   readonly toggle?: PuzzelToggle | ListToggle | 'fullscreen';
-  /** the icon of a switch while it is on, where it is another than `icon` (the heart of Favorites is filled and red) */
-  readonly onIcon?: string;
   /** the entry is there only when the puzzle was opened from everybody's rounds (`PuzzelView.fromRounds`) */
   readonly fromRounds?: boolean;
   /** the entry is not there on another player's round, which can only be looked at (`PuzzelView.viewOnly`) */
@@ -126,14 +124,13 @@ export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
 /** The menu of the pages of the packages (all of them, and one) and of everybody's rounds: the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
 export const packagesMenu: PlayMenu = (user) => (!user ? [BRAND, ADD_PICTURE, HELP] : user.anonymous ? [BRAND, PACKAGES, MY_STUFF, LOGON, HELP] : [BRAND, PACKAGES, MY_STUFF, HELP]);
 
-/** The menu of the home page (the list): the page menu with Rounds (everybody's) before the filter (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch Favorites after the filter (shown only while there are favorites); for nobody the language. **Last, for nobody and for an account without a name, the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
+/** The menu of the home page (the list): the page menu with Rounds (everybody's) before the filter (but its Preferences is the panel of the page, and its Help is Info, to the welcome); for nobody the language. (Favorites is not in the menu: it is an icon on the top of the page, `app-favorites-switch`.) **Last, for nobody and for an account without a name, the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
 export const listMenu: PlayMenu = (user) => {
   const entries = pageStart(user).flatMap((entry) => (entry === LOGON ? [] : entry === FILTER ? [ALL_ROUNDS, entry] : [entry]));
   const end = [HOME_PREFERENCES, HOME_INFO];
   if (!user) return [...entries, ...end, LANGUAGE, PERSON];
   const language = user.anonymous ? [LANGUAGE] : [];
-  const at = entries.indexOf(FILTER) + 1;
-  return [...entries.slice(0, at), { icon: 'bi-heart', onIcon: 'bi-heart-fill text-danger', toggle: 'favorites', key: 'play.myFavorites', english: 'Favorites' }, ...entries.slice(at), ...end, ...language, ...(user.anonymous ? [PERSON] : [])];
+  return [...entries, ...end, ...language, ...(user.anonymous ? [PERSON] : [])];
 };
 
 /**
@@ -179,13 +176,13 @@ export const nullMenu: PlayMenu = () => null;
 /** The menu of the page where a round of a picture is started: only the way home (the brand) and Help; the page is the choice of the pieces and the difficulty. */
 export const roundMenu: PlayMenu = () => [BRAND, HELP];
 
-/** The user menu, shown under the route `/play/mine`: the brand, the pictures the user made, for a verified account its packages, the rounds the user played, for a publisher or an admin Publish, the ways to a new picture, Help and, last, the account (for nobody the user pages need an account). */
+/** The user menu, shown under the route `/play/mine`: the brand, for a verified account its packages, the pictures the user made, the rounds the user played, for a publisher or an admin Publish, the ways to a new picture, Help and, last, the account (for nobody the user pages need an account). */
 export const mineMenu: PlayMenu = (user, may) =>
   user
     ? [
         BRAND,
-        { icon: 'bi-images', route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' },
         ...(may.packages ? [{ icon: 'bi-box-seam', route: '/play/mine/my-packages', key: 'play.myPackages', english: 'My packages' }] : []),
+        { icon: 'bi-images', route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' },
         { icon: 'bi-play-circle', route: '/play/mine/rounds', key: 'play.myRounds', english: 'My rounds' },
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),

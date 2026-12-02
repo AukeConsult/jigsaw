@@ -14,6 +14,7 @@ import { BoughtPackages } from '../../../app/models/shared/bought-package';
 import { FeedItemData, FeedItems, PackageItem } from '../../../app/models/shared/feed-item';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../app/models/shared/tile-shape';
+import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
 import { LoadMore } from '../../../app/load-more/load-more';
 import { Revealed } from '../../../app/load-more/revealed';
 import { PlayCard } from '../../components/play-card/play-card';
@@ -27,7 +28,7 @@ import { BackLink } from '../../../app/back-link/back-link';
  */
 @Component({
   selector: 'play-package',
-  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, BackLink, LoadMore],
+  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, BackLink, LoadMore, TileSizeSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './package.html',

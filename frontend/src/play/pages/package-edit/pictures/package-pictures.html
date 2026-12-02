@@ -19,6 +19,7 @@
     <!-- what the two under each picture do, said once -->
     <p class="text-body-secondary small">{{ t('play.feed.takeOutHint') || 'Take out: the picture leaves the package and is yours alone again (private), and those who have the package no longer get it. Delete erases it for good.' }}</p>
     <!-- the pictures in their own shapes, in lines, each with Take out and Delete under it (the card takes what is left of the height, so they are never pushed under the next line) -->
+    <div class="d-flex justify-content-end mb-2"><app-tile-size-switch /></div>
     <div class="tile-grid tile-rows mb-3">
       @for (picture of revealed.shown(); track picture.id) {
         <div class="d-flex flex-column" [style.--app-tile-shape]="shapeOf(picture)">
