@@ -16,8 +16,10 @@ const ACCOUNT_PAGE = '/play/account';
  * **The one place that says what happens round a logon.** There is one sign-in (`/login`), and one page where an account is chosen (`/play/account`). What a person was doing is carried in the address of those
  * pages (`?next=`, `?lock=1`: `LogonReturn`).
  *
- * **Logging on chooses nothing**: when it is done no account plays and no admin is inside one, and the person chooses on the account page, which then goes back to where they were going. The one exception is a
- * logon that was started to lock the account that plays ("Lock this account"): that account was chosen already, so it is verified for the login, and stays.
+ * **Logging on chooses only when there is something to choose**: what played before is let go, and then **a login with several accounts has none play** (no admin is inside one either): the person chooses on the
+ * account page, which then goes back to where they were going. **A login with exactly one account plays it at once**, and **a login with no account has one made from it at once**
+ * (`JigsawUserService.createForLogin`) and plays; the person goes where they were going. **And** a logon that was started to lock the account that plays ("Lock this account"): that account was chosen already, so it
+ * is verified for the login, and stays.
  */
 @Injectable({ providedIn: 'root' })
 export class LogonLanding {
@@ -35,6 +37,14 @@ export class LogonLanding {
   /** What a link from the account page to the sign-in carries, so the logon comes back to the same errand. */
   errandQuery(): { next?: string; lock?: string } {
     return LogonReturn.query(this.errand());
+  }
+
+  /**
+   * **The way of the dialogs that needs a sign-in** (`play-have-account`, D2.A and D3.B): to the sign-in page, to log in (`login`) or on creating the sign-in (`signup`, from which the account is made at once),
+   * and back to `query.next` when it is done. Every page that asks the question sends the person this way, so it is here once. Without `query` it is what the account page that is open was asked for.
+   */
+  async toLogin(how: 'login' | 'signup', query: { next?: string; lock?: string } = this.errandQuery()): Promise<void> {
+    await this.router.navigate(['/login'], { queryParams: { ...query, ...(how === 'signup' ? { signup: '1' } : {}) } });
   }
 
   /** The person is about to sign in to have the login verified for this user (the one who plays now): `go` does it once they are signed in. */
@@ -61,10 +71,11 @@ export class LogonLanding {
   /**
    * **Signed out is signed out**: the login, the account that plays, what the home page is filtered by and what is kept for the session. The app is then loaded again on the account page, so nothing that was
    * read for the one who left stays in memory. **The account without a name of this browser stays** (its id, and the keys of the private links opened here), so the person finds what they did without a name
-   * again: it is not taken up by itself, but by going on without logging on. (Choosing another account is not signing out.)
+   * again, **and a sign-out falls back to it** (decided 2026-12-02: by definition a person who signs out is the visitor without a name again; when this browser has none, nobody plays and none is made until one is needed). (Choosing another account is not signing out.)
    */
   async signOut(): Promise<void> {
     this.users.leave();
+    await this.users.resumeAnonymous(); // by definition a person who signs out falls back to the account without a name this browser has (none is made for it: that is when one is needed)
     this.takeIntent();
     this.auth.forgetEmail();
     forgetPlayList();
@@ -98,8 +109,14 @@ export class LogonLanding {
       if (locked && errand.next) return void (await this.router.navigateByUrl(errand.next, { replaceUrl: true }));
       return account(LogonReturn.query(errand));
     }
-    // logging on chooses nothing: what played before is let go (the account without a name stays on this device), and the person chooses
+    // what played before is let go (the account without a name stays on this device); then the login gives the account, or the person chooses when there are several
     this.users.leave();
+    // **the one exception besides locking: a login that has no account gets one at once**, made from the login (its name, the language of the browser), verified for it, and it plays: the person goes where they were going.
+    // When it could not be made the person is on the account page, which has the way to make it by hand
+    if (!this.auth.linked().length && !(await this.users.createForLogin()) && errand.next) return void (await this.router.navigateByUrl(errand.next, { replaceUrl: true }));
+    // **a login with exactly one account plays it at once**: there is nothing to choose, so the person goes where they were going (or sees the account, with no next)
+    const only = this.auth.linked();
+    if (only.length === 1 && !(await this.users.selectById(only[0].id)) && errand.next) return void (await this.router.navigateByUrl(errand.next, { replaceUrl: true }));
     await account(LogonReturn.query(errand));
   }
 

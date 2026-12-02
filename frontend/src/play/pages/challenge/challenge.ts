@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { LogonLanding } from '../../../app/logons/logon-landing';
 import { wakeSound } from '../../../app/board/snap-sound';
 import { apiError } from '../../../app/core/api-error';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
@@ -25,7 +26,7 @@ import { PuzzelView } from '../../puzzel-view';
 /**
  * The page of the route `/play/challenge/:jigsawId/:playId`, where the invitation of the Challenge button leads: **the picture, who challenges, the result of their round** (pieces in place or solved, the time, the number
  * of pieces, the difficulty, the clock) **and Take the challenge**, which **starts the round at once, with the exact cut of theirs (the same pieces and edges, the difficulty, the clock; only where the pieces lie is new) and opens the puzzle: nothing is chosen** (`Plays.startLike`; who sees the round is as
- * the person chose last time). The account is looked to as on the page before the puzzle: somebody with no account here, or with one without a name, is asked after pressing whether they have an account (`play-have-account`), an account that needs a login logs in and comes back, and a
+ * the person chose last time). The account is looked to as on the page before the puzzle: somebody with no account here, or with one without a name, is asked after pressing whether they have an account (`play-have-account`), an account that needs a login logs in and comes back, **and whoever was sent away to log in or choose an account comes back with `?take=1`, which takes the challenge at once (no second press)**, and a
  * picture of a package needs no package here (the invitation is the right to play it). **Somebody who has a round of the picture going has that one opened by the button** (nothing new is started). **Under it are the rounds played with the very same pieces** (`play-picture-rounds` with `sameCutAs`). It says why
  * when it can not be taken: one's own challenge, or a picture solved at that size. **The link is the right to it: whoever holds the id of the round sees the round and its picture and takes the challenge, also when both are private** (the id
  * is kept on the device and sent with the calls about the picture, `keepChallengeRound`). Nothing hidden (`noShare`) is shown, nor a round of an account without a name. **Comparing the two results is not built** (`TODO.md`).
@@ -47,8 +48,12 @@ export class PlayChallenge implements OnInit {
   protected readonly texts = inject(JigsawWords);
   private readonly address = inject(ActivatedRoute).snapshot;
   private readonly router = inject(Router);
-  /** the address of this page, to come back to from logging in */
-  protected readonly here = `/play/challenge/${this.address.paramMap.get('jigsawId')}/${this.address.paramMap.get('playId')}`;
+  private readonly landing = inject(LogonLanding);
+  /**
+   * where logging in, or choosing an account, comes back to: this page with `take=1`, which **takes the challenge at once** once an account plays (the person pressed Take the challenge before they were sent
+   * away to an account, so they are not asked to press it again)
+   */
+  protected readonly comeBack = `/play/challenge/${this.address.paramMap.get('jigsawId')}/${this.address.paramMap.get('playId')}?take=1`;
 
   protected readonly state = signal<'reading' | 'shown' | 'gone' | 'failed'>('reading');
   protected readonly jigsaw = signal<JigsawSpec | null>(null);
@@ -80,6 +85,8 @@ export class PlayChallenge implements OnInit {
   async ngOnInit(): Promise<void> {
     keepChallengeRound(this.address.paramMap.get('jigsawId') ?? '', this.address.paramMap.get('playId') ?? ''); // before anything of the picture is asked for
     await this.read();
+    // back from logging in or choosing an account for this: the round starts now (nothing starts when it can not be taken: the page says why)
+    if (this.address.queryParamMap.get('take') && this.state() === 'shown' && this.needs() === null && this.users.acting() && !this.stopped()) await this.take(true);
   }
 
   /** Reads the round and what the person has of the picture (again when a round of theirs was deleted in the list: it may be the challenge itself, or the one the button opened). */
@@ -136,9 +143,9 @@ export class PlayChallenge implements OnInit {
     await this.router.navigate(['/play/jigsaw', jigsawId], { queryParams: { round: roundId }, replaceUrl: true });
   }
 
-  /** Yes, I have one: to the account page, and back here when an account with a name plays. */
-  protected async toAccount(): Promise<void> {
-    await this.router.navigate(['/play/account'], { queryParams: { next: this.here } });
+  /** To the sign-in page, to log in or on creating a sign-in (`signup`, `LogonLanding.toLogin`): and back here when an account with a name plays. */
+  protected async toAccount(how: 'login' | 'signup'): Promise<void> {
+    await this.landing.toLogin(how, { next: this.comeBack });
   }
 
   protected pictureUrl(jigsaw: JigsawSpec): string {

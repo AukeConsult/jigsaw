@@ -7,7 +7,7 @@
       @if (needsAccount()) {
         <li role="none" class="px-3 py-2 share-account">
           <p class="small mb-2">{{ t('jigsawShell.shareNeedsAccount') || 'Make an account to share. Then you can send links to pictures and challenges.' }}</p>
-          <play-name-account (done)="open.set(false)" />
+          <play-have-account [bringIntoView]="false" [mayContinue]="false" (continued)="accountMade()" (account)="toLogin($event)" />
         </li>
       } @else {
         <li role="none">

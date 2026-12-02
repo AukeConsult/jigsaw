@@ -1,7 +1,13 @@
 {
   "openAccount": "Ein Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Privat ist es erst, wenn du es mit einer Anmeldung bestätigt hast.",
-  "nameAccount": {"title":"Lege dein Konto an","button":"Mein Konto anlegen"},
-  "keep": {"notice":"Diese werden nur für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung gelöscht. Lege ein Konto an, um sie zu behalten und teilen zu können.","logon":"Meldest du dich bei einem vorhandenen Konto an, werden sie nicht dorthin verschoben.","button":"Konto anlegen"},
+  "nameAccount": {
+    "button": "Mein Konto anlegen"
+  },
+  "keep": {
+    "notice": "Diese werden nur für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung gelöscht. Lege ein Konto an, um sie zu behalten und teilen zu können.",
+    "logon": "Meldest du dich bei einem vorhandenen Konto an, werden sie nicht dorthin verschoben.",
+    "button": "Konto anlegen"
+  },
   "packagesHelp": {
     "lead": "Ein Paket ist eine Sammlung von Bildern, die andere kostenlos bekommen oder kaufen können.",
     "how": "So geht es",
@@ -60,33 +66,29 @@
     "easy": "Leicht"
   },
   "account": {
-    "activeBadge": "Aktiv", "openBadge": "Für alle offen",
+    "activeBadge": "Aktiv",
+    "openBadge": "Für alle offen",
     "chooseAnother": "Anderes Konto wählen",
     "logout": "Abmelden",
     "deleteMine": "Mein Konto löschen",
-    "noLogon": "Ohne Anmeldung weiter",
-    "noNeed": "Zum Spielen und Hinzufügen von Bildern brauchst du kein Konto.",
     "title": "Wer spielt?",
     "startTitle": "Wie heißt du?",
     "lookingUsers": "Konten werden gesucht…",
     "notVerified": "{{ name }} ist für andere Anmeldungen gesperrt. Du bist mit einer anderen Anmeldung angemeldet und kannst damit nicht spielen. Melde dich mit der richtigen an oder nutze einen Verknüpfungscode.",
-    "startHelp": "Gib deinen Namen ein und drücke den Knopf: Du erstellst ein neues Konto. Es ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Privat ist es erst, wenn du es mit einer Anmeldung bestätigt hast.",
-    "yourName": "Dein Name",
     "sameName": "Es gibt schon jemanden namens {{ name }}. Bist du das?",
     "thatIsMe": "Ja, das bin ich",
     "makeNewUser": "Nein, neues Konto erstellen",
     "sameNames": "Es gibt {{ count }} Personen namens {{ name }}. Wer bist du?",
     "noneOfThem": "Keiner davon, neues Konto erstellen",
-    "notOnList": "Nicht in der Liste und kein Konto?",
-    "makeMine": "Mein eigenes Konto erstellen",
     "pressName": "Drücke deinen Namen, um als du zu spielen.",
-    "chooseHelp": "Oder spiele mit einem Konto ohne Passwort: tippe darauf.",
+    "beenBefore": "Schon einmal hier gewesen?",
+    "beenBeforeHelp": "Tippe auf deinen Namen:",
+    "haveLogin": "Hast du eine Anmeldung mit E-Mail oder Google?",
+    "logIn": "Anmelden",
     "findUser": "Ein Konto suchen",
     "needsLogin": "Gesperrt",
     "nobodyFits": "Nichts passt.",
-    "startButton": "Spielen",
-    "showOthers": "Andere Konten anzeigen",
-    "backToList": "Zurück zu den Konten"
+    "showOthers": "Andere Konten anzeigen"
   },
   "edit": {
     "sectionWho": "Wer du bist",
@@ -143,7 +145,8 @@
   "helpAll": "Alle Hilfethemen",
   "infoHelp": "Hilfe",
   "infoAbout": "Über",
-  "infoTerms": "Bedingungen", "infoPrivacy": "Datenschutz",
+  "infoTerms": "Bedingungen",
+  "infoPrivacy": "Datenschutz",
   "infoInstall": "Installieren",
   "howToPlayTitle": "So spielst du",
   "howToPlay": "Wenn du Bild und Schwierigkeit gewählt hast, liegen die Teile rund um das Bild. Zieh sie an ihren Platz: Ein Teil nah an seinem Platz rastet ein, und Teile, die zusammenpassen, haften aneinander. Im Menü zeigt Ganzes Bild das fertige Bild und Nur Rand nur die Randteile. Alles wird von selbst gespeichert, du kannst also jederzeit aufhören und weitermachen.",
@@ -293,7 +296,13 @@
   "publish": "Veröffentlichen",
   "puzzelTable": "Aussehen",
   "menuPlace": "Position des Menüs",
-  "menuPlaces": {"left":"Links","right":"Rechts","top":"Oben","bottom":"Unten","floating":"Schwebend"},
+  "menuPlaces": {
+    "left": "Links",
+    "right": "Rechts",
+    "top": "Oben",
+    "bottom": "Unten",
+    "floating": "Schwebend"
+  },
   "showOngoing": "Laufende Runden auf der Startseite zeigen",
   "languageTitle": "Sprache",
   "notYourPackage": "Dieses Bild gehört zu einem Paket, das du nicht hast.",
@@ -301,7 +310,6 @@
   "filterOn": "Der Filter ist an",
   "playedBy": "Gespielte Runden: {{ rounds }} · Spieler: {{ players }}",
   "notPlayed": "Noch niemand hat es gespielt.",
-  "guestKeep": "Du spielst ohne Namen. Lege ein eigenes Konto an, um deine Bilder und Runden zu behalten: Sie bleiben dabei.",
   "close": "Schließen",
   "infoBack": "Zurück",
   "editOrDelete": "Bearbeiten oder löschen",

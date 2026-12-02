@@ -1,7 +1,13 @@
 {
   "openAccount": "Een account is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Het is pas privé nadat je het met een login hebt bevestigd.",
-  "nameAccount": {"title":"Maak je account","button":"Mijn account maken"},
-  "keep": {"notice":"Deze worden alleen voor deze browser bewaard en na 30 dagen zonder gebruik verwijderd. Maak een account om ze te houden en om te kunnen delen.","logon":"Inloggen op een account dat je al hebt verplaatst ze niet daarheen.","button":"Account maken"},
+  "nameAccount": {
+    "button": "Mijn account maken"
+  },
+  "keep": {
+    "notice": "Deze worden alleen voor deze browser bewaard en na 30 dagen zonder gebruik verwijderd. Maak een account om ze te houden en om te kunnen delen.",
+    "logon": "Inloggen op een account dat je al hebt verplaatst ze niet daarheen.",
+    "button": "Account maken"
+  },
   "packagesHelp": {
     "lead": "Een pakket is een verzameling afbeeldingen die anderen gratis kunnen krijgen of kopen.",
     "how": "Zo doe je het",
@@ -60,33 +66,29 @@
     "easy": "Makkelijk"
   },
   "account": {
-    "activeBadge": "Actief", "openBadge": "Open voor iedereen",
+    "activeBadge": "Actief",
+    "openBadge": "Open voor iedereen",
     "chooseAnother": "Ander account kiezen",
     "logout": "Uitloggen",
     "deleteMine": "Mijn account verwijderen",
-    "noLogon": "Doorgaan zonder in te loggen",
-    "noNeed": "Je hebt geen account nodig om te spelen en afbeeldingen toe te voegen.",
     "title": "Wie speelt er?",
     "startTitle": "Hoe heet je?",
     "lookingUsers": "Accounts zoeken…",
     "notVerified": "{{ name }} is vergrendeld voor andere logins. Je bent ingelogd met een andere login, dus je kunt er niet mee spelen. Log in met de juiste, of gebruik een koppelcode.",
-    "startHelp": "Typ je naam en druk op de knop: je maakt een nieuw account. Het is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Het is pas privé nadat je het met een login hebt bevestigd.",
-    "yourName": "Je naam",
     "sameName": "Er is al iemand die {{ name }} heet. Ben jij dat?",
     "thatIsMe": "Ja, dat ben ik",
     "makeNewUser": "Nee, maak een nieuw account",
     "sameNames": "Er zijn {{ count }} mensen die {{ name }} heten. Wie ben jij?",
     "noneOfThem": "Geen van hen, maak een nieuw account",
-    "notOnList": "Niet in de lijst en geen account?",
-    "makeMine": "Mijn eigen account maken",
     "pressName": "Druk op je naam om als jezelf te spelen.",
-    "chooseHelp": "Of speel met een account zonder wachtwoord: tik erop.",
+    "beenBefore": "Hier al eens geweest?",
+    "beenBeforeHelp": "Tik op je naam:",
+    "haveLogin": "Heb je een login met e-mail of Google?",
+    "logIn": "Inloggen",
     "findUser": "Een account zoeken",
     "needsLogin": "Vergrendeld",
     "nobodyFits": "Niemand past.",
-    "startButton": "Begin met spelen",
-    "showOthers": "Andere accounts tonen",
-    "backToList": "Terug naar de accounts"
+    "showOthers": "Andere accounts tonen"
   },
   "edit": {
     "sectionWho": "Wie je bent",
@@ -143,7 +145,8 @@
   "helpAll": "Alle hulponderwerpen",
   "infoHelp": "Help",
   "infoAbout": "Over",
-  "infoTerms": "Voorwaarden", "infoPrivacy": "Privacy",
+  "infoTerms": "Voorwaarden",
+  "infoPrivacy": "Privacy",
   "infoInstall": "Installeren",
   "howToPlayTitle": "Zo speel je",
   "howToPlay": "Als je een afbeelding en een moeilijkheid hebt gekozen, liggen de stukjes rond de afbeelding. Sleep ze naar hun plek: een stukje dicht bij zijn plek klikt vast, en stukjes die passen blijven aan elkaar zitten. In het menu toont Hele afbeelding het voltooide plaatje en Alleen rand alleen de randstukjes. Alles wordt vanzelf opgeslagen, dus je kunt altijd stoppen en later doorgaan.",
@@ -293,7 +296,13 @@
   "publish": "Publiceren",
   "puzzelTable": "Uiterlijk",
   "menuPlace": "Plaats van het menu",
-  "menuPlaces": {"left":"Links","right":"Rechts","top":"Boven","bottom":"Onder","floating":"Zwevend"},
+  "menuPlaces": {
+    "left": "Links",
+    "right": "Rechts",
+    "top": "Boven",
+    "bottom": "Onder",
+    "floating": "Zwevend"
+  },
   "showOngoing": "Lopende rondes op de startpagina tonen",
   "languageTitle": "Taal",
   "notYourPackage": "Deze afbeelding zit in een pakket dat je niet hebt.",
@@ -301,7 +310,6 @@
   "filterOn": "Het filter staat aan",
   "playedBy": "Gespeelde rondes: {{ rounds }} · Spelers: {{ players }}",
   "notPlayed": "Nog niemand heeft hem gespeeld.",
-  "guestKeep": "Je speelt zonder naam. Maak een eigen account om je afbeeldingen en rondes te houden: ze blijven erbij.",
   "close": "Sluiten",
   "infoBack": "Terug",
   "editOrDelete": "Bewerken of verwijderen",

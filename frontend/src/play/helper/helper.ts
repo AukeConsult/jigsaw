@@ -1,5 +1,7 @@
 import { Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit, WritableSignal, afterRenderEffect, computed, inject, input, signal, viewChild } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { isBoolean, readPreference, writePreference } from '../../app/core/preferences';
 import { MenuSpot, Spot } from './menu-spot';
@@ -53,6 +55,14 @@ export class Helper implements OnInit, OnDestroy {
   private readonly screen = inject(FullScreen);
   private readonly favorites = inject(FavoritesService);
   private readonly listFilter = inject(PlayListFilter);
+  private readonly router = inject(Router);
+  /**
+   * The page that is open, as the place Logon comes back to (`comeBack` entries): the person logs on and is straight back here, with no stop on the account page. Not the account page itself (nothing to come back to).
+   */
+  protected readonly here = toSignal(
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd), map(() => this.router.url), map((url) => (url.startsWith('/play/account') ? '' : url))),
+    { initialValue: this.router.url.startsWith('/play/account') ? '' : this.router.url },
+  );
   /** the filter of the list has some choice set: its entry has a dot, so a list that is short for that reason is not a riddle */
   protected readonly filterOn = computed(() => JigsawFilters.isOn(this.listFilter.filter()));
 

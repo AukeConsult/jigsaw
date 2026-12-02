@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { map } from 'rxjs';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
@@ -17,12 +17,12 @@ import { apiError } from '../../core/api-error';
 
 /**
  * What the login that is signed in can do about the users, for a person who has chosen no user yet (or wants another): play as one of the users that the login is verified for, make a new user
- * with the login (its name is the name of the login, to begin with), or add the login to a user with a link code that another login of that user made. Without a login signed in it is only the
- * way to sign in.
+ * with the login (its name is the name of the login, to begin with), or add the login to a user with a link code that another login of that user made. Without a login signed in it shows only the
+ * notice of why the person was sent here (the way to sign in is the question of the account page, `play-have-account`).
  */
 @Component({
   selector: 'app-my-logon-users',
-  imports: [RouterLink, TranslocoDirective, AccountAvatar, DeleteAccount],
+  imports: [TranslocoDirective, AccountAvatar, DeleteAccount],
   providers: [provideTranslocoScope('logons')],
   host: { class: 'd-block' },
   templateUrl: './my-logon-users.html',
@@ -31,7 +31,7 @@ export class MyLogonUsers {
   protected readonly auth = inject(AuthService);
   private readonly users = inject(JigsawUserService);
   private readonly logons = inject(LogonsService);
-  protected readonly landing = inject(LogonLanding);
+  private readonly landing = inject(LogonLanding);
   /** why the person was sent here, when they were (`?logon=`): the user they had belongs to other logins (`wrong`) or needs a login (`needlogin`); it is read as the address changes, since the page may already be open */
   protected readonly notice = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('logon'))), { initialValue: null });
 
@@ -65,38 +65,27 @@ export class MyLogonUsers {
     });
   }
 
-  /** the new user that is asked about before it is made: its name and user name, and whether that user name is taken (digits are added then) */
+  /** the new user that is asked about before it is made: its name and user name, and whether that user name is taken (a number is added then) */
   protected readonly newUser = signal<{ name: string; username: string; taken: boolean } | null>(null);
   /** the user that is asked about before it is deleted */
   protected readonly deleting = signal<LinkedUser | null>(null);
 
-  /** The name a new user gets: the name of the login, else the first part of its address. */
-  private newName(): string {
-    const user = this.auth.user();
-    return (user?.displayName || user?.email?.split('@')[0] || 'Player').trim();
-  }
-
   /** Shows what would be made (the name and the user name, and whether the user name is taken), so the person says yes before anything is. */
   protected async askNew(): Promise<void> {
     this.deleting.set(null);
-    const name = this.newName();
+    const name = JigsawUsers.nameFromLogin(this.auth.user());
     const username = JigsawUsers.usernameFrom(name, '');
     this.newUser.set({ name, username, taken: false });
     this.newUser.set({ name, username, taken: !!(await this.users.lookup(username)) });
   }
 
-  /** The person said yes: a new user, verified for the login from the start: its name is the name of the login, and its user name is made from it (with digits when it is taken). */
+  /** The person said yes: a new account, verified for the login from the start (`JigsawUserService.createForLogin`: the name of the login, the alias made from it, the language of the browser). */
   protected async makeNew(): Promise<void> {
     if (!this.auth.user()) return;
-    const name = this.newName();
     this.newUser.set(null);
     await this.run(async () => {
-      // the first account of a sign-in takes over what was done without a name on this device, when there is such an account
-      if (!this.auth.linked().length) await this.users.resumeAnonymous();
-      let made = await this.users.createFromName(name, undefined, false, true);
-      if (made.takenUsername) made = await this.users.createFromName(name, undefined, true, true);
-      if (made.error) throw new Error(made.error);
-      await this.auth.loadLinked();
+      const error = await this.users.createForLogin();
+      if (error) throw new Error(error);
     });
   }
 

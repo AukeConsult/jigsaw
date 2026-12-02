@@ -1,7 +1,13 @@
 {
   "openAccount": "En konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Den er først privat, når du har bekræftet den med et login.",
-  "nameAccount": {"title":"Opret din konto","button":"Opret min konto"},
-  "keep": {"notice":"Disse gemmes kun til denne browser og slettes efter 30 dage uden brug. Opret en konto for at beholde dem og for at kunne dele.","logon":"Logger du ind på en konto, du allerede har, flyttes de ikke dertil.","button":"Opret konto"},
+  "nameAccount": {
+    "button": "Opret min konto"
+  },
+  "keep": {
+    "notice": "Disse gemmes kun til denne browser og slettes efter 30 dage uden brug. Opret en konto for at beholde dem og for at kunne dele.",
+    "logon": "Logger du ind på en konto, du allerede har, flyttes de ikke dertil.",
+    "button": "Opret konto"
+  },
   "packagesHelp": {
     "lead": "En pakke er en samling billeder, som andre kan få gratis eller købe.",
     "how": "Sådan gør du",
@@ -60,33 +66,29 @@
     "easy": "Let"
   },
   "account": {
-    "activeBadge": "Aktiv", "openBadge": "Åben for alle",
+    "activeBadge": "Aktiv",
+    "openBadge": "Åben for alle",
     "chooseAnother": "Vælg en anden konto",
     "logout": "Log ud",
     "deleteMine": "Slet min konto",
-    "noLogon": "Fortsæt uden at logge ind",
-    "noNeed": "Du behøver ingen konto for at spille og tilføje billeder.",
     "title": "Hvem spiller?",
     "startTitle": "Hvad hedder du?",
     "lookingUsers": "Leder efter kontiene…",
     "notVerified": "{{ name }} er låst til andre logins. Du er logget ind med et andet login, så du kan ikke spille med den. Log ind med det rigtige, eller brug en linkkode.",
-    "startHelp": "Skriv dit navn og tryk på knappen: du opretter en ny konto. Den er åben for alle: enhver kan vælge den, se alt i den og slette den. Den er først privat, når du har bekræftet den med et login.",
-    "yourName": "Dit navn",
     "sameName": "Der er allerede en, der hedder {{ name }}. Er det dig?",
     "thatIsMe": "Ja, det er mig",
     "makeNewUser": "Nej, opret en ny konto",
     "sameNames": "Der er {{ count }}, der hedder {{ name }}. Hvem er du?",
     "noneOfThem": "Ingen af dem, opret en ny konto",
-    "notOnList": "Ikke på listen og har ingen konto?",
-    "makeMine": "Opret min egen konto",
     "pressName": "Tryk på dit navn for at spille som dig.",
-    "chooseHelp": "Eller spil med en konto uden adgangskode: tryk på den.",
+    "beenBefore": "Har du været her før?",
+    "beenBeforeHelp": "Tryk på dit navn:",
+    "haveLogin": "Har du et login med e-mail eller Google?",
+    "logIn": "Log ind",
     "findUser": "Find en konto",
     "needsLogin": "Låst",
     "nobodyFits": "Ingen passer.",
-    "startButton": "Begynd at spille",
-    "showOthers": "Vis andre konti",
-    "backToList": "Tilbage til kontiene"
+    "showOthers": "Vis andre konti"
   },
   "edit": {
     "sectionWho": "Hvem du er",
@@ -143,7 +145,8 @@
   "helpAll": "Alle hjælpeemner",
   "infoHelp": "Hjælp",
   "infoAbout": "Om",
-  "infoTerms": "Vilkår", "infoPrivacy": "Privatliv",
+  "infoTerms": "Vilkår",
+  "infoPrivacy": "Privatliv",
   "infoInstall": "Installer",
   "howToPlayTitle": "Sådan spiller du",
   "howToPlay": "Når du har valgt billede og sværhedsgrad, ligger brikkerne rundt om billedet. Træk dem derhen, hvor de hører hjemme: en brik tæt på sin plads klikker på plads, og brikker, der passer, hænger sammen. I menuen viser Hele billedet det færdige billede, og Kun kanten viser kun kantbrikkerne. Alt gemmes af sig selv, så du kan holde pause og fortsætte når som helst.",
@@ -293,7 +296,13 @@
   "publish": "Udgiv",
   "puzzelTable": "Udseende",
   "menuPlace": "Menuens placering",
-  "menuPlaces": {"left":"Venstre","right":"Højre","top":"Øverst","bottom":"Nederst","floating":"Svævende"},
+  "menuPlaces": {
+    "left": "Venstre",
+    "right": "Højre",
+    "top": "Øverst",
+    "bottom": "Nederst",
+    "floating": "Svævende"
+  },
   "showOngoing": "Vis igangværende runder på forsiden",
   "languageTitle": "Sprog",
   "notYourPackage": "Dette billede er i en pakke, du ikke har.",
@@ -301,7 +310,6 @@
   "filterOn": "Filteret er slået til",
   "playedBy": "Spillede runder: {{ rounds }} · Spillere: {{ players }}",
   "notPlayed": "Ingen har spillet den endnu.",
-  "guestKeep": "Du spiller uden navn. Opret din egen konto for at beholde dine billeder og runder: de følger med.",
   "close": "Luk",
   "infoBack": "Tilbage",
   "editOrDelete": "Rediger eller slet",

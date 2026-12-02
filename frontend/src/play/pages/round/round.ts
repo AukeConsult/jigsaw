@@ -2,6 +2,7 @@ import { Location, NgTemplateOutlet } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { LogonLanding } from '../../../app/logons/logon-landing';
 import { LanguageService } from '../../../app/core/language.service';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { BoughtService } from '../../../app/jigsaw/bought.service';
@@ -16,7 +17,7 @@ import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { BoughtPackages } from '../../../app/models/shared/bought-package';
 import { PackageItem } from '../../../app/models/shared/feed-item';
-import { PlayChoice } from '../../../app/models/shared/play';
+import { PlayChoice, Plays } from '../../../app/models/shared/play';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { HaveAccount } from '../../components/have-account/have-account';
 import { goBack } from '../../go-back';
@@ -34,7 +35,7 @@ import { ViewPicture } from '../../components/view-picture/view-picture';
  * - A **ready jigsaw** (cut already) is looked at first: its picture, what is told about it, and a button that opens the puzzle: Start the round, Continue (a round is going) or Look (it is solved: a jigsaw is not played twice).
  * **The owner of the picture, and an admin, have Edit or delete on top**: the page of the picture (`/play/mine/picture/:id?from=round`), which comes back here.
  * **The name, the picture and the facts about it** (shown or hidden) are the component `play-view-picture`, on top in every version of the page.
- * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
+ * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). **Somebody sent away to log in or make an account comes back with `?take=1` and the choice in the address, and the round starts at once** (`startIfSent`, `Plays.choiceQuery`/`choiceFromQuery`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
  */
 @Component({
   selector: 'play-round',
@@ -52,6 +53,7 @@ export class PlayRound implements OnInit {
   private readonly feed = inject(FeedService);
   private readonly language = inject(LanguageService).lang;
   private readonly router = inject(Router);
+  private readonly landing = inject(LogonLanding);
   private readonly location = inject(Location);
   private readonly address = inject(ActivatedRoute).snapshot;
   protected readonly id = this.address.paramMap.get('id') ?? '';
@@ -91,6 +93,22 @@ export class PlayRound implements OnInit {
     // a link to a private picture: its key is kept for the picture, and taken out of the address (so it is not left to be seen or copied by chance)
     if (keepShareKey(this.id, this.address.fragment)) await this.router.navigate(['/play/round', this.id], { replaceUrl: true });
     await this.read();
+    await this.startIfSent();
+  }
+
+  /**
+   * **Back from logging in or making an account for this round** (`?take=1`, sent by `toAccount`): the round starts at once, with the choice that was made before the person was sent away (it is in the address), so
+   * nothing is pressed twice. A picture with no choice in the address, or one that does not fit it, shows the choice as always. A ready jigsaw with a round going is gone on with. Nothing starts without an account that plays.
+   */
+  private async startIfSent(): Promise<void> {
+    const jigsaw = this.jigsaw();
+    if (!this.address.queryParamMap.get('take') || !jigsaw || !this.users.acting()) return;
+    if (this.state() === 'choose') {
+      const choice = Plays.choiceFromQuery(jigsaw, Object.fromEntries(this.address.queryParamMap.keys.map((key) => [key, this.address.queryParamMap.get(key)])));
+      if (choice) await this.start(choice, true);
+    } else if (this.state() === 'view' && this.played() !== 'solved') {
+      await this.openPuzzle(true);
+    }
   }
 
   /** What the page is, for who plays (read again when the player deletes a round of theirs in the list). */
@@ -132,14 +150,17 @@ export class PlayRound implements OnInit {
     if (waiting) await this.start(waiting.choice, true);
   }
 
-  /** Yes, I have one: to the account page, and back here when an account with a name plays. */
-  protected async toAccount(): Promise<void> {
-    await this.router.navigate(['/play/account'], { queryParams: { next: `/play/round/${this.id}` } });
+  /** To the sign-in page, to log in or on creating a sign-in (`signup`, `LogonLanding.toLogin`): and back here when an account with a name plays. */
+  protected async toAccount(how: 'login' | 'signup'): Promise<void> {
+    // back here the round starts at once, with the choice made so far: it goes with the address
+    const choice = this.asking()?.choice;
+    const next = `/play/round/${this.id}?${new URLSearchParams({ take: '1', ...(choice ? Plays.choiceQuery(choice) : {}) })}`;
+    await this.landing.toLogin(how, { next });
   }
 
   /** the ready jigsaw is opened: the puzzle starts a round, goes on with the one going, or shows the solved one. A visitor's first round is started here, so that the account is made only when it is asked for. */
-  protected async openPuzzle(): Promise<void> {
-    if (this.visitor() && this.played() === 'new') return this.start();
+  protected async openPuzzle(answered = false): Promise<void> {
+    if (this.visitor() && this.played() === 'new') return this.start(undefined, answered);
     await this.router.navigate(['/play/jigsaw', this.id], { replaceUrl: true });
   }
 

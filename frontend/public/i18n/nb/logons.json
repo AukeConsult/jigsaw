@@ -93,9 +93,6 @@
   },
   "myUsers": {
     "wrong": "Denne kontoen er låst til andre innlogginger. Logg inn med en av dem, eller bruk en koblingskode.",
-    "loginTitle": "Logg inn på kontoen din",
-    "loginHelp": "Med e-post og passord, eller med Google.",
-    "signInLink": "Logg inn",
     "signedInAs": "Logget inn som",
     "yourUsers": "Kontoer med denne innloggingen",
     "playAs": "Spill",
@@ -112,7 +109,7 @@
     "delete": "Slett denne kontoen",
     "deleted": "{{ name }} er slettet.",
     "confirmNew": "Lage en ny konto som heter {{ name }} med kontoaliaset {{ username }}, for innloggingen din?",
-    "confirmNewTaken": "Kontoaliaset er tatt, så det legges til fire sifre.",
+    "confirmNewTaken": "Kontoaliaset er tatt, så det legges til et tall.",
     "confirmNewYes": "Ja, lag den",
     "more": "Mer"
   }

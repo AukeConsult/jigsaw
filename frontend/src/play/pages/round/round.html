@@ -35,7 +35,7 @@
         <!-- a ready jigsaw is looked at first: the button that opens the puzzle -->
         <div class="vstack gap-2">
           @if (asking()) {
-            <play-have-account class="mt-2" [busy]="busy()" (continued)="asVisitor()" (existing)="toAccount()" />
+            <play-have-account class="mt-2" [busy]="busy()" (continued)="asVisitor()" (account)="toAccount($event)" />
           }
           <div class="d-flex flex-wrap justify-content-center gap-2 mt-2" [class.d-none]="!!asking()">
             <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="openPuzzle()">
@@ -76,7 +76,7 @@
         <!-- (hidden, not taken away, while the question is asked: what was chosen stays) -->
         <app-round-choice [class.d-none]="!!asking()" [jigsaw]="j" [solved]="solved()" [busy]="busy()" [askWho]="!visitor()" (chosen)="start($event)" (cancelled)="back()" />
         @if (asking()) {
-          <play-have-account [busy]="busy()" (continued)="asVisitor()" (existing)="toAccount()" />
+          <play-have-account [busy]="busy()" (continued)="asVisitor()" (account)="toAccount($event)" />
         }
         <ng-container *ngTemplateOutlet="howMany" />
         @if (error()) {

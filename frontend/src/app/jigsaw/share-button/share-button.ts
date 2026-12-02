@@ -1,25 +1,34 @@
-import { Component, ElementRef, HostListener, effect, inject, input, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { platformOf } from '../../core/platform';
-import { NameAccount } from '../../../play/components/name-account/name-account';
+import { forgetPreference, readPreference, writePreference } from '../../core/preferences';
+import { ShareAfterLogin, ShareWish } from '../../models/shared/share-after-login';
+import { HaveAccount } from '../../../play/components/have-account/have-account';
+import { LogonLanding } from '../../logons/logon-landing';
 import { ShareLinks } from '../share-link';
+
+/** where a button notes that it sent the person to the sign-in page, on the device (the emailed link opens in another tab) */
+const WISH_KEY = 'jigsaw.shareAfterLogin';
+const isWishOrNone = (value: unknown): value is ShareWish | null => value === null || ShareAfterLogin.isWish(value);
 
 /**
  * The Share button: it shares the page the person is on, or the address it is given. A phone or tablet opens its own share dialog. A computer gets a short list (copy the link, Facebook, Messenger, Google Chat, X, WhatsApp, e-mail), since its dialog
  * seldom has Facebook, with More for that dialog where the browser has one. A phone whose browser has no dialog gets the list too. Nothing is sent anywhere until the person chooses.
- * **For an account without a name (`needsAccount`) the press opens, in the same place, the form that makes the account** (`play-name-account`): such an account shares nothing, so the button asks for what it needs
- * where it is needed, and is the ordinary Share button once the account has its name.
+ * **For an account without a name (`needsAccount`) the press opens, in the same place, the question that makes the account** (`play-have-account`, the same dialogs as everywhere, **without Continue anonymously**: an account without a name shares nothing): the button asks for what it needs
+ * where it is needed, and is the ordinary Share button once the account has its name. **When the account is made or chosen right there, the share follows at once** (the list, or the device's dialog), with no second press: it waits only for what is sent to be known (the key of a private picture comes a moment later). **The same after the sign-in page**: before it leaves, the button notes on the device that it was pressed
+ * (`ShareAfterLogin`), and the same button on the page the sign-in comes back to opens the share as soon as the account has its name.
  */
 @Component({
   selector: 'app-share-button',
-  imports: [TranslocoDirective, NameAccount],
+  imports: [TranslocoDirective, HaveAccount],
   providers: [provideTranslocoScope('jigsawShell')],
   templateUrl: './share-button.html',
   host: { class: 'position-relative' },
 })
 export class ShareButton {
   private readonly router = inject(Router);
+  private readonly landing = inject(LogonLanding);
 
   /** what is shared instead of the page the person is on (empty: the page) */
   readonly url = input('');
@@ -56,10 +65,41 @@ export class ShareButton {
   constructor() {
     // the list is shown over the whole page (the top layer): in a row or a card, or a band that scrolls, it would else be cut, covered or put in the wrong place
     effect(() => this.list()?.nativeElement.showPopover?.());
+    // an account was made or chosen in the question, here or on the sign-in page: as soon as it has a name and there is something to send, the share opens, so the button is not pressed twice
+    effect(() => {
+      const back = ShareAfterLogin.isFor(this.wish, this.router.url, this.label());
+      if (!(this.afterAccount() || back) || this.needsAccount() || !this.url()) return;
+      untracked(() => {
+        this.afterAccount.set(false);
+        if (back) {
+          this.wish = null;
+          forgetPreference(WISH_KEY);
+        }
+        const button = this.host.nativeElement.querySelector<HTMLElement>('.share-trigger');
+        if (button) void this.share(button);
+      });
+    });
+  }
+
+  /** the question was answered here (an account was made or chosen): the share goes on by itself */
+  private readonly afterAccount = signal(false);
+  /** what a button of this page noted before the sign-in page (null: nothing, or it ran out); the button it was for takes it once */
+  private wish: ShareWish | null = readPreference(WISH_KEY, null, isWishOrNone);
+
+  /** The account is made or chosen in the question: the list of the question closes, and the share follows. */
+  protected accountMade(): void {
+    this.open.set(false);
+    this.afterAccount.set(true);
   }
 
   private page(): { url: string; title: string } {
     return { url: this.url() || window.location.origin + this.router.url.split(/[?#]/)[0], title: this.name() || document.title || "Karin's jigsaw" };
+  }
+
+  /** The way of the question that needs a sign-in: to the sign-in page, and back to this page when it is done, where the share goes on (`ShareAfterLogin`). */
+  protected toLogin(how: 'login' | 'signup'): Promise<void> {
+    writePreference(WISH_KEY, ShareAfterLogin.wish(this.router.url, this.label()));
+    return this.landing.toLogin(how, { next: this.router.url });
   }
 
   protected async press(event: MouseEvent): Promise<void> {
@@ -69,6 +109,11 @@ export class ShareButton {
       this.open.update((now) => !now);
       return;
     }
+    await this.share(button);
+  }
+
+  /** The share itself: the device's own dialog on a phone or tablet, else the list under the button. */
+  private async share(button: HTMLElement): Promise<void> {
     const { title, url } = this.page();
     this.sending = url;
     const data = { title, url, ...(this.words() ? { text: this.words() } : {}) };

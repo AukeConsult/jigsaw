@@ -93,9 +93,6 @@
   },
   "myUsers": {
     "wrong": "Det här kontot är låst till andra inloggningar. Logga in med en av dem, eller använd en länkkod.",
-    "loginTitle": "Logga in på ditt konto",
-    "loginHelp": "Med e-post och lösenord, eller med Google.",
-    "signInLink": "Logga in",
     "signedInAs": "Inloggad som",
     "yourUsers": "Konton med den här inloggningen",
     "playAs": "Spela",
@@ -112,7 +109,7 @@
     "delete": "Ta bort det här kontot",
     "deleted": "{{ name }} är borttagen.",
     "confirmNew": "Skapa ett nytt konto som heter {{ name }} med kontoaliaset {{ username }}, för din inloggning?",
-    "confirmNewTaken": "Kontoaliaset är upptaget, så fyra siffror läggs till.",
+    "confirmNewTaken": "Kontoaliaset är upptaget, så ett tal läggs till.",
     "confirmNewYes": "Ja, skapa den",
     "more": "Mer"
   }

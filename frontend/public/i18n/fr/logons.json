@@ -93,9 +93,6 @@
   },
   "myUsers": {
     "wrong": "Ce compte est verrouillé pour d'autres connexions. Connecte-toi avec l'une d'elles, ou utilise un code de liaison.",
-    "loginTitle": "Connecte-toi à ton compte",
-    "loginHelp": "Avec ton e-mail et ton mot de passe, ou avec Google.",
-    "signInLink": "Se connecter",
     "signedInAs": "Connecté en tant que",
     "yourUsers": "Comptes de cette connexion",
     "playAs": "Jouer",
@@ -112,7 +109,7 @@
     "delete": "Supprimer ce compte",
     "deleted": "{{ name }} est supprimé.",
     "confirmNew": "Créer un nouveau compte nommé {{ name }} avec l'alias {{ username }}, pour votre connexion ?",
-    "confirmNewTaken": "Cet alias est pris, quatre chiffres sont donc ajoutés.",
+    "confirmNewTaken": "Cet alias est pris, un nombre est donc ajouté.",
     "confirmNewYes": "Oui, le créer",
     "more": "Plus"
   }

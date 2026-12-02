@@ -1,7 +1,13 @@
 {
   "openAccount": "Ett konto är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Det är privat först när du har verifierat det med en inloggning.",
-  "nameAccount": {"title":"Skapa ditt konto","button":"Skapa mitt konto"},
-  "keep": {"notice":"Dessa sparas bara för den här webbläsaren och raderas efter 30 dagar utan användning. Skapa ett konto för att behålla dem och för att kunna dela.","logon":"Loggar du in på ett konto du redan har flyttas de inte dit.","button":"Skapa konto"},
+  "nameAccount": {
+    "button": "Skapa mitt konto"
+  },
+  "keep": {
+    "notice": "Dessa sparas bara för den här webbläsaren och raderas efter 30 dagar utan användning. Skapa ett konto för att behålla dem och för att kunna dela.",
+    "logon": "Loggar du in på ett konto du redan har flyttas de inte dit.",
+    "button": "Skapa konto"
+  },
   "packagesHelp": {
     "lead": "Ett paket är en samling bilder som andra kan få gratis eller köpa.",
     "how": "Så här gör du",
@@ -60,33 +66,29 @@
     "easy": "Lätt"
   },
   "account": {
-    "activeBadge": "Aktiv", "openBadge": "Öppet för alla",
+    "activeBadge": "Aktiv",
+    "openBadge": "Öppet för alla",
     "chooseAnother": "Välj ett annat konto",
     "logout": "Logga ut",
     "deleteMine": "Ta bort mitt konto",
-    "noLogon": "Fortsätt utan att logga in",
-    "noNeed": "Du behöver inget konto för att spela och lägga till bilder.",
     "title": "Vem spelar?",
     "startTitle": "Vad heter du?",
     "lookingUsers": "Letar efter kontona…",
     "notVerified": "{{ name }} är låst till andra inloggningar. Du är inloggad med en annan inloggning, så du kan inte spela med det. Logga in med rätt inloggning, eller använd en länkkod.",
-    "startHelp": "Skriv ditt namn och tryck på knappen: du skapar ett nytt konto. Det är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Det är privat först när du har verifierat det med en inloggning.",
-    "yourName": "Ditt namn",
     "sameName": "Det finns redan någon som heter {{ name }}. Är det du?",
     "thatIsMe": "Ja, det är jag",
     "makeNewUser": "Nej, skapa ett nytt konto",
     "sameNames": "Det finns {{ count }} som heter {{ name }}. Vilken är du?",
     "noneOfThem": "Ingen av dem, skapa ett nytt konto",
-    "notOnList": "Inte med på listan och har inget konto?",
-    "makeMine": "Skapa mitt eget konto",
     "pressName": "Tryck på ditt namn för att spela som du.",
-    "chooseHelp": "Eller spela med ett konto utan lösenord: tryck på det.",
+    "beenBefore": "Har du varit här förut?",
+    "beenBeforeHelp": "Tryck på ditt namn:",
+    "haveLogin": "Har du en inloggning med e-post eller Google?",
+    "logIn": "Logga in",
     "findUser": "Hitta ett konto",
     "needsLogin": "Låst",
     "nobodyFits": "Ingen passar.",
-    "startButton": "Börja spela",
-    "showOthers": "Visa andra konton",
-    "backToList": "Tillbaka till kontona"
+    "showOthers": "Visa andra konton"
   },
   "edit": {
     "sectionWho": "Vem du är",
@@ -143,7 +145,8 @@
   "helpAll": "Alla hjälpämnen",
   "infoHelp": "Hjälp",
   "infoAbout": "Om",
-  "infoTerms": "Villkor", "infoPrivacy": "Integritet",
+  "infoTerms": "Villkor",
+  "infoPrivacy": "Integritet",
   "infoInstall": "Installera",
   "howToPlayTitle": "Så här spelar du",
   "howToPlay": "När du har valt bild och svårighetsgrad ligger bitarna runt bilden. Dra dem dit de hör hemma: en bit nära sin plats klickar fast, och bitar som passar sitter ihop. I menyn visar Hela bilden den färdiga bilden och Bara kanten bara kantbitarna. Allt sparas av sig självt, så du kan sluta och fortsätta när som helst.",
@@ -293,7 +296,13 @@
   "publish": "Publicera",
   "puzzelTable": "Utseende",
   "menuPlace": "Menyns plats",
-  "menuPlaces": {"left":"Vänster","right":"Höger","top":"Överst","bottom":"Nederst","floating":"Flytande"},
+  "menuPlaces": {
+    "left": "Vänster",
+    "right": "Höger",
+    "top": "Överst",
+    "bottom": "Nederst",
+    "floating": "Flytande"
+  },
   "showOngoing": "Visa pågående omgångar på startsidan",
   "languageTitle": "Språk",
   "notYourPackage": "Den här bilden finns i ett paket du inte har.",
@@ -301,7 +310,6 @@
   "filterOn": "Filtret är på",
   "playedBy": "Spelade omgångar: {{ rounds }} · Spelare: {{ players }}",
   "notPlayed": "Ingen har spelat den ännu.",
-  "guestKeep": "Du spelar utan namn. Skapa ett eget konto för att behålla dina bilder och rundor: de följer med.",
   "close": "Stäng",
   "infoBack": "Tillbaka",
   "editOrDelete": "Redigera eller ta bort",

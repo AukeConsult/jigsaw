@@ -93,9 +93,6 @@
   },
   "myUsers": {
     "wrong": "Esta cuenta está bloqueada para otros inicios de sesión. Inicia sesión con uno de ellos, o usa un código de enlace.",
-    "loginTitle": "Inicia sesión en tu cuenta",
-    "loginHelp": "Con tu correo y contraseña, o con Google.",
-    "signInLink": "Iniciar sesión",
     "signedInAs": "Sesión iniciada como",
     "yourUsers": "Cuentas de este inicio de sesión",
     "playAs": "Jugar",
@@ -112,7 +109,7 @@
     "delete": "Eliminar esta cuenta",
     "deleted": "{{ name }} se ha eliminado.",
     "confirmNew": "¿Crear una cuenta nueva llamada {{ name }} con el alias de la cuenta {{ username }}, para tu inicio de sesión?",
-    "confirmNewTaken": "Ese alias de la cuenta está ocupado, así que se añaden cuatro cifras.",
+    "confirmNewTaken": "Ese alias de la cuenta está ocupado, así que se añade un número.",
     "confirmNewYes": "Sí, crearlo",
     "more": "Más"
   }

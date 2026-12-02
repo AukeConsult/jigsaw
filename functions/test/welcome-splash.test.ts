@@ -3,12 +3,12 @@ import { join } from "path";
 import { describe, expect, it } from "vitest";
 import { WelcomeSplash } from "../src/models";
 
-// The welcome splash: once in a session, and a session's showing counts for a day; a device that has seen it is welcomed back.
+// The welcome splash: once every 24 hours on a device; a device that has seen it is welcomed back.
 
 describe("the welcome splash", () => {
   const frontend = (file: string) => readFileSync(join(__dirname, "..", "..", "frontend", "src", file), "utf8");
 
-  it("is due when it has not been shown in the session, and again after a day", () => {
+  it("is due when it has not been shown on the device, and again after 24 hours", () => {
     const now = 1_800_000_000_000;
     expect(WelcomeSplash.TTL_MS).toBe(24 * 60 * 60 * 1000);
     expect(WelcomeSplash.isDue(null, now)).toBe(true);
@@ -17,9 +17,11 @@ describe("the welcome splash", () => {
     expect(WelcomeSplash.isDue(now - WelcomeSplash.TTL_MS, now)).toBe(true);
   });
 
-  it("is decided by what the session has, and nothing of it is kept with an account", () => {
+  it("is decided by what the device has (not the session: a new tab does not show it again within 24 hours), and nothing of it is kept with an account", () => {
     const guard = frontend("play/welcome-splash.ts");
-    expect(guard).toContain("writeSession(SHOWN_AT_KEY, shownNow)");
+    expect(guard).toContain("writePreference(SHOWN_AT_KEY, shownNow)");
+    expect(guard).toContain("readPreference<number | null>(SHOWN_AT_KEY, null, isTime)");
+    expect(guard).not.toMatch(/Session/);
     expect(guard).not.toContain("JigsawUserService");
   });
 

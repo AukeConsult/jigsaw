@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { UploadLimit } from '../../../app/jigsaw/upload-limit/upload-limit';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
-import { Router } from '@angular/router';
+import { LogonLanding } from '../../../app/logons/logon-landing';
 import { HeldPicture } from '../../held-picture';
 import { HaveAccount } from '../have-account/have-account';
 import { cameraWay } from '../../../app/core/platform';
@@ -39,7 +39,7 @@ export class PictureForm implements OnInit, OnDestroy {
   private readonly users = inject(JigsawUserService);
   /** a new visitor gets an account as they save, so who sees the picture can be chosen already */
   protected readonly mayBecomeAnonymous = () => this.users.mayBecomeAnonymous();
-  private readonly router = inject(Router);
+  private readonly landing = inject(LogonLanding);
   private readonly held = inject(HeldPicture);
   /** Save was pressed by somebody with no account here, or with one without a name: they are asked whether they have one, and told that the picture goes to an open guest account */
   protected readonly asking = signal(false);
@@ -144,11 +144,11 @@ export class PictureForm implements OnInit, OnDestroy {
     await this.n.use(draft.file);
   }
 
-  /** To the account page, to log on or choose one's account: what was chosen waits, and the person comes back here as soon as an account with a name plays. */
-  protected async toAccount(): Promise<void> {
+  /** To the sign-in page, to log in or on creating a sign-in (`signup`, `LogonLanding.toLogin`): what was chosen waits, and the person comes back here as soon as an account with a name plays. */
+  protected async toAccount(how: 'login' | 'signup'): Promise<void> {
     const file = this.n.chosenFile();
     if (file) this.held.draft.set({ file, name: this.n.name(), description: this.n.description() });
-    await this.router.navigate(['/play/account'], { queryParams: { next: '/play/mine/addpicture' } });
+    await this.landing.toLogin(how, { next: '/play/mine/addpicture' });
   }
 
   /** Save was pressed: somebody with no account here, or with one without a name, is asked first, as before a puzzle is started. */

@@ -120,6 +120,16 @@ export class LogonAccounts {
     return { id: user.id, name: user.name, username: user.username, ...(user.pictureAt ? { pictureAt: user.pictureAt } : {}), ...(user.level ? { level: user.level } : {}) };
   }
 
+  /**
+   * The accounts of a login after one of them was changed (its name, alias or picture): the same list with that account as it is now, so the list on the account page says what the account says. **The same
+   * array when nothing in it changed** (so nothing is drawn again), and the same when the account is not one of them.
+   */
+  static refreshed(linked: LinkedUser[], user: { id: string; name: string; username: string; pictureAt?: number | null }): LinkedUser[] {
+    const stale = (u: LinkedUser) => u.id === user.id && (u.name !== user.name || u.username !== user.username || (u.pictureAt ?? null) !== (user.pictureAt ?? null));
+    const now = (u: LinkedUser) => LogonAccounts.linkedUser({ ...u, name: user.name, username: user.username, pictureAt: user.pictureAt ?? undefined });
+    return linked.some(stale) ? linked.map((u) => (stale(u) ? now(u) : u)) : linked;
+  }
+
   /** A trimmed text, or null when it is empty or not a text. */
   static text(value: unknown, max = MAX_TEXT): string | null {
     if (typeof value !== 'string') return null;

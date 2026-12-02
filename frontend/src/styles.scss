@@ -4004,6 +4004,11 @@ app-round-choice > form {
   @include below($bp-sm) {
     --bs-card-spacer-x: 0.5rem;
   }
+
+  // the question of somebody who is not signed in (the account page without a card): a column as wide as the question, so Back and Delete are by it, not out on the page
+  &.account-question {
+    max-width: 26rem;
+  }
 }
 
 // a heading that groups the fields of a long form: a small icon and words over a thin rule (`first` has no room above it)

@@ -157,3 +157,26 @@ describe("the pieces a round of a picture is cut into", () => {
     expect(started.pieces.every((p) => JigsawPieces.error(p) === "")).toBe(true);
   });
 });
+
+describe("a choice in the address (the question before a round sends the person away and back)", () => {
+  const first = { columns: small.columns, rows: small.rows, snapPercent: 25 };
+
+  it("is carried in the address and read again as it was", () => {
+    for (const choice of [first, { ...first, timed: false }, { ...first, cutShape: "round" as const, private: true }, { columns: big.columns, rows: big.rows, snapPercent: 10, timed: false, private: true }]) {
+      expect(Plays.choiceFromQuery(picture, Plays.choiceQuery(choice)), JSON.stringify(choice)).toEqual(choice);
+    }
+  });
+
+  it("says only what is not usual: no clock, a shape other than classic, private", () => {
+    expect(Plays.choiceQuery(first)).toEqual({ columns: String(first.columns), rows: String(first.rows), snap: "25" });
+    expect(Object.keys(Plays.choiceQuery({ ...first, timed: false, private: true, cutShape: "round" }))).toEqual(["columns", "rows", "snap", "timed", "shape", "private"]);
+  });
+
+  it("is nothing when the address carries none, or one this picture does not allow", () => {
+    expect(Plays.choiceFromQuery(picture, {})).toBeNull();
+    expect(Plays.choiceFromQuery(picture, { columns: "7", rows: "7", snap: "25" })).toBeNull();
+    expect(Plays.choiceFromQuery(picture, { ...Plays.choiceQuery(first), snap: "13" })).toBeNull();
+    expect(Plays.choiceFromQuery(picture, { ...Plays.choiceQuery(first), columns: "abc" })).toBeNull();
+    expect(Plays.choiceFromQuery(picture, { ...Plays.choiceQuery(first), shape: "star" })).toEqual(first); // (an unknown shape is left out: classic)
+  });
+});

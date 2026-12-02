@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { JIGSAW_LANGUAGES, JigsawLanguages } from '../models/shared/language';
+import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from '../models/shared/language';
 import { registerTranslator } from './i18n';
 
 /** The languages of the app, each with its own name (as it is written in that language): the list of the model, which jigsaws and users use too. English is the source of every text. */
@@ -16,15 +16,15 @@ const isLanguage = (code: string) => JigsawLanguages.is(code);
  */
 export function browserLanguage(): string | null {
   try {
-    for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language]) {
-      const primary = (tag ?? '').toLowerCase().split('-')[0];
-      const code = primary === 'no' || primary === 'nn' ? 'nb' : primary;
-      if (isLanguage(code)) return code;
-    }
+    return JigsawLanguages.fromBrowser(navigator.languages?.length ? navigator.languages : [navigator.language]);
   } catch {
-    /* no language to read: English */
+    return null; // no language to read: English
   }
-  return null;
+}
+
+/** The language an account is made with: the browser's, else English (kept on the account from then on, and changed in its edit form). */
+export function newAccountLanguage(): string {
+  return browserLanguage() ?? DEFAULT_LANGUAGE;
 }
 
 /** The language to start in: the one chosen on this device (kept in this browser's `localStorage`, like which user plays), else the language of the browser if the app has it, else English. */

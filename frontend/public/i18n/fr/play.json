@@ -1,7 +1,13 @@
 {
   "openAccount": "Un compte est ouvert à tous : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer. Il n’est privé qu’après vérification par une connexion.",
-  "nameAccount": {"title":"Crée ton compte","button":"Créer mon compte"},
-  "keep": {"notice":"Elles sont gardées pour ce navigateur seulement, et supprimées après 30 jours sans utilisation. Crée un compte pour les garder et pouvoir partager.","logon":"Te connecter à un compte existant ne les y déplace pas.","button":"Créer un compte"},
+  "nameAccount": {
+    "button": "Créer mon compte"
+  },
+  "keep": {
+    "notice": "Elles sont gardées pour ce navigateur seulement, et supprimées après 30 jours sans utilisation. Crée un compte pour les garder et pouvoir partager.",
+    "logon": "Te connecter à un compte existant ne les y déplace pas.",
+    "button": "Créer un compte"
+  },
   "packagesHelp": {
     "lead": "Un pack est une collection d’images que les autres peuvent obtenir gratuitement ou acheter.",
     "how": "Comment faire",
@@ -60,33 +66,29 @@
     "easy": "Facile"
   },
   "account": {
-    "activeBadge": "Actif", "openBadge": "Ouvert à tous",
+    "activeBadge": "Actif",
+    "openBadge": "Ouvert à tous",
     "chooseAnother": "Choisir un autre compte",
     "logout": "Se déconnecter",
     "deleteMine": "Supprimer mon compte",
-    "noLogon": "Continuer sans se connecter",
-    "noNeed": "Tu n’as pas besoin d’un compte pour jouer et ajouter des images.",
     "title": "Qui joue ?",
     "startTitle": "Comment t'appelles-tu ?",
     "lookingUsers": "Recherche des comptes…",
     "notVerified": "{{ name }} est verrouillé pour d'autres connexions. Tu es connecté avec une autre connexion, donc tu ne peux pas jouer avec. Connecte-toi avec la bonne, ou utilise un code de liaison.",
-    "startHelp": "Écris ton nom et appuie sur le bouton : tu crées un nouveau compte. Il est ouvert à tous : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer. Il n’est privé qu’après vérification par une connexion.",
-    "yourName": "Ton nom",
     "sameName": "Il y a déjà quelqu'un qui s'appelle {{ name }}. C'est toi ?",
     "thatIsMe": "Oui, c'est moi",
     "makeNewUser": "Non, créer un nouveau compte",
     "sameNames": "Il y a {{ count }} personnes qui s'appellent {{ name }}. Laquelle es-tu ?",
     "noneOfThem": "Aucune d'elles, créer un nouveau compte",
-    "notOnList": "Pas dans la liste et pas de compte ?",
-    "makeMine": "Créer mon propre compte",
     "pressName": "Appuie sur ton nom pour jouer en ton nom.",
-    "chooseHelp": "Ou joue avec un compte sans mot de passe : appuie dessus.",
+    "beenBefore": "Déjà venu ici ?",
+    "beenBeforeHelp": "Appuie sur ton nom :",
+    "haveLogin": "Tu as une connexion avec e-mail ou Google ?",
+    "logIn": "Se connecter",
     "findUser": "Trouver un compte",
     "needsLogin": "Verrouillé",
     "nobodyFits": "Personne ne correspond.",
-    "startButton": "Commencer à jouer",
-    "showOthers": "Afficher les autres comptes",
-    "backToList": "Retour aux comptes"
+    "showOthers": "Afficher les autres comptes"
   },
   "edit": {
     "sectionWho": "Qui tu es",
@@ -143,7 +145,8 @@
   "helpAll": "Tous les sujets d’aide",
   "infoHelp": "Aide",
   "infoAbout": "À propos",
-  "infoTerms": "Conditions", "infoPrivacy": "Confidentialité",
+  "infoTerms": "Conditions",
+  "infoPrivacy": "Confidentialité",
   "infoInstall": "Installer",
   "howToPlayTitle": "Comment jouer",
   "howToPlay": "Quand tu as choisi une image et une difficulté, les pièces sont autour de l’image. Fais-les glisser à leur place : une pièce près de sa place s’emboîte, et les pièces qui vont ensemble restent liées. Dans le menu, Image entière montre l’image terminée et Bord seul montre seulement les pièces du bord. Tout est enregistré tout seul, tu peux donc t’arrêter et continuer quand tu veux.",
@@ -293,7 +296,13 @@
   "publish": "Publier",
   "puzzelTable": "Apparence",
   "menuPlace": "Position du menu",
-  "menuPlaces": {"left":"Gauche","right":"Droite","top":"Haut","bottom":"Bas","floating":"Flottant"},
+  "menuPlaces": {
+    "left": "Gauche",
+    "right": "Droite",
+    "top": "Haut",
+    "bottom": "Bas",
+    "floating": "Flottant"
+  },
   "showOngoing": "Afficher les parties en cours sur l’accueil",
   "languageTitle": "Langue",
   "notYourPackage": "Cette image fait partie d’un pack que tu n’as pas.",
@@ -301,7 +310,6 @@
   "filterOn": "Le filtre est actif",
   "playedBy": "Parties jouées : {{ rounds }} · Joueurs : {{ players }}",
   "notPlayed": "Personne ne l’a encore joué.",
-  "guestKeep": "Tu joues sans nom. Crée ton propre compte pour garder tes images et tes parties : elles te suivent.",
   "close": "Fermer",
   "infoBack": "Retour",
   "editOrDelete": "Modifier ou supprimer",

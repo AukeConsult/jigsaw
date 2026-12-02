@@ -3,15 +3,19 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { tr } from '../core/i18n';
 import { AuthService } from '../logons/auth.service';
-import { LanguageService } from '../core/language.service';
+import { LanguageService, newAccountLanguage } from '../core/language.service';
 import { environment } from '../../environments/environment';
 import { Anonymous } from '../models/shared/anonymous';
+import { LogonAccounts } from '../models/shared/logon';
 import { JigsawUserSpec, JigsawUsers, UserEdit, UserSettings } from '../models/shared/jigsaw-user';
 import { UserLevel, UserLevels } from '../models/shared/user-level';
 import { apiError } from '../core/api-error';
 import { forgetGuestId, AdminInto, rememberAdminInto, rememberAnonymousId, rememberOpenId, rememberUserId, storedAdminInto, storedAnonymousId, storedGuestId, storedUserId } from '../core/stored-user';
 import { LogonsService } from '../logons/logons.service';
 import { savesArrived } from './saves-in-flight';
+
+/** How many numbers are tried (2, 3, …) for a user name that is taken, before it is given up. */
+const ALIAS_TRIES = 50;
 
 /** Why a request about a user failed, in words for the person (the API says why when it can). */
 function reasonOf(err: unknown): string {
@@ -76,7 +80,7 @@ export class JigsawUserService {
   private async becomeAnonymous(): Promise<string> {
     const mine = storedAnonymousId();
     const had = mine ? await this.read(mine).catch(() => null) : null;
-    const account = had ?? (await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users/anonymous`, { language: this.language.lang() })));
+    const account = had ?? (await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users/anonymous`, { language: newAccountLanguage() })));
     this.choose(account);
     return account.id;
   }
@@ -196,26 +200,28 @@ export class JigsawUserService {
 
   /**
    * Makes a user from only a name, and plays as them: the user name is the name itself (`JigsawUsers.usernameFrom`). When the server says it is taken (409) nothing is made and
-   * `takenUsername` says which user name it was, so the page can show who has it and let the person choose between that user and a new one; digits are added only when that
-   * choice is made (`withDigits`: four digits to tell the two apart, tried again with other digits when those are taken). Any other trouble is given back at once.
+   * `takenUsername` says which user name it was, so the page can show who has it and let the person choose between that user and a new one. **A number is added only when it is needed**
+   * (`withDigits`): 2, then 3, and so on until the user name is free (`ALIAS_TRIES` at most), so the number is as small as it can be. Any other trouble is given back at once.
    */
   async createFromName(name: string, language?: string, withDigits = false, linkLogon = false): Promise<{ error: string; takenUsername: string }> {
     let reason = '';
-    for (let attempt = 0; attempt < (withDigits ? 5 : 1); attempt++) {
-      const username = JigsawUsers.usernameFrom(name, withDigits ? String(Math.floor(1000 + Math.random() * 9000)) : '');
-      const error = JigsawUsers.error({ username, name, language });
+    // an account is made with the language of the browser (kept on it from then on, changed in its edit form); an account without a name that has none gets it now
+    const chosen = language ?? newAccountLanguage();
+    for (let attempt = 0; attempt < (withDigits ? ALIAS_TRIES : 1); attempt++) {
+      const username = JigsawUsers.usernameFrom(name, withDigits ? String(attempt + 2) : '');
+      const error = JigsawUsers.error({ username, name, language: chosen });
       if (error) return { error, takenUsername: '' };
       try {
         // a visitor without a name gives one to the account they have (the same UID, so what is theirs stays theirs); anybody else makes a new account
-        const mine = this.anonymous() ? this.user()!.id : null;
-        const made = mine
-          ? await firstValueFrom(this.http.put<JigsawUserSpec>(this.url(mine), { username, name }))
-          : await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users`, { username, name, ...(language ? { language } : {}), ...(linkLogon ? { linkLogon: true } : {}) })); // `linkLogon`: the user is verified for the login that is signed in
-        if (mine) {
+        const had = this.anonymous() ? this.user()! : null;
+        const made = had
+          ? await firstValueFrom(this.http.put<JigsawUserSpec>(this.url(had.id), { username, name, ...(had.language ? {} : { language: chosen }) }))
+          : await firstValueFrom(this.http.post<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users`, { username, name, language: chosen, ...(linkLogon ? { linkLogon: true } : {}) })); // `linkLogon`: the user is verified for the login that is signed in
+        if (had) {
           rememberAnonymousId(null);
           if (linkLogon) await this.logons.link(made.id);
         }
-        this.choose(mine && linkLogon ? await this.read(made.id) : made);
+        this.choose(had && linkLogon ? await this.read(made.id) : made);
         return { error: '', takenUsername: '' };
       } catch (err) {
         if (!(err instanceof HttpErrorResponse && err.status === 409)) return { error: reasonOf(err), takenUsername: '' };
@@ -226,11 +232,24 @@ export class JigsawUserService {
     return { error: reason, takenUsername: '' };
   }
 
-  /** The account without a name gets one: from then on it is an account like any other that is not verified, under the same UID. The reason when it could not (the alias is taken). */
-  async giveName(username: string, name: string): Promise<string> {
-    const refused = await this.update({ username, name });
-    if (!refused) rememberAnonymousId(null);
-    return refused;
+  /**
+   * **The account of a login that has none** (`JigsawUsers.nameFromLogin`: the name of the login, else its address before the `@`): it is made at once, verified for the login, in the language of the browser, and it is
+   * the account that plays. The account without a name this browser has is the one that gets the name (the same UID: what was done without a name stays), and the alias is made from the name, with a number only when
+   * it is taken. The reason when it could not be made, or ''. Only one is made, however many calls ask at once.
+   */
+  async createForLogin(): Promise<string> {
+    this.makingForLogin ??= this.makeForLogin().finally(() => (this.makingForLogin = null));
+    return this.makingForLogin;
+  }
+  private makingForLogin: Promise<string> | null = null;
+
+  private async makeForLogin(): Promise<string> {
+    const name = JigsawUsers.nameFromLogin(this.auth.user());
+    await this.resumeAnonymous(); // the first account of a login takes over what was done without a name on this device
+    let made = await this.createFromName(name, undefined, false, true);
+    if (made.takenUsername) made = await this.createFromName(name, undefined, true, true);
+    await this.auth.loadLinked();
+    return made.error;
   }
 
   /** The user who has this user name (without the e-mail), or null when there is none or it could not be read. Does not change who plays. */
@@ -384,6 +403,8 @@ export class JigsawUserService {
   private show(user: JigsawUserSpec | null): void {
     rememberOpenId(user && !user.protected ? user.id : null);
     this.user.set(user);
+    // the list of the accounts of the sign-in says what the account says now (its alias or name was changed in the edit form)
+    if (user) this.auth.linked.update((list) => LogonAccounts.refreshed(list, user));
   }
 
   private goneInto(into: AdminInto | null): void {

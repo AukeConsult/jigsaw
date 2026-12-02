@@ -52,7 +52,6 @@ describe("the way back after logging on", () => {
       "play/pages/package/package.html",
       "play/pages/round/round.html",
       "play/pages/challenge/challenge.html",
-      "play/components/keep-notice/keep-notice.ts",
       "play/pages/account-prefs/account-prefs.ts",
       "app/jigsaw/upload-limit/upload-limit.ts",
     ];
@@ -72,9 +71,19 @@ describe("logging on", () => {
     return code.slice(from, code.indexOf("\n  }", from));
   };
 
-  it("chooses nothing: what played is let go, and the person chooses on the account page", () => {
+  it("chooses only when there is something to choose: what played is let go, and with several accounts the person chooses on the account page", () => {
     expect(go()).toContain("this.users.leave();");
-    expect(go()).not.toMatch(/selectById|select\(|openAs|playAs|ensure|resumeAnonymous|linked/);
+    expect(go()).not.toMatch(/select\(|openAs|playAs|ensure|resumeAnonymous/);
+  });
+
+  it("plays the only account of a login at once, and goes where the person was going", () => {
+    expect(go()).toContain("only.length === 1 && !(await this.users.selectById(only[0].id)) && errand.next");
+    expect(go().indexOf("this.users.leave();")).toBeLessThan(go().indexOf("selectById"));
+  });
+
+  it("has one other exception besides locking: a login that has no account gets one made from it, after what played is let go", () => {
+    expect(go()).toContain("!this.auth.linked().length && !(await this.users.createForLogin())");
+    expect(go().indexOf("this.users.leave();")).toBeLessThan(go().indexOf("createForLogin"));
   });
 
   it("is held in one place: every sign-in page hands the errand to it as it is", () => {

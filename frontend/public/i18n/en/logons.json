@@ -93,9 +93,6 @@
   },
   "myUsers": {
     "wrong": "This account is locked to other sign-ins. Sign in with one of them, or use a link code.",
-    "loginTitle": "Log in to your account",
-    "loginHelp": "With your email and password, or with Google.",
-    "signInLink": "Log in",
     "signedInAs": "Signed in as",
     "yourUsers": "Accounts of this sign-in",
     "playAs": "Play",
@@ -112,7 +109,7 @@
     "delete": "Delete this account",
     "deleted": "{{ name }} is deleted.",
     "confirmNew": "Make a new account called {{ name }} with the alias {{ username }}, for your sign-in?",
-    "confirmNewTaken": "That alias is taken, so four digits are added to it.",
+    "confirmNewTaken": "That alias is taken, so a number is added to it.",
     "confirmNewYes": "Yes, make it",
     "more": "More"
   }

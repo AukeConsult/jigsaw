@@ -1,5 +1,6 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
-  <div class="form-card full card card-body mx-auto vstack gap-2">
+  <!-- an account or a sign-in is a page in a white card; the question of somebody who is not signed in stands on the page itself, with no frame round it, in a column as wide as the question (Back above it, Delete under it) -->
+  <div class="form-card mx-auto vstack gap-2" [class.full]="framed()" [class.account-question]="!framed()" [class.card]="framed()" [class.card-body]="framed()" [class.p-3]="!framed()">
     <app-back-link />
     @if (named(); as me) {
       <!-- an account plays: it is the title, with the badge that says it is the active one, and the way to choose another and to sign out -->
@@ -104,23 +105,19 @@
       <!-- the accounts are being read: nothing to choose from yet (the form of a new account must not show for a moment first) -->
       <div class="text-body-secondary" role="status">{{ t('play.account.lookingUsers') || 'Looking for the accounts…' }}</div>
     } @else {
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <h1 class="page-title mb-0 d-flex align-items-center gap-2">
-          <i class="bi bi-person-circle text-primary" aria-hidden="true"></i>
-          {{ mode() === 'start' ? (t('play.account.startTitle') || 'What is your name?') : (t('play.account.title') || 'Who plays?') }}
-        </h1>
-        @if (mode() === 'start') {
-          <!-- the way back to the accounts: a person who came here by mistake must not have to look for it -->
-          <button type="button" class="link-action" (click)="mode.set('choose'); startError.set('')"><i class="bi bi-person-check" aria-hidden="true"></i>{{ auth.user() ? (t('play.account.showOthers') || 'Show other accounts') : (t('play.account.backToList') || 'Back to the accounts') }}</button>
-        }
-      </div>
-
-      @if (!users.user() && !auth.user()) {
-        <!-- nobody plays here, not even without a name, and nobody is signed in: first of all, the way on without logging on (rule V2) -->
-        <div>
-          <button type="button" class="btn btn-lg btn-primary w-100" (click)="goOnWithout()">{{ t('play.account.noLogon') || 'Continue without logging on' }}<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
-          <p class="form-text text-center mb-0">{{ t('play.account.noNeed') || 'You do not need an account to play and add pictures.' }}</p>
+      @if (auth.user()) {
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <h1 class="page-title mb-0 d-flex align-items-center gap-2">
+            <i class="bi bi-person-circle text-primary" aria-hidden="true"></i>
+            {{ mode() === 'start' ? (t('play.account.startTitle') || 'What is your name?') : (t('play.account.title') || 'Who plays?') }}
+          </h1>
+          @if (mode() === 'start') {
+            <!-- the way back to the accounts: a person who came here by mistake must not have to look for it -->
+            <button type="button" class="link-action" (click)="mode.set('choose')"><i class="bi bi-person-check" aria-hidden="true"></i>{{ t('play.account.showOthers') || 'Show other accounts' }}</button>
+          }
         </div>
+      } @else {
+        <h1 class="visually-hidden">{{ t('play.account.title') || 'Who plays?' }}</h1>
       }
 
       @if (blocked(); as b) {
@@ -130,91 +127,24 @@
         </div>
       }
 
-      @if (users.asksForAccount()) {
-        <!-- a visitor without a name (not for somebody signed in and verified, who has the box of their accounts below): a name and an alias, and the account they have is theirs for good, with all it has -->
-        <div class="border rounded p-3">
-          <p class="fw-semibold mb-1"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>{{ t('play.nameAccount.title') || 'Make your account' }}</p>
-          <p class="small text-body-secondary mb-2">{{ t('play.guestKeep') || 'You are playing without a name. Make your own account to keep your pictures and rounds: they stay with it.' }}</p>
-          <play-name-account />
-        </div>
-      }
-
-      <!-- signed in: the accounts the login is verified for (play as one, make a new one, delete one, add the login to one with a code); signed out: the way to log on with a verified account -->
+      <!-- signed in: the accounts the login is verified for (play as one, make a new one, delete one, add the login to one with a code); signed out: only what was said on the way here (why a login is needed) -->
       <app-my-logon-users />
 
-      @if (mode() === 'start') {
-        <!-- a person who is new only says their name: the alias is made from it. A signed-in person makes a new account in the box above, so there is no name to type then -->
-        @if (!auth.user()) {
-          <form class="vstack gap-2" (submit)="$event.preventDefault(); startNow()">
-            <p class="text-body-secondary mb-0">{{ t('play.account.startHelp') || 'Type your name and press the button: you make a new account. It is open to anyone: anybody can pick it, see everything in it and delete it. It is private only after you verify it with a sign-in.' }}</p>
-            <label class="form-label mb-0" for="play-first-name">{{ t('play.account.yourName') || 'Your name' }}</label>
-            <input id="play-first-name" name="name" class="form-control form-control-lg text-input-name" type="text" autocomplete="name" [attr.maxlength]="nameMax" required [value]="name()" (input)="name.set($any($event.target).value); sameUsers.set([])">
-            @if (startError() && !sameUsers().length) {
-              <div class="alert alert-warning py-2 small mb-0" role="alert">{{ startError() }}</div>
-            }
-            @if (sameUsers().length) {
-              <!-- somebody already has this name: which of them is the person, or is it somebody else with the same name? -->
-              <div class="alert alert-info mb-0" role="alert">
-                @if (sameUsers().length === 1) {
-                  <p class="mb-2">{{ t('play.account.sameName', { name: sameUsers()[0].name }) || 'There is already someone called ' + sameUsers()[0].name + '. Is that you?' }}</p>
-                  <div class="d-flex flex-wrap gap-2">
-                    <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="pick(sameUsers()[0])">{{ t('play.account.thatIsMe') || 'Yes, that is me' }}</button>
-                    <button type="button" class="btn btn-outline-primary" [disabled]="busy()" (click)="startNow(true)">{{ t('play.account.makeNewUser') || 'No, make a new account' }}</button>
-                  </div>
-                } @else {
-                  <p class="mb-2">{{ t('play.account.sameNames', { count: sameUsers().length, name: name().trim() }) || 'There are ' + sameUsers().length + ' people called ' + name().trim() + '. Which one is you?' }}</p>
-                  <div class="list-group mb-2">
-                    @for (user of sameUsers(); track user.id) {
-                      <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-2" [disabled]="busy()" (click)="pick(user)">
-                        <app-account-avatar [id]="user.id" [at]="user.pictureAt" />
-                        <span class="flex-grow-1"><strong>{{ user.name }}</strong><span class="text-body-secondary small ms-2">{{ user.username }}</span></span>
-                        <i class="bi bi-chevron-right text-body-secondary" aria-hidden="true"></i>
-                      </button>
-                    }
-                  </div>
-                  <button type="button" class="btn btn-outline-primary" [disabled]="busy()" (click)="startNow(true)">{{ t('play.account.noneOfThem') || 'None of them, make a new account' }}</button>
-                }
-              </div>
-            } @else {
-              <button type="submit" class="btn btn-primary" [disabled]="busy() || !name().trim()"><i class="bi bi-play-fill" aria-hidden="true"></i> {{ t('play.account.startButton') || 'Start playing' }}</button>
-            }
-          </form>
-        }
-      } @else {
-        <!-- choosing is done from the list: press a name -->
-        @if (!auth.user() && !users.anonymous()) {
-          <!-- somebody who is not on the list makes an account of their own: a clear choice of its own (a signed-in person does it in the box above) -->
-          <div class="border-bottom pb-2">
-            <p class="fw-semibold mb-2">{{ t('play.account.notOnList') || 'Not on the list and have no account?' }}</p>
-            <button type="button" class="btn btn-outline-primary w-100" (click)="mode.set('start')"><i class="bi bi-plus-lg" aria-hidden="true"></i> {{ t('play.account.makeMine') || 'Make my own account' }}</button>
-          </div>
-        }
-        <p class="text-body-secondary mb-0">{{ auth.user() ? (t('play.account.pressName') || 'Press your name to play as you.') : (t('play.account.chooseHelp') || 'Or play with an account that has no password: press it.') }}</p>
-        @if (list() === null) {
-          <div class="text-body-secondary" role="status">{{ t('play.account.lookingUsers') || 'Looking for the accounts…' }}</div>
-        } @else {
-          @if (open().length > 8) {
-            <input class="form-control" type="search" name="filter" [attr.placeholder]="t('play.account.findUser') || 'Find an account'" [attr.aria-label]="t('play.account.findUser') || 'Find an account'" [value]="filter()" (input)="filter.set($any($event.target).value)">
-          }
-          <div class="list-group">
-            @for (user of shown(); track user.id) {
-              <button type="button" class="list-group-item list-group-item-action d-flex align-items-center gap-2" (click)="pick(user)">
-                <app-account-avatar [id]="user.id" [at]="user.pictureAt" />
-                <span class="flex-grow-1"><strong>{{ user.name }}</strong><span class="text-body-secondary small ms-2">{{ user.username }}</span></span>
-                <i class="bi bi-chevron-right text-body-secondary" aria-hidden="true"></i>
-              </button>
-            } @empty {
-              <div class="list-group-item text-body-secondary">{{ t('play.account.nobodyFits') || 'Nobody fits that.' }}</div>
-            }
-          </div>
-        }
+      @if (!auth.user()) {
+        <!-- nobody is signed in and no account with a name plays: the whole of the page is the question every page asks (the dialogs, rule V2) -->
+        <play-have-account [bringIntoView]="false" (continued)="continued()" (account)="toLogin($event)" />
+      } @else if (mode() === 'choose') {
+        <!-- signed in: choosing is done from the list: press a name -->
+        <p class="text-body-secondary mb-0">{{ t('play.account.pressName') || 'Press your name to play as you.' }}</p>
+        <play-open-accounts [exclude]="mineIds()" (picked)="pick($event)" />
       }
     }
 
     <!-- deleting the account that plays, last on the page; it is asked about first -->
     @if (deleting(); as account) {
       <app-delete-account [account]="account" [before]="saveWaiting" (deleted)="deleted()" (cancelled)="deleting.set(null)" />
-    } @else if (users.user(); as mine) {
+    } @else if (framed() && users.user(); as mine) {
+      <!-- (not under the question of somebody who is not signed in: an account without a name is not deleted from there, it goes by itself after 30 days) -->
       <div class="border-top pt-2">
         <button type="button" class="link-action danger" (click)="deleting.set(mine)"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('play.account.deleteMine') || 'Delete my account' }}</button>
       </div>

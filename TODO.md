@@ -2,6 +2,25 @@
 
 Things that are decided but not done yet. Each chapter says what is there now and what is left.
 
+## Taking a challenge without an account: what is left
+
+Built and described in `docs/guide/users-and-logon.md`, "Taking a challenge without an account: the steps". What is left (step numbers as there):
+
+- [ ] **C.3** A line on the account page and the sign-in pages when `next` is a challenge: "Log in to take …'s challenge" (texts in nine languages).
+- [ ] **C.4** Keep `next` in the link of the verification email (`registerWithEmail` in `auth.service.ts`).
+- [ ] **D** Look again at a person who is logged on and takes a challenge (situation 1A).
+- [ ] Look at the new question (`play-have-account`: the three ways and the name form), the sign-in page opened on creating one (`?signup=1`) and the account made from a login in a browser, once browser checks are on again (`scripts/visitor-routes.py`).
+- [ ] A login that is only added to an account with a link code makes an extra account first (B.3): decide if the link-code way needs to skip it.
+
+## The question every page asks: the dialogs D1 to D4
+
+Decided 2026-12-02 and described in `docs/guide/users-and-logon.md`, "The question every page asks" (D1 to D4) and "Situation 3":
+
+- [x] Built 2026-12-02: `play-have-account` is a stepped dialog (do you have an account / which account / which to make / your name); the account page of somebody not signed in is only it; the old two-part version and its texts are taken away (English).
+- [ ] **Translate the dialog texts into the other eight languages** (`jigsawNew.json`: the new keys `haveTitle`, `haveYes`, `haveNo`, `haveAnonymous`, `whichHave`, `logInWith`, `useGuest`, `pressYourName`, `whichMake`, `makeGuest`, `makeLogin`, `yourName`, `play`, `guestOpen`, the old `haveAccount*`/`guest*` keys out; `play.json`: the new `account.noGuests`, and out `account.beenBefore`, `account.beenBeforeHelp`, `account.haveLogin`, `account.logIn`, `openAccount`, `nameAccount`; `help/account.md`, the Sign out bullet, the Delete bullet and the last bullet) once the dialogs are final. `npm run check:i18n` fails until then.
+- [ ] Look at it in the browser once (browser checks are paused).
+- [ ] Decide: the wording Logon / Log in / Who plays?; the account without a name made late.
+
 ## Take a photo (switched off)
 
 Taking a photo to make a picture of is switched off for now: nothing in the app offers it. Choosing a picture file works as before.

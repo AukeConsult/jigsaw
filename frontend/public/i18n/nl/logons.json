@@ -93,9 +93,6 @@
   },
   "myUsers": {
     "wrong": "Dit account is vergrendeld voor andere logins. Log in met een ervan, of gebruik een koppelcode.",
-    "loginTitle": "Meld je aan bij je account",
-    "loginHelp": "Met je e-mail en wachtwoord, of met Google.",
-    "signInLink": "Aanmelden",
     "signedInAs": "Ingelogd als",
     "yourUsers": "Accounts van deze login",
     "playAs": "Spelen",
@@ -112,7 +109,7 @@
     "delete": "Dit account verwijderen",
     "deleted": "{{ name }} is verwijderd.",
     "confirmNew": "Een nieuw account met de naam {{ name }} en de accountalias {{ username }} maken voor je login?",
-    "confirmNewTaken": "Die accountalias is bezet, dus er komen vier cijfers bij.",
+    "confirmNewTaken": "Die accountalias is bezet, dus er komt een cijfer bij.",
     "confirmNewYes": "Ja, maak aan",
     "more": "Meer"
   }

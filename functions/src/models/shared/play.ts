@@ -170,6 +170,35 @@ export class Plays {
     return Plays.privateError(c.private);
   }
 
+  /**
+   * A choice as the parameters of an address, so it goes away with the person and comes back (the question "How do you want to go on?" sends somebody to log on or make an account, and the round is then
+   * started with what they chose): `columns`, `rows` and `snap`, and `timed=0`, `shape` and `private=1` only when they are not the usual.
+   */
+  static choiceQuery(choice: PlayChoice): Record<string, string> {
+    return {
+      columns: String(choice.columns),
+      rows: String(choice.rows),
+      snap: String(choice.snapPercent),
+      ...(choice.timed === false ? { timed: '0' } : {}),
+      ...(CutShapes.kept(choice.cutShape) ? { shape: choice.cutShape as string } : {}),
+      ...(choice.private === true ? { private: '1' } : {}),
+    };
+  }
+
+  /** The choice an address carries (`choiceQuery`), or null when it carries none, or what it carries is not a choice this picture allows. */
+  static choiceFromQuery(jigsaw: Pick<JigsawSpec, 'kind' | 'width' | 'height'>, query: Record<string, unknown>): PlayChoice | null {
+    const whole = (v: unknown) => (typeof v === 'string' && /^\d+$/.test(v) ? Number(v) : NaN);
+    const choice: PlayChoice = {
+      columns: whole(query['columns']),
+      rows: whole(query['rows']),
+      snapPercent: whole(query['snap']),
+      ...(query['timed'] === '0' ? { timed: false } : {}),
+      ...(CutShapes.is(query['shape']) ? { cutShape: query['shape'] } : {}),
+      ...(query['private'] === '1' ? { private: true } : {}),
+    };
+    return Plays.choiceError(jigsaw, choice) ? null : choice;
+  }
+
   /** The reason a choice of a private or public round is not allowed, or '': true (private), false or nothing (public). */
   static privateError(value: unknown): string {
     return value === undefined || typeof value === 'boolean' ? '' : 'Say whether the round is private: yes or no.';

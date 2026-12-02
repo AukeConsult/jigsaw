@@ -1,0 +1,108 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+
+// The dialogs D1 to D4 of `play-have-account` (docs/guide/users-and-logon.md, "The question every page asks"): one question on each screen, at most three buttons, Back everywhere but on the first. The page has no
+// tests of its own: these read it.
+
+const front = (file: string) => readFileSync(join(__dirname, "../../frontend/src/play", file), "utf8").replace(/\r\n/g, "\n");
+const dialog = "components/have-account/";
+/** the number of buttons that go on (the primary ones) in the template of a step */
+const buttons = (file: string) => (front(dialog + file).match(/<button[^>]*class="btn btn-/g) ?? []).length;
+
+describe("the dialogs of play-have-account", () => {
+  it("D1 asks only whether the person has an account, with three buttons: have, have not, continue anonymously", () => {
+    const start = front(dialog + "account-start.ts");
+    for (const text of ["haveTitle", "haveYes", "haveNo", "haveAnonymous"]) expect(start, text).toContain(`jigsawNew.${text}`);
+    expect(buttons("account-start.ts")).toBe(3);
+    // it never offers a kind of account (those come after)
+    expect(start).not.toMatch(/guest|login|password/i);
+  });
+
+  it("every screen has at most three buttons that go on", () => {
+    for (const file of ["account-start.ts", "account-have.ts", "account-make.ts"]) expect(buttons(file), file).toBeLessThanOrEqual(3);
+    expect(buttons("account-have.ts")).toBe(2);
+    expect(buttons("account-make.ts")).toBe(2);
+  });
+
+  it("D2 leads to the sign-in page (login) or to the list of the guest accounts; D3 to the name (D4) or to the sign-in page on creating one", () => {
+    const main = front(dialog + "have-account.ts");
+    expect(main).toContain(`(login)="account.emit('login')" (guest)="step.set('guests')"`);
+    expect(main).toContain(`(guest)="step.set('name')" (login)="account.emit('signup')"`);
+    expect(main).toContain(`(have)="step.set('have')" (none)="step.set('make')" [mayContinue]="mayContinue()" (anonymous)="continued.emit()"`);
+  });
+
+  it("has Back on every screen but the first, to the screen before", () => {
+    const main = front(dialog + "have-account.ts");
+    expect(main).toContain("{ start: null, have: 'start', guests: 'have', make: 'start', name: 'make' }");
+    expect(main).toContain("play.infoBack");
+  });
+
+  it("says that a guest account is open only on the screens of the guest account (D2.B and D4)", () => {
+    const open = (file: string) => front(dialog + file).includes("jigsawNew.guestOpen");
+    expect(open("account-guests.ts")).toBe(true);
+    expect(open("account-name.ts")).toBe(true);
+    for (const file of ["account-start.ts", "account-have.ts", "account-make.ts"]) expect(open(file), file).toBe(false);
+  });
+
+  it("lists only the open accounts, the last used first, and says when there are none", () => {
+    const list = front("components/open-accounts/open-accounts.ts");
+    expect(list).toContain("!u.protected");
+    expect(list).toContain("JigsawUsers.byLastUsed");
+    expect(list).toContain("play.account.noGuests");
+  });
+
+  it("makes the guest account with a plain alias first, and asks 'Is that you?' before a new one when an open account has the name", () => {
+    const name = front(dialog + "account-name.ts");
+    expect(name).toContain("createFromName(name)");
+    expect(name).toContain("if (made.takenUsername) made = await this.users.createFromName(name, undefined, true)");
+    expect(name).toContain("!u.protected && (JigsawUsers.matches(u, name) || u.username === alias)");
+    expect(name).toContain("play.account.sameName");
+  });
+
+  it("has no Continue anonymously where an account is needed: the Share list and the notice over My pictures and My rounds", () => {
+    expect(front(dialog + "account-start.ts")).toContain("@if (mayContinue())");
+    for (const file of ["components/keep-notice/keep-notice.ts", "../app/jigsaw/share-button/share-button.html"]) {
+      expect(front(file), file).toContain('<play-have-account');
+      expect(front(file), file).toContain('[mayContinue]="false"');
+    }
+    // Share and Challenge are the one button: once the account is made there, the share follows with no second press
+    const share = front("../app/jigsaw/share-button/share-button.ts");
+    expect(share).toContain('accountMade()');
+    expect(share).toContain("if (!(this.afterAccount() || back) || this.needsAccount() || !this.url()) return;");
+    expect(front("../app/jigsaw/challenge-button/challenge-button.ts")).toContain("<app-share-button");
+    // the old form of a name and an alias is gone
+    expect(front("components/keep-notice/keep-notice.ts")).not.toContain("play-name-account");
+  });
+
+  it("sends Logon from the menu to the account page with the page that is open as next, so logging on comes straight back", () => {
+    expect(front("helper/menus.ts")).toContain("english: 'Logon', comeBack: true");
+    expect(front("helper/helper.html")).toContain('[queryParams]="item.comeBack ? { next: here() } : null"');
+    // not from the account page itself (nothing to come back to)
+    expect(front("helper/helper.ts")).toContain("url.startsWith('/play/account') ? '' : url");
+  });
+
+  it("ends the home page menu of somebody who is logged on with neither the person icon nor Sign out (Sign out is on the account page)", () => {
+    const menus = front("helper/menus.ts");
+    expect(menus).toContain("...(user.anonymous ? [PERSON] : [])]");
+    expect(menus).not.toContain("play.account.logout");
+    expect(front("helper/helper.html")).not.toContain("signOut");
+    expect(front("helper/helper.ts")).not.toContain("signOut");
+  });
+
+  it("has no Delete my account under the question of somebody who is not signed in", () => {
+    expect(front("pages/account/account.html")).toContain("@else if (framed() && users.user(); as mine)");
+  });
+
+  it("is the one way every page goes to the sign-in page, both ways to /login", () => {
+    for (const file of ["pages/round/round.ts", "pages/challenge/challenge.ts", "components/picture-form/picture-form.ts", "pages/account/account.ts", "components/keep-notice/keep-notice.ts", "../app/jigsaw/share-button/share-button.ts"]) {
+      const code = front(file);
+      expect(code, file).toContain("this.landing.toLogin(");
+      expect(code, file).not.toContain("'/play/account' : '/login'");
+      expect(code, file).not.toMatch(/\[how === 'signup' \? '\/login'/);
+    }
+    const landing = readFileSync(join(__dirname, "../../frontend/src/app/logons/logon-landing.ts"), "utf8");
+    expect(landing).toContain("async toLogin(how: 'login' | 'signup'");
+    expect(landing).toContain("...(how === 'signup' ? { signup: '1' } : {})");
+  });
+});

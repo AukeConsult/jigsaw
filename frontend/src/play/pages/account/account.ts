@@ -1,10 +1,9 @@
-import { NameAccount } from '../../components/name-account/name-account';
+import { HaveAccount } from '../../components/have-account/have-account';
+import { OpenAccounts } from '../../components/open-accounts/open-accounts';
 import { Component, OnDestroy, OnInit, effect, inject, signal, untracked, computed } from '@angular/core';
 import { DeleteAccount } from '../../../app/jigsaw/delete-account/delete-account';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { LanguageService } from '../../../app/core/language.service';
-import { preferenceSignal } from '../../../app/core/preferences';
 import { AccountAvatar } from '../../../app/jigsaw/account-avatar/account-avatar';
 import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
@@ -12,7 +11,7 @@ import { AuthService } from '../../../app/logons/auth.service';
 import { LogonLanding } from '../../../app/logons/logon-landing';
 import { MyLogonUsers } from '../../../app/logons/my-logon-users/my-logon-users';
 import { UserLogins } from '../../../app/logons/user-logins/user-logins';
-import { JigsawUsers, JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, USER_NAME_MAX } from '../../../app/models/shared/jigsaw-user';
+import { JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, USER_NAME_MAX } from '../../../app/models/shared/jigsaw-user';
 import { AccountEdit } from '../../../app/jigsaw/account-edit';
 import { BackLink } from '../../../app/back-link/back-link';
 import { LogonReturn } from '../../../app/models/shared/logon';
@@ -22,12 +21,11 @@ import { map } from 'rxjs';
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
  * login to one with a link code; `app-user-logins`, the logins verified for the account that plays; and `app-account-avatar`) An account that plays is shown
- * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. At the bottom, the account that plays (with a name or without) can be deleted (`app-delete-account`). When nobody plays and nobody is signed in, first of all is the way on without logging on; a signed-in person has the box of their accounts, and anybody chooses an account from the list (only open ones are listed: for a locked one a person logs on first) or makes one by
- * saying their name (an account that is open to anyone).
+ * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. At the bottom, the account that plays (with a name) can be deleted (`app-delete-account`); not an account without a name, which has only the question and goes by itself after 30 days. **Somebody who is not signed in, and has no account with a name, has nothing on the page but the question every page asks, `play-have-account`** (the dialogs D1 to D4: do you have an account, log in, press your name, make a guest account or one with a login, or continue anonymously); a signed-in person has the box of their accounts and the list of the open ones to press a name in (`play-open-accounts`; for a locked one a person logs on first).
  */
 @Component({
   selector: 'play-account',
-  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, NameAccount, DeleteAccount, BackLink],
+  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, BackLink],
   providers: [provideTranslocoScope('play', 'userLevels'), AccountEdit],
   host: { class: 'd-block' },
   templateUrl: './account.html',
@@ -38,7 +36,8 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly users = inject(JigsawUserService);
   /** the account that plays when it has a name (a visitor without one sees the page of choosing and making an account) */
   protected readonly named = computed(() => (this.users.anonymous() ? null : this.users.user()));
-  private readonly language = inject(LanguageService);
+  /** whether the page is a white card: an account that plays, or a sign-in; the question of somebody who is not signed in has no frame */
+  protected readonly framed = computed(() => !!this.named() || !!this.auth.user());
   private readonly router = inject(Router);
   protected readonly edit = inject(AccountEdit);
   protected readonly usernameMin = USERNAME_MIN;
@@ -49,15 +48,10 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly ready = signal(false);
   /** `start`: a new person says their name (or, signed in, has the box of the accounts of the login); `choose`: the list of the accounts */
   protected readonly mode = signal<'start' | 'choose'>('start');
-  protected readonly filter = preferenceSignal('play.userFilter', '', (v): v is string => typeof v === 'string');
-  protected readonly name = signal('');
+  /** the accounts the signed-in login is verified for: not in the list to press a name in (they are in their own box) */
+  protected readonly mineIds = computed(() => this.auth.linked().map((u) => u.id));
   protected readonly nameMax = USER_NAME_MAX;
   protected readonly bioMax = USER_BIO_MAX;
-  protected readonly busy = signal(false);
-  /** what went wrong with the name that was said */
-  protected readonly startError = signal('');
-  /** the accounts that already have the name that was said (none: nobody): the person is asked which of them is them (or none) before a new account is made */
-  protected readonly sameUsers = signal<JigsawUserSpec[]>([]);
   /** An account the person chose but cannot play as, and why: nobody is signed in, or the login that is signed in is not verified for it. Nothing was switched. */
   protected readonly blocked = signal<{ name: string } | null>(null);
 
@@ -94,8 +88,8 @@ export class PlayAccount implements OnInit, OnDestroy {
   }
 
   async ngOnInit(): Promise<void> {
+    // (the page does not wait for the list of the accounts: the dialogs read it where they need it, and `list` is read by the effect above, for Choose another account)
     try {
-      this.list.set(await this.users.list());
       await this.auth.ready;
       // a locked account nobody is signed in with is let go: the page is then that of somebody who is signed out
       await this.users.load();
@@ -103,25 +97,10 @@ export class PlayAccount implements OnInit, OnDestroy {
       // a person who is not signed in sees the accounts to choose from; a signed-in person sees the box of their accounts first
       if (!this.auth.user()) this.mode.set('choose');
     } catch {
-      this.list.set([]);
+      /* the page is shown as for somebody signed out */
     } finally {
       this.ready.set(true);
     }
-  }
-
-  /**
-   * The accounts that can be chosen: **only the open ones**. A locked account is not listed (one logs on to play with it, and then it is in the box above the list), and neither are the ones the signed-in login is
-   * verified for, which are in that box.
-   */
-  protected open(): JigsawUserSpec[] {
-    const mine = new Set(this.auth.linked().map((u) => u.id));
-    return (this.list() ?? []).filter((u) => !u.protected && !mine.has(u.id)).sort(JigsawUsers.byLastUsed);
-  }
-
-  /** the open accounts that fit what is typed (the name or the alias) */
-  protected shown(): JigsawUserSpec[] {
-    const text = this.filter().trim().toLowerCase();
-    return this.open().filter((u) => !text || u.name.toLowerCase().includes(text) || u.username.includes(text));
   }
 
   /**
@@ -133,31 +112,6 @@ export class PlayAccount implements OnInit, OnDestroy {
     const result = await this.users.playAs(user);
     if (result === 'logon') await this.router.navigate(['/login'], { queryParams: { ...this.landing.errandQuery(), notice: 'needlogin' } }); // the login page says the account is locked, and the person comes back to this page
     else if (result === 'blocked') this.blocked.set({ name: user.name });
-  }
-
-  /**
-   * A new person has said their name: when somebody already has it (what was typed is found in a name or an alias, or is the alias it would make) the person is asked, "is that you?" (a list to choose from when several have it),
-   * and chooses between playing as one of them and making a new account (`force`, with digits to tell them apart). Otherwise the account is made from the name (`JigsawUserService.createFromName`).
-   */
-  protected async startNow(force = false): Promise<void> {
-    if (!force) {
-      const username = JigsawUsers.usernameFrom(this.name(), '');
-      const same = (this.list() ?? []).filter((u) => JigsawUsers.matches(u, this.name()) || u.username === username);
-      if (same.length) return this.sameUsers.set(same);
-    }
-    this.busy.set(true);
-    this.startError.set('');
-    const made = await this.users.createFromName(this.name(), this.language.lang(), force);
-    if (made.takenUsername) {
-      // the server says somebody has the alias (the list may not have shown it): who is it? the person chooses between that account and a new one
-      const owner = await this.users.lookup(made.takenUsername);
-      this.busy.set(false);
-      if (owner) return this.sameUsers.set([owner]);
-      return this.startError.set(made.error);
-    }
-    this.busy.set(false);
-    if (made.error) return this.startError.set(made.error);
-    await this.refreshList();
   }
 
   /** Reads the list of the accounts again (one was made or changed), so the list to choose from is current. A failure leaves the list as it was. */
@@ -180,14 +134,23 @@ export class PlayAccount implements OnInit, OnDestroy {
     this.deleting.set(null);
     this.users.leave();
     this.edit.editing.set(false);
-    this.mode.set(this.list()?.length ? 'choose' : 'start');
+    this.mode.set(!this.auth.user() || this.list()?.length ? 'choose' : 'start');
   }
 
-  /** Continue without logging on: the account without a name this browser had plays again, with what was done with it, and the person goes on. */
-  protected async goOnWithout(): Promise<void> {
+  /**
+   * The question was answered with a way that needs no sign-in (`play-have-account`). **Play anonymously**: the account without a name this browser had plays again, with what was done with it, and the person goes
+   * on (`next`, else home). **A guest account was made, or an open account chosen** (an account with a name plays now): the person goes to `next`, or stays, and the page shows the account.
+   */
+  protected async continued(): Promise<void> {
     await this.users.resumeAnonymous();
     const next = this.errand().next;
-    await this.router.navigateByUrl(next && !next.startsWith('/jigsaw') ? next : '/'); // (not a page of the admin: that needs an account)
+    if (next && !next.startsWith('/jigsaw')) return void (await this.router.navigateByUrl(next)); // (not a page of the admin: that needs an account)
+    if (this.users.anonymous() || !this.users.user()) await this.router.navigateByUrl('/');
+  }
+
+  /** The way that needs a sign-in (`play-have-account`): the sign-in page, on creating one or to log in, and back here with what the page was asked for. */
+  protected toLogin(how: 'login' | 'signup'): Promise<void> {
+    return this.landing.toLogin(how);
   }
 
   /** Sign out (`LogonLanding.signOut`): what is waiting in the edit page is saved first, as the account it belongs to. */

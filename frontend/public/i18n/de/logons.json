@@ -93,9 +93,6 @@
   },
   "myUsers": {
     "wrong": "Dieses Konto ist für andere Anmeldungen gesperrt. Melde dich mit einer davon an oder benutze einen Verknüpfungscode.",
-    "loginTitle": "Melde dich bei deinem Konto an",
-    "loginHelp": "Mit E-Mail und Passwort oder mit Google.",
-    "signInLink": "Anmelden",
     "signedInAs": "Angemeldet als",
     "yourUsers": "Konten dieser Anmeldung",
     "playAs": "Spielen",
@@ -112,7 +109,7 @@
     "delete": "Dieses Konto löschen",
     "deleted": "{{ name }} ist gelöscht.",
     "confirmNew": "Ein neues Konto namens {{ name }} mit dem Konto-Alias {{ username }} für Ihre Anmeldung anlegen?",
-    "confirmNewTaken": "Der Konto-Alias ist vergeben, deshalb werden vier Ziffern angehängt.",
+    "confirmNewTaken": "Der Konto-Alias ist vergeben, deshalb wird eine Zahl angehängt.",
     "confirmNewYes": "Ja, anlegen",
     "more": "Mehr"
   }

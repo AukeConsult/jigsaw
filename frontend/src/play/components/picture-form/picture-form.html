@@ -168,7 +168,7 @@
         } @else {
           @if (asking()) {
             <!-- somebody with no account here: they may have one from before, so it is asked before one is made -->
-            <play-have-account [busy]="!n.canSave()" (continued)="save()" (existing)="toAccount()" />
+            <play-have-account [busy]="!n.canSave()" (continued)="save()" (account)="toAccount($event)" />
           } @else {
             @if (mustSignIn()) {
               <p class="alert alert-warning py-2 small text-center" role="status">{{ t('jigsawNew.signInFirst') || 'Your account is locked: sign in before you save the picture to it.' }}</p>
@@ -176,7 +176,7 @@
             <div class="d-flex flex-wrap justify-content-center gap-2">
               <a class="btn btn-outline-secondary" routerLink="/">{{ t('jigsawNew.cancel') || 'Cancel' }}</a>
               @if (mustSignIn()) {
-                <button type="button" class="btn btn-primary" (click)="toAccount()"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>{{ t('jigsawNew.signIn') || 'Sign in' }}</button>
+                <button type="button" class="btn btn-primary" (click)="toAccount('login')"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>{{ t('jigsawNew.signIn') || 'Sign in' }}</button>
               } @else {
                 <button type="button" class="btn btn-primary" [disabled]="!n.canSave() || limit.full()" (click)="pressSave()">
                   @if (n.saving()) { {{ t('play.picture.saving') || 'Saving the picture…' }} } @else { <i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawNew.saveNew') || 'Save' }} }

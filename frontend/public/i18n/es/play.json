@@ -1,7 +1,13 @@
 {
   "openAccount": "Una cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Solo es privada cuando la verificas con un inicio de sesión.",
-  "nameAccount": {"title":"Crea tu cuenta","button":"Crear mi cuenta"},
-  "keep": {"notice":"Se guardan solo para este navegador y se borran tras 30 días sin uso. Crea una cuenta para conservarlas y poder compartir.","logon":"Iniciar sesión en una cuenta que ya tienes no las traslada allí.","button":"Crear cuenta"},
+  "nameAccount": {
+    "button": "Crear mi cuenta"
+  },
+  "keep": {
+    "notice": "Se guardan solo para este navegador y se borran tras 30 días sin uso. Crea una cuenta para conservarlas y poder compartir.",
+    "logon": "Iniciar sesión en una cuenta que ya tienes no las traslada allí.",
+    "button": "Crear cuenta"
+  },
   "packagesHelp": {
     "lead": "Un paquete es una colección de imágenes que otros pueden obtener gratis o comprar.",
     "how": "Cómo se hace",
@@ -60,33 +66,29 @@
     "easy": "Fácil"
   },
   "account": {
-    "activeBadge": "Activa", "openBadge": "Abierta a todos",
+    "activeBadge": "Activa",
+    "openBadge": "Abierta a todos",
     "chooseAnother": "Elegir otra cuenta",
     "logout": "Cerrar sesión",
     "deleteMine": "Eliminar mi cuenta",
-    "noLogon": "Seguir sin iniciar sesión",
-    "noNeed": "No necesitas una cuenta para jugar y añadir imágenes.",
     "title": "¿Quién juega?",
     "startTitle": "¿Cómo te llamas?",
     "lookingUsers": "Buscando las cuentas…",
     "notVerified": "{{ name }} está bloqueada para otros inicios de sesión. Has iniciado sesión con otro, así que no puedes jugar con ella. Inicia sesión con el correcto, o usa un código de enlace.",
-    "startHelp": "Escribe tu nombre y pulsa el botón: creas una cuenta nueva. Está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Solo es privada cuando la verificas con un inicio de sesión.",
-    "yourName": "Tu nombre",
     "sameName": "Ya hay alguien que se llama {{ name }}. ¿Eres tú?",
     "thatIsMe": "Sí, soy yo",
     "makeNewUser": "No, crear una cuenta nueva",
     "sameNames": "Hay {{ count }} personas que se llaman {{ name }}. ¿Cuál eres tú?",
     "noneOfThem": "Ninguna de ellas, crear una cuenta nueva",
-    "notOnList": "¿No estás en la lista y no tienes cuenta?",
-    "makeMine": "Crear mi propia cuenta",
     "pressName": "Pulsa tu nombre para jugar como tú.",
-    "chooseHelp": "O juega con una cuenta sin contraseña: púlsala.",
+    "beenBefore": "¿Ya has estado aquí?",
+    "beenBeforeHelp": "Pulsa tu nombre:",
+    "haveLogin": "¿Tienes un inicio de sesión con correo o Google?",
+    "logIn": "Iniciar sesión",
     "findUser": "Buscar una cuenta",
     "needsLogin": "Bloqueada",
     "nobodyFits": "Nadie coincide.",
-    "startButton": "Empezar a jugar",
-    "showOthers": "Mostrar otras cuentas",
-    "backToList": "Volver a las cuentas"
+    "showOthers": "Mostrar otras cuentas"
   },
   "edit": {
     "sectionWho": "Quién eres",
@@ -143,7 +145,8 @@
   "helpAll": "Todos los temas de ayuda",
   "infoHelp": "Ayuda",
   "infoAbout": "Acerca de",
-  "infoTerms": "Condiciones", "infoPrivacy": "Privacidad",
+  "infoTerms": "Condiciones",
+  "infoPrivacy": "Privacidad",
   "infoInstall": "Instalar",
   "howToPlayTitle": "Cómo jugar",
   "howToPlay": "Cuando hayas elegido imagen y dificultad, las piezas están alrededor de la imagen. Arrástralas a su sitio: una pieza cerca de su lugar encaja, y las piezas que casan quedan unidas. En el menú, Imagen entera muestra la imagen terminada y Solo bordes muestra solo las piezas del borde. Todo se guarda solo, así que puedes parar y seguir cuando quieras.",
@@ -293,7 +296,13 @@
   "publish": "Publicar",
   "puzzelTable": "Aspecto",
   "menuPlace": "Posición del menú",
-  "menuPlaces": {"left":"Izquierda","right":"Derecha","top":"Arriba","bottom":"Abajo","floating":"Flotante"},
+  "menuPlaces": {
+    "left": "Izquierda",
+    "right": "Derecha",
+    "top": "Arriba",
+    "bottom": "Abajo",
+    "floating": "Flotante"
+  },
   "showOngoing": "Mostrar las partidas en curso en la portada",
   "languageTitle": "Idioma",
   "notYourPackage": "Esta imagen está en un paquete que no tienes.",
@@ -301,7 +310,6 @@
   "filterOn": "El filtro está activado",
   "playedBy": "Partidas jugadas: {{ rounds }} · Jugadores: {{ players }}",
   "notPlayed": "Nadie lo ha jugado todavía.",
-  "guestKeep": "Juegas sin nombre. Crea tu propia cuenta para conservar tus imágenes y partidas: se quedan contigo.",
   "close": "Cerrar",
   "infoBack": "Volver",
   "editOrDelete": "Editar o eliminar",

@@ -117,6 +117,15 @@ export class JigsawUsers {
   }
 
   /**
+   * The name of the account that is made for a login that has none: what the login says its name is, else the part of its address before the `@`, else "Player" (never empty, at most `USER_NAME_MAX`
+   * characters). The alias is made from it with `usernameFrom`; the person changes both in the account's edit form.
+   */
+  static nameFromLogin(login: { displayName?: string | null; email?: string | null } | null | undefined): string {
+    const found = (login?.displayName ?? '').trim() || (login?.email ?? '').split('@')[0].trim() || 'Player';
+    return found.slice(0, USER_NAME_MAX).trim();
+  }
+
+  /**
    * A user name made from a person's name, for somebody who only said their name: accents taken off, small letters and digits only, words joined with "-", and the `suffix` (digits, to
    * tell two people with the same name apart) put last. Always a name that `usernameError` allows.
    */

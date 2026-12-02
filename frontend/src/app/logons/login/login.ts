@@ -26,7 +26,8 @@ export class Login {
   /** the person was sent here because the user they had needs a login */
   protected readonly needsLogin = this.query.get('notice') === 'needlogin';
 
-  protected readonly mode = signal<'signin' | 'signup'>('signin');
+  /** `signup=1`: the person chose to make an account (the question before a puzzle or a picture), so the page opens on creating the sign-in */
+  protected readonly mode = signal<'signin' | 'signup'>(this.query.get('signup') ? 'signup' : 'signin');
   protected readonly name = signal('');
   protected readonly email = signal('');
   protected readonly password = signal('');

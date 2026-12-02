@@ -40,6 +40,19 @@ export class JigsawLanguages {
     return JigsawLanguages.is(thing?.language) ? thing.language : DEFAULT_LANGUAGE;
   }
 
+  /**
+   * The language of a browser: the first of its languages (the tags of `navigator.languages`, such as `nb-NO`) that the app is written in (Norwegian is written `nb`, `nn` or `no`), else null.
+   * **An account is made with it** (`fromBrowser(...) ?? DEFAULT_LANGUAGE`): the language is kept on the account from the start, and the person changes it in the account's edit form.
+   */
+  static fromBrowser(tags: readonly (string | undefined | null)[]): string | null {
+    for (const tag of tags) {
+      const primary = (tag ?? '').toLowerCase().split('-')[0];
+      const code = primary === 'no' || primary === 'nn' ? 'nb' : primary;
+      if (JigsawLanguages.is(code)) return code;
+    }
+    return null;
+  }
+
   /** The name of the language, as it is written in that language (the code itself when there is no such language). */
   static nameOf(code: string): string {
     return JIGSAW_LANGUAGES.find((l) => l.code === code)?.name ?? code;

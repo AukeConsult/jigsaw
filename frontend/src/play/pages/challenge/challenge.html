@@ -50,9 +50,9 @@
               </p>
             } @else if (needs() === 'logon') {
               <p class="mb-2" role="status">{{ t('play.puzzelLogon') || 'Log on to put the puzzle together.' }}</p>
-              <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: here }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.logon') || 'Logon' }}</a>
+              <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: comeBack }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.logon') || 'Logon' }}</a>
             } @else if (asking()) {
-              <play-have-account [busy]="busy()" (continued)="take(true)" (existing)="toAccount()" />
+              <play-have-account [busy]="busy()" (continued)="take(true)" (account)="toAccount($event)" />
             } @else {
               <button type="button" class="btn btn-main btn-primary" [disabled]="busy()" (click)="take()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
             }

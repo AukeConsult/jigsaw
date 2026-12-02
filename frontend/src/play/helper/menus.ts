@@ -10,6 +10,8 @@ export interface PlayMenuItem {
   readonly icon: string;
   /** the page a press goes to (an entry that is a switch has none) */
   readonly route?: string;
+  /** the press says the page that is open as the place to come back to (`?next=`): Logon, which leads straight back here once the person is logged on, with no stop on the account page */
+  readonly comeBack?: boolean;
   /** the press takes the place of the page that is open in the history of the browser, instead of coming after it */
   readonly replace?: boolean;
   /** the entry is a switch of the page that is open (the puzzle, or the home page), not a link */
@@ -59,7 +61,7 @@ export interface MenuMay {
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
 
 /** The entry "Logon", to the account page: for a visitor whose account has no name yet. (Somebody with no account at all has Add picture in its place.) */
-const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.logon', english: 'Logon' };
+const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.logon', english: 'Logon', comeBack: true };
 
 /** The last entry of the home page, for everybody: a person, without words, to the account page (where one logs on). */
 const PERSON: PlayMenuItem = { ...LOGON, iconOnly: true };
@@ -124,14 +126,14 @@ export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
 /** The menu of the pages of the packages (all of them, and one) and of everybody's rounds: the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
 export const packagesMenu: PlayMenu = (user) => (!user ? [BRAND, ADD_PICTURE, HELP] : user.anonymous ? [BRAND, PACKAGES, MY_STUFF, LOGON, HELP] : [BRAND, PACKAGES, MY_STUFF, HELP]);
 
-/** The menu of the home page (the list): the page menu with Rounds (everybody's) before the filter (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch Favorites after the filter (shown only while there are favorites); for nobody the language. **Last, for everybody, the person icon** to the account page, which takes the place of the worded Logon here. */
+/** The menu of the home page (the list): the page menu with Rounds (everybody's) before the filter (but its Preferences is the panel of the page, and its Help is Info, to the welcome), and for a user the switch Favorites after the filter (shown only while there are favorites); for nobody the language. **Last, for nobody and for an account without a name, the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
 export const listMenu: PlayMenu = (user) => {
   const entries = pageStart(user).flatMap((entry) => (entry === LOGON ? [] : entry === FILTER ? [ALL_ROUNDS, entry] : [entry]));
   const end = [HOME_PREFERENCES, HOME_INFO];
   if (!user) return [...entries, ...end, LANGUAGE, PERSON];
   const language = user.anonymous ? [LANGUAGE] : [];
   const at = entries.indexOf(FILTER) + 1;
-  return [...entries.slice(0, at), { icon: 'bi-heart', onIcon: 'bi-heart-fill text-danger', toggle: 'favorites', key: 'play.myFavorites', english: 'Favorites' }, ...entries.slice(at), ...end, ...language, PERSON];
+  return [...entries.slice(0, at), { icon: 'bi-heart', onIcon: 'bi-heart-fill text-danger', toggle: 'favorites', key: 'play.myFavorites', english: 'Favorites' }, ...entries.slice(at), ...end, ...language, ...(user.anonymous ? [PERSON] : [])];
 };
 
 /**

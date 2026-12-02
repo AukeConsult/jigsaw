@@ -93,9 +93,6 @@
   },
   "myUsers": {
     "wrong": "Tämä tili on lukittu muille kirjautumisille. Kirjaudu sisään jollakin niistä tai käytä linkkikoodia.",
-    "loginTitle": "Kirjaudu tilillesi",
-    "loginHelp": "Sähköpostilla ja salasanalla tai Googlella.",
-    "signInLink": "Kirjaudu sisään",
     "signedInAs": "Kirjautuneena",
     "yourUsers": "Tämän kirjautumisen tilit",
     "playAs": "Pelaa",
@@ -112,7 +109,7 @@
     "delete": "Poista tämä tili",
     "deleted": "{{ name }} on poistettu.",
     "confirmNew": "Luodaanko uusi tili nimeltä {{ name }} tilin aliaksella {{ username }} kirjautumisellesi?",
-    "confirmNewTaken": "Tilin alias on varattu, joten siihen lisätään neljä numeroa.",
+    "confirmNewTaken": "Tilin alias on varattu, joten siihen lisätään numero.",
     "confirmNewYes": "Kyllä, luo",
     "more": "Lisää"
   }
