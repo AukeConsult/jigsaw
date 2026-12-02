@@ -38,6 +38,9 @@
       @if (error() && !rejected()) {
         <div class="alert alert-danger mb-0 text-center" role="alert">{{ error() }}</div>
       }
+      @if (browser()) {
+        <button type="button" class="btn btn-outline-primary" (click)="openInBrowser()"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>{{ t('logons.login.openInBrowser') || 'Open in the browser' }}</button>
+      }
       @if (rejected()) {
         <!-- turned down: no red error, but the two ways on: there may be no account yet, or the password is forgotten -->
         <div class="alert alert-secondary mb-0 vstack gap-2 text-center" role="region">

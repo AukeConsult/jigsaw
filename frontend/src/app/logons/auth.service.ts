@@ -11,24 +11,22 @@ import {
   sendSignInLinkToEmail,
   signInWithEmailAndPassword,
   signInWithEmailLink,
-  getRedirectResult,
+  signInWithCredential,
   signInWithPopup,
-  signInWithRedirect,
   signOut,
   updateProfile,
 } from 'firebase/auth';
 import { environment } from '../../environments/environment';
 import { activeForLogin } from '../core/stored-user';
 import { tr } from '../core/i18n';
-import { isInstalled } from '../core/platform';
+import { isAndroid, isInstalled, isNative } from '../core/platform';
+import { SheetUnavailable } from './google-sheet';
 import { LinkedUser, LoginSent, LogonErrand, LogonReturn, LogonSession } from '../models/shared/logon';
-import { authMessage } from './auth-errors';
+import { googleIdToken } from './google-sheet';
 import { auth } from './firebase';
 
 /** Where the email is kept between asking for a sign-in link and opening it (the same device). */
 const EMAIL_KEY = 'jigsaw.emailForSignIn';
-/** Where it is kept that a sign-in with Google left this page for Google's, so the page it comes back to finishes it. */
-const REDIRECT_KEY = 'jigsaw.googleRedirect';
 
 /**
  * Signing in with Firebase (Google, email and password, an emailed link). The person who is signed in is `user`; every way of signing in ends in `finishLogin`, which tells the
@@ -92,49 +90,37 @@ export class AuthService {
   }
 
   /**
-   * Signing in with Google. In a browser tab it is a window of its own. **In an installed app it is not: the window would be another browsing context, which cannot hand its result back to the app ("missing initial
-   * state")**, so the app's own window goes to Google and back, and `finishRedirect` finishes it when the page comes back.
+   * Signing in with Google. **In the Android and iPhone apps Google refuses a sign-in in the web view**, so the phone's own Google account picker is used (the plugin `@capacitor-firebase/authentication`), and the
+   * Google token it returns signs the web session in (`skipNativeAuth` in `capacitor.config.json`: only the web SDK holds the login). **In an installed app Firebase's own sign-in page does not work (the Google
+   * step runs in another window and the way back has lost what the page saved: "missing initial state", seen on an Android tablet), and an installed app does not always know that it is one**, so on an Android device
+   * Google's own account sheet is used first (`google-sheet.ts`). Where it is not available a browser tab goes on with the window of Firebase, and an installed app has `SheetUnavailable` tell why (the page offers the
+   * browser). Elsewhere it is a window of its own.
    */
   async signInWithGoogle(): Promise<void> {
+    if (isNative()) return this.signInWithGoogleNative();
+    const installed = isInstalled();
+    if (environment.googleClientId && (installed || isAndroid())) {
+      try {
+        const { user } = await signInWithCredential(auth, GoogleAuthProvider.credential(await googleIdToken(environment.googleClientId)));
+        return await this.finishLogin(user);
+      } catch (err) {
+        // in a browser tab the window of Firebase is the way round (a closed sheet, or a refusal of Firebase, is told as it is); in an installed app there is none, so the page tells why and offers the browser
+        if (installed || !(err instanceof SheetUnavailable)) throw err;
+      }
+    }
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: 'select_account' });
-    if (isInstalled()) {
-      try {
-        localStorage.setItem(REDIRECT_KEY, '1');
-      } catch {
-        /* no storage: the sign-in is not finished on the way back, and the person signs in again */
-      }
-      return void (await signInWithRedirect(auth, provider)); // the page is left here
-    }
     const { user } = await signInWithPopup(auth, provider);
     await this.finishLogin(user);
   }
 
-  /** Why a sign-in that went to Google and back on this page failed (shown by the login page). */
-  readonly redirectError = signal<string | null>(null);
-
-  /** Whether a sign-in left this page for Google's (`signInWithGoogle` in an installed app), so the page it comes back to finishes it. */
-  expectsRedirect(): boolean {
-    try {
-      return localStorage.getItem(REDIRECT_KEY) !== null;
-    } catch {
-      return false;
-    }
-  }
-
-  /** Finishes a sign-in that went to Google and back on this page: whether somebody is signed in by it. The reason when it failed is in `redirectError`. Asked once, as the app starts. */
-  async finishRedirect(): Promise<boolean> {
-    if (!this.expectsRedirect()) return false;
-    try {
-      localStorage.removeItem(REDIRECT_KEY);
-      const result = await getRedirectResult(auth);
-      if (!result) return false;
-      await this.finishLogin(result.user);
-      return true;
-    } catch (err) {
-      this.redirectError.set(authMessage(err, tr('logons.login.signInFailed', 'Sign-in failed. Please try again.')));
-      return false;
-    }
+  private async signInWithGoogleNative(): Promise<void> {
+    const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication');
+    const result = await FirebaseAuthentication.signInWithGoogle();
+    const idToken = result.credential?.idToken;
+    if (!idToken) throw new Error(tr('logons.login.signInFailed', 'Sign-in failed. Please try again.'));
+    const { user } = await signInWithCredential(auth, GoogleAuthProvider.credential(idToken, result.credential?.accessToken));
+    await this.finishLogin(user);
   }
 
   async signInWithEmail(email: string, password: string): Promise<void> {
@@ -170,15 +156,6 @@ export class AuthService {
       localStorage.setItem(EMAIL_KEY, email); // so the page the link opens does not have to ask again
     } catch {
       /* no storage: the page asks for the address */
-    }
-  }
-
-  /** A sign-in that was on its way to Google and back is forgotten. */
-  forgetRedirect(): void {
-    try {
-      localStorage.removeItem(REDIRECT_KEY);
-    } catch {
-      /* nothing to remove */
     }
   }
 

@@ -22,6 +22,7 @@
     "resetSent": "E-mail de réinitialisation envoyé, si cet e-mail a une connexion.",
     "resetFail": "Impossible d'envoyer l'e-mail de réinitialisation.",
     "signInFailed": "La connexion a échoué. Réessaie.",
+    "openInBrowser": "Ouvrir dans le navigateur",
     "syncFailed": "Impossible d'enregistrer ta connexion ({{ status }}). Réessaie.",
     "needLogin": "Ce compte est verrouillé. Connecte-toi d'abord."
   },
@@ -59,6 +60,7 @@
     "weak-password": "Le mot de passe doit contenir au moins 6 caractères.",
     "too-many-requests": "Trop de tentatives. Réessaie plus tard.",
     "popup-blocked": "Le navigateur a bloqué la fenêtre de connexion. Autorise les fenêtres pop-up, puis réessaie.",
+    "sheet-unavailable": "Le sélecteur de compte de Google n'a pas pu s'ouvrir dans cette appli. Ouvre Karin's jigsaw dans ton navigateur pour te connecter, puis reviens ici.",
     "operation-not-allowed": "Cette façon de se connecter n'est pas disponible. Essaie une autre façon.",
     "requires-recent-login": "Reconnecte-toi, puis réessaie.",
     "invalid-action-code": "Ce lien n'est plus valide. Demande-en un nouveau.",

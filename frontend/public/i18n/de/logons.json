@@ -22,6 +22,7 @@
     "resetSent": "E-Mail zum Zurücksetzen gesendet, falls diese E-Mail eine Anmeldung hat.",
     "resetFail": "Die E-Mail zum Zurücksetzen konnte nicht gesendet werden.",
     "signInFailed": "Anmeldung fehlgeschlagen. Bitte versuch es noch einmal.",
+    "openInBrowser": "Im Browser öffnen",
     "syncFailed": "Deine Anmeldung konnte nicht gespeichert werden ({{ status }}). Bitte versuche es erneut.",
     "needLogin": "Dieses Konto ist gesperrt. Melde dich zuerst an."
   },
@@ -59,6 +60,7 @@
     "weak-password": "Das Passwort muss mindestens 6 Zeichen haben.",
     "too-many-requests": "Zu viele Versuche. Versuch es später noch einmal.",
     "popup-blocked": "Der Browser hat das Anmeldefenster blockiert. Erlaube Pop-ups und versuch es noch einmal.",
+    "sheet-unavailable": "Googles Kontoauswahl konnte in dieser App nicht geöffnet werden. Öffne Karins Puzzle im Browser, um dich anzumelden, und komm dann hierher zurück.",
     "operation-not-allowed": "Diese Art der Anmeldung ist nicht verfügbar. Versuche eine andere Art.",
     "requires-recent-login": "Bitte melde dich erneut an und versuch es dann noch einmal.",
     "invalid-action-code": "Dieser Link ist nicht mehr gültig. Fordere einen neuen an.",

@@ -67,7 +67,6 @@ export class LogonLanding {
     this.users.leave();
     this.takeIntent();
     this.auth.forgetEmail();
-    this.auth.forgetRedirect();
     forgetPlayList();
     clearSession();
     await this.auth.logout();
@@ -84,16 +83,6 @@ export class LogonLanding {
     } catch {
       return null;
     }
-  }
-
-  /**
-   * The app starts, perhaps coming back from Google (a sign-in made on this page, `AuthService.signInWithGoogle` in an installed app): it is finished as every logon is. **What played before is let go at once**,
-   * before the page that is opened can use it: logging on chooses nothing. `errand`: what the sign-in page was asked for, read from the address as the app started.
-   */
-  async completeRedirect(errand: LogonErrand): Promise<void> {
-    if (!this.auth.expectsRedirect()) return;
-    this.users.leave();
-    if (await this.auth.finishRedirect()) await this.go(errand);
   }
 
   /** A logon is done: what happens now (see the head of this class). `errand`: what the sign-in page was asked for. */

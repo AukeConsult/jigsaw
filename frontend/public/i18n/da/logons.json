@@ -22,6 +22,7 @@
     "resetSent": "E-mail til ny adgangskode er sendt, hvis denne e-mail har et login.",
     "resetFail": "Kunne ikke sende e-mail til nulstilling.",
     "signInFailed": "Login mislykkedes. Prøv igen.",
+    "openInBrowser": "Åbn i browseren",
     "syncFailed": "Kunne ikke gemme dit login ({{ status }}). Prøv igen.",
     "needLogin": "Denne konto er låst. Log ind først."
   },
@@ -59,6 +60,7 @@
     "weak-password": "Adgangskoden skal have mindst 6 tegn.",
     "too-many-requests": "For mange forsøg. Prøv igen senere.",
     "popup-blocked": "Browseren blokerede loginvinduet. Tillad pop op-vinduer, og prøv igen.",
+    "sheet-unavailable": "Googles kontovælger kunne ikke åbnes i denne app. Åbn Karins puslespil i browseren for at logge ind, og kom så tilbage hertil.",
     "operation-not-allowed": "Denne måde at logge ind på er ikke tilgængelig. Prøv en anden måde.",
     "requires-recent-login": "Log ind igen, og prøv så en gang til.",
     "invalid-action-code": "Dette link er ikke gyldigt længere. Bed om et nyt.",

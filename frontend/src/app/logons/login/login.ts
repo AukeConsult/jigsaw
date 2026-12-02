@@ -1,4 +1,4 @@
-import { Component, inject, signal, effect } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
@@ -6,7 +6,9 @@ import { authMessage, wasCancelled, wasRejected } from '../auth-errors';
 import { AuthService } from '../auth.service';
 import { LogonLanding } from '../logon-landing';
 import { BackLink } from '../../back-link/back-link';
+import { openInBrowser } from '../../core/platform';
 import { LogonReturn } from '../../models/shared/logon';
+import { SheetUnavailable } from '../google-sheet';
 
 /** Sign in or create an account: Google, an emailed link, or email and password. */
 @Component({
@@ -31,16 +33,16 @@ export class Login {
   protected readonly again = signal('');
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
+  /** Google's account sheet could not open in the installed app: the browser is offered, where the sign-in works */
+  protected readonly browser = signal(false);
   protected readonly info = signal<string | null>(null);
   /** a sign-in with email and password was turned down: the person may not have an account yet, so creating one is offered clearly */
   protected readonly rejected = signal(false);
 
-  constructor() {
-    // a sign-in that went to Google and back failed
-    effect(() => {
-      const failed = this.auth.redirectError();
-      if (failed) this.error.set(failed);
-    });
+  /** Opens the sign-in page in the browser itself, with what the person was doing. */
+  protected openInBrowser(): void {
+    const query = new URLSearchParams(LogonReturn.query(this.errand)).toString();
+    openInBrowser(`/login${query ? `?${query}` : ''}`);
   }
 
   protected toggleMode(): void {
@@ -89,6 +91,7 @@ export class Login {
       await action();
       await this.landing.go(this.errand);
     } catch (err) {
+      this.browser.set(err instanceof SheetUnavailable);
       if (!wasCancelled(err)) this.error.set(authMessage(err, tr('logons.login.signInFailed', 'Sign-in failed. Please try again.')));
       if (this.mode() === 'signin' && wasRejected(err)) this.rejected.set(true);
     } finally {

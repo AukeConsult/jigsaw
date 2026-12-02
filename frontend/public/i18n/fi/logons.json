@@ -22,6 +22,7 @@
     "resetSent": "Salasanan palautusviesti lähetetty, jos tällä sähköpostilla on kirjautuminen.",
     "resetFail": "Nollaussähköpostia ei voitu lähettää.",
     "signInFailed": "Kirjautuminen epäonnistui. Yritä uudelleen.",
+    "openInBrowser": "Avaa selaimessa",
     "syncFailed": "Kirjautumista ei voitu tallentaa ({{ status }}). Yritä uudelleen.",
     "needLogin": "Tämä tili on lukittu. Kirjaudu ensin sisään."
   },
@@ -59,6 +60,7 @@
     "weak-password": "Salasanassa pitää olla vähintään 6 merkkiä.",
     "too-many-requests": "Liian monta yritystä. Yritä myöhemmin uudelleen.",
     "popup-blocked": "Selain esti kirjautumisikkunan. Salli ponnahdusikkunat ja yritä uudelleen.",
+    "sheet-unavailable": "Googlen tilinvalitsin ei avautunut tässä sovelluksessa. Avaa Karinin palapeli selaimessa kirjautuaksesi ja palaa sitten tänne.",
     "operation-not-allowed": "Tämä kirjautumistapa ei ole käytettävissä. Kokeile toista tapaa.",
     "requires-recent-login": "Kirjaudu sisään uudelleen ja yritä sitten vielä kerran.",
     "invalid-action-code": "Tämä linkki ei ole enää voimassa. Pyydä uusi.",

@@ -22,6 +22,7 @@
     "resetSent": "Reset email sent, if this email has a sign-in.",
     "resetFail": "Could not send reset email.",
     "signInFailed": "Sign-in failed. Please try again.",
+    "openInBrowser": "Open in the browser",
     "syncFailed": "Could not save your sign-in ({{ status }}). Please try again.",
     "needLogin": "This account is locked. Sign in first."
   },
@@ -59,6 +60,7 @@
     "weak-password": "Password must be at least 6 characters.",
     "too-many-requests": "Too many attempts. Try again later.",
     "popup-blocked": "The browser blocked the sign-in window. Allow pop-ups, then try again.",
+    "sheet-unavailable": "Google's account sheet could not open in this app. Open Karin's jigsaw in your browser to sign in, then come back here.",
     "operation-not-allowed": "This way of signing in is not available. Try another way.",
     "requires-recent-login": "Please sign in again, then try once more.",
     "invalid-action-code": "This link is not valid any more. Ask for a new one.",

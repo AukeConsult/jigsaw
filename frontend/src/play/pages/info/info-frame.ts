@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { GuideDocument } from '../../../app/guide/guide-document';
 import { version } from '../../../environments/version';
+import { displayMode } from '../../../app/core/platform';
 
 /**
  * **The master page of the info, `/play/info`**: the page that is open (welcome, help, about, terms or install, `PlayInfo`) and under it, on every one of them, **the fine print**: the company, the organisation number, the copyright and
@@ -18,11 +19,13 @@ import { version } from '../../../environments/version';
       <div class="fine-print border-top pt-3 mt-5 mb-3">
         <app-guide-document name="jigsaw-company.md" [quiet]="true" />
         <!-- which build this is: one more for every build, so an app (Windows, Android, a browser) can be told from another -->
-        <p class="mb-0" *transloco="let t">{{ t('guide.version') || 'Version' }} {{ version.name }}@if (version.dev) { · {{ t('guide.devBuild') || 'development build' }}}</p>
+        <p class="mb-0" *transloco="let t">{{ t('guide.version') || 'Version' }} {{ version.name }}@if (version.dev) { · {{ t('guide.devBuild') || 'development build' }}} · {{ mode }}</p>
       </div>
     </footer>
   `,
 })
 export class PlayInfoFrame {
   protected readonly version = version;
+  /** how the page is shown (`browser` in a tab, another in an installed app): what to tell when a sign-in does not work in an app */
+  protected readonly mode = displayMode();
 }

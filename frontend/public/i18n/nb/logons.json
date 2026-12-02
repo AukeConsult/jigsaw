@@ -22,6 +22,7 @@
     "resetSent": "E-post for nytt passord er sendt, hvis denne e-posten har en innlogging.",
     "resetFail": "Kunne ikke sende e-posten for nullstilling.",
     "signInFailed": "Innloggingen mislyktes. Prøv igjen.",
+    "openInBrowser": "Åpne i nettleseren",
     "syncFailed": "Kunne ikke lagre innloggingen din ({{ status }}). Prøv igjen.",
     "needLogin": "Denne kontoen er låst. Logg inn først."
   },
@@ -59,6 +60,7 @@
     "weak-password": "Passordet må ha minst 6 tegn.",
     "too-many-requests": "For mange forsøk. Prøv igjen senere.",
     "popup-blocked": "Nettleseren blokkerte påloggingsvinduet. Tillat popup-vinduer og prøv igjen.",
+    "sheet-unavailable": "Googles kontovelger kunne ikke åpnes i denne appen. Åpne Karins puslespill i nettleseren for å logge inn, og kom så tilbake hit.",
     "operation-not-allowed": "Denne måten å logge inn på er ikke tilgjengelig. Prøv en annen måte.",
     "requires-recent-login": "Logg inn på nytt, og prøv en gang til.",
     "invalid-action-code": "Denne lenken er ikke gyldig lenger. Be om en ny.",

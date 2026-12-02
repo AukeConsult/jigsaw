@@ -22,6 +22,7 @@
     "resetSent": "Correo de restablecimiento enviado, si este correo tiene un inicio de sesión.",
     "resetFail": "No se pudo enviar el correo para restablecer la contraseña.",
     "signInFailed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
+    "openInBrowser": "Abrir en el navegador",
     "syncFailed": "No se pudo guardar tu inicio de sesión ({{ status }}). Inténtalo de nuevo.",
     "needLogin": "Esta cuenta está bloqueada. Inicia sesión primero."
   },
@@ -59,6 +60,7 @@
     "weak-password": "La contraseña debe tener al menos 6 caracteres.",
     "too-many-requests": "Demasiados intentos. Inténtalo más tarde.",
     "popup-blocked": "El navegador ha bloqueado la ventana de inicio de sesión. Permite las ventanas emergentes y vuelve a intentarlo.",
+    "sheet-unavailable": "El selector de cuentas de Google no se pudo abrir en esta app. Abre Karin's jigsaw en tu navegador para iniciar sesión y luego vuelve aquí.",
     "operation-not-allowed": "Esta forma de iniciar sesión no está disponible. Prueba otra forma.",
     "requires-recent-login": "Inicia sesión de nuevo y vuelve a intentarlo.",
     "invalid-action-code": "Este enlace ya no es válido. Pide uno nuevo.",
