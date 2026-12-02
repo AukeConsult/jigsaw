@@ -14,7 +14,7 @@ import { PuzzelRound } from './puzzel-round';
   host: { class: 'd-block pe-none' },
   template: `
     @if (round.item()?.timed !== false) {
-      <div class="clock-text text-body text-nowrap pt-1" role="timer" *transloco="let t">
+      <div class="clock-text text-body text-nowrap" role="timer" *transloco="let t">
         <i class="bi bi-stopwatch me-1" aria-hidden="true"></i><span class="visually-hidden">{{ t('jigsawShell.timePlayed') || 'Time played' }}: </span><span class="font-monospace">{{ round.clock() }}</span>
       </div>
     }
