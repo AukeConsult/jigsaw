@@ -209,6 +209,7 @@ $fs-stamp: 0.5;
   --app-z-band: 110;
   --app-z-bar: 120;
   --app-z-play: 200;
+  --app-z-clock: 300; // the running time of a round: over the working area and its pieces, under every panel and menu
   --app-z-pieces: 1; // in the play: the pieces
   --app-z-controls: 2; // in the play: the handles and the hint, over the pieces
   --app-z-overlay: 1000; // a menu or a popup that opens from a bar, over the play
@@ -3058,7 +3059,15 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 }
 
 // on a dark table the words on the board are light
-.board-root:is([data-table='felt'], [data-table='wood'], [data-table='summer'], [data-table='autumn'], [data-table='angry']) :is(.store-hint, .board-top .badge) {
+.board-root:is([data-table='felt'], [data-table='wood'], [data-table='summer'], [data-table='autumn'], [data-table='angry']) .store-hint {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+// and so is the running time, which lies over the table but outside the board (the table is the theme of the whole app: `data-table` of the main page)
+[data-table='felt'] .puzzle-clock .clock-text,
+[data-table='wood'] .puzzle-clock .clock-text,
+[data-table='summer'] .puzzle-clock .clock-text,
+[data-table='autumn'] .puzzle-clock .clock-text,
+[data-table='angry'] .puzzle-clock .clock-text {
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
@@ -3226,11 +3235,14 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   transform-origin: 0 0;
 }
 
-// what is put on top of the board (the running time): its middle where `left` says, and as big on the screen at every scale of the board
-.board-top {
+// the running time of a round (`app-puzzel-clock`): not part of the board; centred at the very top of the puzzle page, over the working area and its pieces, and it takes no press
+.puzzle-clock {
+  position: absolute;
   top: 0;
-  transform: translateX(-50%) scale(calc(1 / var(--app-scale, 1)));
-  transform-origin: top center;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--app-z-clock);
+  pointer-events: none;
 }
 
 // rule 4 and 13: the working area of a round is over what is round it (the bars, the sticky bands), so the pieces always show on top; menus, popups, the panels over the board, the helper picture and the dialogs are over it

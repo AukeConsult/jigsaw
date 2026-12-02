@@ -44,8 +44,6 @@
       }
     }
   </div>
-  <!-- what the one who shows the board puts on top of it (the running time): at the top of the working area, centred over the picture area; the pieces lie over it -->
-  <div class="board-top position-absolute pe-none" [style.left.px]="margin() + width() / 2"><ng-content select="[board-top]" /></div>
   <!-- the store frame of a jigsaw, beside the picture area (below it on a narrow screen, see `stacked`): the pieces wait here, spread out; it scrolls up and down -->
   @if (store()) {
     <div class="position-relative flex-shrink-0" [style.margin-left.px]="frameExtra()" [style.margin-top.px]="stripExtra()">

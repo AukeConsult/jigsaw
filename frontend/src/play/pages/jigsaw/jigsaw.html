@@ -24,6 +24,8 @@
           <div class="jigsaw-main">
             <app-puzzel-board />
           </div>
+          <!-- the running time of a timed round: not part of the board, at the top of the screen over it (and over the pieces), where it is clear of the picture -->
+          <app-puzzel-clock class="puzzle-clock" />
           <div class="puzzle-panels">
             @if (view.details()) {
               <section class="card shadow" [attr.aria-label]="t('play.puzzelDetails') || 'Round'">

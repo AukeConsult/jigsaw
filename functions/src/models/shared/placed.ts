@@ -51,12 +51,12 @@ export const MAX_PIECE_INDEX = 1000;
 /** A piece this close (pixels) to its own place is in place: half a pixel is the finest a piece is put (the same as `JigsawPieces.MATCH_TOLERANCE_PX`). */
 export const PLACE_TOLERANCE_PX = 0.5;
 /** The least the margin round the picture can be, in pixels, and what it is of the shorter side of the picture area (so it follows the size of the picture and is not the same few pixels on a small picture and on a large one). */
-export const AREA_MARGIN_MIN_PX = 20;
-export const AREA_MARGIN_RATIO = 0.05;
+export const AREA_MARGIN_MIN_PX = 36;
+export const AREA_MARGIN_RATIO = 0.07;
 
 /**
  * How far a piece may go past the top and the left edge of a picture area of this size, in pixels (the margin the board draws round the picture, where a piece can be put too): its box may begin this far before 0. It is **relative to the
- * size of the picture area**: a twentieth of its shorter side, and never less than `AREA_MARGIN_MIN_PX`. The board, the model and the API all ask here, so they cannot disagree.
+ * size of the picture area**: 7 % of its shorter side, and never less than `AREA_MARGIN_MIN_PX`; **it is big enough for the running time of a timed round to lie in it above the picture** (decided 2026-12-02, the top margin was made bigger for that). The board, the model and the API all ask here, so they cannot disagree.
  */
 export function areaMargin(width: number, height: number): number {
   return Math.max(AREA_MARGIN_MIN_PX, Math.round(Math.min(width, height) * AREA_MARGIN_RATIO));

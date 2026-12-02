@@ -672,9 +672,9 @@ describe("pieces that stick together", () => {
     it("clicks exactly or not at all: when the area has no room for the step, the group stays where it was dropped", () => {
       const room = Puzzle.from([mk(0, 0, 25, 25), mk(1, 0, 90, 25)], 200, 100); // piece 1,0 is 15 px from fitting, to the right: there is room
       expect(at(room.dropPieces(["piece-1-0"], 25), "piece-1-0")).toEqual([75, 25]);
-      const edge = Puzzle.from([mk(6, 5, 50, 100), mk(5, 5, 35, 100)], 200, 300); // piece 5,5 would have to go to x = 50 - 50 = 0: its box would be outside the area, further than the margin
+      const edge = Puzzle.from([mk(6, 5, 30, 100), mk(5, 5, 15, 100)], 200, 300); // piece 5,5 would have to go to x = 30 - 50 = -20: its box would be outside the area, further than the margin
       expect(edge.dropPieces(["piece-5-5"], 40)).toBe(edge); // not moved a little towards it
-      const group = Puzzle.from([mk(6, 5, 50, 100), mk(5, 5, 35, 100), mk(5, 6, 35, 150)], 200, 300); // the group of 5,5 and 5,6 has no room either
+      const group = Puzzle.from([mk(6, 5, 30, 100), mk(5, 5, 15, 100), mk(5, 6, 15, 150)], 200, 300); // the group of 5,5 and 5,6 has no room either
       expect(group.dropPieces(["piece-5-5"], 40)).toBe(group);
     });
 
@@ -1334,19 +1334,19 @@ describe("a group that is outside the area comes back whole", () => {
 
 
 describe("the margin round the picture area is relative to its size", () => {
-  it("is a twentieth of the shorter side, and never less than the least", () => {
-    expect(areaMargin(800, 600)).toBe(30);
-    expect(areaMargin(1200, 900)).toBe(45);
-    expect(areaMargin(600, 800)).toBe(30); // the shorter side decides, whichever way the picture lies
-    expect(areaMargin(1200, 400)).toBe(20); // 5 % of 400 is 20: the least
-    expect(areaMargin(100, 100)).toBe(20);
-    expect(areaMargin(200, 100)).toBe(20);
+  it("is 7 % of the shorter side, and never less than the least (room for the running time above the picture)", () => {
+    expect(areaMargin(800, 600)).toBe(42);
+    expect(areaMargin(1200, 900)).toBe(63);
+    expect(areaMargin(600, 800)).toBe(42); // the shorter side decides, whichever way the picture lies
+    expect(areaMargin(1200, 400)).toBe(36); // 7 % of 400 is 28: the least
+    expect(areaMargin(100, 100)).toBe(36);
+    expect(areaMargin(200, 100)).toBe(36);
   });
 
   it("is what a piece may go into: the model lets a box begin that far before the edge, and no further", () => {
     const size = { ...DEFAULT_OBJECT, width: 50, height: 50 };
     const at = (x: number, y: number) => new PlacedFigure({ id: "a", centerX: x, centerY: y, object: size });
-    const margin = areaMargin(1200, 900); // 45
+    const margin = areaMargin(1200, 900); // 63
     expect(at(25 - margin, 300).fits(1200, 900)).toBe(true);
     expect(at(25 - margin - 0.5, 300).fits(1200, 900)).toBe(false);
     expect(at(25 - areaMargin(800, 600), 300).fits(1200, 900)).toBe(true); // a smaller picture has a smaller margin: this is well inside the larger one
@@ -1356,7 +1356,7 @@ describe("the margin round the picture area is relative to its size", () => {
   it("moves a figure to the edge of the margin of its own picture area", () => {
     const size = { ...DEFAULT_OBJECT, width: 50, height: 50 };
     const placed = [{ id: "a", centerX: 100, centerY: 100, object: size }];
-    expect(Puzzle.from(placed, 1200, 900).moveFigure("a", -100, -100, 5).get("a")!.centerX).toBe(Math.ceil((25 - 45) / 5) * 5); // -20
-    expect(Puzzle.from(placed, 800, 600).moveFigure("a", -100, -100, 5).get("a")!.centerX).toBe(Math.ceil((25 - 30) / 5) * 5); // -5
+    expect(Puzzle.from(placed, 1200, 900).moveFigure("a", -100, -100, 5).get("a")!.centerX).toBe(Math.ceil((25 - 63) / 5) * 5); // -35
+    expect(Puzzle.from(placed, 800, 600).moveFigure("a", -100, -100, 5).get("a")!.centerX).toBe(Math.ceil((25 - 42) / 5) * 5); // -15
   });
 });

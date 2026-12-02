@@ -2,24 +2,31 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
 
-/** The running time on top of a puzzle is part of the play: the pieces lie over it and it takes no press. (The frontend has no tests of its own: the sources are read.) */
-const app = join(__dirname, "..", "..", "frontend", "src", "app");
-const source = (file: string) => readFileSync(join(app, file), "utf8");
+/** The running time of a round is on the puzzle page, outside the board, over the pieces, and takes no press. (The frontend has no tests of its own: the sources are read.) */
+const src = join(__dirname, "..", "..", "frontend", "src");
+const source = (file: string) => readFileSync(join(src, file), "utf8").replace(/\r\n/g, "\n");
 
 describe("the time on top of the puzzle", () => {
-  it("is put on the board, and only for a timed round", () => {
-    expect(source("jigsaw/puzzel/puzzel-board.ts")).toContain("<app-puzzel-clock board-top />");
-    expect(source("board/jigsaw-board/jigsaw-board.html")).toContain('<ng-content select="[board-top]" />');
-    expect(source("jigsaw/puzzel/puzzel-clock.ts")).toContain("round.item()?.timed !== false");
+  it("is on the puzzle page, outside the board, and only for a timed round", () => {
+    expect(source("play/pages/jigsaw/jigsaw.html")).toContain('<app-puzzel-clock class="puzzle-clock" />');
+    expect(source("app/jigsaw/puzzel/puzzel-board.ts")).not.toContain("app-puzzel-clock");
+    expect(source("app/board/jigsaw-board/jigsaw-board.html")).not.toContain("board-top");
+    expect(source("app/jigsaw/puzzel/puzzel-clock.ts")).toContain("round.item()?.timed !== false");
   });
 
-  it("is centred over the board (the picture area), not over the working area with its scroller", () => {
-    expect(source("board/jigsaw-board/jigsaw-board.html")).toContain('[style.left.px]="margin() + width() / 2"><ng-content select="[board-top]" />');
+  it("is centred at the very top of the page, over the working area and its pieces, with a layer token of the play band", () => {
+    const styles = source("styles.scss");
+    expect(styles).toMatch(/\.puzzle-clock \{\s*position: absolute;\s*top: 0;\s*left: 50%;\s*transform: translateX\(-50%\);\s*z-index: var\(--app-z-clock\);/);
+    const clock = Number(/--app-z-clock: (\d+);/.exec(styles)?.[1]);
+    expect(clock).toBeGreaterThan(Number(/--app-z-play: (\d+);/.exec(styles)?.[1])); // over the board (the play)
+    expect(clock).toBeLessThan(Number(/--app-z-overlay: (\d+);/.exec(styles)?.[1])); // under every menu and panel
+    expect(Number(/--app-z-sidebar: (\d+);/.exec(styles)?.[1])).toBeGreaterThan(clock);
   });
 
-  it("never takes a press, and has no layer of its own, so the pieces lie over it", () => {
-    const clock = source("jigsaw/puzzel/puzzel-clock.ts");
+  it("never takes a press, and has no number for a layer in its own file", () => {
+    const clock = source("app/jigsaw/puzzel/puzzel-clock.ts");
     expect(clock).toMatch(/host: \{ class: '[^']*\bpe-none\b/);
     expect(clock).not.toMatch(/z-index|\bz-\d/);
+    expect(source("styles.scss")).toMatch(/\.puzzle-clock \{[^}]*pointer-events: none;/);
   });
 });

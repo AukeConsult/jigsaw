@@ -5,6 +5,7 @@ import { playChallenge } from '../../../app/board/snap-sound';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { PlayLook } from '../../../app/jigsaw/play-look';
 import { PuzzelBoard } from '../../../app/jigsaw/puzzel/puzzel-board';
+import { PuzzelClock } from '../../../app/jigsaw/puzzel/puzzel-clock';
 import { PuzzelDetails } from '../../../app/jigsaw/puzzel/puzzel-details';
 import { PuzzelRound } from '../../../app/jigsaw/puzzel/puzzel-round';
 import { RoundLook } from '../../../app/jigsaw/puzzel/round-look';
@@ -19,7 +20,7 @@ import { PuzzelView } from '../../puzzel-view';
  */
 @Component({
   selector: 'play-jigsaw',
-  imports: [TranslocoDirective, RouterLink, PuzzelBoard, PuzzelDetails, RoundLook, AdminClassify],
+  imports: [TranslocoDirective, RouterLink, PuzzelBoard, PuzzelClock, PuzzelDetails, RoundLook, AdminClassify],
   providers: [PuzzelRound, provideTranslocoScope('play'), provideTranslocoScope('jigsawPlay')],
   host: { class: 'd-block' },
   templateUrl: './jigsaw.html',
