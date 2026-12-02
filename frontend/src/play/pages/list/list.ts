@@ -6,16 +6,17 @@ import { PlayCards } from '../../components/play-cards/play-cards';
 import { PlayHomePanel } from '../../components/home-panel/home-panel';
 import { FavoritesSwitch } from '../../../app/jigsaw/favorites-switch/favorites-switch';
 import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
+import { TileDetailsSwitch } from '../../../app/jigsaw/tile-details-switch/tile-details-switch';
 import { ListView } from '../../list-view';
 
 /**
- * The page of the route `/list`, the home page: the picture list, as the cards of the jigsaws, newest first (the component `play-cards`), with **quick choices above it, only icons: the heart that lists only the favorites (`app-favorites-switch`) and the tile size (`app-tile-size-switch`)**, and, on the top, **the band of the rounds that are going** (`app-my-rounds`: only the rounds that are
+ * The page of the route `/list`, the home page: the picture list, as the cards of the jigsaws, newest first (the component `play-cards`), with **quick choices above it, only icons: the heart that lists only the favorites (`app-favorites-switch`), how much the tiles tell (`app-tile-details-switch`) and the tile size (`app-tile-size-switch`)**, and, on the top, **the band of the rounds that are going** (`app-my-rounds`: only the rounds that are
  * going, each a picture that opens its puzzle). The preferences have the switch that shows the band and takes it away (`ListView`). A press on a card opens its puzzle
  * (`/play/jigsaw/:id`), or, for a picture, the start of a round.
  */
 @Component({
   selector: 'play-list',
-  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, TileSizeSwitch, FavoritesSwitch],
+  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, TileSizeSwitch, TileDetailsSwitch, FavoritesSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -29,6 +30,7 @@ import { ListView } from '../../list-view';
         <!-- quick choices, only icons: only the favorites (the heart, while there are some), and the size of the tiles (the same choice as in the preferences) -->
         <div class="d-flex justify-content-end gap-2 mb-2">
           <app-favorites-switch [(only)]="view.favorites" />
+          <app-tile-details-switch />
           <app-tile-size-switch />
         </div>
         <play-cards />
