@@ -1,0 +1,8 @@
+# Aggiungi immagine
+
+Trasforma un'immagine tua in un puzzle.
+
+- **Scegli un'immagine**, e usa **Regola il ritaglio** se vuoi cambiare ciò che viene mostrato.
+- Scegli **Un'immagine** (i pezzi si scelgono a ogni partita) o **Un puzzle già pronto**.
+- Dagli un nome e una descrizione, oppure lascia che l'IA suggerisca ciò che resta vuoto. Il nome, e una descrizione se ne scrivi una, vengono tradotti nelle altre lingue quando salvi. Scrivili nella lingua indicata dal modulo.
+- Una nuova immagine è privata finché non la cambi. Premi **Salva**. Poi resti sull'immagine, per controllare ciò che l'IA ha compilato e cambiarlo. **Inizia a giocare** è in alto. Senza un account, o senza un nome, ti viene prima chiesto se hai un account.

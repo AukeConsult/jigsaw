@@ -21,6 +21,7 @@ import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIG
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
 import { allRoundsRouter, challengesRouter } from "./all-rounds";
+import { localeRouter } from "./locale";
 import { PlayStore, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
 import { answerFailure, apiRouter, askerOf, bad, ROUND_HEADER } from "../common/http";
@@ -158,6 +159,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: async (c, userId, req) => (await ownsOrHas(c, userId)) || (await byLink(c, req)), random: stores.random }));
   // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
   const roundLists = { jigsaws: jigsawsByIds, listed: async (c: JigsawSpec, me: string | undefined) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), noShare: (c: JigsawSpec) => noShare(c) };
+  router.use("/jigsaw-locale", localeRouter());
   router.use("/jigsaw-rounds", allRoundsRouter(plays, roundLists));
   // everybody's challenges (the second tab of `/play/rounds`): one entry for each challenge, with the rounds of it the asker may see by the same rule
   router.use("/jigsaw-challenges", challengesRouter(plays, roundLists));

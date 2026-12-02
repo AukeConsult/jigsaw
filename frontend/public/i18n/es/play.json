@@ -96,7 +96,10 @@
     "pictureFailed": "Ese archivo no se pudo usar como imagen.",
     "bio": "Quién soy",
     "language": "Idioma",
-    "languageHelp": "El idioma en el que se te muestra la aplicación, y el idioma por defecto de los nombres y descripciones de tus imágenes."
+    "languageHelp": "El idioma en el que se te muestra la aplicación, y el idioma por defecto de los nombres y descripciones de tus imágenes.",
+    "country": "País",
+    "countryHelp": "Da a la aplicación su idioma, y a tus paquetes su moneda, cuando no has elegido ninguno. Solo tú puedes verlo.",
+    "countryNone": "No elegido"
   },
   "advanced": "Avanzado",
   "hiddenHelp": "Oculta: la imagen se quita de la página de inicio.",

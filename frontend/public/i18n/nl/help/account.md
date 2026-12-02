@@ -2,7 +2,7 @@
 
 Wie er nu speelt en wat bij dat account hoort.
 
-- Wijzig **Account-alias**, **Accountnaam** en je afbeelding.
+- Wijzig **Account-alias**, **Accountnaam**, je afbeelding, **Taal** en **Land**. Het land kun alleen jij zien: het geeft de app haar taal en je pakketten hun valuta als je niets hebt gekozen.
 - **Ander account kiezen**: als meer mensen op hetzelfde apparaat spelen.
 - **Dit account vergrendelen met gebruikersnaam en wachtwoord**, zodat alleen jij het kunt gebruiken. Tot dan is het account open: iedereen kan het kiezen, alles erin zien en het verwijderen.
 - **Uitloggen**: je gaat terug naar het account dat je had voordat je inlogde, dat zonder naam, met wat je daar deed.

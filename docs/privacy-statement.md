@@ -1,6 +1,6 @@
 # Privacy statement: where it is and what is still to confirm
 
-The statement itself is in the app, at `/play/info/privacy`: `frontend/public/i18n/<language>/jigsaw-privacy.md` (nine languages; change them together, with the date). Why it says what it says: `privacy-statement-notes.md` and `gdpr-check.md`.
+The statement itself is in the app, at `/play/info/privacy`: `frontend/public/i18n/<language>/jigsaw-privacy.md` (every language; change them together, with the date). Why it says what it says: `privacy-statement-notes.md` and `gdpr-check.md`.
 
 Decided 1 December 2026: BlueBoot R&D AS is the data controller; the contact is the address the terms use; sending pictures to the AI rests on legitimate interest; the age limit is 13.
 

@@ -1,21 +1,19 @@
-import { Injectable, computed, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
+import { Injectable, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
 import { JigsawUsers, UserEdit } from '../models/shared/jigsaw-user';
 import { pictureFromFile } from './account-picture';
 import { JigsawUserService } from './jigsaw-user.service';
-import { LanguageService } from '../core/language.service';
 
 /** how long the account form waits after the last change before it saves it */
 const EDIT_PAUSE_MS = 800;
 
 /**
- * Editing the account that plays, on the page of the account (`/play/account`): the form has the alias, the name, a picture, a text about oneself and a language, and **saves by itself** a pause after the
+ * Editing the account that plays, on the page of the account (`/play/account`): the form has the alias, the name, a picture, a text about oneself and a country, and **saves by itself** a pause after the
  * last change (there is no Save and nothing to press: what is waiting is saved when the form is closed or the page is left, `close`). Nothing is saved while the name is empty, or the alias is not allowed or, when it is a new one, has not been looked up and found free.
  * The page shows the fields and calls this; it provides its own, so it starts new each time the page is opened.
  */
 @Injectable()
 export class AccountEdit {
   private readonly users = inject(JigsawUserService);
-  private readonly languages = inject(LanguageService);
 
   /** the account that plays is being edited, and what is in the form */
   readonly editing = signal(false);
@@ -23,10 +21,8 @@ export class AccountEdit {
   /** "Who am I": what the person writes about themselves */
   readonly bio = signal('');
   readonly username = signal('');
-  /** the language of the account, as the form shows it */
-  private readonly accountLanguage = computed(() => this.shownLanguage(this.users.user()?.language ?? ''));
-  /** the language in the form. **It follows the account when that gets another one elsewhere** (the menu of the page), or the form would save the old one back. */
-  readonly language = linkedSignal(() => this.accountLanguage());
+  /** the country of the account ('' when it has none). **It follows the account**, like the language. */
+  readonly country = linkedSignal(() => this.users.user()?.country ?? '');
   /** the picture in the form: undefined is the one the account has, null that it is taken away, a data address a new one that is chosen */
   readonly picture = signal<string | null | undefined>(undefined);
   readonly pictureFailed = signal(false);
@@ -52,7 +48,7 @@ export class AccountEdit {
       this.name();
       this.bio();
       this.username();
-      this.language();
+      this.country();
       this.picture();
       this.usernameCheck();
       this.users.user(); // after a save the account is the form again: nothing is left to save
@@ -70,7 +66,7 @@ export class AccountEdit {
     this.name.set(me.name);
     this.bio.set(me.bio ?? '');
     this.username.set(me.username);
-    this.language.set(this.shownLanguage(me.language));
+    this.country.set(me.country ?? '');
     this.picture.set(undefined);
     this.pictureFailed.set(false);
     this.usernameCheck.set('');
@@ -118,11 +114,6 @@ export class AccountEdit {
     }
   }
 
-  /** the language the form shows for an account: its own, or the one the app is in (the browser's) when it has chosen none */
-  private shownLanguage(own: string): string {
-    return own || this.languages.lang();
-  }
-
   /** What the form changes in the account: only what differs from it (nothing: an empty object). */
   private change(): UserEdit {
     const me = this.users.user();
@@ -131,7 +122,7 @@ export class AccountEdit {
     if (this.name().trim() !== me.name) change.name = this.name();
     if (this.bio().trim() !== (me.bio ?? '')) change.bio = this.bio();
     if (this.username().trim().toLowerCase() !== me.username) change.username = this.username();
-    if (this.language() !== this.shownLanguage(me.language)) change.language = this.language();
+    if (this.country() !== (me.country ?? '')) change.country = this.country();
     if (this.picture() !== undefined && (this.picture() !== null || me.pictureAt)) change.picture = this.picture();
     return change;
   }

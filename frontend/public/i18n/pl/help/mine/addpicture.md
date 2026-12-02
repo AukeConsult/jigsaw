@@ -1,0 +1,8 @@
+# Dodaj obrazek
+
+Zamień własny obrazek w układankę.
+
+- **Wybierz obrazek** i użyj **Dopasuj kadr**, jeśli chcesz zmienić to, co jest pokazane.
+- Wybierz **Obrazek** (elementy wybiera się w każdej rundzie) albo **Gotową układankę**.
+- Nadaj mu nazwę i opis albo pozwól AI zaproponować to, co zostało puste. Nazwa i opis, jeśli go napiszesz, są tłumaczone na pozostałe języki przy zapisie. Napisz je w języku, który podaje formularz.
+- Nowy obrazek jest prywatny, dopóki go nie zmienisz. Naciśnij **Zapisz**. Zostajesz wtedy na obrazku, aby przejrzeć to, co uzupełniło AI, i to zmienić. **Zacznij grać** jest na górze. Bez konta lub bez imienia aplikacja pyta najpierw, czy masz konto.

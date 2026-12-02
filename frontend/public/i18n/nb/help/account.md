@@ -2,7 +2,7 @@
 
 Hvem som spiller nå, og det som hører til den kontoen.
 
-- Endre **Kallenavn**, **Kontonavn** og bildet ditt.
+- Endre **Kallenavn**, **Kontonavn**, bildet ditt, **Språk** og **Land**. Landet kan bare du se: det gir appen språket sitt og pakkene dine valutaen sin når du ikke har valgt noe.
 - **Velg en annen konto**: når flere spiller på samme enhet.
 - **Lås denne kontoen med brukernavn og passord**, så bare du kan bruke den. Før det er kontoen åpen: hvem som helst kan velge den, se alt i den og slette den.
 - **Logg ut**: du går tilbake til kontoen du hadde før du logget inn, den uten navn, med det du gjorde der.

@@ -2,7 +2,7 @@
 
 Who is playing now, and what belongs to that account.
 
-- Change your **Account alias**, **Account name** and picture.
+- Change your **Account alias**, **Account name**, picture, **Language** and **Country**. The country is only yours to see: it gives the app its language and the currency of your packages when you have chosen none.
 - **Choose another account**: when several people play on the same device.
 - **Lock this account with user name and password**, so only you can use it. Until then the account is open: anybody can pick it, see everything in it and delete it.
 - **Sign out**: you go back to the account you had before you logged on, the one without a name, with what you did there.

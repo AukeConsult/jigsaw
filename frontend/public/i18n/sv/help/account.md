@@ -2,7 +2,7 @@
 
 Vem som spelar nu, och det som hör till det kontot.
 
-- Ändra **Kontoalias**, **Kontonamn** och din bild.
+- Ändra **Kontoalias**, **Kontonamn**, din bild, **Språk** och **Land**. Landet kan bara du se: det ger appen sitt språk och dina paket sin valuta när du inte har valt något.
 - **Välj ett annat konto**: när flera spelar på samma enhet.
 - **Lås det här kontot med användarnamn och lösenord**, så att bara du kan använda det. Till dess är kontot öppet: vem som helst kan välja det, se allt i det och radera det.
 - **Logga ut**: du kommer tillbaka till kontot du hade innan du loggade in, det utan namn, med det du gjorde där.

@@ -1,0 +1,40 @@
+{
+  "title": "Scarica l'app",
+  "intro": "Karin's jigsaw funziona in qualsiasi browser. Puoi averlo anche come app sul telefono, sul tablet o sul computer.",
+  "alreadyInApp": "Stai già usando l'app.",
+  "notReady": "Questo download non è ancora pronto.",
+  "android": {
+    "title": "Telefono o tablet Android",
+    "download": "Scarica per Android",
+    "step1": "Apri il file scaricato KarinsJigsaw.apk.",
+    "step2": "Se Android lo chiede, consenti l'installazione da questa fonte (lo chiede una sola volta).",
+    "step3": "Premi Installa, poi apri Karin's jigsaw.",
+    "note": "L'app non viene da Google Play, quindi Android potrebbe avvisarti. È normale: scegli di installare comunque."
+  },
+  "windows": {
+    "title": "Computer Windows",
+    "download": "Scarica per Windows",
+    "step1": "Esegui il file scaricato KarinsJigsawSetup.exe.",
+    "step2": "Se Windows dice che ha protetto il PC, premi Ulteriori informazioni e poi Esegui comunque.",
+    "step3": "Apri Karin's jigsaw dal menu Start.",
+    "note": "Richiede Windows 10 o 11."
+  },
+  "ios": {
+    "title": "iPhone e iPad",
+    "step1": "Apri questa pagina in Safari (non dentro un'altra app).",
+    "step2": "Premi il pulsante Condividi (il quadrato con una freccia verso l'alto).",
+    "step3": "Scorri verso il basso e scegli Aggiungi alla schermata Home.",
+    "step4": "Premi Aggiungi. L'icona di Karin's jigsaw ora è sulla tua schermata Home.",
+    "note": "Su iPhone e iPad solo Safari può aggiungere un sito web alla schermata Home."
+  },
+  "browser": {
+    "title": "Installa dal browser (Chrome ed Edge)",
+    "chrome": "Chrome: premi l'icona di installazione all'estremità destra della barra degli indirizzi, oppure apri il menu (tre puntini) e scegli Installa Karin's jigsaw (su Android: Installa app).",
+    "edge": "Edge: premi l'icona di installazione all'estremità destra della barra degli indirizzi, oppure apri il menu (tre puntini) e scegli App, poi Installa questo sito come app.",
+    "note": "I menu cambiano un po' da una versione all'altra. Cerca Installa."
+  },
+  "share": {
+    "title": "Dillo ad altri",
+    "text": "Condividi questa pagina con gli amici che vorrebbero l'app."
+  }
+}

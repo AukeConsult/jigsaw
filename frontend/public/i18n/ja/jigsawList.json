@@ -1,0 +1,38 @@
+{
+  "playName": "{{ name }} を表示",
+  "piecesShort": "{{ count }} ピース",
+  "difficulty": "難易度",
+  "kind": "種類",
+  "kinds": {
+    "jigsaw": "完成済みパズル",
+    "picture": "画像"
+  },
+  "category": "カテゴリー",
+  "size": "サイズ",
+  "sizes": {
+    "small": "小（48ピースまで）",
+    "medium": "中（49〜150）",
+    "large": "大（151〜352）",
+    "huge": "特大（353以上）"
+  },
+  "owner": "パブリッシャー",
+  "more": "もっと見る",
+  "go": "ホームページを表示",
+  "findTitle": "画像を絞り込む",
+  "matchOne": "{{ count }} 件の画像が該当",
+  "matchMany": "{{ count }} 件の画像が該当",
+  "packageMatchOne": "{{ count }} 件のパッケージが該当",
+  "packageMatchMany": "{{ count }} 件のパッケージが該当",
+  "ownersHelp": "（1つ以上、最大 {{ max }} 件まで選べます）",
+  "noOwner": "所有者なし",
+  "details": "詳細",
+  "motive": "絵柄の難易度",
+  "choosePieces": "ピースを選ぶ",
+  "choosePiecesTitle": "ピースの数と難易度は、ラウンドを始めるときに選びます",
+  "noneMatchTitle": "該当する画像がありません",
+  "noneMatchHelp": "ほかの条件を試してください。",
+  "package": "パッケージ",
+  "private": "非公開",
+  "access": "公開、非公開、パッケージ",
+  "public": "公開"
+}

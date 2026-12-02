@@ -96,7 +96,10 @@
     "pictureFailed": "Diese Datei konnte nicht als Bild verwendet werden.",
     "bio": "Wer bin ich",
     "language": "Sprache",
-    "languageHelp": "Die Sprache, in der dir die App angezeigt wird, und die Standardsprache für Namen und Beschreibungen deiner Bilder."
+    "languageHelp": "Die Sprache, in der dir die App angezeigt wird, und die Standardsprache für Namen und Beschreibungen deiner Bilder.",
+    "country": "Land",
+    "countryHelp": "Gibt der App ihre Sprache und deinen Paketen ihre Währung, wenn du nichts gewählt hast. Nur du kannst es sehen.",
+    "countryNone": "Nicht gewählt"
   },
   "advanced": "Erweitert",
   "hiddenHelp": "Versteckt: Das Bild wird von der Startseite entfernt.",

@@ -79,8 +79,16 @@
             </div>
             <div class="col-12 col-lg-3">
               <label class="form-label" for="play-edit-language">{{ t('play.edit.language') || 'Language' }}</label>
-              <app-language-field fieldId="play-edit-language" [value]="edit.language()" (chosen)="edit.language.set($event)" />
+              <app-language-field fieldId="play-edit-language" [value]="language.lang()" (chosen)="users.changeLanguage($event)" />
               <div class="form-text">{{ t('play.edit.languageHelp') || 'The language the app is shown in for you, and the default language for the names and descriptions of your jigsaws.' }}</div>
+              <label class="form-label mt-3" for="play-edit-country">{{ t('play.edit.country') || 'Country' }}</label>
+              <select id="play-edit-country" name="country" class="form-select" (change)="edit.country.set($any($event.target).value)">
+                <option value="" [selected]="!edit.country()">{{ t('play.edit.countryNone') || 'Not chosen' }}</option>
+                @for (c of countries(); track c.code) {
+                  <option [value]="c.code" [selected]="c.code === edit.country()">{{ c.name }}</option>
+                }
+              </select>
+              <div class="form-text">{{ t('play.edit.countryHelp') || 'Gives the app its language, and your packages their currency, when you have chosen none. Only you can see it.' }}</div>
             </div>
           </div>
           <!-- the Firebase logins that verify this account: the real component, with the list of them and what can be done with it. Not for an admin who has stepped into the account: they are the account's own -->

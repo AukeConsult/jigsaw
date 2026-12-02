@@ -20,7 +20,7 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 
 **Hvis du spiller eller legger inn et bilde uten å oppgi navn**, får du først beskjed, og så lager vi en åpen gjestekonto for nettleseren din: en tilfeldig id, språket ditt, når den ble laget og sist brukt, og innstillingene dine. Nettleseren din tar vare på id-en, og vi viser den ikke til andre. Ingenting i en slik konto kan deles.
 
-**Hvis du har en konto**, lagrer vi navn og alias, det du skriver om deg selv, bildet av deg hvis du legger inn et, språk og innstillinger (også bildefilteret ditt), når kontoen ble laget og sist valgt, og nivået den har.
+**Hvis du har en konto**, lagrer vi navn og alias, det du skriver om deg selv, bildet av deg hvis du legger inn et, språk, landet ditt hvis du velger et, og innstillinger (også bildefilteret ditt), når kontoen ble laget og sist valgt, og nivået den har.
 
 **Hvis du logger inn** med Google, e-post og passord, eller en lenke sendt på e-post, håndteres det av Google Firebase Authentication. Vi mottar og lagrer aldri passordet ditt. Vi lagrer en oppføring om innloggingen: id, e-postadressen og om den er bekreftet, navnet og adressen til profilbildet hvis innloggingen har det, telefonnummeret hvis den har et, hvordan og når du logget inn og hvor mange ganger. Oppføringen deles med Seven Friends, den andre appen vår, slik at én innlogging virker i begge. Vi lagrer også hvilke innlogginger som kan bruke hver konto.
 
@@ -36,7 +36,7 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 
 **En konto uten innlogging er åpen.** Hvem som helst kan velge en konto med navn og uten innlogging fra listen på kontosiden, se alt i den, også private bilder, endre den og slette den. **En konto er privat først når du har bekreftet den med en innlogging.** En gjestekonto uten navn står ikke i listen og brukes bare fra din nettleser.
 
-**Hva alle kan se om en konto med navn**, også en med innlogging: navn, alias, bilde, det du har skrevet om deg selv, språk, innstillinger (også bildefilteret), når den ble laget og sist brukt, nivået og om den krever innlogging. E-postadressen og telefonnummeret ditt er ikke blant dette. De som er logget inn på samme konto, ser hverandres navn, e-postadresse, profilbilde og de fire siste sifrene i et telefonnummer.
+**Hva alle kan se om en konto med navn**, også en med innlogging: navn, alias, bilde, det du har skrevet om deg selv, språk, innstillinger (også bildefilteret), når den ble laget og sist brukt, nivået og om den krever innlogging. E-postadressen, telefonnummeret og landet ditt er ikke blant dette. De som er logget inn på samme konto, ser hverandres navn, e-postadresse, profilbilde og de fire siste sifrene i et telefonnummer.
 
 **Bilder**
 
@@ -55,7 +55,7 @@ Alle som kan se et bilde, kan også få navnet på filen du valgte. Hele bildet 
 ## 4. Hvem andre som mottar opplysninger
 
 - **Google** (Firebase og Google Cloud) drifter appen, databasen, filene og innloggingen.
-- **OpenAI** mottar bildet slik du beskar det og navn og beskrivelser av bilder, for å foreslå navn, kategorier og vanskelighetsgrad og for å oversette til appens ni språk. OpenAI får ikke kontonavnet, id-en eller e-postadressen din, og ikke hele bildet du la inn. Alt som kan ses i bildet eller leses i teksten, følger med. Dette skjer av seg selv når du lagrer et nytt bilde, og når et navn eller en beskrivelse må oversettes. Det kan ikke slås av i appen. OpenAI opplyser at det ikke trener på det som sendes slik, beholder det i inntil 30 dager for å oppdage misbruk (lenger hvis loven krever det), og skanner bilder for overgrepsmateriale mot barn.
+- **OpenAI** mottar bildet slik du beskar det og navn og beskrivelser av bilder, for å foreslå navn, kategorier og vanskelighetsgrad og for å oversette til appens språk. OpenAI får ikke kontonavnet, id-en eller e-postadressen din, og ikke hele bildet du la inn. Alt som kan ses i bildet eller leses i teksten, følger med. Dette skjer av seg selv når du lagrer et nytt bilde, og når et navn eller en beskrivelse må oversettes. Det kan ikke slås av i appen. OpenAI opplyser at det ikke trener på det som sendes slik, beholder det i inntil 30 dager for å oppdage misbruk (lenger hvis loven krever det), og skanner bilder for overgrepsmateriale mot barn.
 - **Seven Friends**, den andre appen vår, deler oppføringen om innloggingen.
 - **Sosiale nettsteder og meldingsapper** mottar det en lenke du deler, viser dem.
 
@@ -114,4 +114,4 @@ Du må være minst **13 år** for å ha en konto og logge inn. Yngre barn trenge
 
 Vi kan endre erklæringen. Den nyeste versjonen står alltid i appen.
 
-*Sist oppdatert: 1. desember 2026*
+*Sist oppdatert: 2. desember 2026*

@@ -20,7 +20,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **If you play or add a picture without giving a name**, the app tells you first, and then makes an open guest account for your browser: a random id, your language, when it was made and last used, and your settings. Your browser keeps the id, and we do not show it to others. Nothing in such an account can be shared.
 
-**If you have an account**, we keep your name and alias, anything you write about yourself, the picture of yourself if you add one, your language and settings (including your picture filter), when the account was made and last chosen, and its level.
+**If you have an account**, we keep your name and alias, anything you write about yourself, the picture of yourself if you add one, your language, your country if you choose one, and settings (including your picture filter), when the account was made and last chosen, and its level.
 
 **If you sign in** with Google, e-mail and password, or a link sent by e-mail, Google Firebase Authentication handles it. We never receive or store your password. We keep a record of the sign-in: its id, your e-mail address and whether it is confirmed, your name and profile picture address if the sign-in has them, your phone number if it has one, how and when you signed in and how many times. This record is shared with Seven Friends, our other app, so one sign-in works in both. We also keep which sign-ins may use each account.
 
@@ -36,7 +36,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **An account without a sign-in is open.** Anyone can choose a named account without a sign-in from the list on the account page, see everything in it, including private pictures, change it and delete it. **An account is private only after you verify it with a sign-in.** A guest account without a name is not in that list and is used from your browser only.
 
-**What anyone can see about a named account**, also one with a sign-in: its name, alias, picture, what you wrote about yourself, language, settings (including your picture filter), when it was made and last used, its level and whether it needs a sign-in. Your e-mail address and phone number are not among these. Those signed in to the same account see each other's name, e-mail address, profile picture and the last four digits of a phone number.
+**What anyone can see about a named account**, also one with a sign-in: its name, alias, picture, what you wrote about yourself, language, settings (including your picture filter), when it was made and last used, its level and whether it needs a sign-in. Your e-mail address, phone number and country are not among these. Those signed in to the same account see each other's name, e-mail address, profile picture and the last four digits of a phone number.
 
 **Pictures**
 
@@ -55,7 +55,7 @@ Anyone who can see a picture can also receive the name of the file you chose. Th
 ## 4. Who else receives data
 
 - **Google** (Firebase and Google Cloud) hosts the app, its database, files and sign-in.
-- **OpenAI** receives the picture as you cut it and the names and descriptions of pictures, to suggest a name, categories and difficulty and to translate into the app's nine languages. It does not receive your account name, id or e-mail address, or the whole picture you added. Whatever can be seen in the picture or read in the text goes along. This happens by itself when you save a new picture, and when a name or description needs translating. There is no setting to turn it off in the app. OpenAI states that it does not train on what is sent this way, keeps it for up to 30 days to watch for abuse (longer if the law requires it), and scans pictures for child sexual abuse material.
+- **OpenAI** receives the picture as you cut it and the names and descriptions of pictures, to suggest a name, categories and difficulty and to translate into the app's languages. It does not receive your account name, id or e-mail address, or the whole picture you added. Whatever can be seen in the picture or read in the text goes along. This happens by itself when you save a new picture, and when a name or description needs translating. There is no setting to turn it off in the app. OpenAI states that it does not train on what is sent this way, keeps it for up to 30 days to watch for abuse (longer if the law requires it), and scans pictures for child sexual abuse material.
 - **Seven Friends**, our other app, shares the sign-in record.
 - **Social sites and messaging apps** receive what a link you share shows them.
 
@@ -114,4 +114,4 @@ You must be at least **13** to have an account and sign in. A younger child need
 
 We may change this statement. The newest version is always in the app.
 
-*Last updated: 1 December 2026*
+*Last updated: 2 December 2026*

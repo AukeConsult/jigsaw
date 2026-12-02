@@ -21,6 +21,10 @@ export const JIGSAW_LANGUAGES: readonly JigsawLanguage[] = [
   { code: 'fr', name: 'Français' },
   { code: 'es', name: 'Español' },
   { code: 'nl', name: 'Nederlands' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'pt', name: 'Português' },
+  { code: 'pl', name: 'Polski' },
+  { code: 'ja', name: '日本語' },
 ];
 
 /** What is a language, and what is allowed of it. */

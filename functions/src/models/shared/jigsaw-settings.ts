@@ -2,7 +2,7 @@ import { Grades, KeptGrade } from './grade';
 import { Puzzle } from './puzzle';
 import { PlacedFigure, PlacedObject, STORE_LEFT } from './placed';
 import { JigsawCategories } from './category';
-import { JigsawLanguages } from './language';
+import { DEFAULT_LANGUAGE, JigsawLanguages } from './language';
 import { JigsawTexts, Translations } from './jigsaw-texts';
 import { JigsawMotives, MotiveLevel } from './motive';
 import { JigsawKind, JigsawKinds, PICTURE_MAX_SIDE } from './jigsaw-kind';
@@ -221,7 +221,7 @@ export class JigsawSettings {
       ...(JigsawCategories.stored(i.categories).length ? { categories: JigsawCategories.stored(i.categories) } : {}),
       ...(Grades.kept(i.grade) ? { grade: Grades.kept(i.grade) } : {}), // C is what none says
       ...(JigsawMotives.is(i.motive) ? { motive: i.motive } : {}),
-      ...(JigsawLanguages.is(i.language) ? { language: i.language } : {}),
+      language: JigsawLanguages.is(i.language) ? i.language : DEFAULT_LANGUAGE, // every picture has a base language: the one it was made with, English when none is said
       ...(JigsawTexts.stored(i.translations) ? { translations: JigsawTexts.stored(i.translations) } : {}),
       width: i.width as number,
       height: i.height as number,
@@ -255,7 +255,7 @@ export class JigsawSettings {
       ...(JigsawCategories.stored(doc.categories).length ? { categories: JigsawCategories.stored(doc.categories) } : {}),
       ...(Grades.kept(doc.grade) ? { grade: Grades.kept(doc.grade) } : {}),
       ...(JigsawMotives.of(doc) ? { motive: JigsawMotives.of(doc) } : {}), // a motive difficulty that an older version kept among the categories is the property now
-      ...(JigsawLanguages.is(doc.language) ? { language: doc.language } : {}),
+      language: JigsawLanguages.of(doc), // a document from before the base language was kept is English, as it always was read
       ...(JigsawTexts.stored(doc.translations) ? { translations: JigsawTexts.stored(doc.translations) } : {}),
       width: doc.width ?? 800,
       height: doc.height ?? 600,

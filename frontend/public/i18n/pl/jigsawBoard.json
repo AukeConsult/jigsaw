@@ -1,0 +1,18 @@
+{
+  "helperFrame": "Ramka obrazka pomocniczego",
+  "helperTitle": "Obrazek",
+  "hideHelper": "Ukryj obrazek pomocniczy",
+  "helperAlt": "Cały obrazek, mniejszy",
+  "helperSize": "Rozmiar obrazka pomocniczego",
+  "piecesArea": "Obszar elementów układanki",
+  "pictureArea": "Obszar obrazka",
+  "piecesStore": "Magazyn elementów układanki",
+  "clickToGet": "Dotknij tutaj, aby zebrać elementy",
+  "scrollLeft": "Przewiń elementy w lewo",
+  "scrollRight": "Przewiń elementy w prawo",
+  "scrollUp": "Przewiń elementy w górę",
+  "scrollDown": "Przewiń elementy w dół",
+  "dragHint": "Przeciągnij element na obrazek",
+  "addHere": "Dodaj elementy tutaj",
+  "halfway": "Już połowa!"
+}

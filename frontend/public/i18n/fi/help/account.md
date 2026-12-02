@@ -2,7 +2,7 @@
 
 Kuka pelaa nyt, ja mitä siihen tiliin kuuluu.
 
-- Vaihda **Tilin tunnus**, **Tilin nimi** ja kuvasi.
+- Vaihda **Tilin tunnus**, **Tilin nimi**, kuvasi, **Kieli** ja **Maa**. Maan näet vain sinä: se antaa sovellukselle sen kielen ja paketeillesi niiden valuutan, kun et ole valinnut mitään.
 - **Valitse toinen tili**: kun samalla laitteella pelaa useampi.
 - **Lukitse tämä tili käyttäjätunnuksella ja salasanalla**, jotta vain sinä voit käyttää sitä. Siihen asti tili on avoin: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen.
 - **Kirjaudu ulos**: palaat tiliin, joka sinulla oli ennen kirjautumista, nimettömään tiliin, ja siihen, mitä siellä teit.

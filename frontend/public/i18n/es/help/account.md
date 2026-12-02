@@ -2,7 +2,7 @@
 
 Quién juega ahora y lo que pertenece a esa cuenta.
 
-- Cambia **Alias de la cuenta**, **Nombre de la cuenta** y tu imagen.
+- Cambia **Alias de la cuenta**, **Nombre de la cuenta**, tu imagen, **Idioma** y **País**. El país solo lo ves tú: da a la aplicación su idioma y a tus paquetes su moneda cuando no has elegido ninguno.
 - **Elegir otra cuenta**: cuando varios juegan en el mismo dispositivo.
 - **Bloquear esta cuenta con usuario y contraseña**, para que solo tú puedas usarla. Hasta entonces la cuenta está abierta: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla.
 - **Cerrar sesión**: vuelves a la cuenta que tenías antes de iniciar sesión, la que no tiene nombre, con lo que hiciste en ella.

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
-import { FeedItemData, FeedItemInput, JigsawCut, JigsawSettings, JigsawSpec, JigsawVisibilities, UserLevel } from "../src/models";
+import { FeedItemData, FeedItemInput, JIGSAW_LANGUAGES, JigsawCut, JigsawSettings, JigsawSpec, JigsawVisibilities, UserLevel } from "../src/models";
 import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // A package is like an offer, free or with a price, and it holds pictures. The pictures are ordinary pictures in the same collection as all the others, each linked to the package by `packageId`; they
@@ -88,7 +88,7 @@ describe("a package", () => {
     const free = await call("post", "/jigsaw-packages", "pub").send(pack);
     expect(free.status).toBe(201);
     expect(free.body.item).not.toHaveProperty("price");
-    expect(free.body.item.texts).toHaveLength(9);
+    expect(free.body.item.texts).toHaveLength(JIGSAW_LANGUAGES.length);
     expect(free.body.translation).toBe("done");
     const priced = await call("post", "/jigsaw-packages", "pub").send({ ...pack, title: "Winter", price: 4900, currency: "nok", from: 5 * DAY, to: 200 * DAY });
     expect(priced.body.item).toMatchObject({ kind: "package", price: 4900, currency: "NOK", from: 5 * DAY, to: 200 * DAY, ownerUid: "pub" });

@@ -1,0 +1,38 @@
+{
+  "playName": "Pokaż: {{ name }}",
+  "piecesShort": "Elementów: {{ count }}",
+  "difficulty": "Poziom trudności",
+  "kind": "Rodzaj",
+  "kinds": {
+    "jigsaw": "Gotowe układanki",
+    "picture": "Obrazki"
+  },
+  "category": "Kategoria",
+  "size": "Rozmiar",
+  "sizes": {
+    "small": "Mała (do 48 elementów)",
+    "medium": "Średnia (49–150)",
+    "large": "Duża (151–352)",
+    "huge": "Ogromna (353 lub więcej)"
+  },
+  "owner": "Wydawca",
+  "more": "Pokaż więcej",
+  "go": "Pokaż stronę główną",
+  "findTitle": "Filtruj obrazki",
+  "matchOne": "Pasuje {{ count }} obrazek",
+  "matchMany": "Pasujących obrazków: {{ count }}",
+  "packageMatchOne": "Pasuje {{ count }} pakiet",
+  "packageMatchMany": "Pasujących pakietów: {{ count }}",
+  "ownersHelp": "(wybierz jednego lub kilku, najwyżej {{ max }})",
+  "noOwner": "Bez właściciela",
+  "details": "Szczegóły",
+  "motive": "Trudność motywu",
+  "choosePieces": "Wybierz elementy",
+  "choosePiecesTitle": "Liczbę elementów i poziom trudności wybierasz, gdy zaczynasz rundę",
+  "noneMatchTitle": "Żaden obrazek nie pasuje",
+  "noneMatchHelp": "Spróbuj innych ustawień.",
+  "package": "Pakiet",
+  "private": "Widok prywatny",
+  "access": "Publiczne, prywatne lub pakiet",
+  "public": "Widok publiczny"
+}

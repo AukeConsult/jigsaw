@@ -20,7 +20,7 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 **Als je speelt of een afbeelding toevoegt zonder naam op te geven**, krijg je dat eerst te horen, en dan maken we een open gastaccount voor je browser: een willekeurige id, je taal, wanneer het is gemaakt en voor het laatst gebruikt, en je instellingen. Je browser bewaart de id en wij tonen die niet aan anderen. Niets in zo'n account kan worden gedeeld.
 
-**Als je een account hebt**, bewaren we naam en alias, wat je over jezelf schrijft, je afbeelding als je er een toevoegt, taal en instellingen (ook je afbeeldingenfilter), wanneer het account is gemaakt en voor het laatst gekozen, en het niveau.
+**Als je een account hebt**, bewaren we naam en alias, wat je over jezelf schrijft, je afbeelding als je er een toevoegt, taal, je land als je er een kiest, en instellingen (ook je afbeeldingenfilter), wanneer het account is gemaakt en voor het laatst gekozen, en het niveau.
 
 **Als je inlogt** met Google, e-mail en wachtwoord of een per e-mail gestuurde link, regelt Google Firebase Authentication dat. We ontvangen en bewaren je wachtwoord nooit. We bewaren een gegevensregel over de login: de id, je e-mailadres en of het bevestigd is, naam en adres van de profielfoto als de login die heeft, je telefoonnummer als die er een heeft, hoe en wanneer je inlogde en hoe vaak. Deze regel wordt gedeeld met Seven Friends, onze andere app, zodat één login in beide werkt. We bewaren ook welke logins elk account mogen gebruiken.
 
@@ -36,7 +36,7 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 **Een account zonder login is open.** Iedereen kan in de lijst op de accountpagina een account met naam en zonder login kiezen, alles erin zien, ook privé-afbeeldingen, het wijzigen en verwijderen. **Een account is pas privé nadat je het met een login hebt bevestigd.** Een gastaccount zonder naam staat niet in die lijst en wordt alleen vanuit jouw browser gebruikt.
 
-**Wat iedereen kan zien van een account met naam**, ook een account met login: naam, alias, afbeelding, wat je over jezelf schreef, taal, instellingen (ook het afbeeldingenfilter), wanneer het is gemaakt en voor het laatst gebruikt, het niveau en of een login nodig is. Je e-mailadres en telefoonnummer horen daar niet bij. Wie op hetzelfde account is ingelogd, ziet elkaars naam, e-mailadres, profielfoto en de laatste vier cijfers van een telefoonnummer.
+**Wat iedereen kan zien van een account met naam**, ook een account met login: naam, alias, afbeelding, wat je over jezelf schreef, taal, instellingen (ook het afbeeldingenfilter), wanneer het is gemaakt en voor het laatst gebruikt, het niveau en of een login nodig is. Je e-mailadres, telefoonnummer en land horen daar niet bij. Wie op hetzelfde account is ingelogd, ziet elkaars naam, e-mailadres, profielfoto en de laatste vier cijfers van een telefoonnummer.
 
 **Afbeeldingen**
 
@@ -55,7 +55,7 @@ Wie een afbeelding kan zien, kan ook de naam van het gekozen bestand krijgen. De
 ## 4. Wie verder gegevens ontvangt
 
 - **Google** (Firebase en Google Cloud) host de app, de database, de bestanden en het inloggen.
-- **OpenAI** ontvangt de afbeelding zoals je die hebt uitgesneden en namen en beschrijvingen van afbeeldingen, om een naam, categorieën en moeilijkheid voor te stellen en naar de negen talen van de app te vertalen. OpenAI ontvangt niet je accountnaam, id of e-mailadres en niet de hele toegevoegde afbeelding. Alles wat op de afbeelding te zien of in de tekst te lezen is, gaat mee. Dit gebeurt vanzelf als je een nieuwe afbeelding opslaat en als een naam of beschrijving vertaald moet worden. In de app kun je het niet uitzetten. OpenAI verklaart niet te trainen met wat zo wordt gestuurd, het tot 30 dagen te bewaren om misbruik te ontdekken (langer als de wet dat eist) en afbeeldingen te controleren op materiaal van seksueel kindermisbruik.
+- **OpenAI** ontvangt de afbeelding zoals je die hebt uitgesneden en namen en beschrijvingen van afbeeldingen, om een naam, categorieën en moeilijkheid voor te stellen en naar de talen van de app te vertalen. OpenAI ontvangt niet je accountnaam, id of e-mailadres en niet de hele toegevoegde afbeelding. Alles wat op de afbeelding te zien of in de tekst te lezen is, gaat mee. Dit gebeurt vanzelf als je een nieuwe afbeelding opslaat en als een naam of beschrijving vertaald moet worden. In de app kun je het niet uitzetten. OpenAI verklaart niet te trainen met wat zo wordt gestuurd, het tot 30 dagen te bewaren om misbruik te ontdekken (langer als de wet dat eist) en afbeeldingen te controleren op materiaal van seksueel kindermisbruik.
 - **Seven Friends**, onze andere app, deelt de gegevensregel over de login.
 - **Sociale sites en berichtenapps** ontvangen wat een link die je deelt hun toont.
 
@@ -114,4 +114,4 @@ Je moet minstens **13 jaar** zijn om een account te hebben en in te loggen. Een 
 
 We kunnen deze verklaring wijzigen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 1 december 2026*
+*Laatst bijgewerkt: 2 december 2026*

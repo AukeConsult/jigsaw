@@ -1,0 +1,8 @@
+# O pakiecie
+
+Nazwa, cena i widoczność jednego pakietu.
+
+- Napisz **Tytuł** i **Tekst**. AI tłumaczy je przy zapisie.
+- Wybierz, czy jest darmowy, czy ma cenę.
+- Nowy pakiet jest prywatny. Upublicznij go, gdy jego obrazki będą na miejscu.
+- Zakładka **Dodaj obrazki** zawiera jego obrazki.

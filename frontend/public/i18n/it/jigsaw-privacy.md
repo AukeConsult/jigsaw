@@ -1,0 +1,117 @@
+# Informativa sulla privacy
+
+«Noi» indica BlueBoot R&D AS, la società indicata in fondo a questa pagina. Siamo responsabili dei tuoi dati personali in Karin's jigsaw. Domande e richieste sui tuoi dati: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+Questa informativa riguarda il sito web e le app per Android, iPhone e Windows, che mostrano il sito web.
+
+## 1. In breve
+
+- Puoi guardare le immagini senza dirci nulla. Il nostro fornitore di hosting registra comunque la visita.
+- Karin's jigsaw non usa cookie.
+- Non usiamo strumenti pubblicitari, di analisi o di tracciamento e non vendiamo i tuoi dati.
+- **Un account è aperto finché non lo verifichi con un accesso. Non mettere nulla di privato in un account aperto.**
+- **Questa non è una cassaforte per le immagini: ogni immagine che aggiungi può essere vista da altri, anche se è privata, da chiunque abbia un link diretto a essa o a una partita su di essa.**
+- Le immagini che aggiungi vengono inviate a un servizio di IA (OpenAI), **anche quelle private e nascoste**.
+- Il nostro database si trova negli Stati Uniti.
+
+## 2. Cosa conserviamo
+
+**Se guardi soltanto**, non creiamo alcun account.
+
+**Se giochi o aggiungi un'immagine senza indicare un nome**, l'app te lo dice prima e poi crea per il tuo browser un account ospite aperto: un id casuale, la tua lingua, quando è stato creato e usato per l'ultima volta e le tue impostazioni. Il tuo browser conserva l'id e noi non lo mostriamo ad altri. Nulla in un account di questo tipo può essere condiviso.
+
+**Se hai un account**, conserviamo il tuo nome e il tuo alias, tutto ciò che scrivi su di te, la tua immagine se ne aggiungi una, la tua lingua, il tuo paese se ne scegli uno, e le tue impostazioni (compreso il filtro delle immagini), quando l'account è stato creato e scelto per l'ultima volta, e il suo livello.
+
+**Se accedi** con Google, con e-mail e password o con un link inviato per e-mail, se ne occupa Google Firebase Authentication. Non riceviamo né conserviamo mai la tua password. Conserviamo una registrazione dell'accesso: il suo id, il tuo indirizzo e-mail e se è confermato, il tuo nome e l'indirizzo dell'immagine del profilo se l'accesso li contiene, il tuo numero di telefono se ne ha uno, come e quando hai effettuato l'accesso e quante volte. Questa registrazione è condivisa con Seven Friends, la nostra altra app, in modo che un solo accesso funzioni in entrambe. Conserviamo anche quali accessi possono usare ciascun account.
+
+**Le tue immagini:** l'immagine come l'hai ritagliata, una copia piccola, **l'intera immagine che hai aggiunto** (così puoi ritagliarla di nuovo), il nome del file che hai scelto, il suo nome, la descrizione, le categorie, le traduzioni, le dimensioni, chi può vederla, il tuo account e le date. Ciò che la fotocamera ha scritto nel file, per esempio il luogo in cui è stata scattata, non viene conservato dall'app.
+
+**Il tuo gioco:** le tue partite (dove si trovano i pezzi, i tempi, se risolte o private), i preferiti, i pacchetti che hai aggiunto o acquistato (data e prezzo; oggi non viene effettuato alcun pagamento e non conserviamo dati di carte), ciò che pubblichi come editore e una registrazione di quanto è stata usata l'IA per le tue immagini.
+
+**Log tecnici:** quando il tuo dispositivo comunica con il servizio, noi e il nostro fornitore Google riceviamo il tuo indirizzo IP, ciò che è stato richiesto, l'ora e informazioni sul tuo browser. Un link a un'immagine privata contiene la sua chiave, che quindi compare nei log. Un link di sfida contiene l'id della sua partita, che compare anch'esso nei log. Per evitare ondate di nuovi account ospite, li contiamo per indirizzo IP per circa un'ora senza salvarlo.
+
+**Da altri:** se accedi con Google, riceviamo il tuo nome, il tuo indirizzo e-mail e la tua immagine del profilo dal tuo account Google. Se qualcuno aggiunge un'immagine in cui compari, abbiamo quell'immagine; puoi chiederci di rimuoverla.
+
+## 3. Chi può vedere cosa
+
+**Un account senza accesso è aperto.** Chiunque può scegliere dall'elenco nella pagina dell'account un account con nome senza accesso, vedere tutto ciò che contiene, comprese le immagini private, modificarlo ed eliminarlo. **Un account è privato solo dopo che lo hai verificato con un accesso.** Un account ospite senza nome non compare in quell'elenco e viene usato solo dal tuo browser.
+
+**Ciò che chiunque può vedere di un account con nome**, anche uno con accesso: il suo nome, alias, immagine, ciò che hai scritto su di te, la lingua, le impostazioni (compreso il filtro delle immagini), quando è stato creato e usato per l'ultima volta, il suo livello e se richiede un accesso. Il tuo indirizzo e-mail, il tuo numero di telefono e il tuo paese non rientrano tra questi. Chi ha effettuato l'accesso allo stesso account vede reciprocamente nome, indirizzo e-mail, immagine del profilo e le ultime quattro cifre di un numero di telefono.
+
+**Immagini**
+
+- **Pubbliche:** tutti, con il tuo nome o alias.
+- **Private:** tu, le persone che hanno una partita su di essa, chiunque a cui invii il suo link e gli amministratori.
+- **Nascoste:** tu, le persone che hanno una partita su di essa e gli amministratori.
+
+Chiunque possa vedere un'immagine può anche ricevere il nome del file che hai scelto. L'intera immagine che hai aggiunto è per te e per gli amministratori, tranne che in un account aperto, dove chiunque usi l'account può vederla. Un'immagine in un pacchetto può essere vista anche da chi ha il pacchetto, e il suo file immagine da chiunque ne abbia l'indirizzo.
+
+**Partite:** una partita pubblica mostra il tuo nome, i tuoi progressi e il tuo tempo agli altri che possono aprire l'immagine. Una partita privata è elencata solo per te e per gli amministratori, ma chiunque riceva un link di sfida a essa può vederla, vedere la sua immagine e giocarla. Una partita di un'immagine privata è sempre privata. Le partite di un account senza nome sono sempre private. Con un nome, una nuova partita è pubblica a meno che tu non scelga diversamente.
+
+**Link che condividi:** chiunque riceva il link a un'immagine privata può guardarla e giocarla. Un link contiene solo ciò che viene condiviso e, per un'immagine privata, la sua chiave. Un link di sfida mostra l'immagine, il tuo nome e il tuo risultato e permette a chiunque lo abbia di giocare, anche quando l'immagine o la partita è privata; può essere inoltrato e solo eliminando la partita lo si ferma. Un sito social che mostra un'anteprima conserva una propria copia.
+
+**I nostri amministratori** possono vedere, modificare ed eliminare immagini, partite e account, anche privati e nascosti, per gestire il servizio e occuparsi dei reclami. Chi gestisce il nostro progetto Google può anche accedere ai dati conservati.
+
+## 4. Chi altro riceve dati
+
+- **Google** (Firebase e Google Cloud) ospita l'app, il suo database, i file e l'accesso.
+- **OpenAI** riceve l'immagine come l'hai ritagliata e i nomi e le descrizioni delle immagini, per suggerire un nome, categorie e difficoltà e per tradurre nelle lingue dell'app. Non riceve il nome, l'id o l'indirizzo e-mail del tuo account, né l'intera immagine che hai aggiunto. Va con essa tutto ciò che si può vedere nell'immagine o leggere nel testo. Questo avviene automaticamente quando salvi una nuova immagine e quando un nome o una descrizione ha bisogno di essere tradotto. Nell'app non c'è alcuna impostazione per disattivarlo. OpenAI dichiara di non addestrare i propri modelli su ciò che viene inviato in questo modo, di conservarlo fino a 30 giorni per individuare abusi (più a lungo se la legge lo richiede) e di analizzare le immagini alla ricerca di materiale pedopornografico.
+- **Seven Friends**, la nostra altra app, condivide la registrazione dell'accesso.
+- **Siti social e app di messaggistica** ricevono ciò che un link che condividi mostra loro.
+
+Potremmo anche essere tenuti a fornire dati quando la legge lo richiede.
+
+## 5. Dove vengono trattati i dati
+
+- Il database si trova negli **Stati Uniti**.
+- Le immagini e gli altri file si trovano nell'**Unione Europea**.
+- Il codice del nostro programma viene eseguito in Belgio.
+- L'accesso viene trattato negli Stati Uniti.
+- OpenAI è una società statunitense.
+
+Il database e i file sono privati: l'app vi accede solo tramite il nostro servizio. I dati quindi lasciano lo Spazio economico europeo. Google dichiara di essere certificata ai sensi dell'EU-U.S. Data Privacy Framework. Chiedici informazioni sulle garanzie per questi trasferimenti.
+
+## 6. Perché possiamo usare i dati
+
+- **Per fornire il servizio che richiedi** (contratto): account, immagini, partite, condivisione e pacchetti.
+- **Il nostro legittimo interesse:** mantenere il servizio sicuro e funzionante, impedire gli abusi, proteggere le persone i cui diritti possono essere violati da un'immagine e usare l'IA in modo che le immagini possano essere trovate e comprese in tutte le lingue dell'app.
+- **Per adempiere a obblighi di legge** quando la legge lo richiede.
+
+Nessuna legge ti obbliga a fornirci dati. Senza un account puoi solo guardare; per accedere ci serve ciò che richiede il metodo di accesso. Non prendiamo alcuna decisione automatizzata su di te che abbia effetti giuridici o effetti analogamente significativi.
+
+## 7. Per quanto tempo li conserviamo e come eliminarli
+
+- Le immagini, le partite e gli account vengono conservati finché non li elimini. Eliminare un'immagine rimuove anche le partite di tutti su di essa.
+- **Elimina il mio account**, nella pagina dell'account, rimuove le tue immagini (con le partite di altre persone su di esse), le tue partite, i preferiti, le offerte e le informazioni, l'immagine dell'account, l'elenco dei pacchetti e le registrazioni dell'IA. Un editore elimina prima i propri pacchetti, e gli altri accessi sull'account vengono rimossi per primi.
+- Un account ospite senza nome può essere rimosso quando non viene usato da 30 giorni; può volerci più tempo.
+- **L'account di accesso centrale non viene eliminato insieme al tuo account del puzzle**, perché è condiviso da diverse nostre app. Scrivici se vuoi che venga eliminato.
+- I log delle richieste e degli errori vengono conservati per 7 giorni. Google conserva alcuni log propri: indirizzi IP per qualche mese per l'hosting e per alcune settimane per l'accesso.
+- **Ciò che elimini resta nei backup del database fino a 30 giorni**, e i file eliminati possono essere ripristinati per 7 giorni. I backup vengono usati solo per ripristinare il servizio.
+
+Una copia di un'immagine può restare fino a un giorno in un browser che l'ha mostrata, e più a lungo su un sito social che ne ha creato un'anteprima.
+
+## 8. Cookie e ciò che viene conservato sul tuo dispositivo
+
+**Karin's jigsaw non usa cookie.** Usa la memoria propria del tuo browser per ricordare quale account sta giocando, l'id del tuo account ospite, le tue scelte in ogni pagina (compreso ciò che hai digitato nei campi di ricerca), le chiavi dei link privati e gli id dei link di sfida che hai aperto, il tuo accesso e alcune cose per la visita. Uscire rimuove il tuo accesso e l'account che sta giocando, ma il tuo account ospite e le chiavi dei link privati restano sul dispositivo, quindi pensaci su un computer condiviso. Cancellare i dati del sito nel tuo browser rimuove tutto; un account ospite non potrà poi più essere ritrovato.
+
+L'accesso è un servizio di Google. Se accedi con Google, Google usa i propri cookie e le proprie regole. Su telefoni, tablet e in Safari, la parte di accesso può contattare Google quando l'app si apre, anche se non effettui l'accesso.
+
+Le app chiedono solo l'accesso a internet: non alla tua posizione, ai contatti, al microfono, alle notifiche o alla fotocamera.
+
+## 9. I tuoi diritti
+
+Puoi chiedere l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione e una copia da portare con te. Scrivi a [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Rispondiamo entro un mese; per richieste complesse la legge ci consente di impiegare due mesi in più e in tal caso ti spieghiamo perché.
+
+**Puoi opporti in qualsiasi momento al nostro uso dei tuoi dati basato sul legittimo interesse, compreso l'invio delle tue immagini al servizio di IA, per motivi connessi alla tua situazione.**
+
+Puoi presentare reclamo all'Autorità norvegese per la protezione dei dati (Datatilsynet) o all'autorità del luogo in cui vivi.
+
+## 10. Minori
+
+Devi avere almeno **13** anni per avere un account e accedere. Un bambino più piccolo ha bisogno del permesso di un genitore o tutore. L'app non verifica l'età.
+
+## 11. Modifiche
+
+Possiamo modificare questa informativa. La versione più recente è sempre nell'app.
+
+*Ultimo aggiornamento: 2 dicembre 2026*

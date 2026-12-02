@@ -20,7 +20,7 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 **Om du spelar eller lägger till en bild utan att ange namn** får du först veta det, och sedan skapar vi ett öppet gästkonto för din webbläsare: ett slumpmässigt id, ditt språk, när det skapades och senast användes och dina inställningar. Din webbläsare sparar id:t, och vi visar det inte för andra. Inget i ett sådant konto kan delas.
 
-**Om du har ett konto** sparar vi namn och alias, det du skriver om dig själv, bilden på dig om du lägger till en, språk och inställningar (även ditt bildfilter), när kontot skapades och senast valdes och dess nivå.
+**Om du har ett konto** sparar vi namn och alias, det du skriver om dig själv, bilden på dig om du lägger till en, språk, ditt land om du väljer ett, och inställningar (även ditt bildfilter), när kontot skapades och senast valdes och dess nivå.
 
 **Om du loggar in** med Google, e-post och lösenord eller en länk skickad med e-post hanteras det av Google Firebase Authentication. Vi tar aldrig emot eller sparar ditt lösenord. Vi sparar en post om inloggningen: dess id, din e-postadress och om den är bekräftad, namn och adress till profilbilden om inloggningen har det, telefonnummer om den har ett, hur och när du loggade in och hur många gånger. Posten delas med Seven Friends, vår andra app, så att en inloggning fungerar i båda. Vi sparar också vilka inloggningar som får använda varje konto.
 
@@ -36,7 +36,7 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 **Ett konto utan inloggning är öppet.** Vem som helst kan välja ett konto med namn och utan inloggning i listan på kontosidan, se allt i det, även privata bilder, ändra det och radera det. **Ett konto är privat först när du har verifierat det med en inloggning.** Ett gästkonto utan namn finns inte i listan och används bara från din webbläsare.
 
-**Vad alla kan se om ett konto med namn**, även ett med inloggning: namn, alias, bild, det du skrivit om dig själv, språk, inställningar (även bildfiltret), när det skapades och senast användes, nivån och om det kräver inloggning. Din e-postadress och ditt telefonnummer hör inte dit. De som är inloggade på samma konto ser varandras namn, e-postadress, profilbild och de fyra sista siffrorna i ett telefonnummer.
+**Vad alla kan se om ett konto med namn**, även ett med inloggning: namn, alias, bild, det du skrivit om dig själv, språk, inställningar (även bildfiltret), när det skapades och senast användes, nivån och om det kräver inloggning. Din e-postadress, ditt telefonnummer och ditt land hör inte dit. De som är inloggade på samma konto ser varandras namn, e-postadress, profilbild och de fyra sista siffrorna i ett telefonnummer.
 
 **Bilder**
 
@@ -55,7 +55,7 @@ Alla som kan se en bild kan också få namnet på filen du valde. Hela bilden du
 ## 4. Vilka andra som får uppgifter
 
 - **Google** (Firebase och Google Cloud) driver appen, databasen, filerna och inloggningen.
-- **OpenAI** får bilden så som du beskar den och bildernas namn och beskrivningar, för att föreslå namn, kategorier och svårighetsgrad och för att översätta till appens nio språk. OpenAI får inte ditt kontonamn, id eller din e-postadress, och inte hela bilden du lade till. Allt som syns i bilden eller kan läsas i texten följer med. Det sker av sig självt när du sparar en ny bild och när ett namn eller en beskrivning behöver översättas. Det går inte att stänga av i appen. OpenAI uppger att det inte tränar på det som skickas så, sparar det i upp till 30 dagar för att upptäcka missbruk (längre om lagen kräver det) och söker i bilder efter material med övergrepp mot barn.
+- **OpenAI** får bilden så som du beskar den och bildernas namn och beskrivningar, för att föreslå namn, kategorier och svårighetsgrad och för att översätta till appens språk. OpenAI får inte ditt kontonamn, id eller din e-postadress, och inte hela bilden du lade till. Allt som syns i bilden eller kan läsas i texten följer med. Det sker av sig självt när du sparar en ny bild och när ett namn eller en beskrivning behöver översättas. Det går inte att stänga av i appen. OpenAI uppger att det inte tränar på det som skickas så, sparar det i upp till 30 dagar för att upptäcka missbruk (längre om lagen kräver det) och söker i bilder efter material med övergrepp mot barn.
 - **Seven Friends**, vår andra app, delar posten om inloggningen.
 - **Sociala webbplatser och meddelandeappar** får det som en länk du delar visar dem.
 
@@ -114,4 +114,4 @@ Du måste vara minst **13 år** för att ha ett konto och logga in. Yngre barn b
 
 Vi kan ändra policyn. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 1 december 2026*
+*Senast uppdaterad: 2 december 2026*

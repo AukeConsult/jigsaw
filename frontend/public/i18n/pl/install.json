@@ -1,0 +1,40 @@
+{
+  "title": "Pobierz aplikację",
+  "intro": "Karin's jigsaw działa w każdej przeglądarce. Możesz też mieć ją jako aplikację na telefonie, tablecie lub komputerze.",
+  "alreadyInApp": "Korzystasz już z aplikacji.",
+  "notReady": "To pobieranie nie jest jeszcze gotowe.",
+  "android": {
+    "title": "Telefon lub tablet z Androidem",
+    "download": "Pobierz na Androida",
+    "step1": "Otwórz pobrany plik KarinsJigsaw.apk.",
+    "step2": "Jeśli Android zapyta, zezwól na instalację z tego źródła (zapyta tylko raz).",
+    "step3": "Naciśnij Zainstaluj, a potem otwórz Karin's jigsaw.",
+    "note": "Aplikacji nie ma w Google Play, więc Android może cię ostrzec. To normalne: wybierz instalację mimo ostrzeżenia."
+  },
+  "windows": {
+    "title": "Komputer z Windows",
+    "download": "Pobierz dla Windows",
+    "step1": "Uruchom pobrany plik KarinsJigsawSetup.exe.",
+    "step2": "Jeśli Windows napisze, że ochronił twój komputer, naciśnij Więcej informacji, a potem Uruchom mimo to.",
+    "step3": "Otwórz Karin's jigsaw z menu Start.",
+    "note": "Wymaga Windows 10 lub 11."
+  },
+  "ios": {
+    "title": "iPhone i iPad",
+    "step1": "Otwórz tę stronę w Safari (nie w innej aplikacji).",
+    "step2": "Naciśnij przycisk Udostępnij (kwadrat ze strzałką skierowaną w górę).",
+    "step3": "Przewiń w dół i wybierz Dodaj do ekranu początkowego.",
+    "step4": "Naciśnij Dodaj. Ikona Karin's jigsaw jest teraz na twoim ekranie początkowym.",
+    "note": "Na iPhonie i iPadzie tylko Safari może dodać stronę internetową do ekranu początkowego."
+  },
+  "browser": {
+    "title": "Instalacja z przeglądarki (Chrome i Edge)",
+    "chrome": "Chrome: naciśnij ikonę instalacji z prawej strony paska adresu albo otwórz menu (trzy kropki) i wybierz Zainstaluj Karin's jigsaw (na Androidzie: Zainstaluj aplikację).",
+    "edge": "Edge: naciśnij ikonę instalacji z prawej strony paska adresu albo otwórz menu (trzy kropki) i wybierz Aplikacje, a potem Zainstaluj tę witrynę jako aplikację.",
+    "note": "Menu różnią się nieco w zależności od wersji. Szukaj słowa Zainstaluj."
+  },
+  "share": {
+    "title": "Powiedz innym",
+    "text": "Podaj tę stronę znajomym, którzy chcieliby mieć aplikację."
+  }
+}

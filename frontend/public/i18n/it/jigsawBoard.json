@@ -1,0 +1,18 @@
+{
+  "helperFrame": "Cornice dell'immagine guida",
+  "helperTitle": "Immagine",
+  "hideHelper": "Nascondi l'immagine guida",
+  "helperAlt": "L'immagine intera, più piccola",
+  "helperSize": "Dimensione dell'immagine guida",
+  "piecesArea": "Area dei pezzi del puzzle",
+  "pictureArea": "Area dell'immagine",
+  "piecesStore": "Deposito dei pezzi del puzzle",
+  "clickToGet": "Tocca qui per raccogliere i pezzi",
+  "scrollLeft": "Scorri i pezzi a sinistra",
+  "scrollRight": "Scorri i pezzi a destra",
+  "scrollUp": "Scorri i pezzi in alto",
+  "scrollDown": "Scorri i pezzi in basso",
+  "dragHint": "Trascina un pezzo sull'immagine",
+  "addHere": "Aggiungi i pezzi qui",
+  "halfway": "Siamo a metà!"
+}

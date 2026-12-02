@@ -409,7 +409,7 @@ gcloud storage rm -r $US $EU
 gcloud firestore backups list --location=nam5 --project=$P
 ```
 
-13. Texts, **only after the move is done**: this repo's `jigsaw-privacy.md` in all nine languages ("Our database is in the United States", with a new date), `docs/privacy-statement.md`, `docs/privacy-statement-notes.md` where it says so, `docs/gdpr-check.md`, and the Seven Friends privacy texts. Sign-in stays in the United States.
+13. Texts, **only after the move is done**: this repo's `jigsaw-privacy.md` in every language ("Our database is in the United States", with a new date), `docs/privacy-statement.md`, `docs/privacy-statement-notes.md` where it says so, `docs/gdpr-check.md`, and the Seven Friends privacy texts. Sign-in stays in the United States.
 
 ## Cost
 

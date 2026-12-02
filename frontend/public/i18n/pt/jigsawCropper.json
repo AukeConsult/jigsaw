@@ -1,0 +1,15 @@
+{
+  "title": "Ajustar a imagem",
+  "helpFree": "Arraste os cantos para escolher o que manter e arraste por dentro para a mover. A imagem original é guardada.",
+  "rotateLeft": "Rodar para a esquerda",
+  "rotateRight": "Rodar para a direita",
+  "straighten": "Endireitar",
+  "help": "Arraste a imagem dentro da moldura para encontrar o corte e aumente com o cursor ou com a roda do rato. A moldura tem a forma da área da imagem.",
+  "unreadable": "Esse ficheiro não pode ser lido como imagem.",
+  "frame": "A moldura",
+  "pictureAlt": "A imagem a cortar",
+  "reading": "A ler a imagem…",
+  "zoom": "Ampliar",
+  "cancel": "Cancelar",
+  "use": "Usar este corte"
+}

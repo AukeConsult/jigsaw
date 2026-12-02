@@ -1,0 +1,46 @@
+# Pomoc
+
+Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc do tej strony.
+
+## Graj
+
+- [Rundy](/play/info/help/rounds)
+- [Wyzwanie](/play/info/help/challenge)
+- [Obrazek i rundy](/play/info/help/picture)
+- [Przed układaniem](/play/info/help/round)
+- [Układanka](/play/info/help/jigsaw)
+- [Filtr](/play/info/help/prefs)
+- [Pakiety](/play/info/help/packages)
+- [Jeden pakiet](/play/info/help/package)
+
+## Moje rzeczy
+
+- [Dodaj obrazek](/play/info/help/mine/addpicture)
+- [Moje obrazki](/play/info/help/mine/pictures)
+- [Twój obrazek](/play/info/help/mine/picture)
+- [Moje pakiety](/play/info/help/mine/my-packages)
+- [Moje rundy](/play/info/help/mine/rounds)
+
+## Konto
+
+- [Twoje konto](/play/info/help/account)
+- [Preferencje](/play/info/help/account/preferences)
+
+## Dla wydawców
+
+- [Wiele obrazków](/play/info/help/mine/many)
+- [Publikuj pakiety](/play/info/help/mine/packages)
+- [O pakiecie](/play/info/help/mine/packages/edit)
+- [Obrazki pakietu](/play/info/help/mine/packages/pictures)
+- [Informacje](/play/info/help/mine/info)
+- [Napisz informację](/play/info/help/mine/info/edit)
+- [Oferty](/play/info/help/mine/offers)
+- [Napisz ofertę](/play/info/help/mine/offers/edit)
+
+## Warto wiedzieć
+
+- Aby ustawić obrazki na **Widok publiczny**, tak by wszyscy mogli je układać, musisz zostać zatwierdzony jako **Wydawca**: wyślij e-mail na adres [karinauke2@gmail.com](mailto:karinauke2@gmail.com) i poproś o to.
+- Możesz też udostępnić prywatny obrazek przyjaciołom: naciśnij pod nim **Udostępnij**. Każdy, kto dostanie link, może go układać. Tam, gdzie wkleisz link, pokaże się obrazek.
+- **Karin's jigsaw nie jest sejfem.** Prywatny obrazek nie jest wymieniany innym na listach, ale każdy, kto ma bezpośredni link do niego albo do jego rundy, może go zobaczyć, a link można przekazać dalej.
+- Możesz grać i dodawać obrazki bez podawania imienia. Są przechowywane dla tej przeglądarki i usuwane po 30 dniach bez używania. Podaj imię, aby je zachować. Konto bez imienia niczego nie udostępnia. Konto z imieniem jest prywatne dopiero wtedy, gdy zweryfikujesz je logowaniem.
+- Na stronie głównej naciśnij obrazek, aby go ułożyć. Aby zmienić własny obrazek, naciśnij **Edytuj lub usuń** na stronie, która się otworzy, albo znajdź go w **Moje obrazki**.

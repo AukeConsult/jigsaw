@@ -1,0 +1,45 @@
+{
+  "menu": "Administracja",
+  "title": "Poziomy kont",
+  "intro": "Wybierz, co może robić każde konto. Poziom liczy się tylko dla konta zablokowanego.",
+  "level": {
+    "label": "Poziom",
+    "user": "Gracz",
+    "publisher": "Wydawca",
+    "admin": "Administrator"
+  },
+  "help": {
+    "user": "Gra i tworzy układanki prywatne lub ukryte.",
+    "publisher": "Tworzy też układanki publiczne.",
+    "admin": "Zmienia i usuwa wszystko, widzi układanki prywatne i ustawia poziomy."
+  },
+  "needsLogin": "Konto jest otwarte dla wszystkich: może być tylko graczem.",
+  "you": "Ty",
+  "couldNotSave": "Nie udało się zapisać poziomu: spróbuj ponownie.",
+  "couldNotRead": "Nie udało się odczytać kont.",
+  "loading": "Wczytywanie kont…",
+  "account": {
+    "edit": "Edytuj",
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "delete": "Usuń",
+    "name": "Nazwa",
+    "alias": "Alias"
+  },
+  "into": {
+    "open": "Wejdź na to konto",
+    "banner": "Używasz konta {{ name }} jako administrator.",
+    "back": "Wróć do: {{ name }}",
+    "notAllowed": "Tylko administrator może wejść na konto."
+  },
+  "noAdminYet": "Nie ma jeszcze administratora. Ustaw swoje konto jako administratora poniżej: tylko administrator może zmieniać, otwierać lub usuwać konta innych osób.",
+  "classify": {
+    "title": "Administracja",
+    "class": "Klasa",
+    "more": "Nazwa i kategorie",
+    "name": "Nazwa",
+    "couldNotSave": "Nie udało się zapisać: spróbuj ponownie.",
+    "notTranslated": "Zapisano, ale teraz nie udało się przetłumaczyć na pozostałe języki."
+  },
+  "backToApp": "Wróć do aplikacji"
+}

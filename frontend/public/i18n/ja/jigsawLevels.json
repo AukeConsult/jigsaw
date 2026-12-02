@@ -1,0 +1,22 @@
+{
+  "snap": {
+    "hard": "むずかしい",
+    "medium": "ふつう",
+    "easy": "かんたん"
+  },
+  "motive": {
+    "easy": "かんたん",
+    "mediumeasy": "ややかんたん",
+    "normal": "ふつう",
+    "hard": "むずかしい",
+    "expert": "上級者向け"
+  },
+  "cut": "ピースの形",
+  "cuts": {
+    "classic": "クラシック",
+    "round": "丸型",
+    "pointed": "とがった形",
+    "square": "四角",
+    "wave": "波型"
+  }
+}

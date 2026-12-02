@@ -3,6 +3,7 @@ import { JigsawCategories } from './category';
 import { JigsawKinds } from './jigsaw-kind';
 import { JIGSAW_VISIBILITIES, JigsawVisibility } from './jigsaw-settings';
 import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from './language';
+import { DEFAULT_CURRENCY } from './locale';
 import { JigsawIndex, JigsawQuery, JigsawSummary, NO_OWNER } from './jigsaw-search';
 
 // A tile of the home page. The home page is a list of tiles, and a tile is a picture, a piece of information, an offer or a package. `FeedItem` is the parent: what every tile has is here, and each kind
@@ -29,8 +30,6 @@ export const FEED_TEXT_MAX = 600;
 export const FEED_LABEL_MAX = 24;
 /** The most a package can cost, in the smallest unit of its currency (cents). */
 export const FEED_PRICE_MAX = 100_000_000;
-/** The currency of a price when nothing else is said. */
-export const DEFAULT_CURRENCY = 'EUR';
 
 /** What a press on a tile does. The page turns it into where to go (the model knows nothing of the pages). */
 export type FeedAction =

@@ -96,7 +96,10 @@
     "pictureFailed": "Tiedostoa ei voitu käyttää kuvana.",
     "bio": "Kuka olen",
     "language": "Kieli",
-    "languageHelp": "Kieli, jolla sovellus näytetään sinulle, sekä kuviesi nimien ja kuvausten oletuskieli."
+    "languageHelp": "Kieli, jolla sovellus näytetään sinulle, sekä kuviesi nimien ja kuvausten oletuskieli.",
+    "country": "Maa",
+    "countryHelp": "Antaa sovellukselle sen kielen ja paketeillesi niiden valuutan, kun et ole valinnut mitään. Vain sinä näet sen.",
+    "countryNone": "Ei valittu"
   },
   "advanced": "Lisäasetukset",
   "hiddenHelp": "Piilotettu: kuva poistetaan etusivulta.",

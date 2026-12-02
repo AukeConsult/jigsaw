@@ -1,0 +1,15 @@
+{
+  "title": "Dopasuj obrazek",
+  "helpFree": "Przeciągnij rogi, aby wybrać, co zachować, i przeciągnij wewnątrz, aby to przesunąć. Oryginalny obrazek zostaje zachowany.",
+  "rotateLeft": "Obróć w lewo",
+  "rotateRight": "Obróć w prawo",
+  "straighten": "Wyprostuj",
+  "help": "Przeciągnij obrazek wewnątrz ramki, aby znaleźć kadr, i powiększaj suwakiem lub kółkiem myszy. Ramka ma kształt obszaru obrazka.",
+  "unreadable": "Tego pliku nie można odczytać jako obrazka.",
+  "frame": "Ramka",
+  "pictureAlt": "Obrazek do wycięcia",
+  "reading": "Wczytywanie obrazka…",
+  "zoom": "Powiększenie",
+  "cancel": "Anuluj",
+  "use": "Użyj tego kadru"
+}

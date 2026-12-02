@@ -8,6 +8,7 @@ import { userHeaderInterceptor } from './core/user-header.interceptor';
 import { authTokenInterceptor } from './logons/auth-token.interceptor';
 import { TranslocoHttpLoader } from './core/transloco-loader';
 import { EmptyMissingHandler } from './core/transloco-missing.handler';
+import { JIGSAW_LANGUAGES } from './models/shared/language';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -16,7 +17,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withFetch(), withInterceptors([userHeaderInterceptor, authTokenInterceptor, shareKeyInterceptor])), // who plays, the token of the account that is signed in, and the key of a link to a picture; the texts of the app are files (public/i18n)
     provideTransloco({
-      config: { availableLangs: ['en', 'nb', 'sv', 'da', 'fi', 'de', 'fr', 'es', 'nl'], defaultLang: 'en', fallbackLang: 'en', reRenderOnLangChange: true, prodMode: !isDevMode() },
+      config: { availableLangs: JIGSAW_LANGUAGES.map((l) => l.code), defaultLang: 'en', fallbackLang: 'en', reRenderOnLangChange: true, prodMode: !isDevMode() },
       loader: TranslocoHttpLoader,
     }),
     { provide: TRANSLOCO_MISSING_HANDLER, useClass: EmptyMissingHandler }, // a missing text is '' so the English text next to the key is shown

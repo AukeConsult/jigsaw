@@ -1,0 +1,18 @@
+{
+  "helperFrame": "ヘルパー画像の枠",
+  "helperTitle": "画像",
+  "hideHelper": "ヘルパー画像を隠す",
+  "helperAlt": "全体の画像（縮小）",
+  "helperSize": "ヘルパー画像の大きさ",
+  "piecesArea": "ジグソーピースのエリア",
+  "pictureArea": "画像エリア",
+  "piecesStore": "ジグソーピースの置き場",
+  "clickToGet": "ここをタップするとピースが集まります",
+  "scrollLeft": "ピースを左にスクロール",
+  "scrollRight": "ピースを右にスクロール",
+  "scrollUp": "ピースを上にスクロール",
+  "scrollDown": "ピースを下にスクロール",
+  "dragHint": "ピースを画像にドラッグ",
+  "addHere": "ここにピースを追加",
+  "halfway": "半分まで来ました！"
+}

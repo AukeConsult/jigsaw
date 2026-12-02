@@ -14,6 +14,9 @@ import { forgetGuestId, AdminInto, rememberAdminInto, rememberAnonymousId, remem
 import { LogonsService } from '../logons/logons.service';
 import { savesArrived } from './saves-in-flight';
 
+/** How long the language waits before it is saved again, when the service could not be reached. */
+const LANGUAGE_RETRY_MS = 5000;
+
 /** How many numbers are tried (2, 3, …) for a user name that is taken, before it is given up. */
 const ALIAS_TRIES = 50;
 
@@ -180,7 +183,7 @@ export class JigsawUserService {
           const user = await this.read(id);
           rememberUserId(user.id);
           this.show(user);
-          this.language.use(user.language); // the app is shown in the language of the user
+          this.useLanguageOf(user); // the app is shown in the language of the user
           if (user.anonymous) void firstValueFrom(this.http.post(`${this.url(user.id)}/used`, {})).catch(() => undefined); // it is still used: not to be removed
           return user;
         } catch (err) {
@@ -372,18 +375,38 @@ export class JigsawUserService {
     try {
       const saved = await firstValueFrom(this.http.put<JigsawUserSpec>(this.url(me.id), change));
       this.show(saved);
-      this.language.use(saved.language);
+      this.useLanguageOf(saved);
       return '';
     } catch (err) {
       return reasonOf(err);
     }
   }
 
-  /** The language is chosen in the menu: the app is shown in it, and it is kept as the language of the user who plays (nothing is kept for nobody: the choice stays on this device). */
+  /** The app is shown in the language of an account: its own, else the one its country gives (once the service has told the countries), else it stays as it is. */
+  private useLanguageOf(user: Pick<JigsawUserSpec, 'language' | 'country'>): void {
+    if (user.language) return this.language.use(user.language);
+    if (!user.country) return;
+    void this.language.ready().then(() => {
+      const given = this.language.languageOf(user.country);
+      const now = this.user(); // still this account, and still with no language of its own
+      if (given && now && now.country === user.country && !now.language) this.language.use(given);
+    });
+  }
+
+  /** The language is chosen in the menu or the preferences: **the app is shown in it at once**, and it is kept as the language of the user who plays in the background (nothing is kept for nobody: the choice stays on this device). */
   async changeLanguage(code: string): Promise<void> {
     this.language.use(code);
     const me = this.user();
-    if (me && me.language !== code) await this.update({ language: code });
+    if (me && me.language !== code) void this.keepLanguage(code);
+  }
+
+  /** Saves the language for the account without making anybody wait: when the service cannot be reached it is tried once more after a pause, unless another language was chosen meanwhile. */
+  private async keepLanguage(code: string): Promise<void> {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (this.language.lang() !== code) return;
+      if (!(await this.update({ language: code }))) return;
+      await new Promise((resolve) => setTimeout(resolve, LANGUAGE_RETRY_MS));
+    }
   }
 
   /** A choice of the player (how they look for jigsaws, the play area, the text, the sizes...) is kept with the account that plays, so it is the same on every device. Nothing is kept for nobody; a failure is not told (the device keeps it). */
@@ -427,7 +450,7 @@ export class JigsawUserService {
     // the account was chosen: the lists put it first the next time (a failure is not worth telling the person about)
     void firstValueFrom(this.http.post(`${this.url(user.id)}/used`, {})).catch(() => undefined);
     this.show(user);
-    this.language.use(user.language); // the app is shown in the language of the user
+    this.useLanguageOf(user); // the app is shown in the language of the user
     this.loaded = Promise.resolve(user);
   }
 }

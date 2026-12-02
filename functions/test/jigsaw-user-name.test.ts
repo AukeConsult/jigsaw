@@ -77,7 +77,7 @@ describe('JigsawUsers.nameFromLogin', () => {
 
 describe('JigsawLanguages.fromBrowser', () => {
   it('takes the first language of the browser that the app has', () => {
-    expect(JigsawLanguages.fromBrowser(['pl-PL', 'de-AT', 'fr'])).toBe('de');
+    expect(JigsawLanguages.fromBrowser(['ru-RU', 'de-AT', 'fr'])).toBe('de');
     expect(JigsawLanguages.fromBrowser(['nb-NO'])).toBe('nb');
   });
 
@@ -86,7 +86,7 @@ describe('JigsawLanguages.fromBrowser', () => {
   });
 
   it('says nothing when the app has none of them', () => {
-    expect(JigsawLanguages.fromBrowser(['pl', 'ja-JP'])).toBeNull();
+    expect(JigsawLanguages.fromBrowser(['ru', 'ko-KR'])).toBeNull();
     expect(JigsawLanguages.fromBrowser([])).toBeNull();
     expect(JigsawLanguages.fromBrowser([undefined, ''])).toBeNull();
   });

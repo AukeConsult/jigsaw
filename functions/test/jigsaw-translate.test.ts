@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { Translator } from "../src/jigsaw/translator";
 import { AiUnavailable } from "../src/common/openai-chat";
+import { JIGSAW_LANGUAGES } from "../src/models";
 import type { JigsawSpec, TokenUsageSpec, Translations } from "../src/models";
 import { PUBLISHER, TEST_KEY_SECRET, memoryPlays, memoryUsers } from "./memory-plays";
 
@@ -44,7 +45,7 @@ describe("translating the words of a picture", () => {
     const res = await ask(a);
     expect(res.status).toBe(200);
     expect(res.body.translations.en).toEqual({ name: "en: Skog", description: "en: Trær." });
-    expect(Object.keys(res.body.translations)).toHaveLength(8);
+    expect(Object.keys(res.body.translations)).toHaveLength(JIGSAW_LANGUAGES.length - 1);
     expect(a.saved().translations).toEqual(res.body.translations);
     expect(a.asked).toHaveLength(1);
     expect([a.asked[0].from, a.asked[0].to.includes("nb"), a.asked[0].limits]).toEqual(["nb", false, { title: 60, text: 500, label: 24 }]);

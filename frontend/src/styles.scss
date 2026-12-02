@@ -230,6 +230,9 @@ $fs-stamp: 0.5;
   --app-sidebar-fold: #{$bp-xl};
   // the width under which the pieces frame of a jigsaw is below the picture instead of beside it
   --app-store-below: #{$bp-xl};
+  // the list of languages: the width of one column and the height of one entry (read by the code that decides how many columns there is room for, `LanguagePopup`)
+  --app-language-column: 11rem;
+  --app-language-row: 2.25rem;
 
   // Bootstrap's own variables, from ours
   --bs-body-font-family: var(--app-font-sans);
@@ -464,7 +467,7 @@ textarea { // (a button and a field do not take the spacing of the page by thems
   container-type: inline-size;
 }
 
-@container (max-width: 19.5rem) { // (as wide as the longest words of the nine languages need on one line)
+@container (max-width: 19.5rem) { // (as wide as the longest words of the languages need on one line)
   .who-tile {
     .who-word {
       position: absolute;
@@ -2271,6 +2274,23 @@ play-main .list-group {
   border-radius: 0.125rem;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
   object-fit: cover;
+}
+
+// the list of languages (`app-language-list`): the languages stand in columns that are filled from the top down, as many as `LanguagePopup` found room for; one column is as wide as its list
+.language-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(var(--language-rows, 1), auto);
+  grid-auto-flow: column;
+}
+
+.language-list-wide {
+  grid-template-columns: repeat(var(--language-columns, 1), minmax(var(--app-language-column), 1fr));
+}
+
+// the open list lies in the window, whatever the number of languages
+.language-popup {
+  max-width: calc(100vw - 1rem);
 }
 
 // the button that chooses the language is small: a small flag and a small arrow, in the small text size whatever the menu style says (the flags in its list keep their size)

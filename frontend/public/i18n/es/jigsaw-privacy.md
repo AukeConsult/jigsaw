@@ -20,7 +20,7 @@ Esta declaración abarca el sitio web y las aplicaciones para Android, iPhone y 
 
 **Si juegas o añades una imagen sin dar un nombre**, primero se te avisa y después creamos una cuenta de invitado abierta para tu navegador: un identificador aleatorio, tu idioma, cuándo se creó y se usó por última vez, y tus ajustes. Tu navegador conserva el identificador y no lo mostramos a otras personas. Nada de una cuenta así se puede compartir.
 
-**Si tienes una cuenta**, guardamos el nombre y el alias, lo que escribas sobre ti, tu imagen si añades una, el idioma y los ajustes (también tu filtro de imágenes), cuándo se creó y se eligió la cuenta por última vez, y su nivel.
+**Si tienes una cuenta**, guardamos el nombre y el alias, lo que escribas sobre ti, tu imagen si añades una, el idioma, tu país si eliges uno, y los ajustes (también tu filtro de imágenes), cuándo se creó y se eligió la cuenta por última vez, y su nivel.
 
 **Si inicias sesión** con Google, correo y contraseña o un enlace enviado por correo, se encarga Google Firebase Authentication. Nunca recibimos ni guardamos tu contraseña. Guardamos un registro del inicio de sesión: su identificador, tu dirección de correo y si está confirmada, el nombre y la dirección de la foto de perfil si los tiene, el número de teléfono si lo tiene, cómo y cuándo iniciaste sesión y cuántas veces. Este registro se comparte con Seven Friends, nuestra otra aplicación, para que un mismo inicio de sesión valga en las dos. También guardamos qué inicios de sesión pueden usar cada cuenta.
 
@@ -36,7 +36,7 @@ Esta declaración abarca el sitio web y las aplicaciones para Android, iPhone y 
 
 **Una cuenta sin inicio de sesión está abierta.** Cualquiera puede elegir en la lista de la página de la cuenta una cuenta con nombre y sin inicio de sesión, ver todo lo que contiene, incluidas las imágenes privadas, cambiarla y borrarla. **Una cuenta solo es privada cuando la verificas con un inicio de sesión.** Una cuenta de invitado sin nombre no está en la lista y solo se usa desde tu navegador.
 
-**Lo que cualquiera puede ver de una cuenta con nombre**, también si tiene inicio de sesión: nombre, alias, imagen, lo que escribiste sobre ti, idioma, ajustes (también el filtro de imágenes), cuándo se creó y se usó por última vez, su nivel y si requiere iniciar sesión. Tu correo y tu teléfono no están entre estos datos. Quienes inician sesión en la misma cuenta ven mutuamente el nombre, el correo, la foto de perfil y las cuatro últimas cifras de un teléfono.
+**Lo que cualquiera puede ver de una cuenta con nombre**, también si tiene inicio de sesión: nombre, alias, imagen, lo que escribiste sobre ti, idioma, ajustes (también el filtro de imágenes), cuándo se creó y se usó por última vez, su nivel y si requiere iniciar sesión. Tu correo, tu teléfono y tu país no están entre estos datos. Quienes inician sesión en la misma cuenta ven mutuamente el nombre, el correo, la foto de perfil y las cuatro últimas cifras de un teléfono.
 
 **Imágenes**
 
@@ -55,7 +55,7 @@ Quien puede ver una imagen también puede recibir el nombre del archivo elegido.
 ## 4. Quién más recibe datos
 
 - **Google** (Firebase y Google Cloud) aloja la aplicación, la base de datos, los archivos y el inicio de sesión.
-- **OpenAI** recibe la imagen tal como la recortaste y los nombres y descripciones de las imágenes, para proponer nombre, categorías y dificultad y para traducir a los nueve idiomas de la aplicación. OpenAI no recibe el nombre de tu cuenta, tu identificador ni tu correo, ni la imagen entera que añadiste. Todo lo que se ve en la imagen o se lee en el texto va incluido. Ocurre solo cuando guardas una imagen nueva y cuando hay que traducir un nombre o una descripción. La aplicación no permite desactivarlo. OpenAI declara que no entrena con lo enviado de este modo, que lo conserva hasta 30 días para detectar abusos (más si la ley lo exige) y que analiza las imágenes en busca de material de abuso sexual infantil.
+- **OpenAI** recibe la imagen tal como la recortaste y los nombres y descripciones de las imágenes, para proponer nombre, categorías y dificultad y para traducir a los idiomas de la aplicación. OpenAI no recibe el nombre de tu cuenta, tu identificador ni tu correo, ni la imagen entera que añadiste. Todo lo que se ve en la imagen o se lee en el texto va incluido. Ocurre solo cuando guardas una imagen nueva y cuando hay que traducir un nombre o una descripción. La aplicación no permite desactivarlo. OpenAI declara que no entrena con lo enviado de este modo, que lo conserva hasta 30 días para detectar abusos (más si la ley lo exige) y que analiza las imágenes en busca de material de abuso sexual infantil.
 - **Seven Friends**, nuestra otra aplicación, comparte el registro del inicio de sesión.
 - **Las redes sociales y aplicaciones de mensajería** reciben lo que les muestra un enlace que compartes.
 
@@ -114,4 +114,4 @@ Debes tener al menos **13 años** para tener una cuenta e iniciar sesión. Un me
 
 Podemos cambiar esta declaración. La versión más reciente está siempre en la aplicación.
 
-*Última actualización: 1 de diciembre de 2026*
+*Última actualización: 2 de diciembre de 2026*

@@ -1,0 +1,45 @@
+{
+  "menu": "Admin",
+  "title": "Livelli degli account",
+  "intro": "Scegli cosa può fare ogni account. Un livello vale solo per un account bloccato.",
+  "level": {
+    "label": "Livello",
+    "user": "Utente",
+    "publisher": "Editore",
+    "admin": "Amministratore"
+  },
+  "help": {
+    "user": "Gioca e crea puzzle privati o nascosti.",
+    "publisher": "Crea anche puzzle pubblici.",
+    "admin": "Modifica ed elimina anche qualsiasi cosa, vede i puzzle privati e imposta i livelli."
+  },
+  "needsLogin": "L'account è aperto a tutti: può essere solo utente.",
+  "you": "Tu",
+  "couldNotSave": "Impossibile salvare il livello: riprova.",
+  "couldNotRead": "Impossibile leggere gli account.",
+  "loading": "Lettura degli account…",
+  "account": {
+    "edit": "Modifica",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "delete": "Elimina",
+    "name": "Nome",
+    "alias": "Alias"
+  },
+  "into": {
+    "open": "Entra in questo account",
+    "banner": "Stai usando {{ name }} come amministratore.",
+    "back": "Torna a {{ name }}",
+    "notAllowed": "Solo un amministratore può entrare in un account."
+  },
+  "noAdminYet": "Non c'è ancora nessun amministratore. Rendi amministratore il tuo account qui sotto: solo un amministratore può modificare, aprire o eliminare gli account degli altri.",
+  "classify": {
+    "title": "Admin",
+    "class": "Classe",
+    "more": "Nome e categorie",
+    "name": "Nome",
+    "couldNotSave": "Impossibile salvare: riprova.",
+    "notTranslated": "Salvato, ma al momento non è stato possibile tradurre le altre lingue."
+  },
+  "backToApp": "Torna all'app"
+}

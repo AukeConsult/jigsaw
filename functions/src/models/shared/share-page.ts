@@ -36,6 +36,10 @@ const WORDS: Readonly<Record<string, ShareWords>> = {
   fr: { locale: 'fr_FR', invite: "Reconstituez cette image sur Karin's jigsaw. Aucun compte nécessaire.", challengeTitle: 'Défi puzzle', challenge: "Je te défie à ce puzzle sur Karin's jigsaw.", about: 'Faites un puzzle de n’importe quelle image et reconstituez-le à l’écran.' },
   es: { locale: 'es_ES', invite: "Arma esta imagen en Karin's jigsaw. No necesitas cuenta.", challengeTitle: 'Reto de puzle', challenge: "Te reto a este puzle en Karin's jigsaw.", about: 'Haz un puzle con cualquier imagen y ármalo en la pantalla.' },
   nl: { locale: 'nl_NL', invite: "Leg deze afbeelding als puzzel in Karin's jigsaw. Je hebt geen account nodig.", challengeTitle: 'Puzzeluitdaging', challenge: "Ik daag je uit voor deze puzzel in Karin's jigsaw.", about: 'Maak van elke afbeelding een puzzel en leg hem op het scherm.' },
+  it: { locale: 'it_IT', invite: "Componi questa immagine su Karin's jigsaw. Non serve un account.", challengeTitle: 'Sfida puzzle', challenge: "Ti sfido a questo puzzle su Karin's jigsaw.", about: 'Crea un puzzle da qualsiasi immagine e componilo sullo schermo.' },
+  pt: { locale: 'pt_PT', invite: "Monte esta imagem no Karin's jigsaw. Não precisa de conta.", challengeTitle: 'Desafio de puzzle', challenge: "Desafio-te para este puzzle no Karin's jigsaw.", about: 'Crie um puzzle a partir de qualquer imagem e monte-o no ecrã.' },
+  pl: { locale: 'pl_PL', invite: "Ułóż ten obraz w Karin's jigsaw. Nie potrzebujesz konta.", challengeTitle: 'Wyzwanie puzzlowe', challenge: "Rzucam ci wyzwanie: ułóż te puzzle w Karin's jigsaw.", about: 'Zrób puzzle z dowolnego obrazu i ułóż je na ekranie.' },
+  ja: { locale: 'ja_JP', invite: "Karin's jigsaw でこの画像のジグソーパズルを組み立てよう。アカウントは不要です。", challengeTitle: 'パズルチャレンジ', challenge: "Karin's jigsaw でこのジグソーパズルに挑戦しませんか？", about: 'どんな画像からでもジグソーパズルを作って、画面で組み立てましょう。' },
 };
 
 export class SharePage {

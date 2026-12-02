@@ -20,7 +20,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Wenn du ohne Namen spielst oder ein Bild hinzufügst**, wirst du zuerst darauf hingewiesen, und dann legen wir für deinen Browser ein offenes Gastkonto an: eine zufällige ID, deine Sprache, wann es angelegt und zuletzt genutzt wurde, und deine Einstellungen. Dein Browser bewahrt die ID auf, und wir zeigen sie anderen nicht. Aus einem solchen Konto kann nichts geteilt werden.
 
-**Wenn du ein Konto hast**, speichern wir Namen und Alias, was du über dich schreibst, dein Bild, falls du eines hinzufügst, Sprache und Einstellungen (auch deinen Bildfilter), wann das Konto angelegt und zuletzt gewählt wurde, und seine Stufe.
+**Wenn du ein Konto hast**, speichern wir Namen und Alias, was du über dich schreibst, dein Bild, falls du eines hinzufügst, Sprache, dein Land, falls du eines wählst, und Einstellungen (auch deinen Bildfilter), wann das Konto angelegt und zuletzt gewählt wurde, und seine Stufe.
 
 **Wenn du dich anmeldest** mit Google, E-Mail und Passwort oder einem per E-Mail gesendeten Link, übernimmt das Google Firebase Authentication. Wir erhalten und speichern dein Passwort nie. Wir speichern einen Eintrag zur Anmeldung: ihre ID, deine E-Mail-Adresse und ob sie bestätigt ist, Name und Adresse des Profilbilds, falls die Anmeldung sie hat, deine Telefonnummer, falls sie eine hat, wie und wann du dich angemeldet hast und wie oft. Dieser Eintrag wird mit Seven Friends, unserer anderen App, geteilt, damit eine Anmeldung in beiden gilt. Wir speichern auch, welche Anmeldungen ein Konto nutzen dürfen.
 
@@ -36,7 +36,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Ein Konto ohne Anmeldung ist offen.** Jeder kann ein Konto mit Namen und ohne Anmeldung aus der Liste auf der Kontoseite wählen, alles darin sehen, auch private Bilder, es ändern und löschen. **Privat ist ein Konto erst, wenn du es mit einer Anmeldung bestätigt hast.** Ein Gastkonto ohne Namen steht nicht in der Liste und wird nur von deinem Browser aus genutzt.
 
-**Was jeder über ein Konto mit Namen sehen kann**, auch über eines mit Anmeldung: Name, Alias, Bild, was du über dich geschrieben hast, Sprache, Einstellungen (auch den Bildfilter), wann es angelegt und zuletzt genutzt wurde, die Stufe und ob es eine Anmeldung braucht. E-Mail-Adresse und Telefonnummer gehören nicht dazu. Wer am selben Konto angemeldet ist, sieht gegenseitig Name, E-Mail-Adresse, Profilbild und die letzten vier Ziffern einer Telefonnummer.
+**Was jeder über ein Konto mit Namen sehen kann**, auch über eines mit Anmeldung: Name, Alias, Bild, was du über dich geschrieben hast, Sprache, Einstellungen (auch den Bildfilter), wann es angelegt und zuletzt genutzt wurde, die Stufe und ob es eine Anmeldung braucht. E-Mail-Adresse, Telefonnummer und Land gehören nicht dazu. Wer am selben Konto angemeldet ist, sieht gegenseitig Name, E-Mail-Adresse, Profilbild und die letzten vier Ziffern einer Telefonnummer.
 
 **Bilder**
 
@@ -55,7 +55,7 @@ Wer ein Bild sehen kann, kann auch den Namen der gewählten Datei erhalten. Das 
 ## 4. Wer sonst Daten erhält
 
 - **Google** (Firebase und Google Cloud) betreibt App, Datenbank, Dateien und Anmeldung.
-- **OpenAI** erhält das Bild, wie du es zugeschnitten hast, sowie Namen und Beschreibungen von Bildern, um Name, Kategorien und Schwierigkeit vorzuschlagen und in die neun Sprachen der App zu übersetzen. OpenAI erhält weder deinen Kontonamen, deine ID oder E-Mail-Adresse noch das ganze hinzugefügte Bild. Alles, was im Bild zu sehen oder im Text zu lesen ist, geht mit. Das geschieht von selbst, wenn du ein neues Bild speicherst und wenn ein Name oder eine Beschreibung übersetzt werden muss. In der App lässt es sich nicht abschalten. OpenAI gibt an, mit so gesendeten Daten nicht zu trainieren, sie bis zu 30 Tage zur Missbrauchserkennung aufzubewahren (länger, wenn das Gesetz es verlangt) und Bilder auf Darstellungen sexuellen Kindesmissbrauchs zu prüfen.
+- **OpenAI** erhält das Bild, wie du es zugeschnitten hast, sowie Namen und Beschreibungen von Bildern, um Name, Kategorien und Schwierigkeit vorzuschlagen und in die Sprachen der App zu übersetzen. OpenAI erhält weder deinen Kontonamen, deine ID oder E-Mail-Adresse noch das ganze hinzugefügte Bild. Alles, was im Bild zu sehen oder im Text zu lesen ist, geht mit. Das geschieht von selbst, wenn du ein neues Bild speicherst und wenn ein Name oder eine Beschreibung übersetzt werden muss. In der App lässt es sich nicht abschalten. OpenAI gibt an, mit so gesendeten Daten nicht zu trainieren, sie bis zu 30 Tage zur Missbrauchserkennung aufzubewahren (länger, wenn das Gesetz es verlangt) und Bilder auf Darstellungen sexuellen Kindesmissbrauchs zu prüfen.
 - **Seven Friends**, unsere andere App, nutzt den Anmeldeeintrag mit.
 - **Soziale Websites und Nachrichten-Apps** erhalten, was ein von dir geteilter Link ihnen zeigt.
 
@@ -114,4 +114,4 @@ Für ein Konto und die Anmeldung musst du mindestens **13 Jahre** alt sein. Jün
 
 Wir können diese Erklärung ändern. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 1. Dezember 2026*
+*Zuletzt aktualisiert: 2. Dezember 2026*

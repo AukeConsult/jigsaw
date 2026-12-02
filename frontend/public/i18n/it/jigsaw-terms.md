@@ -1,0 +1,70 @@
+# Condizioni d'uso
+
+«Noi» indica BlueBoot R&D AS, la società indicata in fondo a questa pagina.
+
+## 1. Uso a proprio rischio
+
+Karin's jigsaw viene fornito così com'è. Lo usi a tuo rischio. Non promettiamo che sia sempre disponibile o privo di errori, né che immagini, partite o impostazioni non vadano mai perse. Conserva una tua copia di ogni immagine a cui tieni. Nei limiti consentiti dalla legge, non rispondiamo di perdite o danni derivanti dall'uso dell'app.
+
+**Karin's jigsaw non è una cassaforte per le immagini.** Ogni immagine che aggiungi può essere vista da altri, anche una privata: chi ha un link diretto a essa, o a una partita su di essa, può vederla, e un link può essere inoltrato. Non aggiungere un'immagine che altri non devono mai vedere.
+
+## 2. Le tue immagini sono tue
+
+Mantieni la proprietà e i diritti che hai sulle immagini che aggiungi. Aggiungere un'immagine non ci dà la proprietà su di essa.
+
+## 3. La tua responsabilità
+
+Puoi aggiungere solo immagini che è legale pubblicare. Aggiungendo un'immagine confermi che:
+
+- è tua, oppure hai il permesso del proprietario di usarla e pubblicarla,
+- le persone riconoscibili in essa hanno dato il loro consenso e, per i minori, lo hanno dato i genitori o i tutori,
+- non contiene nulla di illegale, offensivo, d'odio o sessualmente esplicito, né nulla che violi la privacy di un'altra persona.
+
+Sei l'unico responsabile delle immagini che aggiungi. Se un'immagine viola il diritto d'autore, la privacy o altri diritti di qualcuno, il rischio e le eventuali richieste sono tuoi. Devi avere almeno 13 anni per avere un account e accedere; un bambino più piccolo ha bisogno del permesso di un genitore o tutore.
+
+## 4. Come usiamo le tue immagini
+
+Non vendiamo mai noi stessi le tue immagini e le usiamo solo per far funzionare l'app. Se sei un editore e le offri in un pacchetto, vengono vendute su tua richiesta e per tuo conto. Per far funzionare l'app:
+
+- le immagini sono conservate presso il nostro fornitore di hosting (Google Firebase),
+- oltre alla parte che hai ritagliato, conserviamo l'intera immagine che hai aggiunto, così puoi ritagliarla di nuovo; solo tu e i nostri amministratori potete vedere l'intera immagine (in un account senza accesso, può vederla chiunque usi l'account), ciò che la fotocamera ha scritto nel file (per esempio il luogo in cui è stata scattata) non viene conservato, e viene rimossa quando elimini l'immagine,
+- un'immagine che aggiungi, anche privata o nascosta, viene inviata a un servizio di IA (OpenAI) per suggerire un nome e categorie, e il suo nome e la sua descrizione per tradurli nelle altre lingue dell'app,
+- un'immagine che rendi pubblica, condividi o inserisci in un pacchetto può essere vista e giocata da altri,
+- quando giochi o aggiungi immagini senza indicare un nome, creiamo un account ospite aperto per il tuo browser; nulla in esso può essere condiviso e può essere rimosso insieme alle sue partite e immagini dopo 30 giorni di inutilizzo,
+- un link creato con Condividi mostra l'immagine dove lo pubblichi, e quel sito conserva una propria copia,
+- un account è aperto finché non lo verifichi con un accesso: chiunque può scegliere un account aperto con un nome, vedere tutto ciò che contiene, modificarlo ed eliminarlo,
+- i nostri amministratori possono vedere, modificare o rimuovere immagini, partite e account, anche privati e nascosti, per gestire il servizio o occuparsi dei reclami.
+
+Il modo in cui trattiamo i dati personali è spiegato nell'[informativa sulla privacy](/play/info/privacy).
+
+## 5. Pacchetti venduti dagli editori
+
+### Per gli editori
+
+Gli editori possono riunire immagini in pacchetti e venderli ad altri utenti. Offrendo un pacchetto in vendita confermi che ogni immagine in esso è tua, oppure che hai il diritto di venderla per questo uso. Il permesso di pubblicare o condividere un'immagine non basta.
+
+Sei responsabile del contenuto e del prezzo dei tuoi pacchetti e di qualsiasi imposta sul tuo reddito. Se qualcuno sostiene che un'immagine nel tuo pacchetto viola i suoi diritti, il rischio e le eventuali richieste sono tuoi, compresi i rimborsi agli acquirenti.
+
+### Per gli acquirenti
+
+Acquistare un pacchetto ti dà il diritto di giocare le sue immagini in Karin's jigsaw per uso personale. Non ottieni la proprietà delle immagini. Non puoi copiarle, pubblicarle, venderle o cederle ad altri.
+
+## 6. Rimozione e rimborsi
+
+Possiamo rimuovere un'immagine o un pacchetto, o chiudere un account, che violi queste condizioni o contro cui qualcuno abbia una pretesa valida. Possiamo farlo senza preavviso, anche dopo che un pacchetto è stato acquistato.
+
+Puoi eliminare le tue immagini in qualsiasi momento.
+
+Puoi eliminare il tuo account in qualsiasi momento, nella pagina dell'account. Le sue immagini, i puzzle pronti e le partite vengono rimossi con esso, anche ciò che altri hanno giocato sulle sue immagini, e anche i pacchetti che hai aggiunto o acquistato scompaiono. Questo non può essere annullato. Un editore elimina prima i propri pacchetti. L'account di accesso centrale, condiviso da diverse nostre app, non viene eliminato insieme ad esso; scrivici se vuoi che venga eliminato.
+
+**Se un pacchetto che hai acquistato, o un'immagine in esso, viene rimosso, ricevi i tuoi soldi indietro.** Questo vale sia che lo rimuoviamo noi sia che lo rimuova l'editore. Ricevi indietro il prezzo intero del pacchetto. Il rimborso è a carico dell'editore.
+
+## 7. Segnala un problema
+
+Se ritieni che un'immagine violi i tuoi diritti, scrivi a [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Esamineremo la questione e la rimuoveremo se necessario.
+
+## 8. Modifiche
+
+Possiamo aggiornare queste condizioni. La versione più recente è sempre nell'app.
+
+*Ultimo aggiornamento: 1 dicembre 2026*

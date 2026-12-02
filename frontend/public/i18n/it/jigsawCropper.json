@@ -1,0 +1,15 @@
+{
+  "title": "Regola l'immagine",
+  "helpFree": "Trascina gli angoli per scegliere cosa tenere e trascina all'interno per spostarlo. L'immagine originale viene conservata.",
+  "rotateLeft": "Ruota a sinistra",
+  "rotateRight": "Ruota a destra",
+  "straighten": "Raddrizza",
+  "help": "Trascina l'immagine dentro la cornice per trovare il ritaglio e ingrandisci con il cursore o con la rotellina del mouse. La cornice ha la forma dell'area dell'immagine.",
+  "unreadable": "Quel file non può essere letto come immagine.",
+  "frame": "La cornice",
+  "pictureAlt": "L'immagine da ritagliare",
+  "reading": "Lettura dell'immagine…",
+  "zoom": "Zoom",
+  "cancel": "Annulla",
+  "use": "Usa questo ritaglio"
+}

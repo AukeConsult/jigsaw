@@ -6,7 +6,7 @@ Things that are decided but not done yet. Each chapter says what is there now an
 
 Built and described in `docs/guide/users-and-logon.md`, "Taking a challenge without an account: the steps". What is left (step numbers as there):
 
-- [ ] **C.3** A line on the account page and the sign-in pages when `next` is a challenge: "Log in to take …'s challenge" (texts in nine languages).
+- [ ] **C.3** A line on the account page and the sign-in pages when `next` is a challenge: "Log in to take …'s challenge" (texts in every language).
 - [ ] **C.4** Keep `next` in the link of the verification email (`registerWithEmail` in `auth.service.ts`).
 - [ ] **D** Look again at a person who is logged on and takes a challenge (situation 1A).
 - [ ] Look at the new question (`play-have-account`: the three ways and the name form), the sign-in page opened on creating one (`?signup=1`) and the account made from a login in a browser, once browser checks are on again (`scripts/visitor-routes.py`).
@@ -26,7 +26,7 @@ Decided 2026-12-02 and described in `docs/guide/users-and-logon.md`, "The questi
 Taking a photo to make a picture of is switched off for now: nothing in the app offers it. Choosing a picture file works as before.
 
 - **The switch**: `cameraWay` (`frontend/src/app/core/platform.ts`) returns `null`; its earlier lines are there as comments. The menu entry, the camera button of the picture form and the camera window all ask it.
-- **Kept for later**: `PhotoShot`, `app-camera-capture`, the entry `TAKE_PHOTO` of the menu and the texts in the nine languages.
+- **Kept for later**: `PhotoShot`, `app-camera-capture`, the entry `TAKE_PHOTO` of the menu and the texts in the languages.
 - **The native apps ask for no camera** (commented out, each with a TODO): `NSCameraUsageDescription` in `Info.plist`, the camera app query in `AndroidManifest.xml`, and the camera in `PermissionRequested` of `MainWindow.xaml.cs`. They reach people with a new build.
 - **The help** (`jigsaw-guide.md`) no longer says "or take a photo".
 
@@ -43,7 +43,7 @@ What was taken out of the page of a round (a row of three fields):
 What is still in the code, kept on purpose for the account settings (they have no screen now):
 
 - `PuzzelRound` (`app/jigsaw/puzzel/puzzel-round.ts`): the signals `lineWidth`, `lineColor` and `backColor` (the board is drawn with them; they are read from what the round is played with, `detail.settings`, and nothing on the page changes them).
-- The texts in the nine languages: `jigsawPlay.line`, `lineTitle`, `colour`, `colourTitle`, `back`, `backTitle`, and `jigsawLevels.line.*`.
+- The texts in the languages: `jigsawPlay.line`, `lineTitle`, `colour`, `colourTitle`, `back`, `backTitle`, and `jigsawLevels.line.*`.
 - The model: `lineWidth`, `lineColor` and `backColor` on the jigsaw, and a round's `overrides` of them (`PlayOverrides`, read by `Plays.effective`; nothing writes them).
 
 What was taken out because it had no way in from the screen: the choices `chooseLine`, `chooseLineColor` and `chooseBackColor`, the autosave of a round's choice, `PlaysService.saveSettings`, the route `PATCH /:playId/settings` and `Plays.overridesError` / `Plays.changed` (with the banner and texts `notSaved` and `couldNotSave`). Write them again for the account if a round-level choice is wanted.
@@ -112,7 +112,7 @@ Built: the level on the account, who may make a jigsaw public, what an admin may
 To do:
 
 - [ ] While there is no admin, any account that exists can make itself (or another account that has a verified login) the first admin: decide if that is safe enough, or if the first admin should be started another way (a one-time key, or an environment setting).
-- [ ] Say in the guide (`jigsaw-guide.md`, nine languages) what a publisher and an admin may do.
+- [ ] Say in the guide (`jigsaw-guide.md`, every language) what a publisher and an admin may do.
 - [ ] Restrict the AI use route (`/jigsaw-users/:id/token-usage`) to the account itself and to admins: only the page (`/jigsaw/ai-use`) is kept from others now.
 - [ ] **A second mark for an admin, on the user (the login) itself** (decided: later, not now; decided where: a field owned by the jigsaw in `user-account/<uid>`, e.g. `jigsawAdmin: true`; Seven Friends' own fields are not used and not changed). An admin is then on two places: the **account** (the level here, set on the admin page `/jigsaw`) and the **user itself** (the login's record), and a login is an admin only when **both** say so; one without the other is refused (never let through). **The mark on the user is added by hand, directly in the document, for now** (Seven Friends has no user admin page yet; when it gets one, that page sets it). So the jigsaw only **reads** it and never writes it. Design notes, so it is not worked out twice:
   - `isAdminLogin` (`functions/src/logons/gate.ts`) keeps asking the database fresh at every call (never kept, see `users-and-logon.md`, "Why it cannot leak"): it asks `linkedTo(uid)` for a real admin account, **and** reads `user-account/<uid>`; the mark counts only when it is exactly `true`, and a login with no document, or a database that cannot answer, is refused (503 for the latter). The mark is read only when the first answer is yes.

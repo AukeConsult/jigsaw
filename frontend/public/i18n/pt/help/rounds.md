@@ -1,0 +1,13 @@
+# Rondas
+
+Os puzzles que outros estão a fazer e concluíram, com o último trabalhado primeiro.
+
+- A página tem dois separadores no topo, **Rondas** e **Desafios**: fica aberto o que usou da última vez. Cada um indica quantas peças e que dificuldade. Só contam as rondas concluídas.
+- **Desafios** mostra um cartão por desafio: a imagem e as pessoas que o aceitaram, cada uma com o seu tempo, o mais curto primeiro. Prima um cartão para abrir o desafio e aceitá-lo. As rondas de uma imagem com o mesmo número de peças e a mesma dificuldade formam um desafio, a partir de duas rondas, e vê as mesmas rondas que em **Rondas**.
+- Prima uma ronda para ver a sua imagem e as rondas dela. **Ver** abre o puzzle da ronda de outra pessoa: não pode mover as suas peças.
+- Uma ronda marcada com **Você** é sua: **Continuar** ou **Eliminar**.
+- Desloque-se para baixo para ver rondas mais antigas.
+- Mostre-as como lista ou como cartões.
+- As suas próprias rondas aparecem sempre na sua lista. Escolha **Ver público** ou **Ver privado** em cada uma; uma ronda de uma imagem privada é sempre privada.
+- Só aparecem as rondas definidas como **Ver público** de imagens que todos veem.
+- Numa ronda sua, **Desafio** envia um convite. Quem receber a ligação vê a ronda e a sua imagem e pode jogá-la, mesmo quando são privadas. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada.

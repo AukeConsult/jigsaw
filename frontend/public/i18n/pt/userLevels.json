@@ -1,0 +1,45 @@
+{
+  "menu": "Administração",
+  "title": "Níveis das contas",
+  "intro": "Escolha o que cada conta pode fazer. Um nível só conta para uma conta bloqueada.",
+  "level": {
+    "label": "Nível",
+    "user": "Jogador",
+    "publisher": "Publicador",
+    "admin": "Administrador"
+  },
+  "help": {
+    "user": "Joga e cria puzzles privados ou ocultos.",
+    "publisher": "Também torna os puzzles públicos.",
+    "admin": "Também altera e elimina tudo, vê os puzzles privados e define os níveis."
+  },
+  "needsLogin": "A conta está aberta a todos: só pode ser de jogador.",
+  "you": "Você",
+  "couldNotSave": "Não foi possível guardar o nível: tente de novo.",
+  "couldNotRead": "Não foi possível ler as contas.",
+  "loading": "A ler as contas…",
+  "account": {
+    "edit": "Editar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "name": "Nome",
+    "alias": "Alcunha"
+  },
+  "into": {
+    "open": "Entrar nesta conta",
+    "banner": "Está a usar {{ name }} como administrador.",
+    "back": "Voltar a {{ name }}",
+    "notAllowed": "Só um administrador pode entrar numa conta."
+  },
+  "noAdminYet": "Ainda não há administrador. Torne a sua própria conta administradora abaixo: só um administrador pode alterar, abrir ou eliminar as contas de outros.",
+  "classify": {
+    "title": "Administração",
+    "class": "Classe",
+    "more": "Nome e categorias",
+    "name": "Nome",
+    "couldNotSave": "Não foi possível guardar: tente de novo.",
+    "notTranslated": "Guardado, mas não foi possível traduzir agora para os outros idiomas."
+  },
+  "backToApp": "Voltar à aplicação"
+}

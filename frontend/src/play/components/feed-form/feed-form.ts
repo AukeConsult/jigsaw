@@ -3,11 +3,15 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { CategoryPicker } from '../../../app/jigsaw/category-picker/category-picker';
 import { VisibilityChoice } from '../../../app/jigsaw/visibility-choice/visibility-choice';
-import { LANGUAGES, LanguageService } from '../../../app/core/language.service';
+import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
+import { LanguageService } from '../../../app/core/language.service';
+import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
+import { JigsawLanguages } from '../../../app/models/shared/language';
+import { CURRENCIES, DEFAULT_CURRENCY } from '../../../app/models/shared/locale';
 import { FeedAdminKind, FeedAdminService, FeedBody, TranslationResult } from '../../../app/jigsaw/feed-admin.service';
 import { FEED_LABEL_MAX, FEED_TEXT_MAX, FEED_TITLE_MAX, FeedItemData, FeedItems, FeedTexts } from '../../../app/models/shared/feed-item';
 import { dayToMs, msToDay } from '../../pages/feed/feed-dates';
-import { CURRENCIES, FEED_PATHS } from '../../pages/feed/feed-kind';
+import { FEED_PATHS } from '../../pages/feed/feed-kind';
 import { apiError } from '../../../app/core/api-error';
 import { tr } from '../../../app/core/i18n';
 import { isBoolean, preferenceSignal, readPreference, writePreference } from '../../../app/core/preferences';
@@ -21,7 +25,7 @@ interface NewTileDefaults {
 const NEW_TILE_KEY = 'play.newTile';
 const isNewTile = (v: unknown): v is NewTileDefaults => {
   const d = v as NewTileDefaults | null;
-  return !!d && typeof d === 'object' && (d.language === undefined || LANGUAGES.some((l) => l.code === d.language)) && (d.free === undefined || typeof d.free === 'boolean') && (d.currency === undefined || (CURRENCIES as readonly string[]).includes(d.currency));
+  return !!d && typeof d === 'object' && (d.language === undefined || JigsawLanguages.is(d.language)) && (d.free === undefined || typeof d.free === 'boolean') && (d.currency === undefined || (CURRENCIES as readonly string[]).includes(d.currency));
 };
 
 /**
@@ -32,7 +36,7 @@ const isNewTile = (v: unknown): v is NewTileDefaults => {
  */
 @Component({
   selector: 'play-feed-form',
-  imports: [TranslocoDirective, RouterLink, VisibilityChoice, CategoryPicker],
+  imports: [TranslocoDirective, RouterLink, VisibilityChoice, CategoryPicker, LanguageField],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './feed-form.html',
@@ -55,8 +59,9 @@ export class PlayFeedForm implements OnInit {
   protected readonly currencies = CURRENCIES;
   private readonly service = inject(FeedAdminService);
   private readonly router = inject(Router);
-  protected readonly language = inject(LanguageService).lang;
-  protected readonly languages = LANGUAGES;
+  private readonly languageService = inject(LanguageService);
+  protected readonly language = this.languageService.lang;
+  private readonly users = inject(JigsawUserService);
   protected readonly titleMax = FEED_TITLE_MAX;
   protected readonly textMax = FEED_TEXT_MAX;
   protected readonly labelMax = FEED_LABEL_MAX;
@@ -72,7 +77,7 @@ export class PlayFeedForm implements OnInit {
   /** a package: free, or what it costs (in the units of the currency: 49 or 49,50) and in which currency */
   protected readonly free = signal(true);
   protected readonly price = signal('');
-  protected readonly currency = signal<string>('EUR');
+  protected readonly currency = signal<string>(DEFAULT_CURRENCY);
   /** a package: the categories it is in, which the person's search finds it by */
   protected readonly categories = signal<string[]>([]);
   /** who sees it on the home page: a new tile is private to begin with, so its owner looks at it (it has a banner that says so) and makes it public when it is good */
@@ -96,7 +101,7 @@ export class PlayFeedForm implements OnInit {
     const data = this.item();
     if (!data) return [];
     const waiting = new Set(FeedItems.toTranslate(data));
-    return LANGUAGES.filter((l) => l.code !== data.masterLanguage).map((l) => {
+    return this.languageService.languages.filter((l) => l.code !== data.masterLanguage).map((l) => {
       const entry = FeedTexts.entryOf(data.texts, l.code);
       return { code: l.code, name: l.name, entry, by: entry?.by, waiting: waiting.has(l.code) };
     });
@@ -115,11 +120,21 @@ export class PlayFeedForm implements OnInit {
       if (last.language) this.masterLanguage.set(last.language);
       if (last.free !== undefined) this.free.set(last.free);
       if (last.currency) this.currency.set(last.currency);
+      else this.currencyOfCountry();
       effect(() => writePreference(NEW_TILE_KEY, { language: this.masterLanguage(), free: this.free(), currency: this.currency() } satisfies NewTileDefaults), { injector: this.injector });
     }
     // a new tile that was just saved opens as the one that is changed (another page: the route has the id), and still says how the translation went
     const saved = (history.state as { saved?: unknown } | null)?.saved;
     if (saved === 'none' || saved === 'done' || saved === 'unavailable' || saved === 'failed') this.saved.set(saved);
+  }
+
+  /** A new tile that has no currency of the last one is priced in the currency of the account's country (once the service has told the countries), as long as the person has not chosen one. */
+  private currencyOfCountry(): void {
+    const country = this.users.user()?.country;
+    if (!country) return;
+    void this.languageService.ready().then(() => {
+      if (this.currency() === DEFAULT_CURRENCY) this.currency.set(this.languageService.currencyOf(country));
+    });
   }
 
   private async load(id: string): Promise<void> {

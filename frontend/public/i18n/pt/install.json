@@ -1,0 +1,40 @@
+{
+  "title": "Obter a aplicação",
+  "intro": "Karin's jigsaw funciona em qualquer navegador. Também o pode ter como aplicação no telemóvel, tablet ou computador.",
+  "alreadyInApp": "Já está a usar a aplicação.",
+  "notReady": "Esta transferência ainda não está pronta.",
+  "android": {
+    "title": "Telemóvel ou tablet Android",
+    "download": "Transferir para Android",
+    "step1": "Abra o ficheiro transferido KarinsJigsaw.apk.",
+    "step2": "Se o Android perguntar, permita a instalação a partir desta origem (pergunta apenas uma vez).",
+    "step3": "Prima Instalar e depois abra Karin's jigsaw.",
+    "note": "A aplicação não é da Google Play, por isso o Android pode avisá-lo. É normal: escolha instalar mesmo assim."
+  },
+  "windows": {
+    "title": "Computador Windows",
+    "download": "Transferir para Windows",
+    "step1": "Execute o ficheiro transferido KarinsJigsawSetup.exe.",
+    "step2": "Se o Windows disser que protegeu o seu PC, prima Mais informações e depois Executar mesmo assim.",
+    "step3": "Abra Karin's jigsaw a partir do menu Iniciar.",
+    "note": "Requer Windows 10 ou 11."
+  },
+  "ios": {
+    "title": "iPhone e iPad",
+    "step1": "Abra esta página no Safari (não dentro de outra aplicação).",
+    "step2": "Prima o botão Partilhar (o quadrado com uma seta a apontar para cima).",
+    "step3": "Desloque-se para baixo e escolha Adicionar ao ecrã principal.",
+    "step4": "Prima Adicionar. O ícone de Karin's jigsaw está agora no seu ecrã principal.",
+    "note": "Num iPhone ou iPad, só o Safari pode adicionar um site ao ecrã principal."
+  },
+  "browser": {
+    "title": "Instalar a partir do navegador (Chrome e Edge)",
+    "chrome": "Chrome: prima o ícone de instalação na extremidade direita da barra de endereços ou abra o menu (três pontos) e escolha Instalar Karin's jigsaw (no Android: Instalar aplicação).",
+    "edge": "Edge: prima o ícone de instalação na extremidade direita da barra de endereços ou abra o menu (três pontos) e escolha Aplicações e depois Instalar este site como aplicação.",
+    "note": "Os menus diferem um pouco entre versões. Procure Instalar."
+  },
+  "share": {
+    "title": "Diga aos outros",
+    "text": "Partilhe esta página com amigos que gostem da aplicação."
+  }
+}

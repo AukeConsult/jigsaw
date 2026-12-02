@@ -1,0 +1,117 @@
+# Oświadczenie o prywatności
+
+„My” oznacza BlueBoot R&D AS, firmę wymienioną na dole tej strony. Odpowiadamy za twoje dane osobowe w Karin's jigsaw. Pytania i prośby dotyczące twoich danych: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhone'a i Windows, które pokazują tę stronę.
+
+## 1. W skrócie
+
+- Możesz oglądać obrazki, nic nam o sobie nie mówiąc. Nasz dostawca hostingu nadal zapisuje jednak w logach samą wizytę.
+- Karin's jigsaw nie używa plików cookie.
+- Nie używamy reklam, analityki ani narzędzi śledzących i nie sprzedajemy twoich danych.
+- **Konto jest otwarte, dopóki nie zweryfikujesz go logowaniem. Nie umieszczaj niczego prywatnego na koncie otwartym.**
+- **To nie jest sejf na obrazki: każdy dodany przez ciebie obrazek mogą zobaczyć inni, także prywatne, ci, którzy mają bezpośredni link do niego albo do jego rundy.**
+- Obrazki, które dodajesz, są wysyłane do usługi AI (OpenAI), **także prywatne i ukryte**.
+- Nasza baza danych znajduje się w Stanach Zjednoczonych.
+
+## 2. Co przechowujemy
+
+**Jeśli tylko oglądasz**, nie tworzymy konta.
+
+**Jeśli grasz lub dodajesz obrazek bez podawania imienia**, aplikacja najpierw ci o tym mówi, a potem tworzy dla twojej przeglądarki otwarte konto gościa: losowy identyfikator, twój język, kiedy konto utworzono i ostatnio użyto, oraz twoje ustawienia. Twoja przeglądarka przechowuje identyfikator, a my nie pokazujemy go innym. Nic z takiego konta nie można udostępnić.
+
+**Jeśli masz konto**, przechowujemy twoją nazwę i alias, wszystko, co o sobie napiszesz, obrazek przedstawiający ciebie, jeśli go dodasz, twój język, twój kraj, jeśli go wybierzesz, oraz ustawienia (w tym twój filtr obrazków), kiedy konto utworzono i ostatnio wybrano oraz jego poziom.
+
+**Jeśli się logujesz** przez Google, e-mail i hasło albo link wysłany e-mailem, obsługuje to Google Firebase Authentication. Nigdy nie otrzymujemy ani nie przechowujemy twojego hasła. Przechowujemy zapis logowania: jego identyfikator, twój adres e-mail i informację, czy jest potwierdzony, twoje imię i adres obrazka profilowego, jeśli logowanie je ma, twój numer telefonu, jeśli logowanie go ma, jak i kiedy się logowałeś oraz ile razy. Ten zapis jest dzielony z Seven Friends, naszą drugą aplikacją, aby jedno logowanie działało w obu. Przechowujemy też informację, które logowania mogą korzystać z każdego konta.
+
+**Twoje obrazki:** obrazek tak, jak go wyciąłeś, jego małą kopię, **cały dodany przez ciebie obrazek** (abyś mógł wyciąć go ponownie), nazwę wybranego przez ciebie pliku, jego nazwę, opis, kategorie, tłumaczenia, rozmiar, kto może go widzieć, twoje konto i daty. To, co aparat zapisał w pliku, na przykład miejsce wykonania zdjęcia, nie jest przechowywane przez aplikację.
+
+**Twoja gra:** twoje rundy (gdzie leżą elementy, czasy, czy ułożone lub prywatne), ulubione, pakiety, które dodałeś lub kupiłeś (data i cena; obecnie nie pobiera się żadnych płatności i nie mamy danych żadnej karty), to, co publikujesz jako wydawca, oraz zapis tego, ile AI zostało użyte dla twoich obrazków.
+
+**Logi techniczne:** gdy twoje urządzenie łączy się z usługą, my i nasz dostawca Google otrzymujemy twój adres IP, to, o co poproszono, czas oraz informacje o twojej przeglądarce. Link do prywatnego obrazka zawiera jego klucz, który dlatego pojawia się w logach. Link do wyzwania zawiera identyfikator jego rundy, który też się tam pojawia. Aby powstrzymać zalew nowych kont gości, liczymy je według adresu IP przez około godzinę, nie zapisując go.
+
+**Od innych:** jeśli logujesz się przez Google, otrzymujemy z twojego konta Google twoje imię, adres e-mail i obrazek profilowy. Jeśli ktoś doda obrazek, na którym się znajdujesz, mamy ten obrazek; możesz poprosić nas o jego usunięcie.
+
+## 3. Kto co może zobaczyć
+
+**Konto bez logowania jest otwarte.** Każdy może wybrać z listy na stronie konta konto z imieniem, ale bez logowania, zobaczyć wszystko, co w nim jest, w tym prywatne obrazki, zmienić je i usunąć. **Konto jest prywatne dopiero wtedy, gdy zweryfikujesz je logowaniem.** Konto gościa bez imienia nie jest na tej liście i jest używane tylko z twojej przeglądarki.
+
+**Co każdy może zobaczyć o koncie z imieniem**, także z logowaniem: jego nazwę, alias, obrazek, to, co o sobie napisałeś, język, ustawienia (w tym twój filtr obrazków), kiedy zostało utworzone i ostatnio użyte, jego poziom i to, czy wymaga logowania. Twojego adresu e-mail, numeru telefonu ani kraju wśród nich nie ma. Osoby zalogowane na to samo konto widzą nawzajem swoje imię, adres e-mail, obrazek profilowy i cztery ostatnie cyfry numeru telefonu.
+
+**Obrazki**
+
+- **Publiczne:** wszyscy, z twoją nazwą lub aliasem.
+- **Prywatne:** ty, osoby, które mają na nim rundę, każdy, komu wyślesz jego link, oraz administratorzy.
+- **Ukryte:** ty, osoby, które mają na nim rundę, oraz administratorzy.
+
+Każdy, kto może zobaczyć obrazek, może też otrzymać nazwę wybranego przez ciebie pliku. Cały dodany przez ciebie obrazek jest dla ciebie i administratorów, z tym że na koncie otwartym może go zobaczyć każdy, kto z tego konta korzysta. Obrazek w pakiecie mogą też zobaczyć ci, którzy mają pakiet, a jego plik obrazka każdy, kto zna jego adres.
+
+**Rundy:** runda publiczna pokazuje twoją nazwę, postęp i czas innym osobom, które mogą otworzyć obrazek. Runda prywatna jest widoczna na liście tylko dla ciebie i administratorów, ale kto dostanie link do wyzwania dla niej, może zobaczyć ją i jej obrazek oraz w nią grać. Runda prywatnego obrazka jest zawsze prywatna. Rundy konta bez imienia są zawsze prywatne. Z imieniem nowa runda jest publiczna, chyba że wybierzesz inaczej.
+
+**Linki, które udostępniasz:** kto dostanie link do prywatnego obrazka, może go oglądać i w niego grać. Link zawiera tylko to, co jest udostępniane, a dla prywatnego obrazka jego klucz. Link do wyzwania pokazuje obrazek, twoją nazwę i twój wynik i pozwala grać każdemu, kto go ma, także gdy obrazek lub runda są prywatne; można go przekazać dalej, a zatrzymać go może tylko usunięcie rundy. Serwis społecznościowy, który pokazuje podgląd, przechowuje własną kopię.
+
+**Nasi administratorzy** mogą oglądać, zmieniać i usuwać obrazki, rundy i konta, także prywatne i ukryte, aby prowadzić usługę i rozpatrywać skargi. Osoby zarządzające naszym projektem Google mają też dostęp do przechowywanych danych.
+
+## 4. Kto jeszcze otrzymuje dane
+
+- **Google** (Firebase i Google Cloud) hostuje aplikację, jej bazę danych, pliki i logowanie.
+- **OpenAI** otrzymuje obrazek tak, jak go wyciąłeś, oraz nazwy i opisy obrazków, aby zaproponować nazwę, kategorie i poziom trudności oraz przetłumaczyć na języki aplikacji. Nie otrzymuje nazwy twojego konta, identyfikatora ani adresu e-mail, ani całego dodanego przez ciebie obrazka. Wszystko, co widać na obrazku lub można przeczytać w tekście, idzie razem z nim. Dzieje się to samoczynnie, gdy zapisujesz nowy obrazek oraz gdy nazwa lub opis wymaga tłumaczenia. W aplikacji nie ma ustawienia, które to wyłącza. OpenAI oświadcza, że nie trenuje na tym, co zostaje w ten sposób wysłane, przechowuje to do 30 dni w celu wykrywania nadużyć (dłużej, jeśli wymaga tego prawo) i skanuje obrazki pod kątem materiałów przedstawiających seksualne wykorzystywanie dzieci.
+- **Seven Friends**, nasza druga aplikacja, dzieli zapis logowania.
+- **Serwisy społecznościowe i komunikatory** otrzymują to, co pokazuje im udostępniony przez ciebie link.
+
+Możemy też być zmuszeni do ujawnienia danych, gdy wymaga tego prawo.
+
+## 5. Gdzie dane są przetwarzane
+
+- Baza danych znajduje się w **Stanach Zjednoczonych**.
+- Obrazki i inne pliki znajdują się w **Unii Europejskiej**.
+- Nasz kod programu działa w Belgii.
+- Logowanie jest przetwarzane w Stanach Zjednoczonych.
+- OpenAI jest firmą ze Stanów Zjednoczonych.
+
+Baza danych i pliki są prywatne: aplikacja dociera do nich tylko przez naszą własną usługę. Dane opuszczają więc Europejski Obszar Gospodarczy. Google oświadcza, że jest certyfikowany w ramach EU-U.S. Data Privacy Framework. Poproś nas o informacje o zabezpieczeniach tych transferów.
+
+## 6. Dlaczego możemy używać danych
+
+- **Aby świadczyć usługę, o którą prosisz** (umowa): konta, obrazki, rundy, udostępnianie i pakiety.
+- **Nasz prawnie uzasadniony interes:** utrzymanie bezpieczeństwa i działania usługi, powstrzymywanie nadużyć, ochrona osób, których prawa może naruszać obrazek, oraz używanie AI, aby obrazki można było znajdować i rozumieć we wszystkich językach aplikacji.
+- **Aby spełnić obowiązki prawne**, gdy wymaga tego prawo.
+
+Żaden przepis nie wymaga od ciebie podawania nam danych. Bez konta możesz tylko oglądać; aby się zalogować, potrzebujemy tego, o co prosi dana metoda logowania. Nie podejmujemy wobec ciebie zautomatyzowanych decyzji, które miałyby skutki prawne lub podobnie istotne.
+
+## 7. Jak długo je przechowujemy i usuwanie
+
+- Obrazki, rundy i konta są przechowywane, dopóki ich nie usuniesz. Usunięcie obrazka usuwa też rundy wszystkich osób na nim.
+- **Usuń moje konto**, na stronie konta, usuwa twoje obrazki (razem z rundami innych osób na nich), twoje rundy, ulubione, oferty i informacje, obrazek konta, listę pakietów i zapisy AI. Wydawca najpierw usuwa swoje pakiety, a inne logowania na koncie są usuwane najpierw.
+- Konto gościa bez imienia może zostać usunięte, gdy nie było używane przez 30 dni; może to potrwać dłużej.
+- **Konto centralnego logowania nie jest usuwane razem z twoim kontem układanki**, ponieważ jest wspólne dla kilku naszych aplikacji. Napisz do nas, jeśli chcesz je usunąć.
+- Logi żądań i błędów są przechowywane przez 7 dni. Google przechowuje niektóre własne logi: adresy IP przez kilka miesięcy dla hostingu i przez kilka tygodni dla logowania.
+- **To, co usuniesz, pozostaje w kopiach zapasowych bazy danych do 30 dni**, a usunięte pliki można przywrócić przez 7 dni. Kopie zapasowe służą tylko do przywracania usługi.
+
+Kopia obrazka może pozostać do jednego dnia w przeglądarce, która go pokazała, a dłużej w serwisie społecznościowym, który utworzył podgląd.
+
+## 8. Pliki cookie i to, co jest przechowywane na twoim urządzeniu
+
+**Karin's jigsaw nie używa plików cookie.** Używa własnej pamięci twojej przeglądarki, aby zapamiętać, które konto gra, identyfikator twojego konta gościa, twoje wybory na każdej stronie (w tym to, co wpisałeś w polach wyszukiwania), klucze linków prywatnych i identyfikatory linków do wyzwań, które otworzyłeś, twoje logowanie oraz kilka rzeczy na czas wizyty. Wylogowanie usuwa twoje logowanie i informację, które konto gra, ale twoje konto gościa i klucze linków prywatnych zostają na urządzeniu, więc pamiętaj o tym na wspólnym komputerze. Wyczyszczenie danych witryny w przeglądarce usuwa wszystko to; konta gościa nie da się wtedy odnaleźć.
+
+Logowanie jest usługą Google. Jeśli logujesz się przez Google, Google używa własnych plików cookie i zasad. Na telefonach, tabletach i w Safari część odpowiedzialna za logowanie może łączyć się z Google po otwarciu aplikacji, nawet jeśli się nie logujesz.
+
+Aplikacje proszą tylko o dostęp do internetu: nie do twojej lokalizacji, kontaktów, mikrofonu, powiadomień ani aparatu.
+
+## 9. Twoje prawa
+
+Możesz zażądać dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz kopii do zabrania ze sobą. Napisz na adres [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Odpowiadamy w ciągu jednego miesiąca; w przypadku skomplikowanych próśb prawo pozwala nam wziąć jeszcze dwa miesiące, a wtedy mówimy ci dlaczego.
+
+**Możesz w dowolnej chwili sprzeciwić się wykorzystywaniu przez nas twoich danych na podstawie prawnie uzasadnionego interesu, w tym wysyłaniu twoich obrazków do usługi AI, z przyczyn związanych z twoją sytuacją.**
+
+Możesz złożyć skargę do norweskiego organu ochrony danych (Datatilsynet) albo do organu w miejscu, w którym mieszkasz.
+
+## 10. Dzieci
+
+Aby mieć konto i się logować, musisz mieć co najmniej **13** lat. Młodsze dziecko potrzebuje zgody rodzica lub opiekuna. Aplikacja nie sprawdza wieku.
+
+## 11. Zmiany
+
+Możemy zmieniać to oświadczenie. Najnowsza wersja jest zawsze w aplikacji.
+
+*Ostatnia aktualizacja: 2 grudnia 2026*

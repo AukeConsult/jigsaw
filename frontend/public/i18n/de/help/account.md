@@ -2,7 +2,7 @@
 
 Wer gerade spielt und was zu diesem Konto gehört.
 
-- Ändere **Konto-Alias**, **Kontoname** und dein Bild.
+- Ändere **Konto-Alias**, **Kontoname**, dein Bild, **Sprache** und **Land**. Das Land kannst nur du sehen: Es gibt der App ihre Sprache und deinen Paketen ihre Währung, wenn du nichts gewählt hast.
 - **Anderes Konto wählen**: wenn mehrere an einem Gerät spielen.
 - **Dieses Konto mit Benutzername und Passwort sperren**, damit nur du es benutzen kannst. Bis dahin ist das Konto offen: Jeder kann es wählen, alles darin sehen und es löschen.
 - **Abmelden**: du kommst zurück zu dem Konto, das du vor der Anmeldung hattest, dem ohne Namen, mit dem, was du dort getan hast.

@@ -18,6 +18,14 @@ const walk = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); 
 
 const en = load('en'); const enKeys = new Set(Object.values(en).flatMap((s) => [...s]));
 let problems = 0;
+// the languages of the code (`JIGSAW_LANGUAGES`, `functions/src/models/shared/language.ts`) are the languages that are translated: a folder of texts and a flag for each, and no folder for a language the code does not have
+const coded = [...readFileSync(join(root, '../functions/src/models/shared/language.ts'), 'utf8').matchAll(/code: '([a-z]{2,3})'/g)].map((m) => m[1]);
+const folders = readdirSync(i18n).filter((l) => statSync(join(i18n, l)).isDirectory());
+for (const code of coded) {
+  if (!folders.includes(code)) { console.log(`${code}: is a language of the code, but has no folder of texts`); problems++; }
+  if (!existsSync(join(root, 'public/flags', `${code}.svg`))) { console.log(`${code}: has no flag (public/flags/${code}.svg)`); problems++; }
+}
+for (const folder of folders) if (!coded.includes(folder)) { console.log(`${folder}: has texts, but is not a language of the code`); problems++; }
 const used = new Map();
 for (const file of [...walk(join(root, 'src/app')), ...walk(join(root, 'src/play'))].filter((f) => /\.(ts|html)$/.test(f) && !f.endsWith('.spec.ts'))) {
   const text = readFileSync(file, 'utf8');

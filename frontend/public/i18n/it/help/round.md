@@ -1,0 +1,12 @@
+# Prima del puzzle
+
+Guarda l'immagine e prepara una partita.
+
+- Per un'immagine: scegli il numero di **Pezzi** (da 24 a 1000), quanto facilmente un pezzo scatta in sede (**Aggancio**: **Facile**, **Medio** o **Difficile**) e, se vuoi, **A tempo**. Inoltre **Forma dei pezzi**.
+- **Inizia la partita** apre il puzzle. Una partita in corso può essere continuata. Senza un account, o senza un nome, ti viene prima chiesto se hai un account.
+- **Condividi** invia l'immagine agli altri. Un account senza nome non condivide nulla.
+- Sotto ci sono le partite giocate di questa immagine.
+- **Continua** prosegue la tua; **Guarda** mostra la partita di un altro giocatore, che non puoi cambiare.
+- Mostra le partite come elenco o come schede.
+- Un amministratore imposta anche la **Classe** (A, B o C) di ciò che qui è pubblico, e cambia il suo **Nome e categorie**.
+- Su una tua partita, **Sfida** invia un invito. Chi riceve il link vede la partita e la sua immagine e può giocarla, anche quando sono private. Nulla di nascosto può essere condiviso: né un'immagine nascosta né un pacchetto nascosto. Un account senza nome non condivide nulla.

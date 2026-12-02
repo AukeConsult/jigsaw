@@ -20,7 +20,7 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 
 **Si tu joues ou ajoutes une image sans donner de nom**, tu en es d'abord informé, puis nous créons un compte invité ouvert pour ton navigateur : un identifiant aléatoire, ta langue, la date de création et de dernière utilisation et tes réglages. Ton navigateur conserve l'identifiant et nous ne le montrons pas aux autres. Rien dans un tel compte ne peut être partagé.
 
-**Si tu as un compte**, nous conservons le nom et l'alias, ce que tu écris sur toi, ton image si tu en ajoutes une, la langue et les réglages (y compris ton filtre d'images), la date de création et du dernier choix du compte, et son niveau.
+**Si tu as un compte**, nous conservons le nom et l'alias, ce que tu écris sur toi, ton image si tu en ajoutes une, la langue, ton pays si tu en choisis un, et les réglages (y compris ton filtre d'images), la date de création et du dernier choix du compte, et son niveau.
 
 **Si tu te connectes** avec Google, une adresse e-mail et un mot de passe ou un lien envoyé par e-mail, c'est Google Firebase Authentication qui s'en charge. Nous ne recevons ni ne conservons jamais ton mot de passe. Nous conservons une fiche de la connexion : son identifiant, ton adresse e-mail et si elle est confirmée, le nom et l'adresse de la photo de profil si la connexion en a, le numéro de téléphone si elle en a un, comment et quand tu t'es connecté et combien de fois. Cette fiche est partagée avec Seven Friends, notre autre application, pour qu'une seule connexion fonctionne dans les deux. Nous conservons aussi quelles connexions peuvent utiliser chaque compte.
 
@@ -36,7 +36,7 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 
 **Un compte sans connexion est ouvert.** N'importe qui peut choisir un compte nommé sans connexion dans la liste de la page du compte, voir tout ce qu'il contient, y compris les images privées, le modifier et le supprimer. **Un compte n'est privé qu'après vérification par une connexion.** Un compte invité sans nom ne figure pas dans cette liste et n'est utilisé que depuis ton navigateur.
 
-**Ce que tout le monde peut voir d'un compte nommé**, même avec connexion : nom, alias, image, ce que tu as écrit sur toi, langue, réglages (y compris le filtre d'images), date de création et de dernière utilisation, niveau et s'il exige une connexion. Ton adresse e-mail et ton numéro de téléphone n'en font pas partie. Les personnes connectées au même compte voient mutuellement leur nom, adresse e-mail, photo de profil et les quatre derniers chiffres d'un numéro de téléphone.
+**Ce que tout le monde peut voir d'un compte nommé**, même avec connexion : nom, alias, image, ce que tu as écrit sur toi, langue, réglages (y compris le filtre d'images), date de création et de dernière utilisation, niveau et s'il exige une connexion. Ton adresse e-mail, ton numéro de téléphone et ton pays n'en font pas partie. Les personnes connectées au même compte voient mutuellement leur nom, adresse e-mail, photo de profil et les quatre derniers chiffres d'un numéro de téléphone.
 
 **Images**
 
@@ -55,7 +55,7 @@ Toute personne qui peut voir une image peut aussi recevoir le nom du fichier cho
 ## 4. Qui d'autre reçoit des données
 
 - **Google** (Firebase et Google Cloud) héberge l'application, la base de données, les fichiers et la connexion.
-- **OpenAI** reçoit l'image telle que tu l'as découpée ainsi que les noms et descriptions des images, pour proposer un nom, des catégories et une difficulté et pour traduire dans les neuf langues de l'application. OpenAI ne reçoit ni ton nom de compte, ton identifiant ou ton adresse e-mail, ni l'image entière ajoutée. Tout ce qui est visible dans l'image ou lisible dans le texte est transmis. Cela se fait tout seul quand tu enregistres une nouvelle image et quand un nom ou une description doit être traduit. Aucun réglage de l'application ne permet de l'arrêter. OpenAI indique ne pas entraîner ses modèles avec ces envois, les conserver jusqu'à 30 jours pour détecter les abus (plus longtemps si la loi l'exige) et analyser les images pour repérer des contenus d'abus sexuels sur des enfants.
+- **OpenAI** reçoit l'image telle que tu l'as découpée ainsi que les noms et descriptions des images, pour proposer un nom, des catégories et une difficulté et pour traduire dans les langues de l'application. OpenAI ne reçoit ni ton nom de compte, ton identifiant ou ton adresse e-mail, ni l'image entière ajoutée. Tout ce qui est visible dans l'image ou lisible dans le texte est transmis. Cela se fait tout seul quand tu enregistres une nouvelle image et quand un nom ou une description doit être traduit. Aucun réglage de l'application ne permet de l'arrêter. OpenAI indique ne pas entraîner ses modèles avec ces envois, les conserver jusqu'à 30 jours pour détecter les abus (plus longtemps si la loi l'exige) et analyser les images pour repérer des contenus d'abus sexuels sur des enfants.
 - **Seven Friends**, notre autre application, partage la fiche de connexion.
 - **Les réseaux sociaux et messageries** reçoivent ce qu'un lien que tu partages leur montre.
 
@@ -114,4 +114,4 @@ Il faut avoir au moins **13 ans** pour avoir un compte et se connecter. Un enfan
 
 Nous pouvons modifier cette déclaration. La version la plus récente est toujours dans l'application.
 
-*Dernière mise à jour : 1er décembre 2026*
+*Dernière mise à jour : 2 décembre 2026*

@@ -1,0 +1,18 @@
+{
+  "helperFrame": "Moldura da imagem de ajuda",
+  "helperTitle": "Imagem",
+  "hideHelper": "Ocultar a imagem de ajuda",
+  "helperAlt": "A imagem inteira, mais pequena",
+  "helperSize": "Tamanho da imagem de ajuda",
+  "piecesArea": "Área das peças do puzzle",
+  "pictureArea": "Área da imagem",
+  "piecesStore": "Reserva de peças do puzzle",
+  "clickToGet": "Toque aqui para juntar as peças",
+  "scrollLeft": "Deslocar as peças para a esquerda",
+  "scrollRight": "Deslocar as peças para a direita",
+  "scrollUp": "Deslocar as peças para cima",
+  "scrollDown": "Deslocar as peças para baixo",
+  "dragHint": "Arraste uma peça para a imagem",
+  "addHere": "Adicione peças aqui",
+  "halfway": "Já vai a meio!"
+}

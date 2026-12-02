@@ -96,7 +96,10 @@
     "pictureFailed": "That file could not be used as a picture.",
     "bio": "Who am I",
     "language": "Language",
-    "languageHelp": "The language the app is shown in for you, and the default language for the names and descriptions of your jigsaws."
+    "languageHelp": "The language the app is shown in for you, and the default language for the names and descriptions of your jigsaws.",
+    "country": "Country",
+    "countryHelp": "Gives the app its language, and your packages their currency, when you have chosen none. Only you can see it.",
+    "countryNone": "Not chosen"
   },
   "advanced": "Advanced",
   "hiddenHelp": "Hidden: the picture is removed from the home page.",

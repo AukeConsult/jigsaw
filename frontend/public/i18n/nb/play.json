@@ -96,7 +96,10 @@
     "pictureFailed": "Den filen kunne ikke brukes som bilde.",
     "bio": "Hvem er jeg",
     "language": "Språk",
-    "languageHelp": "Språket appen vises på for deg, og standardspråket for navn og beskrivelser av bildene dine."
+    "languageHelp": "Språket appen vises på for deg, og standardspråket for navn og beskrivelser av bildene dine.",
+    "country": "Land",
+    "countryHelp": "Gir appen språket sitt, og pakkene dine valutaen sin, når du ikke har valgt noe. Bare du kan se det.",
+    "countryNone": "Ikke valgt"
   },
   "advanced": "Avansert",
   "hiddenHelp": "Skjult: bildet fjernes fra hjemmesiden.",

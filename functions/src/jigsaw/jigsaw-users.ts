@@ -3,6 +3,7 @@ import express from "express";
 import { BROWSER_KEEP_SECONDS, ImageStore, documentExists, pictureType } from "./jigsaw-image";
 import { Anonymous, JIGSAW_USERS, JigsawUserSpec, JigsawUsers, UserLevel, UserLevels, UserSettings } from "../models";
 import { Levels, adminsAmong } from "./user-levels";
+import { LocaleData } from "./locale-data";
 import { apiRouter, askerOf, bad } from "../common/http";
 
 // The users of the jigsaws: one document each in the collection `jigsaw-users`, with an id the database makes (the UID, the one a play is kept by), the user name the
@@ -69,7 +70,7 @@ export type UserChange = UserSettings & {
 };
 
 /** The fields of a change that are written as they are, every one of them (the type sees to it): nothing else of a change is ever saved. `level` and `pictureAt` have rules of their own. */
-const WRITTEN: Record<keyof UserSettings | "lastUsedAt", true> = { name: true, bio: true, username: true, language: true, listFilter: true, playLook: true, textLook: true, tileSize: true, tileDetails: true, menuPlace: true, showOngoing: true, pictureEffects: true, lastUsedAt: true };
+const WRITTEN: Record<keyof UserSettings | "lastUsedAt", true> = { name: true, bio: true, username: true, language: true, country: true, listFilter: true, playLook: true, textLook: true, tileSize: true, tileDetails: true, menuPlace: true, showOngoing: true, pictureEffects: true, lastUsedAt: true };
 
 /** The collection `jigsaw-users`. */
 export function firestoreUserStore(): UserStore {
@@ -208,7 +209,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     if (wanted !== undefined && typeof wanted !== "string") return bad(res, "The ids are written with commas.");
     const ids = wanted === undefined ? undefined : [...new Set(wanted.split(","))].filter((id) => !JigsawUsers.idError(id)); // what is not an id is nobody's
     if (ids && ids.length > JigsawUsers.BY_ID_MAX) return bad(res, `At most ${JigsawUsers.BY_ID_MAX} accounts can be asked for at once.`);
-    res.json((await (ids ? only(ids) : store.list())).map(JigsawUsers.publicOf)); // without what is private (the logins, the picture itself)
+    res.json((await (ids ? only(ids) : store.list())).map((u) => JigsawUsers.publicOf(u))); // without what is private (the logins, the picture itself, the country)
   });
 
   router.post("/", async (req, res) => {
@@ -231,7 +232,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
 
   router.get("/:id", async (req, res) => {
     const user = await accountOf(req, res);
-    if (user) res.json(JigsawUsers.publicOf(user));
+    if (user) res.json(JigsawUsers.publicOf(user, askerOf(req))); // the country only to the account itself
   });
 
   router.put("/:id", async (req, res) => {
@@ -240,6 +241,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const read = JigsawUsers.change(req.body);
     if ("error" in read) return bad(res, read.error);
     const { picture, ...rest } = read.change;
+    if (rest.country && !LocaleData.hasCountry(rest.country)) return bad(res, "Choose a country from the list.");
     // an account without a name that gets one: its pictures and rounds say it from now on
     const naming = rest.name !== undefined && Anonymous.is(await store.get(req.params.id));
     let pictureAt: number | null | undefined;
@@ -257,7 +259,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     if (user === "taken") return bad(res, "That alias is taken: choose another.", 409);
     if (!user) return bad(res, "No such account.", 404);
     if (naming) await use?.named?.(user.id, user.name);
-    res.json(JigsawUsers.publicOf(user)); // the e-mail address is private: it is not given back
+    res.json(JigsawUsers.publicOf(user, askerOf(req))); // the e-mail address is private: it is not given back
   });
 
   // GET /:id/picture: the picture of the account as an image (open, like the name: it is in lists); the page asks with `?v=` the time it was set, and a browser keeps it as long as any picture (`BROWSER_KEEP_SECONDS`; `private`: a CDN keeps none)

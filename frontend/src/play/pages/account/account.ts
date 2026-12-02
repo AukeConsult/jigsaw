@@ -7,6 +7,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { AccountAvatar } from '../../../app/jigsaw/account-avatar/account-avatar';
 import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
+import { LanguageService } from '../../../app/core/language.service';
 import { AuthService } from '../../../app/logons/auth.service';
 import { LogonLanding } from '../../../app/logons/logon-landing';
 import { MyLogonUsers } from '../../../app/logons/my-logon-users/my-logon-users';
@@ -40,6 +41,9 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly framed = computed(() => !!this.named() || !!this.auth.user());
   private readonly router = inject(Router);
   protected readonly edit = inject(AccountEdit);
+  protected readonly language = inject(LanguageService);
+  /** the countries by name, in the language the app is shown in (read from the service; none until it has answered) */
+  protected readonly countries = computed(() => this.language.namedCountries());
   protected readonly usernameMin = USERNAME_MIN;
   protected readonly usernameMax = USERNAME_MAX;
 

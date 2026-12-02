@@ -1,0 +1,22 @@
+{
+  "snap": {
+    "hard": "Difícil",
+    "medium": "Médio",
+    "easy": "Fácil"
+  },
+  "motive": {
+    "easy": "Fácil",
+    "mediumeasy": "Médio-fácil",
+    "normal": "Normal",
+    "hard": "Difícil",
+    "expert": "Especialista"
+  },
+  "cut": "Forma das peças",
+  "cuts": {
+    "classic": "Clássica",
+    "round": "Redonda",
+    "pointed": "Pontiaguda",
+    "square": "Quadrada",
+    "wave": "Ondulada"
+  }
+}

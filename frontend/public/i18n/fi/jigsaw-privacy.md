@@ -20,7 +20,7 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 **Jos pelaat tai lisäät kuvan antamatta nimeä**, saat ensin tiedon siitä, ja sitten teemme selaimellesi avoimen vierastilin: satunnainen tunniste, kielesi, milloin tili tehtiin ja milloin sitä viimeksi käytettiin sekä asetuksesi. Selaimesi säilyttää tunnisteen, emmekä näytä sitä muille. Tällaiselta tililtä ei voi jakaa mitään.
 
-**Jos sinulla on tili**, tallennamme nimen ja aliaksen, mitä kirjoitat itsestäsi, kuvasi, jos lisäät sellaisen, kielen ja asetukset (myös kuvasuodattimesi), milloin tili tehtiin ja viimeksi valittiin sekä sen tason.
+**Jos sinulla on tili**, tallennamme nimen ja aliaksen, mitä kirjoitat itsestäsi, kuvasi, jos lisäät sellaisen, kielen, maasi jos valitset sellaisen, ja asetukset (myös kuvasuodattimesi), milloin tili tehtiin ja viimeksi valittiin sekä sen tason.
 
 **Jos kirjaudut sisään** Googlella, sähköpostilla ja salasanalla tai sähköpostiin lähetetyllä linkillä, kirjautumisen hoitaa Google Firebase Authentication. Emme koskaan saa emmekä tallenna salasanaasi. Tallennamme kirjautumisesta tietueen: tunniste, sähköpostiosoite ja onko se vahvistettu, nimi ja profiilikuvan osoite, jos kirjautumisessa on ne, puhelinnumero, jos siinä on sellainen, miten ja milloin kirjauduit ja kuinka monta kertaa. Tietue on yhteinen toisen sovelluksemme Seven Friendsin kanssa, joten yksi kirjautuminen toimii molemmissa. Tallennamme myös, mitkä kirjautumiset saavat käyttää kutakin tiliä.
 
@@ -36,7 +36,7 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 **Tili ilman kirjautumista on avoin.** Kuka tahansa voi valita tilisivun luettelosta nimellisen tilin, jolla ei ole kirjautumista, nähdä kaiken siinä, myös yksityiset kuvat, muuttaa sitä ja poistaa sen. **Tili on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.** Nimetön vierastili ei ole luettelossa, ja sitä käytetään vain sinun selaimestasi.
 
-**Mitä kuka tahansa näkee nimellisestä tilistä**, myös kirjautumisella suojatusta: nimi, alias, kuva, mitä olet kirjoittanut itsestäsi, kieli, asetukset (myös kuvasuodatin), milloin tili tehtiin ja sitä viimeksi käytettiin, sen taso ja vaatiiko se kirjautumisen. Sähköpostiosoitteesi ja puhelinnumerosi eivät kuulu näihin. Samalle tilille kirjautuneet näkevät toistensa nimen, sähköpostiosoitteen, profiilikuvan ja puhelinnumeron neljä viimeistä numeroa.
+**Mitä kuka tahansa näkee nimellisestä tilistä**, myös kirjautumisella suojatusta: nimi, alias, kuva, mitä olet kirjoittanut itsestäsi, kieli, asetukset (myös kuvasuodatin), milloin tili tehtiin ja sitä viimeksi käytettiin, sen taso ja vaatiiko se kirjautumisen. Sähköpostiosoitteesi, puhelinnumerosi ja maasi eivät kuulu näihin. Samalle tilille kirjautuneet näkevät toistensa nimen, sähköpostiosoitteen, profiilikuvan ja puhelinnumeron neljä viimeistä numeroa.
 
 **Kuvat**
 
@@ -55,7 +55,7 @@ Jokainen, joka näkee kuvan, voi saada myös valitsemasi tiedoston nimen. Koko l
 ## 4. Ketkä muut saavat tietoja
 
 - **Google** (Firebase ja Google Cloud) ylläpitää sovellusta, tietokantaa, tiedostoja ja kirjautumista.
-- **OpenAI** saa rajaamasi kuvan sekä kuvien nimet ja kuvaukset ehdottaakseen nimeä, luokkia ja vaikeustasoa ja kääntääkseen sovelluksen yhdeksälle kielelle. OpenAI ei saa tilisi nimeä, tunnistetta tai sähköpostiosoitetta eikä koko lisäämääsi kuvaa. Kaikki kuvassa näkyvä tai tekstissä luettava kulkee mukana. Tämä tapahtuu itsestään, kun tallennat uuden kuvan ja kun nimi tai kuvaus pitää kääntää. Sitä ei voi kytkeä sovelluksessa pois. OpenAI ilmoittaa, ettei se kouluta malleja näin lähetetyllä aineistolla, säilyttää sitä enintään 30 päivää väärinkäytösten havaitsemiseksi (pidempään, jos laki vaatii) ja tarkistaa kuvat lasten seksuaalisen hyväksikäytön aineiston varalta.
+- **OpenAI** saa rajaamasi kuvan sekä kuvien nimet ja kuvaukset ehdottaakseen nimeä, luokkia ja vaikeustasoa ja kääntääkseen sovelluksen kielille. OpenAI ei saa tilisi nimeä, tunnistetta tai sähköpostiosoitetta eikä koko lisäämääsi kuvaa. Kaikki kuvassa näkyvä tai tekstissä luettava kulkee mukana. Tämä tapahtuu itsestään, kun tallennat uuden kuvan ja kun nimi tai kuvaus pitää kääntää. Sitä ei voi kytkeä sovelluksessa pois. OpenAI ilmoittaa, ettei se kouluta malleja näin lähetetyllä aineistolla, säilyttää sitä enintään 30 päivää väärinkäytösten havaitsemiseksi (pidempään, jos laki vaatii) ja tarkistaa kuvat lasten seksuaalisen hyväksikäytön aineiston varalta.
 - **Seven Friends**, toinen sovelluksemme, käyttää samaa kirjautumistietuetta.
 - **Sosiaalisen median sivustot ja viestisovellukset** saavat sen, mitä jakamasi linkki näyttää niille.
 
@@ -114,4 +114,4 @@ Sinun on oltava vähintään **13-vuotias**, jotta voit pitää tiliä ja kirjau
 
 Voimme muuttaa selostetta. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 1. joulukuuta 2026*
+*Päivitetty viimeksi: 2. joulukuuta 2026*

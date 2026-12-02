@@ -54,11 +54,7 @@
       @if (!packageId()) {
       <div class="col-6 col-md-3">
         <label class="form-label" for="batch-language">{{ t('jigsawBatch.language') || 'Language' }}</label>
-        <select id="batch-language" name="language" class="form-select" [disabled]="running()" [ngModel]="language()" (ngModelChange)="language.set($event)">
-          @for (l of languages; track l.code) {
-            <option [ngValue]="l.code">{{ l.name }}</option>
-          }
-        </select>
+        <app-language-field fieldId="batch-language" [value]="language()" [disabled]="running()" (chosen)="language.set($event)" />
       </div>
       }
     </div>

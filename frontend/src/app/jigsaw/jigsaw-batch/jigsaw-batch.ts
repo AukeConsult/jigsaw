@@ -3,10 +3,12 @@ import { Component, OnDestroy, computed, effect, inject, input, output, signal }
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { LANGUAGES, LanguageService } from '../../core/language.service';
+import { LanguageService } from '../../core/language.service';
+import { LanguageField } from '../language-field/language-field';
 import { readPreference, writePreference } from '../../core/preferences';
 import { JigsawSpec } from '../../models/shared/jigsaw-settings';
 import { JigsawKind, JigsawKinds } from '../../models/shared/jigsaw-kind';
+import { JigsawLanguages } from '../../models/shared/language';
 import { JigsawMaker, MakeStep } from '../jigsaw-maker';
 import { JigsawUserService } from '../jigsaw-user.service';
 import { JigsawService } from '../jigsaw.service';
@@ -36,7 +38,7 @@ interface BatchPreferences {
 const DEFAULTS: BatchPreferences = { pieces: 96, width: 800, difficulty: 'medium', timed: true, kind: 'picture' };
 const isBatchPreferences = (v: unknown): v is BatchPreferences => {
   const p = v as Partial<BatchPreferences> | null;
-  return !!p && typeof p === 'object' && BATCH_PIECES.some((n) => n === p.pieces) && BATCH_WIDTHS.some((n) => n === p.width) && SNAP_LEVELS.some((l) => l.key === p.difficulty) && typeof p.timed === 'boolean' && (p.kind === undefined || JigsawKinds.is(p.kind)) && (p.language === undefined || LANGUAGES.some((l) => l.code === p.language));
+  return !!p && typeof p === 'object' && BATCH_PIECES.some((n) => n === p.pieces) && BATCH_WIDTHS.some((n) => n === p.width) && SNAP_LEVELS.some((l) => l.key === p.difficulty) && typeof p.timed === 'boolean' && (p.kind === undefined || JigsawKinds.is(p.kind)) && (p.language === undefined || JigsawLanguages.is(p.language));
 };
 const BATCH_KEY = 'jigsaw.batch';
 
@@ -65,7 +67,7 @@ export interface BatchItem {
  */
 @Component({
   selector: 'app-jigsaw-batch',
-  imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags, BackLink],
+  imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags, BackLink, LanguageField],
   providers: [provideTranslocoScope('jigsawBatch')],
   templateUrl: './jigsaw-batch.html',
 })
@@ -93,7 +95,6 @@ export class JigsawBatch implements OnDestroy {
   protected readonly pieceChoices = BATCH_PIECES;
   protected readonly widthChoices = BATCH_WIDTHS;
   protected readonly levels = SNAP_LEVELS;
-  protected readonly languages = LANGUAGES;
   protected readonly max = BATCH_MAX;
 
   readonly items = signal<BatchItem[]>([]);

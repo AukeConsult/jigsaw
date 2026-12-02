@@ -96,7 +96,10 @@
     "pictureFailed": "Dat bestand kon niet als afbeelding worden gebruikt.",
     "bio": "Wie ben ik",
     "language": "Taal",
-    "languageHelp": "De taal waarin de app aan jou wordt getoond, en de standaardtaal voor de namen en beschrijvingen van je afbeeldingen."
+    "languageHelp": "De taal waarin de app aan jou wordt getoond, en de standaardtaal voor de namen en beschrijvingen van je afbeeldingen.",
+    "country": "Land",
+    "countryHelp": "Geeft de app haar taal, en je pakketten hun valuta, als je niets hebt gekozen. Alleen jij kunt het zien.",
+    "countryNone": "Niet gekozen"
   },
   "advanced": "Geavanceerd",
   "hiddenHelp": "Verborgen: de afbeelding wordt van de startpagina gehaald.",

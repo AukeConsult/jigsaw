@@ -1,0 +1,38 @@
+{
+  "playName": "Mostrar {{ name }}",
+  "piecesShort": "{{ count }} peças",
+  "difficulty": "Dificuldade",
+  "kind": "O que é",
+  "kinds": {
+    "jigsaw": "Puzzles prontos",
+    "picture": "Imagens"
+  },
+  "category": "Categoria",
+  "size": "Tamanho",
+  "sizes": {
+    "small": "Pequeno (até 48 peças)",
+    "medium": "Médio (49-150)",
+    "large": "Grande (151-352)",
+    "huge": "Enorme (353 ou mais)"
+  },
+  "owner": "Publicador",
+  "more": "Mostrar mais",
+  "go": "Mostrar a página inicial",
+  "findTitle": "Filtrar imagens",
+  "matchOne": "{{ count }} imagem corresponde",
+  "matchMany": "{{ count }} imagens correspondem",
+  "packageMatchOne": "{{ count }} pacote corresponde",
+  "packageMatchMany": "{{ count }} pacotes correspondem",
+  "ownersHelp": "(escolha um ou mais, até {{ max }})",
+  "noOwner": "Sem proprietário",
+  "details": "Detalhes",
+  "motive": "Dificuldade do motivo",
+  "choosePieces": "Escolher peças",
+  "choosePiecesTitle": "O número de peças e a dificuldade são escolhidos quando começa uma ronda",
+  "noneMatchTitle": "Nenhuma imagem corresponde",
+  "noneMatchHelp": "Experimente outras escolhas.",
+  "package": "Pacote",
+  "private": "Ver privado",
+  "access": "Público, privado ou pacote",
+  "public": "Ver público"
+}

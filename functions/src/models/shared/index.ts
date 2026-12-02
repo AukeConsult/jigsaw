@@ -14,6 +14,7 @@ export * from './challenge';
 export * from './category';
 export * from './motive';
 export * from './language';
+export * from './locale';
 export * from './favorite';
 export * from './jigsaw-search';
 export * from './jigsaw-filter';
