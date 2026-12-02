@@ -3,6 +3,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
+import { FeedWords } from '../../../app/jigsaw/feed-words.service';
 import { FeedAdminService } from '../../../app/jigsaw/feed-admin.service';
 import { priceText } from '../feed/feed-kind';
 import { PackageInEdit } from './package-in-edit';
@@ -25,10 +26,14 @@ export class PlayPackageEdit {
   protected readonly page = inject(PackageInEdit);
   private readonly service = inject(FeedAdminService);
   private readonly language = inject(LanguageService).lang;
+  private readonly words = inject(FeedWords);
   protected readonly missing = signal(false);
   private readonly router = inject(Router);
 
-  protected readonly heading = computed(() => this.page.item()?.titleFor(this.language()) ?? '');
+  protected readonly heading = computed(() => {
+    const item = this.page.item();
+    return item ? this.words.of(item).titleFor(this.language()) : '';
+  });
   /** the time of the package is past: said on top */
   protected readonly expired = computed(() => this.page.item()?.status(Date.now()) === 'expired');
   protected readonly price = computed(() => {

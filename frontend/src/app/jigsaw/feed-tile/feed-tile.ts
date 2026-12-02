@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../core/language.service';
 import { AccountAliases } from '../account-aliases';
+import { FeedWords } from '../feed-words.service';
 import { JigsawImageService } from '../jigsaw-image.service';
 import { FeedAction, FeedItem, InfoItem, KeptItem, OfferItem, PackageItem } from '../../models/shared/feed-item';
 import { ArrivingPicture } from '../../core/arriving-picture';
@@ -25,14 +26,17 @@ export class FeedTile {
 
   private readonly images = inject(JigsawImageService);
   private readonly aliases = inject(AccountAliases);
+  private readonly words = inject(FeedWords);
 
   readonly item = input.required<FeedItem>();
   /** a package the account has got: the tile says so */
   readonly had = input(false);
 
-  protected readonly info = computed(() => (this.item() instanceof InfoItem ? (this.item() as InfoItem) : null));
-  protected readonly offer = computed(() => (this.item() instanceof OfferItem ? (this.item() as OfferItem) : null));
-  protected readonly pack = computed(() => (this.item() instanceof PackageItem ? (this.item() as PackageItem) : null));
+  /** the tile with its words in the language that is chosen (made now when it lacks them, `FeedWords`) */
+  private readonly shown = computed(() => this.words.of(this.item()));
+  protected readonly info = computed(() => (this.shown() instanceof InfoItem ? (this.shown() as InfoItem) : null));
+  protected readonly offer = computed(() => (this.shown() instanceof OfferItem ? (this.shown() as OfferItem) : null));
+  protected readonly pack = computed(() => (this.shown() instanceof PackageItem ? (this.shown() as PackageItem) : null));
   protected readonly action = computed<FeedAction>(() => this.item().action());
   /** the alias of the account a package is from, or '' */
   protected readonly alias = computed(() => this.aliases.of(this.pack()?.data.ownerUid));
@@ -49,7 +53,8 @@ export class FeedTile {
 
   /** A package: one picture of its collection, chosen at random (the answer names a few: a tile shows another one each time the page is opened), and its address. */
   protected readonly cover = computed(() => {
-    const ids = this.pack()?.data.coverIds ?? [];
+    const item = this.item(); // (not the shown one: words that come later do not change the picture)
+    const ids = item instanceof PackageItem ? (item.data.coverIds ?? []) : [];
     return ids.length ? this.images.thumbUrl({ id: ids[Math.floor(Math.random() * ids.length)] }) : null;
   });
   /** the package has no picture, or the picture could not be read: the box is empty */

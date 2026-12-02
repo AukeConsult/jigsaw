@@ -6,6 +6,7 @@ import { JigsawSearchStore, firestoreJigsawSearch, jigsawSearchRouter } from "./
 import { FavoriteStore, firestoreFavoriteStore, jigsawFavoritesRouter } from "./jigsaw-favorites";
 import { BoughtStore, boughtPackages, boughtRouter, firestoreBoughtStore } from "./jigsaw-bought";
 import { FeedStore, KeptTiles, PackagePictures, feedManageRouter, firestoreFeedStore, firestorePackagePictures, jigsawFeedRouter } from "./jigsaw-feed";
+import { feedTranslateRouter } from "./feed-translate";
 import { Translator, configuredTranslator } from "./translator";
 import { Classifier, configuredClassifier } from "./classifier";
 import { jigsawClassifyRouter } from "./jigsaw-classify";
@@ -268,6 +269,20 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     isAdmin,
     ids: (me) => bought.ids(me),
     find: packageById,
+  }));
+  // the words of a tile in a language it lacks, made when a reader's page asks (a language that came after the tile was saved): only for a tile that is shown to whoever asks
+  router.use("/jigsaw-feed", feedTranslateRouter({
+    translator,
+    find: async (id, me) => {
+      for (const store of [keptTiles.writing(feedInfo), keptTiles.writing(feedOffers), keptTiles.writing(feedPackages)]) {
+        const data = await findById(store, id);
+        if (!data) continue;
+        return FeedItems.shown([data as unknown as Record<string, unknown>], feedDeps.now(), me).length ? { data, write: (write) => patchById(store, id, write) } : null;
+      }
+      return null;
+    },
+    keepUsage: feedDeps.keepUsage,
+    now: feedDeps.now,
   }));
   router.use("/jigsaw-search", jigsawSearchRouter(search, () => (users.ids ? users.ids() : users.list().then((all) => all.map((u) => u.id))), (userId) => favorites.list(userId), roundsOf, async (userId) => {
     // what the home page lists of packages' pictures hangs on both: added (listed) and made (the tile stands for them)

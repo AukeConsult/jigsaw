@@ -7,6 +7,7 @@ import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify
 import { BoughtService } from '../../../app/jigsaw/bought.service';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
 import { FeedService } from '../../../app/jigsaw/feed.service';
+import { FeedWords } from '../../../app/jigsaw/feed-words.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { AccountLimits } from '../../../app/models/shared/account-limits';
 import { BoughtPackages } from '../../../app/models/shared/bought-package';
@@ -32,6 +33,8 @@ import { BackLink } from '../../../app/back-link/back-link';
 export class PlayPackage {
   private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id') ?? '';
   private readonly feed = inject(FeedService);
+  /** the words of the package in the language that is chosen, made now when it lacks them */
+  protected readonly words = inject(FeedWords);
   private readonly bought = inject(BoughtService);
   private readonly accounts = inject(AccountAliases);
   protected readonly users = inject(JigsawUserService);

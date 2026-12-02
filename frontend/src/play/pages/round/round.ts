@@ -4,6 +4,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LogonLanding } from '../../../app/logons/logon-landing';
 import { LanguageService } from '../../../app/core/language.service';
+import { FeedWords } from '../../../app/jigsaw/feed-words.service';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { BoughtService } from '../../../app/jigsaw/bought.service';
 import { FeedService } from '../../../app/jigsaw/feed.service';
@@ -83,7 +84,11 @@ export class PlayRound implements OnInit {
   protected readonly jigsaw = signal<JigsawSpec | null>(null);
   /** the package the picture is in, and its name in the language that is chosen ('' for a picture of no package, or until it is read) */
   private readonly pack = signal<PackageItem | null>(null);
-  protected readonly packageName = computed(() => this.pack()?.titleFor(this.language()) ?? '');
+  private readonly words = inject(FeedWords);
+  protected readonly packageName = computed(() => {
+    const pack = this.pack();
+    return pack ? this.words.of(pack).titleFor(this.language()) : '';
+  });
   /** the numbers of pieces the player has solved this picture at (not offered again) */
   protected readonly solved = signal<readonly number[]>([]);
   protected readonly busy = signal(false);

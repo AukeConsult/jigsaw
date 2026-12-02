@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, input, untracked } from '@angular/
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../core/language.service';
+import { FeedWords } from '../feed-words.service';
 import { JigsawUserService } from '../jigsaw-user.service';
 import { PackageNames } from './package-names';
 
@@ -26,7 +27,11 @@ export class PackageMark {
   private readonly users = inject(JigsawUserService);
   private readonly language = inject(LanguageService).lang;
 
-  protected readonly name = computed(() => this.names.of(this.packageId())?.titleFor(this.language()) ?? '');
+  private readonly words = inject(FeedWords);
+  protected readonly name = computed(() => {
+    const item = this.names.of(this.packageId());
+    return item ? this.words.of(item).titleFor(this.language()) : '';
+  });
   protected readonly link = computed(() => (this.users.mayPublish() && this.names.editable(this.packageId(), this.users.acting()?.id) ? ['/play/mine/packages', this.packageId(), 'pictures'] : ['/play/package', this.packageId()]));
 
   constructor() {

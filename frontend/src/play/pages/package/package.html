@@ -6,7 +6,7 @@
     @if (pack.isPrivate) {
       <div class="alert alert-warning fw-semibold" role="status"><i class="bi bi-lock-fill" aria-hidden="true"></i> {{ t('play.feed.privateBanner') || 'View private: only you see this. Make it public when it is ready.' }}</div>
     }
-    <h1 class="page-title mb-1"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ pack.titleFor(language()) }}</h1>
+    <h1 class="page-title mb-1"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ words.of(pack).titleFor(language()) }}</h1>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <span class="badge text-bg-light border">{{ price(pack) || (t('play.feed.free') || 'Free') }}</span>
       @if (expired()) {
@@ -45,8 +45,8 @@
     @if (pack.categories.length) {
       <app-category-tags class="d-block mb-2" [keys]="pack.categories" />
     }
-    @if (pack.textFor(language())) {
-      <p class="text-body-secondary">{{ pack.textFor(language()) }}</p>
+    @if (words.of(pack).textFor(language())) {
+      <p class="text-body-secondary">{{ words.of(pack).textFor(language()) }}</p>
     }
     @if (!pictures().length) {
       <p class="text-body-secondary">{{ t('play.feed.noPictures') || 'No pictures in this package yet.' }}</p>

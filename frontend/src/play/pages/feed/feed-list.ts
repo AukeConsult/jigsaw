@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
+import { FeedWords } from '../../../app/jigsaw/feed-words.service';
 import { isBoolean, preferenceSignal } from '../../../app/core/preferences';
 import { FeedAdminKind, FeedAdminService } from '../../../app/jigsaw/feed-admin.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
@@ -34,6 +35,8 @@ export class PlayFeedList {
   private readonly users = inject(JigsawUserService);
   private readonly jigsaws = inject(JigsawService);
   protected readonly language = inject(LanguageService).lang;
+  /** the words in the language that is chosen, made now when a tile lacks them */
+  protected readonly words = inject(FeedWords);
   protected readonly statuses = STATUSES;
 
   /** what was typed and the status that was chosen, kept on the device for each kind (rule 12 of `CLAUDE.md`) */

@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
+import { FeedWords } from '../../../app/jigsaw/feed-words.service';
 import { FeedService, HomeTile, isPicture } from '../../../app/jigsaw/feed.service';
 import { FeedTile } from '../../../app/jigsaw/feed-tile/feed-tile';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
@@ -46,8 +47,9 @@ export class PlayCards implements OnInit {
     return isPicture(item) ? TileShapes.of(item.summary.width, item.summary.height) : TileShapes.PLAIN;
   }
   private readonly language = inject(LanguageService).lang;
+  private readonly words = inject(FeedWords);
   /** the names of the packages the home page has, in the language that is chosen */
-  private readonly packageNames = computed(() => new Map(this.feed.others().flatMap((tile) => (tile instanceof PackageItem ? [[tile.id, tile.titleFor(this.language())] as const] : []))));
+  private readonly packageNames = computed(() => new Map(this.feed.others().flatMap((tile) => (tile instanceof PackageItem ? [[tile.id, this.words.of(tile).titleFor(this.language())] as const] : []))));
 
   /** what the mark of a package on a picture is called: nothing for a picture that is of no package, else the name of the package ('' when the home page has it no more) */
   protected packageName(picture: JigsawSummary): string | null {

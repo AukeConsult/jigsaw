@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { FeedItem, FeedItemData, FeedItems, PictureItem } from '../models/shared/feed-item';
+import { FeedItem, FeedItemData, FeedItems, FeedText, PictureItem } from '../models/shared/feed-item';
 import { JigsawSummary } from '../models/shared/jigsaw-search';
 import { JigsawSearchRequest } from './jigsaw.service';
 
@@ -52,6 +52,11 @@ export class FeedService {
     } catch {
       return null;
     }
+  }
+
+  /** The words of a tile in every language, the missing ones made by the service now (asked when a reader's language is lacking; fails when it cannot be done). */
+  async translate(id: string): Promise<FeedText[]> {
+    return (await firstValueFrom(this.http.post<{ texts: FeedText[] }>(`${environment.jigsawApi}/jigsaw-feed/${encodeURIComponent(id)}/translate`, {}))).texts;
   }
 
   /**

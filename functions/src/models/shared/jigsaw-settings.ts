@@ -77,7 +77,7 @@ export interface JigsawSpec {
   packageId?: string;
   /** a jigsaw: a few words about the picture, shown on its page (a place, a day, a memory; optional) */
   description?: string;
-  /** a jigsaw: **its base language**, what its name and description are written in (a code of `JIGSAW_LANGUAGES`; English when it says nothing): set when it is made (the language of the user who made it) and the same ever after (see `JigsawTexts`) */
+  /** a jigsaw: **its base language**, what its name and description are written in (a code of `JIGSAW_LANGUAGES`; **always stored**, English when none is said, and read as English for a picture saved before it was kept): set when it is made (the language of the user who made it) and the same ever after (see `JigsawTexts`) */
   language?: string;
   /** a jigsaw: its name and description in the other languages, made by the service from the words as written (see `JigsawTexts`); what a page sends of it is not used */
   translations?: Translations;

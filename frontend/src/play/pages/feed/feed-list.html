@@ -48,9 +48,9 @@
         <li class="list-group-item d-flex flex-wrap align-items-center gap-2">
           <div class="me-auto feed-row-main">
             <div class="d-flex flex-wrap align-items-center gap-2">
-              <span class="fw-semibold text-break">{{ row.item.titleFor(language()) }}</span>
-              @if (kind === 'offer' && row.item.labelFor(language())) {
-                <span class="badge text-bg-warning"><i class="bi bi-tag-fill" aria-hidden="true"></i> {{ row.item.labelFor(language()) }}</span>
+              <span class="fw-semibold text-break">{{ words.of(row.item).titleFor(language()) }}</span>
+              @if (kind === 'offer' && words.of(row.item).labelFor(language())) {
+                <span class="badge text-bg-warning"><i class="bi bi-tag-fill" aria-hidden="true"></i> {{ words.of(row.item).labelFor(language()) }}</span>
               }
               @if (row.data.visibility === 'owner') {
                 <span class="badge text-bg-warning"><i class="bi bi-lock" aria-hidden="true"></i> {{ t('jigsawNew.visibilityOwner') || 'View private' }}</span>
