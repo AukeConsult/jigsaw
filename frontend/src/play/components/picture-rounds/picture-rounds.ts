@@ -6,6 +6,8 @@ import { PlaysService, UserGame } from '../../../app/jigsaw/plays.service';
 import { RoundList } from '../../../app/jigsaw/round-list/round-list';
 import { viewShapePreference } from '../../../app/jigsaw/view-switch/view-switch';
 import { PlaySpec, Plays } from '../../../app/models/shared/play';
+import { LoadMore } from '../../../app/load-more/load-more';
+import { Revealed } from '../../../app/load-more/revealed';
 
 /**
  * **The rounds that have been played of one picture**, framed into the page before the puzzle (`/play/round/:id`, everybody's picture) and into the page of a picture (`/play/mine/picture/:id`): the user's own first, as rows or cards (`app-round-list`,
@@ -15,7 +17,7 @@ import { PlaySpec, Plays } from '../../../app/models/shared/play';
  */
 @Component({
   selector: 'play-picture-rounds',
-  imports: [TranslocoDirective, RoundList],
+  imports: [TranslocoDirective, RoundList, LoadMore],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './picture-rounds.html',
@@ -59,6 +61,7 @@ export class PictureRounds implements OnInit {
       const of = jigsaw ? { ...jigsaw, ...(Plays.onlyPrivate(jigsaw) ? { onlyPrivate: true as const } : {}) } : { id, name: '' };
       const all = listed.map((play) => ({ play, jigsaw: of }));
       this.games.set([...all.filter((g) => g.play.userId === me), ...all.filter((g) => g.play.userId !== me)]);
+      this.revealed.reset();
       this.failed.set(false);
     } catch {
       this.failed.set(true);
@@ -66,10 +69,15 @@ export class PictureRounds implements OnInit {
     }
   }
 
-  /** A round of the user's own was changed or deleted in the list. */
-  protected updated(games: UserGame[]): void {
-    const fewer = games.length < (this.games()?.length ?? 0);
-    this.games.set(games);
-    if (fewer) this.removed.emit();
+  /** the rounds are drawn a part at a time, the next part as the end of the list comes near */
+  protected readonly revealed = new Revealed(() => this.games() ?? []);
+
+  /** A round of the user's own was changed or deleted in the list (which holds only the part that is drawn: the rest stays as it is). */
+  protected updated(drawn: UserGame[]): void {
+    const was = this.revealed.shown();
+    const now = new Map(drawn.map((g) => [g.play.id, g]));
+    const gone = new Set(was.filter((g) => !now.has(g.play.id)).map((g) => g.play.id));
+    this.games.update((all) => (all ?? []).filter((g) => !gone.has(g.play.id)).map((g) => now.get(g.play.id) ?? g));
+    if (gone.size) this.removed.emit();
   }
 }

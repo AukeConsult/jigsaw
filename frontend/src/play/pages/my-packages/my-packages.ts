@@ -7,6 +7,8 @@ import { FeedService } from '../../../app/jigsaw/feed.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { FeedItem, FeedItemData, FeedItems } from '../../../app/models/shared/feed-item';
 import { BackLink } from '../../../app/back-link/back-link';
+import { LoadMore } from '../../../app/load-more/load-more';
+import { Revealed } from '../../../app/load-more/revealed';
 
 /**
  * The page of the route `/play/mine/my-packages`, **My packages** of the user menu: the packages as tiles (the same tile as on the home page), which open them. **The ones the user has added or bought**, and for a
@@ -14,7 +16,7 @@ import { BackLink } from '../../../app/back-link/back-link';
  */
 @Component({
   selector: 'play-my-packages',
-  imports: [TranslocoDirective, RouterLink, FeedTile, BackLink],
+  imports: [TranslocoDirective, RouterLink, FeedTile, BackLink, LoadMore],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `<main class="container-fluid page-margin" *transloco="let t">
@@ -23,7 +25,7 @@ import { BackLink } from '../../../app/back-link/back-link';
     @if (got() === null) {
       <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
     } @else {
-      @for (part of parts(); track part.key) {
+      @for (part of shownParts(); track part.key) {
         <section class="mb-4">
           <h2 class="subsection-title">{{ t(part.key) || part.english }}</h2>
           <div class="row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3">
@@ -34,6 +36,9 @@ import { BackLink } from '../../../app/back-link/back-link';
         </section>
       } @empty {
         <p class="text-body-secondary text-center py-4 mb-0">{{ t('play.feed.noneMine') || 'You have no packages yet.' }}</p>
+      }
+      @if (revealed.hasMore()) {
+        <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
       }
       <div class="text-center"><a class="btn btn-outline-primary" routerLink="/play/packages"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ t('play.allPackages') || 'Packages' }}</a></div>
     }
@@ -56,6 +61,17 @@ export class PlayMyPackages {
       { key: 'play.feed.iMade', english: 'Packages I made', packages: this.made() },
     ].filter((part) => part.packages.length),
   );
+
+  /** the packages of both parts are drawn a part at a time, the next part as the end of the page comes near */
+  protected readonly revealed = new Revealed(() => this.parts().flatMap((part) => part.packages));
+  protected readonly shownParts = computed(() => {
+    let room = this.revealed.shown().length;
+    return this.parts().flatMap((part) => {
+      const packages = part.packages.slice(0, room);
+      room -= packages.length;
+      return packages.length ? [{ ...part, packages }] : [];
+    });
+  });
 
   constructor() {
     // read when the page is opened, and again when another account plays

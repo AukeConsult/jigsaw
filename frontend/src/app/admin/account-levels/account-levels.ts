@@ -8,6 +8,8 @@ import { USER_LEVELS, UserLevel, UserLevels } from '../../models/shared/user-lev
 import { AccountAvatar } from '../../jigsaw/account-avatar/account-avatar';
 import { DeleteAccount } from '../../jigsaw/delete-account/delete-account';
 import { JigsawUserService } from '../../jigsaw/jigsaw-user.service';
+import { LoadMore } from '../../load-more/load-more';
+import { Revealed } from '../../load-more/revealed';
 
 /**
  * **The levels of the accounts** (`/jigsaw`), for an admin (or for every account that plays while there is no admin, so the first one can be made). Each
@@ -15,7 +17,7 @@ import { JigsawUserService } from '../../jigsaw/jigsaw-user.service';
  */
 @Component({
   selector: 'app-account-levels',
-  imports: [FormsModule, TranslocoDirective, AccountAvatar, DeleteAccount],
+  imports: [FormsModule, TranslocoDirective, AccountAvatar, DeleteAccount, LoadMore],
   providers: [provideTranslocoScope('userLevels')],
   templateUrl: './account-levels.html',
 })
@@ -24,6 +26,8 @@ export class AccountLevels implements OnInit {
   private readonly router = inject(Router);
   protected readonly levels = USER_LEVELS;
   protected readonly accounts = signal<JigsawUserSpec[] | null>(null);
+  /** the accounts are drawn a part at a time, the next part as the end of the list comes near */
+  protected readonly revealed = new Revealed(() => this.accounts() ?? []);
   protected readonly error = signal('');
   /** the account whose level is being saved */
   protected readonly saving = signal<string | null>(null);

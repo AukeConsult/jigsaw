@@ -24,6 +24,7 @@ import { snapLevelOfJigsaw } from '../snap-level';
 import { PackageMark } from '../package-mark/package-mark';
 import { ViewSwitch, cardInfoPreference, viewShapePreference } from '../view-switch/view-switch';
 import { ArrivingPicture } from '../../core/arriving-picture';
+import { LoadMore } from '../../load-more/load-more';
 
 /** how the list of the user's jigsaws is put in order */
 export const JIGSAW_SORTS = ['new', 'old', 'name'] as const;
@@ -39,7 +40,7 @@ export type VisibilityFilter = (typeof VISIBILITY_FILTERS)[number];
  */
 @Component({
   selector: 'app-my-jigsaws',
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore],
   providers: [provideTranslocoScope('jigsawUser'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   templateUrl: './my-jigsaws.html',
 })
@@ -121,7 +122,7 @@ export class MyJigsaws {
   readonly jigsawText = preferenceSignal('jigsaw.userJigsawText', '', (v): v is string => typeof v === 'string');
   /**
    * The user can have hundreds of jigsaws, so they are read a page at a time from the server, which also finds the words, puts them in order and chooses who sees them (see
-   * `JigsawSearch.mine`): this is the pages that have been read, the first when something above changes, the next when "Show more" is pressed.
+   * `JigsawSearch.mine`): this is the pages that have been read, the first when something above changes, the next as the end of the list comes near (`app-load-more`).
    */
   static readonly PAGE = 25;
   private minePage = 1;

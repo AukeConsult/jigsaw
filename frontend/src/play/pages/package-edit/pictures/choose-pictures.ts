@@ -5,6 +5,7 @@ import { JigsawImageService } from '../../../../app/jigsaw/jigsaw-image.service'
 import { JigsawUserService } from '../../../../app/jigsaw/jigsaw-user.service';
 import { JigsawWords } from '../../../../app/jigsaw/jigsaw-words.service';
 import { JigsawService } from '../../../../app/jigsaw/jigsaw.service';
+import { LoadMore } from '../../../../app/load-more/load-more';
 import { JigsawSummary } from '../../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../../app/models/shared/tile-shape';
 
@@ -17,7 +18,7 @@ const PAGE = 24;
  */
 @Component({
   selector: 'play-choose-pictures',
-  imports: [TranslocoDirective, ArrivingPicture],
+  imports: [TranslocoDirective, ArrivingPicture, LoadMore],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './choose-pictures.html',

@@ -10,6 +10,8 @@ import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { FeedItemData, FeedItems, FeedStatus, PackageItem } from '../../../app/models/shared/feed-item';
 import { FEED_ICONS, FEED_PATHS, priceText } from './feed-kind';
 import { BackLink } from '../../../app/back-link/back-link';
+import { LoadMore } from '../../../app/load-more/load-more';
+import { Revealed } from '../../../app/load-more/revealed';
 
 /** The status filter: all, or one of the three. */
 const STATUSES = ['', 'upcoming', 'active', 'expired'] as const;
@@ -21,7 +23,7 @@ const STATUSES = ['', 'upcoming', 'active', 'expired'] as const;
  */
 @Component({
   selector: 'play-feed-list',
-  imports: [TranslocoDirective, RouterLink, BackLink],
+  imports: [TranslocoDirective, RouterLink, BackLink, LoadMore],
   providers: [provideTranslocoScope('play', 'jigsawUser', 'jigsawNew')],
   host: { class: 'd-block' },
   templateUrl: './feed-list.html',
@@ -54,6 +56,9 @@ export class PlayFeedList {
   /** the rows: each tile as its object, so it says its title in the language, and its status */
   protected readonly rows = computed(() => (this.items() ?? []).map((data) => ({ data, item: FeedItems.of(data), status: FeedItems.of(data).status(this.now()) as FeedStatus })));
 
+  /** the rows are drawn a part at a time, the next part as the end of the list comes near */
+  protected readonly revealed = new Revealed(() => this.rows());
+
   /** what a package costs, written (nothing for a free one, and for the others) */
   protected price(item: unknown): string {
     return item instanceof PackageItem && !item.isFree ? priceText(item.price, item.currency, this.language()) : '';
@@ -76,6 +81,7 @@ export class PlayFeedList {
     try {
       const found = await this.service.list(this.kind, search, status);
       this.items.set(found.items);
+      this.revealed.reset();
       this.now.set(found.now);
       this.failed.set(false);
     } catch {

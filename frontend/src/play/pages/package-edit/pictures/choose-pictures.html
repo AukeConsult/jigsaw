@@ -27,10 +27,11 @@
         <p class="text-body-secondary">{{ t('play.feed.chooseNone') || 'You have no pictures to choose: only pictures that are in no package can be chosen.' }}</p>
       }
     }
-    @if (loading()) {
+    @if (hasMore()) {
+      <!-- endless scroll: the next pictures are added when the end comes near -->
+      <app-load-more [loading]="loading()" [read]="tiles()" (more)="more()" />
+    } @else if (loading()) {
       <div class="text-center py-3"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
-    } @else if (hasMore()) {
-      <div class="text-center mb-3"><button type="button" class="link-action" (click)="more()">{{ t('play.feed.chooseMore') || 'Show more' }}</button></div>
     }
     @if (notMoved()) {
       <div class="alert alert-warning py-2 small" role="alert">{{ t('play.feed.chooseFailed', { count: notMoved() }) || notMoved() + ' pictures could not be added: try again.' }}</div>

@@ -20,7 +20,7 @@
     <p class="text-body-secondary small">{{ t('play.feed.takeOutHint') || 'Take out: the picture leaves the package and is yours alone again (private), and those who have the package no longer get it. Delete erases it for good.' }}</p>
     <!-- the pictures in their own shapes, in lines, each with Take out and Delete under it (the card takes what is left of the height, so they are never pushed under the next line) -->
     <div class="tile-grid tile-rows mb-3">
-      @for (picture of pictures(); track picture.id) {
+      @for (picture of revealed.shown(); track picture.id) {
         <div class="d-flex flex-column" [style.--app-tile-shape]="shapeOf(picture)">
           <div class="flex-grow-1"><play-card [jigsaw]="picture" [editIn]="id" /></div>
           <div class="toolbar justify-content-center mt-1">
@@ -39,6 +39,9 @@
         </div>
       }
     </div>
+    @if (revealed.hasMore()) {
+      <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
+    }
   }
 
   <!-- many files at once: each is made into a picture of the package -->

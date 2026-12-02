@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 
 /**
- * **A list read a batch at a time** (everybody's rounds, everybody's challenges): what is read so far, what to ask for the batch after it (`next`: nothing, there is no more), and whether a batch is being read or failed.
+ * **A list read a batch at a time** (My rounds, everybody's rounds, everybody's challenges): what is read so far, what to ask for the batch after it (`next`: nothing, there is no more), and whether a batch is being read or failed.
  * `app-load-more` under the list asks for the next batch (`read`) as its end comes near. `fetch` gets the `before` to ask with (nothing for the first batch).
  */
 export class Batches<T> {

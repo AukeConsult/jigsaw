@@ -189,15 +189,11 @@
             }
           </div>
         }
-        <!-- a page at a time: how many are shown of how many, and the next page -->
-        <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
-          <span class="text-body-secondary small" role="status">{{ t('jigsawUser.showingJigsaws', { shown: shownJigsaws().length, total: mineTotal() }) || 'Showing ' + shownJigsaws().length + ' of ' + mineTotal() }}</span>
-          @if (mineLoading()) {
-            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
-          } @else if (mineHasMore()) {
-            <button type="button" class="btn btn-outline-secondary" (click)="moreMine()">{{ t('jigsawList.more') || 'Show more' }}</button>
-          }
-        </div>
+        <!-- a page at a time: how many are shown of how many, and the next page is added when the end comes near (endless scroll, as the home page) -->
+        <div class="text-center text-body-secondary small mt-3" role="status">{{ t('jigsawUser.showingJigsaws', { shown: shownJigsaws().length, total: mineTotal() }) || 'Showing ' + shownJigsaws().length + ' of ' + mineTotal() }}</div>
+        @if (mineHasMore()) {
+          <app-load-more [loading]="mineLoading()" [read]="mine()" (more)="moreMine()" />
+        }
       }
   <!-- what a row and a card have in common -->
   <ng-template #tick let-item>

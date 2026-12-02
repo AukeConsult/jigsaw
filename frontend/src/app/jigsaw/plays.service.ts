@@ -76,6 +76,11 @@ export class PlaysService {
     return asked;
   }
 
+  /** the games of a user, the last worked on first, a part at a time (My rounds): `next` of one answer is the `before` of the next (none: no more) */
+  ofUserBatch(userId: string, before?: number): Promise<{ games: UserGame[]; next?: number }> {
+    return firstValueFrom(this.http.get<{ games: UserGame[]; next?: number }>(`${environment.jigsawApi}/jigsaw-users/${encodeURIComponent(userId)}/plays/batch${before === undefined ? '' : `?before=${before}`}`));
+  }
+
   /** everybody's public rounds, the last worked on first, a part at a time: `next` of one answer is the `before` of the next (none: no more) */
   ofAll(before?: number): Promise<{ games: UserGame[]; next?: number }> {
     return firstValueFrom(this.http.get<{ games: UserGame[]; next?: number }>(`${environment.jigsawApi}/jigsaw-rounds${before === undefined ? '' : `?before=${before}`}`));

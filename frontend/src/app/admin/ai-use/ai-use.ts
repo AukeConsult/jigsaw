@@ -5,11 +5,13 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { AiUsageList, AiUsageService } from '../ai-usage.service';
 import { JigsawService } from '../../jigsaw/jigsaw.service';
 import { JigsawUserService } from '../../jigsaw/jigsaw-user.service';
+import { LoadMore } from '../../load-more/load-more';
+import { Revealed } from '../../load-more/revealed';
 
 /** What the AI has used for the account (`/jigsaw/ai-use`, for an admin): every call and the sum. For internal use: nothing is billed. */
 @Component({
   selector: 'app-ai-use',
-  imports: [DatePipe, RouterLink, TranslocoDirective],
+  imports: [DatePipe, RouterLink, TranslocoDirective, LoadMore],
   providers: [provideTranslocoScope('jigsawUser')],
   templateUrl: './ai-use.html',
 })
@@ -21,6 +23,8 @@ export class AiUse {
   /** the calls and what they add up to (null: not read yet) */
   readonly aiUsage = signal<AiUsageList | null>(null);
   readonly aiFailed = signal(false);
+  /** the calls are drawn a part at a time, the next part as the end of the table comes near */
+  protected readonly revealed = new Revealed(() => this.aiUsage()?.items ?? []);
   /** the names of the jigsaws the calls were about */
   private readonly aiNames = signal<Readonly<Record<string, string>>>({});
 

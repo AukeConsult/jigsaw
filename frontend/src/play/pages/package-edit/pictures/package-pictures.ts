@@ -7,6 +7,8 @@ import { JigsawUserService } from '../../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../../app/jigsaw/jigsaw.service';
 import { JigsawSummary } from '../../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../../app/models/shared/tile-shape';
+import { LoadMore } from '../../../../app/load-more/load-more';
+import { Revealed } from '../../../../app/load-more/revealed';
 import { PlayCard } from '../../../components/play-card/play-card';
 import { PlayChoosePictures } from './choose-pictures';
 import { PackageInEdit } from '../package-in-edit';
@@ -19,7 +21,7 @@ import { PackageInEdit } from '../package-in-edit';
  */
 @Component({
   selector: 'play-package-pictures',
-  imports: [TranslocoDirective, PlayCard, JigsawBatch, PlayChoosePictures],
+  imports: [TranslocoDirective, PlayCard, JigsawBatch, PlayChoosePictures, LoadMore],
   providers: [provideTranslocoScope('play', 'jigsawUser')],
   host: { class: 'd-block' },
   templateUrl: './package-pictures.html',
@@ -34,6 +36,8 @@ export class PlayPackagePictures {
   protected readonly arrived: boolean;
 
   protected readonly pictures = signal<JigsawSummary[] | null>(null);
+  /** the pictures are drawn a part at a time, the next part as the end of the list comes near */
+  protected readonly revealed = new Revealed(() => this.pictures() ?? []);
   /** the width of a picture's tile for each unit of its height */
   protected shapeOf(picture: JigsawSummary): number {
     return TileShapes.of(picture.width, picture.height);

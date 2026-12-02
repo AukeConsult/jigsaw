@@ -10,6 +10,8 @@ import { TtlCache } from "../common/ttl-cache";
 
 /** The most plays of one jigsaw that are listed for a user. */
 const LIST_LIMIT = 100;
+/** How many rounds of a user are answered at a time in My rounds (`/jigsaw-users/:id/plays/batch`). */
+const USER_PAGE = 20;
 /** How many pieces are written in one Firestore batch. */
 const PIECES_BATCH = 400;
 
@@ -185,7 +187,8 @@ export function gameOf(play: PlaySpec, jigsaw: JigsawSpec, noShare: boolean): Us
 
 /**
  * The games of one user over all the jigsaws, `/jigsaw-users/:id/plays`: GET: the rounds worked on last first, from one question over the plays of every jigsaw (`PlayStore.listOfUser`).
- * Only the jigsaws of the games listed are read. At most `LIST_LIMIT` games.
+ * Only the jigsaws of the games listed are read. At most `LIST_LIMIT` games (what the band of the rounds going and the solved marks read). **`/batch?before=`** gives the same games `USER_PAGE` at a time, as
+ * `{games, next?}` (`next` is the `before` of the part after; none: no more), with no limit: My rounds reads them as one scrolls, as everybody's rounds.
  */
 /** Moves that would pull apart pieces that stick together (see `Plays.bondsError`): they are refused, 409. */
 class BondBroken extends Error {}
@@ -201,23 +204,45 @@ export function userPlaysRouter(
   },
 ): express.Router {
   const router = apiRouter({ mergeParams: true });
-  router.get("/", async (req, res) => {
+
+  /** The rounds of the user the asker may list, the last worked on first (not yet cut to a part); nothing is sent when the answer was a refusal. */
+  const listable = async (req: express.Request, res: express.Response) => {
     const userId = String((req.params as { id?: string }).id);
     const error = Plays.userIdError(userId);
-    if (error) return bad(res, error);
+    if (error) return void bad(res, error);
     const [user, rounds] = await Promise.all([deps.userOf(userId), plays.listOfUser(userId)]); // asked at the same time
-    if (!user) return bad(res, "No such account.", 404);
+    if (!user) return void bad(res, "No such account.", 404);
     const me = askerOf(req);
-    const latest = rounds
+    const sorted = rounds
       .filter((r) => !r.play.fresh && Plays.mayList(r.play, me)) // a round nobody has moved a piece in is not listed; a private round is its player's
-      .sort((a, b) => Plays.lastActive(b.play) - Plays.lastActive(a.play))
-      .slice(0, LIST_LIMIT);
-    // only the jigsaws of these rounds are read (however old), to name them; a round whose jigsaw is gone is left out
+      .sort((a, b) => Plays.lastActive(b.play) - Plays.lastActive(a.play));
+    return { sorted, me };
+  };
+
+  /** Tells these rounds as a list does: only the jigsaws of these rounds are read (however old), to name them; a round whose jigsaw is gone is left out. */
+  const told = async (latest: { jigsawId: string; play: PlaySpec }[], me: string | undefined): Promise<UserGame[]> => {
     const named = new Map((await deps.jigsaws([...new Set(latest.map((r) => r.jigsawId))])).map((j) => [j.id, j]));
     // every round of a private or hidden jigsaw is private, which only the jigsaw says: another's is left out here, as a private round is in every list
     const shown = latest.filter((r) => named.has(r.jigsawId) && Plays.mayList(r.play, me, false, named.get(r.jigsawId)));
     const unshared = new Map(await Promise.all([...named].map(async ([id, jigsaw]) => [id, await deps.noShare(jigsaw)] as const)));
-    res.json(shown.map((r) => gameOf(r.play, named.get(r.jigsawId)!, unshared.get(r.jigsawId)!)));
+    return shown.map((r) => gameOf(r.play, named.get(r.jigsawId)!, unshared.get(r.jigsawId)!));
+  };
+
+  router.get("/", async (req, res) => {
+    const found = await listable(req, res);
+    if (found) res.json(await told(found.sorted.slice(0, LIST_LIMIT), found.me));
+  });
+
+  // a part at a time, as everybody's rounds: `before` is the `next` of the part before (a time), none for the first
+  router.get("/batch", async (req, res) => {
+    const before = req.query.before === undefined ? undefined : Number(req.query.before);
+    if (before !== undefined && !(Number.isSafeInteger(before) && before > 0)) return bad(res, "`before` is a time in milliseconds.");
+    const found = await listable(req, res);
+    if (!found) return;
+    const rest = before === undefined ? found.sorted : found.sorted.filter((r) => Plays.lastActive(r.play) < before);
+    const part = rest.slice(0, USER_PAGE);
+    const next = rest.length > USER_PAGE ? Plays.lastActive(part[part.length - 1].play) : undefined;
+    res.json({ games: await told(part, found.me), ...(next !== undefined ? { next } : {}) });
   });
   return router;
 }

@@ -14,6 +14,8 @@ import { BoughtPackages } from '../../../app/models/shared/bought-package';
 import { FeedItemData, FeedItems, PackageItem } from '../../../app/models/shared/feed-item';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../app/models/shared/tile-shape';
+import { LoadMore } from '../../../app/load-more/load-more';
+import { Revealed } from '../../../app/load-more/revealed';
 import { PlayCard } from '../../components/play-card/play-card';
 import { FEED_PATHS, priceText } from '../feed/feed-kind';
 import { BackLink } from '../../../app/back-link/back-link';
@@ -25,7 +27,7 @@ import { BackLink } from '../../../app/back-link/back-link';
  */
 @Component({
   selector: 'play-package',
-  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, BackLink],
+  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, BackLink, LoadMore],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './package.html',
@@ -52,6 +54,8 @@ export class PlayPackage {
   /** who has published it: the name of its owner's account, or '' */
   protected readonly publisher = computed(() => this.accounts.nameOf(this.item()?.data.ownerUid));
   protected readonly pictures = signal<JigsawSummary[]>([]);
+  /** the pictures are drawn a part at a time, the next part as the end of the list comes near */
+  protected readonly revealed = new Revealed(() => this.pictures());
   /** the width of a picture's tile for each unit of its height */
   protected shapeOf(picture: JigsawSummary): number {
     return TileShapes.of(picture.width, picture.height);

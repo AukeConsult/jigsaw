@@ -5,6 +5,8 @@ import { FeedService } from '../../../app/jigsaw/feed.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { FeedItem, PackageItem } from '../../../app/models/shared/feed-item';
 import { BackLink } from '../../../app/back-link/back-link';
+import { LoadMore } from '../../../app/load-more/load-more';
+import { Revealed } from '../../../app/load-more/revealed';
 
 /**
  * The page of the route `/play/packages`: **every package there is to get, as tiles** (the same tile as on the home page: a picture of it, its title and words, free or its price), so a person can find one. The ones the
@@ -12,7 +14,7 @@ import { BackLink } from '../../../app/back-link/back-link';
  */
 @Component({
   selector: 'play-packages',
-  imports: [TranslocoDirective, FeedTile, BackLink],
+  imports: [TranslocoDirective, FeedTile, BackLink, LoadMore],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -25,10 +27,13 @@ import { BackLink } from '../../../app/back-link/back-link';
         <p class="text-body-secondary text-center py-4">{{ t('play.feed.noPackages') || 'There are no packages yet.' }}</p>
       } @else {
         <div class="row tile-grid row-cols-3 row-cols-sm-4 row-cols-lg-5 row-cols-xxl-6 g-2 g-sm-3">
-          @for (pack of packages(); track pack.id) {
+          @for (pack of revealed.shown(); track pack.id) {
             <div class="col"><app-feed-tile [item]="pack" [had]="pack.had" /></div>
           }
         </div>
+        @if (revealed.hasMore()) {
+          <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
+        }
       }
     </main>
   `,
@@ -38,6 +43,9 @@ export class PlayPackages {
   private readonly users = inject(JigsawUserService);
   protected readonly loading = signal(true);
   protected readonly packages = computed(() => this.feed.others().filter((tile: FeedItem): tile is PackageItem => tile.kind === 'package'));
+
+  /** the packages are drawn a part at a time, the next part as the end of the list comes near */
+  protected readonly revealed = new Revealed(() => this.packages());
 
   constructor() {
     void this.read();

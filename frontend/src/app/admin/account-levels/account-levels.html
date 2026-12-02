@@ -10,9 +10,9 @@
     <div class="alert alert-info py-2 small" role="status"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ t('userLevels.noAdminYet') || 'There is no admin yet. Make your own account an admin below: only an admin can change, open or delete the accounts of others.' }}</div>
   }
   @if (error()) { <div class="alert alert-danger" role="alert">{{ error() }}</div> }
-  @if (accounts(); as list) {
+  @if (accounts()) {
     <ul class="list-group">
-      @for (a of list; track a.id + '-' + rev()) {
+      @for (a of revealed.shown(); track a.id + '-' + rev()) {
         <li class="list-group-item d-flex flex-wrap align-items-center gap-2">
           <app-account-avatar [id]="a.id" [at]="a.pictureAt" />
           @if (editing() === a.id) {
@@ -44,6 +44,9 @@
         </li>
       }
     </ul>
+    @if (revealed.hasMore()) {
+      <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
+    }
   } @else if (!error()) {
     <div class="text-body-secondary" role="status">{{ t('userLevels.loading') || 'Reading the accounts…' }}</div>
   }

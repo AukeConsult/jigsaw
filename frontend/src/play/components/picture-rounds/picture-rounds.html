@@ -12,7 +12,10 @@
         <div class="fw-semibold">{{ t('play.noPictureRounds') || 'No rounds have been played of this picture yet.' }}</div>
       </div>
     } @else if (games()) {
-      <app-round-list [games]="games()!" (gamesChange)="updated($event)" [me]="users.player()" [players]="true" [onePicture]="true" [timed]="timed()" [(view)]="view" />
+      <app-round-list [games]="revealed.shown()" (gamesChange)="updated($event)" [me]="users.player()" [players]="true" [onePicture]="true" [timed]="timed()" [(view)]="view" />
+      @if (revealed.hasMore()) {
+        <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
+      }
     }
   }
 </ng-container>

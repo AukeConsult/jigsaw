@@ -3,7 +3,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { scrollParent } from '../core/theme';
 
 /**
- * **Endless scroll: the mark under a list that is read a batch at a time** (the home page, everybody's rounds). The list shows it while there is more. It is watched, and the next batch is asked for (`more`) when it is near
+ * **Endless scroll: the mark under every list** (the home page, My pictures, My rounds, everybody's rounds, and the lists that are shown a part at a time, `Revealed`). The list shows it while there is more. It is watched, and the next batch is asked for (`more`) when it is near
  * (400 px before it is in view), one at a time. **The batches are asked for until the screen is full**: a watcher speaks only when the mark comes near or goes away, so it is made anew for each batch that has come
  * (`read` changes), and says at once if the mark is still near (not after a batch that failed: it would be asked for again and again). A browser that cannot watch gets a button.
  */
@@ -37,6 +37,7 @@ export class LoadMore {
   constructor() {
     afterRenderEffect((onCleanup) => {
       this.read();
+      this.loading(); // also when a batch has just been read: the mark is looked at anew, so a list whose end is still in view goes on at once
       if (this.needsButton) return;
       const watcher = new IntersectionObserver(
         (seen) => {

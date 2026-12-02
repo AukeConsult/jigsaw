@@ -56,10 +56,13 @@
       }
       <!-- the pictures in their own shapes, in lines, as on the home page -->
       <div class="tile-grid tile-rows">
-        @for (picture of pictures(); track picture.id) {
+        @for (picture of revealed.shown(); track picture.id) {
           <div [style.--app-tile-shape]="shapeOf(picture)"><play-card [jigsaw]="picture" [locked]="locked(picture)" [ownedIn]="owns() ? pack.id : null" [stamp]="false" /></div>
         }
       </div>
+      @if (revealed.hasMore()) {
+        <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
+      }
     }
   } @else {
     <div class="alert alert-warning" role="alert">{{ t('play.feed.packageNotFound') || 'There is no such package.' }}</div>
