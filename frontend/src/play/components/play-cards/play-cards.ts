@@ -30,7 +30,7 @@ export class PlayCards implements OnInit {
   protected readonly users = inject(JigsawUserService);
   private readonly list = inject(PlayListFilter);
   private readonly feed = inject(FeedService);
-  /** what the home page shows: here, whether only the favorites are listed (the heart on the top of the page) */
+  /** what the home page shows: here, whether only the favorites or only the solved are listed (the heart and the check on the top of the page) */
   protected readonly view = inject(ListView);
 
   /** how many jigsaws a page of the answer has */
@@ -70,6 +70,7 @@ export class PlayCards implements OnInit {
     // the heart Favorites on the top of the page: the list is asked for again, from the first page
     effect(() => {
       this.view.favorites();
+      this.view.solved();
       untracked(() => {
         if (this.started) void this.load(1);
       });
@@ -89,7 +90,7 @@ export class PlayCards implements OnInit {
     const ticket = ++this.ticket;
     this.loading.set(true);
     try {
-      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}) }; // only the favorites of the user, when the heart says so (nobody plays: no favorites, so everything)
+      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}) }; // only the favorites or the solved ones of the user, when the heart or the check says so (nobody plays: none, so everything)
       const found = await this.feed.home(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest);
       if (ticket !== this.ticket) return;
       this.page = page;

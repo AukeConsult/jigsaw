@@ -55,6 +55,7 @@
           <!-- quick choices, only icons: only the favorites, what a card shows (cards only), the size of the tiles (a size means tiles, so there is no icon for cards), and the rows -->
           <div class="d-flex align-items-center gap-2 ms-auto">
             <app-favorites-switch [(only)]="onlyFavorites" />
+            <app-solved-switch [(only)]="onlySolved" />
             <app-view-switch show="cardInfo" [(view)]="view" [(cardInfo)]="cardInfo" />
             <app-tile-size-switch [active]="view() === 'cards'" (picked)="view.set('cards')" />
             <app-view-switch show="view" [(view)]="view" [(cardInfo)]="cardInfo" [cardsButton]="false" />

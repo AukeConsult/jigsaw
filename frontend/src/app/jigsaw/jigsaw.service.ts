@@ -41,7 +41,7 @@ export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
    * A page of the jigsaws of one user, also the private and the hidden ones, for the page where the user looks after them: with words, who sees them, an order and the page asked for;
    * with how many there are for each choice of who sees them. Only the user can ask for their own (the header says who asks).
    */
-  mineSearch(userId: string, query: { text?: string; sort: SearchSort; visibility?: MineShown; favorites?: true; limit: number; page: number; movable?: 1 }): Promise<MineAnswer> {
+  mineSearch(userId: string, query: { text?: string; sort: SearchSort; visibility?: MineShown; favorites?: true; solved?: true; limit: number; page: number; movable?: 1 }): Promise<MineAnswer> {
     return firstValueFrom(this.client.get<MineAnswer>(`${environment.jigsawApi}/jigsaw-search/mine`, { params: this.params(query as JigsawSearchRequest), headers: { 'X-Jigsaw-User': userId } }));
   }
 

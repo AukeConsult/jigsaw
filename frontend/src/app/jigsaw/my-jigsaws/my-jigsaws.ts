@@ -26,6 +26,8 @@ import { ViewSwitch, cardInfoPreference, viewShapePreference } from '../view-swi
 import { ArrivingPicture } from '../../core/arriving-picture';
 import { LoadMore } from '../../load-more/load-more';
 import { FavoritesSwitch } from '../favorites-switch/favorites-switch';
+import { SolvedSwitch } from '../solved-switch/solved-switch';
+import { SolvedService } from '../solved.service';
 import { TileSizeSwitch } from '../tile-size-switch/tile-size-switch';
 
 /** how the list of the user's jigsaws is put in order */
@@ -42,7 +44,7 @@ export type VisibilityFilter = (typeof VISIBILITY_FILTERS)[number];
  */
 @Component({
   selector: 'app-my-jigsaws',
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore, FavoritesSwitch, TileSizeSwitch],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore, FavoritesSwitch, SolvedSwitch, TileSizeSwitch],
   providers: [provideTranslocoScope('jigsawUser'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   templateUrl: './my-jigsaws.html',
 })
@@ -59,12 +61,14 @@ export class MyJigsaws {
   private readonly images = inject(JigsawImageService);
   protected readonly texts = inject(JigsawWords);
   private readonly jigsaws = inject(JigsawService);
+  private readonly solved = inject(SolvedService);
   /** something went wrong (said above the list) */
   protected readonly error = signal('');
   /** the jigsaws whose picture could not be read (an empty box is shown) */
   protected readonly noPicture = signal<ReadonlySet<string>>(new Set());
 
   constructor() {
+    this.solved.refresh(); // a round may have been solved since the list was last shown (the green check is there while there is one)
     // the words are used a moment after the last key, so the list is not asked for at every key
     effect((onCleanup) => {
       const text = this.jigsawText();
@@ -78,6 +82,7 @@ export class MyJigsaws {
       this.sort();
       this.shownFilter();
       this.onlyFavorites();
+      this.onlySolved();
       untracked(() => {
         if (me?.id !== this.mineFor) {
           this.mineFor = me?.id ?? '';
@@ -119,6 +124,8 @@ export class MyJigsaws {
   protected readonly sorts = JIGSAW_SORTS;
   /** only the pictures the user has ticked with a heart (kept on the device; the heart on the top of the list) */
   readonly onlyFavorites = preferenceSignal('jigsaw.userFavorites', false, isBoolean);
+  /** only the pictures the user has solved (kept on the device; the green check on the top of the list) */
+  readonly onlySolved = preferenceSignal('jigsaw.userSolved', false, isBoolean);
   /** rows or cards (kept on the device) */
   readonly view = viewShapePreference('jigsaw.userView');
   /** what a card shows (kept on the device) */
@@ -223,7 +230,7 @@ export class MyJigsaws {
         }
         return next;
       });
-      if (!this.appliedText().trim() && !this.onlyFavorites() && this.visibilityCounts().all <= 0) this.hasJigsaws.set(false);
+      if (!this.appliedText().trim() && !this.onlyFavorites() && !this.onlySolved() && this.visibilityCounts().all <= 0) this.hasJigsaws.set(false);
     }
   }
 
@@ -322,7 +329,7 @@ export class MyJigsaws {
     const visibility = this.shownFilter();
     const sort: SearchSort = this.sort(); // the order has the names the server knows
     try {
-      const answer = await this.jigsaws.mineSearch(userId, { ...(text ? { text } : {}), sort, ...(visibility !== 'all' ? { visibility } : {}), ...(this.onlyFavorites() ? { favorites: true as const } : {}), limit: MyJigsaws.PAGE, page });
+      const answer = await this.jigsaws.mineSearch(userId, { ...(text ? { text } : {}), sort, ...(visibility !== 'all' ? { visibility } : {}), ...(this.onlyFavorites() ? { favorites: true as const } : {}), ...(this.onlySolved() ? { solved: true as const } : {}), limit: MyJigsaws.PAGE, page });
       if (ticket !== this.mineTicket || this.users.user()?.id !== userId) return;
       this.minePage = page;
       this.mineFailed.set(false);
@@ -330,7 +337,7 @@ export class MyJigsaws {
       this.mineTotal.set(answer.total);
       this.mineHasMore.set(answer.hasMore);
       this.visibilityCounts.set(answer.counts);
-      if (!text && !this.onlyFavorites()) this.hasJigsaws.set(answer.counts.all > 0); // (with only the favorites, an empty list is not "no pictures at all")
+      if (!text && !this.onlyFavorites() && !this.onlySolved()) this.hasJigsaws.set(answer.counts.all > 0); // (with only the favorites or the solved, an empty list is not "no pictures at all")
     } catch {
       if (ticket !== this.mineTicket) return;
       if (page === 1) this.mine.set([]);

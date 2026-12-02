@@ -113,7 +113,9 @@ export function jigsawSearchRouter(
     const expired = read.some((j) => j.packageId) ? await expiredPackages() : new Set<string>();
     // (`favorites`: only the ones the user has ticked with a heart)
     const favored = parsed.query.favorites ? new Set(await favorites(me)) : undefined;
-    const own = read.filter((j) => !(j.packageId && expired.has(j.packageId)) && (!req.query.movable || PackageMoves.may(j, me)) && (!favored || favored.has(j.id)));
+    // (`solved`: only the ones the user has solved)
+    const solved = parsed.query.solved ? new Set((await roundsOf(me)).filter((r) => r.solved).map((r) => r.jigsawId)) : undefined;
+    const own = read.filter((j) => !(j.packageId && expired.has(j.packageId)) && (!req.query.movable || PackageMoves.may(j, me)) && (!favored || favored.has(j.id)) && (!solved || solved.has(j.id)));
     const answer = JigsawSearch.mine(own, parsed.query, shownOnly);
     // with the descriptions: this list shows them, and changes them where they are read (a list without them would offer to write one over the one there is)
     res.json({ ...answer, items: (await isAdmin(me)) ? answer.items : answer.items.map((summary) => Grades.without(summary)) });

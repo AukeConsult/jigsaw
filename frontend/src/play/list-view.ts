@@ -19,6 +19,8 @@ export class ListView {
   readonly ongoing = accountChoice<boolean>(this.users, { key: 'play.listOngoing', fallback: DEFAULT_PREFERENCES.showOngoing, valid: isBoolean, theirs: (account) => account.showOngoing, save: (showOngoing) => this.users.keep({ showOngoing }) });
   /** only the favorites of the user are listed (off to begin with) */
   readonly favorites = preferenceSignal('play.listFavorites', false, isBoolean);
+  /** only the pictures the user has solved are listed (off to begin with) */
+  readonly solved = preferenceSignal('play.listSolved', false, isBoolean);
   /** the panel with the preferences of the home page is open (it covers the page, so it is not kept) */
   readonly prefs = signal(false);
 }

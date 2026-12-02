@@ -557,6 +557,21 @@ describe("the route of one user's jigsaws", () => {
     expect(ids((await request(withHearts).get("/jigsaw/api/jigsaw-search/mine").set("X-Jigsaw-User", "u1")).body.items)).toEqual(["d", "b", "a"]); // not asked: all of them
   });
 
+  it("narrows to the pictures the user has solved (`solved=true`), also in the counts, and only among their own", async () => {
+    const plays = memoryPlays();
+    const round = (userId: string, status: "solved" | "active") => ({ jigsawId: "x", userId, userName: userId, status, startedAt: 1, matched: 0, total: 1, overrides: {} }) as never;
+    await plays.create("b", round("u1", "solved"), {});
+    await plays.create("a", round("u1", "active"), {}); // not solved yet
+    await plays.create("c", round("u1", "solved"), {}); // another user's picture: not in this list
+    const withRounds = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(owned), plays, users: memoryUsers("u1", "u2") });
+    const res = await request(withRounds).get("/jigsaw/api/jigsaw-search/mine?solved=true").set("X-Jigsaw-User", "u1");
+    expect(res.status).toBe(200);
+    expect(ids(res.body.items)).toEqual(["b"]);
+    expect(res.body.counts.all).toBe(1);
+    expect(ids((await request(withRounds).get("/jigsaw/api/jigsaw-search/mine?solved=true").set("X-Jigsaw-User", "u2")).body.items)).toEqual([]);
+    expect(ids((await request(withRounds).get("/jigsaw/api/jigsaw-search/mine").set("X-Jigsaw-User", "u1")).body.items)).toEqual(["d", "b", "a"]); // not asked: all of them
+  });
+
   it("gives the description, in every language it is kept in: the list shows it and changes it where it is read, so it must never seem to have none", async () => {
     const said = [jigsaw("a", { ownerUid: "u1", description: "A cold morning", translations: { nb: { name: "Brygge", description: "En kald morgen" } } })];
     const own = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(said), plays: memoryPlays(), users: memoryUsers("u1") });

@@ -36,7 +36,7 @@
       @if (view.favorites() && users.acting()) {
         <i class="bi bi-heart icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
         <div class="subsection-title">{{ t('play.noFavorites') || 'You have no favorites yet: press the heart on a picture.' }}</div>
-      } @else if (filtered()) {
+      } @else if (filtered() || view.solved()) {
         <i class="bi bi-search icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
         <div class="subsection-title">{{ t('jigsawList.noneMatchTitle') || 'No pictures match' }}</div>
         <div class="text-body-secondary">{{ t('jigsawList.noneMatchHelp') || 'Try other choices.' }}</div>

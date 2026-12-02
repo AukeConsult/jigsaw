@@ -8,6 +8,7 @@ import { JigsawService } from '../../../../app/jigsaw/jigsaw.service';
 import { JigsawSummary } from '../../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../../app/models/shared/tile-shape';
 import { TileSizeSwitch } from '../../../../app/jigsaw/tile-size-switch/tile-size-switch';
+import { TileDetailsSwitch } from '../../../../app/jigsaw/tile-details-switch/tile-details-switch';
 import { LoadMore } from '../../../../app/load-more/load-more';
 import { Revealed } from '../../../../app/load-more/revealed';
 import { PlayCard } from '../../../components/play-card/play-card';
@@ -22,7 +23,7 @@ import { PackageInEdit } from '../package-in-edit';
  */
 @Component({
   selector: 'play-package-pictures',
-  imports: [TranslocoDirective, PlayCard, JigsawBatch, PlayChoosePictures, LoadMore, TileSizeSwitch],
+  imports: [TranslocoDirective, PlayCard, JigsawBatch, PlayChoosePictures, LoadMore, TileSizeSwitch, TileDetailsSwitch],
   providers: [provideTranslocoScope('play', 'jigsawUser')],
   host: { class: 'd-block' },
   templateUrl: './package-pictures.html',
