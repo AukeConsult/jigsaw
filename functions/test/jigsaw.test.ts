@@ -382,12 +382,12 @@ describe("the categories of a jigsaw", () => {
 describe("the language of a jigsaw", () => {
   const input = { name: "x", width: 100, height: 100, gridSize: 50, gridVisible: true, placed: [] };
 
-  it("is optional, one of the languages of the app, and a jigsaw that says nothing is English", () => {
+  it("is one of the languages of the app, always kept, and a jigsaw that says nothing gets English", () => {
     expect(new JigsawSettings({ ...input, language: "nb" }).stored().language).toBe("nb");
-    expect("language" in new JigsawSettings(input).stored()).toBe(false);
-    expect("language" in new JigsawSettings({ ...input, language: "xx" }).stored()).toBe(false); // only what is a language is kept
+    expect(new JigsawSettings(input).stored().language).toBe("en"); // every picture has a base language
+    expect(new JigsawSettings({ ...input, language: "xx" }).stored().language).toBe("en"); // only what is a language is kept
     expect(JigsawSettings.fromStored("x", { ...input, language: "de", createdAt: 1 }).language).toBe("de");
-    expect("language" in JigsawSettings.fromStored("x", { ...input, createdAt: 1 })).toBe(false);
+    expect(JigsawSettings.fromStored("x", { ...input, createdAt: 1 }).language).toBe("en"); // from before the base language was kept
     expect(JigsawLanguages.of(JigsawSettings.fromStored("x", { ...input, createdAt: 1 }))).toBe("en");
     expect(JigsawLanguages.of({ language: "fr" })).toBe("fr");
     expect(JigsawLanguages.nameOf("nb")).toBe("Norsk");

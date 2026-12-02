@@ -77,7 +77,7 @@ describe("what is stored of a jigsaw, and how an older one is read", () => {
   it("stores only the known fields of the jigsaw and of each placed object", () => {
     const input = { name: "  X ", width: 100, height: 100, gridSize: 5, gridVisible: true, evil: 1, placed: [{ id: "a", centerX: 50, centerY: 50, object: { ...square, evil: 1 }, layer: 12, evil: 1 }] };
     const stored = new JigsawSettings(input).stored();
-    expect(stored).toEqual({ name: "X", width: 100, height: 100, gridSize: 5, gridVisible: true, placed: [{ id: "a", centerX: 50, centerY: 50, layer: 12, object: square }] });
+    expect(stored).toEqual({ name: "X", width: 100, height: 100, gridSize: 5, gridVisible: true, language: "en", placed: [{ id: "a", centerX: 50, centerY: 50, layer: 12, object: square }] });
     expect(JSON.stringify(stored)).not.toContain("evil");
   });
 
