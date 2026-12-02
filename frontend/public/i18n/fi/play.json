@@ -1,8 +1,4 @@
 {
-  "openAccount": "Tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Se on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.",
-  "nameAccount": {
-    "button": "Tee tilini"
-  },
   "keep": {
     "notice": "Nämä säilytetään vain tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Tee tili säilyttääksesi ne ja voidaksesi jakaa.",
     "logon": "Jos kirjaudut jo olemassa olevalle tilille, niitä ei siirretä sinne.",
@@ -81,14 +77,11 @@
     "sameNames": "Nimellä {{ name }} on {{ count }} käyttäjää. Kuka heistä olet?",
     "noneOfThem": "Ei kukaan heistä, luo uusi tili",
     "pressName": "Paina nimeäsi pelataksesi omana itsenäsi.",
-    "beenBefore": "Oletko käynyt täällä ennen?",
-    "beenBeforeHelp": "Paina nimeäsi:",
-    "haveLogin": "Onko sinulla kirjautuminen sähköpostilla tai Googlella?",
-    "logIn": "Kirjaudu",
     "findUser": "Etsi tili",
     "needsLogin": "Lukittu",
     "nobodyFits": "Ei löydy.",
-    "showOthers": "Näytä muut tilit"
+    "showOthers": "Näytä muut tilit",
+    "noGuests": "Vierastilejä ei vielä ole."
   },
   "edit": {
     "sectionWho": "Kuka olet",

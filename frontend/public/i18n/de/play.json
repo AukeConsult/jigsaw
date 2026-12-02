@@ -1,8 +1,4 @@
 {
-  "openAccount": "Ein Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Privat ist es erst, wenn du es mit einer Anmeldung bestätigt hast.",
-  "nameAccount": {
-    "button": "Mein Konto anlegen"
-  },
   "keep": {
     "notice": "Diese werden nur für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung gelöscht. Lege ein Konto an, um sie zu behalten und teilen zu können.",
     "logon": "Meldest du dich bei einem vorhandenen Konto an, werden sie nicht dorthin verschoben.",
@@ -81,14 +77,11 @@
     "sameNames": "Es gibt {{ count }} Personen namens {{ name }}. Wer bist du?",
     "noneOfThem": "Keiner davon, neues Konto erstellen",
     "pressName": "Drücke deinen Namen, um als du zu spielen.",
-    "beenBefore": "Schon einmal hier gewesen?",
-    "beenBeforeHelp": "Tippe auf deinen Namen:",
-    "haveLogin": "Hast du eine Anmeldung mit E-Mail oder Google?",
-    "logIn": "Anmelden",
     "findUser": "Ein Konto suchen",
     "needsLogin": "Gesperrt",
     "nobodyFits": "Nichts passt.",
-    "showOthers": "Andere Konten anzeigen"
+    "showOthers": "Andere Konten anzeigen",
+    "noGuests": "Es gibt noch keine Gastkonten."
   },
   "edit": {
     "sectionWho": "Wer du bist",

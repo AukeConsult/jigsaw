@@ -1,8 +1,4 @@
 {
-  "openAccount": "Una cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Solo es privada cuando la verificas con un inicio de sesión.",
-  "nameAccount": {
-    "button": "Crear mi cuenta"
-  },
   "keep": {
     "notice": "Se guardan solo para este navegador y se borran tras 30 días sin uso. Crea una cuenta para conservarlas y poder compartir.",
     "logon": "Iniciar sesión en una cuenta que ya tienes no las traslada allí.",
@@ -81,14 +77,11 @@
     "sameNames": "Hay {{ count }} personas que se llaman {{ name }}. ¿Cuál eres tú?",
     "noneOfThem": "Ninguna de ellas, crear una cuenta nueva",
     "pressName": "Pulsa tu nombre para jugar como tú.",
-    "beenBefore": "¿Ya has estado aquí?",
-    "beenBeforeHelp": "Pulsa tu nombre:",
-    "haveLogin": "¿Tienes un inicio de sesión con correo o Google?",
-    "logIn": "Iniciar sesión",
     "findUser": "Buscar una cuenta",
     "needsLogin": "Bloqueada",
     "nobodyFits": "Nadie coincide.",
-    "showOthers": "Mostrar otras cuentas"
+    "showOthers": "Mostrar otras cuentas",
+    "noGuests": "Todavía no hay cuentas de invitado."
   },
   "edit": {
     "sectionWho": "Quién eres",

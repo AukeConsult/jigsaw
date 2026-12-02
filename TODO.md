@@ -17,7 +17,7 @@ Built and described in `docs/guide/users-and-logon.md`, "Taking a challenge with
 Decided 2026-12-02 and described in `docs/guide/users-and-logon.md`, "The question every page asks" (D1 to D4) and "Situation 3":
 
 - [x] Built 2026-12-02: `play-have-account` is a stepped dialog (do you have an account / which account / which to make / your name); the account page of somebody not signed in is only it; the old two-part version and its texts are taken away (English).
-- [ ] **Translate the dialog texts into the other eight languages** (`jigsawNew.json`: the new keys `haveTitle`, `haveYes`, `haveNo`, `haveAnonymous`, `whichHave`, `logInWith`, `useGuest`, `pressYourName`, `whichMake`, `makeGuest`, `makeLogin`, `yourName`, `play`, `guestOpen`, the old `haveAccount*`/`guest*` keys out; `play.json`: the new `account.noGuests`, and out `account.beenBefore`, `account.beenBeforeHelp`, `account.haveLogin`, `account.logIn`, `openAccount`, `nameAccount`; `help/account.md`, the Sign out bullet, the Delete bullet and the last bullet) once the dialogs are final. `npm run check:i18n` fails until then.
+- [x] Done 2026-12-02: the dialog texts, `play.account.noGuests`, `jigsawNew.guestOpen` and `help/account.md` are translated into the other eight languages (`npm run check:i18n` passes).
 - [ ] Look at it in the browser once (browser checks are paused).
 - [ ] Decide: the wording Logon / Log in / Who plays?; the account without a name made late.
 

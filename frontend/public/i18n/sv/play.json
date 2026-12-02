@@ -1,8 +1,4 @@
 {
-  "openAccount": "Ett konto är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Det är privat först när du har verifierat det med en inloggning.",
-  "nameAccount": {
-    "button": "Skapa mitt konto"
-  },
   "keep": {
     "notice": "Dessa sparas bara för den här webbläsaren och raderas efter 30 dagar utan användning. Skapa ett konto för att behålla dem och för att kunna dela.",
     "logon": "Loggar du in på ett konto du redan har flyttas de inte dit.",
@@ -81,14 +77,11 @@
     "sameNames": "Det finns {{ count }} som heter {{ name }}. Vilken är du?",
     "noneOfThem": "Ingen av dem, skapa ett nytt konto",
     "pressName": "Tryck på ditt namn för att spela som du.",
-    "beenBefore": "Har du varit här förut?",
-    "beenBeforeHelp": "Tryck på ditt namn:",
-    "haveLogin": "Har du en inloggning med e-post eller Google?",
-    "logIn": "Logga in",
     "findUser": "Hitta ett konto",
     "needsLogin": "Låst",
     "nobodyFits": "Ingen passar.",
-    "showOthers": "Visa andra konton"
+    "showOthers": "Visa andra konton",
+    "noGuests": "Det finns inga gästkonton ännu."
   },
   "edit": {
     "sectionWho": "Vem du är",

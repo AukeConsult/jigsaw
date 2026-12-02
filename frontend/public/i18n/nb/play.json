@@ -1,8 +1,4 @@
 {
-  "openAccount": "En konto er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Den er privat først når du har bekreftet den med en innlogging.",
-  "nameAccount": {
-    "button": "Lag kontoen min"
-  },
   "keep": {
     "notice": "Disse lagres bare for denne nettleseren, og slettes etter 30 dager uten bruk. Lag en konto for å beholde dem og for å kunne dele.",
     "logon": "Logger du inn på en konto du har fra før, flyttes de ikke dit.",
@@ -81,14 +77,11 @@
     "sameNames": "Det er {{ count }} som heter {{ name }}. Hvem er du?",
     "noneOfThem": "Ingen av dem, lag en ny konto",
     "pressName": "Trykk på navnet ditt for å spille som deg.",
-    "beenBefore": "Har du vært her før?",
-    "beenBeforeHelp": "Trykk på navnet ditt:",
-    "haveLogin": "Har du innlogging med e-post eller Google?",
-    "logIn": "Logg inn",
     "findUser": "Finn en konto",
     "needsLogin": "Låst",
     "nobodyFits": "Ingen passer.",
-    "showOthers": "Vis andre kontoer"
+    "showOthers": "Vis andre kontoer",
+    "noGuests": "Det finnes ingen gjestekontoer ennå."
   },
   "edit": {
     "sectionWho": "Hvem du er",

@@ -1,8 +1,4 @@
 {
-  "openAccount": "Een account is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Het is pas privé nadat je het met een login hebt bevestigd.",
-  "nameAccount": {
-    "button": "Mijn account maken"
-  },
   "keep": {
     "notice": "Deze worden alleen voor deze browser bewaard en na 30 dagen zonder gebruik verwijderd. Maak een account om ze te houden en om te kunnen delen.",
     "logon": "Inloggen op een account dat je al hebt verplaatst ze niet daarheen.",
@@ -81,14 +77,11 @@
     "sameNames": "Er zijn {{ count }} mensen die {{ name }} heten. Wie ben jij?",
     "noneOfThem": "Geen van hen, maak een nieuw account",
     "pressName": "Druk op je naam om als jezelf te spelen.",
-    "beenBefore": "Hier al eens geweest?",
-    "beenBeforeHelp": "Tik op je naam:",
-    "haveLogin": "Heb je een login met e-mail of Google?",
-    "logIn": "Inloggen",
     "findUser": "Een account zoeken",
     "needsLogin": "Vergrendeld",
     "nobodyFits": "Niemand past.",
-    "showOthers": "Andere accounts tonen"
+    "showOthers": "Andere accounts tonen",
+    "noGuests": "Er zijn nog geen gastaccounts."
   },
   "edit": {
     "sectionWho": "Wie je bent",

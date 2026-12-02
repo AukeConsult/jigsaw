@@ -5,6 +5,6 @@ Vem som spelar nu, och det som hör till det kontot.
 - Ändra **Kontoalias**, **Kontonamn** och din bild.
 - **Välj ett annat konto**: när flera spelar på samma enhet.
 - **Lås det här kontot med användarnamn och lösenord**, så att bara du kan använda det. Till dess är kontot öppet: vem som helst kan välja det, se allt i det och radera det.
-- **Logga ut**.
+- **Logga ut**: du kommer tillbaka till kontot du hade innan du loggade in, det utan namn, med det du gjorde där.
 - **Ta bort mitt konto**, längst ner: tar bort kontot med dess bilder och rundor, för gott. Du får veta vad som försvinner och blir tillfrågad först.
-- Utan konto blir du tillfrågad hur du vill gå vidare: **Spela anonymt**, **Skapa ett gästkonto, utan lösenord**, **Skapa ett konto med lösenord**, **Jag har redan ett konto: logga in**. Anonymt spelande och ett gästkonto är öppna: de har inget lösenord. Om ett öppet konto redan har ditt namn blir du tillfrågad om det är du.
+- Utan konto får du en fråga i taget. **Har du ett konto?** **Jag har ett konto**: **Logga in med e-post eller Google**, eller **Använd mitt gästkonto** och tryck på ditt namn. **Jag har inget konto**: **Skapa ett gästkonto** (du säger ditt namn, och om någon som är öppen redan har det får du frågan om det är du) eller **Skapa ett konto med inloggning**. Eller **Fortsätt anonymt**. Ett gästkonto är öppet: alla som känner till ditt namn kan använda det. **Tillbaka** går till frågan före.
