@@ -1,4 +1,4 @@
-import { Component, input, model } from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 import { ChallengeCardView } from '../challenge-card/challenge-card';
 import { ChallengeCard } from '../plays.service';
 import { TileSizeSwitch } from '../tile-size-switch/tile-size-switch';
@@ -18,6 +18,8 @@ export class ChallengeList {
   readonly challenges = input.required<ChallengeCard[]>();
   /** the UID of the user who looks: their round is marked (nothing: nobody) */
   readonly me = input<string | null>();
+  /** a challenge was pressed: the page shows it where the list is */
+  readonly opened = output<{ jigsawId: string; playId: string }>();
   readonly view = model.required<ViewShape>();
   readonly cardInfo = model.required<CardInfo>();
 }

@@ -32,8 +32,7 @@
   "challengeTake": "Ota haaste vastaan",
   "challengeOwn": "Tämä on oma haasteesi: muut ottavat sen vastaan tällä painikkeella.",
   "challengeSolvedAlready": "Olet jo ratkaissut tämän, joten et voi ottaa haastetta vastaan.",
-  "challengeSee": "Katso kierros",
-  "challengeNote": "Tulosten vertailu tulee myöhemmin.",
+  "challengeResults": "Tulokset",
   "challengeAccepted": "Haaste hyväksytty!",
   "challengeGone": "Tätä kierrosta ei voi näyttää: se voi olla poistettu tai piilotettu.",
   "backToRounds": "Takaisin kierroksiin",
@@ -124,7 +123,6 @@
   "accountEntry": "Tili",
   "preferences": "Säädä",
   "allPreferences": "Kaikki asetukset",
-  "roundsSameCut": "Kierrokset samoilla paloilla",
   "roundsOfPicture": "Tämän kuvan kierrokset",
   "roundsFailed": "Kierroksia ei voitu lukea: yritä uudelleen.",
   "noPictureRounds": "Tästä kuvasta ei ole vielä pelattu yhtään kierrosta.",
@@ -285,7 +283,6 @@
   "tileDetails": "Kuvaruutujen tiedot",
   "detailLevels": {
     "none": "Ei mitään",
-    "short": "Lyhyt",
     "details": "Tiedot"
   },
   "publish": "Julkaise",

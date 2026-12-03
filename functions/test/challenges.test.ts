@@ -72,8 +72,10 @@ describe("a challenge as a list (the model)", () => {
   it("leads to the round the others were taken from when it is there, else to the one started first, and shows a few and counts the rest", () => {
     const rounds = [solved("c", 80_000, { startedAt: 50 }), solved("a", 10_000, { startedAt: 60, challengeId: "c" }), ...["d", "e", "f", "g", "h"].map((id, i) => solved(id, 20_000 + i, { startedAt: 70 + i, challengeId: "c" }))];
     const all = Challenges.listing(picture, rounds)!;
-    expect(all).toMatchObject({ jigsawId: "j", leadId: "c", more: 2, pieces: 20, snapPercent: 25 });
-    expect(all.rounds.map((p) => p.id)).toEqual(["a", "d", "e", "f", "g"]);
+    expect(all).toMatchObject({ jigsawId: "j", leadId: "c", more: 4, pieces: 20, snapPercent: 25 });
+    expect(all.rounds.map((p) => p.id)).toEqual(["a", "d", "e"]); // the top three
+    // the page of the challenge has them all, the best first, and only the finished ones of the same size and difficulty
+    expect(Challenges.results(picture, rounds[0], [...rounds, solved("z", 1, { snapPercent: 10 })]).map((p) => p.id)).toEqual(["a", "d", "e", "f", "g", "h", "c"]);
     // the round it was made from is not among those the asker may see: the first started of the others
     expect(Challenges.listing(picture, rounds.slice(1))!.leadId).toBe("a");
     expect(Challenges.listing(picture, [solved("x", 5, { snapPercent: 10 }), solved("y", 6, { snapPercent: 10 })])!.snapPercent).toBe(10); // the difficulty of the round when it has one
@@ -88,7 +90,7 @@ const choice = sizes[0];
 async function setup() {
   const jigsaws = memoryJigsaws();
   const plays = memoryPlays();
-  const app = createJigsawApp({ now: () => 1_000_000, shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo", "cy"), feedPackages: { list: async () => [] } as never, bought: { list: async () => [] } as never });
+  const app = createJigsawApp({ now: () => 1_000_000, shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo", "cy", "di", "ed", "flo"), feedPackages: { list: async () => [] } as never, bought: { list: async () => [] } as never });
   const picture = async (name: string, visibility = "everyone") =>
     (await request(app).post("/jigsaw/api/jigsaw").set("X-Jigsaw-User", "anna").send({ name, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [], visibility })).body as JigsawSpec;
   /**
@@ -222,5 +224,40 @@ describe("everybody's challenges (the route)", () => {
     const { rounds } = ((await t.challenges()).body as Answer).challenges[0];
     expect(rounds.every((r) => !("logonUid" in r))).toBe(true);
     expect((await t.challenges("?before=soon")).status).toBe(400);
+  });
+});
+
+describe("the whole challenge of a round (the route of its page)", () => {
+  const whole = (t: Awaited<ReturnType<typeof setup>>, jigsawId: string, playId: string, as?: string) => request(t.app).get(`/jigsaw/api/jigsaw-challenges/${jigsawId}/${playId}`).set(as ? { "X-Jigsaw-User": as } : {});
+
+  it("gives every finished round of that size and difficulty, the shortest time first, not only the top three of a card", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100, { elapsedMs: 100_000 });
+    for (const [i, who] of ["bo", "cy", "di", "ed"].entries()) await t.played(harbour.id, who, 200 + i, { elapsedMs: 40_000 + i * 10_000 });
+    await t.played(harbour.id, "flo", 300); // going: no result yet
+    const rounds = (await whole(t, harbour.id, first.id)).body.rounds as PlaySpec[];
+    expect(rounds.map((r) => r.userId)).toEqual(["bo", "cy", "di", "ed", "anna"]);
+    expect(rounds.every((r) => !("logonUid" in r))).toBe(true);
+    const [card] = ((await t.challenges()).body as Answer).challenges;
+    expect(card.rounds).toHaveLength(3);
+    expect(card.more).toBe(2);
+  });
+
+  it("holds back the private rounds of others, shows the asker's own, and the round the link names when it is finished", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100, { elapsedMs: 100, private: true });
+    await t.played(harbour.id, "bo", 200, { elapsedMs: 50, private: true });
+    await t.played(harbour.id, "cy", 300, { elapsedMs: 70 });
+    expect(((await whole(t, harbour.id, first.id, "cy")).body.rounds as PlaySpec[]).map((r) => r.userId)).toEqual(["cy", "anna"]); // the link names anna's private round: it is shown, bo's is not
+    expect(((await whole(t, harbour.id, first.id, "bo")).body.rounds as PlaySpec[]).map((r) => r.userId)).toEqual(["bo", "cy", "anna"]);
+  });
+
+  it("says no when there is no such round, or nothing of the picture may be shared", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    expect((await whole(t, harbour.id, "nothing")).status).toBe(404);
+    expect((await whole(t, "nothing", "nothing")).status).toBe(404);
   });
 });

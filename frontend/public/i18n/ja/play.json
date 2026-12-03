@@ -32,8 +32,7 @@
   "challengeTake": "チャレンジに挑戦",
   "challengeOwn": "これはあなた自身のチャレンジです。ほかの人は、このボタンで挑戦します。",
   "challengeSolvedAlready": "すでに完成させているため、このチャレンジには挑戦できません。",
-  "challengeSee": "ラウンドを見る",
-  "challengeNote": "2つの結果の比較は、今後対応予定です。",
+  "challengeResults": "結果",
   "challengeAccepted": "チャレンジ受付！",
   "challengeGone": "このラウンドは表示できません。削除されたか、非表示になっている可能性があります。",
   "backToRounds": "ラウンドに戻る",
@@ -124,7 +123,6 @@
   "accountEntry": "アカウント",
   "preferences": "設定",
   "allPreferences": "すべての設定",
-  "roundsSameCut": "同じピースのラウンド",
   "roundsOfPicture": "この画像のラウンド",
   "roundsFailed": "ラウンドを読み込めませんでした。もう一度お試しください。",
   "noPictureRounds": "この画像のラウンドは、まだ遊ばれていません。",
@@ -285,7 +283,6 @@
   "tileDetails": "画像タイルの詳細",
   "detailLevels": {
     "none": "なし",
-    "short": "簡易",
     "details": "詳細"
   },
   "publish": "パブリッシュ",

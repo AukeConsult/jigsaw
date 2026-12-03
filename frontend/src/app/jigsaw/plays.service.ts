@@ -91,6 +91,11 @@ export class PlaysService {
     return firstValueFrom(this.http.get<{ challenges: ChallengeCard[]; next?: number }>(`${environment.jigsawApi}/jigsaw-challenges${before === undefined ? '' : `?before=${before}`}`));
   }
 
+  /** the whole challenge of a round (its page): every finished round of that size and difficulty the asker may see, the shortest time first */
+  async challengeOf(jigsawId: string, playId: string): Promise<PlaySpec[]> {
+    return (await firstValueFrom(this.http.get<{ rounds: PlaySpec[] }>(`${environment.jigsawApi}/jigsaw-challenges/${jigsawId}/${playId}`))).rounds;
+  }
+
   /** whether anyone has started a game of the jigsaw (if not, the whole jigsaw can still be edited) */
   async played(jigsawId: string): Promise<boolean> {
     return (await this.summary(jigsawId)).played;

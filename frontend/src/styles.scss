@@ -65,8 +65,9 @@ $fs-stamp: 0.5;
 
   // a solved round (a light green, the green of the "Solved" badge)
   --app-solved-bg: #e3f4e8;
-  // a round of one's own that is private (a clear blue, the colour of private, solid so that it is seen on every page background)
-  --app-private-round-bg: #b6d4fe;
+  // everything private: one yellow border (the colour of the "private" banner), the same width on every tile, card and row
+  --app-private-border: var(--bs-warning);
+  --app-private-border-width: 0.1875rem;
 
   // THE ONE basic size of the text: every size of text is in `rem` (or `em`), so all of it follows this. 100% is the browser's own size; the app lets the person choose another (below).
   --app-basic-font-size: 100%;
@@ -195,9 +196,8 @@ $fs-stamp: 0.5;
   // sizes
   --app-page-max: 75rem; // the widest a page gets (1200 px at the normal text size), in the middle: the same for every page of the app
   --app-form-width: 40rem;
-  // who sees a jigsaw, as a soft see-through background of its row: hidden grey, private blue, public green
+  // who sees a jigsaw, as a soft see-through background of its row: hidden grey, public green (private has no fill: its yellow border says it)
   --app-vis-hidden-bg: rgba(108, 117, 125, 0.14);
-  --app-vis-private-bg: rgba(13, 110, 253, 0.1);
   --app-vis-public-bg: rgba(25, 135, 84, 0.1);
   --app-grip-size: 1.75rem; // the corner that sizes the helper picture
 
@@ -614,8 +614,7 @@ $tiles-pressed: '.tile-grid play-card > .card', '.tile-grid .feed-pressable', '.
   width: min(100%, var(--app-picture-width), 65vh * var(--app-picture-shape));
 }
 
-// how much a picture tile tells besides the picture, as the person of the app has chosen (`TileDetails`): `details` shows the details under the name and the marks after it, `short` leaves them out, `none` everything but the picture
-play-main[data-tile-details='short'] .tile-details,
+// how much a picture tile tells besides the picture, as the person of the app has chosen (`TileDetails`): `details` shows the words under the picture, `none` everything but the picture
 play-main[data-tile-details='none'] .tile-text {
   display: none;
 }
@@ -624,12 +623,18 @@ play-main[data-tile-details='none'] .tile-picture {
   border-radius: var(--bs-card-inner-border-radius) !important; // the picture is the whole card: round at the bottom too
 }
 
+// **the text of a card is not too big on small tiles**: the one card factor is smaller where the tiles are chosen small (4 to 9 in a line instead of 3 to 6: a little over three quarters as wide), so what is written on a card of every grid
+// (the home page, My pictures, the rounds and the challenges) fits the card. Medium and large keep the one factor. This is the only place that says it: no card sets a size of its own.
+play-main[data-tiles='small'] {
+  --app-card-factor: 0.75;
+}
+
 // **a very narrow tile has no words at all**, only its picture: they would stand letter under letter. Narrow is both under 20 % of the width of the window and under 4.5 em: the share alone took the words from
 // tiles that are wide enough to read, on a wide screen from nearly all of them. A picture tile and a package tile; an information and an offer
 // are only words and keep them. (The icons stay: the heart, the marks and the lock.)
 .tile-grid play-card,
 .tile-grid app-feed-tile {
-  container: tile / inline-size;
+  container: tile card-cell / inline-size; // also a cell of the grids of cards (`card-cell`, `--app-card-fit` at `.tile-grid .card`): the text of a tile fits it as the text of every card does
 }
 
 @container tile (max-width: 20vw) and (max-width: 4.5em) {
@@ -700,9 +705,14 @@ play-main[data-tile-details='none'] .tile-picture {
 
 // the sample piece of a shape of the pieces (`app-cut-shape-choice`), in the colour of its button
 .cut-sample {
-  width: 2.5em;
-  height: 2.5em;
+  width: 1.4em; // about the height of the letters of its name, so the five samples fit in one row
+  height: 1.4em;
   fill: currentColor;
+}
+
+// its buttons are closer to their words (the five of them stay in one row where there is room)
+.cut-choice > .btn {
+  --bs-btn-padding-x: 0.4em;
 }
 
 // choices of which one is taken, joined in one row in one frame (the preferences: `btn-check` and a `btn` label for each, inside); where there is no room the row goes on, on a second line in the same frame
@@ -779,6 +789,103 @@ h6,
   font-size: var(--app-fs-heading);
 }
 
+// **the players of a challenge, one line each** (`app-challenge-card`): the place, the player and the time, whatever the width of the card (it is measured, `em` is the tiny text): the place is a small round number (the first one gold), the name is cut with dots,
+// the time is bold, in figures of one width and never broken, so the times stand in a column. Where the name and the time do not fit side by side, the time is under the name. The player's own line is tinted.
+.challenge-players {
+  container-type: inline-size;
+}
+
+// the results on the page of a challenge: a column of a readable width in the middle
+.challenge-results {
+  max-width: 28rem;
+}
+
+.challenge-player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.4em;
+  padding: 0.2em 0.3em;
+  border-radius: var(--bs-border-radius-sm);
+
+  & + & {
+    margin-top: 0.15em;
+  }
+
+  &.is-mine {
+    background-color: var(--bs-primary-bg-subtle);
+  }
+
+  // a narrow card: the time under the name, the name may take two lines (cut with dots only after them), and the text a little smaller the narrower it is (the tiniest tiles)
+  @container (max-width: 13em) {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 0;
+    column-gap: 0.3em;
+    font-size: 0.88em;
+
+    .challenge-name {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.15;
+    }
+
+    .challenge-place {
+      grid-row: span 2;
+    }
+
+    .challenge-time {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  @container (max-width: 9em) {
+    font-size: 0.78em;
+
+    .challenge-place {
+      width: 1.4em;
+      height: 1.4em;
+    }
+  }
+}
+
+.challenge-place {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-secondary-color);
+  font-weight: 700;
+  line-height: 1;
+
+  &.is-first {
+    background-color: var(--bs-warning);
+    color: var(--bs-dark);
+  }
+}
+
+.challenge-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--app-text-author-weight);
+  color: var(--app-text-author);
+}
+
+.challenge-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 // the name of a jigsaw on a card, and the title of the other tiles: one size for all of them, one of the standard sizes (they follow the width of the view and the chosen text size), whatever the width of the
 // tile. Change it here and every name and title changes
 .card-name {
@@ -789,10 +896,29 @@ h6,
 // **the text on a card of a grid** is written in the standard sizes (`.tiny`, `.small`, `.badge`, `.stamp`; the name `.card-name` is the tiny size) **times the one card factor** (`--app-card-factor`), so it follows
 // the width of the view and the chosen text size as all text does. A text with no class of its own is tiny. This is the only place that sizes the text of a card: nothing else sets one.
 .tile-grid .card {
-  --app-fs-small: calc(var(--app-font-size) * #{$fs-small} * var(--app-card-factor));
-  --app-fs-tiny: calc(var(--app-font-size) * #{$fs-tiny} * var(--app-card-factor));
-  --app-fs-stamp: calc(var(--app-font-size) * #{$fs-stamp} * var(--app-card-factor));
+  --app-fs-small: calc(var(--app-font-size) * #{$fs-small} * var(--app-card-factor) * var(--app-card-fit, 1));
+  --app-fs-tiny: calc(var(--app-font-size) * #{$fs-tiny} * var(--app-card-factor) * var(--app-card-fit, 1));
+  --app-fs-stamp: calc(var(--app-font-size) * #{$fs-stamp} * var(--app-card-factor) * var(--app-card-fit, 1));
   font-size: var(--app-fs-tiny);
+}
+
+// **and the text of a card fits the card**: a cell of a grid (a column of the grids of rounds, challenges and pictures of one's own) is measured, and where it is narrow (a small window, small tiles, many in a line) the card factor gets one more
+// factor, `--app-card-fit`, so the words, the numbers and the dates stand on few lines (the tiles of the home page and of a package are cells too: `play-card` and `app-feed-tile`, below). The only place that says it, as the factor of the tile size above (the cell is the container: a container only styles what is inside it, so the card is inside it).
+.row.tile-grid > *,
+.tile-rows.own-cards > * {
+  container: card-cell / inline-size;
+}
+
+@container card-cell (max-width: 9em) {
+  .card {
+    --app-card-fit: 0.85;
+  }
+}
+
+@container card-cell (max-width: 7em) {
+  .card {
+    --app-card-fit: 0.72;
+  }
 }
 
 // the tiniest text: a date, a side note (under `small` in the scale)
@@ -1540,9 +1666,11 @@ play-have-account {
   padding: clamp(0.25rem, 3cqw, 0.5rem);
 }
 
+// EVERY private display (a tile, a picture, a picture or a round of one's own, as a row or a card) has the same yellow border, the colour of the banner: --app-private-border
 .feed-private {
   // a private tile (shown to its owner, to check how it looks): a border in the colour of the banner, so it stands out in the grid
-  --bs-card-border-color: var(--bs-warning);
+  --bs-card-border-color: var(--app-private-border);
+  border-width: var(--app-private-border-width);
 }
 
 .feed-expired {
@@ -1565,10 +1693,29 @@ play-have-account {
   }
 }
 
-// a private picture among the others: the same colour as a private tile, a little wider, since there is no banner
+// a private picture among the others: the same border as a private tile
 .card-private {
-  --bs-card-border-color: var(--bs-warning);
-  border-width: 3px;
+  --bs-card-border-color: var(--app-private-border);
+  border-width: var(--app-private-border-width);
+}
+
+// the tile that is found again when the home page is opened by going back (`PlayCards.showTile`): it is focused (no ring of its own) and its card is lit for a moment
+.tile-rows > [data-tile] {
+  outline: none;
+}
+
+.tile-returned .card {
+  animation: tile-returned 2.6s ease-out both;
+}
+
+@keyframes tile-returned {
+  from {
+    box-shadow: 0 0 0 0.3rem var(--app-primary);
+  }
+
+  to {
+    box-shadow: 0 0 0 0.3rem transparent;
+  }
 }
 
 .feed-cover {
@@ -1595,7 +1742,18 @@ play-have-account {
   }
 }
 
-// the name of the package on a card of one's own pictures, lower left: it leaves room for the mark of who sees it, lower right
+// the lower left corner of a picture: the lock of a private one (it is private on EVERY tile, card and round card) and the mark of its package or the state of a round, side by side. It leaves room for the stamp in the other corner
+.picture-corner-start {
+  max-width: 60%;
+
+  // the lock is only a tiny reminder that the picture is private, not shown to all
+  > .picture-mark {
+    font-size: calc(var(--app-fs-tiny) * 0.7);
+    padding: 0.25em 0.35em;
+  }
+}
+
+// the name of the package on a card of one's own pictures, lower left: it leaves room for the stamp, lower right
 .package-mark {
   max-width: calc(100% - 3rem);
 }
@@ -2372,11 +2530,6 @@ play-main .list-group {
   &.round-solved {
     background-color: var(--app-solved-bg);
   }
-
-  // one's own private round (after solved: it says so by its border and badge too)
-  &.round-private {
-    background-color: var(--app-private-round-bg);
-  }
 }
 
 .round-body {
@@ -2408,9 +2561,14 @@ play-main .list-group {
   &.round-going {
     border: 0.125rem solid var(--bs-warning);
   }
+
+  // one's own private round: the yellow border of everything private (after the two above, so it wins; a solved one keeps its green fill)
+  &.round-private {
+    border: var(--app-private-border-width) solid var(--app-private-border);
+  }
 }
 
-// who sees a jigsaw of the user's own is told by the colour of its row, or of its card (`.own-card`, below), and by a border: **private yellow** (as a private picture is on the home page, `.card-private`), **hidden dashed grey**.
+// who sees a jigsaw of the user's own is told by the colour of its row, or of its card (`.own-card`, below), and by a border: **private yellow** (the one border of everything private, `--app-private-border`, as a private picture is on the home page, `.card-private`), with no fill, **hidden dashed grey**.
 // A row has it as an outline inside it (the borders of a list are shared between the rows, and a ticked row has its own shadow).
 .list-group-item {
   &.vis-hidden {
@@ -2420,9 +2578,8 @@ play-main .list-group {
   }
 
   &.vis-private {
-    --bs-list-group-bg: var(--app-vis-private-bg);
-    outline: 0.1875rem solid var(--bs-warning);
-    outline-offset: -0.1875rem;
+    outline: var(--app-private-border-width) solid var(--app-private-border);
+    outline-offset: calc(-1 * var(--app-private-border-width));
   }
 
   &.vis-public {
@@ -2440,10 +2597,6 @@ play-main .list-group {
     --bs-card-bg: var(--app-solved-bg); // a solved round is painted a light green, as its row is
   }
 
-  &.round-private {
-    --bs-card-bg: var(--app-private-round-bg); // and one's own private round blue
-  }
-
   &.vis-hidden {
     --bs-card-bg: var(--app-vis-hidden-bg);
     --bs-card-border-color: var(--bs-secondary);
@@ -2451,9 +2604,8 @@ play-main .list-group {
   }
 
   &.vis-private {
-    --bs-card-bg: var(--app-vis-private-bg);
-    --bs-card-border-color: var(--bs-warning);
-    border-width: 0.1875rem;
+    --bs-card-border-color: var(--app-private-border);
+    border-width: var(--app-private-border-width);
   }
 
   &.vis-public {
@@ -3677,6 +3829,10 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 // work that goes on by itself, with no telling how long (the AI looks at a picture that was saved): a thin line that a part of slides along, over and over
 .progress-working {
   --bs-progress-height: 0.2rem;
+}
+// the line over a list that is read again (`app-working-bar`) is much thinner than the one of the AI
+.progress-working.list-working {
+  --bs-progress-height: 0.1rem;
 }
 .progress-working .progress-bar {
   width: 35%;

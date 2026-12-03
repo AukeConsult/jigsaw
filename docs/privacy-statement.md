@@ -2,7 +2,7 @@
 
 The statement itself is in the app, at `/play/info/privacy`: `frontend/public/i18n/<language>/jigsaw-privacy.md` (every language; change them together, with the date). Why it says what it says: `privacy-statement-notes.md` and `gdpr-check.md`.
 
-Decided 1 December 2026: BlueBoot R&D AS is the data controller; the contact is the address the terms use; sending pictures to the AI rests on legitimate interest; the age limit is 13.
+Decided 1 December 2026: Blueboot R&D AS is the data controller; the contact is the address the terms use; sending pictures to the AI rests on legitimate interest; the age limit is 13.
 
 **It deploys together with the same day's changes of the app and the API** (nameless accounts share nothing, no other account ids, links with only what is shared): deploy both the site and the function, or the statement says what is not yet so.
 

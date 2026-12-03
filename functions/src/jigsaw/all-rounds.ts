@@ -91,6 +91,17 @@ export interface ChallengeCard extends Omit<ChallengeListing, "rounds" | "jigsaw
  */
 export function challengesRouter(plays: PlayStore, deps: RoundListDeps): express.Router {
   const router = apiRouter();
+  // GET /:jigsawId/:playId: `{rounds}`, **the whole challenge of that round** (the page of a challenge), the shortest time first. `Challenges.results`: the finished rounds of that size and difficulty that the asker may see (the same test as the lists:
+  // others' public rounds of a jigsaw that is listed for the asker, and always their own), and the round itself when it is finished: **whoever holds the id of a round sees it** (the link is the right to it). Nothing of a jigsaw that may not be shared.
+  router.get("/:jigsawId/:playId", async (req, res) => {
+    const me = askerOf(req);
+    const [jigsaw] = await deps.jigsaws([req.params.jigsawId]);
+    const lead = jigsaw && (await plays.get(jigsaw.id, req.params.playId))?.play;
+    if (!jigsaw || !lead || (await deps.noShare(jigsaw))) return bad(res, "No such challenge.", 404);
+    const forAll = await deps.listed(jigsaw, me);
+    const seen = (await plays.ofSize(jigsaw.id, lead.total)).filter((p) => p.id === lead.id || (Plays.listedForAll(p, me) && (p.userId === me || forAll)));
+    res.json({ rounds: Challenges.results(jigsaw, lead, seen).map((p) => Plays.publicOf(p, jigsaw)) });
+  });
   router.get("/", async (req, res) => {
     const before = beforeOf(req, res);
     if (before === false) return;

@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
   <form class="card card-body mt-3" (submit)="$event.preventDefault(); go()">
-    <h2 class="form-section first"><i class="bi bi-sliders" aria-hidden="true"></i>{{ t('jigsawPage.startTitle') || 'Choose the pieces and the difficulty for putting it together' }}</h2>
+    <h2 class="form-section first"><i class="bi bi-sliders" aria-hidden="true"></i>{{ t('jigsawPage.startTitle') || 'Play this picture as a puzzle' }}</h2>
     <div class="row g-3">
       <div class="col-12">
         <!-- the numbers of pieces that fit the shape of the picture, as a row of pills to press; one the person has solved is not offered again (it is shown, and cannot be pressed) -->

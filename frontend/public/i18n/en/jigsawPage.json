@@ -22,7 +22,7 @@
   "yesReset": "Yes, delete the rounds",
   "couldNotResetRounds": "Could not take away the rounds: only its owner can.",
   "roundProtected": "Locked: started with a sign-in of this account",
-  "startTitle": "Choose the pieces and the difficulty for putting it together",
+  "startTitle": "Play this picture as a puzzle",
   "startPieces": "Pieces",
   "startGo": "Start the round",
   "startSolved": "solved",

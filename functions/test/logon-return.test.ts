@@ -51,7 +51,7 @@ describe("the way back after logging on", () => {
     const files = [
       "play/pages/package/package.html",
       "play/pages/round/round.html",
-      "play/pages/challenge/challenge.html",
+      "play/components/challenge-view/challenge-view.html",
       "play/pages/account-prefs/account-prefs.ts",
       "app/jigsaw/upload-limit/upload-limit.ts",
     ];

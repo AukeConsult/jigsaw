@@ -1,4 +1,6 @@
 <ng-container *transloco="let t">
+  <!-- a choice above (the heart, the check, the filter) is being answered: a thin moving line, over the list that is still there -->
+  <app-working-bar class="mb-2" [active]="reloading()" />
   @let first = loading() && !tiles().length && !failed();
   @if (first) {
     <!-- the first time, with nothing to show yet: no empty tiles, only that the pictures are being read, in the middle -->
@@ -16,7 +18,7 @@
   <div class="tile-grid tile-rows">
     <!-- in the order the service sends them -->
     @for (tile of tiles(); track tile.key) {
-      <div [style.--app-tile-shape]="shapeOf(tile)">
+      <div [style.--app-tile-shape]="shapeOf(tile)" [attr.data-tile]="tile.key" tabindex="-1">
         @if (isPicture(tile.item)) {
           <play-card [jigsaw]="tile.item.summary" [packageName]="packageName(tile.item.summary)" [wholeCard]="true" />
         } @else {

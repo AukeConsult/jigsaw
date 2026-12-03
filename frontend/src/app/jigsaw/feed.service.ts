@@ -4,6 +4,8 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { FeedItem, FeedItemData, FeedItems, FeedText, PictureItem } from '../models/shared/feed-item';
 import { JigsawSummary } from '../models/shared/jigsaw-search';
+import { storedUserId } from '../core/stored-user';
+import { homeCache, keepFor } from './home-cache';
 import { JigsawSearchRequest } from './jigsaw.service';
 
 /** One tile of the home page, with a key of its own. */
@@ -27,7 +29,10 @@ export class FeedService {
   /** Reads the tiles again (the home page asks when it opens). Tiles that cannot be read leave the list as it is: the pictures are the page. */
   async load(): Promise<void> {
     try {
-      const found = await firstValueFrom(this.http.get<{ items: FeedItemData[] }>(`${environment.jigsawApi}/jigsaw-feed`));
+      const key = `feed:${storedUserId() ?? ''}`;
+      const kept = homeCache.get(key) as { items: FeedItemData[] } | undefined; // (kept for a minute: `homeCache`)
+      const found = kept ?? (await firstValueFrom(this.http.get<{ items: FeedItemData[] }>(`${environment.jigsawApi}/jigsaw-feed`)));
+      if (!kept) homeCache.set(key, found);
       this.others.set(found.items.map((data) => FeedItems.of(data)));
     } catch {
       /* no tiles: only the pictures */
@@ -64,10 +69,23 @@ export class FeedService {
    */
   async home(request: JigsawSearchRequest): Promise<{ tiles: HomeTile[]; hasMore: boolean }> {
     let params = new HttpParams();
-    for (const [name, value] of Object.entries(request)) if (value !== null && value !== undefined) params = params.set(name, Array.isArray(value) ? value.join(',') : String(value));
+    let question = new HttpParams(); // (the same, without the page)
+    for (const [name, value] of Object.entries(request)) {
+      if (value === null || value === undefined) continue;
+      const text = Array.isArray(value) ? value.join(',') : String(value);
+      params = params.set(name, text);
+      if (name !== 'page') question = question.set(name, text);
+    }
+    // the same question by the same account, within a minute: the answer that was kept; **any change of the filter or the choice drops all that was kept** (`homeCache`, `keepFor`)
+    keepFor(`${storedUserId() ?? ''}:${question.toString()}`);
+    const key = `home:${storedUserId() ?? ''}:${params.toString()}`;
+    const kept = homeCache.get(key) as { tiles: HomeTile[]; hasMore: boolean } | undefined;
+    if (kept) return kept;
     const found = await firstValueFrom(this.http.get<{ entries: ({ picture: JigsawSummary } | { tile: FeedItemData; at: number })[]; hasMore: boolean }>(`${environment.jigsawApi}/jigsaw-search/home`, { params }));
     const tiles = found.entries.map((entry) => ('picture' in entry ? { key: `picture:${entry.picture.id}`, item: PictureItem.from(entry.picture) } : { key: entry.tile.id, item: FeedItems.of(entry.tile) }));
-    return { tiles, hasMore: found.hasMore };
+    const answer = { tiles, hasMore: found.hasMore };
+    homeCache.set(key, answer);
+    return answer;
   }
 }
 

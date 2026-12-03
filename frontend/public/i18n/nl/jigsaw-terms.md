@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-"Wij" betekent BlueBoot R&D AS, het bedrijf dat onderaan deze pagina staat.
+"Wij" betekent Blueboot R&D AS, het bedrijf dat onderaan deze pagina staat.
 
 ## 1. Gebruik op eigen risico
 

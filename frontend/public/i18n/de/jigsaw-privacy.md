@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-„Wir“ bezeichnet die BlueBoot R&D AS, die unten auf dieser Seite genannt ist. Wir sind für deine personenbezogenen Daten in Karin's jigsaw verantwortlich. Fragen und Anliegen zu deinen Daten: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+„Wir“ bezeichnet die Blueboot R&D AS, die unten auf dieser Seite genannt ist. Wir sind für deine personenbezogenen Daten in Karin's jigsaw verantwortlich. Fragen und Anliegen zu deinen Daten: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Windows, die die Website anzeigen.
 

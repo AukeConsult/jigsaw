@@ -3,8 +3,16 @@
   @if (shape() === 'list') {
     <div class="round-body">
       @if (picture()) {
-        <div class="ratio ratio-4x3 bg-body-secondary rounded overflow-hidden round-thumb">
-          <ng-container *ngTemplateOutlet="thumb" />
+        <div class="round-thumb position-relative">
+          <div class="ratio ratio-4x3 bg-body-secondary rounded overflow-hidden">
+            <ng-container *ngTemplateOutlet="thumb" />
+          </div>
+          @if (mine() && g.private) {
+            <!-- a private round: the tiny lock in the lower left corner of its picture, as on a card -->
+            <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 pe-none">
+              <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+            </div>
+          }
         </div>
       }
       <div class="round-info">
@@ -46,13 +54,13 @@
         } @else {
           <a class="stretched-link" [routerLink]="pictureLink()" [title]="name()" [attr.aria-label]="name()"></a>
           <!-- only the picture: going or solved is said on it, a private round of one's own is marked, and Delete lies on it -->
-          <div class="position-absolute bottom-0 start-0 m-1 pe-none">
+          <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 d-flex align-items-end gap-1 pe-none">
+            @if (mine() && g.private) {
+              <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+            }
             <ng-container *ngTemplateOutlet="state" />
           </div>
           @if (mine()) {
-            @if (g.private) {
-              <span class="picture-mark badge position-absolute bottom-0 end-0 m-1 pe-none" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock" aria-hidden="true"></i></span>
-            }
             @if (!noShare()) {
               <app-challenge-button class="position-absolute top-0 start-0 m-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
             }

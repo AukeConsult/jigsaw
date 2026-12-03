@@ -15,7 +15,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   /** how big the picture tiles are (`PartSizes`) */
   tileSize: 'medium',
   /** how much the picture tiles tell (`TileDetailLevels`) */
-  tileDetails: 'short',
+  tileDetails: 'details',
   /** where the menu is until it is moved or chosen (`MenuPlaces`) */
   menuPlace: 'left',
   /** the rounds that are going are on the top of the home page */

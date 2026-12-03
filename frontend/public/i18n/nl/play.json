@@ -32,8 +32,7 @@
   "challengeTake": "Neem de uitdaging aan",
   "challengeOwn": "Dit is je eigen uitdaging: anderen nemen haar aan met deze knop.",
   "challengeSolvedAlready": "Je hebt dit al opgelost en kunt de uitdaging dus niet aannemen.",
-  "challengeSee": "Ronde bekijken",
-  "challengeNote": "Het vergelijken van de twee resultaten komt later.",
+  "challengeResults": "Resultaten",
   "challengeAccepted": "Uitdaging aangenomen!",
   "challengeGone": "Deze ronde kan niet worden getoond: ze is misschien verwijderd of verborgen.",
   "backToRounds": "Terug naar rondes",
@@ -124,7 +123,6 @@
   "accountEntry": "Account",
   "preferences": "Aanpassen",
   "allPreferences": "Alle voorkeuren",
-  "roundsSameCut": "Rondes met dezelfde stukjes",
   "roundsOfPicture": "Rondes van deze afbeelding",
   "roundsFailed": "De rondes konden niet worden gelezen: probeer het opnieuw.",
   "noPictureRounds": "Van deze afbeelding zijn nog geen rondes gespeeld.",
@@ -285,7 +283,6 @@
   "tileDetails": "Details op de tegels",
   "detailLevels": {
     "none": "Geen",
-    "short": "Kort",
     "details": "Details"
   },
   "publish": "Publiceren",

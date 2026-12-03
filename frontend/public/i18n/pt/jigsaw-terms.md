@@ -1,6 +1,6 @@
 # Termos de utilização
 
-"Nós" significa a BlueBoot R&D AS, a empresa indicada no fundo desta página.
+"Nós" significa a Blueboot R&D AS, a empresa indicada no fundo desta página.
 
 ## 1. Utilização por sua conta e risco
 

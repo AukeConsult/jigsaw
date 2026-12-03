@@ -1,6 +1,6 @@
 # Conditions d’utilisation
 
-« Nous » désigne BlueBoot R&D AS, la société indiquée au bas de cette page.
+« Nous » désigne Blueboot R&D AS, la société indiquée au bas de cette page.
 
 ## 1. Utilisation à vos risques
 

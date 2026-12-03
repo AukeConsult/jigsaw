@@ -1,4 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
+import { PICTURE_ICON } from '../picture-icon';
+import { WorkingBar } from '../working-bar/working-bar';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -44,11 +46,13 @@ export type VisibilityFilter = (typeof VISIBILITY_FILTERS)[number];
  */
 @Component({
   selector: 'app-my-jigsaws',
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore, FavoritesSwitch, SolvedSwitch, TileSizeSwitch],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore, FavoritesSwitch, SolvedSwitch, TileSizeSwitch, WorkingBar],
   providers: [provideTranslocoScope('jigsawUser'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   templateUrl: './my-jigsaws.html',
 })
 export class MyJigsaws {
+  /** the icon of a picture, as everywhere */
+  protected readonly pictureIcon = PICTURE_ICON;
   protected readonly nameMax = JIGSAW_MAX_NAME;
   protected readonly descriptionMax = JIGSAW_MAX_DESCRIPTION;
 
@@ -145,6 +149,9 @@ export class MyJigsaws {
   readonly mineTotal = signal(0);
   readonly mineHasMore = signal(false);
   readonly mineLoading = signal(false);
+  /** the first page is read again while the list of the last answer is still shown */
+  protected readonly mineReloading = computed(() => this.mineLoading() && this.minePageOne() && !!this.mine()?.length);
+  private readonly minePageOne = signal(true);
   /** the jigsaws could not be read (this is said, and it is not said that there are none) */
   readonly mineFailed = signal(false);
   /** the user has made jigsaws at all, whatever is searched for (null: not known yet) */
@@ -324,6 +331,7 @@ export class MyJigsaws {
   /** Reads a page of the jigsaws of the user (the first one again when something that decides what is in the list changed); only the answer to the last question is used. */
   private async loadMine(userId: string, page: number): Promise<void> {
     const ticket = ++this.mineTicket;
+    this.minePageOne.set(page === 1);
     this.mineLoading.set(true);
     const text = this.appliedText().trim();
     const visibility = this.shownFilter();

@@ -1,6 +1,6 @@
 # Integritetspolicy
 
-”Vi” betyder BlueBoot R&D AS, företaget som nämns längst ned på sidan. Vi ansvarar för dina personuppgifter i Karin's jigsaw. Frågor och förfrågningar om dina uppgifter: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+”Vi” betyder Blueboot R&D AS, företaget som nämns längst ned på sidan. Vi ansvarar för dina personuppgifter i Karin's jigsaw. Frågor och förfrågningar om dina uppgifter: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som visar webbplatsen.
 

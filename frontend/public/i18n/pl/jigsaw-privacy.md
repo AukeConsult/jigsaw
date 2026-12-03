@@ -1,6 +1,6 @@
 # Oświadczenie o prywatności
 
-„My” oznacza BlueBoot R&D AS, firmę wymienioną na dole tej strony. Odpowiadamy za twoje dane osobowe w Karin's jigsaw. Pytania i prośby dotyczące twoich danych: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+„My” oznacza Blueboot R&D AS, firmę wymienioną na dole tej strony. Odpowiadamy za twoje dane osobowe w Karin's jigsaw. Pytania i prośby dotyczące twoich danych: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhone'a i Windows, które pokazują tę stronę.
 

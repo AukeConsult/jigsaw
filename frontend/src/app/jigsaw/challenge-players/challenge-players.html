@@ -1,0 +1,22 @@
+<ng-container *transloco="let t">
+  <ol class="list-unstyled mb-0">
+    @for (r of rounds(); track r.id; let i = $index) {
+      <li class="challenge-player" [class.is-mine]="r.userId === me()">
+        <span class="challenge-place" [class.is-first]="i === 0">{{ i + 1 }}</span>
+        @if (r.userId === me()) {
+          <span class="challenge-name"><span class="badge text-bg-dark"><i class="bi bi-person-fill me-1" aria-hidden="true"></i>{{ t('jigsawPage.yours') || 'Yours' }}</span></span>
+        } @else {
+          <span class="challenge-name" [title]="r.userName || ''">{{ r.userName || t('jigsawPage.someone') || 'Someone' }}</span>
+        }
+        @if (r.elapsedMs && r.timed !== false) {
+          <span class="challenge-time" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(r.elapsedMs) }}</span>
+        } @else {
+          <span class="challenge-time"><span class="badge text-bg-success"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawPage.solved') || 'Solved' }}</span></span>
+        }
+      </li>
+    }
+  </ol>
+  @if (more() > 0) {
+    <div class="text-body-secondary mt-1">{{ t('play.challengesMore', { count: more() }) || 'and ' + more() + ' more' }}</div>
+  }
+</ng-container>

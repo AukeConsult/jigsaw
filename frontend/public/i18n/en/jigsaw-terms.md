@@ -1,6 +1,6 @@
 # Terms of use
 
-"We" means BlueBoot R&D AS, the company named at the bottom of this page.
+"We" means Blueboot R&D AS, the company named at the bottom of this page.
 
 ## 1. Use at your own risk
 

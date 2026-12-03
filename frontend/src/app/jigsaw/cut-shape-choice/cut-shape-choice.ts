@@ -14,7 +14,7 @@ const SIDE = 24;
   host: { class: 'd-block' },
   template: `<fieldset class="mb-0" [disabled]="disabled()" *transloco="let t">
     <legend class="form-label mb-1">{{ t('jigsawLevels.cut') || 'Shape of the pieces' }}</legend>
-    <div class="choice-joined">
+    <div class="choice-joined cut-choice">
       @for (sample of samples; track sample.shape) {
         <input [id]="name() + '-' + sample.shape" class="btn-check" type="radio" [name]="name()" autocomplete="off" [checked]="value() === sample.shape" (change)="value.set(sample.shape)">
         <label class="btn btn-sm btn-outline-primary" [for]="name() + '-' + sample.shape">

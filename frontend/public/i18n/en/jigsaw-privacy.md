@@ -1,6 +1,6 @@
 # Privacy statement
 
-"We" means BlueBoot R&D AS, the company named at the bottom of this page. We are responsible for your personal data in Karin's jigsaw. Questions and requests about your data: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+"We" means Blueboot R&D AS, the company named at the bottom of this page. We are responsible for your personal data in Karin's jigsaw. Questions and requests about your data: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 This statement covers the website and the Android, iPhone and Windows apps, which show the website.
 

@@ -1,3 +1,4 @@
+import { ROUND_ICON } from '../../../app/jigsaw/round-icon';
 import { Component, HostListener, OnDestroy, OnInit, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -26,6 +27,8 @@ import { PuzzelView } from '../../puzzel-view';
   templateUrl: './jigsaw.html',
 })
 export class PlayJigsaw implements OnInit, OnDestroy {
+  /** the icon of a round, as everywhere */
+  protected readonly roundIcon = ROUND_ICON;
   protected readonly round = inject(PuzzelRound);
   protected readonly view = inject(PuzzelView);
   private readonly router = inject(Router);

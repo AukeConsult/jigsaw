@@ -1,3 +1,4 @@
+import { PICTURES_ICON } from '../../../../app/jigsaw/picture-icon';
 import { Component, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -29,6 +30,8 @@ import { PackageInEdit } from '../package-in-edit';
   templateUrl: './package-pictures.html',
 })
 export class PlayPackagePictures {
+  /** the icon of pictures, as everywhere */
+  protected readonly picturesIcon = PICTURES_ICON;
   protected readonly id = inject(ActivatedRoute).parent!.snapshot.paramMap.get('id') ?? '';
   private readonly page = inject(PackageInEdit);
   private readonly admin = inject(FeedAdminService);

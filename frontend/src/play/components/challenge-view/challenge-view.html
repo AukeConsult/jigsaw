@@ -1,0 +1,74 @@
+<ng-container *transloco="let t">
+  @switch (state()) {
+    @case ('failed') {
+      <div class="alert alert-warning py-2 small" role="alert">{{ t('play.roundsFailed') || 'Could not read the rounds: try again.' }}</div>
+    }
+    @case ('gone') {
+      <div class="alert alert-warning" role="alert">{{ t('play.challengeGone') || 'This round can not be shown: it may be deleted or hidden.' }}</div>
+    }
+    @case ('shown') {
+      @if (jigsaw(); as j) {
+        @if (play(); as round) {
+          <div class="text-center">
+            <!-- who challenges -->
+            <h1 class="page-title text-break">
+              <i class="bi bi-trophy me-2" aria-hidden="true"></i>
+              @if (mine()) { {{ t('play.challengeYours') || 'Your challenge' }} } @else { {{ t('play.challengeBy', { name: round.userName || t('jigsawPage.someone') }) || (round.userName || 'Someone') + ' challenges you!' }} }
+            </h1>
+            <h2 class="subsection-title text-break">{{ texts.of(j).name }}</h2>
+          </div>
+          @if (!noPicture()) {
+            <div class="round-picture mx-auto" [style.--app-picture-shape]="j.width / j.height" [style.--app-picture-width.px]="j.width">
+              <img appArriving class="d-block w-100 h-auto rounded" [src]="pictureUrl(j)" alt="" [width]="j.width" [height]="j.height" (error)="noPicture.set(true)">
+            </div>
+          }
+          <!-- the result of their round -->
+          <div class="text-center mt-3">
+            <div class="subsection-title">
+              @if (round.status === 'solved') {
+                <span class="badge text-bg-success me-2"><i class="bi bi-check-lg" aria-hidden="true"></i></span>{{ t('play.challengeSolved', { name: round.userName || t('jigsawPage.someone'), total: round.total }) || (round.userName || 'Someone') + ' solved all ' + round.total + ' pieces' }}
+              } @else {
+                {{ t('play.challengeInPlace', { name: round.userName || t('jigsawPage.someone'), matched: round.matched, total: round.total }) || (round.userName || 'Someone') + ': ' + round.matched + ' of ' + round.total + ' in place' }}
+              }
+            </div>
+            <div class="d-flex flex-wrap justify-content-center column-gap-3 text-body-secondary">
+              @if (timed() && round.elapsedMs) {
+                <span class="text-nowrap" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(round.elapsedMs) }}</span>
+              }
+              <span class="text-nowrap"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: round.total }) || round.total + ' pieces' }}</span>
+              <span class="text-nowrap" [title]="t('play.difficulty') || 'Difficulty'"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>{{ t('play.snap.' + level()) || level() }}</span>
+            </div>
+          </div>
+          <div class="text-center mt-3">
+            @if (stopped(); as why) {
+              <button type="button" class="btn btn-main btn-primary" disabled><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
+              <p class="small mt-2 mb-0" role="status">
+                @switch (why) {
+                  @case ('own') { {{ t('play.challengeOwn') || 'This is your own challenge: others take it with this button.' }} }
+                  @case ('solved') { {{ t('play.challengeSolvedAlready') || 'You have solved this already, so you can not take this challenge.' }} }
+                }
+              </p>
+            } @else if (needs() === 'logon') {
+              <p class="mb-2" role="status">{{ t('play.puzzelLogon') || 'Log on to put the puzzle together.' }}</p>
+              <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: comeBack }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.logon') || 'Logon' }}</a>
+            } @else if (asking()) {
+              <play-have-account [busy]="busy()" (continued)="take(true)" (account)="toAccount($event)" />
+            } @else {
+              <button type="button" class="btn btn-main btn-primary" [disabled]="busy()" (click)="take()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
+            }
+            @if (error()) {
+              <div class="alert alert-warning py-2 small mt-3" role="alert">{{ error() }}</div>
+            }
+          </div>
+          <!-- the whole challenge: everybody who finished it, the shortest time first -->
+          @if (results().length) {
+            <section class="challenge-results mx-auto mt-4" [attr.aria-label]="t('play.challengeResults') || 'Results'">
+              <h2 class="subsection-title text-center"><i class="bi bi-list-ol me-1" aria-hidden="true"></i>{{ t('play.challengeResults') || 'Results' }}</h2>
+              <app-challenge-players [rounds]="results()" [me]="me()" />
+            </section>
+          }
+        }
+      }
+    }
+  }
+</ng-container>

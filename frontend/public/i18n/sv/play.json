@@ -32,8 +32,7 @@
   "challengeTake": "Anta utmaningen",
   "challengeOwn": "Det här är din egen utmaning: andra antar den med den här knappen.",
   "challengeSolvedAlready": "Du har redan löst den här, så du kan inte anta utmaningen.",
-  "challengeSee": "Titta på rundan",
-  "challengeNote": "Att jämföra de två resultaten kommer senare.",
+  "challengeResults": "Resultat",
   "challengeAccepted": "Utmaningen antagen!",
   "challengeGone": "Den här rundan kan inte visas: den kan vara borttagen eller dold.",
   "backToRounds": "Tillbaka till omgångar",
@@ -124,7 +123,6 @@
   "accountEntry": "Konto",
   "preferences": "Anpassa",
   "allPreferences": "Alla inställningar",
-  "roundsSameCut": "Rundor med samma bitar",
   "roundsOfPicture": "Omgångar av den här bilden",
   "roundsFailed": "Kunde inte läsa omgångarna: försök igen.",
   "noPictureRounds": "Inga omgångar har spelats av den här bilden ännu.",
@@ -285,7 +283,6 @@
   "tileDetails": "Detaljer på bildrutorna",
   "detailLevels": {
     "none": "Inga",
-    "short": "Kort",
     "details": "Detaljer"
   },
   "publish": "Publicera",

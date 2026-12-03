@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-"Wij" betekent BlueBoot R&D AS, het bedrijf dat onderaan deze pagina staat. Wij zijn verantwoordelijk voor je persoonsgegevens in Karin's jigsaw. Vragen en verzoeken over je gegevens: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+"Wij" betekent Blueboot R&D AS, het bedrijf dat onderaan deze pagina staat. Wij zijn verantwoordelijk voor je persoonsgegevens in Karin's jigsaw. Vragen en verzoeken over je gegevens: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows, die de website tonen.
 

@@ -47,7 +47,7 @@ export class PlayChoosePictures {
   private page = 0;
 
   protected readonly tiles = computed(() =>
-    this.pictures()?.map((picture) => ({ id: picture.id, url: this.images.thumbUrl(picture), shape: TileShapes.of(picture.width, picture.height), name: this.texts.of(picture).name })) ?? null,
+    this.pictures()?.map((picture) => ({ id: picture.id, url: this.images.thumbUrl(picture), shape: TileShapes.of(picture.width, picture.height), name: this.texts.of(picture).name, private: picture.visibility === 'owner' })) ?? null,
   );
 
   /** The button was pressed: the choice is shown, or put away again. */

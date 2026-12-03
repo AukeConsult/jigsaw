@@ -32,8 +32,7 @@
   "challengeTake": "Relever le défi",
   "challengeOwn": "C’est votre propre défi : les autres le relèvent avec ce bouton.",
   "challengeSolvedAlready": "Vous avez déjà résolu ceci, vous ne pouvez donc pas relever ce défi.",
-  "challengeSee": "Voir la partie",
-  "challengeNote": "La comparaison des deux résultats viendra plus tard.",
+  "challengeResults": "Résultats",
   "challengeAccepted": "Défi accepté !",
   "challengeGone": "Cette partie ne peut pas être affichée : elle est peut-être supprimée ou masquée.",
   "backToRounds": "Retour aux parties",
@@ -124,7 +123,6 @@
   "accountEntry": "Compte",
   "preferences": "Régler",
   "allPreferences": "Toutes les préférences",
-  "roundsSameCut": "Parties avec les mêmes pièces",
   "roundsOfPicture": "Parties de cette image",
   "roundsFailed": "Impossible de lire les parties : réessaie.",
   "noPictureRounds": "Aucune partie n'a encore été jouée de cette image.",
@@ -285,7 +283,6 @@
   "tileDetails": "Détails sur les vignettes",
   "detailLevels": {
     "none": "Aucun",
-    "short": "Court",
     "details": "Détails"
   },
   "publish": "Publier",

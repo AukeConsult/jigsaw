@@ -1,6 +1,9 @@
-import { Component, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { WorkingBar } from '../../../app/jigsaw/working-bar/working-bar';
+import { Component, DestroyRef, ElementRef, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
+import { NavigationTrigger } from '../../../app/core/navigation-trigger';
+import { readPreference, writePreference } from '../../../app/core/preferences';
 import { FeedWords } from '../../../app/jigsaw/feed-words.service';
 import { FeedService, HomeTile, isPicture } from '../../../app/jigsaw/feed.service';
 import { FeedTile } from '../../../app/jigsaw/feed-tile/feed-tile';
@@ -15,19 +18,31 @@ import { ListView } from '../../list-view';
 import { PlayListFilter, listQuestion } from '../../play-list-filter';
 import { PlayCard } from '../play-card/play-card';
 
+/** how many pages are read on at most to find the tile that was pressed last */
+const FIND_PAGES = 40;
+const LAST_TILE = 'play.lastTile';
+
 /**
  * **The home page: the service decides what is on it** (`FeedEngine`, through `FeedService.home`: found, filtered and ordered there), and this draws the tiles in the order they come. All the jigsaws, the newest first, as cards (no search, no list view and no count), filtered by what the preferences chose: the next page when the end comes into view. **The tiles keep the shapes of their
  * pictures** and lie in lines that are filled from side to side (`.tile-rows` in `styles.scss`): all a tile says here is its shape (`TileShapes`).
+ * **The tile that was pressed last is kept as a preference (`play.lastTile`, the key of the tile), and when the person comes back to the home page by going back (Back, or the back of the browser: a visit by the logo or the menu starts at the top)
+ * the pages are read on until that tile is there, and it is scrolled to the middle, focused and lit for a moment; when it is not there at the end, the page is at its top** (`showTile`).
  */
 @Component({
   selector: 'play-cards',
-  imports: [TranslocoDirective, PlayCard, FeedTile, LoadMore],
+  imports: [TranslocoDirective, PlayCard, FeedTile, LoadMore, WorkingBar],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawList')],
   host: { class: 'd-block' },
   templateUrl: './play-cards.html',
 })
 export class PlayCards implements OnInit {
   protected readonly users = inject(JigsawUserService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  /** the page is opened by going back (not by a press on the logo or in the menu): the tile that was pressed last is found again */
+  private readonly returning = inject(NavigationTrigger).wentBack;
+  /** the tile pressed last, by its key (kept on the device: `play.lastTile`; read when the page is made) */
+  private readonly lastTile = readPreference<string>(LAST_TILE, '', (v): v is string => typeof v === 'string');
+
   private readonly list = inject(PlayListFilter);
   private readonly feed = inject(FeedService);
   /** what the home page shows: here, whether only the favorites or only the solved are listed (the heart and the check on the top of the page) */
@@ -56,6 +71,9 @@ export class PlayCards implements OnInit {
     return picture.packageId ? (this.packageNames().get(picture.packageId) ?? '') : null;
   }
   readonly loading = signal(true);
+  /** the first page is read again while the tiles of the last answer are still shown (not the first time, which has its own wait, and not the next page, which `app-load-more` shows) */
+  protected readonly reloading = computed(() => this.loading() && this.page1() && this.tiles().length > 0);
+  private readonly page1 = signal(true);
   readonly failed = signal(false);
   private page = 1;
   /** only the answer to the last question is used */
@@ -67,6 +85,13 @@ export class PlayCards implements OnInit {
   protected readonly filtered = signal(false);
 
   constructor() {
+    // A tile was pressed: its key is kept before the press is handled. The press may open the next page at once and take this list away, so a listener on the tile itself (or a write by an effect) would come too late; this one is on the way down to the tile (capture).
+    const remember = (event: Event) => {
+      const key = (event.target as Element).closest('[data-tile]')?.getAttribute('data-tile');
+      if (key) writePreference(LAST_TILE, key);
+    };
+    this.host.nativeElement.addEventListener('click', remember, true);
+    inject(DestroyRef).onDestroy(() => this.host.nativeElement.removeEventListener('click', remember, true));
     // the heart Favorites on the top of the page: the list is asked for again, from the first page
     effect(() => {
       this.view.favorites();
@@ -84,10 +109,37 @@ export class PlayCards implements OnInit {
     this.started = true;
     void this.feed.load(); // the packages by name, for the mark on their pictures
     await this.load(1);
+    if (this.returning && this.lastTile) await this.showTile(this.lastTile);
+  }
+
+  /** Reads the pages on until the tile is there (at most `FIND_PAGES` of them, and not when it is gone), then scrolls to it, focuses it and lights it for a moment; a tile that is not there after the pages are read leaves the page at its top. */
+  private async showTile(key: string): Promise<void> {
+    for (let more = 0; more < FIND_PAGES && !this.tiles().some((tile) => tile.key === key) && this.hasMore() && !this.failed(); more++) await this.load(this.page + 1);
+    if (!this.tiles().some((tile) => tile.key === key)) {
+      // it is not there (gone, hidden, or not among what is asked for now): the page is at its top
+      const box = this.host.nativeElement.closest('.play-scroll') ?? document.scrollingElement;
+      return box?.scrollTo({ top: 0 });
+    }
+    const tile = () => this.host.nativeElement.querySelector<HTMLElement>(`[data-tile="${CSS.escape(key)}"]`);
+    const reveal = () => tile()?.scrollIntoView({ block: 'center' });
+    setTimeout(() => {
+      const found = tile();
+      if (!found) return;
+      reveal();
+      found.focus({ preventScroll: true });
+      found.classList.add('tile-returned');
+      setTimeout(() => found.classList.remove('tile-returned'), 2600);
+    }, 50); // (after the tiles are drawn)
+    setTimeout(() => {
+      // what is above the tiles may have grown meanwhile (the band of the rounds that are going is read after the page is drawn): once more, when the tile is not in the middle of the window any more
+      const rect = tile()?.getBoundingClientRect();
+      if (rect && (rect.bottom < 0 || rect.top > window.innerHeight)) reveal();
+    }, 700);
   }
 
   private async load(page: number): Promise<void> {
     const ticket = ++this.ticket;
+    this.page1.set(page === 1);
     this.loading.set(true);
     try {
       const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}) }; // only the favorites or the solved ones of the user, when the heart or the check says so (nobody plays: none, so everything)

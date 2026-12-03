@@ -32,8 +32,7 @@
   "challengeTake": "Aceitar o desafio",
   "challengeOwn": "Este é o seu próprio desafio: os outros aceitam-no com este botão.",
   "challengeSolvedAlready": "Já concluiu isto, por isso não pode aceitar este desafio.",
-  "challengeSee": "Ver a ronda",
-  "challengeNote": "A comparação dos dois resultados virá mais tarde.",
+  "challengeResults": "Resultados",
   "challengeAccepted": "Desafio aceite!",
   "challengeGone": "Esta ronda não pode ser mostrada: pode ter sido eliminada ou ocultada.",
   "backToRounds": "Voltar às rondas",
@@ -124,7 +123,6 @@
   "accountEntry": "Conta",
   "preferences": "Ajustar",
   "allPreferences": "Todas as preferências",
-  "roundsSameCut": "Rondas com as mesmas peças",
   "roundsOfPicture": "Rondas desta imagem",
   "roundsFailed": "Não foi possível ler as rondas: tente de novo.",
   "noPictureRounds": "Ainda não foram jogadas rondas desta imagem.",
@@ -285,7 +283,6 @@
   "tileDetails": "Detalhes nos mosaicos das imagens",
   "detailLevels": {
     "none": "Nenhum",
-    "short": "Curto",
     "details": "Detalhes"
   },
   "publish": "Publicar",

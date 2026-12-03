@@ -22,7 +22,7 @@
   "yesReset": "はい、ラウンドを削除します",
   "couldNotResetRounds": "ラウンドを削除できませんでした。削除できるのは所有者だけです。",
   "roundProtected": "ロック中：このアカウントのサインインで開始されました",
-  "startTitle": "組み立てるピースの数と難易度を選びます",
+  "startTitle": "この画像をパズルで遊ぶ",
   "startPieces": "ピース",
   "startGo": "ラウンドを始める",
   "startSolved": "完成",

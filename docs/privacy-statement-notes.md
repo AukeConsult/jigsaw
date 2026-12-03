@@ -12,7 +12,7 @@ Goes with the privacy statement (now in the app, `frontend/public/i18n/<language
 4. **Deleting the account** (terms §6) lists what goes, but not that the Firebase sign-in and the record `user-account/<uid>` stay. Karin's jigsaw has no way to delete them.
 5. **"A picture you add may be sent to ... OpenAI"**: in practice every new picture whose name, categories or motive difficulty is left empty is sent, and names and descriptions are sent for translation, private and hidden pictures included.
 6. **Not mentioned in the terms:** the sign-in data and that it is shared with Seven Friends, what anyone can read about an account, that the file name is kept, and server logs.
-7. **Who is who:** the terms and the fine print name BlueBoot R&D AS; the about page says a person (Karin Auke) provides the app and gives support. Both pages give a Gmail address as the contact. It is left out of the draft on purpose.
+7. **Who is who:** the terms and the fine print name Blueboot R&D AS; the about page says a person (Karin Auke) provides the app and gives support. Both pages give a Gmail address as the contact. It is left out of the draft on purpose.
 8. The terms do not link to a privacy statement. Add the link when the statement goes into the app, and update the date.
 
 ## Things in the code that affect privacy (nothing changed)

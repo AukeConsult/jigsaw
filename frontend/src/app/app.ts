@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AppUpdate } from './core/app-update';
+import { NavigationTrigger } from './core/navigation-trigger';
 import { onAccountChangedElsewhere } from './core/stored-user';
 
 /**
@@ -17,6 +18,7 @@ export class App {
   /** starts to look for a newer version of the web app, and loads it again when another tab changes which account is active */
   constructor() {
     inject(AppUpdate);
+    inject(NavigationTrigger); // starts to see how each page is reached (by going back or not)
     onAccountChangedElsewhere(() => location.reload());
   }
 

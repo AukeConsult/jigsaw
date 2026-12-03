@@ -32,8 +32,7 @@
   "challengeTake": "Accetta la sfida",
   "challengeOwn": "Questa è la tua sfida: gli altri la accettano con questo pulsante.",
   "challengeSolvedAlready": "Lo hai già risolto, quindi non puoi accettare questa sfida.",
-  "challengeSee": "Vedi la partita",
-  "challengeNote": "Il confronto tra i due risultati arriverà più avanti.",
+  "challengeResults": "Risultati",
   "challengeAccepted": "Sfida accettata!",
   "challengeGone": "Questa partita non può essere mostrata: potrebbe essere stata eliminata o nascosta.",
   "backToRounds": "Indietro alle partite",
@@ -124,7 +123,6 @@
   "accountEntry": "Account",
   "preferences": "Regola",
   "allPreferences": "Tutte le preferenze",
-  "roundsSameCut": "Partite con gli stessi pezzi",
   "roundsOfPicture": "Partite di questa immagine",
   "roundsFailed": "Impossibile leggere le partite: riprova.",
   "noPictureRounds": "Non è ancora stata giocata nessuna partita di questa immagine.",
@@ -285,7 +283,6 @@
   "tileDetails": "Dettagli sui riquadri delle immagini",
   "detailLevels": {
     "none": "Nessuno",
-    "short": "Breve",
     "details": "Dettagli"
   },
   "publish": "Pubblica",

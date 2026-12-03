@@ -1,6 +1,6 @@
 # Declaração de privacidade
 
-"Nós" significa a BlueBoot R&D AS, a empresa indicada no fundo desta página. Somos responsáveis pelos seus dados pessoais em Karin's jigsaw. Perguntas e pedidos sobre os seus dados: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+"Nós" significa a Blueboot R&D AS, a empresa indicada no fundo desta página. Somos responsáveis pelos seus dados pessoais em Karin's jigsaw. Perguntas e pedidos sobre os seus dados: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 Esta declaração abrange o site e as aplicações Android, iPhone e Windows, que mostram o site.
 

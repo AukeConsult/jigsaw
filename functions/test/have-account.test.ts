@@ -95,7 +95,7 @@ describe("the dialogs of play-have-account", () => {
   });
 
   it("is the one way every page goes to the sign-in page, both ways to /login", () => {
-    for (const file of ["pages/round/round.ts", "pages/challenge/challenge.ts", "components/picture-form/picture-form.ts", "pages/account/account.ts", "components/keep-notice/keep-notice.ts", "../app/jigsaw/share-button/share-button.ts"]) {
+    for (const file of ["pages/round/round.ts", "components/challenge-view/challenge-view.ts", "components/picture-form/picture-form.ts", "pages/account/account.ts", "components/keep-notice/keep-notice.ts", "../app/jigsaw/share-button/share-button.ts"]) {
       const code = front(file);
       expect(code, file).toContain("this.landing.toLogin(");
       expect(code, file).not.toContain("'/play/account' : '/login'");

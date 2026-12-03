@@ -32,8 +32,7 @@
   "challengeTake": "Take the challenge",
   "challengeOwn": "This is your own challenge: others take it with this button.",
   "challengeSolvedAlready": "You have solved this already, so you can not take this challenge.",
-  "challengeSee": "See the round",
-  "challengeNote": "Comparing the two results comes later.",
+  "challengeResults": "Results",
   "challengeAccepted": "Challenge accepted!",
   "challengeGone": "This round can not be shown: it may be deleted or hidden.",
   "backToRounds": "Back to rounds",
@@ -124,7 +123,6 @@
   "accountEntry": "Account",
   "preferences": "Adjust",
   "allPreferences": "All preferences",
-  "roundsSameCut": "Rounds with the same pieces",
   "roundsOfPicture": "Rounds of this picture",
   "roundsFailed": "Could not read the rounds: try again.",
   "noPictureRounds": "No rounds have been played of this picture yet.",
@@ -285,7 +283,6 @@
   "tileDetails": "Details on the picture tiles",
   "detailLevels": {
     "none": "None",
-    "short": "Short",
     "details": "Details"
   },
   "publish": "Publish",

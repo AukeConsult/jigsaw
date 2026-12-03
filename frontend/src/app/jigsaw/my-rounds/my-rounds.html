@@ -5,7 +5,7 @@
         <div class="position-relative">
           <div #row class="card-row" (scroll)="update()">
             @for (item of mine(); track item.game.play.id) {
-              <app-jigsaw-card [jigsaw]="item.jigsaw" [route]="['/play/jigsaw', item.jigsaw.id]">
+              <app-jigsaw-card [jigsaw]="item.jigsaw" [route]="['/play/jigsaw', item.jigsaw.id]" [private]="!!item.game.play.private">
                 @if (!item.jigsaw.noShare) {
                   <app-challenge-button class="position-absolute top-0 end-0 m-1 z-2" [jigsawId]="item.game.jigsaw.id" [playId]="item.game.play.id" [onPicture]="true" />
                 }

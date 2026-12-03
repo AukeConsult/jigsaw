@@ -1,6 +1,6 @@
 # Privatlivspolitik
 
-"Vi" betyder BlueBoot R&D AS, selskabet, der er nævnt nederst på siden. Vi er ansvarlige for dine personoplysninger i Karin's jigsaw. Spørgsmål og henvendelser om dine oplysninger: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+"Vi" betyder Blueboot R&D AS, selskabet, der er nævnt nederst på siden. Vi er ansvarlige for dine personoplysninger i Karin's jigsaw. Spørgsmål og henvendelser om dine oplysninger: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser webstedet.
 

@@ -32,8 +32,7 @@
   "challengeTake": "Ta utfordringen",
   "challengeOwn": "Dette er din egen utfordring: andre tar den med denne knappen.",
   "challengeSolvedAlready": "Du har allerede løst denne, så du kan ikke ta utfordringen.",
-  "challengeSee": "Se runden",
-  "challengeNote": "Å sammenligne de to resultatene kommer senere.",
+  "challengeResults": "Resultater",
   "challengeAccepted": "Utfordring akseptert!",
   "challengeGone": "Denne runden kan ikke vises: den kan være slettet eller skjult.",
   "backToRounds": "Tilbake til runder",
@@ -124,7 +123,6 @@
   "accountEntry": "Konto",
   "preferences": "Tilpass",
   "allPreferences": "Alle innstillinger",
-  "roundsSameCut": "Runder med de samme brikkene",
   "roundsOfPicture": "Runder av dette bildet",
   "roundsFailed": "Kunne ikke lese rundene: prøv igjen.",
   "noPictureRounds": "Det er ikke spilt noen runder av dette bildet ennå.",
@@ -285,7 +283,6 @@
   "tileDetails": "Detaljer på bildene",
   "detailLevels": {
     "none": "Ingen",
-    "short": "Kort",
     "details": "Detaljer"
   },
   "publish": "Publiser",

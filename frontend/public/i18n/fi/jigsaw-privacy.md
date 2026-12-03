@@ -1,6 +1,6 @@
 # Tietosuojaseloste
 
-”Me” tarkoittaa yritystä BlueBoot R&D AS, joka mainitaan sivun alareunassa. Vastaamme henkilötiedoistasi Karin's jigsaw -sovelluksessa. Kysymykset ja pyynnöt tiedoistasi: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+”Me” tarkoittaa yritystä Blueboot R&D AS, joka mainitaan sivun alareunassa. Vastaamme henkilötiedoistasi Karin's jigsaw -sovelluksessa. Kysymykset ja pyynnöt tiedoistasi: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jotka näyttävät sivuston.
 

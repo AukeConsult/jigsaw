@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-«Noi» indica BlueBoot R&D AS, la società indicata in fondo a questa pagina. Siamo responsabili dei tuoi dati personali in Karin's jigsaw. Domande e richieste sui tuoi dati: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+«Noi» indica Blueboot R&D AS, la società indicata in fondo a questa pagina. Siamo responsabili dei tuoi dati personali in Karin's jigsaw. Domande e richieste sui tuoi dati: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 Questa informativa riguarda il sito web e le app per Android, iPhone e Windows, che mostrano il sito web.
 

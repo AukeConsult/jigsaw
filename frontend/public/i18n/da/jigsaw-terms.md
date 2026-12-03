@@ -1,6 +1,6 @@
 # Brugsvilkår
 
-"Vi" betyder BlueBoot R&D AS, selskabet, der er nævnt nederst på siden.
+"Vi" betyder Blueboot R&D AS, selskabet, der er nævnt nederst på siden.
 
 ## 1. Brug på eget ansvar
 

@@ -30,7 +30,7 @@
             @if (view.details()) {
               <section class="card shadow" [attr.aria-label]="t('play.puzzelDetails') || 'Round'">
                 <div class="card-header d-flex align-items-center gap-2 py-2">
-                  <h2 class="subsection-title m-0"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>{{ t('play.puzzelDetails') || 'Round' }}</h2>
+                  <h2 class="subsection-title m-0"><i class="bi me-2" [class]="roundIcon" aria-hidden="true"></i>{{ t('play.puzzelDetails') || 'Round' }}</h2>
                   <button type="button" class="btn-close ms-auto" [attr.aria-label]="t('play.puzzelClose') || 'Close'" (click)="view.details.set(false)"></button>
                 </div>
                 <div class="card-body">

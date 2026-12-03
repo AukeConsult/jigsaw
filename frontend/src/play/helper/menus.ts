@@ -1,3 +1,5 @@
+import { PICTURES_ICON, PICTURE_ICON } from '../../app/jigsaw/picture-icon';
+import { ROUND_ICON } from '../../app/jigsaw/round-icon';
 import { ListToggle } from '../list-view';
 import { PuzzelToggle } from '../puzzel-view';
 import { cameraWay, isInApp } from '../../app/core/platform';
@@ -65,7 +67,7 @@ const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', 
 const PERSON: PlayMenuItem = { ...LOGON, iconOnly: true };
 
 /** The entry that adds a picture: its page is one of the user's pages (`/play/mine/...`), so a press switches to the user menu. It is in the user menu. */
-const ADD_PICTURE: PlayMenuItem = { icon: 'bi-plus-square', route: '/play/mine/addpicture', key: 'play.addPicture', english: 'Add picture' };
+const ADD_PICTURE: PlayMenuItem = { icon: PICTURE_ICON, route: '/play/mine/addpicture', key: 'play.addPicture', english: 'Add picture' };
 
 /** The entry that takes a photo to make a picture of, the last of all: the camera opens at once, and the photo goes to Add picture. */
 const TAKE_PHOTO: PlayMenuItem = { icon: 'bi-camera', photo: true, key: 'play.takePhoto', english: 'Take a photo' };
@@ -74,7 +76,7 @@ const TAKE_PHOTO: PlayMenuItem = { icon: 'bi-camera', photo: true, key: 'play.ta
 const newPicture = (): readonly PlayMenuItem[] => (cameraWay() ? [ADD_PICTURE, TAKE_PHOTO] : [ADD_PICTURE]);
 
 /** The entry to the user's own pages (their pictures, rounds and, for a publisher, what they publish), with the user menu. */
-const MY_STUFF: PlayMenuItem = { icon: 'bi-folder', route: '/play/mine', key: 'play.myUser', english: 'My stuff' };
+const MY_STUFF: PlayMenuItem = { icon: 'bi-person-lines-fill', route: '/play/mine', key: 'play.myUser', english: 'My stuff' };
 
 /** The entry that chooses which pictures are listed; it has a dot while any choice is made. */
 const FILTER: PlayMenuItem = { icon: 'bi-funnel', route: '/play/prefs', key: 'play.picturePreferences', english: 'Filter', mark: 'filter' };
@@ -86,7 +88,7 @@ const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 const PACKAGES: PlayMenuItem = { icon: 'bi-box-seam', route: '/play/packages', key: 'play.allPackages', english: 'Packages' };
 
 /** The entry to everybody's public rounds, on the home page only. */
-const ALL_ROUNDS: PlayMenuItem = { icon: 'bi-people', route: '/play/rounds', key: 'play.allRounds', english: 'Rounds' };
+const ALL_ROUNDS: PlayMenuItem = { icon: ROUND_ICON, route: '/play/rounds', key: 'play.allRounds', english: 'Rounds' };
 
 /** In the menu of a puzzle opened from everybody's rounds: the way back to them. */
 const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/rounds', fromRounds: true, key: 'play.backToRounds', english: 'Back to rounds' };
@@ -159,8 +161,8 @@ export const jigsawMenu: PlayMenu = (user) => [
   BRAND,
   BACK_TO_ROUNDS,
   ...(user ? [MY_STUFF] : []),
-  { icon: 'bi-image', toggle: 'help', ownRound: true, key: 'play.puzzelHelp', english: 'Whole picture' },
-  { icon: 'bi-card-list', toggle: 'details', key: 'play.puzzelDetails', english: 'Round' },
+  { icon: PICTURE_ICON, toggle: 'help', ownRound: true, key: 'play.puzzelHelp', english: 'Whole picture' },
+  { icon: ROUND_ICON, toggle: 'details', key: 'play.puzzelDetails', english: 'Round' },
   { icon: 'bi-bounding-box', toggle: 'edges', ownRound: true, key: 'play.puzzelEdges', english: 'Edges only' },
   { icon: 'bi-palette', toggle: 'look', ownRound: true, key: 'play.puzzelTable', english: 'Look' },
   { icon: 'bi-arrows-fullscreen', toggle: 'fullscreen', ownRound: true, key: 'play.fullScreen', english: 'Full screen' },
@@ -168,7 +170,7 @@ export const jigsawMenu: PlayMenu = (user) => [
 ];
 
 /** The menu of the page of a picture (where it is changed, and its rounds are): the way home and the way back to the list of the user's pictures. */
-export const pictureMenu: PlayMenu = () => [BRAND, { icon: 'bi-images', route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' }, HELP];
+export const pictureMenu: PlayMenu = () => [BRAND, { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' }, HELP];
 
 /** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a visit begins on, which have their own buttons (the challenge page, the welcome page of a picture and the welcome splash). */
 export const nullMenu: PlayMenu = () => null;
@@ -182,8 +184,8 @@ export const mineMenu: PlayMenu = (user, may) =>
     ? [
         BRAND,
         ...(may.packages ? [{ icon: 'bi-box-seam', route: '/play/mine/my-packages', key: 'play.myPackages', english: 'My packages' }] : []),
-        { icon: 'bi-images', route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' },
-        { icon: 'bi-play-circle', route: '/play/mine/rounds', key: 'play.myRounds', english: 'My rounds' },
+        { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' },
+        { icon: ROUND_ICON, route: '/play/mine/rounds', key: 'play.myRounds', english: 'My rounds' },
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),
         HELP,

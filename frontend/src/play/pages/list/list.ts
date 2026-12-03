@@ -28,10 +28,13 @@ import { ListView } from '../../list-view';
       <section class="mb-4" [attr.aria-label]="t('play.jigsaws') || 'Jigsaws'">
         <!-- everybody knows these are jigsaws: the heading is only for a screen reader -->
         <h2 class="visually-hidden">{{ t('play.jigsaws') || 'Jigsaws' }}</h2>
-        <!-- quick choices, only icons: only the favorites (the heart, while there are some), and the size of the tiles (the same choice as in the preferences) -->
-        <div class="d-flex justify-content-end gap-2 mb-2">
-          <app-favorites-switch [(only)]="view.favorites" />
-          <app-solved-switch [(only)]="view.solved" />
+        <!-- quick choices, only icons: which pictures (the heart and the check, while there are some), how much the tiles tell and the size of the tiles (the same choices as in the preferences).
+             The room between the groups is wider than between the icons of one group, so the groups can be told apart -->
+        <div class="d-flex align-items-center justify-content-end gap-4 mb-2">
+          <div class="d-flex align-items-center gap-3">
+            <app-favorites-switch [(only)]="view.favorites" />
+            <app-solved-switch [(only)]="view.solved" />
+          </div>
           <app-tile-details-switch />
           <app-tile-size-switch />
         </div>

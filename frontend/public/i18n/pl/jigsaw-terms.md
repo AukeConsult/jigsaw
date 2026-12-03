@@ -1,6 +1,6 @@
 # Warunki korzystania
 
-„My” oznacza BlueBoot R&D AS, firmę wymienioną na dole tej strony.
+„My” oznacza Blueboot R&D AS, firmę wymienioną na dole tej strony.
 
 ## 1. Korzystanie na własne ryzyko
 

@@ -11,7 +11,7 @@
           <p class="text-body-secondary mb-3">{{ t('play.noPictures') || 'You have no pictures yet.' }}</p>
         <div class="d-flex flex-wrap justify-content-center gap-2">
           <!-- the way on is adding a picture -->
-          <a class="btn btn-main btn-primary" routerLink="/play/mine/addpicture"><i class="bi bi-image" aria-hidden="true"></i>{{ t('play.addPicture') || 'Add picture' }}</a>
+          <a class="btn btn-main btn-primary" routerLink="/play/mine/addpicture"><i class="bi" [class]="pictureIcon" aria-hidden="true"></i>{{ t('play.addPicture') || 'Add picture' }}</a>
         </div>
         </div>
       } @else {
@@ -53,14 +53,18 @@
           </div>
           <!-- rows or cards, and for cards only the picture or also what is told about it (both kept on the device) -->
           <!-- quick choices, only icons: only the favorites, what a card shows (cards only), the size of the tiles (a size means tiles, so there is no icon for cards), and the rows -->
-          <div class="d-flex align-items-center gap-2 ms-auto">
-            <app-favorites-switch [(only)]="onlyFavorites" />
-            <app-solved-switch [(only)]="onlySolved" />
+          <div class="d-flex align-items-center gap-4 ms-auto">
+            <div class="d-flex align-items-center gap-3">
+              <app-favorites-switch [(only)]="onlyFavorites" />
+              <app-solved-switch [(only)]="onlySolved" />
+            </div>
             <app-view-switch show="cardInfo" [(view)]="view" [(cardInfo)]="cardInfo" />
             <app-tile-size-switch [active]="view() === 'cards'" (picked)="view.set('cards')" />
             <app-view-switch show="view" [(view)]="view" [(cardInfo)]="cardInfo" [cardsButton]="false" />
           </div>
         </div>
+        <!-- a choice above is being answered: a thin moving line, over the list that is still there -->
+        <app-working-bar class="mb-2" [active]="mineReloading()" />
         <!-- tick jigsaws, and change who sees them or delete them all at once -->
         <div class="toolbar mb-2">
           <div class="form-check mb-0">
@@ -119,6 +123,12 @@
                         <ng-container *ngTemplateOutlet="thumb; context: { $implicit: item }" />
                       </div>
                       <ng-container *ngTemplateOutlet="mark; context: { $implicit: item }" />
+                      @if (item.visibility === 'owner') {
+                        <!-- a private picture: the tiny lock in the lower left corner, as on a card -->
+                        <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 pe-none">
+                          <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+                        </div>
+                      }
                       <a class="stretched-link" [routerLink]="link(item)" [title]="texts.of(item).name" [attr.aria-label]="texts.of(item).name"></a>
                     </div>
                     <div class="round-info">
@@ -156,10 +166,15 @@
                         <ng-container *ngTemplateOutlet="thumb; context: { $implicit: item }" />
                       </div>
                       <ng-container *ngTemplateOutlet="mark; context: { $implicit: item }" />
-                      @if (item.packageId) {
-                        <!-- in a package: its name on the picture, a way to the package (over the link that covers the card) -->
-                        <app-package-mark class="package-mark position-absolute bottom-0 start-0 m-1 z-2" [packageId]="item.packageId" />
-                      }
+                      <!-- the lower left corner: the lock of a private picture, and, in a package, its name on the picture, a way to the package (over the link that covers the card) -->
+                      <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 z-2 d-flex align-items-end gap-1 pe-none">
+                        @if (item.visibility === 'owner') {
+                          <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+                        }
+                        @if (item.packageId) {
+                          <app-package-mark class="package-mark pe-auto" [packageId]="item.packageId" />
+                        }
+                      </div>
                       @if (cardInfo() === 'info') {
                         <a class="stretched-link" [routerLink]="link(item)" [title]="texts.of(item).name" [attr.aria-label]="texts.of(item).name"></a>
                       }
@@ -214,7 +229,7 @@
   <!-- who sees it, as a tiny mark in the lower right corner of the picture: the icon of the filter above the list -->
   <ng-template #mark let-item>
     @for (v of visibilityChoices; track v.value) {
-      @if (v.value === (item.visibility ?? 'everyone')) {
+      @if (v.value === (item.visibility ?? 'everyone') && v.value !== 'owner') {
         <span class="picture-mark badge position-absolute bottom-0 end-0 m-1 pe-none" role="img" [attr.aria-label]="t(v.label) || v.english"><i class="bi" [class]="v.icon" aria-hidden="true"></i></span>
       }
     }

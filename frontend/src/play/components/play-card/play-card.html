@@ -28,12 +28,17 @@
           <i class="bi" [class.bi-heart]="!favorite()" [class.bi-heart-fill]="favorite()" aria-hidden="true"></i>
         </button>
       }
-      @if (packageName() !== null && item.packageId) {
-        <!-- from a package the person has: a mark in the bottom left corner of the picture, which leads to the package (its name is in the tooltip, and on the page before the puzzle) -->
-        <a class="badge text-bg-warning text-decoration-none position-absolute bottom-0 start-0 m-1" [routerLink]="['/play/package', item.packageId]" [title]="packageName() || t('play.feed.packageOne') || 'Package'" [attr.aria-label]="packageName() || t('play.feed.packageOne') || 'Package'">
+      <!-- the lower left corner: the lock of a private picture (only its owner sees it), and the mark of a package the person has, which leads to the package (its name is in the tooltip, and on the page before the puzzle) -->
+      <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 d-flex align-items-end gap-1 pe-none">
+        @if (item.visibility === 'owner') {
+          <span class="picture-mark badge" role="img" [attr.aria-label]="t('play.onlyYou') || 'Only you see it'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+        }
+        @if (packageName() !== null && item.packageId) {
+        <a class="badge text-bg-warning text-decoration-none pe-auto" [routerLink]="['/play/package', item.packageId]" [title]="packageName() || t('play.feed.packageOne') || 'Package'" [attr.aria-label]="packageName() || t('play.feed.packageOne') || 'Package'">
           <i class="bi bi-box-seam" aria-hidden="true"></i>
         </a>
-      }
+        }
+      </div>
       <!-- the lower right corner: who the picture is from, stamped on it (the alias of the account; the name that was kept, for one whose account is not known), and the lock of a picture of a package the person has not got -->
       <div class="picture-corner position-absolute bottom-0 end-0 m-1 d-flex justify-content-end align-items-end gap-1 pe-none">
         @if (stamp() ? alias() || item.author : ''; as from) {

@@ -1,6 +1,6 @@
 # Personvernerklæring
 
-«Vi» betyr BlueBoot R&D AS, selskapet som er nevnt nederst på siden. Vi er ansvarlige for personopplysningene dine i Karin's jigsaw. Spørsmål og henvendelser om opplysningene dine: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+«Vi» betyr Blueboot R&D AS, selskapet som er nevnt nederst på siden. Vi er ansvarlige for personopplysningene dine i Karin's jigsaw. Spørsmål og henvendelser om opplysningene dine: [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
 
 Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som viser nettstedet.
 

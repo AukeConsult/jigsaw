@@ -7,7 +7,7 @@
       </div>
       <div class="round-info">
         <!-- pressing anywhere on the row leads to the challenge: the link covers the row -->
-        <a class="text-name text-decoration-none stretched-link" [routerLink]="link()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ texts.of(c.jigsaw).name }}</a>
+        <a class="text-name text-decoration-none stretched-link" [href]="href()" (click)="press($event)"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ texts.of(c.jigsaw).name }}</a>
         <ng-container *ngTemplateOutlet="facts" />
         <ng-container *ngTemplateOutlet="players" />
       </div>
@@ -19,12 +19,13 @@
       </div>
       @if (cardInfo() === 'info') {
         <div class="p-2 text-break">
-          <a class="d-block card-name text-name text-decoration-none stretched-link" [routerLink]="link()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ texts.of(c.jigsaw).name }}</a>
+          <!-- no title on a card: the players and their times are what it is for (the picture says which, the name is its tooltip and what a screen reader says) -->
+          <a class="stretched-link" [href]="href()" (click)="press($event)" [title]="texts.of(c.jigsaw).name" [attr.aria-label]="texts.of(c.jigsaw).name"></a>
           <ng-container *ngTemplateOutlet="facts" />
           <ng-container *ngTemplateOutlet="players" />
         </div>
       } @else {
-        <a class="stretched-link" [routerLink]="link()" [title]="texts.of(c.jigsaw).name" [attr.aria-label]="texts.of(c.jigsaw).name"></a>
+        <a class="stretched-link" [href]="href()" (click)="press($event)" [title]="texts.of(c.jigsaw).name" [attr.aria-label]="texts.of(c.jigsaw).name"></a>
         <!-- only the picture: the number of pieces is said on it -->
         <div class="position-absolute bottom-0 start-0 m-1 pe-none">
           <span class="badge text-bg-primary"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: c.pieces }) || c.pieces + ' pieces' }}</span>
@@ -46,27 +47,8 @@
       <span [title]="t('play.difficulty') || 'Difficulty'"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>{{ t('play.snap.' + level()) || level() }}</span>
     </div>
   </ng-template>
-  <!-- the people who played it, the shortest time first: all in the tiny size -->
+  <!-- the top three of the people who played it, the shortest time first, all in the tiny size (the page of the challenge has them all) -->
   <ng-template #players>
-    <ol class="tiny list-unstyled mb-0 mt-1">
-      @for (r of c.rounds; track r.id; let i = $index) {
-        <li class="d-flex flex-wrap align-items-baseline column-gap-2">
-          <span class="text-body-secondary">{{ i + 1 }}.</span>
-          @if (r.userId === me()) {
-            <span class="badge text-bg-dark"><i class="bi bi-person-fill me-1" aria-hidden="true"></i>{{ t('jigsawPage.yours') || 'Yours' }}</span>
-          } @else {
-            <span class="text-author">{{ r.userName || t('jigsawPage.someone') || 'Someone' }}</span>
-          }
-          @if (r.elapsedMs && r.timed !== false) {
-            <span class="ms-auto text-nowrap" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(r.elapsedMs) }}</span>
-          } @else {
-            <span class="ms-auto badge text-bg-success"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawPage.solved') || 'Solved' }}</span>
-          }
-        </li>
-      }
-    </ol>
-    @if (c.more) {
-      <div class="tiny text-body-secondary mt-1">{{ t('play.challengesMore', { count: c.more }) || 'and ' + c.more + ' more' }}</div>
-    }
+    <app-challenge-players class="tiny mt-1" [rounds]="c.rounds" [me]="me()" [more]="c.more" />
   </ng-template>
 </ng-container>

@@ -305,15 +305,6 @@ export class Plays {
     return play.challengeId ?? play.id;
   }
 
-  /**
-   * Whether two rounds of one jigsaw are played with the very same pieces: the rounds of a ready jigsaw always are (it is cut once); of a picture, only those of one challenge, which all took the cut of its first
-   * round, since every other round of a picture has edges of its own, whatever its number of pieces.
-   */
-  static sameCut(a: Pick<PlaySpec, 'id' | 'cut' | 'challengeId'>, b: Pick<PlaySpec, 'id' | 'cut' | 'challengeId'>): boolean {
-    if (!a.cut || !b.cut) return !a.cut && !b.cut;
-    return Plays.challengeIdOf(a) === Plays.challengeIdOf(b);
-  }
-
   /** The number of pieces to have chosen when the round is started: the offered one nearest to the one the person chose last time, one that is not in `avoid` (sizes already solved) if there is one; none when nothing is offered. */
   static choiceNear(options: readonly PieceChoice[], wanted: number, avoid: readonly number[] = []): PieceChoice | undefined {
     const open = options.filter((o) => !avoid.includes(o.count));

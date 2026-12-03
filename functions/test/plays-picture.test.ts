@@ -82,7 +82,7 @@ describe("who a round is started for", () => {
 });
 
 describe("taking the challenge of a round", () => {
-  it("marks the round challenged and every round that takes it with one id, through a chain and a start over, and only those are the same cut", async () => {
+  it("marks the round challenged and every round that takes it with one id, through a chain and a start over, and the chain stays through a start over", async () => {
     const { app, picture } = await setup();
     const first = (await as(app, "anna").post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(big, 40) })).body as PlaySpec;
     expect(first).not.toHaveProperty("challengeId");
@@ -92,13 +92,9 @@ describe("taking the challenge of a round", () => {
     const marked = (await as(app, "anna").get(`${startUrl(picture.id)}/${first.id}`)).body.play as PlaySpec;
     expect([marked.challengeId, second.challengeId, third.challengeId]).toEqual([first.id, first.id, first.id]);
     expect(own).not.toHaveProperty("challengeId");
-    expect([marked, second, third, own].map((round) => Plays.sameCut(round, third))).toEqual([true, true, true, false]);
     const again = Plays.restart(third, Plays.jigsawFor(picture, third), await piecesOf(app, picture.id, first.id), Date.now());
     expect("play" in again && again.play.challengeId).toBe(first.id);
     expect(Plays.stored(third).challengeId).toBe(first.id);
-    // a ready jigsaw is cut once: its rounds have no cut of their own and are all the same
-    expect(Plays.sameCut({ id: "a" }, { id: "b" })).toBe(true);
-    expect(Plays.sameCut({ id: "a" }, first)).toBe(false);
   });
 
   const piecesOf = async (app: Parameters<typeof request>[0], jigsawId: string, playId: string) => (await as(app, "anna").get(`${startUrl(jigsawId)}/${playId}`)).body.pieces as JigsawPiece[];

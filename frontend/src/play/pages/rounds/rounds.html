@@ -1,46 +1,56 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
+  <!-- the page and its two tabs stay when a challenge is pressed: only what is under them changes -->
   <app-back-link class="mb-2" />
   <h1 class="page-title">{{ t('play.allRounds') || 'Rounds' }}</h1>
   <!-- the two tabs: the rounds themselves, and the challenges they are linked by (the one open is kept on the device) -->
   <div class="nav nav-pills nav-fill step-tabs gap-2 mb-3" role="tablist" [attr.aria-label]="t('play.allRounds') || 'Rounds'">
     @for (name of tabs; track name) {
       <button type="button" class="nav-link" role="tab" [class.active]="tab() === name" [attr.aria-selected]="tab() === name" (click)="open(name)">
-        <i class="bi me-2" [class.bi-puzzle]="name === 'rounds'" [class.bi-trophy]="name === 'challenges'" aria-hidden="true"></i>{{ name === 'rounds' ? (t('play.allRoundsTabRounds') || 'Rounds') : (t('play.allRoundsTabChallenges') || 'Challenges') }}
+        <i class="bi me-2" [class]="name === 'rounds' ? roundIcon : ''" [class.bi-trophy]="name === 'challenges'" aria-hidden="true"></i>{{ name === 'rounds' ? (t('play.allRoundsTabRounds') || 'Rounds') : (t('play.allRoundsTabChallenges') || 'Challenges') }}
       </button>
     }
   </div>
-  @if (tab() === 'rounds') {
-    @if (rounds.items().length) {
-      <app-round-list class="mb-3" [games]="rounds.items()" (gamesChange)="setGames($event)" [me]="users.player()" [players]="true" from="rounds" [(view)]="view" [(cardInfo)]="cardInfo" />
-    }
-    @if (rounds.failed()) {
-      <div class="alert alert-warning py-2 small" role="alert">{{ t('play.allRoundsFailed') || 'Could not read the rounds: try again.' }}</div>
-    }
-    @if (rounds.next() !== undefined) {
-      <!-- endless scroll, as on the home page: the older rounds are added when the end comes near -->
-      <app-load-more [loading]="rounds.reading()" [read]="rounds.items()" (more)="rounds.read()" />
-    } @else if (rounds.reading()) {
-      <div class="text-body-secondary" role="status">{{ t('play.allRoundsLoading') || 'Reading rounds…' }}</div>
-    } @else if (rounds.failed() && !rounds.items().length) {
-      <button type="button" class="btn btn-main btn-outline-primary" (click)="rounds.read()">{{ t('play.more') || 'Show more' }}</button>
-    } @else if (!rounds.items().length) {
-      <p class="text-body-secondary">{{ t('play.allRoundsNone') || 'No round to show yet.' }}</p>
-    }
-  } @else {
-    @if (challenges.items().length) {
-      <app-challenge-list class="mb-3" [challenges]="challenges.items()" [me]="users.player()" [(view)]="challengeView" [(cardInfo)]="challengeCardInfo" />
-    }
-    @if (challenges.failed()) {
-      <div class="alert alert-warning py-2 small" role="alert">{{ t('play.challengesFailed') || 'Could not read the challenges: try again.' }}</div>
-    }
-    @if (challenges.next() !== undefined) {
-      <app-load-more [loading]="challenges.reading()" [read]="challenges.items()" (more)="challenges.read()" />
-    } @else if (challenges.reading()) {
-      <div class="text-body-secondary" role="status">{{ t('play.challengesLoading') || 'Reading challenges…' }}</div>
-    } @else if (challenges.failed() && !challenges.items().length) {
-      <button type="button" class="btn btn-main btn-outline-primary" (click)="challenges.read()">{{ t('play.more') || 'Show more' }}</button>
-    } @else if (!challenges.items().length) {
-      <p class="text-body-secondary">{{ t('play.challengesNone') || 'No challenge to show yet.' }}</p>
-    }
+  @if (challenge(); as c) {
+    <!-- a challenge was pressed in the Challenges tab: it is shown here, under the tabs, in place of the lists (which are kept, as they were read); a tiny close in its upper right corner shows them again -->
+    <div class="position-relative">
+      <button type="button" class="btn-close position-absolute top-0 end-0 z-2" [title]="t('play.close') || 'Close'" [attr.aria-label]="t('play.close') || 'Close'" (click)="challenge.set(null)"></button>
+      <play-challenge-view [jigsawId]="c.jigsawId" [playId]="c.playId" />
+    </div>
   }
+  <div [class.d-none]="challenge()">
+    @if (tab() === 'rounds') {
+      @if (rounds.items().length) {
+        <app-round-list class="mb-3" [games]="rounds.items()" (gamesChange)="setGames($event)" [me]="users.player()" [players]="true" from="rounds" [(view)]="view" [(cardInfo)]="cardInfo" />
+      }
+      @if (rounds.failed()) {
+        <div class="alert alert-warning py-2 small" role="alert">{{ t('play.allRoundsFailed') || 'Could not read the rounds: try again.' }}</div>
+      }
+      @if (rounds.next() !== undefined) {
+        <!-- endless scroll, as on the home page: the older rounds are added when the end comes near -->
+        <app-load-more [loading]="rounds.reading()" [read]="rounds.items()" (more)="rounds.read()" />
+      } @else if (rounds.reading()) {
+        <div class="text-body-secondary" role="status">{{ t('play.allRoundsLoading') || 'Reading rounds…' }}</div>
+      } @else if (rounds.failed() && !rounds.items().length) {
+        <button type="button" class="btn btn-main btn-outline-primary" (click)="rounds.read()">{{ t('play.more') || 'Show more' }}</button>
+      } @else if (!rounds.items().length) {
+        <p class="text-body-secondary">{{ t('play.allRoundsNone') || 'No round to show yet.' }}</p>
+      }
+    } @else {
+      @if (challenges.items().length) {
+        <app-challenge-list class="mb-3" (opened)="challenge.set($event)" [challenges]="challenges.items()" [me]="users.player()" [(view)]="challengeView" [(cardInfo)]="challengeCardInfo" />
+      }
+      @if (challenges.failed()) {
+        <div class="alert alert-warning py-2 small" role="alert">{{ t('play.challengesFailed') || 'Could not read the challenges: try again.' }}</div>
+      }
+      @if (challenges.next() !== undefined) {
+        <app-load-more [loading]="challenges.reading()" [read]="challenges.items()" (more)="challenges.read()" />
+      } @else if (challenges.reading()) {
+        <div class="text-body-secondary" role="status">{{ t('play.challengesLoading') || 'Reading challenges…' }}</div>
+      } @else if (challenges.failed() && !challenges.items().length) {
+        <button type="button" class="btn btn-main btn-outline-primary" (click)="challenges.read()">{{ t('play.more') || 'Show more' }}</button>
+      } @else if (!challenges.items().length) {
+        <p class="text-body-secondary">{{ t('play.challengesNone') || 'No challenge to show yet.' }}</p>
+      }
+    }
+  </div>
 </main>

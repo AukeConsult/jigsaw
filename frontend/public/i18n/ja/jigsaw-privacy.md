@@ -1,6 +1,6 @@
 # プライバシーに関する声明
 
-「当社」とは、このページの下部に記載されている会社、BlueBoot R&D AS を指します。当社は、Karin's jigsaw におけるあなたの個人データに責任を負います。データに関するご質問やご依頼：[karinauke2@gmail.com](mailto:karinauke2@gmail.com)
+「当社」とは、このページの下部に記載されている会社、Blueboot R&D AS を指します。当社は、Karin's jigsaw におけるあなたの個人データに責任を負います。データに関するご質問やご依頼：[karinauke2@gmail.com](mailto:karinauke2@gmail.com)
 
 この声明は、ウェブサイトと、ウェブサイトを表示する Android、iPhone、Windows のアプリに適用されます。
 

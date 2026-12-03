@@ -22,8 +22,8 @@ export interface ChallengeListing {
  * **Only a finished round takes part** (solved, with a piece moved in it, `updatedAt`): one that is going or only opened has no result to compare.
  */
 export class Challenges {
-  /** how many of the rounds of a challenge a card shows */
-  static readonly SHOWN = 5;
+  /** how many of the rounds of a challenge a card shows (the top three: the page of the challenge shows them all) */
+  static readonly SHOWN = 3;
   /** how many rounds make a challenge */
   static readonly MIN = 2;
   /**
@@ -54,6 +54,14 @@ export class Challenges {
   static taken(rounds: readonly PlaySpec[]): PlaySpec[] {
     const taken = rounds.filter(Challenges.counts);
     return taken.length >= Challenges.MIN ? taken : [];
+  }
+
+  /**
+   * **The whole challenge of a round, for its page**: the finished rounds among `seen` that are of the same number of pieces and difficulty as `lead`, the shortest time first, all of them (a card shows only the top `SHOWN`). The lead round is
+   * in it when it is finished; `seen` is what the asker may see, which the server decides (`Plays.listedForAll`). One round alone is a result too: the page of a challenge is for whoever holds the id of a round.
+   */
+  static results(jigsaw: Pick<JigsawSpec, 'snapPercent' | 'lineWidth' | 'lineColor' | 'backColor'>, lead: PlaySpec, seen: readonly PlaySpec[]): PlaySpec[] {
+    return Challenges.ranked(seen.filter((p) => Challenges.counts(p) && Challenges.same(jigsaw, p, lead)));
   }
 
   /**

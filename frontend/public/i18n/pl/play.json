@@ -32,8 +32,7 @@
   "challengeTake": "Podejmij wyzwanie",
   "challengeOwn": "To twoje własne wyzwanie: inni podejmują je tym przyciskiem.",
   "challengeSolvedAlready": "To już zostało przez ciebie ułożone, więc nie możesz podjąć tego wyzwania.",
-  "challengeSee": "Zobacz rundę",
-  "challengeNote": "Porównanie obu wyników pojawi się później.",
+  "challengeResults": "Wyniki",
   "challengeAccepted": "Wyzwanie przyjęte!",
   "challengeGone": "Tej rundy nie można pokazać: mogła zostać usunięta lub ukryta.",
   "backToRounds": "Wróć do rund",
@@ -124,7 +123,6 @@
   "accountEntry": "Konto",
   "preferences": "Dostosuj",
   "allPreferences": "Wszystkie preferencje",
-  "roundsSameCut": "Rundy z takimi samymi elementami",
   "roundsOfPicture": "Rundy tego obrazka",
   "roundsFailed": "Nie udało się odczytać rund: spróbuj ponownie.",
   "noPictureRounds": "Nie rozegrano jeszcze żadnej rundy tego obrazka.",
@@ -285,7 +283,6 @@
   "tileDetails": "Szczegóły na kafelkach obrazków",
   "detailLevels": {
     "none": "Brak",
-    "short": "Krótkie",
     "details": "Szczegóły"
   },
   "publish": "Publikuj",
