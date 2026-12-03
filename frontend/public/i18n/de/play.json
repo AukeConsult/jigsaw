@@ -48,6 +48,8 @@
   "none": "Noch keine Bilder.",
   "playName": "{{ name }} anzeigen",
   "solvedByYou": "Das hast du gelöst",
+  "roundsPlayed": "{{ count }} Runden gespielt",
+  "onlyStarred": "Nur Bilder, die in zwei oder mehr Runden gespielt wurden",
   "addFavorite": "Zu den Favoriten hinzufügen",
   "removeFavorite": "Aus den Favoriten entfernen",
   "timed": "Mit Zeit",

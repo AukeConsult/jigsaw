@@ -96,6 +96,7 @@ export class PlayCards implements OnInit {
     effect(() => {
       this.view.favorites();
       this.view.solved();
+      this.view.starred();
       untracked(() => {
         if (this.started) void this.load(1);
       });
@@ -142,7 +143,7 @@ export class PlayCards implements OnInit {
     this.page1.set(page === 1);
     this.loading.set(true);
     try {
-      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}) }; // only the favorites or the solved ones of the user, when the heart or the check says so (nobody plays: none, so everything)
+      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}) }; // only the favorites or the solved ones of the user, when the heart or the check says so (nobody plays: none, so everything)
       const found = await this.feed.home(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest);
       if (ticket !== this.ticket) return;
       this.page = page;

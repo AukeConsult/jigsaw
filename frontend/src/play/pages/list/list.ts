@@ -6,6 +6,7 @@ import { PlayCards } from '../../components/play-cards/play-cards';
 import { PlayHomePanel } from '../../components/home-panel/home-panel';
 import { FavoritesSwitch } from '../../../app/jigsaw/favorites-switch/favorites-switch';
 import { SolvedSwitch } from '../../../app/jigsaw/solved-switch/solved-switch';
+import { StarredSwitch } from '../../../app/jigsaw/starred-switch/starred-switch';
 import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
 import { TileDetailsSwitch } from '../../../app/jigsaw/tile-details-switch/tile-details-switch';
 import { ListView } from '../../list-view';
@@ -17,7 +18,7 @@ import { ListView } from '../../list-view';
  */
 @Component({
   selector: 'play-list',
-  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, TileSizeSwitch, TileDetailsSwitch, FavoritesSwitch, SolvedSwitch],
+  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, TileSizeSwitch, TileDetailsSwitch, FavoritesSwitch, SolvedSwitch, StarredSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -34,6 +35,7 @@ import { ListView } from '../../list-view';
           <div class="d-flex align-items-center gap-3">
             <app-favorites-switch [(only)]="view.favorites" />
             <app-solved-switch [(only)]="view.solved" />
+            <app-starred-switch [(only)]="view.starred" />
           </div>
           <app-tile-details-switch />
           <app-tile-size-switch />

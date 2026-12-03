@@ -9,6 +9,7 @@ import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { snapLevelOfJigsaw } from '../../../app/jigsaw/snap-level';
 import { pieceGrid } from '../../../app/models/shared/jigsaw';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
+import { RoundsStar } from '../rounds-star/rounds-star';
 import { SharePicture } from '../share-picture/share-picture';
 
 /**
@@ -18,7 +19,7 @@ import { SharePicture } from '../share-picture/share-picture';
  */
 @Component({
   selector: 'play-view-picture',
-  imports: [TranslocoDirective, RouterLink, DatePipe, ArrivingPicture, CategoryTags, SharePicture],
+  imports: [TranslocoDirective, RouterLink, DatePipe, ArrivingPicture, CategoryTags, SharePicture, RoundsStar],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   host: { class: 'd-block' },
   templateUrl: './view-picture.html',

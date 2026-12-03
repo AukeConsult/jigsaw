@@ -21,6 +21,8 @@ export class ListView {
   readonly favorites = preferenceSignal('play.listFavorites', false, isBoolean);
   /** only the pictures the user has solved are listed (off to begin with) */
   readonly solved = preferenceSignal('play.listSolved', false, isBoolean);
+  /** only the pictures that have been played in two rounds or more, the ones with the star, are listed (off to begin with) */
+  readonly starred = preferenceSignal('play.listStarred', false, isBoolean);
   /** the panel with the preferences of the home page is open (it covers the page, so it is not kept) */
   readonly prefs = signal(false);
 }

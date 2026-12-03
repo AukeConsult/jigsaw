@@ -48,6 +48,8 @@
   "none": "Ei vielä kuvia.",
   "playName": "Näytä {{ name }}",
   "solvedByYou": "Olet ratkaissut tämän",
+  "roundsPlayed": "{{ count }} kierrosta pelattu",
+  "onlyStarred": "Vain kuvat, joita on pelattu kahdella kierroksella tai useammalla",
   "addFavorite": "Lisää suosikkeihin",
   "removeFavorite": "Poista suosikeista",
   "timed": "Ajastettu",

@@ -13,6 +13,7 @@ import { AuthService } from '../../../app/logons/auth.service';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { SharePage } from '../../../app/models/shared/share-page';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
+import { RoundsStar } from '../../components/rounds-star/rounds-star';
 
 /**
  * The page of the route `/play/pictureview/:id`, **where a posted link to a picture leads**: a welcome for somebody who may never have seen the app. It shows the picture, its name and description and the invitation of the
@@ -24,7 +25,7 @@ import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
  */
 @Component({
   selector: 'play-picture-view',
-  imports: [RouterLink, TranslocoDirective, ArrivingPicture, BackLink, PictureRounds],
+  imports: [RouterLink, TranslocoDirective, ArrivingPicture, BackLink, PictureRounds, RoundsStar],
   providers: [provideTranslocoScope('jigsawPlay', 'jigsawUser', 'jigsawList')],
   host: { class: 'd-block' },
   templateUrl: './picture-view.html',

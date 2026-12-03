@@ -48,6 +48,8 @@
   "none": "No picture yet.",
   "playName": "Show {{ name }}",
   "solvedByYou": "You have solved this",
+  "roundsPlayed": "{{ count }} rounds played",
+  "onlyStarred": "Only pictures played in two rounds or more",
   "addFavorite": "Add to favorites",
   "removeFavorite": "Remove from favorites",
   "timed": "Timed",

@@ -48,6 +48,8 @@
   "none": "Nog geen afbeeldingen.",
   "playName": "{{ name }} tonen",
   "solvedByYou": "Je hebt deze opgelost",
+  "roundsPlayed": "{{ count }} rondes gespeeld",
+  "onlyStarred": "Alleen afbeeldingen die in twee of meer rondes zijn gespeeld",
   "addFavorite": "Aan favorieten toevoegen",
   "removeFavorite": "Uit favorieten verwijderen",
   "timed": "Met tijd",

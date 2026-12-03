@@ -15,6 +15,8 @@ export interface FeedSources {
   isAdmin(me: string | undefined): Promise<boolean>;
   /** the packages of the person: the ones they have got or bought, and the ones they made */
   packagesOf(userId: string | undefined): Promise<{ got: ReadonlySet<string>; made: ReadonlySet<string> }>;
+  /** how many rounds have been played of each picture, those with none left out (none: the tiles carry no number, and nothing is starred) */
+  playedCounts?(): Promise<ReadonlyMap<string, number>>;
 }
 
 /** What the engine reads about the other tiles of the home page. */
@@ -53,8 +55,8 @@ export class FeedEngine {
    * package the person has added (whatever its time: what a person has got stays theirs), and none of a package they made: its tile stands for them (`HomeFeed.lists`; with `favorites` or `solved` those are among them too). With `favorites`, those the person
    * has ticked, with `solved`, those the person has solved (none for nobody).
    */
-  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved">): Promise<JigsawSummary[]> {
-    const { search, owners, favorites, roundsOf, packagesOf } = this.sources;
+  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred">): Promise<JigsawSummary[]> {
+    const { search, owners, favorites, roundsOf, packagesOf, playedCounts } = this.sources;
     const [all, mine] = await Promise.all([search.load(owners, SEARCH_MAX_READ), only.favorites && me ? favorites(me) : Promise.resolve([] as string[])]);
     const candidates = all.filter((j) => JigsawVisibilities.listed(j.visibility));
     // the person's packages are asked only when there is a picture of a package to ask about
@@ -67,9 +69,22 @@ export class FeedEngine {
     const played = new Set(rounds.map((r) => r.jigsawId));
     const solved = new Set(rounds.filter((r) => r.solved).map((r) => r.jigsawId));
     const favored = new Set(mine);
+    // with `starred`, only the pictures that have enough rounds for the star (the counts are of all the rounds, and kept for a short while)
+    const counts = only.starred && playedCounts ? await playedCounts() : undefined;
+    const starred = (j: JigsawSummary) => !only.starred || HomeFeed.roundsMark(counts?.get(j.id) ?? 0) !== undefined;
     // a private picture is its owner's, and of each player who has a round on it
     const findable = (j: JigsawSummary) => j.visibility !== "owner" || (!!me && (j.ownerUid === me || played.has(j.id)));
-    return listed.filter((j) => findable(j) && (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)));
+    return listed.filter((j) => findable(j) && (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)) && starred(j));
+  }
+
+  /** The pictures of a page with the number of their rounds where there are enough of them for the star (`HomeFeed.roundsMark`). */
+  private async withRounds(pictures: JigsawSummary[]): Promise<JigsawSummary[]> {
+    const counts = await this.sources.playedCounts?.();
+    if (!counts) return pictures;
+    return pictures.map((picture) => {
+      const rounds = HomeFeed.roundsMark(counts.get(picture.id) ?? 0);
+      return rounds === undefined ? picture : { ...picture, rounds };
+    });
   }
 
   /** Fetch, allow and filter the pictures: all that match, the newest first. */
@@ -108,7 +123,7 @@ export class FeedEngine {
     const [found, tiles] = await Promise.all([this.found(me, query), this.tiles(me, (tile) => tile.matchesFilter(query), admin)]);
     const page = JigsawSearch.page(found, query, (jigsaw) => Grades.rank(jigsaw));
     const sent = new Map(tiles.map((t) => [t.tile.id, t.sent]));
-    const shown = page.items;
+    const shown = await this.withRounds(page.items);
     const all = found.map((jigsaw) => ({ rank: Grades.rank(jigsaw), createdAt: jigsaw.createdAt }));
     const entries = HomeFeed.page(admin ? shown : shown.map((summary) => Grades.without(summary)), { from: (query.page - 1) * query.limit, all }, tiles.map((t) => t.tile));
     return { entries: entries.map((entry) => ("tile" in entry ? { tile: sent.get(entry.tile.id)!, at: entry.at } : entry)), total: page.total, hasMore: page.hasMore };

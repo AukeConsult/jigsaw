@@ -91,10 +91,12 @@ export function jigsawSearchRouter(
   isAdmin: FeedSources["isAdmin"],
   /** the other tiles of the home page (none: the home page is the pictures alone) */
   tileSources?: TileSources,
+  /** how many rounds have been played of each picture: the star on its tile, and the choice of only those */
+  playedCounts?: FeedSources["playedCounts"],
 ): express.Router {
   const router = apiRouter();
   // what a person finds, how it is filtered, ordered and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
-  const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, packagesOf, isAdmin }, tileSources);
+  const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, packagesOf, isAdmin, playedCounts }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
   router.get("/mine", async (req, res) => {

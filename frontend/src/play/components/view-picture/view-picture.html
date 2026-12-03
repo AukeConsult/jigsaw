@@ -7,6 +7,7 @@
       <img appArriving class="d-block w-100 h-auto rounded" [src]="pictureUrl()" alt="" [width]="j.width" [height]="j.height" (error)="noPicture.set(true)">
     }
     <play-share-picture [jigsaw]="j" [onPicture]="!noPicture()" />
+    <play-rounds-star [jigsawId]="j.id" />
   </div>
   <!-- the text under the picture, with no frame: its size, date, package and the facts about it in one flowing line, and the description under it -->
   <div class="tiny text-body-secondary text-center mt-1 mb-3">

@@ -48,6 +48,8 @@
   "none": "Inga bilder ännu.",
   "playName": "Visa {{ name }}",
   "solvedByYou": "Du har löst den här",
+  "roundsPlayed": "{{ count }} omgångar spelade",
+  "onlyStarred": "Bara bilder som spelats i två omgångar eller fler",
   "addFavorite": "Lägg till i favoriter",
   "removeFavorite": "Ta bort från favoriter",
   "timed": "Med tid",

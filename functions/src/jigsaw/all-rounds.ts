@@ -115,7 +115,7 @@ export function challengesRouter(plays: PlayStore, deps: RoundListDeps): express
       // the rounds of this challenge that the asker may see, by the very test of the list of rounds
       const seen = (await asked.get(key)!).filter((p) => Challenges.same(jigsaw, p, play) && Plays.listedForAll(p, me) && (p.userId === me || forAll));
       if (Challenges.head(seen)?.id !== play.id) return []; // listed with its latest round (and not at all when there is only one), not again with an older one
-      const { jigsawId: _same, rounds, ...card } = Challenges.listing(jigsaw, seen)!;
+      const { jigsawId: _same, rounds, ...card } = Challenges.listing(jigsaw, seen, me)!;
       const { jigsaw: named } = gameOf(play, jigsaw, await deps.noShare(jigsaw));
       return [{ ...card, jigsaw: named, rounds: rounds.map((p) => Plays.publicOf(p, jigsaw)) }];
     }, Challenges.FIELDS); // a round is read with the fields the list uses only

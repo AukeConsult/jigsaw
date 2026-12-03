@@ -8,7 +8,7 @@ import { MOTIVES } from '../../models/shared/motive';
 import { DIFFICULTIES, FILTER_VISIBILITIES, JigsawFacets, NO_OWNER, SEARCH_MAX_OWNERS, SIZE_CLASSES } from '../../models/shared/jigsaw-search';
 
 /** The lists a filter has to tick from. */
-type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved'>;
+type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved' | 'starred'>;
 const TICKED_FIELDS: readonly TickedField[] = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'visibilities'];
 
 /**

@@ -12,6 +12,7 @@
         @if (!noPicture()) {
           <div class="round-picture mx-auto" [style.--app-picture-shape]="j.width / j.height" [style.--app-picture-width.px]="j.width">
             <img appArriving class="d-block w-100 h-auto rounded" [src]="pictureUrl()" alt="" [width]="j.width" [height]="j.height" (error)="noPicture.set(true)">
+            <play-rounds-star [jigsawId]="j.id" />
           </div>
         }
         @if (words()!.description; as description) {

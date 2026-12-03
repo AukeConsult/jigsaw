@@ -13,6 +13,8 @@ export interface ChallengeListing {
   rounds: PlaySpec[];
   /** how many more rounds the challenge has than are shown */
   more: number;
+  /** the round of the one who asks that has the best result in the challenge (not given when they have none in it): the one their Challenge button shares */
+  mine?: string;
 }
 
 /**
@@ -74,13 +76,15 @@ export class Challenges {
 
   /**
    * The challenge these rounds make (all of one jigsaw, of one size and difficulty, those the person may see), or none when they are not a challenge. **The card leads to the round the others were taken from** (the round whose
-   * id is the `challengeId` of the rest) **when it is among them, else to the one started first**: a round the person may not see is never named.
+   * id is the `challengeId` of the rest) **when it is among them, else to the one started first**: a round the person may not see is never named. **`me`, who asks: when they are one of the players their best round is `mine`**, so
+   * the card can offer them to share the challenge by it (it may be a round not among the few shown).
    */
-  static listing(jigsaw: Pick<JigsawSpec, 'id' | 'snapPercent' | 'lineWidth' | 'lineColor' | 'backColor'>, rounds: readonly PlaySpec[]): ChallengeListing | undefined {
+  static listing(jigsaw: Pick<JigsawSpec, 'id' | 'snapPercent' | 'lineWidth' | 'lineColor' | 'backColor'>, rounds: readonly PlaySpec[], me?: string): ChallengeListing | undefined {
     const taken = Challenges.taken(rounds);
     if (!taken.length) return undefined;
     const lead = taken.find((p) => taken.some((o) => o.challengeId === p.id)) ?? [...taken].sort((a, b) => a.startedAt - b.startedAt || a.id.localeCompare(b.id))[0];
     const ranked = Challenges.ranked(taken);
-    return { jigsawId: jigsaw.id, pieces: lead.total, snapPercent: Plays.effective(jigsaw, lead).snapPercent, leadId: lead.id, rounds: ranked.slice(0, Challenges.SHOWN), more: Math.max(0, ranked.length - Challenges.SHOWN) };
+    const mine = me ? ranked.find((p) => p.userId === me)?.id : undefined;
+    return { jigsawId: jigsaw.id, pieces: lead.total, snapPercent: Plays.effective(jigsaw, lead).snapPercent, leadId: lead.id, rounds: ranked.slice(0, Challenges.SHOWN), more: Math.max(0, ranked.length - Challenges.SHOWN), ...(mine ? { mine } : {}) };
   }
 }

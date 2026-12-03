@@ -79,6 +79,11 @@ describe("a challenge as a list (the model)", () => {
     // the round it was made from is not among those the asker may see: the first started of the others
     expect(Challenges.listing(picture, rounds.slice(1))!.leadId).toBe("a");
     expect(Challenges.listing(picture, [solved("x", 5, { snapPercent: 10 }), solved("y", 6, { snapPercent: 10 })])!.snapPercent).toBe(10); // the difficulty of the round when it has one
+    // whoever took part has their best round as `mine` (also when it is not among the few shown), and somebody who did not has none
+    expect(Challenges.listing(picture, rounds, "h")!.mine).toBe("h");
+    expect(Challenges.listing(picture, rounds, "d")!.mine).toBe("d");
+    expect(Challenges.listing(picture, rounds, "nobody")).not.toHaveProperty("mine");
+    expect(Challenges.listing(picture, rounds)).not.toHaveProperty("mine");
     // rounds linked by nothing: the first started
     expect(Challenges.listing(picture, [solved("x", 5, { startedAt: 9 }), solved("y", 6, { startedAt: 8 })])!.leadId).toBe("y");
   });

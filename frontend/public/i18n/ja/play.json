@@ -48,6 +48,8 @@
   "none": "画像はまだありません。",
   "playName": "{{ name }} を表示",
   "solvedByYou": "あなたは完成させました",
+  "roundsPlayed": "{{ count }}ラウンドが遊ばれました",
+  "onlyStarred": "2ラウンド以上遊ばれた画像だけ",
   "addFavorite": "お気に入りに追加",
   "removeFavorite": "お気に入りから削除",
   "timed": "タイマー付き",

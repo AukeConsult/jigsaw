@@ -52,6 +52,7 @@ async function setup() {
   const bought = new Map<string, BoughtPackage[]>();
   const favorites = new Map<string, string[]>();
   const packagePictures: PackagePictures = { list: async (packageId) => ((await jigsaws.list()) as JigsawSpec[]).filter((j) => j.packageId === packageId) };
+  const plays = memoryPlays();
   const app = createJigsawApp({
     users: memoryUsers("boss", "pub", "pub2", "plain"),
     levels: { of: async (who) => levels[who ?? ""] ?? "user", forget() {} },
@@ -59,7 +60,7 @@ async function setup() {
     jigsawPieces: memoryPieces(),
     jigsawImages: memoryImages(),
     jigsawOriginals: memoryImages(),
-    plays: memoryPlays(),
+    plays,
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
     shareSecret: TEST_KEY_SECRET,
     accountPictures: memoryImages(),
@@ -122,12 +123,33 @@ async function setup() {
   };
   const names = (answer: { entries: Entry[] }) => answer.entries.flatMap((e) => (e.picture ? [e.picture.name] : [])).sort();
   const tiles = (answer: { entries: Entry[] }, kind = "package") => [...new Set(answer.entries.flatMap((e) => (e.tile?.kind === kind ? [e.tile.id] : [])))].sort();
-  return { call, home, names, tiles, bought, favorites, jigsaws, ids: { summer, winter, empty, mineOnly, off, past, future, note, sale }, pictures: { open, secret, hidden, ready, inSummer, inWinter } };
+  return { call, home, names, tiles, bought, favorites, jigsaws, plays, ids: { summer, winter, empty, mineOnly, off, past, future, note, sale }, pictures: { open, secret, hidden, ready, inSummer, inWinter } };
 }
 
 const OPEN = (extra: string[] = []) => [...Array.from({ length: 12 }, (_, i) => `Open ${i}`), "Ready", ...extra].sort();
 
 describe("what a person finds on the home page", () => {
+  it("marks a picture that has been played in two rounds or more with their number (a round only opened does not count), and no other", async () => {
+    const t = await setup();
+    const round = (fresh?: true) => ({ userId: "plain", status: "active", total: 20, startedAt: 1, ...(fresh ? { fresh } : { updatedAt: 2 }) }) as never;
+    const [one, two, three, opened] = t.pictures.open;
+    for (const [picture, played] of [[one, 1], [two, 2], [three, 3]] as const) for (let i = 0; i < played; i++) await t.plays.create(picture.id, round(), {} as never);
+    await t.plays.create(opened.id, round(true), {} as never);
+    await t.plays.create(opened.id, round(true), {} as never);
+    const answer = await t.home();
+    const rounds = (name: string) => answer.entries.find((e) => e.picture?.name === name)?.picture as (JigsawSpec & { rounds?: number }) | undefined;
+    expect(rounds(one.name)?.rounds).toBeUndefined();
+    expect(rounds(two.name)?.rounds).toBe(2);
+    expect(rounds(three.name)?.rounds).toBe(3);
+    expect(rounds(opened.name)?.rounds).toBeUndefined();
+    expect(rounds(t.pictures.open[4].name)?.rounds).toBeUndefined();
+    // only the starred ones: the pictures with two rounds or more, and no others (what else is chosen still narrows them, and the counts follow)
+    const starred = await t.home(undefined, "&starred=true");
+    expect(t.names(starred)).toEqual([two.name, three.name].sort());
+    expect(starred.total).toBe(2);
+    expect((await t.call("get", "/jigsaw-search/home?starred=maybe")).status).toBe(400);
+  });
+
   it("for nobody: the public pictures; no private, no hidden one, none of a package; the packages that are on show and have pictures", async () => {
     const t = await setup();
     const answer = await t.home();

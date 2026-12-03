@@ -48,7 +48,10 @@ export interface JigsawIndexFields {
 }
 
 /** The part of a jigsaw a list needs: everything but the pieces and the picture's details. It is all a search reads (`SUMMARY_FIELDS`). */
-export type JigsawSummary = Pick<JigsawSpec, 'id' | 'name' | 'author' | 'description' | 'language' | 'translations' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'packageId' | 'pictureAt' | 'categories' | 'grade' | 'motive' | 'width' | 'height' | 'gridSize' | 'snapPercent' | 'createdAt'>;
+export type JigsawSummary = Pick<JigsawSpec, 'id' | 'name' | 'author' | 'description' | 'language' | 'translations' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'packageId' | 'pictureAt' | 'categories' | 'grade' | 'motive' | 'width' | 'height' | 'gridSize' | 'snapPercent' | 'createdAt'> & {
+  /** how many rounds have been played of it (`HomeFeed.roundsMark`): given by the home page only, and only when there are enough for its star; never stored */
+  rounds?: number;
+};
 
 /** The fields of a document a search reads (not `placed`, the biggest). */
 export const SUMMARY_FIELDS = ['name', 'author', 'description', 'language', 'translations', 'ownerUid', 'kind', 'visibility', 'timed', 'packageId', 'pictureAt', 'categories', 'grade', 'motive', 'width', 'height', 'gridSize', 'snapPercent', 'createdAt'] as const;
@@ -167,6 +170,8 @@ export interface JigsawQuery {
   favorites?: true;
   /** only the jigsaws the user who asks has solved (a round of theirs is solved; the route finds them) */
   solved?: true;
+  /** only the jigsaws that have been played in two rounds or more (the star of a tile, `HomeFeed.ROUNDS_MARKED`; the engine finds them) */
+  starred?: true;
   /** who sees the jigsaws: public, private, or both (any of them; the route has already left out the ones the person may not find) */
   visibilities?: FilterVisibility[];
   sort: SearchSort;
@@ -184,7 +189,7 @@ export class JigsawSearch {
       if (v === undefined || v === '') return undefined;
       return typeof v === 'string' ? v : { error: `${name} must be text.` };
     };
-    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'visibilities', 'sort', 'limit', 'page'] as const;
+    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'visibilities', 'sort', 'limit', 'page'] as const;
     const fields = Object.fromEntries(names.map((n) => [n, text(n)])) as Record<string, string | undefined | { error: string }>;
     for (const v of Object.values(fields)) if (v && typeof v === 'object') return v;
     const f = fields as Partial<Record<(typeof names)[number], string>>;
@@ -214,6 +219,7 @@ export class JigsawSearch {
     if (words.length > SEARCH_MAX_TEXT) return { error: `The text can be at most ${SEARCH_MAX_TEXT} characters.` };
     if (f.favorites !== undefined && f.favorites !== 'true' && f.favorites !== '1') return { error: 'The favorites must be true.' };
     if (f.solved !== undefined && f.solved !== 'true' && f.solved !== '1') return { error: 'The solved must be true.' };
+    if (f.starred !== undefined && f.starred !== 'true' && f.starred !== '1') return { error: 'The starred must be true.' };
     if (f.sort !== undefined && !['new', 'old', 'name'].includes(f.sort)) return { error: 'The sort must be new, old or name.' };
     const whole = (v: string | undefined, name: string, min: number, max: number): number | { error: string } => {
       if (v === undefined) return -1;
@@ -235,6 +241,7 @@ export class JigsawSearch {
         ...(words ? { text: words } : {}),
         ...(f.favorites !== undefined ? { favorites: true as const } : {}),
         ...(f.solved !== undefined ? { solved: true as const } : {}),
+        ...(f.starred !== undefined ? { starred: true as const } : {}),
         ...(visibilities.length ? { visibilities: visibilities as FilterVisibility[] } : {}),
         sort: (f.sort as SearchSort | undefined) ?? 'new',
         limit: limit === -1 ? SEARCH_PAGE : limit,

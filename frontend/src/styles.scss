@@ -1072,6 +1072,45 @@ small,
   color: var(--bs-warning); // the star of a recommended picture, on the shade of the button
 }
 
+// the star of a picture that has been played in two rounds or more: the number of rounds in the middle of it (on a tile of the home page and on the picture looked at, the same box as the other marks). Beside the star of a recommended one when it has that too
+.round-picture {
+  --app-mark-size: calc(var(--app-fs-small) * 0.85 * 2.1);
+}
+
+// the star has no box behind it, only a dark glow round its line (as the heart has), and it is never smaller than a size the number in it can be read at
+.btn-overlay.rounds-mark {
+  --rounds-star: max(calc(var(--app-mark-size) * 1.35), 1.75rem);
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rounds-star);
+  height: var(--rounds-star);
+
+  &.after-star {
+    translate: calc(var(--app-mark-size) + 0.25rem) 0; // not left: the corner utility start-0 holds that
+  }
+
+  > .bi {
+    color: var(--bs-warning);
+    font-size: var(--rounds-star);
+    filter: drop-shadow(0 0 1px var(--bs-black)) drop-shadow(0 0 2px color-mix(in srgb, var(--bs-black) 60%, transparent));
+  }
+
+  > .rounds-count {
+    position: absolute;
+    font-size: calc(var(--rounds-star) * 0.4);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: var(--bs-black);
+  }
+}
+
 .btn-overlay.is-favorite .bi {
   color: var(--bs-danger); // a heart that is ticked is red, also on the shade of the button
 }

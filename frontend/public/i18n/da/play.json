@@ -48,6 +48,8 @@
   "none": "Ingen billeder endnu.",
   "playName": "Vis {{ name }}",
   "solvedByYou": "Du har løst dette",
+  "roundsPlayed": "{{ count }} runder spillet",
+  "onlyStarred": "Kun billeder spillet i to runder eller flere",
   "addFavorite": "Føj til favoritter",
   "removeFavorite": "Fjern fra favoritter",
   "timed": "Med tid",

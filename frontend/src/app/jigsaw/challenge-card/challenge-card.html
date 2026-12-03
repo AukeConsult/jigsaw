@@ -7,7 +7,12 @@
       </div>
       <div class="round-info">
         <!-- pressing anywhere on the row leads to the challenge: the link covers the row -->
-        <a class="text-name text-decoration-none stretched-link" [href]="href()" (click)="press($event)"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ texts.of(c.jigsaw).name }}</a>
+        <div class="d-flex align-items-start justify-content-between gap-2">
+          <a class="text-name text-decoration-none stretched-link" [href]="href()" (click)="press($event)"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ texts.of(c.jigsaw).name }}</a>
+          @if (c.mine && !c.jigsaw.noShare) {
+            <app-challenge-button class="position-relative z-2 flex-shrink-0" [jigsawId]="c.jigsaw.id" [playId]="c.mine" [asLink]="true" />
+          }
+        </div>
         <ng-container *ngTemplateOutlet="facts" />
         <ng-container *ngTemplateOutlet="players" />
       </div>
@@ -17,6 +22,10 @@
       <div class="ratio ratio-4x3 bg-body-secondary overflow-hidden" [class.card-img-top]="cardInfo() === 'info'" [class.rounded]="cardInfo() === 'picture'">
         <ng-container *ngTemplateOutlet="thumb" />
       </div>
+      @if (c.mine && !c.jigsaw.noShare) {
+        <!-- the one who took part shares the challenge by their own round: on the picture, in the upper right corner -->
+        <app-challenge-button class="position-absolute top-0 end-0 m-1 z-2" [jigsawId]="c.jigsaw.id" [playId]="c.mine" [onPicture]="true" />
+      }
       @if (cardInfo() === 'info') {
         <div class="p-2 text-break">
           <!-- no title on a card: the players and their times are what it is for (the picture says which, the name is its tooltip and what a screen reader says) -->

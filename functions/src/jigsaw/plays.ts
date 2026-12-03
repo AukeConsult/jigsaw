@@ -49,6 +49,8 @@ export interface PlayStore {
   remove(jigsawId: string, playId: string): Promise<boolean>;
   /** whether the jigsaw has been played (it has at least one play in which a piece has been moved: a round that is only opened is not a play yet) */
   has(jigsawId: string): Promise<boolean>;
+  /** how many rounds have been played of each jigsaw (those in which a piece has been moved), the jigsaws with none left out: one question over all the rounds, with nothing of them read but where they are */
+  playedCounts(): Promise<ReadonlyMap<string, number>>;
   /** takes away the rounds nobody has moved a piece in (the jigsaw is changed, so their pieces are out of date) */
   removeFresh(jigsawId: string): Promise<void>;
   /** takes all the plays of a jigsaw away (the jigsaw is deleted) */
@@ -155,6 +157,16 @@ export function firestorePlayStore(): PlayStore {
       if (!(await documentExists(ref))) return false;
       await db().recursiveDelete(ref);
       return true;
+    },
+    async playedCounts() {
+      // only a round in which a piece has been moved has `updatedAt` (so it is the played ones that are met), and the index of `latest` serves this too
+      const snap = await db().collectionGroup(PLAYS).orderBy("updatedAt", "desc").select().get();
+      const counts = new Map<string, number>();
+      for (const d of snap.docs) {
+        const jigsaw = d.ref.parent.parent;
+        if (jigsaw?.parent.id === JIGSAW) counts.set(jigsaw.id, (counts.get(jigsaw.id) ?? 0) + 1);
+      }
+      return counts;
     },
     async has(jigsawId) {
       return (await playedCount(jigsawId)) > 0;

@@ -23,6 +23,8 @@ export interface JigsawFilter {
   favorites?: true;
   /** only the jigsaws the user has solved (left out when it is not) */
   solved?: true;
+  /** only the jigsaws that have been played in two rounds or more, the ones with the star (left out when it is not) */
+  starred?: true;
 }
 
 /** How the jigsaws are shown, and what is looked for: what the Find page keeps on the device and, when Go is pressed, with the user. */
@@ -33,10 +35,10 @@ export interface JigsawSetup {
 
 /** The parts of a filter, in the order a page shows them. */
 export type JigsawFilterField = keyof JigsawFilter;
-export const JIGSAW_FILTER_FIELDS: readonly JigsawFilterField[] = ['text', 'kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'visibilities', 'favorites', 'solved'];
+export const JIGSAW_FILTER_FIELDS: readonly JigsawFilterField[] = ['text', 'kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'visibilities', 'favorites', 'solved', 'starred'];
 
 /** The lists of a filter that are chosen by ticking, with what can be ticked in each and the most that can be. */
-type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved'>;
+type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved' | 'starred'>;
 const MOST: Record<TickedField, number> = { kinds: JIGSAW_KINDS.length, categories: SEARCH_MAX_CATEGORIES, sizes: SIZE_CLASSES.length, difficulties: DIFFICULTIES.length, motives: JigsawMotives.keys().length, owners: SEARCH_MAX_OWNERS, visibilities: FILTER_VISIBILITIES.length };
 
 /** The rules of a filter of jigsaws: one place, so every page that has one (and its remembered choice) agrees. A filter is never changed: a choice gives a new one. */
@@ -48,7 +50,7 @@ export class JigsawFilters {
 
   /** Whether any choice is made. */
   static isOn(filter: JigsawFilter): boolean {
-    return filter.text.trim() !== '' || filter.kinds.length > 0 || filter.categories.length > 0 || filter.sizes.length > 0 || filter.difficulties.length > 0 || filter.motives.length > 0 || filter.owners.length > 0 || filter.favorites === true || filter.solved === true || (filter.visibilities?.length ?? 0) > 0;
+    return filter.text.trim() !== '' || filter.kinds.length > 0 || filter.categories.length > 0 || filter.sizes.length > 0 || filter.difficulties.length > 0 || filter.motives.length > 0 || filter.owners.length > 0 || filter.favorites === true || filter.solved === true || filter.starred === true || (filter.visibilities?.length ?? 0) > 0;
   }
 
   /** Whether this is chosen in the filter: a category counts as chosen when one of its sub-categories is. */
@@ -90,13 +92,14 @@ export class JigsawFilters {
       list(f.owners, MOST.owners, id) &&
       (f.favorites === undefined || f.favorites === true) &&
       (f.solved === undefined || f.solved === true) &&
+      (f.starred === undefined || f.starred === true) &&
       list(f.visibilities ?? [], MOST.visibilities, (v) => FILTER_VISIBILITIES.some((x) => x === v)) // a filter kept before it has none
     );
   }
 
   /** The filter as it is kept: only the known fields (a filter that was kept before the kinds or the motives had none gets them), and the two switches only when they are on. */
   static stored(filter: JigsawFilter): JigsawFilter {
-    return { text: filter.text, kinds: filter.kinds ?? [], categories: filter.categories, sizes: filter.sizes, difficulties: filter.difficulties, motives: filter.motives ?? [], owners: filter.owners, visibilities: filter.visibilities ?? [], ...(filter.favorites ? { favorites: true } : {}), ...(filter.solved ? { solved: true } : {}) };
+    return { text: filter.text, kinds: filter.kinds ?? [], categories: filter.categories, sizes: filter.sizes, difficulties: filter.difficulties, motives: filter.motives ?? [], owners: filter.owners, visibilities: filter.visibilities ?? [], ...(filter.favorites ? { favorites: true } : {}), ...(filter.solved ? { solved: true } : {}), ...(filter.starred ? { starred: true } : {}) };
   }
 
   /**
@@ -142,6 +145,7 @@ export class JigsawFilters {
       ...(text ? { text } : {}),
       ...(filter.favorites ? { favorites: true as const } : {}),
       ...(filter.solved ? { solved: true as const } : {}),
+      ...(filter.starred ? { starred: true as const } : {}),
       page,
       ...(limit !== undefined ? { limit } : {}),
     };

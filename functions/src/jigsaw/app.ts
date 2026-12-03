@@ -23,6 +23,7 @@ import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users
 import { LogonDeps, createLogons } from "../logons";
 import { allRoundsRouter, challengesRouter } from "./all-rounds";
 import { localeRouter } from "./locale";
+import { TtlCache } from "../common/ttl-cache";
 import { PlayStore, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
 import { answerFailure, apiRouter, askerOf, bad, ROUND_HEADER } from "../common/http";
@@ -244,6 +245,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     for (const owned of await search.ofOwner(userId, SEARCH_MAX_READ, true)) await written(patchById(jigsaw, owned.id, { set: { author: name }, remove: [] }));
     await Promise.all((await plays.listOfUser(userId)).map((r) => plays.update(r.jigsawId, r.play.id, (cur) => ({ ...cur, play: { ...cur.play, userName: name, private: true as const } }))));
   };
+  // how many rounds have been played of each picture, for the star on its tile of the home page and the choice of the starred ones: one question over all the rounds, kept for a short while, since every page asks it
+  const roundCounts = new TtlCache<ReadonlyMap<string, number>>(30_000, 1);
   // the rounds of a player over all the jigsaws, in one question: what the home page asks about the private pictures of others and the solved ones
   const roundsOf = async (userId: string) => (await plays.listOfUser(userId)).map((r) => ({ jigsawId: r.jigsawId, solved: r.play.status === "solved" }));
   // the tiles of the home page that are not pictures: information and offers each have a collection and routes of their own (a publisher or an admin writes them; the AI makes the words of the other
@@ -298,7 +301,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     had: (userId) => bought.ids(userId),
     now: stores.now ?? Date.now,
     random: stores.random ?? Math.random,
-  }));
+  }, () => roundCounts.get("all", () => plays.playedCounts())));
   // a picture that was made, changed or deleted: what was read of the pictures is not used again, once the write is made
   const written = <T>(write: Promise<T>): Promise<T> => write.finally(() => (search.forget(), keptTiles.forget()));
   // a change of a picture, saved with the base language it got when it was made, and with its translations while its words are the same (`JigsawTexts.keptOver`): what the page sends of either is not used

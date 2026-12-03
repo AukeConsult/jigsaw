@@ -35,6 +35,8 @@ export interface ChallengeCard {
   jigsaw: UserGame['jigsaw'];
   rounds: PlaySpec[];
   more: number;
+  /** the asker's best round of the challenge, when they took part: the one their Challenge button shares */
+  mine?: string;
 }
 
 /** The plays of a jigsaw (one game of one user each), through the API. A play can only choose the difficulty and the look. */

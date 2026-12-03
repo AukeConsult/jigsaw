@@ -56,6 +56,9 @@ export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRe
     async remove(jigsawId, playId) {
       return of(jigsawId).delete(playId);
     },
+    async playedCounts() {
+      return new Map([...all.entries()].map(([jigsawId, rounds]) => [jigsawId, [...rounds.values()].filter((r) => !r.play.fresh).length] as const).filter(([, n]) => n > 0));
+    },
     async has(jigsawId) {
       return [...of(jigsawId).values()].some((r) => !r.play.fresh);
     },

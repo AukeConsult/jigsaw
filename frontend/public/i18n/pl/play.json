@@ -48,6 +48,8 @@
   "none": "Nie ma jeszcze obrazka.",
   "playName": "Pokaż: {{ name }}",
   "solvedByYou": "Masz to już ułożone",
+  "roundsPlayed": "{{ count }} rund rozegranych",
+  "onlyStarred": "Tylko obrazki rozegrane w dwóch lub więcej rundach",
   "addFavorite": "Dodaj do ulubionych",
   "removeFavorite": "Usuń z ulubionych",
   "timed": "Z zegarem",

@@ -24,14 +24,22 @@ export interface HomeSlice {
 }
 
 export class HomeFeed {
+  /** how many rounds a picture needs for the star with their number on its tile: a picture played once says nothing yet */
+  static readonly ROUNDS_MARKED = 2;
+
+  /** the number of rounds the star of a tile shows, or none when the picture has too few (`rounds` of the summary) */
+  static roundsMark(rounds: number): number | undefined {
+    return rounds >= HomeFeed.ROUNDS_MARKED ? rounds : undefined;
+  }
+
   /**
    * **Whether the home page lists this picture itself.** A picture of a package the person has added (`got`) is listed among the others, in the same order as they. One of a package the person made (`made`)
    * is not: the package's own tile stands for all of them, or their list would be full of them. Under Favorites and Solved, which are what the person ticked or did themself, it is listed whoever made the
    * package. (Whether the person may use it at all is `BoughtPackages.mayUse`.)
    */
-  static lists(picture: { packageId?: string }, only: Pick<JigsawQuery, 'favorites' | 'solved'>, got: ReadonlySet<string>, made: ReadonlySet<string>): boolean {
+  static lists(picture: { packageId?: string }, only: Pick<JigsawQuery, 'favorites' | 'solved' | 'starred'>, got: ReadonlySet<string>, made: ReadonlySet<string>): boolean {
     const id = picture.packageId;
-    return !id || !!only.favorites || !!only.solved || (got.has(id) && !made.has(id));
+    return !id || !!only.favorites || !!only.solved || !!only.starred || (got.has(id) && !made.has(id));
   }
 
   /**
