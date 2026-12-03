@@ -1072,14 +1072,10 @@ small,
   color: var(--bs-warning); // the star of a recommended picture, on the shade of the button
 }
 
-// the star of a picture that has been played in two rounds or more: the number of rounds in the middle of it (on a tile of the home page and on the picture looked at, the same box as the other marks). Beside the star of a recommended one when it has that too
-.round-picture {
-  --app-mark-size: calc(var(--app-fs-small) * 0.85 * 2.1);
-}
-
-// the star has no box behind it, only a dark glow round its line (as the heart has), and it is never smaller than a size the number in it can be read at
+// the star of a picture that has been played in two rounds or more, with the number of rounds in the middle of it (on a tile of the home page and on the picture looked at). It has no box behind it, only a dark glow round its
+// line (as the heart has), and one size everywhere, whatever the tile or the picture: the smallest the number in it can be read at (about 10px, in a star of 1rem). Beside the star of a recommended one when it has that too
 .btn-overlay.rounds-mark {
-  --rounds-star: max(calc(var(--app-mark-size) * 1.35), 1.75rem);
+  --rounds-star: 1rem;
   --bs-btn-bg: transparent;
   --bs-btn-hover-bg: transparent;
   --bs-btn-active-bg: transparent;
@@ -1103,7 +1099,7 @@ small,
 
   > .rounds-count {
     position: absolute;
-    font-size: calc(var(--rounds-star) * 0.4);
+    font-size: calc(var(--rounds-star) * 0.62);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.05em;

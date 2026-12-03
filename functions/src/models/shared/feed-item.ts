@@ -377,10 +377,10 @@ export class PackageItem extends KeptItem {
   /**
    * **Whether the filter lets the package through.** It is looked for as a picture is: in one of the chosen categories (a category chosen finds its sub-categories too), with every word of the search text in its
    * words, in any language, and by who made it. It is public and holds pictures, so: not when only Private is chosen, not when only ready jigsaws are, and not when something is asked that a package can not have
-   * (a size, a difficulty, a motive difficulty, being a favorite or solved).
+   * (a size, a difficulty, a motive difficulty, being a favorite, solved or starred).
    */
   override matchesFilter(filter: Partial<JigsawQuery>): boolean {
-    if (filter.favorites || filter.solved || filter.sizes?.length || filter.difficulties?.length || filter.motives?.length) return false;
+    if (filter.favorites || filter.solved || filter.starred || filter.sizes?.length || filter.difficulties?.length || filter.motives?.length) return false;
     if (filter.kinds?.length && !filter.kinds.includes('picture')) return false;
     if (filter.visibilities?.length && !filter.visibilities.some((choice) => choice === 'public' || choice === 'package')) return false;
     if (filter.owners?.length && !filter.owners.includes(this.data.ownerUid ?? NO_OWNER)) return false;
