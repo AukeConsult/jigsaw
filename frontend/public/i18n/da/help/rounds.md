@@ -3,7 +3,7 @@
 De puslespil, andre er i gang med og har løst, den senest brugte først.
 
 - Siden har to faner øverst, **Runder** og **Udfordringer**: den, du brugte sidst, er åben.
-- **Udfordringer** viser ét kort for hver udfordring: billedet og dem, der har taget den, hver med sin tid, den korteste først. Tryk på et kort for at åbne udfordringen og tage den. Runder af samme billede med lige mange brikker og samme sværhedsgrad er én udfordring, fra to runder og op, og du ser de samme runder som under **Runder**. Hver siger, hvor mange brikker og hvilken sværhedsgrad. Kun færdige runder tæller.
+- **Udfordringer** viser ét kort for hver udfordring: billedet og de tre hurtigste med deres tider. Tryk på et kort for at åbne hele udfordringen på denne side: billedet og alles tider, den bedste først, og **Tag udfordringen**. Luk den med det lille kryds øverst til højre, eller tryk på en fane. Runder af samme billede med lige mange brikker og samme sværhedsgrad er én udfordring, fra to færdige runder og op.
 - Tryk på en runde for at se billedet og runderne af det. **Se** åbner puslespillet i en andens runde: du kan ikke flytte brikkerne.
 - En runde mærket **Din** er din egen: **Fortsæt** den, eller **Slet** den.
 - Rul ned for ældre runder.

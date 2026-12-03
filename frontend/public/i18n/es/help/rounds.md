@@ -3,7 +3,7 @@
 Los puzles que otros están haciendo y han resuelto, primero los trabajados más recientemente.
 
 - La página tiene dos pestañas arriba, **Partidas** y **Retos**: se abre la que usaste por última vez.
-- **Retos** muestra una tarjeta por cada reto: la imagen y quienes lo han aceptado, cada uno con su tiempo, el más corto primero. Pulsa una tarjeta para abrir el reto y aceptarlo. Las partidas de la misma imagen con el mismo número de piezas y la misma dificultad forman un reto, a partir de dos partidas, y ves las mismas partidas que en **Partidas**. Cada una dice cuántas piezas y qué dificultad. Solo cuentan las partidas terminadas.
+- **Retos** muestra una tarjeta por cada reto: la imagen y las tres personas más rápidas con sus tiempos. Pulsa una tarjeta para abrir el reto completo en esta página: la imagen y los tiempos de todos, el mejor primero, y **Aceptar el reto**. Ciérralo con la pequeña cruz de la esquina superior derecha, o pulsa una pestaña. Las partidas de la misma imagen con el mismo número de piezas y la misma dificultad forman un reto, a partir de dos partidas terminadas.
 - Pulsa una partida para ver la imagen y sus partidas. **Ver** abre el puzle de la partida de otra persona: no puedes mover sus piezas.
 - Una partida marcada **Tuya** es tuya: **Continuar** o **Eliminar**.
 - Desplázate hacia abajo para ver partidas anteriores.

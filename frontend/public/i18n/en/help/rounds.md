@@ -3,7 +3,7 @@
 The puzzles others are doing and have solved, the last one worked on first.
 
 - The page has two tabs at the top, **Rounds** and **Challenges**: the one you used last is open. Each says how many pieces and which difficulty. Only finished rounds count.
-- **Challenges** shows one card for each challenge: the picture and the people who took it, each with their time, the shortest first. Press a card to open the challenge and take it. Rounds of one picture with the same number of pieces and the same difficulty make a challenge, from two rounds up, and you see the same rounds as under **Rounds**.
+- **Challenges** shows one card for each challenge: the picture and the three fastest people with their times. Press a card to open the whole challenge in this page: the picture and everybody’s times, the best first, and **Take the challenge**. Close it with the small cross in the upper right corner, or press a tab. Rounds of one picture with the same number of pieces and the same difficulty make a challenge, from two finished rounds up.
 - Press a round to see its picture and the rounds of it. **Look** opens the puzzle of another's round: you can not move its pieces.
 - A round marked **Yours** is your own: **Continue** it, or **Delete** it.
 - Scroll down for older rounds.

@@ -3,7 +3,7 @@
 I puzzle che gli altri stanno facendo e hanno risolto, l'ultimo lavorato per primo.
 
 - La pagina ha due schede in alto, **Partite** e **Sfide**: è aperta quella che hai usato per ultima. Ognuna indica quanti pezzi e quale difficoltà. Contano solo le partite finite.
-- **Sfide** mostra una scheda per ogni sfida: l'immagine e le persone che l'hanno affrontata, ognuna con il proprio tempo, il più breve per primo. Premi una scheda per aprire la sfida e accettarla. Le partite di una stessa immagine con lo stesso numero di pezzi e la stessa difficoltà formano una sfida, da due partite in su, e vedi le stesse partite che sotto **Partite**.
+- **Sfide** mostra una scheda per ogni sfida: l'immagine e le tre persone più veloci con i loro tempi. Premi una scheda per aprire tutta la sfida in questa pagina: l'immagine e i tempi di tutti, il migliore per primo, e **Accetta la sfida**. Chiudila con la piccola croce in alto a destra, oppure premi una scheda in alto. Le partite di una stessa immagine con lo stesso numero di pezzi e la stessa difficoltà formano una sfida, da due partite finite in su.
 - Premi una partita per vedere la sua immagine e le sue partite. **Guarda** apre il puzzle della partita di un altro: non puoi spostare i suoi pezzi.
 - Una partita contrassegnata con **Tua** è tua: **Continuala**, oppure **Eliminala**.
 - Scorri verso il basso per le partite più vecchie.

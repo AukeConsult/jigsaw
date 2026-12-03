@@ -3,7 +3,7 @@
 Os puzzles que outros estão a fazer e concluíram, com o último trabalhado primeiro.
 
 - A página tem dois separadores no topo, **Rondas** e **Desafios**: fica aberto o que usou da última vez. Cada um indica quantas peças e que dificuldade. Só contam as rondas concluídas.
-- **Desafios** mostra um cartão por desafio: a imagem e as pessoas que o aceitaram, cada uma com o seu tempo, o mais curto primeiro. Prima um cartão para abrir o desafio e aceitá-lo. As rondas de uma imagem com o mesmo número de peças e a mesma dificuldade formam um desafio, a partir de duas rondas, e vê as mesmas rondas que em **Rondas**.
+- **Desafios** mostra um cartão por desafio: a imagem e as três pessoas mais rápidas com os seus tempos. Prima um cartão para abrir o desafio completo nesta página: a imagem e os tempos de todos, o melhor primeiro, e **Aceitar o desafio**. Feche-o com a pequena cruz no canto superior direito, ou prima um separador. As rondas de uma imagem com o mesmo número de peças e a mesma dificuldade formam um desafio, a partir de duas rondas concluídas.
 - Prima uma ronda para ver a sua imagem e as rondas dela. **Ver** abre o puzzle da ronda de outra pessoa: não pode mover as suas peças.
 - Uma ronda marcada com **Você** é sua: **Continuar** ou **Eliminar**.
 - Desloque-se para baixo para ver rondas mais antigas.

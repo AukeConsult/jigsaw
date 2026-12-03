@@ -3,7 +3,7 @@
 Palapelit, joita muut tekevät ja ovat ratkaisseet, viimeksi työstetty ensin.
 
 - Sivulla on yläreunassa kaksi välilehteä, **Kierrokset** ja **Haasteet**: viimeksi käyttämäsi on auki.
-- **Haasteet** näyttää yhden kortin jokaista haastetta kohden: kuvan ja ne, jotka ovat ottaneet haasteen vastaan, kukin aikansa kanssa, lyhin aika ensin. Paina korttia avataksesi haasteen ja ottaaksesi sen vastaan. Saman kuvan kierrokset, joissa on yhtä monta palaa ja sama vaikeustaso, muodostavat haasteen kahdesta kierroksesta alkaen, ja näet samat kierrokset kuin kohdassa **Kierrokset**. Jokainen kertoo, kuinka monta palaa ja mikä vaikeustaso. Vain valmiit kierrokset lasketaan.
+- **Haasteet** näyttää yhden kortin jokaista haastetta kohden: kuvan ja kolme nopeinta aikoineen. Paina korttia avataksesi koko haasteen tällä sivulla: kuvan ja kaikkien ajat, paras ensin, sekä **Ota haaste vastaan**. Sulje se oikean yläkulman pienellä rastilla tai paina välilehteä. Saman kuvan kierrokset, joissa on yhtä monta palaa ja sama vaikeustaso, muodostavat haasteen kahdesta valmiista kierroksesta alkaen.
 - Paina kierrosta nähdäksesi kuvan ja sen kierrokset. **Katso** avaa toisen kierroksen palapelin: et voi siirtää sen paloja.
 - Merkinnällä **Omasi** oleva kierros on omasi: **Jatka** tai **Poista** se.
 - Vieritä alaspäin nähdäksesi vanhempia kierroksia.

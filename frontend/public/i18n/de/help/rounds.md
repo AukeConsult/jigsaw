@@ -3,7 +3,7 @@
 Die Puzzles, an denen andere arbeiten und die sie gelöst haben, die zuletzt bearbeiteten zuerst.
 
 - Die Seite hat oben zwei Tabs, **Runden** und **Herausforderungen**: der zuletzt benutzte ist geöffnet.
-- **Herausforderungen** zeigt für jede Herausforderung eine Karte: das Bild und alle, die sie angenommen haben, jeweils mit ihrer Zeit, die kürzeste zuerst. Tippe auf eine Karte, um die Herausforderung zu öffnen und anzunehmen. Runden desselben Bildes mit gleich vielen Teilen und gleichem Schwierigkeitsgrad sind eine Herausforderung, ab zwei Runden, und du siehst dieselben Runden wie unter **Runden**. Jede sagt, wie viele Teile und welchen Schwierigkeitsgrad. Nur beendete Runden zählen.
+- **Herausforderungen** zeigt für jede Herausforderung eine Karte: das Bild und die drei Schnellsten mit ihren Zeiten. Tippe auf eine Karte, um die ganze Herausforderung auf dieser Seite zu öffnen: das Bild und die Zeiten aller, die beste zuerst, und **Herausforderung annehmen**. Schließe sie mit dem kleinen Kreuz oben rechts oder tippe auf einen Tab. Runden desselben Bildes mit gleich vielen Teilen und gleichem Schwierigkeitsgrad sind eine Herausforderung, ab zwei beendeten Runden.
 - Tippe auf eine Runde, um das Bild und seine Runden zu sehen. **Ansehen** öffnet das Puzzle einer fremden Runde: die Teile kannst du nicht bewegen.
 - Eine Runde mit **Deine** ist deine eigene: **Fortsetzen** oder **Löschen**.
 - Scrolle nach unten für ältere Runden.
