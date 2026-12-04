@@ -30,5 +30,5 @@
   "snapTitle": "Snap-avstand",
   "snapHelp": "Hvor nær en brikke må være plassen sin før den klikker på plass. Lett: langt unna. Vanskelig: bare helt inntil.",
   "roundWho": "Hvem ser runden",
-  "roundWhoHelp": "Vis offentlig: runden er i bildets liste over runder og under Runder. Vis privat: bare du har den i listene; den som får en utfordring til den, kan se den."
+  "roundWhoHelp": "Vis offentlig: runden står i listene for alle. Vis privat: bare du har den i listene; en utfordring kan likevel vise den."
 }

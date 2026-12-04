@@ -440,7 +440,7 @@ describe("the background colour of the picture area", () => {
 
 describe("the standard numbers of pieces for a shape", () => {
   it("are whole columns and rows in the shape of the picture area, smallest first", () => {
-    expect(JigsawCut.pieceChoices(800, 600).map((c) => [c.columns, c.rows, c.count])).toEqual([[5, 4, 20], [8, 6, 48], [12, 9, 108], [16, 12, 192], [20, 15, 300], [24, 18, 432], [32, 24, 768], [36, 27, 972]]);
+    expect(JigsawCut.pieceChoices(800, 600).map((c) => [c.columns, c.rows, c.count])).toEqual([[5, 4, 20], [8, 6, 48], [12, 9, 108], [16, 12, 192], [20, 15, 300], [24, 18, 432]]);
     for (const [w, h] of [[900, 600], [960, 540], [700, 700], [600, 800], [1200, 400]]) {
       const choices = JigsawCut.pieceChoices(w, h);
       expect(choices.length).toBeGreaterThan(0);
@@ -448,7 +448,7 @@ describe("the standard numbers of pieces for a shape", () => {
       for (const c of choices) {
         expect(c.count).toBe(c.columns * c.rows);
         expect(c.count).toBeGreaterThan(before);
-        expect(c.count).toBeLessThanOrEqual(1000);
+        expect(c.count).toBeLessThanOrEqual(JIGSAW_MAX_PIECES);
         // the small numbers may be looser in shape (their grid is coarse), the others are within 4 %
         expect(Math.abs(c.columns / c.rows - w / h) / (w / h)).toBeLessThanOrEqual(c.count < 100 ? 0.15 : 0.04);
         before = c.count;
@@ -493,7 +493,7 @@ describe("the grid size from the number of pieces", () => {
       const miss = Math.abs(l.columns * l.rows - n);
       for (let g = 5; g <= 300; g++) {
         const count = Math.round(JigsawSettings.fittedSide(w, g) / g) * Math.round(JigsawSettings.fittedSide(h, g) / g);
-        if (count <= 1000 && count >= 2) expect(miss).toBeLessThanOrEqual(Math.abs(count - n) + 1e-9 + (Math.abs(g - Math.sqrt((w * h) / n)) <= 3 ? 0 : Infinity));
+        if (count <= JIGSAW_MAX_PIECES && count >= 2) expect(miss).toBeLessThanOrEqual(Math.abs(count - n) + 1e-9 + (Math.abs(g - Math.sqrt((w * h) / n)) <= 3 ? 0 : Infinity));
       }
     }
   });

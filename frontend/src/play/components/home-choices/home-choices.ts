@@ -4,11 +4,10 @@ import { PartSizeChoice } from '../../../app/jigsaw/part-sizes';
 import { TileDetails } from '../../../app/jigsaw/tile-details';
 import { PART_SIZES } from '../../../app/models/shared/part-size';
 import { TILE_DETAILS } from '../../../app/models/shared/tile-details';
-import { ListView } from '../../list-view';
 
 /**
- * The choices that are only about the home page: how big the picture tiles are (`PartSizeChoice`), how much they tell (`TileDetails`: none, short or details) and whether the rounds that are going are on its top
- * (`ListView`). The preferences have them under Home page, and the panel of the home page (`play-home-panel`) too.
+ * The choices that are only about the home page: how big the picture tiles are (`PartSizeChoice`), how much they tell (`TileDetails`: none, short or details).
+ * The preferences have them under Home page, and the panel of the home page (`play-home-panel`) too.
  */
 @Component({
   selector: 'play-home-choices',
@@ -34,16 +33,11 @@ import { ListView } from '../../list-view';
         }
       </div>
     </fieldset>
-    <div class="form-check form-switch mb-0">
-      <input id="show-ongoing" class="form-check-input" type="checkbox" role="switch" [checked]="list.ongoing.value()" (change)="list.ongoing.set($any($event.target).checked)">
-      <label class="form-check-label" for="show-ongoing">{{ t('play.showOngoing') || 'Show ongoing rounds on the home page' }}</label>
-    </div>
   </ng-container>`,
 })
 export class PlayHomeChoices {
   protected readonly chosen = inject(PartSizeChoice);
   protected readonly details = inject(TileDetails);
-  protected readonly list = inject(ListView);
   protected readonly sizes = PART_SIZES;
   protected readonly detailLevels = TILE_DETAILS;
 }

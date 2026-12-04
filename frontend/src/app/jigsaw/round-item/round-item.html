@@ -127,7 +127,7 @@
       <ng-container *ngTemplateOutlet="state" />
       <span class="small">{{ t('jigsawPage.inPlace',{ matched: g.matched, total: g.total }) || g.matched + ' of ' + g.total + ' in place' }}</span>
     </div>
-    <div class="tiny text-body-secondary d-flex flex-wrap column-gap-2 mt-1">
+    <div class="tiny text-body-secondary d-flex flex-wrap column-gap-2">
       @if (g.elapsedMs && timed()) {
         <span class="text-nowrap" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(g.elapsedMs) }}</span>
       }

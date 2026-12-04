@@ -19,7 +19,7 @@ export const PIECE_GAP_MIN = -0.3;
 export const PIECE_GAP_MAX = 0.8;
 
 /** The most pieces a jigsaw is cut into (the pieces are kept apart from the objects of a picture area, which can be fewer: `JIGSAW_MAX_PLACED`). */
-export const JIGSAW_MAX_PIECES = 1000;
+export const JIGSAW_MAX_PIECES = 500;
 
 /** The fewest pieces a jigsaw is cut into. */
 export const MIN_PIECES = 2;
@@ -36,7 +36,7 @@ export interface PieceLayout {
 }
 
 /** The numbers of pieces a person is offered, about: for each, the columns × rows that fit the shape of the picture area best are found (see `JigsawCut.pieceChoices`). */
-const PIECE_TARGETS = [24, 48, 100, 200, 300, 500, 750, 1000];
+const PIECE_TARGETS = [24, 48, 100, 200, 300, 500];
 /** How much the shape of the pieces' columns × rows may differ from the shape of the picture area, as a share of it, for the number to be offered. */
 const SHAPE_TOLERANCE = 0.04;
 /** The looser tolerance used when a number of pieces has no fit within `SHAPE_TOLERANCE` (the small numbers, where columns and rows are few). */
@@ -56,7 +56,7 @@ export interface PieceChoice {
 export class JigsawCut {
   /**
    * The numbers of pieces to offer for a picture area of this shape: each is a whole number of columns and rows that has (nearly) the shape of the picture area, so the
-   * picture area can be made to fit it (see `layoutOf`) without changing its shape. For each of the usual numbers (24, 48, 100, 200, 300, 500, 750, 1000) the nearest of
+   * picture area can be made to fit it (see `layoutOf`) without changing its shape. For each of the usual numbers (24, 48, 100, 200, 300, 500) the nearest of
    * these is offered (none when there is nothing near it), smallest first.
    */
   static pieceChoices(width: number, height: number): PieceChoice[] {

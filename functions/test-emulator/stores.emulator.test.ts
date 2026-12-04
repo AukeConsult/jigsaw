@@ -168,7 +168,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
   it("writes every setting of a change of a user, and nothing it was not given", async () => {
     const users = firestoreUserStore();
     const made = await users.create({ username: "change-test", name: "Change", language: "en", createdAt: 1 });
-    const settings = { name: "Changed", bio: "About me", username: "changed-test", language: "nb", listFilter: JigsawFilters.empty(), playLook: { ...DEFAULT_PREFERENCES.playLook, sound: false }, textLook: DEFAULT_PREFERENCES.textLook, tileSize: "large" as const, tileDetails: "details" as const, menuPlace: "top" as const, showOngoing: false, pictureEffects: false };
+    const settings = { name: "Changed", bio: "About me", username: "changed-test", language: "nb", listFilter: JigsawFilters.empty(), playLook: { ...DEFAULT_PREFERENCES.playLook, sound: false }, textLook: DEFAULT_PREFERENCES.textLook, tileSize: "large" as const, tileDetails: "details" as const, menuPlace: "top" as const, pictureEffects: false };
     const changed = await users.update(made!.id, { ...settings, lastUsedAt: 5, pictureAt: 7 });
     expect(changed).toMatchObject({ ...settings, lastUsedAt: 5, pictureAt: 7 });
     expect(await users.get(made!.id)).toEqual(changed);

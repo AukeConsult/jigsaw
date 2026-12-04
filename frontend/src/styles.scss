@@ -2187,20 +2187,25 @@ app-my-rounds {
   display: contents;
 }
 
+// the page under the band of the rounds going starts close to it (the usual gap of a page is for a page that begins at the top)
+app-my-rounds:has(.my-rounds) + .page-margin {
+  padding-top: 0.5rem;
+}
+
 /* a band stuck to the top of the page with cards in one row that scrolls sideways */
 .my-rounds {
   position: sticky;
   top: 0.5rem; // a little below the top of the page, so the pattern shows above it
   z-index: var(--app-z-band);
-  margin: calc(1rem + var(--app-page-top)) 0.75rem 0; // room round it, so the soft pattern of the page shows (it is a frame of its own, like the lists)
+  margin: calc(0.375rem + var(--app-page-top)) 0.75rem 0; // room round it, so the soft pattern of the page shows (it is a frame of its own, like the lists)
   // the cards have the same gap on all sides, the 1rem of `.band-inner` at the sides: here it is what the row's own room (`.card-row`, 0.375rem above and 0.5rem below, for a tile that lifts) does not give
-  padding: 0.625rem 0 0.5rem;
+  padding: 0.25rem 0 0.125rem;
   border-radius: var(--bs-border-radius-lg);
   box-shadow: var(--bs-box-shadow-sm);
 
   @include below($bp-sm) {
     margin-inline: 0.375rem; // half, like the page margin
-    padding: 0.125rem 0 0; // the gap is 0.5rem on a phone
+    padding: 0; // the gap is 0.375rem on a phone
   }
 }
 
@@ -2221,10 +2226,10 @@ app-my-rounds {
 }
 
 .band-inner {
-  padding-inline: 1rem;
+  padding-inline: 0.5rem;
 
   @include below($bp-sm) {
-    padding-inline: 0.5rem;
+    padding-inline: 0.375rem;
   }
 }
 
@@ -2371,16 +2376,35 @@ play-main .list-group {
   z-index: 1;
 }
 
+// the tiles of the band are always small, smaller than the smallest tiles of the home page, whatever size is chosen there: 6, 8, 11 and 14 in a line (the small tiles have 4, 5, 7 and 9, `data-tiles='small'` above), as shares of the width of the band
+.my-rounds .band-inner {
+  container-type: inline-size;
+}
+
 .card-row {
+  --app-tile-gap: 0.5rem;
+  --app-tile-cols: 6;
   display: flex;
-  gap: 0.75rem;
+  gap: var(--app-tile-gap);
   overflow-x: auto;
   overscroll-behavior-x: none; // a drag at the end of the row does not move the page sideways
-  padding-block: 0.375rem 0.5rem; // room above too: a tile that lifts is not cut off by the scrolling row
+  padding-block: 0.25rem; // room above too: a tile that lifts is not cut off by the scrolling row
+
+  @include from($bp-sm) {
+    --app-tile-cols: 8;
+  }
+
+  @include from($bp-lg) {
+    --app-tile-cols: 11;
+  }
+
+  @include from($bp-xxl) {
+    --app-tile-cols: 14;
+  }
 
   > * {
     flex: 0 0 auto;
-    width: clamp(2.75rem, calc((100vw - 3rem) / 6.6), 7.5rem); // follows the width of the page, half as big as before: at least six cards are in view (and a bit of the next): small on a phone, bigger on a wide screen
+    width: calc((100cqw - (var(--app-tile-cols) - 1) * var(--app-tile-gap)) / var(--app-tile-cols) - 1px);
   }
 }
 
@@ -2561,6 +2585,11 @@ play-main .list-group {
 .round-row {
   container-type: inline-size;
 
+  // a row of a round is compact: less room above and below than a plain list row has
+  &:not(.admin-row) {
+    --bs-list-group-item-padding-y: 0.375rem;
+  }
+
   // a solved round is painted a light green
   &.round-solved {
     background-color: var(--app-solved-bg);
@@ -2702,6 +2731,7 @@ play-main .list-group {
       display: grid;
       grid-template-columns: 4rem minmax(0, 1fr) auto;
       align-items: center;
+      gap: 0.25rem 0.625rem;
     }
 
     .round-info {
@@ -2727,8 +2757,10 @@ play-main .list-group {
       grid-column: 1 / span 2;
     }
 
+    // (the order of the wide row, last, is taken away: the choice and the actions are one line, the choice first, as they are in the document)
     .round-visibility {
       grid-column: 1 / span 2;
+      order: 0;
     }
 
     .round-actions {

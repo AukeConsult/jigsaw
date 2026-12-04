@@ -30,5 +30,5 @@
   "snapTitle": "Encaixe",
   "snapHelp": "A que distância do lugar uma peça tem de estar para encaixar. Fácil: de longe. Difícil: só mesmo ao lado.",
   "roundWho": "Quem vê a ronda",
-  "roundWhoHelp": "Ver público: a ronda aparece na lista de rondas da imagem e em Rondas. Ver privado: só aparece para si; quem receber um desafio para ela pode vê-la."
+  "roundWhoHelp": "Ver público: a ronda aparece nas listas para todos. Ver privado: só nas suas listas; um desafio ainda a pode mostrar."
 }

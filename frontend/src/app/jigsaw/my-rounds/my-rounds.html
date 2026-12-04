@@ -9,13 +9,10 @@
                 @if (!item.jigsaw.noShare) {
                   <app-challenge-button class="position-absolute top-0 end-0 m-1 z-2" [jigsawId]="item.game.jigsaw.id" [playId]="item.game.play.id" [onPicture]="true" />
                 }
-                <!-- when the round was started and the time played, under the picture -->
-                <div class="tiny text-body-secondary mt-1 d-none d-lg-block">
-                  <span [title]="t('jigsawHome.started') || 'Started'"><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ item.game.play.startedAt | date: 'MMM d, HH:mm' }}</span>
-                  @if (item.game.play.elapsedMs && item.jigsaw.timed !== false && item.game.play.timed !== false) {
-                    <span class="ms-2" [title]="t('jigsawHome.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(item.game.play.elapsedMs) }}</span>
-                  }
-                </div>
+                <!-- the time played, in one tiny line under the picture (when the round was started is its tooltip), so the band stays low -->
+                @if (item.game.play.elapsedMs && item.jigsaw.timed !== false && item.game.play.timed !== false) {
+                  <div class="tiny text-body-secondary d-none d-lg-block text-nowrap" [title]="(t('jigsawHome.started') || 'Started') + ': ' + (item.game.play.startedAt | date: 'MMM d, HH:mm')"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(item.game.play.elapsedMs) }}</div>
+                }
               </app-jigsaw-card>
             }
           </div>

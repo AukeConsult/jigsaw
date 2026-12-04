@@ -31,8 +31,9 @@ export class FeedService {
     try {
       const key = `feed:${storedUserId() ?? ''}`;
       const kept = homeCache.get(key) as { items: FeedItemData[] } | undefined; // (kept for a minute: `homeCache`)
+      const asked = homeCache.generation();
       const found = kept ?? (await firstValueFrom(this.http.get<{ items: FeedItemData[] }>(`${environment.jigsawApi}/jigsaw-feed`)));
-      if (!kept) homeCache.set(key, found);
+      if (!kept) homeCache.set(key, found, asked);
       this.others.set(found.items.map((data) => FeedItems.of(data)));
     } catch {
       /* no tiles: only the pictures */
@@ -81,10 +82,11 @@ export class FeedService {
     const key = `home:${storedUserId() ?? ''}:${params.toString()}`;
     const kept = homeCache.get(key) as { tiles: HomeTile[]; hasMore: boolean } | undefined;
     if (kept) return kept;
+    const asked = homeCache.generation();
     const found = await firstValueFrom(this.http.get<{ entries: ({ picture: JigsawSummary } | { tile: FeedItemData; at: number })[]; hasMore: boolean }>(`${environment.jigsawApi}/jigsaw-search/home`, { params }));
     const tiles = found.entries.map((entry) => ('picture' in entry ? { key: `picture:${entry.picture.id}`, item: PictureItem.from(entry.picture) } : { key: entry.tile.id, item: FeedItems.of(entry.tile) }));
     const answer = { tiles, hasMore: found.hasMore };
-    homeCache.set(key, answer);
+    homeCache.set(key, answer, asked); // (not kept when a write cleared the cache while this was on its way)
     return answer;
   }
 }

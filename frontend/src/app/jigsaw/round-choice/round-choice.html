@@ -8,7 +8,7 @@
         <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-labelledby="round-pieces-label">
           @for (o of options(); track o.key; let i = $index) {
             <input [id]="'round-pieces-' + o.key" name="roundPieces" class="btn-check" type="radio" autocomplete="off" [checked]="key() === o.key" [disabled]="o.solved" (change)="setPieces(o.key)">
-            <label class="btn btn-main btn-scale rounded-pill text-nowrap" [style.--scale]="scale(i, options().length)" [for]="'round-pieces-' + o.key" [title]="o.columns + ' × ' + o.rows">{{ o.count }}@if (o.solved) { ({{ t('jigsawPage.startSolved') || 'solved' }}) }</label>
+            <label class="btn btn-scale rounded-pill text-nowrap" [style.--scale]="scale(i, options().length)" [for]="'round-pieces-' + o.key" [title]="o.columns + ' × ' + o.rows">{{ o.count }}@if (o.solved) { ({{ t('jigsawPage.startSolved') || 'solved' }}) }</label>
           }
         </div>
       </div>
@@ -18,7 +18,7 @@
         <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-labelledby="round-difficulty-label">
           @for (l of levels; track l.key; let i = $index) {
             <input [id]="'round-difficulty-' + l.key" name="roundDifficulty" class="btn-check" type="radio" autocomplete="off" [checked]="level() === l.key" (change)="setLevel(l.key)">
-            <label class="btn btn-main btn-scale rounded-pill text-nowrap" [style.--scale]="scale(i, levels.length)" [for]="'round-difficulty-' + l.key">{{ t('jigsawLevels.snap.' + l.key) || l.label }}</label>
+            <label class="btn btn-scale rounded-pill text-nowrap" [style.--scale]="scale(i, levels.length)" [for]="'round-difficulty-' + l.key">{{ t('jigsawLevels.snap.' + l.key) || l.label }}</label>
           }
         </div>
         <!-- what the three words mean: how far from its place a piece may be and still snap in -->
@@ -38,7 +38,7 @@
           <input id="round-private" name="roundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="isPrivate()" (change)="setPrivate(true)">
           <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'View private' }}</label>
         </div>
-        <div class="form-text mt-1">{{ t('jigsawPage.roundWhoHelp') || 'View public: the round is in the picture’s list of rounds and under Rounds. View private: it is listed for you only; whoever gets a challenge to it can see it.' }}</div>
+        <div class="form-text mt-1">{{ t('jigsawPage.roundWhoHelp') || 'View public: listed for everyone. View private: listed for you only; a challenge still shows it.' }}</div>
       </fieldset>
     }
     <div class="form-check form-switch mt-3">

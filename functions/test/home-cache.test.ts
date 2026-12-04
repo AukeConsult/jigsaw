@@ -28,7 +28,8 @@ describe('the answers the home page keeps for a minute', () => {
     expect(feed).toContain('keepFor(');
     expect(app('jigsaw/home-cache.ts')).toContain('homeCache.clear();'); // a new question drops what was kept
     expect(feed).toContain('`home:${storedUserId() ??');
-    expect(feed).toContain('homeCache.set(key, answer)');
+    expect(feed).toContain('homeCache.set(key, answer, asked)'); // an answer asked for before a write is not kept after it
+    expect(feed).toContain('homeCache.generation()');
     const interceptor = app('core/user-header.interceptor.ts');
     expect(interceptor).toContain("req.method !== 'GET'");
     expect(interceptor).toContain('homeCache.clear()');

@@ -13,7 +13,7 @@ import { ListView } from '../../list-view';
 
 /**
  * The page of the route `/list`, the home page: the picture list, as the cards of the jigsaws, newest first (the component `play-cards`), with **quick choices above it, only icons: the heart that lists only the favorites (`app-favorites-switch`), the green check that lists only the solved ones (`app-solved-switch`), how much the tiles tell (`app-tile-details-switch`) and the tile size (`app-tile-size-switch`)**, and, on the top, **the band of the rounds that are going** (`app-my-rounds`: only the rounds that are
- * going, each a picture that opens its puzzle). The preferences have the switch that shows the band and takes it away (`ListView`). A press on a card opens its puzzle
+ * going, each a picture that opens its puzzle). The band is always there while the user has rounds going (it shows nothing otherwise). A press on a card opens its puzzle
  * (`/play/jigsaw/:id`), or, for a picture, the start of a round.
  */
 @Component({
@@ -22,9 +22,7 @@ import { ListView } from '../../list-view';
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
-    @if (view.ongoing.value()) {
-      <app-my-rounds />
-    }
+    <app-my-rounds />
     <main class="container-fluid page-margin" *transloco="let t">
       <section class="mb-4" [attr.aria-label]="t('play.jigsaws') || 'Jigsaws'">
         <!-- everybody knows these are jigsaws: the heading is only for a screen reader -->
