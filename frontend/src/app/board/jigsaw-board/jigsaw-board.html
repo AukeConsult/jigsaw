@@ -6,10 +6,10 @@
       <span>{{ t('jigsawBoard.helperTitle') || 'Picture' }}</span>
       <button type="button" class="btn-close btn-sm" [attr.aria-label]="t('jigsawBoard.hideHelper') || 'Hide the helper picture'" (pointerdown)="$event.stopPropagation()" (click)="helper.set(false)"></button>
     </div>
-    <img [src]="src" class="helper-frame-picture d-block m-1 border" [style.width.px]="width() * helperScale() * scale()" [style.height.px]="height() * helperScale() * scale()" [attr.alt]="t('jigsawBoard.helperAlt') || 'The whole picture, smaller'">
-    <!-- the corner: drag it to make the picture bigger (up to half its size) or smaller (down to a tenth) -->
+    <img [src]="src" class="helper-frame-picture d-block m-1 border" [style.width.px]="width() * helperFactor() * scale()" [style.height.px]="height() * helperFactor() * scale()" [attr.alt]="t('jigsawBoard.helperAlt') || 'The whole picture, smaller'">
+    <!-- the corner: drag it to make the picture bigger (up to 2/3 of the window) or smaller (down to a tenth of its size) -->
     <div class="helper-frame-grip" [attr.aria-label]="t('jigsawBoard.helperSize') || 'Size of the helper picture'"
-         (pointerdown)="startHelperSize($event)" (pointermove)="moveHelperSize($event)" (pointerup)="endHelperSize($event)" (pointercancel)="endHelperSize($event)"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i></div>
+         (pointerdown)="startHelperSize($event)" (pointermove)="moveHelperSize($event)" (pointerup)="endHelperSize($event)" (pointercancel)="endHelperSize($event)"></div>
   </div>
 }
 <!--
@@ -63,14 +63,14 @@
         <span class="store-watermark" aria-hidden="true">{{ t('jigsawBoard.clickToGet') || 'Click to get pieces' }}</span>
       }
     }
-    <!-- two buttons over the edges of the store scroll it a step the way it scrolls: sideways below the picture, up and down beside it (only where there is more to see) -->
+    <!-- two slim buttons along the ends of the store scroll it a step the way it scrolls: sideways below the picture, up and down beside it (only where there is more to see); slim and see-through, so a piece under one is still seen and can be taken by its visible part -->
     @if (canScrollBack()) {
-      <button type="button" class="store-scroll btn btn-secondary rounded-circle" [class.store-scroll-left]="stacked()" [class.store-scroll-up]="!stacked()"
+      <button type="button" class="store-scroll btn btn-secondary" [class.store-scroll-left]="stacked()" [class.store-scroll-up]="!stacked()"
               [attr.aria-label]="stacked() ? (t('jigsawBoard.scrollLeft') || 'Scroll the pieces to the left') : (t('jigsawBoard.scrollUp') || 'Scroll the pieces up')"
               (pointerdown)="$event.stopPropagation()" (click)="scrollStore(storeFrame, -1)"><i class="bi" [class.bi-chevron-left]="stacked()" [class.bi-chevron-up]="!stacked()" aria-hidden="true"></i></button>
     }
     @if (canScrollOn()) {
-      <button type="button" class="store-scroll btn btn-secondary rounded-circle" [class.store-scroll-right]="stacked()" [class.store-scroll-down]="!stacked()"
+      <button type="button" class="store-scroll btn btn-secondary" [class.store-scroll-right]="stacked()" [class.store-scroll-down]="!stacked()"
               [attr.aria-label]="stacked() ? (t('jigsawBoard.scrollRight') || 'Scroll the pieces to the right') : (t('jigsawBoard.scrollDown') || 'Scroll the pieces down')"
               (pointerdown)="$event.stopPropagation()" (click)="scrollStore(storeFrame, 1)"><i class="bi" [class.bi-chevron-right]="stacked()" [class.bi-chevron-down]="!stacked()" aria-hidden="true"></i></button>
     }

@@ -39,8 +39,8 @@ const STORE_MAX_PIECES_ACROSS = 2.5;
 const STACKED_STORE_ROWS = 2;
 /** A press that moves the pointer no further than this (screen pixels) is a tap: nothing is moved and nothing clicks. */
 const TAP_SLACK_PX = 6;
-/** The helper picture is shown at this share of the size of the picture to begin with, and can be made as small as the first and as big as the second. */
-const HELPER_SCALE_START = 0.25;
+/** The helper picture is shown at this share of the size of the picture to begin with; it can be made as small as `HELPER_SCALE_MIN` of it and as big as `HELPER_SCREEN_SHARE` of the window (each way). */
+const HELPER_SCALE_START = 0.4;
 /** How long a piece blinks when it clicks into place, in milliseconds (the length of the animation). */
 const BLINK_MS = 700;
 // the effects, as long as their animations in `styles.scss` (milliseconds): a piece that is put down bounces, one that clicks is pulled the last bit, the ripple through a group, a trail, a celebration
@@ -60,12 +60,15 @@ const LEAN_REST_MS = 120;
  */
 const OWN_LAYER_MAX = 100;
 const HELPER_SCALE_MIN = 0.1;
-const HELPER_SCALE_MAX = 0.5;
+/** the helper picture is at most this share of the window, in width and in height */
+const HELPER_SCREEN_SHARE = 2 / 3;
+/** what a kept size may be (a share of the picture; how much is shown is also held by the window, `helperFactor`) */
+const HELPER_SCALE_KEPT_MAX = 10;
 
 // what is read back from the session is checked: anything else is left out and the board starts as if nothing was kept
 const isPlace = (v: unknown): v is { x: number; y: number } =>
   !!v && typeof v === 'object' && Number.isFinite((v as { x: unknown }).x) && Number.isFinite((v as { y: unknown }).y) && (v as { x: number }).x >= 0 && (v as { y: number }).y >= 0 && (v as { x: number }).x <= window.innerWidth - 80 && (v as { y: number }).y <= window.innerHeight - 40;
-const isScale = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= HELPER_SCALE_MIN && v <= HELPER_SCALE_MAX;
+const isScale = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= HELPER_SCALE_MIN && v <= HELPER_SCALE_KEPT_MAX;
 /** The padding of the box of the board (Bootstrap's `p-1` on `.board-root`, 0.25rem), in pixels on the screen: the small gap between the box and the working area (the yellow one). */
 const ROOT_PADDING_PX = 4;
 /** How far the tabs of a piece reach out of its square, as a share of its side (with some to spare). */
@@ -371,8 +374,17 @@ export class JigsawBoard {
     return { left: -margin, top: -margin, width: Math.max(shown.width, this.width() + 2 * margin), height: Math.max(shown.height, visible, this.height() + 2 * margin) };
   }
 
-  /** how big the helper picture is, as a share of the size of the picture (from 1/10 to 1/2) */
+  /** how big the helper picture is, as a share of the size of the picture (from 1/10 up to what 2/3 of the window gives room for, `helperFactor`) */
   readonly helperScale = preferenceSignal('jigsaw.helperScale', HELPER_SCALE_START, isScale);
+  /** the biggest share of the picture the helper picture can have now: it fills at most 2/3 of the window in width and in height (the window and the picture on the screen change, so it is worked out again) */
+  private readonly helperMax = computed(() => {
+    const view = this.viewport();
+    const shown = { width: this.width() * this.scale(), height: this.height() * this.scale() };
+    if (!(shown.width > 0) || !(shown.height > 0)) return HELPER_SCALE_MIN;
+    return Math.max(HELPER_SCALE_MIN, Math.min((HELPER_SCREEN_SHARE * view.width) / shown.width, (HELPER_SCREEN_SHARE * view.height) / shown.height));
+  });
+  /** the share of the picture the helper picture is drawn at: the one chosen, kept inside what the window allows (a smaller window never leaves it too big) */
+  readonly helperFactor = computed(() => Math.min(this.helperScale(), this.helperMax()));
   /** the corner of the frame that is being dragged to change the size: by which pointer, where it was, and the scale then */
   private helperSizing: { id: number; type: string; x: number; scale: number } | null = null;
 
@@ -386,17 +398,17 @@ export class JigsawBoard {
     event.stopPropagation();
     if (this.helperTaken(event)) return;
     this.helperGrab = null;
-    this.helperSizing = { id: event.pointerId, type: event.pointerType, x: event.clientX, scale: this.helperScale() };
+    this.helperSizing = { id: event.pointerId, type: event.pointerType, x: event.clientX, scale: this.helperFactor() };
     this.capture(event.currentTarget as HTMLElement, event);
   }
 
-  /** The picture is as wide as the corner has been pulled (the picture keeps its shape), at least 1/10 and at most 1/2 of the size of the picture. */
+  /** The picture is as wide as the corner has been pulled (the picture keeps its shape), at least 1/10 of the size of the picture and at most 2/3 of the window. */
   moveHelperSize(event: PointerEvent): void {
     const sizing = this.helperSizing;
     if (sizing?.id !== event.pointerId || !(this.width() > 0)) return;
     const shown = this.width() * this.scale(); // the picture is this wide on the screen when the helper picture is its whole size
     const wanted = (sizing.scale * shown + (event.clientX - sizing.x)) / shown;
-    this.helperScale.set(Math.min(HELPER_SCALE_MAX, Math.max(HELPER_SCALE_MIN, wanted)));
+    this.helperScale.set(Math.min(this.helperMax(), Math.max(HELPER_SCALE_MIN, wanted)));
   }
 
   endHelperSize(event: PointerEvent): void {

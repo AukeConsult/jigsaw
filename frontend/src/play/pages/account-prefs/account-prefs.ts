@@ -8,6 +8,7 @@ import { PlayLookChoice } from '../../../app/jigsaw/play-look-choice/play-look-c
 import { LanguageService } from '../../../app/core/language.service';
 import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
 import { TextLook } from '../../../app/jigsaw/text-look';
+import { Tips } from '../../tips';
 import { PictureEffects } from '../../../app/jigsaw/picture-effects';
 import { FONTS } from '../../../app/models/shared/text-look';
 import { goBack } from '../../go-back';
@@ -49,6 +50,10 @@ import { BackLink } from '../../../app/back-link/back-link';
             <input id="picture-effects" class="form-check-input" type="checkbox" role="switch" [checked]="pictureEffects.on.value()" (change)="pictureEffects.on.set($any($event.target).checked)">
             <label class="form-check-label" for="picture-effects">{{ t('play.pictureEffects') || 'Effects on pictures' }}</label>
           </div>
+          <div class="form-check form-switch mt-2 mb-0" data-tip="tips-switch">
+            <input id="show-tips" class="form-check-input" type="checkbox" role="switch" [checked]="!tips.off()" (change)="tips.setOff(!$any($event.target).checked)">
+            <label class="form-check-label" for="show-tips">{{ t('play.tips.switch') || 'Show tips' }}</label>
+          </div>
           <h3 class="form-section border-0 pb-0"><i class="bi bi-house" aria-hidden="true"></i>{{ t('play.homePage') || 'Home page' }}</h3>
           <play-home-choices />
           <h3 class="form-section border-0 pb-0"><i class="bi bi-list" aria-hidden="true"></i>{{ t('play.menuTitle') || 'Menu' }}</h3>
@@ -89,6 +94,7 @@ export class PlayAccountPrefs {
   protected readonly text = inject(TextLook);
   protected readonly fonts = FONTS;
   protected readonly pictureEffects = inject(PictureEffects);
+  protected readonly tips = inject(Tips);
   protected readonly language = inject(LanguageService);
 
   /** (its url is where logging on comes back to) */

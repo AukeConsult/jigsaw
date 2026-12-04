@@ -16,7 +16,7 @@
         <button type="button" class="btn btn-outline-secondary" (click)="confirmingDelete.set(false)">{{ t('jigsawUser.cancel') || 'Cancel' }}</button>
       } @else {
         <!-- to the page before the puzzle, where a round is started (or gone on with) -->
-        <a class="btn btn-primary me-auto" [routerLink]="['/play/round', id]"><i class="bi bi-play-fill" aria-hidden="true"></i> {{ t('jigsawUser.startButton') || 'Start playing' }}</a>
+        <a class="btn btn-primary me-auto" data-tip="start" [routerLink]="['/play/round', id]"><i class="bi bi-play-fill" aria-hidden="true"></i> {{ t('jigsawUser.startButton') || 'Start playing' }}</a>
         @if (picture(); as p) {
           <play-share-picture [jigsaw]="p" />
         }

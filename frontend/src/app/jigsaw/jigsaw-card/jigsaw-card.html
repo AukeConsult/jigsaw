@@ -9,12 +9,6 @@
           }
         </div>
       </a>
-      @if (private()) {
-        <!-- a private round: the lock in the lower left corner of the picture (over the picture, whose box this is) -->
-        <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 pe-none">
-          <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
-        </div>
-      }
     </div>
     <!-- what the page puts under the picture (the tiny text of a round) -->
     <div class="px-1"><ng-content /></div>

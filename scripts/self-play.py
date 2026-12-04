@@ -225,7 +225,7 @@ def main():
         try:
             page = browser.new_context(viewport={'width': 1400, 'height': 850}, locale='en-US').new_page()
             page.add_init_script("localStorage.setItem('jigsaw.helper', 'false')")  # the helper picture would lie over the pieces
-            page.add_init_script("localStorage.setItem('play.welcomeShownAt', String(Date.now()))")  # the welcome splash would open instead of the home page
+            page.add_init_script("localStorage.setItem('play.welcomeShownAt', String(Date.now())); localStorage.setItem('play.tipsOff', 'true')")  # the welcome splash would open instead of the home page
             if not args.headless:
                 page.add_init_script(POINTER)
             hand = Hand(page, args.human)

@@ -55,6 +55,8 @@ export class PlayCards implements OnInit {
   protected readonly tiles = signal<HomeTile[]>([]);
   readonly hasMore = signal(false);
   protected readonly isPicture = isPicture;
+  /** the first tile that is a picture: the tips point at it (`data-tip="card"`) */
+  protected readonly firstPicture = computed(() => this.tiles().find((tile) => isPicture(tile.item))?.key);
   /** some of the tiles are pictures or packages (with neither, it is said that there is no picture) */
   protected readonly hasContent = computed(() => this.tiles().some((tile) => isPicture(tile.item) || tile.item instanceof PackageItem));
   /** the width of a tile for each unit of its height: the picture's own, and the plain one for the other tiles */

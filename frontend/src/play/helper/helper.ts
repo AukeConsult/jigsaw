@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/ro
 import { filter, map } from 'rxjs';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { isBoolean, readPreference, writePreference } from '../../app/core/preferences';
+import { cssNumber } from '../../app/core/theme';
 import { MenuSpot, Spot } from './menu-spot';
 import { FullScreen } from '../full-screen';
 import { LanguageSelect } from '../../app/jigsaw/language-select/language-select';
@@ -14,6 +15,7 @@ import { PlayListFilter } from '../play-list-filter';
 import { PuzzelToggle, PuzzelView } from '../puzzel-view';
 import { Drop, MenuDrag, SIDES, Side, insideWindow } from './menu-drag';
 import { PlayMenuItem } from './menus';
+import { Tips } from '../tips';
 import { Home } from '../../app/home/home';
 
 /** the person has moved the menu at least once: its grip does not call for attention any more */
@@ -91,6 +93,13 @@ export class Helper implements OnInit, OnDestroy {
   private readonly photo = inject(PhotoShot);
   private readonly photoInput = viewChild<ElementRef<HTMLInputElement>>('photoInput');
 
+  private readonly tips = inject(Tips);
+
+  /** Show tips: the tips are turned on again and begin at the first. */
+  protected showTips(): void {
+    this.tips.review();
+  }
+
   /** Take a photo: the camera is opened at once. */
   protected takePhoto(): void {
     if (this.photo.way === 'live') this.photo.filming.set(true);
@@ -108,6 +117,11 @@ export class Helper implements OnInit, OnDestroy {
   /** the menu that main gives it (nothing: the helper is not shown) */
   readonly menu = input<readonly PlayMenuItem[] | null>(null);
   /** the entries that are shown now */
+  /** the name the tips know an entry by (`data-tip`): its own, or the one of its switch, or `help` */
+  protected tipOf(item: PlayMenuItem): string | null {
+    return item.tip ?? (item.toggle ? `toggle-${item.toggle}` : item.help ? 'help' : null);
+  }
+
   protected readonly entries = computed(() => this.menu()?.filter((item) => (!item.fromRounds || this.view.fromRounds()) && !(item.ownRound && this.view.viewOnly())));
 
   private readonly place = inject(MenuSpot);
@@ -218,6 +232,7 @@ export class Helper implements OnInit, OnDestroy {
 
   /** The corner moved to the nearest place where the whole helper is in the window. */
   private inside(spot: Spot): Spot {
-    return insideWindow(spot, this.host.nativeElement.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight });
+    const kept = insideWindow(spot, this.host.nativeElement.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight });
+    return { ...kept, y: Math.max(kept.y, cssNumber('--app-tips-top', 0)) }; // (not under the tips bar)
   }
 }

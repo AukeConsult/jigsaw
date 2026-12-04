@@ -37,6 +37,10 @@ export interface PlayMenuItem {
   readonly help?: boolean;
   /** the entry is a button that takes a photo: it opens the camera at once (`PhotoShot`) */
   readonly photo?: boolean;
+  /** the entry is a button that turns the tips on again and begins their tour (`Tips.review`) */
+  readonly showTips?: boolean;
+  /** the name the tips know the entry by (`data-tip` on it), when a tip points at it: a switch, the name of the app and Help have one without it (`Helper.tipOf`) */
+  readonly tip?: string;
 }
 
 /**
@@ -61,34 +65,34 @@ export interface MenuMay {
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
 
 /** The entry "Logon", to the account page: for a visitor whose account has no name yet. (Somebody with no account at all has Add picture in its place.) */
-const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.logon', english: 'Logon', comeBack: true };
+const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.logon', english: 'Logon', comeBack: true, tip: 'logon' };
 
 /** The last entry of the home page, for everybody: a person, without words, to the account page (where one logs on). */
 const PERSON: PlayMenuItem = { ...LOGON, iconOnly: true };
 
 /** The entry that adds a picture: its page is one of the user's pages (`/play/mine/...`), so a press switches to the user menu. It is in the user menu. */
-const ADD_PICTURE: PlayMenuItem = { icon: PICTURE_ICON, route: '/play/mine/addpicture', key: 'play.addPicture', english: 'Add picture' };
+const ADD_PICTURE: PlayMenuItem = { icon: PICTURE_ICON, route: '/play/mine/addpicture', key: 'play.addPicture', english: 'Add picture', tip: 'add' };
 
 /** The entry that takes a photo to make a picture of, the last of all: the camera opens at once, and the photo goes to Add picture. */
-const TAKE_PHOTO: PlayMenuItem = { icon: 'bi-camera', photo: true, key: 'play.takePhoto', english: 'Take a photo' };
+const TAKE_PHOTO: PlayMenuItem = { icon: 'bi-camera', photo: true, key: 'play.takePhoto', english: 'Take a photo', tip: 'photo' };
 
 /** The ways to a new picture, near the end of the user menu: Add picture and, where the device can show a camera, Take a photo. */
 const newPicture = (): readonly PlayMenuItem[] => (cameraWay() ? [ADD_PICTURE, TAKE_PHOTO] : [ADD_PICTURE]);
 
 /** The entry to the user's own pages (their pictures, rounds and, for a publisher, what they publish), with the user menu. */
-const MY_STUFF: PlayMenuItem = { icon: 'bi-person-lines-fill', route: '/play/mine', key: 'play.myUser', english: 'My stuff' };
+const MY_STUFF: PlayMenuItem = { icon: 'bi-person-lines-fill', route: '/play/mine', key: 'play.myUser', english: 'My stuff', tip: 'mine' };
 
 /** The entry that chooses which pictures are listed; it has a dot while any choice is made. */
-const FILTER: PlayMenuItem = { icon: 'bi-funnel', route: '/play/prefs', key: 'play.picturePreferences', english: 'Filter', mark: 'filter' };
+const FILTER: PlayMenuItem = { icon: 'bi-funnel', route: '/play/prefs', key: 'play.picturePreferences', english: 'Filter', mark: 'filter', tip: 'filter-menu' };
 
 /** The language, for nobody and an account without a name on the home page and in the account menu for everybody (a user also has it in the preferences): the flag is seen by somebody who can not read the words. */
 const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 
 /** The entry for all the packages there are to get. For everybody. */
-const PACKAGES: PlayMenuItem = { icon: 'bi-box-seam', route: '/play/packages', key: 'play.allPackages', english: 'Packages' };
+const PACKAGES: PlayMenuItem = { icon: 'bi-box-seam', route: '/play/packages', key: 'play.allPackages', english: 'Packages', tip: 'packages' };
 
 /** The entry to everybody's public rounds, on the home page only. */
-const ALL_ROUNDS: PlayMenuItem = { icon: ROUND_ICON, route: '/play/rounds', key: 'play.allRounds', english: 'Rounds' };
+const ALL_ROUNDS: PlayMenuItem = { icon: ROUND_ICON, route: '/play/rounds', key: 'play.allRounds', english: 'Rounds', tip: 'rounds' };
 
 /** In the menu of a puzzle opened from everybody's rounds: the way back to them. */
 const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/rounds', fromRounds: true, key: 'play.backToRounds', english: 'Back to rounds' };
@@ -103,10 +107,10 @@ const HOME_INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/wel
 const ADMIN: PlayMenuItem = { icon: 'bi-shield-lock', route: '/jigsaw', key: 'play.admin', english: 'Admin' };
 
 /** The entry for the preferences, worded short ("Adjust", "Tilpass") so its button in a bar is small (the theme, the text, the sizes, the language, what the home page shows), for everybody: they are kept on the device, and with the account that plays. */
-const PREFERENCES: PlayMenuItem = { icon: 'bi-palette', route: '/play/account/preferences', key: 'play.preferences', english: 'Adjust' };
+const PREFERENCES: PlayMenuItem = { icon: 'bi-palette', route: '/play/account/preferences', key: 'play.preferences', english: 'Adjust', tip: 'adjust' };
 
 /** On the home page Preferences opens a panel over the page with the choices of that page (`play-home-panel`), which leads on to all of them. */
-const HOME_PREFERENCES: PlayMenuItem = { icon: 'bi-palette', toggle: 'homePrefs', key: 'play.preferences', english: 'Adjust' };
+const HOME_PREFERENCES: PlayMenuItem = { icon: 'bi-palette', toggle: 'homePrefs', key: 'play.preferences', english: 'Adjust', tip: 'adjust' };
 
 /** The entry to the account page, by the alias of the account that plays (several accounts can have the same name): **in the user's own menu only** (`mineMenu`), where it is the very last. */
 const accountEntry = (user: { readonly username: string }): PlayMenuItem => ({ icon: 'bi-person-circle', route: '/play/account', text: user.username });
@@ -148,6 +152,7 @@ export const infoMenu: PlayMenu = () => [
   { icon: 'bi-file-earmark-text', route: '/play/info/terms', replace: true, key: 'play.infoTerms', english: 'Terms' },
   { icon: 'bi-shield-lock', route: '/play/info/privacy', replace: true, key: 'play.infoPrivacy', english: 'Privacy' },
   ...(isInApp() ? [] : [{ icon: 'bi-download', route: '/play/info/install', replace: true, key: 'play.infoInstall', english: 'Install' }]),
+  { icon: 'bi-lightbulb', showTips: true, key: 'play.tips.switch', english: 'Show tips' }, // the tips are turned on again and begin at the first
 ];
 
 /**

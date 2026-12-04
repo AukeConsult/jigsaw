@@ -35,6 +35,7 @@ export * from './tile-details';
 export * from './cut-shape';
 export * from './menu-place';
 export * from './welcome-splash';
+export * from './tip-tour';
 export * from './share-page';
 export * from './guest';
 export * from './anonymous';

@@ -6,9 +6,6 @@
           <div #row class="card-row" (scroll)="update()">
             @for (item of mine(); track item.game.play.id) {
               <app-jigsaw-card [jigsaw]="item.jigsaw" [route]="['/play/jigsaw', item.jigsaw.id]" [private]="!!item.game.play.private">
-                @if (!item.jigsaw.noShare) {
-                  <app-challenge-button class="position-absolute top-0 end-0 m-1 z-2" [jigsawId]="item.game.jigsaw.id" [playId]="item.game.play.id" [onPicture]="true" />
-                }
                 <!-- the time played, in one tiny line under the picture (when the round was started is its tooltip), so the band stays low -->
                 @if (item.game.play.elapsedMs && item.jigsaw.timed !== false && item.game.play.timed !== false) {
                   <div class="tiny text-body-secondary d-none d-lg-block text-nowrap" [title]="(t('jigsawHome.started') || 'Started') + ': ' + (item.game.play.startedAt | date: 'MMM d, HH:mm')"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(item.game.play.elapsedMs) }}</div>

@@ -23,3 +23,18 @@ export function helpOfRoute(router: Router): HelpPage | undefined {
 export function withHelp(items: readonly PlayMenuItem[], page: HelpPage | undefined): readonly PlayMenuItem[] {
   return page ? items.map((item) => (item.help ? { ...item, route: `${item.route}/${page}` } : item)) : items;
 }
+
+/**
+ * The tour of the page that is open (`TipTours`): what its route says in `data.tips` (the deepest that says one), else its help page (`data.help`), else `info` for a page of the info (they have a `doc`); none for a page that has none
+ * of these (the welcome splash).
+ */
+export function tipsOfRoute(router: Router): string | undefined {
+  let page: string | undefined;
+  for (let route: ActivatedRouteSnapshot | null = router.routerState.snapshot.root; route; route = route.firstChild) {
+    const data = route.data;
+    if (typeof data['tips'] === 'string') page = data['tips'];
+    else if (typeof data['help'] === 'string') page = data['help'];
+    else if (typeof data['doc'] === 'string') page = 'info';
+  }
+  return page;
+}

@@ -7,26 +7,34 @@
 }
 @if (docked()) {
   <!-- stuck to an edge: a bar along it. Across the top or the bottom the entries are side by side on one line, each icon with its word under it; down a side they are one under the other. It is moved by pressing anywhere on it: dragged away from its edge it is the small menu again. -->
-  <div class="play-bar nav nav-pills menu-font gap-1" [class.align-items-center]="!upright()" [class.flex-column]="upright()" [class.flex-nowrap]="upright()" [class.h-100]="upright()" role="group" *transloco="let t">
-    @for (item of entries(); track item.route ?? item.toggle ?? (item.photo ? 'photo' : 'language')) {
+  <div class="play-bar nav nav-pills menu-font gap-1" data-tip="menu" [class.align-items-center]="!upright()" [class.flex-column]="upright()" [class.flex-nowrap]="upright()" [class.h-100]="upright()" role="group" *transloco="let t">
+    @for (item of entries(); track item.route ?? item.toggle ?? (item.photo ? 'photo' : item.showTips ? 'tips' : 'language')) {
       @let label = item.text || (item.key ? (t(item.key) || item.english) : '');
       @if (item.brand) {
-        <app-home class="nav-link scaled" />
+        <app-home class="nav-link scaled" data-tip="home" />
       } @else if (item.toggle; as toggle) {
         @if (!hidden(toggle)) {
           <!-- a switch of the page: no little control in a bar, the icon itself is marked when it is on -->
-          <button type="button" class="nav-link d-flex align-items-center gap-1" role="switch" [attr.aria-checked]="isOn(toggle)" [title]="label" (click)="flip(toggle)">
+          <button type="button" class="nav-link d-flex align-items-center gap-1" role="switch" [attr.data-tip]="tipOf(item)" [attr.aria-checked]="isOn(toggle)" [title]="label" (click)="flip(toggle)">
             <i class="bi" [class]="item.icon" aria-hidden="true"></i><span class="fit-label" [class.menu-label]="!upright()">{{ label }}</span>
           </button>
         }
       } @else if (item.photo) {
-        <button type="button" class="nav-link d-flex align-items-center gap-1" [title]="label" (click)="takePhoto()">
+        <button type="button" class="nav-link d-flex align-items-center gap-1" [attr.data-tip]="tipOf(item)" [title]="label" (click)="takePhoto()">
           <span class="menu-icon"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span><span class="fit-label" [class.menu-label]="!upright()">{{ label }}</span>
+        </button>
+      } @else if (item.showTips) {
+        <button type="button" class="nav-link d-flex align-items-center gap-1" [title]="label" (click)="showTips()">
+          <span class="menu-icon"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span><span class="fit-label" [class.menu-label]="!upright()">{{ label }}</span>
+        </button>
+      } @else if (item.showTips) {
+        <button type="button" class="list-group-item list-group-item-action" (click)="showTips()">
+          <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span>{{ item.key ? (t(item.key) || item.english) : '' }}
         </button>
       } @else if (item.language) {
         <app-language-select [inBar]="docked()" [wordUnder]="!upright()" />
       } @else if (item.route) {
-        <a class="nav-link d-flex align-items-center gap-1" draggable="false" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [queryParams]="item.comeBack ? { next: here() } : null" [replaceUrl]="item.replace ?? false" [title]="label" [attr.aria-label]="item.iconOnly ? label : null">
+        <a class="nav-link d-flex align-items-center gap-1" draggable="false" [attr.data-tip]="tipOf(item)" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [queryParams]="item.comeBack ? { next: here() } : null" [replaceUrl]="item.replace ?? false" [title]="label" [attr.aria-label]="item.iconOnly ? label : null">
           <span class="menu-icon"><i class="bi" [class]="item.icon" aria-hidden="true"></i>@if (item.mark && filterOn()) {<span class="menu-mark" [title]="t('play.filterOn') || 'The filter is on'"><span class="visually-hidden">{{ t('play.filterOn') || 'The filter is on' }}</span></span>}</span>@if (!item.iconOnly) {<span class="fit-label" [class.menu-label]="!upright()">{{ label }}</span>}
         </a>
       }
@@ -37,23 +45,23 @@
 } @else {
   <!-- the menu: white, the entries one under the other (the entry of the page that is open is marked). The first row is the name of the app, and a grip on top shows that it can be moved: it is moved by pressing anywhere on it.
        The links are not draggable by the browser: its own drag of a link would cancel the move of the helper. -->
-  <div class="list-group menu-font rounded-4 overflow-hidden shadow" role="group" *transloco="let t">
-    @for (item of entries(); track item.route ?? item.toggle ?? (item.photo ? 'photo' : 'language')) {
+  <div class="list-group menu-font rounded-4 overflow-hidden shadow" data-tip="menu" role="group" *transloco="let t">
+    @for (item of entries(); track item.route ?? item.toggle ?? (item.photo ? 'photo' : item.showTips ? 'tips' : 'language')) {
       @if (item.brand) {
         <!-- the way home: the logo and the name of the app -->
         <div class="list-group-item brand-item d-flex align-items-center">
-          <app-home class="scaled flex-grow-1" />
+          <app-home class="scaled flex-grow-1" data-tip="home" />
         </div>
       } @else if (item.toggle; as toggle) {
         @if (!hidden(toggle)) {
         <!-- a switch of the page that is open: on or off, the entry says which (a puzzle that is finished has no help picture and no border pieces to switch) -->
-        <button type="button" class="list-group-item list-group-item-action d-flex align-items-center" role="switch" [attr.aria-checked]="isOn(toggle)" (click)="flip(toggle)">
+        <button type="button" class="list-group-item list-group-item-action d-flex align-items-center" role="switch" [attr.data-tip]="tipOf(item)" [attr.aria-checked]="isOn(toggle)" (click)="flip(toggle)">
           <i class="bi me-2" [class]="item.icon" aria-hidden="true"></i>{{ item.text || (item.key ? (t(item.key) || item.english) : '') }}
           <span class="form-check form-switch mb-0 ms-auto ps-0"><input class="form-check-input ms-2" type="checkbox" role="presentation" tabindex="-1" [checked]="isOn(toggle)" (click)="$event.preventDefault()"></span>
         </button>
         }
       } @else if (item.photo) {
-        <button type="button" class="list-group-item list-group-item-action" (click)="takePhoto()">
+        <button type="button" class="list-group-item list-group-item-action" [attr.data-tip]="tipOf(item)" (click)="takePhoto()">
           <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span>{{ item.key ? (t(item.key) || item.english) : '' }}
         </button>
       } @else if (item.language) {
@@ -61,7 +69,7 @@
         <app-language-select />
       } @else if (item.route) {
         @let words = item.text || (item.key ? (t(item.key) || item.english) : '');
-        <a class="list-group-item list-group-item-action" draggable="false" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [queryParams]="item.comeBack ? { next: here() } : null" [replaceUrl]="item.replace ?? false" [attr.title]="item.iconOnly ? words : null" [attr.aria-label]="item.iconOnly ? words : null">
+        <a class="list-group-item list-group-item-action" draggable="false" [attr.data-tip]="tipOf(item)" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [queryParams]="item.comeBack ? { next: here() } : null" [replaceUrl]="item.replace ?? false" [attr.title]="item.iconOnly ? words : null" [attr.aria-label]="item.iconOnly ? words : null">
           <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i>@if (item.mark && filterOn()) {<span class="menu-mark" [title]="t('play.filterOn') || 'The filter is on'"><span class="visually-hidden">{{ t('play.filterOn') || 'The filter is on' }}</span></span>}</span>{{ item.iconOnly ? '' : words }}
         </a>
       }

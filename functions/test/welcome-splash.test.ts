@@ -33,7 +33,7 @@ describe("the welcome splash", () => {
 
   it("is a page of its own with no menu, led to on the way to the home page", () => {
     const routes = frontend("play/play.routes.ts");
-    expect(routes).toContain("{ path: 'splash', component: PlaySplash, title: 'Welcome', data: { menu: nullMenu } }");
+    expect(routes).toContain("{ path: 'splash', component: PlaySplash, title: 'Welcome', data: { menu: nullMenu, tips: 'splash' } }");
     expect(routes).toContain("{ path: 'list', component: PlayList, title: 'Pictures', canActivate: [welcomeGuard]");
     expect(frontend("app/app.routes.ts")).not.toContain("play/splash"); // `/` goes to the home page, which leads on
   });

@@ -21,7 +21,7 @@
         @if (welcome) {
           <p class="mt-3 mb-2">{{ invite() }}</p>
         }
-        <a class="btn btn-main btn-primary mt-2" [routerLink]="['/play/round', id]"><i class="bi bi-play-fill me-1" aria-hidden="true"></i>{{ t('jigsawUser.startButton') || 'Start playing' }}</a>
+        <a class="btn btn-main btn-primary mt-2" data-tip="start" [routerLink]="['/play/round', id]"><i class="bi bi-play-fill me-1" aria-hidden="true"></i>{{ t('jigsawUser.startButton') || 'Start playing' }}</a>
       }
     }
   }

@@ -54,7 +54,7 @@
             } @else if (asking()) {
               <play-have-account [busy]="busy()" (continued)="take(true)" (account)="toAccount($event)" />
             } @else {
-              <button type="button" class="btn btn-main btn-primary" [disabled]="busy()" (click)="take()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
+              <button type="button" class="btn btn-main btn-primary" data-tip="take-challenge" [disabled]="busy()" (click)="take()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
             }
             @if (error()) {
               <div class="alert alert-warning py-2 small mt-3" role="alert">{{ error() }}</div>

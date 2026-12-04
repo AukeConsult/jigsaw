@@ -44,8 +44,8 @@ export const PLAY_ROUTES: Routes = [
     title: 'Play',
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'list' }, // /play goes to the list
-      { path: 'list', component: PlayList, title: 'Pictures', canActivate: [welcomeGuard], data: { menu: listMenu } }, // the welcome splash first, when it has not been shown for a day
-      { path: 'splash', component: PlaySplash, title: 'Welcome', data: { menu: nullMenu } }, // the welcome splash: nothing but the welcome, no menu
+      { path: 'list', component: PlayList, title: 'Pictures', canActivate: [welcomeGuard], data: { menu: listMenu, tips: 'list' } }, // the welcome splash first, when it has not been shown for a day
+      { path: 'splash', component: PlaySplash, title: 'Welcome', data: { menu: nullMenu, tips: 'splash' } }, // the welcome splash: nothing but the welcome, no menu
       {
         path: 'account', // the account and its preferences: both show the account menu
         data: { menu: accountMenu },
@@ -54,7 +54,7 @@ export const PLAY_ROUTES: Routes = [
           { path: 'preferences', component: PlayAccountPrefs, title: 'Preferences', data: { help: helpPage('account/preferences') } },
         ],
       },
-      { path: 'pictureview/:id', component: PlayPictureView, title: 'Picture', data: { menu: nullMenu } }, // where a posted link to a picture leads: a welcome with the picture, with no menu
+      { path: 'pictureview/:id', component: PlayPictureView, title: 'Picture', data: { menu: nullMenu, tips: 'pictureview' } }, // where a posted link to a picture leads: a welcome with the picture, with no menu
       { path: 'picture/:id', component: PlayPictureView, title: 'Picture', data: { menu: packagesMenu, help: helpPage('picture'), rounds: true } }, // where a press on a round leads: the picture and its rounds, with a menu
       { path: 'round/:id', component: PlayRound, title: 'Start a round', data: { menu: roundMenu, help: helpPage('round') } }, // where a picture leads: the choice of the pieces and the difficulty
       { path: 'jigsaw/:id', component: PlayJigsaw, title: 'Jigsaw', data: { menu: jigsawMenu, help: helpPage('jigsaw') } },
