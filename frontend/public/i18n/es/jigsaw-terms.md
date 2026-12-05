@@ -20,6 +20,8 @@ Solo puedes añadir imágenes que sea legal publicar. Al añadir una imagen conf
 - las personas que se pueden reconocer en ella han dado su consentimiento y, en el caso de niños, sus padres o tutores,
 - no contiene nada ilegal, ofensivo, de odio o sexualmente explícito, ni nada que vulnere la privacidad de otra persona.
 
+**Una imagen que haces pública o pones en un paquete debe ser obra original tuya.** El permiso de otra persona no basta para ello. Una imagen creada con IA solo se permite si se indica claramente. Una imagen que mantienes privada también puede ser una que tengas permiso para usar.
+
 Solo tú respondes de las imágenes que añades. Si una imagen vulnera los derechos de autor, la privacidad u otros derechos de alguien, el riesgo y las reclamaciones son tuyos. Debes tener al menos 13 años para tener una cuenta e iniciar sesión; un menor de esa edad necesita el permiso de su padre, madre o tutor.
 
 ## 4. Cómo usamos tus imágenes
@@ -41,7 +43,7 @@ Cómo tratamos los datos personales se explica en la [declaración de privacidad
 
 ### Para editores
 
-Los editores pueden reunir imágenes en paquetes y venderlos a otros usuarios. Al poner un paquete a la venta confirmas que cada imagen que contiene es tuya, o que tienes derecho a venderla para este uso. El permiso para publicar o compartir una imagen no basta.
+Los editores pueden reunir imágenes en paquetes y venderlos a otros usuarios. Al poner un paquete a la venta confirmas que cada imagen que contiene es obra original tuya y que una imagen creada con IA está indicada claramente como tal. El permiso para publicar o compartir una imagen no basta.
 
 Respondes del contenido y del precio de tus paquetes, y de los impuestos sobre tus ingresos. Si alguien afirma que una imagen de tu paquete vulnera sus derechos, el riesgo y las reclamaciones son tuyos, incluidos los reembolsos a los compradores.
 
@@ -67,4 +69,4 @@ Si crees que una imagen vulnera tus derechos, escribe a [karinauke2@gmail.com](m
 
 Podemos actualizar estas condiciones. La versión más reciente está siempre en la aplicación.
 
-*Última actualización: 1 de diciembre de 2026*
+*Última actualización: 5 de diciembre de 2026*

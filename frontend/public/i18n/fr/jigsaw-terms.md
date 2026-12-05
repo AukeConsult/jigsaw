@@ -20,6 +20,8 @@ Vous ne pouvez ajouter que des images dont la publication est légale. En ajouta
 - les personnes reconnaissables ont donné leur accord et, pour les enfants, leurs parents ou tuteurs,
 - elle ne contient rien d’illégal, d’injurieux, de haineux ou de sexuellement explicite, ni rien qui porte atteinte à la vie privée d’autrui.
 
+**Une image que vous rendez publique ou mettez dans un lot doit être votre œuvre originale.** L’autorisation d’une autre personne ne suffit pas pour cela. Une image créée avec l’IA n’est autorisée que si cela est clairement indiqué. Une image que vous gardez privée peut aussi être une image que vous avez l’autorisation d’utiliser.
+
 Vous êtes seul responsable des images que vous ajoutez. Si une image viole le droit d’auteur, la vie privée ou d’autres droits de quelqu’un, le risque et les réclamations sont à votre charge. Il faut avoir au moins 13 ans pour avoir un compte et se connecter ; un enfant plus jeune a besoin de l’autorisation d’un parent ou tuteur.
 
 ## 4. Comment nous utilisons vos images
@@ -41,7 +43,7 @@ Le traitement des données personnelles est expliqué dans la [déclaration de c
 
 ### Pour les éditeurs
 
-Les éditeurs peuvent réunir des images en lots et les vendre à d’autres utilisateurs. En mettant un lot en vente, vous confirmez que chaque image qu’il contient est la vôtre, ou que vous avez le droit de la vendre pour cet usage. L’autorisation de publier ou de partager une image ne suffit pas.
+Les éditeurs peuvent réunir des images en lots et les vendre à d’autres utilisateurs. En mettant un lot en vente, vous confirmez que chaque image qu’il contient est votre œuvre originale et qu’une image créée avec l’IA est clairement indiquée comme telle. L’autorisation de publier ou de partager une image ne suffit pas.
 
 Vous êtes responsable du contenu et du prix de vos lots, ainsi que des impôts sur vos revenus. Si quelqu’un affirme qu’une image de votre lot viole ses droits, le risque et les réclamations sont à votre charge, y compris les remboursements aux acheteurs.
 
@@ -67,4 +69,4 @@ Si vous estimez qu’une image viole vos droits, écrivez à [karinauke2@gmail.c
 
 Nous pouvons mettre à jour ces conditions. La version la plus récente se trouve toujours dans l’application.
 
-*Dernière mise à jour : 1er décembre 2026*
+*Dernière mise à jour : 5 décembre 2026*

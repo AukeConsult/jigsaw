@@ -20,6 +20,8 @@ Możesz dodawać tylko obrazki, które wolno legalnie publikować. Dodając obra
 - osoby, które można na nim rozpoznać, wyraziły zgodę, a w przypadku dzieci ich rodzice lub opiekunowie,
 - nie zawiera niczego nielegalnego, obraźliwego, nienawistnego ani o charakterze jednoznacznie seksualnym i niczego, co narusza prywatność innej osoby.
 
+**Obrazek, który upubliczniasz lub umieszczasz w pakiecie, musi być twoim własnym, oryginalnym dziełem.** Zgoda kogoś innego nie wystarcza. Obrazek wykonany za pomocą AI jest dozwolony tylko wtedy, gdy jest to wyraźnie zaznaczone. Obrazek, który zachowujesz jako prywatny, może być też takim, do którego masz zgodę.
+
 Wyłącznie ty odpowiadasz za dodawane obrazki. Jeśli obrazek narusza czyjeś prawa autorskie, prywatność lub inne prawa, ryzyko i wszelkie roszczenia spadają na ciebie. Aby mieć konto i się logować, musisz mieć co najmniej 13 lat; młodsze dziecko potrzebuje zgody rodzica lub opiekuna.
 
 ## 4. Jak używamy twoich obrazków
@@ -41,7 +43,7 @@ Jak postępujemy z danymi osobowymi, wyjaśnia [oświadczenie o prywatności](/p
 
 ### Dla wydawców
 
-Wydawcy mogą łączyć obrazki w pakiety i sprzedawać je innym osobom. Oferując pakiet do sprzedaży, potwierdzasz, że każdy obrazek w nim jest twój albo że masz prawo sprzedawać go do takiego użytku. Pozwolenie na publikowanie lub udostępnianie obrazka nie wystarcza.
+Wydawcy mogą łączyć obrazki w pakiety i sprzedawać je innym osobom. Oferując pakiet do sprzedaży, potwierdzasz, że każdy obrazek w nim jest twoim własnym, oryginalnym dziełem, a obrazek wykonany za pomocą AI jest wyraźnie tak oznaczony. Pozwolenie na publikowanie lub udostępnianie obrazka nie wystarcza.
 
 Odpowiadasz za zawartość i cenę swoich pakietów oraz za podatek od swojego dochodu. Jeśli ktoś twierdzi, że obrazek w twoim pakiecie narusza jego prawa, ryzyko i wszelkie roszczenia spadają na ciebie, w tym zwroty pieniędzy dla kupujących.
 
@@ -67,4 +69,4 @@ Jeśli uważasz, że obrazek narusza twoje prawa, napisz na adres [karinauke2@gm
 
 Możemy aktualizować te warunki. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 1 grudnia 2026*
+*Ostatnia aktualizacja: 5 grudnia 2026*

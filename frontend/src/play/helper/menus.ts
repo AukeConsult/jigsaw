@@ -127,17 +127,29 @@ const pageEnd: readonly PlayMenuItem[] = [PREFERENCES, HELP];
 /** The menu of the pages outside `/play/mine` (the list, the filter). */
 export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
 
-/** The menu of the pages of the packages (all of them, and one) and of everybody's rounds: the way home (the brand), the packages and the user's own pages, where their packages are too; for nobody the way home, the packages and "Logon" (a package is got by an account). */
-export const packagesMenu: PlayMenu = (user) => (!user ? [BRAND, ADD_PICTURE, HELP] : user.anonymous ? [BRAND, PACKAGES, MY_STUFF, LOGON, HELP] : [BRAND, PACKAGES, MY_STUFF, HELP]);
+/** The start of the main menu, the one of the home page: the brand, the user's own pages, the packages and everybody's rounds; for nobody the brand, Add picture and Rounds. **The filter is not in it: it is the funnel on the top of the home page** (the Filter page, `pageMenu`, is only reached by its address). */
+const mainEntries = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (user ? [BRAND, MY_STUFF, PACKAGES, ALL_ROUNDS] : [BRAND, ADD_PICTURE, ALL_ROUNDS]);
 
-/** The menu of the home page (the list): the page menu with Rounds (everybody's) before the filter (but its Preferences is the panel of the page, and its Help is Info, to the welcome); for nobody the language. (Favorites is not in the menu: it is an icon on the top of the page, `app-favorites-switch`.) **Last, for nobody and for an account without a name, the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
-export const listMenu: PlayMenu = (user) => {
-  const entries = pageStart(user).flatMap((entry) => (entry === LOGON ? [] : entry === FILTER ? [ALL_ROUNDS, entry] : [entry]));
-  const end = [HOME_PREFERENCES, HOME_INFO];
-  if (!user) return [...entries, ...end, LANGUAGE, PERSON];
-  const language = user.anonymous ? [LANGUAGE] : [];
-  return [...entries, ...end, ...language, ...(user.anonymous ? [PERSON] : [])];
-};
+/** What follows the entries in the main menu: for nobody and for an account without a name the language and the person icon, which leads to the account page (the way to log on); for somebody who is logged on nothing. */
+const mainTail = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (!user || user.anonymous ? [LANGUAGE, PERSON] : []);
+
+/**
+ * **The main menu on the pages that browse: the pages of the packages (all of them, and one), everybody's rounds, and the page of a picture and its rounds.** It is the menu of the home page, so the same entries are in the same places, **but for the one of the page that is open**:
+ * on the packages `leaving` is Packages, on the rounds it is Rounds. Its Preferences is the page of them (the panel is the home page's) and its last entry is the Help of the page (the home page has Info).
+ */
+const browseMenu = (leaving?: PlayMenuItem): PlayMenu => (user) => [...mainEntries(user).filter((entry) => entry !== leaving), PREFERENCES, HELP, ...mainTail(user)];
+
+/** The menu of the pages of the packages: the main menu without Packages. */
+export const packagesMenu: PlayMenu = browseMenu(PACKAGES);
+
+/** The menu of everybody's rounds: the main menu without Rounds. */
+export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);
+
+/** The menu of the page of a picture and its rounds: the whole main menu. */
+export const pictureRoundsMenu: PlayMenu = browseMenu();
+
+/** The menu of the home page (the list), **the main menu**: the brand, the packages, the user's own pages and everybody's rounds (but its Preferences is the panel of the page, and its Help is Info, to the welcome); for nobody the brand, Add picture and Rounds. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
+export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, HOME_INFO, ...mainTail(user)];
 
 /**
  * The menu of the info pages (`/play/info/...`): the way home (the brand) and every page of the info,
@@ -175,7 +187,7 @@ export const jigsawMenu: PlayMenu = (user) => [
 ];
 
 /** The menu of the page of a picture (where it is changed, and its rounds are): the way home and the way back to the list of the user's pictures. */
-export const pictureMenu: PlayMenu = () => [BRAND, { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' }, HELP];
+export const pictureMenu: PlayMenu = () => [BRAND, { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.pictures', english: 'Pictures' }, HELP];
 
 /** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a visit begins on, which have their own buttons (the challenge page, the welcome page of a picture and the welcome splash). */
 export const nullMenu: PlayMenu = () => null;
@@ -183,14 +195,14 @@ export const nullMenu: PlayMenu = () => null;
 /** The menu of the page where a round of a picture is started: only the way home (the brand) and Help; the page is the choice of the pieces and the difficulty. */
 export const roundMenu: PlayMenu = () => [BRAND, HELP];
 
-/** The user menu, shown under the route `/play/mine`: the brand, for a verified account its packages, the pictures the user made, the rounds the user played, for a publisher or an admin Publish, the ways to a new picture, Help and, last, the account (for nobody the user pages need an account). */
+/** The user menu, shown under the route `/play/mine` (its entries say only what they are, Packages, Pictures and Rounds: the menu already is the user's own): the brand, for a verified account its packages, the pictures the user made, the rounds the user played, for a publisher or an admin Publish, the ways to a new picture, Help and, last, the account (for nobody the user pages need an account). */
 export const mineMenu: PlayMenu = (user, may) =>
   user
     ? [
         BRAND,
-        ...(may.packages ? [{ icon: 'bi-box-seam', route: '/play/mine/my-packages', key: 'play.myPackages', english: 'My packages' }] : []),
-        { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.myPictures', english: 'My pictures' },
-        { icon: ROUND_ICON, route: '/play/mine/rounds', key: 'play.myRounds', english: 'My rounds' },
+        ...(may.packages ? [{ icon: 'bi-box-seam', route: '/play/mine/my-packages', key: 'play.allPackages', english: 'Packages' }] : []),
+        { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.pictures', english: 'Pictures' },
+        { icon: ROUND_ICON, route: '/play/mine/rounds', key: 'play.allRounds', english: 'Rounds' },
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),
         HELP,

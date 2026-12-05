@@ -17,7 +17,7 @@ describe('the tour of a page', () => {
 
   it('leaves out a tip whose element is not on the screen, and keeps one that is only words', () => {
     const noMine = (target: string) => target !== 'mine' && target !== 'add';
-    expect(TipTours.steps('list', noMine)).toEqual(['home', 'menu', 'adjust', 'help', 'card', 'quick', 'filterMenu', 'packagesMenu', 'rounds', 'logonIcon']);
+    expect(TipTours.steps('list', noMine)).toEqual(['home', 'menu', 'adjust', 'help', 'card', 'quick', 'packagesMenu', 'rounds', 'logonIcon']);
     expect(TipTours.steps('jigsaw', () => false)).toEqual(['board']);
   });
 

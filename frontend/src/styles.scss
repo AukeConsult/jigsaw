@@ -87,7 +87,7 @@ $fs-stamp: 0.5;
   --app-fs-heading: calc(var(--app-font-size) * 1.25); // a part of a page (h2, h3 and under), the line under a title, the name in the header, an icon beside a heading
   --app-fs-text: var(--app-font-size); // the text, what is typed in the fields, and the main button (never under 1rem: a smaller field makes a phone zoom in)
   --app-fs-small: calc(var(--app-font-size) * #{$fs-small}); // labels and the help under a field, notes, the text of every button
-  --app-fs-menu: calc(var(--app-font-size) * 1); // the text of the menu of the app (class `.menu-font`): a factor of its own, so the menu is tuned alone
+  --app-fs-menu: calc(var(--app-font-size) * #{$fs-small}); // the text of the menu of the app (class `.menu-font`): a factor of its own, so the menu is tuned alone
   --app-fs-tiny: calc(var(--app-font-size) * #{$fs-tiny}); // the tiniest text: dates, details, badges, a hint on the board (class `.tiny`)
   --app-card-factor: 0.9; // **the one factor for all the text on a card** of a grid, times the standard sizes (`.tile-grid .card`)
   --app-fs-stamp: calc(var(--app-font-size) * #{$fs-stamp}); // what is stamped on a picture (class `.stamp`): the smallest of all, for a mark that is there to be seen, not read through
@@ -1301,7 +1301,7 @@ small,
 
   // the grip of a bar lies on no entry: the bar has a little room for it on that side
   &.docked-top .play-bar {
-    padding-top: 0.125rem;
+    padding-top: 0.5rem; // room above the entries, so they are not hard against the top of the window
     padding-bottom: 0.5rem;
   }
 
@@ -1462,14 +1462,13 @@ small,
     }
   }
 
-  // in a bar every entry, the way home too, has a frame of its own inside it, raised off the bar: the frame takes the colour of the words, so it is seen on a light and on a dark table
+  // in a bar every entry, the way home too, has a frame of its own inside it, set off from the bar: the frame takes the colour of the words, so it is seen on a light and on a dark table
   .play-bar .nav-link {
     --bs-nav-link-padding-y: 0.25em; // a little room above and below inside the frame
     line-height: 1.2;
     border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
     border-radius: 0.5rem;
     background-color: color-mix(in srgb, var(--bs-white) 30%, transparent);
-    box-shadow: 0 0.125rem 0.25rem color-mix(in srgb, var(--bs-black) 30%, transparent);
   }
 
   // the entry of the page that is open (and, in the list of languages, the language in use) is marked quietly: a light wash of the colour of the app behind it, its icon and words as those of the others
@@ -2172,6 +2171,35 @@ app-jigsaw-filter {
   vertical-align: baseline;
 }
 
+// the frame round the quick choices that filter the home page (the funnel, the heart, the check, the star): a switch that is not shown (the heart and the check come only while there are some) leaves an empty host
+// that would still take a gap, so the icons would not be spread evenly
+.quick-frame > :empty {
+  display: none;
+}
+
+// the frames have the look of the entries of the menu of the app in a bar (`.play-bar .nav-link`): a thin border in the colour of the words, round corners and a light see-through wash, no shadow; the frame that is lit
+// (a filter is on) has its border in the colour of the app
+.quick-frame {
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--bs-white) 30%, transparent);
+  &.is-lit {
+    border-color: var(--app-primary);
+  }
+}
+
+// on a narrow screen the icons of the frames are closer, so both frames fit on one line (and wrap only when they must)
+.quick-frame {
+  @include below($bp-sm) {
+    gap: 0.5rem !important;
+    padding-inline: 0.5rem !important;
+
+    .segmented {
+      gap: 0.5rem;
+    }
+  }
+}
+
 // a switch of two or three choices as plain words in a row (part of a toolbar): the picked one is in the colour of the app, bold and underlined. It takes radio buttons
 // with `btn-check` and a `btn` label for each.
 .segmented {
@@ -2290,11 +2318,8 @@ app-my-rounds:has(.my-rounds) + .page-margin {
   padding-top: 0.5rem;
 }
 
-/* a band stuck to the top of the page with cards in one row that scrolls sideways */
+/* a band at the top of the page with cards in one row that scrolls sideways: it is part of the page and goes up with the feed when that scrolls (it is not stuck to the top) */
 .my-rounds {
-  position: sticky;
-  top: 0.5rem; // a little below the top of the page, so the pattern shows above it
-  z-index: var(--app-z-band);
   margin: calc(0.375rem + var(--app-page-top)) 0.75rem 0; // room round it, so the soft pattern of the page shows (it is a frame of its own, like the lists)
   // the cards have the same gap on all sides, the 1rem of `.band-inner` at the sides: here it is what the row's own room (`.card-row`, 0.375rem above and 0.5rem below, for a tile that lifts) does not give
   padding: 0.25rem 0 0.125rem;
@@ -2460,7 +2485,7 @@ details[open] > summary .open-word > .when-open {
 :root {
   --app-raised-shadow: 0 0.125rem 0.25rem color-mix(in srgb, var(--bs-black) 24%, transparent), 0 0.25rem 0.875rem color-mix(in srgb, var(--bs-black) 20%, transparent);
   // a tile that is lifted (the pointer rests on it)
-  --app-page-top: 0.5rem; // what a page has more of at the top than at its sides
+  --app-page-top: 1rem; // what a page has more of at the top than at its sides
   --app-lifted-shadow: 0 0.25rem 0.5rem color-mix(in srgb, var(--bs-black) 24%, transparent), 0 0.625rem 1.5rem color-mix(in srgb, var(--bs-black) 24%, transparent);
 }
 

@@ -94,6 +94,16 @@ export class PlayCards implements OnInit {
     };
     this.host.nativeElement.addEventListener('click', remember, true);
     inject(DestroyRef).onDestroy(() => this.host.nativeElement.removeEventListener('click', remember, true));
+    // the filter changes while the page is open (a choice in the dropdown over the tiles, or another account's filter): the list is asked for again, from the first page, with the new filter
+    effect(() => {
+      const chosen = this.list.filter();
+      untracked(() => {
+        if (!this.started || chosen === this.filter()) return;
+        this.filter.set(chosen);
+        this.filtered.set(JigsawFilters.isOn(chosen));
+        void this.load(1);
+      });
+    });
     // the heart Favorites on the top of the page: the list is asked for again, from the first page
     effect(() => {
       this.view.favorites();

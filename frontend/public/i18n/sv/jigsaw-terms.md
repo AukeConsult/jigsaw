@@ -20,6 +20,8 @@ Du får bara lägga in bilder som det är lagligt att publicera. När du lägger
 - personer som går att känna igen på den har samtyckt, och för barn deras föräldrar eller vårdnadshavare,
 - den inte innehåller något olagligt, kränkande, hatiskt eller sexuellt explicit, och inget som kränker någon annans integritet.
 
+**En bild du gör offentlig eller lägger i ett paket måste vara ditt eget originalverk.** Någon annans tillstånd räcker inte för det. En bild som gjorts med AI är bara tillåten när det tydligt anges. En bild du håller privat kan också vara en du har tillstånd att använda.
+
 Du ensam ansvarar för bilderna du lägger in. Om en bild kränker någons upphovsrätt, integritet eller andra rättigheter bär du risken och eventuella krav. Du måste vara minst 13 år för att ha ett konto och logga in; yngre barn behöver en förälders eller vårdnadshavares tillstånd.
 
 ## 4. Hur vi använder dina bilder
@@ -41,7 +43,7 @@ Hur vi hanterar personuppgifter står i [integritetspolicyn](/play/info/privacy)
 
 ### För utgivare
 
-Utgivare får samla bilder i paket och sälja dem till andra användare. När du erbjuder ett paket till försäljning bekräftar du att varje bild i det är din egen, eller att du har rätt att sälja den för denna användning. Tillstånd att publicera eller dela en bild räcker inte.
+Utgivare får samla bilder i paket och sälja dem till andra användare. När du erbjuder ett paket till försäljning bekräftar du att varje bild i det är ditt eget originalverk, och att en bild som gjorts med AI tydligt anges som det. Tillstånd att publicera eller dela en bild räcker inte.
 
 Du ansvarar för innehållet och priset i dina paket, och för eventuell skatt på inkomsten. Om någon hävdar att en bild i ditt paket kränker deras rättigheter bär du risken och eventuella krav, även återbetalning till köpare.
 
@@ -67,4 +69,4 @@ Om du anser att en bild kränker dina rättigheter, skriv till [karinauke2@gmail
 
 Vi kan uppdatera dessa villkor. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 1 december 2026*
+*Senast uppdaterad: 5 december 2026*

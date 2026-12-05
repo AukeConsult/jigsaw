@@ -20,6 +20,8 @@ You may only add pictures that are legal to publish. By adding a picture you con
 - people who can be recognised in it have agreed, and for children, their parents or guardians,
 - it contains nothing illegal, abusive, hateful or sexually explicit, and nothing that violates another person's privacy.
 
+**A picture you make public, or put in a package, must be your own original work.** Permission from someone else is not enough for it. A picture made with AI is allowed only when this is clearly stated. A picture you keep private may also be one you have permission to use.
+
 You alone are responsible for the pictures you add. If a picture violates someone's copyright, privacy or other rights, the risk and any claims are yours. You must be at least 13 to have an account and sign in; a younger child needs the permission of a parent or guardian.
 
 ## 4. How we use your pictures
@@ -41,7 +43,7 @@ How we handle personal data is explained in the [privacy statement](/play/info/p
 
 ### For publishers
 
-Publishers may put pictures together in packages and sell them to other users. By offering a package for sale you confirm that every picture in it is your own, or that you have the right to sell it for this use. Permission to publish or share a picture is not enough.
+Publishers may put pictures together in packages and sell them to other users. By offering a package for sale you confirm that every picture in it is your own original work, and that a picture made with AI is clearly stated as such. Permission to publish or share a picture is not enough.
 
 You are responsible for the content and the price of your packages, and for any tax on your income. If someone claims that a picture in your package violates their rights, the risk and any claims are yours, including refunds to buyers.
 
@@ -67,4 +69,4 @@ If you believe a picture violates your rights, write to [karinauke2@gmail.com](m
 
 We may update these terms. The newest version is always in the app.
 
-*Last updated: 1 December 2026*
+*Last updated: 5 December 2026*

@@ -19,7 +19,6 @@ export const TIP_STEPS = {
   pictureVisibility: { icon: 'bi-eye', english: 'A new picture is private to begin with: only you find it in the lists. Share it with a link, or choose View public to list it for everyone.' },
   roundVisibility: { icon: 'bi-eye', english: 'Each round is View public or View private. Anyone who has the link of a challenge can still see it.' },
   anonymous: { icon: 'bi-person-badge', english: 'You can play without an account. What you make without one is removed after 30 days, so make an account to keep it and to share.' },
-  filterMenu: { icon: 'bi-funnel', target: 'filter-menu', english: 'Filter chooses which pictures the home page shows: categories, sizes, public or private, and who made them.' },
   lockAccount: { icon: 'bi-lock', target: 'lock', english: 'A guest account is open to anyone. Press Lock this account to sign in with a user name and password, so that only you can use it.' },
   takePhoto: { icon: 'bi-camera', target: 'photo', english: 'Take a photo opens the camera at once and makes a picture of what you shoot.' },
   logonIcon: { icon: 'bi-person-circle', target: 'logon', english: 'You can play without an account, but what you make without one is removed after 30 days. Press the person icon to log on or make an account to keep it and to share.' },
@@ -28,7 +27,7 @@ export const TIP_STEPS = {
   edges: { icon: 'bi-bounding-box', target: 'toggle-edges', english: 'Edges only shows just the corner and edge pieces in the scroller, so you can build the frame first.' },
   fullScreen: { icon: 'bi-arrows-fullscreen', target: 'toggle-fullscreen', english: 'Full screen gives the puzzle the whole screen.' },
   card: { icon: 'bi-image', target: 'card', english: 'Press a picture to play it as a puzzle.' },
-  quick: { icon: 'bi-heart', target: 'quick', english: 'Show only your favorites, the solved or the starred pictures, and choose how big the tiles are.' },
+  quick: { icon: 'bi-heart', target: 'quick', english: 'Show only your favorites, the solved or the starred pictures, choose how big the tiles are, and open the filter with the funnel.' },
   mine: { icon: 'bi-person-lines-fill', target: 'mine', english: 'My stuff has your pictures, your rounds and your packages.' },
   add: { icon: 'bi-plus-lg', target: 'add', english: 'Add a picture of your own and make it a puzzle.' },
   startPlaying: { icon: 'bi-play-fill', target: 'start', english: 'Press Start playing to begin a round of this picture.' },
@@ -73,7 +72,7 @@ const MENU: readonly TipId[] = ['home', 'adjust', 'help'];
  */
 const TOURS: Readonly<Record<string, readonly TipId[]>> = {
   splash: ['welcome'],
-  list: ['home', 'menu', 'adjust', 'help', 'card', 'quick', 'filterMenu', 'packagesMenu', 'mine', 'add', 'rounds', 'logonIcon'],
+  list: ['home', 'menu', 'adjust', 'help', 'card', 'quick', 'packagesMenu', 'mine', 'add', 'rounds', 'logonIcon'],
   info: [...MENU, 'infoMenu'],
   pictureview: ['startPlaying'],
   challenge: ['takeChallenge'],

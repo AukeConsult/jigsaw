@@ -20,6 +20,8 @@ Du darfst nur Bilder hinzufügen, deren Veröffentlichung rechtmäßig ist. Mit 
 - erkennbare Personen zugestimmt haben, bei Kindern deren Eltern oder Erziehungsberechtigte,
 - es nichts Illegales, Beleidigendes, Hasserfülltes oder sexuell Explizites enthält und nichts, was die Privatsphäre anderer verletzt.
 
+**Ein Bild, das du öffentlich machst oder in ein Paket legst, muss dein eigenes Originalwerk sein.** Die Erlaubnis eines anderen reicht dafür nicht. Ein mit KI erstelltes Bild ist nur erlaubt, wenn das deutlich angegeben ist. Ein Bild, das du privat hältst, darf auch eines sein, für das du die Erlaubnis hast.
+
 Du allein bist für die Bilder verantwortlich, die du hinzufügst. Verletzt ein Bild das Urheberrecht, die Privatsphäre oder andere Rechte, trägst du das Risiko und alle Ansprüche. Für ein Konto und die Anmeldung musst du mindestens 13 Jahre alt sein; jüngere Kinder brauchen die Erlaubnis eines Elternteils oder Sorgeberechtigten.
 
 ## 4. Wie wir deine Bilder verwenden
@@ -41,7 +43,7 @@ Wie wir mit personenbezogenen Daten umgehen, steht in der [Datenschutzerklärung
 
 ### Für Herausgeber
 
-Herausgeber dürfen Bilder zu Paketen zusammenstellen und an andere Nutzer verkaufen. Mit dem Angebot eines Pakets bestätigst du, dass jedes Bild darin dir gehört oder du das Recht hast, es für diese Nutzung zu verkaufen. Die Erlaubnis, ein Bild zu veröffentlichen oder zu teilen, reicht nicht aus.
+Herausgeber dürfen Bilder zu Paketen zusammenstellen und an andere Nutzer verkaufen. Mit dem Angebot eines Pakets bestätigst du, dass jedes Bild darin dein eigenes Originalwerk ist und dass ein mit KI erstelltes Bild deutlich als solches angegeben ist. Die Erlaubnis, ein Bild zu veröffentlichen oder zu teilen, reicht nicht aus.
 
 Du bist für Inhalt und Preis deiner Pakete sowie für etwaige Steuern auf deine Einnahmen verantwortlich. Behauptet jemand, ein Bild in deinem Paket verletze seine Rechte, trägst du das Risiko und alle Ansprüche, einschließlich Rückerstattungen an Käufer.
 
@@ -67,4 +69,4 @@ Wenn du meinst, dass ein Bild deine Rechte verletzt, schreibe an [karinauke2@gma
 
 Wir können diese Bedingungen aktualisieren. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 1. Dezember 2026*
+*Zuletzt aktualisiert: 5. Dezember 2026*

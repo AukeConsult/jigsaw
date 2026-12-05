@@ -20,6 +20,8 @@ Só pode adicionar imagens que seja legal publicar. Ao adicionar uma imagem, con
 - as pessoas que nela possam ser reconhecidas deram o seu consentimento e, no caso de crianças, os seus pais ou tutores,
 - não contém nada de ilegal, abusivo, ofensivo ou sexualmente explícito, nem nada que viole a privacidade de outra pessoa.
 
+**Uma imagem que torna pública ou coloca num pacote tem de ser obra original sua.** A autorização de outra pessoa não basta para isso. Uma imagem criada com IA só é permitida se isso estiver claramente indicado. Uma imagem que mantém privada também pode ser uma que tem autorização para usar.
+
 A responsabilidade pelas imagens que adiciona é exclusivamente sua. Se uma imagem violar os direitos de autor, a privacidade ou outros direitos de alguém, o risco e quaisquer reclamações são seus. Tem de ter pelo menos 13 anos para ter uma conta e iniciar sessão; uma criança mais nova precisa da autorização de um dos pais ou de um tutor.
 
 ## 4. Como usamos as suas imagens
@@ -41,7 +43,7 @@ A forma como tratamos os dados pessoais está explicada na [declaração de priv
 
 ### Para publicadores
 
-Os publicadores podem reunir imagens em pacotes e vendê-los a outras pessoas. Ao oferecer um pacote à venda, confirma que todas as imagens nele são suas ou que tem o direito de as vender para esta utilização. A autorização para publicar ou partilhar uma imagem não é suficiente.
+Os publicadores podem reunir imagens em pacotes e vendê-los a outras pessoas. Ao oferecer um pacote à venda, confirma que todas as imagens nele são obra original sua e que uma imagem criada com IA está claramente indicada como tal. A autorização para publicar ou partilhar uma imagem não é suficiente.
 
 É responsável pelo conteúdo e pelo preço dos seus pacotes e por qualquer imposto sobre os seus rendimentos. Se alguém alegar que uma imagem do seu pacote viola os seus direitos, o risco e quaisquer reclamações são seus, incluindo os reembolsos aos compradores.
 
@@ -67,4 +69,4 @@ Se acredita que uma imagem viola os seus direitos, escreva para [karinauke2@gmai
 
 Podemos atualizar estes termos. A versão mais recente está sempre na aplicação.
 
-*Última atualização: 1 de dezembro de 2026*
+*Última atualização: 5 de dezembro de 2026*

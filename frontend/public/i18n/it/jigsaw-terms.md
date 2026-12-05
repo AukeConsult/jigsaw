@@ -20,6 +20,8 @@ Puoi aggiungere solo immagini che è legale pubblicare. Aggiungendo un'immagine 
 - le persone riconoscibili in essa hanno dato il loro consenso e, per i minori, lo hanno dato i genitori o i tutori,
 - non contiene nulla di illegale, offensivo, d'odio o sessualmente esplicito, né nulla che violi la privacy di un'altra persona.
 
+**Un'immagine che rendi pubblica o inserisci in un pacchetto deve essere una tua opera originale.** Il permesso di un'altra persona non basta. Un'immagine creata con l'IA è consentita solo se ciò è indicato chiaramente. Un'immagine che tieni privata può essere anche una che hai il permesso di usare.
+
 Sei l'unico responsabile delle immagini che aggiungi. Se un'immagine viola il diritto d'autore, la privacy o altri diritti di qualcuno, il rischio e le eventuali richieste sono tuoi. Devi avere almeno 13 anni per avere un account e accedere; un bambino più piccolo ha bisogno del permesso di un genitore o tutore.
 
 ## 4. Come usiamo le tue immagini
@@ -41,7 +43,7 @@ Il modo in cui trattiamo i dati personali è spiegato nell'[informativa sulla pr
 
 ### Per gli editori
 
-Gli editori possono riunire immagini in pacchetti e venderli ad altri utenti. Offrendo un pacchetto in vendita confermi che ogni immagine in esso è tua, oppure che hai il diritto di venderla per questo uso. Il permesso di pubblicare o condividere un'immagine non basta.
+Gli editori possono riunire immagini in pacchetti e venderli ad altri utenti. Offrendo un pacchetto in vendita confermi che ogni immagine in esso è una tua opera originale e che un'immagine creata con l'IA è indicata chiaramente come tale. Il permesso di pubblicare o condividere un'immagine non basta.
 
 Sei responsabile del contenuto e del prezzo dei tuoi pacchetti e di qualsiasi imposta sul tuo reddito. Se qualcuno sostiene che un'immagine nel tuo pacchetto viola i suoi diritti, il rischio e le eventuali richieste sono tuoi, compresi i rimborsi agli acquirenti.
 
@@ -67,4 +69,4 @@ Se ritieni che un'immagine violi i tuoi diritti, scrivi a [karinauke2@gmail.com]
 
 Possiamo aggiornare queste condizioni. La versione più recente è sempre nell'app.
 
-*Ultimo aggiornamento: 1 dicembre 2026*
+*Ultimo aggiornamento: 5 dicembre 2026*

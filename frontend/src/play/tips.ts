@@ -40,8 +40,10 @@ export class Tips {
   readonly off = preferenceSignal('play.tipsOff', false, isBoolean);
   /** the tour of the page that is open */
   private readonly page = signal<string | undefined>(undefined);
-  /** what the first tip points at is on the screen (or it has waited long enough): only then the bar is drawn, with the first tip of the tour right away and no change after it */
-  private readonly settled = signal(false);
+  /** what the first tip points at is not drawn yet (the menu waits for the account to be read) but has been given time to be: the bar does not wait for it, it shows the first tip of the tour at once and the ring comes when the element is there */
+  private readonly waiting = signal(true);
+  /** what the first tip of the tour points at */
+  private firstTarget: string | undefined;
   private settling = 0;
   /** counts the looks at the page (the elements a tip points at come and go while a page is drawn) */
   private readonly looked = signal(0);
@@ -54,9 +56,10 @@ export class Tips {
   /** the tips of the tour that can be shown now */
   readonly steps = computed<readonly TipId[]>(() => {
     this.looked();
-    return this.active() ? TipTours.steps(this.page(), (target) => !!elementOf(target)) : [];
+    const waiting = this.waiting();
+    return this.active() ? TipTours.steps(this.page(), (target) => !!elementOf(target) || (waiting && target === this.firstTarget)) : [];
   });
-  readonly visible = computed(() => TipTours.shown(this.off(), this.steps()) && this.settled());
+  readonly visible = computed(() => TipTours.shown(this.off(), this.steps()));
   /** the tip on the screen */
   readonly step = computed(() => {
     const steps = this.steps();
@@ -93,18 +96,19 @@ export class Tips {
     });
   }
 
-  /** waits (frame by frame, at most `SETTLE_MS`) until what the first tip of the page points at is drawn, then lets the bar show */
+  /** the bar shows at once with the first tip of the tour; what that tip points at is given `SETTLE_MS` to be drawn (frame by frame), and counts as there meanwhile, so the tour does not change as the page is drawn */
   private settle(): void {
     const run = ++this.settling;
-    this.settled.set(false);
     const first = TipTours.first(this.page());
-    const target = first ? (TIP_STEPS[first] as TipStep).target : undefined;
+    this.firstTarget = first ? (TIP_STEPS[first] as TipStep).target : undefined;
+    const target = this.firstTarget;
+    this.waiting.set(!!target && !elementOf(target));
     const started = performance.now();
     const check = () => {
       if (run !== this.settling) return;
       if (!target || elementOf(target) || performance.now() - started > SETTLE_MS) {
+        this.waiting.set(false);
         this.look();
-        this.settled.set(true);
       } else requestAnimationFrame(check);
     };
     check();

@@ -20,6 +20,8 @@ Du kan bare legge inn bilder som det er lovlig å publisere. Når du legger inn 
 - personer som kan gjenkjennes på det, har samtykket, og for barn deres foreldre eller foresatte,
 - det ikke inneholder noe ulovlig, krenkende, hatefullt eller seksuelt eksplisitt, og ikke noe som krenker andres personvern.
 
+**Et bilde du gjør offentlig eller legger i en pakke, må være ditt eget originale verk.** Andres tillatelse er ikke nok. Et bilde laget med KI er bare tillatt når det tydelig er oppgitt. Et bilde du holder privat, kan også være et du har tillatelse til å bruke.
+
 Du alene er ansvarlig for bildene du legger inn. Hvis et bilde krenker noens opphavsrett, personvern eller andre rettigheter, er risikoen og eventuelle krav dine. Du må være minst 13 år for å ha en konto og logge inn; yngre barn trenger tillatelse fra foreldre eller foresatte.
 
 ## 4. Hvordan vi bruker bildene dine
@@ -41,7 +43,7 @@ Hvordan vi behandler personopplysninger, står i [personvernerklæringen](/play/
 
 ### For utgivere
 
-Utgivere kan samle bilder i pakker og selge dem til andre brukere. Når du tilbyr en pakke for salg, bekrefter du at hvert bilde i den er ditt eget, eller at du har rett til å selge det til dette bruket. Tillatelse til å publisere eller dele et bilde er ikke nok.
+Utgivere kan samle bilder i pakker og selge dem til andre brukere. Når du tilbyr en pakke for salg, bekrefter du at hvert bilde i den er ditt eget originale verk, og at et bilde laget med KI tydelig er oppgitt som det. Tillatelse til å publisere eller dele et bilde er ikke nok.
 
 Du er ansvarlig for innholdet og prisen i pakkene dine, og for eventuell skatt og avgift på inntekten. Hvis noen hevder at et bilde i pakken din krenker deres rettigheter, er risikoen og eventuelle krav dine, også tilbakebetaling til kjøpere.
 
@@ -67,4 +69,4 @@ Hvis du mener at et bilde krenker dine rettigheter, skriv til [karinauke2@gmail.
 
 Vi kan oppdatere disse vilkårene. Den nyeste versjonen ligger alltid i appen.
 
-*Sist oppdatert: 1. desember 2026*
+*Sist oppdatert: 5. desember 2026*

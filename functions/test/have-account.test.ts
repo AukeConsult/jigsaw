@@ -84,10 +84,21 @@ describe("the dialogs of play-have-account", () => {
 
   it("ends the home page menu of somebody who is logged on with neither the person icon nor Sign out (Sign out is on the account page)", () => {
     const menus = front("helper/menus.ts");
-    expect(menus).toContain("...(user.anonymous ? [PERSON] : [])]");
+    expect(menus).toContain("(!user || user.anonymous ? [LANGUAGE, PERSON] : [])");
     expect(menus).not.toContain("play.account.logout");
     expect(front("helper/helper.html")).not.toContain("signOut");
     expect(front("helper/helper.ts")).not.toContain("signOut");
+  });
+
+  it("has the main menu on the pages that browse, without the entry of the page that is open, and no Filter in it (the funnel is on the home page)", () => {
+    const menus = front("helper/menus.ts");
+    expect(menus).toContain("(user ? [BRAND, MY_STUFF, PACKAGES, ALL_ROUNDS] : [BRAND, ADD_PICTURE, ALL_ROUNDS])");
+    expect(menus).toContain("export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, HOME_INFO, ...mainTail(user)];");
+    expect(menus).toContain("export const packagesMenu: PlayMenu = browseMenu(PACKAGES);");
+    expect(menus).toContain("export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);");
+    const routes = front("../play/play.routes.ts");
+    expect(routes).toContain("title: 'Rounds', data: { menu: roundsMenu,");
+    expect(routes).toContain("title: 'All packages', data: { menu: packagesMenu,");
   });
 
   it("has no Delete my account under the question of somebody who is not signed in", () => {
