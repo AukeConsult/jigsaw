@@ -1,6 +1,6 @@
 {
   "title": "Mange på en gang",
-  "intro": "Velg bilder fra datamaskinen, og lag dem om til ferdige puslespill (med størrelsen og vanskelighetsgraden valgt her) eller lagre dem som bilder, der den som spiller velger brikkene og vanskelighetsgraden. Uansett setter KI-en kategorier og navn for hvert enkelt.",
+  "intro": "Velg bilder fra datamaskinen, og lag dem om til ferdigkuttede puslespill (med størrelsen og vanskelighetsgraden valgt her) eller lagre dem som bilder, der den som spiller velger brikkene og vanskelighetsgraden. Uansett setter KI-en kategorier og navn for hvert enkelt.",
   "sectionSettings": "Størrelse og vanskelighetsgrad",
   "pieces": "Antall brikker",
   "width": "Bredde på bildet (px)",

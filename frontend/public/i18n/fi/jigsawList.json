@@ -4,8 +4,10 @@
   "difficulty": "Vaikeustaso",
   "kind": "Mikä se on",
   "kinds": {
-    "jigsaw": "Valmiit palapelit",
-    "picture": "Kuvat"
+    "jigsaw": "Valmiiksi leikattu palapeli",
+    "picture": "Kuva",
+    "package": "Paketti",
+    "addedPackage": "Omista paketeistani"
   },
   "category": "Luokka",
   "size": "Koko",
@@ -30,9 +32,5 @@
   "choosePieces": "Valitse palat",
   "choosePiecesTitle": "Palojen määrä ja vaikeustaso valitaan kierrosta aloitettaessa",
   "noneMatchTitle": "Yksikään kuva ei täsmää",
-  "noneMatchHelp": "Kokeile muita valintoja.",
-  "package": "Paketti",
-  "private": "Näytä yksityisenä",
-  "access": "Julkinen, yksityinen tai paketti",
-  "public": "Näytä julkisena"
+  "noneMatchHelp": "Kokeile muita valintoja."
 }

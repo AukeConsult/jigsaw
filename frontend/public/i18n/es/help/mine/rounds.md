@@ -1,6 +1,6 @@
 # Mis partidas
 
-Todos los puzles jugados o en curso.
+Todas tus partidas, públicas y privadas.
 
 - **Continuar** una partida en curso, o **Ver** una resuelta.
 - Pulsa una partida para ver la imagen y sus partidas; solo **Continuar** y **Ver** abren el puzle.
@@ -8,3 +8,4 @@ Todos los puzles jugados o en curso.
 - Muéstralas en lista o en tarjetas.
 - Pulsa tu nombre en el menú para ver tu cuenta o elegir otra.
 - En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada.
+- La página tiene dos pestañas, **Partidas** y **Retos**. **Retos** muestra cada reto en el que has participado, también los privados: quien aceptó contigo un reto privado lo tiene también en su lista.

@@ -20,7 +20,7 @@ Vous ne pouvez ajouter que des images dont la publication est légale. En ajouta
 - les personnes reconnaissables ont donné leur accord et, pour les enfants, leurs parents ou tuteurs,
 - elle ne contient rien d’illégal, d’injurieux, de haineux ou de sexuellement explicite, ni rien qui porte atteinte à la vie privée d’autrui.
 
-**Une image que vous rendez publique ou mettez dans un lot doit être votre œuvre originale.** L’autorisation d’une autre personne ne suffit pas pour cela. Une image créée avec l’IA n’est autorisée que si cela est clairement indiqué. Une image que vous gardez privée peut aussi être une image que vous avez l’autorisation d’utiliser.
+**Une image que vous rendez publique ou mettez dans un lot doit être votre œuvre originale.** L’autorisation d’une autre personne ne suffit pas pour cela. Une image créée avec l’IA n’est autorisée que si cela est clairement indiqué. Vous l’indiquez en choisissant pour l’image la catégorie **Généré par IA**. Une image que vous gardez privée peut aussi être une image que vous avez l’autorisation d’utiliser.
 
 Vous êtes seul responsable des images que vous ajoutez. Si une image viole le droit d’auteur, la vie privée ou d’autres droits de quelqu’un, le risque et les réclamations sont à votre charge. Il faut avoir au moins 13 ans pour avoir un compte et se connecter ; un enfant plus jeune a besoin de l’autorisation d’un parent ou tuteur.
 
@@ -43,7 +43,7 @@ Le traitement des données personnelles est expliqué dans la [déclaration de c
 
 ### Pour les éditeurs
 
-Les éditeurs peuvent réunir des images en lots et les vendre à d’autres utilisateurs. En mettant un lot en vente, vous confirmez que chaque image qu’il contient est votre œuvre originale et qu’une image créée avec l’IA est clairement indiquée comme telle. L’autorisation de publier ou de partager une image ne suffit pas.
+Les éditeurs peuvent réunir des images en lots et les vendre à d’autres utilisateurs. En mettant un lot en vente, vous confirmez que chaque image qu’il contient est votre œuvre originale et qu’une image créée avec l’IA est clairement indiquée comme telle (avec la catégorie **Généré par IA**). L’autorisation de publier ou de partager une image ne suffit pas.
 
 Vous êtes responsable du contenu et du prix de vos lots, ainsi que des impôts sur vos revenus. Si quelqu’un affirme qu’une image de votre lot viole ses droits, le risque et les réclamations sont à votre charge, y compris les remboursements aux acheteurs.
 
@@ -57,7 +57,7 @@ Nous pouvons supprimer une image ou un lot, ou fermer un compte, qui enfreint ce
 
 Vous pouvez supprimer vos propres images à tout moment.
 
-Vous pouvez supprimer votre compte à tout moment, sur la page du compte. Ses images, ses puzzles prêts et ses parties sont supprimés avec lui, y compris ce que d’autres ont joué sur ses images, et les lots que vous avez ajoutés ou achetés disparaissent aussi. Cette action est irréversible. Un éditeur supprime d’abord ses propres lots. Le compte de connexion central, que plusieurs de nos applications partagent, n’est pas supprimé avec lui ; écrivez-nous si vous voulez qu’il le soit.
+Vous pouvez supprimer votre compte à tout moment, sur la page du compte. Ses images, ses puzzles prédécoupés et ses parties sont supprimés avec lui, y compris ce que d’autres ont joué sur ses images, et les lots que vous avez ajoutés ou achetés disparaissent aussi. Cette action est irréversible. Un éditeur supprime d’abord ses propres lots. Le compte de connexion central, que plusieurs de nos applications partagent, n’est pas supprimé avec lui ; écrivez-nous si vous voulez qu’il le soit.
 
 **Si un lot que vous avez acheté, ou une image qu’il contient, est supprimé, vous êtes remboursé.** Cela vaut que la suppression vienne de nous ou de l’éditeur. Vous récupérez le prix total du lot. Le remboursement est à la charge de l’éditeur.
 
@@ -69,4 +69,4 @@ Si vous estimez qu’une image viole vos droits, écrivez à [karinauke2@gmail.c
 
 Nous pouvons mettre à jour ces conditions. La version la plus récente se trouve toujours dans l’application.
 
-*Dernière mise à jour : 5 décembre 2026*
+*Dernière mise à jour : 6 décembre 2026*

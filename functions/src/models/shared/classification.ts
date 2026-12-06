@@ -30,9 +30,12 @@ export class Classifications {
     };
   }
 
-  /** Every key the AI may answer with as a category: the categories and the sub-categories. */
+  /** The categories only a person sets: Recommended (there is room for only a few) and AI generated (what a maker states, so a guess would state it wrongly). The AI never answers with them. */
+  static readonly BY_PERSON: readonly string[] = ['recommended', 'ai'];
+
+  /** Every key the AI may answer with as a category: the categories and the sub-categories, but those only a person sets. */
   static keys(): string[] {
-    return JigsawCategories.all().flatMap((c) => [c.key, ...c.subs.map((s) => s.key)]);
+    return JigsawCategories.all().filter((c) => !Classifications.BY_PERSON.includes(c.key)).flatMap((c) => [c.key, ...c.subs.map((s) => s.key)]);
   }
 
   /** The JSON schema the AI answers in: the keys are the only values a category can have. */
@@ -53,7 +56,7 @@ export class Classifications {
 
   /** What the AI is told: what to do, the categories with what they mean, how long the name is, and the language to write it in. */
   static prompt(language: string): string {
-    const names = JigsawCategories.all().map((c) => `${c.key} (${c.name}${c.subs.length ? `: ${c.subs.map((s) => `${s.key} = ${s.name}`).join(', ')}` : ''})`);
+    const names = JigsawCategories.all().filter((c) => !Classifications.BY_PERSON.includes(c.key)).map((c) => `${c.key} (${c.name}${c.subs.length ? `: ${c.subs.map((s) => `${s.key} = ${s.name}`).join(', ')}` : ''})`);
     const writeIn = JigsawLanguages.nameOf(JigsawLanguages.is(language) ? language : 'en');
     return [
       'You classify the picture of a jigsaw puzzle.',
@@ -72,10 +75,10 @@ export class Classifications {
 
   /**
    * The categories the AI gave, as one would choose them: only those that exist (once each, at most three), a sub-category instead of its category (not both), and "other" only when it is
-   * all there is. Never Recommended: that is a person's choice, and there is room for only a few.
+   * all there is. **Never Recommended and never AI generated** (`BY_PERSON`): those are a person's choice.
    */
   static tidyCategories(raw: unknown): string[] {
-    const keys = JigsawCategories.stored(Array.isArray(raw) ? raw.filter((k) => k !== 'recommended' && JigsawCategories.of(k)) : []);
+    const keys = JigsawCategories.stored(Array.isArray(raw) ? raw.filter((k) => !Classifications.BY_PERSON.includes(k) && JigsawCategories.of(k)) : []);
     const withoutParents = keys.filter((key) => !keys.some((other) => other.startsWith(`${key}/`)));
     return withoutParents.length > 1 ? withoutParents.filter((key) => key !== 'other') : withoutParents;
   }

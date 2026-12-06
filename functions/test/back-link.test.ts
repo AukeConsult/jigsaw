@@ -25,7 +25,7 @@ const PAGES: Record<string, readonly string[]> = {
   "picture-view": ["play/pages/picture-view/picture-view.html"], // inside the app (`/play/picture/:id`); the welcome of a posted link has none
   prefs: ["play/pages/prefs/prefs.html"],
   round: ["play/pages/round/round.html"],
-  rounds: ["play/pages/rounds/rounds.html"],
+  rounds: ["play/pages/rounds/rounds.ts"],
 };
 
 describe("the way back", () => {

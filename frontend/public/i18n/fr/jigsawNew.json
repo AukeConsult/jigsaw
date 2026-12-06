@@ -58,7 +58,7 @@
   "kindTitle": "Que créez-vous ?",
   "kindPicture": "Une image",
   "kindPictureHelp": "On choisit le nombre de pièces et la difficulté au début d'une manche.",
-  "kindJigsaw": "Un puzzle prêt",
+  "kindJigsaw": "Un puzzle prédécoupé",
   "kindJigsawHelp": "Vous choisissez maintenant le nombre de pièces et la difficulté.",
   "limitCount": "{{ count }} images sur {{ max }}.",
   "limitFull": "Tu as {{ max }} images, le maximum pour un compte ouvert à tous. Verrouille-le avec un identifiant et un mot de passe, ou supprime une image.",

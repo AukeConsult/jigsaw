@@ -83,7 +83,7 @@ export class MyJigsaws {
     effect(() => {
       const me = this.users.user();
       this.appliedText();
-      this.sort();
+      this.orderUsed();
       this.shownFilter();
       this.onlyFavorites();
       this.onlySolved();
@@ -92,6 +92,7 @@ export class MyJigsaws {
           this.mineFor = me?.id ?? '';
           this.mine.set(null);
           this.hasJigsaws.set(null);
+          this.ownTotal.set(null);
         }
         if (me) void this.loadMine(me.id, 1);
         // nobody (a visitor with no account, or one whose account is gone): there are none to look for
@@ -126,6 +127,14 @@ export class MyJigsaws {
   /** the order of the list (kept on the device) */
   readonly sort = preferenceSignal<JigsawSort>('jigsaw.userSort', 'new', (v): v is JigsawSort => JIGSAW_SORTS.some((s) => s === v));
   protected readonly sorts = JIGSAW_SORTS;
+  /** from this many pictures the search and the order are offered: a short list is seen at a glance */
+  static readonly FINDER_MIN = 50;
+  /** how many pictures the user has in all, whatever is typed or chosen (null: not known yet; only an answer to no words, no heart and no check says it) */
+  private readonly ownTotal = signal<number | null>(null);
+  /** the search and the order are shown: the list is long, or it is not known yet how long, or words are typed (so they can be cleared) */
+  protected readonly finderShown = computed(() => this.ownTotal() === null || this.ownTotal()! >= MyJigsaws.FINDER_MIN || !!this.jigsawText().trim());
+  /** the order the list is read in: a short list has no choice of order, so the kept one is not used behind it */
+  private readonly orderUsed = computed<JigsawSort>(() => (this.finderShown() ? this.sort() : 'new'));
   /** only the pictures the user has ticked with a heart (kept on the device; the heart on the top of the list) */
   readonly onlyFavorites = preferenceSignal('jigsaw.userFavorites', false, isBoolean);
   /** only the pictures the user has solved (kept on the device; the green check on the top of the list) */
@@ -228,6 +237,7 @@ export class MyJigsaws {
     this.mine.update((all) => (all ?? []).filter((j) => !gone.has(j.id)));
     this.mineTotal.update((n) => Math.max(0, n - dropped.length));
     if (deleted) {
+      this.ownTotal.update((n) => (n === null ? n : Math.max(0, n - dropped.length)));
       this.visibilityCounts.update((c) => {
         const next = { ...c };
         for (const j of dropped) {
@@ -335,7 +345,7 @@ export class MyJigsaws {
     this.mineLoading.set(true);
     const text = this.appliedText().trim();
     const visibility = this.shownFilter();
-    const sort: SearchSort = this.sort(); // the order has the names the server knows
+    const sort: SearchSort = this.orderUsed(); // the order has the names the server knows
     try {
       const answer = await this.jigsaws.mineSearch(userId, { ...(text ? { text } : {}), sort, ...(visibility !== 'all' ? { visibility } : {}), ...(this.onlyFavorites() ? { favorites: true as const } : {}), ...(this.onlySolved() ? { solved: true as const } : {}), limit: MyJigsaws.PAGE, page });
       if (ticket !== this.mineTicket || this.users.user()?.id !== userId) return;
@@ -345,7 +355,10 @@ export class MyJigsaws {
       this.mineTotal.set(answer.total);
       this.mineHasMore.set(answer.hasMore);
       this.visibilityCounts.set(answer.counts);
-      if (!text && !this.onlyFavorites() && !this.onlySolved()) this.hasJigsaws.set(answer.counts.all > 0); // (with only the favorites or the solved, an empty list is not "no pictures at all")
+      if (!text && !this.onlyFavorites() && !this.onlySolved()) {
+        this.hasJigsaws.set(answer.counts.all > 0); // (with only the favorites or the solved, an empty list is not "no pictures at all")
+        this.ownTotal.set(answer.counts.all);
+      }
     } catch {
       if (ticket !== this.mineTicket) return;
       if (page === 1) this.mine.set([]);

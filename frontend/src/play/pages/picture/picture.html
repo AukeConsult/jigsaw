@@ -40,4 +40,6 @@
   <app-admin-classify [picture]="picture()" [classOnly]="true" (pictureSaved)="picture.set($event)" />
   <play-picture-form [pictureId]="id" [cameSaved]="cameSaved" (access)="mayChange.set($event)" (saved)="read()" (cancelled)="leave()" (roundsRemoved)="rounds.load()" />
   <play-picture-rounds #rounds class="mt-4" [jigsawId]="id" />
+  <!-- what a public picture must be: at the foot of the page, as under the form of a new picture -->
+  <play-original-notice />
 </main>

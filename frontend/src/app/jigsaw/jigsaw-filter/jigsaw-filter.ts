@@ -2,19 +2,19 @@ import { Component, computed, effect, inject, input, model, untracked } from '@a
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { JigsawCategories, JigsawCategory } from '../../models/shared/category';
 import { AccountAliases } from '../account-aliases';
-import { JIGSAW_KINDS } from '../../models/shared/jigsaw-kind';
+import { FILTER_KINDS } from '../../models/shared/jigsaw-kind';
 import { JIGSAW_FILTER_FIELDS, JigsawFilter, JigsawFilterField, JigsawFilters } from '../../models/shared/jigsaw-filter';
 import { MOTIVES } from '../../models/shared/motive';
-import { DIFFICULTIES, FILTER_VISIBILITIES, JigsawFacets, NO_OWNER, SEARCH_MAX_OWNERS, SIZE_CLASSES } from '../../models/shared/jigsaw-search';
+import { DIFFICULTIES, JigsawFacets, NO_OWNER, SEARCH_MAX_OWNERS, SIZE_CLASSES } from '../../models/shared/jigsaw-search';
 
 /** The lists a filter has to tick from. */
 type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved' | 'starred'>;
-const TICKED_FIELDS: readonly TickedField[] = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'visibilities'];
+const TICKED_FIELDS: readonly TickedField[] = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners'];
 
 /**
- * The choices offered unless a page asks for others: the category, which every entry has, the motive difficulty, which the AI sets (never the language: every picture is read in the reader's own), and the publisher. Not the type (what it is: not needed), and not the size and the difficulty (only ready jigsaws have them: a picture is cut, and its difficulty chosen, in each round).
+ * The choices offered unless a page asks for others: the type (picture, ready jigsaw or package), the category, which every entry has (AI generated is one of them), the motive difficulty, which the AI sets (never the language: every picture is read in the reader's own), and the publisher. Not the size and the difficulty (only ready jigsaws have them: a picture is cut, and its difficulty chosen, in each round).
  */
-const COMMON_FIELDS: readonly JigsawFilterField[] = JIGSAW_FILTER_FIELDS.filter((field) => !['kinds', 'sizes', 'difficulties'].includes(field));
+const COMMON_FIELDS: readonly JigsawFilterField[] = JIGSAW_FILTER_FIELDS.filter((field) => !['sizes', 'difficulties'].includes(field));
 
 /**
  * The choices of what jigsaws to look for, all shown, to tick: words in the name or the author, the categories (and, under each ticked one, its sub-categories, which can be left
@@ -31,16 +31,15 @@ const COMMON_FIELDS: readonly JigsawFilterField[] = JIGSAW_FILTER_FIELDS.filter(
 export class JigsawFilterBar {
   /** what is chosen (a new filter is made at each choice) */
   readonly filter = model<JigsawFilter>(JigsawFilters.empty());
-  /** which choices are shown (when not said: public or private, the category, the motive difficulty and the publisher) */
+  /** which choices are shown (when not said: the type, the category, the motive difficulty and the publisher) */
   readonly fields = input<readonly JigsawFilterField[]>(COMMON_FIELDS);
   /** how many jigsaws there are for each choice, with the rest of the filter kept (null until they are counted): shown beside each tick, and what the owners to tick from are */
   readonly facets = input<JigsawFacets | null>(null);
   /** a prefix that makes the ids of the fields different when there are two filters on a page */
   readonly idPrefix = input('filter');
 
-  protected readonly kinds = JIGSAW_KINDS;
-  /** public and private: always offered (they do not depend on what pictures there are) */
-  protected readonly visibilities = FILTER_VISIBILITIES;
+  /** picture, ready cut and package: each offered only when there is one of it (see `available`) */
+  protected readonly kinds = FILTER_KINDS;
   protected readonly categories = JigsawCategories.all();
   protected readonly sizes = SIZE_CLASSES;
   protected readonly difficulties = DIFFICULTIES;
@@ -66,14 +65,18 @@ export class JigsawFilterBar {
 
   /**
    * Whether a choice is shown: **only what there are pictures of** (counted, with the rest of what is chosen kept), or what is ticked (so it can be taken away). All of them until they are counted. The same for every list: the types, the
-   * categories and their sub-categories, the sizes, the difficulties, the motive difficulties and who made them.
+   * categories and their sub-categories, the sizes, the difficulties, the motive difficulties and who made them, and the types (picture, ready cut, package).
    */
-  private available(field: Exclude<TickedField, 'owners' | 'visibilities'>, value: string): boolean {
+  private available(field: Exclude<TickedField, 'owners'>, value: string): boolean {
     const facets = this.facets();
     return !facets || (facets[field]?.[value] ?? 0) > 0 || JigsawFilters.isChosen(this.filter(), field, value);
   }
 
+  /** the types to tick from: only the ones there are (picture, ready cut, package) */
   protected readonly shownKinds = computed(() => this.kinds.filter((k) => this.available('kinds', k)));
+  /** the row of types is shown when there are two or more to choose between (one alone filters nothing), or one is ticked, so it can be taken away */
+  protected readonly showKinds = computed(() => this.shownKinds().length > 1 || (this.filter().kinds?.length ?? 0) > 0);
+
   /** the categories to tick from: only the ones that have pictures */
   protected readonly shownCategories = computed(() => this.categories.filter((c) => this.available('categories', c.key)));
   protected readonly shownSizes = computed(() => this.sizes.filter((s) => this.available('sizes', s.key)));
@@ -106,7 +109,7 @@ export class JigsawFilterBar {
     return !kinds.length || kinds.includes('jigsaw');
   });
 
-  /** Whether a choice is shown: it is one of the `fields` (public and private are always there when it is one of them), publishers only when there are some to tick from, and the size and the difficulty only while ready jigsaws can be found. */
+  /** Whether a choice is shown: it is one of the `fields` (the type only while there are two to choose between, `showKinds`), publishers only when there are some to tick from, and the size and the difficulty only while ready jigsaws can be found. */
   protected shows(field: JigsawFilterField): boolean {
     return this.fields().includes(field) && (field !== 'owners' || this.shownOwners().length > 0) && ((field !== 'sizes' && field !== 'difficulties') || this.jigsawsSelectable());
   }

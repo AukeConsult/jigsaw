@@ -52,6 +52,9 @@ function memoryBought(): BoughtStore & { of: Map<string, Map<string, BoughtPacka
       if (!of.has(userId)) of.set(userId, new Map());
       of.get(userId)!.set(bought.packageId, bought);
     },
+    async remove(userId, packageId) {
+      of.get(userId)?.delete(packageId);
+    },
   };
 }
 
@@ -317,5 +320,64 @@ describe("a round of a picture of a package", () => {
     expect((await call("post", `/jigsaw/${added.body.id}/plays`, "pub").send({ userId: "pub", ...choice })).status).toBe(201);
     expect((await call("get", `/jigsaw/${added.body.id}`, "other")).status).toBe(200); // may look
     expect((await call("post", `/jigsaw/${added.body.id}/plays`, "other").send({ userId: "other", ...choice })).status).toBe(404); // not play
+  });
+});
+
+describe("leaving a package", () => {
+  const choice = { columns: 5, rows: 4, snapPercent: 25 };
+  const leave = (call: ReturnType<typeof setup>["call"], account: string, id: string, as: string | null = account) => call("delete", `/jigsaw-users/${account}/bought-packages/${id}`, as ?? undefined);
+
+  it("takes the package out of the account's own: its pictures leave the home page, the package is not had, and a round of them is refused again; the maker's pictures and others' stay", async () => {
+    const { call, pack, picture, get, found, store } = setup();
+    const id = await pack();
+    await picture(id, "Birch");
+    await get("plain", id);
+    await get("other", id);
+    expect(await found("plain")).toContain("Birch");
+    expect((await leave(call, "plain", id)).status).toBe(204);
+    expect(store.of.get("plain")?.has(id)).toBe(false);
+    expect((await call("get", "/jigsaw-users/plain/bought-packages", "plain")).body.packageIds).toEqual([]);
+    expect(await found("plain")).not.toContain("Birch"); // it leaves the home page
+    expect(await found("other")).toContain("Birch"); // what another account has is theirs
+    const inside = (await call("get", "/jigsaw-search/home?limit=50", "other")).body.entries.find((e: { picture?: JigsawSpec }) => e.picture?.name === "Birch").picture as JigsawSpec;
+    expect((await call("post", `/jigsaw/${inside.id}/plays`, "plain").send({ userId: "plain", ...choice })).status).toBe(404); // not there for who has not got it
+    expect((await call("get", `/jigsaw/${inside.id}`, "plain")).status).toBe(200); // but it can still be looked at
+    expect((await call("get", "/jigsaw-feed/package/" + id, "plain")).body.bought).toBe(false); // the page is as before it was added
+  });
+
+  it("can be undone by getting the package again, and the rounds played are kept and go on where they were", async () => {
+    const { call, pack, picture, get } = setup();
+    const id = await pack();
+    const inside = await picture(id, "Birch");
+    await get("plain", id);
+    const round = (await call("post", `/jigsaw/${inside.id}/plays`, "plain").send({ userId: "plain", ...choice })).body as { id: string };
+    expect(round.id).toBeTruthy();
+    expect((await leave(call, "plain", id)).status).toBe(204);
+    expect((await call("get", `/jigsaw/${inside.id}/plays/${round.id}`, "plain")).status).toBe(200); // the round is kept, and can still be read (and deleted)
+    expect((await get("plain", id)).status).toBe(201); // added again
+    expect((await call("get", `/jigsaw/${inside.id}/plays/${round.id}`, "plain")).status).toBe(200);
+  });
+
+  it("is for the account itself or an admin, and is quiet for a package that is not had or does not exist", async () => {
+    const { call, pack, get, store } = setup();
+    const id = await pack();
+    await get("plain", id);
+    expect((await leave(call, "plain", id, "other")).status).toBe(403); // another account's
+    expect((await leave(call, "plain", id, null)).status).toBe(403); // nobody
+    expect(store.of.get("plain")?.has(id)).toBe(true);
+    expect((await leave(call, "other", id)).status).toBe(204); // not had: as it should be
+    expect((await leave(call, "plain", "nothing")).status).toBe(204);
+    expect((await leave(call, "nobody", id, "boss")).status).toBe(404); // no such account
+    expect((await leave(call, "plain", id, "boss")).status).toBe(204); // an admin may
+    expect(store.of.get("plain")?.has(id)).toBe(false);
+  });
+
+  it("is left alone for a priced package too: only the record goes (nothing was charged, nothing is refunded)", async () => {
+    const { call, pack, get, store } = setup();
+    const id = await pack({ price: 4900, currency: "NOK" });
+    await get("plain", id);
+    expect(store.of.get("plain")?.get(id)).toMatchObject({ price: 4900, paid: false });
+    expect((await leave(call, "plain", id)).status).toBe(204);
+    expect(store.of.get("plain")?.has(id)).toBe(false);
   });
 });

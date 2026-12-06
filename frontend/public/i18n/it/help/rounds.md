@@ -8,6 +8,6 @@ I puzzle che gli altri stanno facendo e hanno risolto, l'ultimo lavorato per pri
 - Una partita contrassegnata con **Tua** è tua: **Continuala**, oppure **Eliminala**.
 - Scorri verso il basso per le partite più vecchie.
 - Mostrale come elenco o come schede.
-- Le tue partite sono sempre elencate per te. Scegli **Vista pubblica** o **Vista privata** per ciascuna; una partita di un'immagine privata è sempre privata.
+- Le tue partite pubbliche sono elencate qui insieme alle altre. Scegli **Vista pubblica** o **Vista privata** per ciascuna; una partita di un'immagine privata è sempre privata, e una partita privata non è elencata qui: la trovi in **Le mie partite**.
 - Sono elencate solo le partite impostate su **Vista pubblica** di immagini che tutti vedono.
 - Su una tua partita, **Sfida** invia un invito. Chi riceve il link vede la partita e la sua immagine e può giocarla, anche quando sono private. Nulla di nascosto può essere condiviso: né un'immagine nascosta né un pacchetto nascosto. Un account senza nome non condivide nulla.

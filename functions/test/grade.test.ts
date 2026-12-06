@@ -158,7 +158,7 @@ function setup() {
     feedOffers: memoryFeed(),
     feedPackages: memoryFeed(),
     packagePictures,
-    bought: { list: async () => [], add: async () => {} },
+    bought: { list: async () => [], add: async () => {}, remove: async () => {} },
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
     translator,
     tokenUsage: { add: async (who: string, u: Omit<TokenUsageSpec, "id">) => void paid.push(who) as never, list: async () => [] } as never,
@@ -261,7 +261,7 @@ describe("classifying through the API", () => {
     expect(set.body.item.grade).toBe("A");
     expect(set.body.translation).toBe("none");
     // the packages alone: A first
-    expect((await a.call("get", "/jigsaw-search/home?visibilities=package", "bob")).body.entries.filter((e: { tile?: unknown }) => e.tile).map((e: { tile: FeedItemData }) => e.tile.id)).toEqual([second, first]);
+    expect((await a.call("get", "/jigsaw-search/home?kinds=package", "bob")).body.entries.filter((e: { tile?: unknown }) => e.tile).map((e: { tile: FeedItemData }) => e.tile.id)).toEqual([second, first]);
     expect((await a.call("get", `/jigsaw-feed/package/${second}`, "bob")).body.item).not.toHaveProperty("grade");
     expect((await a.call("get", `/jigsaw-feed/package/${second}`, "boss")).body.item.grade).toBe("A");
     expect((await a.call("get", `/jigsaw-packages/${second}`, "pub")).body.item).not.toHaveProperty("grade");

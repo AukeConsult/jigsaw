@@ -20,7 +20,7 @@ Du må kun lægge billeder ind, som det er lovligt at offentliggøre. Når du l�
 - personer, der kan genkendes på det, har givet samtykke, og for børn deres forældre eller værger,
 - det ikke indeholder noget ulovligt, krænkende, hadefuldt eller seksuelt eksplicit, og intet, der krænker andres privatliv.
 
-**Et billede, du gør offentligt eller lægger i en pakke, skal være dit eget originale værk.** Andres tilladelse er ikke nok. Et billede lavet med AI er kun tilladt, når det tydeligt er angivet. Et billede, du holder privat, må også være et, du har tilladelse til at bruge.
+**Et billede, du gør offentligt eller lægger i en pakke, skal være dit eget originale værk.** Andres tilladelse er ikke nok. Et billede lavet med AI er kun tilladt, når det tydeligt er angivet. Du angiver det ved at vælge kategorien **AI-genereret** for billedet. Et billede, du holder privat, må også være et, du har tilladelse til at bruge.
 
 Du alene er ansvarlig for de billeder, du lægger ind. Hvis et billede krænker nogens ophavsret, privatliv eller andre rettigheder, er risikoen og eventuelle krav dine. Du skal være mindst 13 år for at have en konto og logge ind; yngre børn skal have tilladelse fra forældre eller værge.
 
@@ -43,7 +43,7 @@ Hvordan vi behandler personoplysninger, står i [privatlivspolitikken](/play/inf
 
 ### For udgivere
 
-Udgivere må samle billeder i pakker og sælge dem til andre brugere. Når du udbyder en pakke til salg, bekræfter du, at hvert billede i den er dit eget originale værk, og at et billede lavet med AI er tydeligt angivet som sådan. Tilladelse til at offentliggøre eller dele et billede er ikke nok.
+Udgivere må samle billeder i pakker og sælge dem til andre brugere. Når du udbyder en pakke til salg, bekræfter du, at hvert billede i den er dit eget originale værk, og at et billede lavet med AI er tydeligt angivet som sådan (med kategorien **AI-genereret**). Tilladelse til at offentliggøre eller dele et billede er ikke nok.
 
 Du er ansvarlig for indholdet og prisen i dine pakker og for eventuel skat af din indtægt. Hvis nogen hævder, at et billede i din pakke krænker deres rettigheder, er risikoen og eventuelle krav dine, også tilbagebetaling til købere.
 
@@ -57,7 +57,7 @@ Vi kan fjerne et billede eller en pakke eller lukke en konto, der bryder disse v
 
 Du kan altid slette dine egne billeder.
 
-Du kan altid slette din konto, på kontosiden. Dens billeder, færdige puslespil og runder fjernes med den, også det, andre har spillet på billederne, og de pakker, du har føjet til eller købt, forsvinder også. Det kan ikke fortrydes. En udgiver sletter først sine egne pakker. Den centrale loginkonto, som flere af vores apps deler, slettes ikke sammen med den; skriv til os, hvis du vil have den slettet.
+Du kan altid slette din konto, på kontosiden. Dens billeder, færdigskårede puslespil og runder fjernes med den, også det, andre har spillet på billederne, og de pakker, du har føjet til eller købt, forsvinder også. Det kan ikke fortrydes. En udgiver sletter først sine egne pakker. Den centrale loginkonto, som flere af vores apps deler, slettes ikke sammen med den; skriv til os, hvis du vil have den slettet.
 
 **Hvis en pakke, du har købt, eller et billede i den, bliver fjernet, får du pengene tilbage.** Det gælder, uanset om det er os eller udgiveren, der fjerner det. Du får hele prisen for pakken tilbage. Udgiveren dækker tilbagebetalingen.
 
@@ -69,4 +69,4 @@ Hvis du mener, at et billede krænker dine rettigheder, så skriv til [karinauke
 
 Vi kan opdatere disse vilkår. Den nyeste version findes altid i appen.
 
-*Sidst opdateret: 5. december 2026*
+*Sidst opdateret: 6. december 2026*

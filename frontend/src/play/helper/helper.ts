@@ -122,7 +122,13 @@ export class Helper implements OnInit, OnDestroy {
     return item.tip ?? (item.toggle ? `toggle-${item.toggle}` : item.help ? 'help' : null);
   }
 
-  protected readonly entries = computed(() => this.menu()?.filter((item) => (!item.fromRounds || this.view.fromRounds()) && !(item.ownRound && this.view.viewOnly())));
+  /** whether the page an entry leads to is the one that is open (its address, or a page under it): such an entry with `hideWhenOpen` is not shown */
+  private isOpen(route: string): boolean {
+    const path = this.here().split(/[?#]/)[0];
+    return path === route || path.startsWith(`${route}/`);
+  }
+
+  protected readonly entries = computed(() => this.menu()?.filter((item) => (!item.fromRounds || this.view.fromRounds()) && !(item.ownRound && this.view.viewOnly()) && !(item.hideWhenOpen && item.route && this.isOpen(item.route))));
 
   private readonly place = inject(MenuSpot);
   /** where it was put (the left side until it has been moved or chosen) */

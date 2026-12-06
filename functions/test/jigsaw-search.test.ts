@@ -187,7 +187,7 @@ describe("the counts of a filter", () => {
     expect(f.total).toBe(2);
     expect(f.owners).toEqual([{ id: "u1", name: "Karin", count: 2 }]);
     expect("family" in f.categories).toBe(false);
-    expect(JigsawSearch.facets([], query())).toEqual({ total: 0, kinds: {}, categories: {}, sizes: {}, difficulties: {}, motives: {}, visibilities: {}, owners: [] });
+    expect(JigsawSearch.facets([], query())).toEqual({ total: 0, kinds: {}, categories: {}, sizes: {}, difficulties: {}, motives: {}, owners: [] });
   });
 });
 
@@ -399,7 +399,7 @@ describe("the route", () => {
     expect(zoe.owners.map((o: { id: string }) => o.id)).toEqual([u1, u2, "~none"]);
     expect(zoe.categories).toEqual({ nature: 1, "nature/forest": 1 }); // the categories of Zoe's jigsaws
     expect((await get(app, "/facets?sizes=tiny")).status).toBe(400);
-    expect((await get(app, "/facets", "u3")).body.total).toBe(5); // the private one is seen by its owner
+    expect((await get(app, "/facets", "u3")).body.total).toBe(4); // the private one is not counted for its owner either: the home page is public only
   });
 
   it("refuses what is not a search, with the reason", async () => {
@@ -409,15 +409,15 @@ describe("the route", () => {
     expect(res.body.error).toMatch(/not allowed in sizes/);
   });
 
-  it("shows a jigsaw only its owner sees to its owner and to each player who has a round on it, and to nobody else or who does not say who they are", async () => {
+  it("shows a jigsaw only its owner sees to nobody: not its owner, not a player who has a round on it, not who does not say who they are (the home page is public only)", async () => {
     const plays = memoryPlays();
     await plays.create("secret", { jigsawId: "secret", userId: "u3", userName: "U3", status: "active", startedAt: 1, matched: 0, total: 1, storeWidth: 0, overrides: {} } as never, {});
     const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays, users: memoryUsers() });
     const seen = async (me?: string) => ids((await get(app, "?sort=name", me)).body.items);
     expect(await seen()).toEqual(["family", "forest"]);
     expect(await seen("u2")).toEqual(["family", "forest"]); // not the owner, and no round on it
-    expect(await seen("u1")).toEqual(["family", "forest", "secret"]); // its owner
-    expect(await seen("u3")).toEqual(["family", "forest", "secret"]); // a player who has a round on it: it is private for them
+    expect(await seen("u1")).toEqual(["family", "forest"]); // its owner: they find it in My pictures
+    expect(await seen("u3")).toEqual(["family", "forest"]); // a player who has a round on it: they find it among their rounds
     expect(await seen("u4")).toEqual(["family", "forest"]); // somebody with no round on it
   });
 
@@ -447,14 +447,14 @@ describe("the route", () => {
     const favorites = { list: async (u: string) => (u === "u1" ? ["forest", "secret"] : []), add: async () => undefined, remove: async () => undefined, removeAllOf: async () => undefined };
     const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), favorites, plays: memoryPlays(), users: memoryUsers("u1", "u2") });
     const found = async (qs: string, me?: string) => ids((await get(app, qs, me)).body.items);
-    expect(await found("?favorites=true", "u1")).toEqual(["secret", "forest"]); // their own private jigsaw too: they may see it
-    expect(await found("?favorites=true&categories=nature", "u1")).toEqual(["secret", "forest"]); // with the rest of the filter
+    expect(await found("?favorites=true", "u1")).toEqual(["forest"]); // not their own private jigsaw: the home page is public only
+    expect(await found("?favorites=true&categories=nature", "u1")).toEqual(["forest"]); // with the rest of the filter
     expect(await found("?favorites=true&categories=family", "u1")).toEqual([]);
     expect(await found("?favorites=true", "u2")).toEqual([]); // u2 has none
     expect(await found("?favorites=true")).toEqual([]); // nobody: none
     expect(await found("", "u2")).toEqual(["forest", "family"]); // without it, all the user may see
     const facets = (await get(app, "/facets?favorites=true", "u1")).body;
-    expect([facets.total, facets.sizes]).toEqual([2, { large: 2 }]); // the counts are over the favorites
+    expect([facets.total, facets.sizes]).toEqual([1, { large: 1 }]); // the counts are over the favorites, public ones only
   });
 
   it("looks only at the jigsaws the user who asks has solved, in the search and in the counts, and at none for nobody", async () => {
@@ -591,46 +591,55 @@ describe("the route of one user's jigsaws", () => {
   });
 });
 
-describe("public and private: who sees the jigsaws that are looked for", () => {
+describe("the kind: picture, ready jigsaw, package", () => {
   const some = [
-    summary(jigsaw("open", { createdAt: 3, ownerUid: "u1", categories: ["nature"] })),
-    summary(jigsaw("secret", { createdAt: 2, ownerUid: "u1", visibility: "owner", categories: ["nature"] })),
-    summary(jigsaw("tucked", { createdAt: 1, ownerUid: "u1", visibility: "hidden" })),
+    summary(jigsaw("pic", { createdAt: 3, ownerUid: "u1", kind: "picture", categories: ["nature"] })),
+    summary(jigsaw("ready", { createdAt: 2, ownerUid: "u1", categories: ["nature"] })),
+    summary(jigsaw("boxed", { createdAt: 1, ownerUid: "u1", kind: "picture", packageId: "k1" })),
   ];
 
-  it("is asked for in an address as a list of public and private, and nothing else is allowed", () => {
-    expect(JigsawSearch.parse({ visibilities: "private" })).toMatchObject({ query: { visibilities: ["private"] } });
-    expect(JigsawSearch.parse({ visibilities: "public,private" })).toMatchObject({ query: { visibilities: ["public", "private"] } });
-    expect(JigsawSearch.parse({})).not.toHaveProperty("query.visibilities");
-    expect(JigsawSearch.parse({ visibilities: "hidden" })).toHaveProperty("error");
+  it("is asked for in an address as a list of picture, jigsaw and package, and nothing else is allowed (the home page is public only: no private, no hidden)", () => {
+    expect(JigsawSearch.parse({ kinds: "package" })).toMatchObject({ query: { kinds: ["package"] } });
+    expect(JigsawSearch.parse({ kinds: "picture,jigsaw,package" })).toMatchObject({ query: { kinds: ["picture", "jigsaw", "package"] } });
+    expect(JigsawSearch.parse({ kinds: "addedPackage" })).toMatchObject({ query: { kinds: ["addedPackage"] } });
+    expect(JigsawSearch.parse({})).not.toHaveProperty("query.kinds");
+    for (const wrong of ["private", "public", "hidden", "picture,jigsaw,package,hidden"]) expect(JigsawSearch.parse({ kinds: wrong }), wrong).toHaveProperty("error");
+    expect(JigsawSearch.parse({ visibilities: "package" })).not.toHaveProperty("query.visibilities"); // the old choice of public or package is not asked any more
   });
 
-  it("matches the public ones, the private ones, or either (the hidden ones only when no choice is made), together with the other choices", () => {
+  it("matches a picture by Picture (also one of a package), a ready jigsaw by Ready jigsaw, and no entry by Package: only the tile of a package matches it", () => {
     const found = (over: Partial<JigsawQuery>) => ids(some.filter((j) => JigsawSearch.matches(j, query(over))));
-    expect(found({ visibilities: ["private"] })).toEqual(["secret"]);
-    expect(found({ visibilities: ["public"] })).toEqual(["open"]);
-    expect(found({ visibilities: ["public", "private"] })).toEqual(["open", "secret"]);
-    // a picture of a package is public, by definition: it is among the public ones and the package ones
-    const inPackage = { packageId: "k1" };
-    expect(JigsawSearch.accessOf(inPackage)).toEqual(["public", "package"]);
-    expect(JigsawSearch.isAmong(inPackage, ["package"])).toBe(true);
-    expect(JigsawSearch.isAmong(inPackage, ["public"])).toBe(true);
-    expect(JigsawSearch.isAmong(inPackage, ["private"])).toBe(false);
-    expect(JigsawSearch.isAmong({ visibility: "everyone" }, ["package"])).toBe(false);
-    expect(JigsawSearch.accessOf({ visibility: "hidden" })).toEqual([]);
-    expect(JigsawSearch.parse({ visibilities: "package" })).toMatchObject({ query: { visibilities: ["package"] } });
-    expect(found({ visibilities: ["private"], categories: ["family"] })).toEqual([]);
-    expect(found({})).toEqual(["open", "secret", "tucked"]);
+    expect(found({ kinds: ["picture"] })).toEqual(["pic", "boxed"]);
+    expect(found({ kinds: ["jigsaw"] })).toEqual(["ready"]);
+    expect(found({ kinds: ["picture", "jigsaw"] })).toEqual(["pic", "ready", "boxed"]);
+    expect(found({ kinds: ["package"] })).toEqual([]);
+    expect(found({ kinds: ["picture", "package"], categories: ["nature"] })).toEqual(["pic"]); // with the other choices
+    expect(found({})).toEqual(["pic", "ready", "boxed"]);
   });
 
-  it("narrows the counts like the other choices: the total is the private ones that match", () => {
-    expect(JigsawSearch.facets(some, query({ visibilities: ["private"] })).total).toBe(1);
-    // choosing Package counts the pictures of packages, and the count of each choice of access is told whatever is ticked there
-    const boxed = [...some, { ...some[0], id: "boxed", packageId: "k1", visibility: "everyone" as const }];
-    expect(JigsawSearch.facets(boxed, query({ visibilities: ["package"] })).total).toBe(1);
-    expect(JigsawSearch.facets(boxed, query({ visibilities: ["package"] })).visibilities).toMatchObject({ package: 1 });
-    expect(JigsawSearch.facets(boxed, query({ visibilities: ["public"] })).total).toBe(JigsawSearch.facets(some, query({ visibilities: ["public"] })).total + 1);
-    expect(JigsawSearch.facets(some, query({ visibilities: ["private"] })).categories).toEqual({ nature: 1 });
-    expect(JigsawSearch.facets(some, query()).total).toBe(3);
+  it("From my packages: only a picture of a package the asker has added matches it, and none when nobody is known to have added any", () => {
+    const added = new Set(["k1"]);
+    const found = (over: Partial<JigsawQuery>, mine?: ReadonlySet<string>) => ids(some.filter((j) => JigsawSearch.matches(j, query(over), mine)));
+    expect(found({ kinds: ["addedPackage"] }, added)).toEqual(["boxed"]);
+    expect(found({ kinds: ["addedPackage"] })).toEqual([]); // a visitor, or a search that does not know who asks
+    expect(found({ kinds: ["addedPackage"] }, new Set(["other"]))).toEqual([]); // a package they have not added
+    expect(found({ kinds: ["jigsaw", "addedPackage"] }, added)).toEqual(["ready", "boxed"]); // any of the choices
+    expect(found({ kinds: ["picture", "addedPackage"] }, added)).toEqual(["pic", "boxed"]);
+    expect(JigsawSearch.kindsOf(some[2], added)).toEqual(["picture", "addedPackage"]);
+    expect(JigsawSearch.kindsOf(some[0], added)).toEqual(["picture"]);
+  });
+
+  it("counts From my packages with the rest kept, and offers nothing to who has added no package", () => {
+    const added = new Set(["k1"]);
+    expect(JigsawSearch.facets(some, query(), added).kinds).toEqual({ picture: 2, jigsaw: 1, addedPackage: 1 });
+    expect(JigsawSearch.facets(some, query({ kinds: ["addedPackage"] }), added).total).toBe(1);
+    expect(JigsawSearch.facets(some, query()).kinds).toEqual({ picture: 2, jigsaw: 1 });
+  });
+
+  it("counts for each kind with the rest kept, and narrows the total like the other choices", () => {
+    expect(JigsawSearch.facets(some, query()).kinds).toEqual({ picture: 2, jigsaw: 1 });
+    expect(JigsawSearch.facets(some, query({ kinds: ["jigsaw"] })).total).toBe(1);
+    expect(JigsawSearch.facets(some, query({ kinds: ["jigsaw"] })).kinds).toEqual({ picture: 2, jigsaw: 1 }); // the kinds left out of their own count
+    expect(JigsawSearch.facets(some, query({ kinds: ["picture"], categories: ["nature"] })).kinds).toEqual({ picture: 1, jigsaw: 1 });
   });
 });

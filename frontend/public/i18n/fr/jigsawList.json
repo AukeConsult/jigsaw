@@ -4,8 +4,10 @@
   "difficulty": "Difficulté",
   "kind": "Ce que c'est",
   "kinds": {
-    "jigsaw": "Puzzles prêts",
-    "picture": "Images"
+    "jigsaw": "Puzzle prédécoupé",
+    "picture": "Image",
+    "package": "Pack",
+    "addedPackage": "De mes packs"
   },
   "category": "Catégorie",
   "size": "Taille",
@@ -30,9 +32,5 @@
   "choosePieces": "Choisir les pièces",
   "choosePiecesTitle": "Le nombre de pièces et la difficulté se choisissent au début d’une manche",
   "noneMatchTitle": "Aucune image ne correspond",
-  "noneMatchHelp": "Essayez d'autres choix.",
-  "package": "Pack",
-  "private": "Vue privée",
-  "access": "Public, privé ou pack",
-  "public": "Vue publique"
+  "noneMatchHelp": "Essayez d'autres choix."
 }

@@ -1,6 +1,6 @@
 {
   "title": "Monta kerralla",
-  "intro": "Valitse kuvia tietokoneeltasi ja tee niistä valmiita palapelejä (tässä valitulla koolla ja vaikeudella) tai tallenna ne kuvina, joissa pelaaja valitsee palat ja vaikeuden. Kummassakin tapauksessa tekoäly asettaa jokaisen luokat ja nimen.",
+  "intro": "Valitse kuvia tietokoneeltasi ja tee niistä valmiiksi leikattuja palapelejä (tässä valitulla koolla ja vaikeudella) tai tallenna ne kuvina, joissa pelaaja valitsee palat ja vaikeuden. Kummassakin tapauksessa tekoäly asettaa jokaisen luokat ja nimen.",
   "sectionSettings": "Koko ja vaikeus",
   "pieces": "Palojen määrä",
   "width": "Kuvan leveys (px)",

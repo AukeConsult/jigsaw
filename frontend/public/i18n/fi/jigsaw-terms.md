@@ -20,7 +20,7 @@ Saat lisätä vain kuvia, jotka on laillista julkaista. Lisäämällä kuvan vak
 - siitä tunnistettavat henkilöt ovat antaneet suostumuksensa, ja lasten kohdalla heidän vanhempansa tai huoltajansa,
 - siinä ei ole mitään laitonta, loukkaavaa, vihamielistä tai seksuaalisesti avointa eikä mitään, mikä loukkaa toisen yksityisyyttä.
 
-**Kuvan, jonka teet julkiseksi tai laitat pakettiin, on oltava oma alkuperäinen työsi.** Toisen lupa ei riitä siihen. Tekoälyllä tehty kuva sallitaan vain, kun se on selvästi ilmoitettu. Yksityisenä pitämäsi kuva voi olla myös sellainen, johon sinulla on lupa.
+**Kuvan, jonka teet julkiseksi tai laitat pakettiin, on oltava oma alkuperäinen työsi.** Toisen lupa ei riitä siihen. Tekoälyllä tehty kuva sallitaan vain, kun se on selvästi ilmoitettu. Ilmoitat sen valitsemalla kuvalle luokan **Tekoälyn luoma**. Yksityisenä pitämäsi kuva voi olla myös sellainen, johon sinulla on lupa.
 
 Vastaat yksin lisäämistäsi kuvista. Jos kuva loukkaa jonkun tekijänoikeutta, yksityisyyttä tai muita oikeuksia, riski ja mahdolliset vaatimukset ovat sinun. Sinun on oltava vähintään 13-vuotias, jotta voit pitää tiliä ja kirjautua; nuorempi lapsi tarvitsee vanhemman tai huoltajan luvan.
 
@@ -43,7 +43,7 @@ Henkilötietojen käsittelystä kerrotaan [tietosuojaselosteessa](/play/info/pri
 
 ### Julkaisijoille
 
-Julkaisijat voivat koota kuvia paketeiksi ja myydä niitä muille käyttäjille. Tarjoamalla paketin myyntiin vakuutat, että jokainen sen kuva on oma alkuperäinen työsi ja että tekoälyllä tehty kuva on selvästi ilmoitettu sellaiseksi. Lupa julkaista tai jakaa kuva ei riitä.
+Julkaisijat voivat koota kuvia paketeiksi ja myydä niitä muille käyttäjille. Tarjoamalla paketin myyntiin vakuutat, että jokainen sen kuva on oma alkuperäinen työsi ja että tekoälyllä tehty kuva on selvästi ilmoitettu sellaiseksi (luokalla **Tekoälyn luoma**). Lupa julkaista tai jakaa kuva ei riitä.
 
 Vastaat pakettiesi sisällöstä ja hinnasta sekä tuloistasi mahdollisesti maksettavista veroista. Jos joku väittää, että pakettisi kuva loukkaa hänen oikeuksiaan, riski ja mahdolliset vaatimukset ovat sinun, mukaan lukien palautukset ostajille.
 
@@ -57,7 +57,7 @@ Voimme poistaa kuvan tai paketin tai sulkea tilin, joka rikkoo näitä ehtoja ta
 
 Voit poistaa omat kuvasi milloin tahansa.
 
-Voit poistaa tilisi milloin tahansa tilisivulla. Sen kuvat, valmiit palapelit ja kierrokset poistetaan tilin mukana, myös se, mitä muut ovat kuvilla pelanneet, ja lisäämäsi tai ostamasi paketit katoavat myös. Tätä ei voi perua. Julkaisija poistaa ensin omat pakettinsa. Keskitettyä kirjautumistiliä, jota useat sovelluksemme käyttävät, ei poisteta sen mukana; kirjoita meille, jos haluat sen poistettavan.
+Voit poistaa tilisi milloin tahansa tilisivulla. Sen kuvat, valmiiksi leikatut palapelit ja kierrokset poistetaan tilin mukana, myös se, mitä muut ovat kuvilla pelanneet, ja lisäämäsi tai ostamasi paketit katoavat myös. Tätä ei voi perua. Julkaisija poistaa ensin omat pakettinsa. Keskitettyä kirjautumistiliä, jota useat sovelluksemme käyttävät, ei poisteta sen mukana; kirjoita meille, jos haluat sen poistettavan.
 
 **Jos ostamasi paketti tai sen kuva poistetaan, saat rahasi takaisin.** Tämä koskee sekä meidän että julkaisijan tekemää poistoa. Saat takaisin paketin koko hinnan. Julkaisija maksaa hyvityksen.
 
@@ -69,4 +69,4 @@ Jos katsot, että kuva loukkaa oikeuksiasi, kirjoita osoitteeseen [karinauke2@gm
 
 Voimme päivittää näitä ehtoja. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 5. joulukuuta 2026*
+*Päivitetty viimeksi: 6. joulukuuta 2026*

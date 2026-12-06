@@ -2,7 +2,7 @@
 
 Scegli quali immagini e pacchetti mostra la pagina iniziale.
 
-- Seleziona **Vista pubblica**, **Vista privata** o **Pacchetto**.
+- Seleziona **Immagine**, **Puzzle già tagliato** o **Pacchetto**. **Generato dall'IA** è una delle categorie. **Dai miei pacchetti** mostra solo le immagini dei pacchetti che hai aggiunto.
 - Restringi per **Categoria**, **Dimensione**, **Difficoltà** ed **Editore**.
 - Guarda quante corrispondono e premi **Mostra la pagina iniziale**.
 - Le tue scelte vengono ricordate.

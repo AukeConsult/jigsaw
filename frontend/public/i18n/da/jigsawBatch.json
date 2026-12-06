@@ -1,6 +1,6 @@
 {
   "title": "Mange på én gang",
-  "intro": "Vælg billeder fra computeren, og lav dem om til færdige puslespil (med størrelsen og sværhedsgraden valgt her) eller gem dem som billeder, hvor den, der spiller, vælger brikkerne og sværhedsgraden. Uanset hvad sætter AI’en kategorier og navn for hvert enkelt.",
+  "intro": "Vælg billeder fra computeren, og lav dem om til færdigskårede puslespil (med størrelsen og sværhedsgraden valgt her) eller gem dem som billeder, hvor den, der spiller, vælger brikkerne og sværhedsgraden. Uanset hvad sætter AI’en kategorier og navn for hvert enkelt.",
   "sectionSettings": "Størrelse og sværhedsgrad",
   "pieces": "Antal brikker",
   "width": "Billedets bredde (px)",

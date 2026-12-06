@@ -66,7 +66,7 @@ describe("a challenge as a list (the model)", () => {
     expect(Challenges.same(picture, read, whole)).toBe(true);
     expect(Challenges.ranked([read, solved("b", 50_000)]).map((p) => p.id)).toEqual(["b", "a"]);
     expect(Challenges.listing(picture, [read, solved("b", 50_000)])).toMatchObject({ pieces: 20, snapPercent: 10 });
-    expect(Plays.listedForAll(read, "someone")).toBe(true);
+    expect(Plays.listedPublic(read)).toBe(true);
   });
 
   it("leads to the round the others were taken from when it is there, else to the one started first, and shows a few and counts the rest", () => {
@@ -185,7 +185,7 @@ describe("everybody's challenges (the route)", () => {
     expect(seen.filter((n) => n === "B")).toEqual(["B"]);
   });
 
-  it("shows the asker the rounds of others that are public and their own, private too, as the list of rounds does, and no more", async () => {
+  it("shows everybody only the public rounds, as the list of rounds does: a private one is not in it, its player's own not either; their own list (scope `mine`) has it", async () => {
     const t = await setup();
     const harbour = await t.picture("Harbour");
     await t.played(harbour.id, "anna", 100, { elapsedMs: 100 });
@@ -193,7 +193,56 @@ describe("everybody's challenges (the route)", () => {
     await t.played(harbour.id, "cy", 300, { elapsedMs: 70 });
     expect(names((await t.challenges("", "cy")).body as Answer)).toEqual([["cy", "anna"]]);
     expect(names((await t.challenges()).body as Answer)).toEqual([["cy", "anna"]]);
-    expect(names((await t.challenges("", "bo")).body as Answer)).toEqual([["bo", "cy", "anna"]]);
+    expect(names((await t.challenges("", "bo")).body as Answer)).toEqual([["cy", "anna"]]); // their own private round is not in the public list
+    expect(names((await t.challenges("?scope=mine", "bo")).body as Answer)).toEqual([["bo", "cy", "anna"]]); // it is in their own: with the public rounds of others
+    expect(names((await t.challenges("?scope=mine", "di")).body as Answer)).toEqual([]); // nobody has a challenge they have no finished round in
+  });
+
+  it("scope `mine`: a private challenge is on the list of both its players, and of whoever takes it up, and of nobody else; the public list has none of it", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100, { elapsedMs: 100_000, private: true });
+    const second = await t.played(harbour.id, "bo", 200, { of: first.id, private: true, elapsedMs: 70_000 });
+    const mine = async (as: string) => names((await t.challenges("?scope=mine", as)).body as Answer);
+    expect(await mine("anna")).toEqual([["bo", "anna"]]);
+    expect(await mine("bo")).toEqual([["bo", "anna"]]);
+    expect(await mine("cy")).toEqual([]);
+    expect(((await t.challenges()).body as Answer).challenges).toEqual([]);
+    expect(((await t.challenges("", "anna")).body as Answer).challenges).toEqual([]);
+    // a third takes up the challenge of the second: all three have it, in one challenge
+    await t.played(harbour.id, "cy", 300, { of: second.id, private: true, elapsedMs: 80_000 });
+    expect(await mine("anna")).toEqual([["bo", "cy", "anna"]]);
+    expect(await mine("cy")).toEqual([["bo", "cy", "anna"]]);
+    // a private round of the same size and difficulty that no challenge links is not in it, and its player has no challenge alone
+    await t.played(harbour.id, "di", 400, { elapsedMs: 10_000, private: true });
+    expect(await mine("anna")).toEqual([["bo", "cy", "anna"]]);
+    expect(await mine("di")).toEqual([]);
+  });
+
+  it("scope `mine` needs who asks, refuses a scope that is not one, and is read a part at a time, each challenge once", async () => {
+    const t = await setup();
+    expect((await t.challenges("?scope=mine")).status).toBe(401);
+    expect((await t.challenges("?scope=other", "anna")).status).toBe(400);
+    expect((await t.challenges("?scope=mine&before=soon", "anna")).status).toBe(400);
+    const harbour = await t.picture("Harbour");
+    const base = await t.played(harbour.id, "anna", 1, { elapsedMs: 100 }); // alone with its size: no challenge
+    const stored = (await t.plays.get(harbour.id, base.id))!.play;
+    // twenty-two challenges of the same picture, each of a number of pieces of its own: a round of anna and a private one of bo
+    for (let i = 0; i < 22; i++) {
+      await t.plays.create(harbour.id, { ...stored, total: 100 + i, matched: 100 + i, updatedAt: 1000 + i * 10, solvedAt: 1000 + i * 10, elapsedMs: 100 + i }, {});
+      await t.plays.create(harbour.id, { ...stored, userId: "bo", userName: "Bo", private: true, total: 100 + i, matched: 100 + i, updatedAt: 1005 + i * 10, solvedAt: 1005 + i * 10, elapsedMs: 50 + i }, {});
+    }
+    const seen: number[] = [];
+    let next: number | undefined;
+    let asks = 0;
+    do {
+      const page = (await t.challenges(`?scope=mine${next === undefined ? "" : `&before=${next}`}`, "bo")).body as Answer;
+      seen.push(...page.challenges.map((c) => (c as unknown as { pieces: number }).pieces));
+      next = page.next;
+      asks++;
+    } while (next !== undefined && asks < 10);
+    expect(asks).toBe(2);
+    expect(seen).toEqual(Array.from({ length: 22 }, (_, i) => 121 - i)); // the latest work first, each once
   });
 
   it("leaves a challenge out when fewer than two of its rounds may be seen, and leads to a round that may be seen when the first is private", async () => {
@@ -218,7 +267,8 @@ describe("everybody's challenges (the route)", () => {
     await t.plays.create(own.id, { ...(await t.plays.get(own.id, first.id))!.play, updatedAt: 300, solvedAt: 300, elapsedMs: 80 }, {});
     expect(((await t.challenges()).body as Answer).challenges).toEqual([]);
     expect(names((await t.challenges("", "bo")).body as Answer)).toEqual([]); // their own round alone
-    expect(names((await t.challenges("", "anna")).body as Answer)).toEqual([["anna", "anna"]]); // their own two, and not the other's, which is private as the picture is
+    expect(names((await t.challenges("", "anna")).body as Answer)).toEqual([]); // not in the public list, their own not either
+    expect(names((await t.challenges("?scope=mine", "anna")).body as Answer)).toEqual([["anna", "anna"]]); // their own two, and not the other's, which is private as the picture is
   });
 
   it("shows the rounds as everybody is told a round, and refuses a `before` that is not a time", async () => {
@@ -257,6 +307,16 @@ describe("the whole challenge of a round (the route of its page)", () => {
     await t.played(harbour.id, "cy", 300, { elapsedMs: 70 });
     expect(((await whole(t, harbour.id, first.id, "cy")).body.rounds as PlaySpec[]).map((r) => r.userId)).toEqual(["cy", "anna"]); // the link names anna's private round: it is shown, bo's is not
     expect(((await whole(t, harbour.id, first.id, "bo")).body.rounds as PlaySpec[]).map((r) => r.userId)).toEqual(["bo", "cy", "anna"]);
+  });
+
+  it("gives a private challenge to whoever holds the id of a round in it: the rounds in its circle, private too, and no private round outside it", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100, { elapsedMs: 100_000, private: true });
+    await t.played(harbour.id, "bo", 200, { of: first.id, private: true, elapsedMs: 70_000 });
+    await t.played(harbour.id, "di", 400, { elapsedMs: 10_000, private: true }); // linked by nothing: not in the circle
+    for (const as of ["anna", "bo", "cy"]) expect(((await whole(t, harbour.id, first.id, as)).body.rounds as PlaySpec[]).map((r) => r.userId), as).toEqual(as === "cy" ? ["bo", "anna"] : ["bo", "anna"]);
+    expect(((await whole(t, harbour.id, first.id, "di")).body.rounds as PlaySpec[]).map((r) => r.userId)).toEqual(["di", "bo", "anna"]); // their own round too
   });
 
   it("says no when there is no such round, or nothing of the picture may be shared", async () => {

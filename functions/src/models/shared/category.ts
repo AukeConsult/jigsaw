@@ -27,6 +27,7 @@ const category = (key: string, name: string, icon: string, subs: readonly (reado
  */
 const CATEGORIES: readonly JigsawCategory[] = [
   category('recommended', 'Recommended', 'bi-star', []),
+  category('ai', 'AI generated', 'bi-stars', []), // a mark a person sets, so it stands with the other one (the terms: an AI-made picture only when clearly stated; the AI classification never sets it, `Classifications.tidyCategories`); where there is no room a press takes the place of the last category, so a mark near the front is kept
   category('family', 'Family', 'bi-people', [['grandparents', 'Parents & grandparents'], ['children', 'Children'], ['weddings', 'Weddings'], ['parties', 'Parties & birthdays'], ['friends', 'Friends'], ['reunions', 'Reunions']]),
   category('portraits', 'Portraits', 'bi-person-bounding-box', [['faces', 'Faces'], ['groups', 'Group portraits'], ['pets', 'Pet portraits']]),
   category('travel', 'Travel', 'bi-airplane', [['cities', 'Cities'], ['landmarks', 'Landmarks'], ['beaches', 'Beaches & islands'], ['roadtrips', 'Road trips'], ['cruises', 'Cruises']]),

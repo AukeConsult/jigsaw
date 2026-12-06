@@ -22,6 +22,8 @@ export interface PlayMenuItem {
   readonly fromRounds?: boolean;
   /** the entry is not there on another player's round, which can only be looked at (`PuzzelView.viewOnly`) */
   readonly ownRound?: boolean;
+  /** the entry is not there while the page it leads to is the one that is open (the user menu: Packages, Pictures and Rounds, one of which is always the page the person is on, and Add picture) */
+  readonly hideWhenOpen?: boolean;
   /** the entry can carry a dot on its icon that says something about the app is on: `filter`, that the filter of the list has choices set */
   readonly mark?: 'filter';
   /** the entry shows its icon only, no words (they are still its title, and what a screen reader says) */
@@ -71,7 +73,7 @@ const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', 
 const PERSON: PlayMenuItem = { ...LOGON, iconOnly: true };
 
 /** The entry that adds a picture: its page is one of the user's pages (`/play/mine/...`), so a press switches to the user menu. It is in the user menu. */
-const ADD_PICTURE: PlayMenuItem = { icon: PICTURE_ICON, route: '/play/mine/addpicture', key: 'play.addPicture', english: 'Add picture', tip: 'add' };
+const ADD_PICTURE: PlayMenuItem = { icon: PICTURE_ICON, route: '/play/mine/addpicture', hideWhenOpen: true, key: 'play.addPicture', english: 'Add picture', tip: 'add' };
 
 /** The entry that takes a photo to make a picture of, the last of all: the camera opens at once, and the photo goes to Add picture. */
 const TAKE_PHOTO: PlayMenuItem = { icon: 'bi-camera', photo: true, key: 'play.takePhoto', english: 'Take a photo', tip: 'photo' };
@@ -121,11 +123,8 @@ const pageEntries: readonly PlayMenuItem[] = [BRAND, PACKAGES, MY_STUFF, FILTER]
 /** The entries of the pages outside `/play/mine` at the start of their menu: the page entries, or for nobody the brand, the packages and "Logon". */
 const pageStart = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (!user ? [BRAND, ADD_PICTURE, FILTER] : user.anonymous ? [...pageEntries, LOGON] : pageEntries); // (a visitor without a name has pages of their own, and may log on)
 
-/** The end of the page menus, **the preferences always just above Help**: the preferences and Help. (The account and the ways to a new picture are not here: they are among the user's own pages, My stuff.) */
-const pageEnd: readonly PlayMenuItem[] = [PREFERENCES, HELP];
-
-/** The menu of the pages outside `/play/mine` (the list, the filter). */
-export const pageMenu: PlayMenu = (user) => [...pageStart(user), ...pageEnd];
+/** The menu of the page of the filter (`/play/prefs`, the only page that has it): its start and Help, **without Preferences** (the filter is a choice of its own, and a menu is kept small). (The account and the ways to a new picture are not here: they are among the user's own pages, My stuff.) */
+export const pageMenu: PlayMenu = (user) => [...pageStart(user), HELP];
 
 /** The start of the main menu, the one of the home page: the brand, the user's own pages, the packages and everybody's rounds; for nobody the brand, Add picture and Rounds. **The filter is not in it: it is the funnel on the top of the home page** (the Filter page, `pageMenu`, is only reached by its address). */
 const mainEntries = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (user ? [BRAND, MY_STUFF, PACKAGES, ALL_ROUNDS] : [BRAND, ADD_PICTURE, ALL_ROUNDS]);
@@ -134,13 +133,17 @@ const mainEntries = (user: { readonly username: string; readonly anonymous?: boo
 const mainTail = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (!user || user.anonymous ? [LANGUAGE, PERSON] : []);
 
 /**
- * **The main menu on the pages that browse: the pages of the packages (all of them, and one), everybody's rounds, and the page of a picture and its rounds.** It is the menu of the home page, so the same entries are in the same places, **but for the one of the page that is open**:
- * on the packages `leaving` is Packages, on the rounds it is Rounds. Its Preferences is the page of them (the panel is the home page's) and its last entry is the Help of the page (the home page has Info).
+ * **The main menu on the pages that browse: the pages of the packages (all of them, and one), everybody's rounds, and the page of a picture and its rounds.** It is the menu of the home page, so the same entries are in the same places, **but for the one of the
+ * page that is open** (`leaving`: on the list of the packages it is Packages, on the rounds it is Rounds), **and without Preferences** (nothing on these pages is to adjust, and a menu is kept small: the panel of the home page is its only Adjust). Its last entry is the Help of
+ * the page (the home page has Info).
  */
-const browseMenu = (leaving?: PlayMenuItem): PlayMenu => (user) => [...mainEntries(user).filter((entry) => entry !== leaving), PREFERENCES, HELP, ...mainTail(user)];
+const browseMenu = (leaving?: PlayMenuItem): PlayMenu => (user) => [...mainEntries(user).filter((entry) => entry !== leaving), HELP, ...mainTail(user)];
 
-/** The menu of the pages of the packages: the main menu without Packages. */
+/** The menu of the page of all the packages (`/play/packages`): the main menu without Packages (it is that page). */
 export const packagesMenu: PlayMenu = browseMenu(PACKAGES);
+
+/** The menu of the page of **one** package (`/play/package/:id`): the whole main menu, with Packages, which leads to the list of all of them (Back only goes where one came from). */
+export const packageMenu: PlayMenu = browseMenu();
 
 /** The menu of everybody's rounds: the main menu without Rounds. */
 export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);
@@ -200,9 +203,9 @@ export const mineMenu: PlayMenu = (user, may) =>
   user
     ? [
         BRAND,
-        ...(may.packages ? [{ icon: 'bi-box-seam', route: '/play/mine/my-packages', key: 'play.allPackages', english: 'Packages' }] : []),
-        { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.pictures', english: 'Pictures' },
-        { icon: ROUND_ICON, route: '/play/mine/rounds', key: 'play.allRounds', english: 'Rounds' },
+        ...(may.packages ? [{ icon: 'bi-box-seam', route: '/play/mine/my-packages', hideWhenOpen: true, key: 'play.allPackages', english: 'Packages' }] : []),
+        { icon: PICTURES_ICON, route: '/play/mine/pictures', hideWhenOpen: true, key: 'play.pictures', english: 'Pictures' },
+        { icon: ROUND_ICON, route: '/play/mine/rounds', hideWhenOpen: true, key: 'play.allRounds', english: 'Rounds' },
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),
         HELP,

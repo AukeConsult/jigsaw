@@ -76,7 +76,7 @@
     "ask": "Usunąć na zawsze konto {{ name }} ({{ username }})?",
     "askNameless": "Usunąć to konto na zawsze?",
     "removes": "To usuwa:",
-    "pictures": "jego obrazki i gotowe układanki, także rundy i ulubione, które inni mają na nich",
+    "pictures": "jego obrazki i wstępnie pocięte układanki, także rundy i ulubione, które inni mają na nich",
     "rounds": "jego rundy i ulubione",
     "packages": "pakiety, które dodało lub kupiło",
     "rest": "jego nazwę, obrazek i ustawienia oraz informacje i oferty, które napisało",

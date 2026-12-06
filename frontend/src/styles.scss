@@ -927,6 +927,12 @@ h6,
   font-size: var(--app-fs-tiny);
 }
 
+// a note under a page (the notice at the foot of the home page, the fine print under an info page): in the middle and at most half the window wide; a narrow window gets the room it has, at least 20rem, so the words are not squeezed into a thin column
+.page-note {
+  max-width: max(50vw, 20rem);
+  margin-inline: auto;
+}
+
 // the stamp: who a picture is from, written on the picture itself; the smallest type there is, and **always slim**: thin letters of the standard family, whatever family the person has chosen for the text (not every one of those has
 // thin letters). (On a `.badge` it takes the badge's size and weight over, and the room round the words, which is in `em`, follows.)
 .stamp {
@@ -4432,13 +4438,14 @@ play-info-frame {
   min-height: 100%;
 }
 
-// the fine print under every info page (the company, the organisation number, the trademarks): small and grey, so it is there without standing out
+// the fine print under every info page (the company, the organisation number, the trademarks): a note under a page (`.page-note`: in the middle, at most half the window wide), small, in the full colour of the text and centred, so it can be read
 .fine-print {
-  font-size: var(--app-fs-tiny);
-  color: var(--bs-secondary-color);
+  font-size: var(--app-fs-small);
+  color: var(--bs-body-color);
+  text-align: center;
 
   p { margin-bottom: 0.125rem; }
-  a { color: inherit; } // (a link of it is as grey as the rest, underlined)
+  a { color: inherit; } // (a link of it is as dark as the rest, underlined)
 }
 
 // the description of a jigsaw, as the owner typed it: the line breaks stay, and a long word wraps inside the view

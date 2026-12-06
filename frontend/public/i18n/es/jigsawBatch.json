@@ -1,6 +1,6 @@
 {
   "title": "Muchos a la vez",
-  "intro": "Elige imágenes de tu ordenador y conviértelas en puzles hechos (con el tamaño y la dificultad elegidos aquí) o guárdalas como imágenes, donde quien juega elige las piezas y la dificultad. En ambos casos la IA define las categorías y el nombre de cada una.",
+  "intro": "Elige imágenes de tu ordenador y conviértelas en puzles precortados (con el tamaño y la dificultad elegidos aquí) o guárdalas como imágenes, donde quien juega elige las piezas y la dificultad. En ambos casos la IA define las categorías y el nombre de cada una.",
   "sectionSettings": "Tamaño y dificultad",
   "pieces": "Número de piezas",
   "width": "Ancho de la imagen (px)",

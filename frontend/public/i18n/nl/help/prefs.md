@@ -2,7 +2,7 @@
 
 Kies welke afbeeldingen en pakketten de startpagina toont.
 
-- Vink **Openbaar tonen**, **Privé tonen** of **Pakket** aan.
+- Vink **Afbeelding**, **Voorgesneden puzzel** of **Pakket** aan. **Door AI gegenereerd** is een van de categorieën. **Uit mijn pakketten** toont alleen de afbeeldingen van pakketten die je hebt toegevoegd.
 - Verfijn met **Categorie**, **Grootte**, **Moeilijkheid** en **Uitgever**.
 - Kijk hoeveel er passen en druk op **Toon startpagina**.
 - Je keuzes worden onthouden.

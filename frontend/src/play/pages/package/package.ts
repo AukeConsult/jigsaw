@@ -25,7 +25,8 @@ import { BackLink } from '../../../app/back-link/back-link';
 /**
  * The page of the route `/play/package/:id`, where a package tile leads: **a package**, with its words in the language that is chosen, whether it is free or what it costs, who published it, and its pictures as cards. **Its owner has a button on top to edit it** (an admin too, unless they have added it: then they look as a buyer does). On top is also the
  * button that **adds it to my pictures (free) or buys it** (nothing is charged: payment is not built): it is then kept under the account (`bought-packages`), its pictures are in the account's search and the cards open the start of
- * a round. Until then the cards are only looked at (a lock on each). Its owner and an admin may open the pictures without having got it. A link leads to all the packages.
+ * a round. Until then the cards are only looked at (a lock on each). Its owner and an admin may open the pictures without having got it. **Whoever has added it and did not make it can leave it again** (Leave package next to the mark In my pictures, asked
+ * first; for a priced package it says nothing is refunded): the page is then as before it was added, and the rounds played are kept. A link leads to all the packages.
  */
 @Component({
   selector: 'play-package',
@@ -64,6 +65,10 @@ export class PlayPackage {
   }
   /** the account has got the package */
   protected readonly had = signal(false);
+  /** the account has added the package and did not make it, so it may leave it again (`BoughtPackages.asBuyer`: the maker's package is theirs, there is nothing to leave) */
+  protected readonly mayLeave = computed(() => BoughtPackages.asBuyer(this.had(), this.item()?.data.ownerUid, this.users.acting()?.id));
+  /** Leave package was pressed: the question is shown, with Yes and Cancel */
+  protected readonly asking = signal(false);
   /** the account that plays cannot add packages: it is not verified (an admin is not stopped) */
   protected readonly unverified = computed(() => {
     const me = this.users.acting();
@@ -109,6 +114,23 @@ export class PlayPackage {
     this.failed.set(false);
     try {
       await this.bought.get(me.id, this.id);
+      await this.read();
+    } catch {
+      this.failed.set(true);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Leaves the package (after the question), and reads the page again: it is as it was before it was added, its pictures locked. */
+  protected async leave(): Promise<void> {
+    const me = this.users.acting();
+    if (!me || this.busy()) return;
+    this.busy.set(true);
+    this.failed.set(false);
+    try {
+      await this.bought.leave(me.id, this.id);
+      this.asking.set(false);
       await this.read();
     } catch {
       this.failed.set(true);

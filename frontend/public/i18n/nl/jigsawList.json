@@ -4,8 +4,10 @@
   "difficulty": "Moeilijkheid",
   "kind": "Wat het is",
   "kinds": {
-    "jigsaw": "Kant-en-klare puzzels",
-    "picture": "Afbeeldingen"
+    "jigsaw": "Voorgesneden puzzel",
+    "picture": "Afbeelding",
+    "package": "Pakket",
+    "addedPackage": "Uit mijn pakketten"
   },
   "category": "Categorie",
   "size": "Grootte",
@@ -30,9 +32,5 @@
   "choosePieces": "Kies stukjes",
   "choosePiecesTitle": "Het aantal stukjes en de moeilijkheid kies je als je een ronde start",
   "noneMatchTitle": "Geen afbeelding past",
-  "noneMatchHelp": "Probeer andere keuzes.",
-  "package": "Pakket",
-  "private": "Privé tonen",
-  "access": "Openbaar, privé of pakket",
-  "public": "Openbaar tonen"
+  "noneMatchHelp": "Probeer andere keuzes."
 }

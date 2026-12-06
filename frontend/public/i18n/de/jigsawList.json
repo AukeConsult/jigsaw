@@ -4,8 +4,10 @@
   "difficulty": "Schwierigkeit",
   "kind": "Was es ist",
   "kinds": {
-    "jigsaw": "Fertige Puzzles",
-    "picture": "Bilder"
+    "jigsaw": "Vorgeschnittenes Puzzle",
+    "picture": "Bild",
+    "package": "Paket",
+    "addedPackage": "Aus meinen Paketen"
   },
   "category": "Kategorie",
   "size": "Größe",
@@ -30,9 +32,5 @@
   "choosePieces": "Teile wählen",
   "choosePiecesTitle": "Anzahl der Teile und Schwierigkeit wählst du beim Start einer Runde",
   "noneMatchTitle": "Kein Bild passt",
-  "noneMatchHelp": "Versuche andere Auswahlen.",
-  "package": "Paket",
-  "private": "Privat zeigen",
-  "access": "Öffentlich, privat oder Paket",
-  "public": "Öffentlich zeigen"
+  "noneMatchHelp": "Versuche andere Auswahlen."
 }

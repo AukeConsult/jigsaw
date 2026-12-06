@@ -15,7 +15,8 @@
         </div>
         </div>
       } @else {
-        <!-- find and put in order: words in the name, and the order (kept on the device) -->
+        <!-- find and put in order: words in the name, and the order (kept on the device); only for a long list (`FINDER_MIN`), a short one is seen at a glance -->
+        @if (finderShown()) {
         <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
           <input type="search" size="1" class="form-control form-control-sm search-grow" name="jigsaw-text" autocomplete="off" [attr.aria-label]="t('jigsawUser.searchJigsaws') || 'Search your pictures'" [attr.placeholder]="t('jigsawUser.searchJigsaws') || 'Search your pictures'"
                  [ngModel]="jigsawText()" (ngModelChange)="jigsawText.set($event)">
@@ -31,6 +32,7 @@
           </label>
           }
         </div>
+        }
         <!-- a short filter: all, public, private or hidden (public and "in a package" only where they can apply) -->
         <div class="toolbar mb-2">
           <div class="segmented flex-wrap" role="group" [attr.aria-label]="t('jigsawUser.filterVisibility') || 'Show'">

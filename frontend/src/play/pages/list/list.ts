@@ -6,6 +6,7 @@ import { MyRounds } from '../../../app/jigsaw/my-rounds/my-rounds';
 import { SolvedService } from '../../../app/jigsaw/solved.service';
 import { PlayCards } from '../../components/play-cards/play-cards';
 import { PlayHomePanel } from '../../components/home-panel/home-panel';
+import { OriginalNotice } from '../../components/original-notice/original-notice';
 import { FavoritesSwitch } from '../../../app/jigsaw/favorites-switch/favorites-switch';
 import { SolvedSwitch } from '../../../app/jigsaw/solved-switch/solved-switch';
 import { StarredSwitch } from '../../../app/jigsaw/starred-switch/starred-switch';
@@ -22,7 +23,7 @@ import { ListView } from '../../list-view';
  */
 @Component({
   selector: 'play-list',
-  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch],
+  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -54,8 +55,8 @@ import { ListView } from '../../list-view';
           <play-filter-choices class="mb-3" idPrefix="home" [closable]="true" (closed)="filterOpen.set(false)" />
         }
         <play-cards />
-        <!-- a quiet notice at the foot of the list: what the public pictures must be (original work of the publisher; AI-made only when it is said) -->
-        <p class="tiny text-body-secondary text-center mt-4 mb-0">{{ t('play.originalNotice') || "All public pictures in Karin's jigsaw must be the publisher's own original work. AI-generated pictures are allowed only when this is clearly stated." }}</p>
+        <!-- a notice at the foot of the list: what the public pictures must be (original work of the publisher; AI-made only when it is said) -->
+        <play-original-notice />
       </section>
     </main>
     <!-- the preferences of this page, over it (the menu entry Preferences) -->

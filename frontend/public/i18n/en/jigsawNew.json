@@ -71,7 +71,7 @@
   "kindTitle": "What are you making?",
   "kindPicture": "A picture",
   "kindPictureHelp": "People choose the number of pieces and the difficulty when they start a round.",
-  "kindJigsaw": "A ready jigsaw",
+  "kindJigsaw": "A ready-cut jigsaw",
   "kindJigsawHelp": "You choose the number of pieces and the difficulty now.",
   "limitCount": "{{ count }} of {{ max }} pictures used.",
   "limitFull": "You have {{ max }} pictures, the most an account that is open to everyone can have. Lock it with user name and password, or delete a picture.",

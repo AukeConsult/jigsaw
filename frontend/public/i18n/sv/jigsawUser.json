@@ -76,7 +76,7 @@
     "ask": "Ta bort {{ name }} ({{ username }}) för gott?",
     "askNameless": "Ta bort det här kontot för gott?",
     "removes": "Det här tas bort:",
-    "pictures": "kontots bilder och färdiga pussel, även de rundor och favoriter andra har på dem",
+    "pictures": "kontots bilder och färdigskurna pussel, även de rundor och favoriter andra har på dem",
     "rounds": "kontots rundor och favoriter",
     "packages": "de paket kontot har lagt till eller köpt",
     "rest": "kontots namn, bild och inställningar, och den information och de erbjudanden det har skrivit",

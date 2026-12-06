@@ -76,7 +76,7 @@
     "ask": "Slet {{ name }} ({{ username }}) for altid?",
     "askNameless": "Slet denne konto for altid?",
     "removes": "Dette fjernes:",
-    "pictures": "kontoens billeder og færdige puslespil, også de runder og favoritter, andre har på dem",
+    "pictures": "kontoens billeder og færdigskårede puslespil, også de runder og favoritter, andre har på dem",
     "rounds": "kontoens runder og favoritter",
     "packages": "de pakker, kontoen har føjet til eller købt",
     "rest": "kontoens navn, billede og indstillinger og de oplysninger og tilbud, den har skrevet",

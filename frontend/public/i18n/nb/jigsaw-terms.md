@@ -20,7 +20,7 @@ Du kan bare legge inn bilder som det er lovlig å publisere. Når du legger inn 
 - personer som kan gjenkjennes på det, har samtykket, og for barn deres foreldre eller foresatte,
 - det ikke inneholder noe ulovlig, krenkende, hatefullt eller seksuelt eksplisitt, og ikke noe som krenker andres personvern.
 
-**Et bilde du gjør offentlig eller legger i en pakke, må være ditt eget originale verk.** Andres tillatelse er ikke nok. Et bilde laget med KI er bare tillatt når det tydelig er oppgitt. Et bilde du holder privat, kan også være et du har tillatelse til å bruke.
+**Et bilde du gjør offentlig eller legger i en pakke, må være ditt eget originale verk.** Andres tillatelse er ikke nok. Et bilde laget med KI er bare tillatt når det tydelig er oppgitt. Du oppgir det ved å velge kategorien **KI-generert** for bildet. Et bilde du holder privat, kan også være et du har tillatelse til å bruke.
 
 Du alene er ansvarlig for bildene du legger inn. Hvis et bilde krenker noens opphavsrett, personvern eller andre rettigheter, er risikoen og eventuelle krav dine. Du må være minst 13 år for å ha en konto og logge inn; yngre barn trenger tillatelse fra foreldre eller foresatte.
 
@@ -43,7 +43,7 @@ Hvordan vi behandler personopplysninger, står i [personvernerklæringen](/play/
 
 ### For utgivere
 
-Utgivere kan samle bilder i pakker og selge dem til andre brukere. Når du tilbyr en pakke for salg, bekrefter du at hvert bilde i den er ditt eget originale verk, og at et bilde laget med KI tydelig er oppgitt som det. Tillatelse til å publisere eller dele et bilde er ikke nok.
+Utgivere kan samle bilder i pakker og selge dem til andre brukere. Når du tilbyr en pakke for salg, bekrefter du at hvert bilde i den er ditt eget originale verk, og at et bilde laget med KI tydelig er oppgitt som det (med kategorien **KI-generert**). Tillatelse til å publisere eller dele et bilde er ikke nok.
 
 Du er ansvarlig for innholdet og prisen i pakkene dine, og for eventuell skatt og avgift på inntekten. Hvis noen hevder at et bilde i pakken din krenker deres rettigheter, er risikoen og eventuelle krav dine, også tilbakebetaling til kjøpere.
 
@@ -57,7 +57,7 @@ Vi kan fjerne et bilde eller en pakke, eller stenge en konto, som bryter disse v
 
 Du kan når som helst slette dine egne bilder.
 
-Du kan når som helst slette kontoen din, på kontosiden. Bildene, de ferdige puslespillene og rundene dens fjernes sammen med den, også det andre har spilt på bildene, og pakkene du har lagt til eller kjøpt, blir også borte. Dette kan ikke angres. En utgiver sletter sine egne pakker først. Den sentrale innloggingskontoen, som flere av appene våre deler, slettes ikke sammen med den; skriv til oss hvis du vil ha den slettet.
+Du kan når som helst slette kontoen din, på kontosiden. Bildene, de ferdigkuttede puslespillene og rundene dens fjernes sammen med den, også det andre har spilt på bildene, og pakkene du har lagt til eller kjøpt, blir også borte. Dette kan ikke angres. En utgiver sletter sine egne pakker først. Den sentrale innloggingskontoen, som flere av appene våre deler, slettes ikke sammen med den; skriv til oss hvis du vil ha den slettet.
 
 **Hvis en pakke du har kjøpt, eller et bilde i den, blir fjernet, får du pengene tilbake.** Det gjelder enten det er vi eller utgiveren som fjerner det. Du får tilbake hele prisen for pakken. Utgiveren dekker tilbakebetalingen.
 
@@ -69,4 +69,4 @@ Hvis du mener at et bilde krenker dine rettigheter, skriv til [karinauke2@gmail.
 
 Vi kan oppdatere disse vilkårene. Den nyeste versjonen ligger alltid i appen.
 
-*Sist oppdatert: 5. desember 2026*
+*Sist oppdatert: 6. desember 2026*

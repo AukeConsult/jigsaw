@@ -76,7 +76,7 @@
     "ask": "{{ name }} ({{ username }}) endgültig löschen?",
     "askNameless": "Dieses Konto endgültig löschen?",
     "removes": "Das wird entfernt:",
-    "pictures": "die Bilder und fertigen Puzzles des Kontos, auch die Runden und Favoriten, die andere darauf haben",
+    "pictures": "die Bilder und vorgeschnittenen Puzzles des Kontos, auch die Runden und Favoriten, die andere darauf haben",
     "rounds": "die Runden und Favoriten des Kontos",
     "packages": "die Pakete, die das Konto hinzugefügt oder gekauft hat",
     "rest": "Name, Bild und Einstellungen des Kontos sowie die Informationen und Angebote, die es geschrieben hat",

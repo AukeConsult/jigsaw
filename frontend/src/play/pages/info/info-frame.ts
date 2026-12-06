@@ -7,7 +7,7 @@ import { displayMode } from '../../../app/core/platform';
 
 /**
  * **The master page of the info, `/play/info`**: the page that is open (welcome, help, about, terms or install, `PlayInfo`) and under it, on every one of them, **the fine print**: the company, the organisation number, the copyright and
- * the trademarks (`jigsaw-company.md`, in each language). It is written there once, small and grey, and in none of the documents. **The very last line is the version of the app.** The footer is never higher than the bottom of what is seen (`play-info-frame` in `styles.scss`).
+ * the trademarks (`jigsaw-company.md`, in each language). It is written there once, as a note under the page (`.page-note`: centred, at most half the window wide), small and in the full colour of the text, and in none of the documents. **The very last line is the version of the app.** The footer is never higher than the bottom of what is seen (`play-info-frame` in `styles.scss`).
  */
 @Component({
   selector: 'play-info-frame',
@@ -16,7 +16,7 @@ import { displayMode } from '../../../app/core/platform';
   template: `
     <router-outlet />
     <footer class="container-fluid page-margin page-max guide-full mt-auto">
-      <div class="fine-print border-top pt-3 mt-5 mb-3">
+      <div class="fine-print page-note border-top pt-3 mt-5 mb-3">
         <app-guide-document name="jigsaw-company.md" [quiet]="true" />
         <!-- which build this is: one more for every build, so an app (Windows, Android, a browser) can be told from another -->
         <p class="mb-0" *transloco="let t">{{ t('guide.version') || 'Version' }} {{ version.name }}@if (version.dev) { · {{ t('guide.devBuild') || 'development build' }}} · {{ mode }}</p>

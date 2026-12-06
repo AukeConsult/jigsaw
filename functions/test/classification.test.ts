@@ -21,13 +21,22 @@ describe("what the AI may fill on a picture when it runs by itself", () => {
 });
 
 describe("what the AI is asked and allowed to say about a picture", () => {
-  it("may give every category and sub-category by key, and nothing else", () => {
+  it("never takes AI generated or Recommended from an answer, whatever it says: only a person sets them", () => {
+    expect(Classifications.tidyCategories(["ai", "nature/forest", "recommended"])).toEqual(["nature/forest"]);
+    expect(Classifications.tidyCategories(["ai"])).toEqual([]);
+    expect(Classifications.read({ categories: ["ai", "animals"], name: "Dog" })).toMatchObject({ categories: ["animals"] });
+  });
+
+  it("may give every category and sub-category by key, except the two only a person sets (Recommended and AI generated), and nothing else", () => {
     const keys = Classifications.keys();
-    expect(keys).toContain("recommended");
+    expect(keys).not.toContain("recommended");
+    expect(keys).not.toContain("ai");
+    expect(keys).toContain("other");
+    expect(Classifications.prompt("en")).not.toMatch(/(^|[;:] )(ai|recommended) \(/); // it is not told they exist
     expect(keys).toContain("nature");
     expect(keys).toContain("nature/forest");
     expect(new Set(keys).size).toBe(keys.length);
-    expect(keys).toHaveLength(JigsawCategories.all().length + JigsawCategories.all().reduce((n, c) => n + c.subs.length, 0));
+    expect(keys).toHaveLength(JigsawCategories.all().length + JigsawCategories.all().reduce((n, c) => n + c.subs.length, 0) - Classifications.BY_PERSON.length);
   });
 
   it("is a strict schema: categories (only the keys), the three ratings of the motive (detail, colour, landmark), a name, and nothing more (a person writes the description)", () => {

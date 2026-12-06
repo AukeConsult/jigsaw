@@ -76,7 +76,7 @@
     "ask": "Supprimer {{ name }} ({{ username }}) définitivement ?",
     "askNameless": "Supprimer ce compte définitivement ?",
     "removes": "Ceci est supprimé :",
-    "pictures": "ses images et puzzles prêts, avec les parties et les favoris que d’autres ont dessus",
+    "pictures": "ses images et puzzles prédécoupés, avec les parties et les favoris que d’autres ont dessus",
     "rounds": "ses parties et ses favoris",
     "packages": "les packs qu’il a ajoutés ou achetés",
     "rest": "son nom, son image et ses réglages, ainsi que les informations et les offres qu’il a écrites",

@@ -181,7 +181,7 @@ describe("what an admin may do with what is not theirs", () => {
     const listed = (as: string) => call("get", "/jigsaw-search/home", as, as).then((r) => (r.body.entries as { picture?: JigsawSpec }[]).flatMap((e) => (e.picture ? [e.picture.id] : [])));
     expect(await listed("boss")).not.toContain(secret.id); // an admin opens them by address, but does not find them on the home page
     expect(await listed("boss")).not.toContain(hidden.id);
-    expect(await listed("plain")).toContain(secret.id); // the owner finds the private one there, and both among their own
+    expect(await listed("plain")).not.toContain(secret.id); // the owner does not find it on the home page either (public only), but among their own
     expect(((await call("get", "/jigsaw-search/mine", "plain", "plain")).body.items as JigsawSpec[]).map((j) => j.id)).toEqual(expect.arrayContaining([secret.id, hidden.id]));
     expect(await listed("pub")).not.toContain(secret.id);
     expect((await call("put", `/jigsaw/${secret.id}`, "pub", "pub").send(change)).status).toBe(404);
@@ -501,12 +501,13 @@ describe("the page knows an admin's login from the session", () => {
 });
 
 describe("the front page and a private picture of a verified account", () => {
-  it("is found by its own owner when signed in, and by nobody else: not a visitor, not another account, not an admin", async () => {
+  it("is found on the front page by nobody, not even its own owner when signed in (the front page is public only); the owner finds it among their own pictures", async () => {
     const { call, make } = await setup();
     const secret = (await make("plain", "plain", { visibility: "owner", name: "Only mine" })).body as JigsawSpec;
     const open = (await make("pub", "pub", { name: "For everybody" })).body as JigsawSpec;
     const found = async (as?: string, token?: string) => ((await call("get", "/jigsaw-search/home", as, token)).body.entries as { picture?: JigsawSpec }[]).flatMap((e) => (e.picture ? [e.picture.id] : []));
-    expect(await found("plain", "plain")).toEqual(expect.arrayContaining([secret.id, open.id])); // the owner, signed in: both
+    expect(await found("plain", "plain")).toEqual([open.id]); // the owner, signed in: only the public one
+    expect(((await call("get", "/jigsaw-search/mine", "plain", "plain")).body.items as JigsawSpec[]).map((j) => j.id)).toEqual([secret.id]); // their own list has it
     expect(await found()).toEqual([open.id]); // a visitor: the public one
     expect(await found("plain")).toEqual([open.id]); // the account without its login: not its private ones
     expect(await found("pub", "pub")).toEqual([open.id]); // another account

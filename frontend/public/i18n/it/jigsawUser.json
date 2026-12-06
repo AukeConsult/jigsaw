@@ -76,7 +76,7 @@
     "ask": "Eliminare {{ name }} ({{ username }}) per sempre?",
     "askNameless": "Eliminare questo account per sempre?",
     "removes": "Questo rimuove:",
-    "pictures": "le sue immagini e i suoi puzzle già pronti, anche le partite e i preferiti che altre persone hanno su di essi",
+    "pictures": "le sue immagini e i suoi puzzle già tagliati, anche le partite e i preferiti che altre persone hanno su di essi",
     "rounds": "le sue partite e i suoi preferiti",
     "packages": "i pacchetti che ha aggiunto o acquistato",
     "rest": "il suo nome, la sua immagine e le sue impostazioni, e le informazioni e le offerte che ha scritto",

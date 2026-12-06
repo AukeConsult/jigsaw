@@ -76,7 +76,7 @@
     "ask": "Poistetaanko {{ name }} ({{ username }}) lopullisesti?",
     "askNameless": "Poistetaanko tämä tili lopullisesti?",
     "removes": "Tämä poistaa:",
-    "pictures": "tilin kuvat ja valmiit palapelit, myös muiden niillä pelaamat kierrokset ja suosikit",
+    "pictures": "tilin kuvat ja valmiiksi leikatut palapelit, myös muiden niillä pelaamat kierrokset ja suosikit",
     "rounds": "tilin kierrokset ja suosikit",
     "packages": "paketit, jotka tili on lisännyt tai ostanut",
     "rest": "tilin nimen, kuvan ja asetukset sekä sen kirjoittamat tiedotteet ja tarjoukset",

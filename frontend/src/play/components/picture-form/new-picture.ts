@@ -651,7 +651,7 @@ export class NewPicture {
       await this.fillByAi(made.id, cutting?.storeWidth);
       void this.texts.saved(made.id); // translated while the person goes on (after the AI, so a name it gave is translated too)
       this.savedId.set(made.id);
-      this.listFilter.addPicture(this.categories(), this.visibility() === 'hidden' ? null : this.visibility() === 'owner' ? 'private' : 'public');
+      this.listFilter.addPicture(this.categories());
     } catch (err) {
       this.error.set(this.recommendedFull(err) || tr('play.picture.couldNotMake', 'Could not save the picture. Nothing was saved: check the picture and try again.'));
     } finally {

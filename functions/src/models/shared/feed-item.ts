@@ -264,12 +264,17 @@ export abstract class KeptItem extends FeedItem {
     return this.data.createdAt ?? 0;
   }
 
-  /** Private: only its owner sees it, to check how it looks (it has a banner that says so, so it is not forgotten). */
+  /** Private: only its owner sees it, in their own lists, never on the home page (it has a banner that says so, so it is not forgotten). */
   get isPrivate(): boolean {
     return this.data.visibility === 'owner';
   }
 
-  /** Whether this account (nobody: no account) may see the tile on the home page: a public one everybody, a private one only its owner, a hidden one nobody. */
+  /** Public, what none says: the only kind that is on the home page, for everybody (`FeedEngine`). */
+  get isPublic(): boolean {
+    return this.data.visibility !== 'owner' && this.data.visibility !== 'hidden';
+  }
+
+  /** Whether this account (nobody: no account) may see the tile in the lists that are not the home page (`GET /jigsaw-feed`, a package's page): a public one everybody, a private one only its owner, a hidden one nobody. */
   isVisibleTo(me: string | undefined): boolean {
     if (this.data.visibility === 'hidden') return false;
     return this.data.visibility !== 'owner' || (!!me && me === this.data.ownerUid);
@@ -376,13 +381,12 @@ export class PackageItem extends KeptItem {
 
   /**
    * **Whether the filter lets the package through.** It is looked for as a picture is: in one of the chosen categories (a category chosen finds its sub-categories too), with every word of the search text in its
-   * words, in any language, and by who made it. It is public and holds pictures, so: not when only Private is chosen, not when only ready jigsaws are, and not when something is asked that a package can not have
+   * words, in any language, and by who made it. It is a package, so **only when the kind Package is chosen or no kind is** (Picture and Ready jigsaw alone leave it out), and not when something is asked that a package can not have
    * (a size, a difficulty, a motive difficulty, being a favorite, solved or starred).
    */
   override matchesFilter(filter: Partial<JigsawQuery>): boolean {
     if (filter.favorites || filter.solved || filter.starred || filter.sizes?.length || filter.difficulties?.length || filter.motives?.length) return false;
-    if (filter.kinds?.length && !filter.kinds.includes('picture')) return false;
-    if (filter.visibilities?.length && !filter.visibilities.some((choice) => choice === 'public' || choice === 'package')) return false;
+    if (filter.kinds?.length && !filter.kinds.includes('package')) return false;
     if (filter.owners?.length && !filter.owners.includes(this.data.ownerUid ?? NO_OWNER)) return false;
     const tags = JigsawIndex.tagsOf(this.data.categories);
     return (!filter.categories?.length || filter.categories.some((key) => tags.includes(key))) && FeedItems.matches(this.data, filter.text ?? '');

@@ -4,8 +4,10 @@
   "difficulty": "Dificultad",
   "kind": "Qué es",
   "kinds": {
-    "jigsaw": "Puzles hechos",
-    "picture": "Imágenes"
+    "jigsaw": "Puzle precortado",
+    "picture": "Imagen",
+    "package": "Paquete",
+    "addedPackage": "De mis paquetes"
   },
   "category": "Categoría",
   "size": "Tamaño",
@@ -30,9 +32,5 @@
   "choosePieces": "Elige piezas",
   "choosePiecesTitle": "El número de piezas y la dificultad se eligen al empezar una ronda",
   "noneMatchTitle": "Ninguna imagen coincide",
-  "noneMatchHelp": "Prueba otras opciones.",
-  "package": "Paquete",
-  "private": "Vista privada",
-  "access": "Público, privado o paquete",
-  "public": "Vista pública"
+  "noneMatchHelp": "Prueba otras opciones."
 }

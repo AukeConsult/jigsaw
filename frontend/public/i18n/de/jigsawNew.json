@@ -58,7 +58,7 @@
   "kindTitle": "Was machst du?",
   "kindPicture": "Ein Bild",
   "kindPictureHelp": "Beim Start einer Runde wählt man die Anzahl der Teile und die Schwierigkeit.",
-  "kindJigsaw": "Ein fertiges Puzzle",
+  "kindJigsaw": "Ein vorgeschnittenes Puzzle",
   "kindJigsawHelp": "Du wählst die Anzahl der Teile und die Schwierigkeit jetzt.",
   "limitCount": "{{ count }} von {{ max }} Bildern belegt.",
   "limitFull": "Du hast {{ max }} Bilder, mehr kann ein für alle offenes Konto nicht haben. Sperre es mit Benutzername und Passwort oder lösche ein Bild.",

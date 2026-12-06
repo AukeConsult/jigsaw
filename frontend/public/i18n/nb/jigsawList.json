@@ -4,8 +4,10 @@
   "difficulty": "Vanskelighetsgrad",
   "kind": "Hva det er",
   "kinds": {
-    "jigsaw": "Ferdige puslespill",
-    "picture": "Bilder"
+    "jigsaw": "Ferdigkuttet puslespill",
+    "picture": "Bilde",
+    "package": "Pakke",
+    "addedPackage": "Fra mine pakker"
   },
   "category": "Kategori",
   "size": "Størrelse",
@@ -30,9 +32,5 @@
   "choosePieces": "Velg brikker",
   "choosePiecesTitle": "Antall brikker og vanskelighetsgrad velges når du starter en runde",
   "noneMatchTitle": "Ingen bilder passer",
-  "noneMatchHelp": "Prøv andre valg.",
-  "package": "Pakke",
-  "private": "Vis privat",
-  "access": "Offentlig, privat eller pakke",
-  "public": "Vis offentlig"
+  "noneMatchHelp": "Prøv andre valg."
 }

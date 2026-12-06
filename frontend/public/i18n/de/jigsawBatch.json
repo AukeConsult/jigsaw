@@ -1,6 +1,6 @@
 {
   "title": "Viele auf einmal",
-  "intro": "Wähle Bilder von deinem Computer und mache daraus fertige Puzzle (mit der hier gewählten Größe und Schwierigkeit) oder speichere sie als Bilder, bei denen der Spielende die Teile und die Schwierigkeit wählt. In beiden Fällen legt die KI Kategorien und Namen jedes Bildes fest.",
+  "intro": "Wähle Bilder von deinem Computer und mache daraus vorgeschnittene Puzzle (mit der hier gewählten Größe und Schwierigkeit) oder speichere sie als Bilder, bei denen der Spielende die Teile und die Schwierigkeit wählt. In beiden Fällen legt die KI Kategorien und Namen jedes Bildes fest.",
   "sectionSettings": "Größe und Schwierigkeit",
   "pieces": "Anzahl der Teile",
   "width": "Breite des Bildes (px)",

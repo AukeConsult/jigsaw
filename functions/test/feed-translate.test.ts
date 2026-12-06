@@ -54,7 +54,7 @@ function setup(translate?: Translator["translate"]) {
     feedOffers: memoryFeed(),
     feedPackages,
     packagePictures: { list: async () => [] },
-    bought: { list: async () => [], add: async () => {} },
+    bought: { list: async () => [], add: async () => {}, remove: async () => {} },
     translator,
     tokenUsage: { add: async (_u, u) => (used.push(u as never), { ...u, id: "u" }), list: async () => [] },
     now: () => NOW,

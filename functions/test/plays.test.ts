@@ -447,25 +447,25 @@ describe("the games of a user", () => {
     expect((await request(app).get("/jigsaw/api/jigsaw-users/a b/plays")).status).toBe(400);
   });
 
-  it("are also read a batch at a time (My rounds): `next` is the `before` of the batch after, none at the end, and every game comes once in the same order", async () => {
+  it("are also read a batch at a time (My rounds, `GET /jigsaw-rounds?scope=mine`): `next` is the `before` of the batch after, none at the end, and every game comes once in the same order", async () => {
     const { app, made } = await setup();
     const ids: string[] = [];
     for (let i = 0; i < 22; i++) {
       ids.unshift((await started(app, made.id, { userId: "anna" })).id); // newest first
       await new Promise((r) => setTimeout(r, 3)); // each at its own time: a batch ends at a time
     }
-    const url = "/jigsaw/api/jigsaw-users/anna/plays/batch";
+    const url = "/jigsaw/api/jigsaw-rounds?scope=mine";
     const first = await anna(app).get(url);
     expect(first.status).toBe(200);
     expect(first.body.games).toHaveLength(20);
     expect(first.body.next).toBeGreaterThan(0);
-    const second = await anna(app).get(`${url}?before=${first.body.next}`);
+    const second = await anna(app).get(`${url}&before=${first.body.next}`);
     expect(second.body.games).toHaveLength(2);
     expect(second.body.next).toBeUndefined();
     expect([...first.body.games, ...second.body.games].map((g: { play: PlaySpec }) => g.play.id)).toEqual(ids);
-    expect((await anna(app).get(`${url}?before=soon`)).status).toBe(400);
-    expect((await request(app).get("/jigsaw/api/jigsaw-users/nobody/plays/batch")).status).toBe(404);
-    expect((await request(app).get("/jigsaw/api/jigsaw-users/anna/plays/batch")).body.games).toHaveLength(20); // anybody may look; a private round is only its player's (the list above)
+    expect((await anna(app).get(`${url}&before=soon`)).status).toBe(400);
+    expect((await request(app).get(url)).status).toBe(401); // it is the asker's own rounds: nobody asks, nothing is told
+    expect((await request(app).get(url).set("X-Jigsaw-User", "bo")).body.games).toEqual([]); // never another player's
   });
 });
 

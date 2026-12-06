@@ -23,6 +23,9 @@
         }
         @if (had()) {
           <span class="badge text-bg-success"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('play.feed.yours') || 'In my pictures' }}</span>
+          @if (mayLeave() && !asking()) {
+            <button type="button" class="btn btn-main btn-outline-danger" [disabled]="busy()" (click)="asking.set(true)"><i class="bi bi-box-arrow-left" aria-hidden="true"></i>{{ t('play.feed.leave') || 'Leave package' }}</button>
+          }
         } @else if (unverified()) {
           <a class="btn btn-main btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id, lock: 1 }"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('play.feed.verifyToAdd') || 'Lock your account with user name and password to add packages' }}</a>
         } @else if (users.acting()) {
@@ -39,8 +42,21 @@
     @if (!had() && !pack.isFree && !unverified()) {
       <div class="form-text text-end mt-0 mb-2">{{ t('play.feed.noPayment') || 'Payment is not set up yet: nothing is charged.' }}</div>
     }
+    @if (asking() && mayLeave()) {
+      <!-- Leave package was pressed: asked first, and for a priced package it says that nothing is refunded -->
+      <div class="alert alert-warning py-2" role="alert">
+        <p class="mb-1">{{ t('play.feed.leaveAsk') || 'Take this package out of your pictures? Its pictures will leave your lists and be locked again. Rounds you have played are kept.' }}</p>
+        @if (!pack.isFree) {
+          <p class="mb-1 small">{{ t('play.feed.leaveNoRefund') || 'It has a price: nothing is refunded, and adding it again costs again.' }}</p>
+        }
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-main btn-danger" [disabled]="busy()" (click)="leave()">{{ t('play.feed.leaveYes') || 'Yes, leave' }}</button>
+          <button type="button" class="btn btn-main btn-outline-secondary" [disabled]="busy()" (click)="asking.set(false)">{{ t('play.feed.leaveCancel') || 'Cancel' }}</button>
+        </div>
+      </div>
+    }
     @if (failed()) {
-      <div class="alert alert-danger py-2 small" role="alert">{{ t('play.feed.getFailed') || 'Could not add the package: try again.' }}</div>
+      <div class="alert alert-danger py-2 small" role="alert">{{ asking() ? (t('play.feed.leaveFailed') || 'Could not leave the package: try again.') : (t('play.feed.getFailed') || 'Could not add the package: try again.') }}</div>
     }
     @if (pack.categories.length) {
       <app-category-tags class="d-block mb-2" [keys]="pack.categories" />

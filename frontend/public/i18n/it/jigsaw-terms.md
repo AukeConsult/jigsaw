@@ -20,7 +20,7 @@ Puoi aggiungere solo immagini che è legale pubblicare. Aggiungendo un'immagine 
 - le persone riconoscibili in essa hanno dato il loro consenso e, per i minori, lo hanno dato i genitori o i tutori,
 - non contiene nulla di illegale, offensivo, d'odio o sessualmente esplicito, né nulla che violi la privacy di un'altra persona.
 
-**Un'immagine che rendi pubblica o inserisci in un pacchetto deve essere una tua opera originale.** Il permesso di un'altra persona non basta. Un'immagine creata con l'IA è consentita solo se ciò è indicato chiaramente. Un'immagine che tieni privata può essere anche una che hai il permesso di usare.
+**Un'immagine che rendi pubblica o inserisci in un pacchetto deve essere una tua opera originale.** Il permesso di un'altra persona non basta. Un'immagine creata con l'IA è consentita solo se ciò è indicato chiaramente. Lo indichi scegliendo per l'immagine la categoria **Generato dall'IA**. Un'immagine che tieni privata può essere anche una che hai il permesso di usare.
 
 Sei l'unico responsabile delle immagini che aggiungi. Se un'immagine viola il diritto d'autore, la privacy o altri diritti di qualcuno, il rischio e le eventuali richieste sono tuoi. Devi avere almeno 13 anni per avere un account e accedere; un bambino più piccolo ha bisogno del permesso di un genitore o tutore.
 
@@ -43,7 +43,7 @@ Il modo in cui trattiamo i dati personali è spiegato nell'[informativa sulla pr
 
 ### Per gli editori
 
-Gli editori possono riunire immagini in pacchetti e venderli ad altri utenti. Offrendo un pacchetto in vendita confermi che ogni immagine in esso è una tua opera originale e che un'immagine creata con l'IA è indicata chiaramente come tale. Il permesso di pubblicare o condividere un'immagine non basta.
+Gli editori possono riunire immagini in pacchetti e venderli ad altri utenti. Offrendo un pacchetto in vendita confermi che ogni immagine in esso è una tua opera originale e che un'immagine creata con l'IA è indicata chiaramente come tale (con la categoria **Generato dall'IA**). Il permesso di pubblicare o condividere un'immagine non basta.
 
 Sei responsabile del contenuto e del prezzo dei tuoi pacchetti e di qualsiasi imposta sul tuo reddito. Se qualcuno sostiene che un'immagine nel tuo pacchetto viola i suoi diritti, il rischio e le eventuali richieste sono tuoi, compresi i rimborsi agli acquirenti.
 
@@ -57,7 +57,7 @@ Possiamo rimuovere un'immagine o un pacchetto, o chiudere un account, che violi 
 
 Puoi eliminare le tue immagini in qualsiasi momento.
 
-Puoi eliminare il tuo account in qualsiasi momento, nella pagina dell'account. Le sue immagini, i puzzle pronti e le partite vengono rimossi con esso, anche ciò che altri hanno giocato sulle sue immagini, e anche i pacchetti che hai aggiunto o acquistato scompaiono. Questo non può essere annullato. Un editore elimina prima i propri pacchetti. L'account di accesso centrale, condiviso da diverse nostre app, non viene eliminato insieme ad esso; scrivici se vuoi che venga eliminato.
+Puoi eliminare il tuo account in qualsiasi momento, nella pagina dell'account. Le sue immagini, i puzzle già tagliati e le partite vengono rimossi con esso, anche ciò che altri hanno giocato sulle sue immagini, e anche i pacchetti che hai aggiunto o acquistato scompaiono. Questo non può essere annullato. Un editore elimina prima i propri pacchetti. L'account di accesso centrale, condiviso da diverse nostre app, non viene eliminato insieme ad esso; scrivici se vuoi che venga eliminato.
 
 **Se un pacchetto che hai acquistato, o un'immagine in esso, viene rimosso, ricevi i tuoi soldi indietro.** Questo vale sia che lo rimuoviamo noi sia che lo rimuova l'editore. Ricevi indietro il prezzo intero del pacchetto. Il rimborso è a carico dell'editore.
 
@@ -69,4 +69,4 @@ Se ritieni che un'immagine violi i tuoi diritti, scrivi a [karinauke2@gmail.com]
 
 Possiamo aggiornare queste condizioni. La versione più recente è sempre nell'app.
 
-*Ultimo aggiornamento: 5 dicembre 2026*
+*Ultimo aggiornamento: 6 dicembre 2026*

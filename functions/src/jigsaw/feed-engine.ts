@@ -1,4 +1,4 @@
-import { FeedItem, FeedItems, Grades, HomeFeed, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawVisibilities, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
+import { FeedItem, FeedItems, Grades, HomeFeed, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
 import { PackagePictures, sentTile } from "./jigsaw-feed";
 import type { JigsawSearchStore } from "./jigsaw-search";
 
@@ -51,30 +51,27 @@ export class FeedEngine {
   ) {}
 
   /**
-   * Fetch and allow: the pictures the person finds, the newest first: the public ones and the private ones that are the person's (owner or player); never a hidden one. Of the pictures of packages, those of a
+   * Fetch and allow: the pictures the person finds, the newest first: **the public ones only, never a private or hidden one, whoever asks** (the basic rule of the home page: the owner finds theirs in My pictures, a player
+   * in their rounds). Of the pictures of packages, those of a
    * package the person has added (whatever its time: what a person has got stays theirs), and none of a package they made: its tile stands for them (`HomeFeed.lists`; with `favorites` or `solved` those are among them too). With `favorites`, those the person
-   * has ticked, with `solved`, those the person has solved (none for nobody).
+   * has ticked, with `solved`, those the person has solved (none for nobody). With them come **the packages the person has added** (`added`), which make a picture match From my packages (`JigsawSearch.matches`).
    */
-  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred">): Promise<JigsawSummary[]> {
+  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred">): Promise<{ listed: JigsawSummary[]; added: ReadonlySet<string> }> {
     const { search, owners, favorites, roundsOf, packagesOf, playedCounts } = this.sources;
     const [all, mine] = await Promise.all([search.load(owners, SEARCH_MAX_READ), only.favorites && me ? favorites(me) : Promise.resolve([] as string[])]);
-    const candidates = all.filter((j) => JigsawVisibilities.listed(j.visibility));
+    const candidates = all.filter((j) => Grades.isPublic(j));
     // the person's packages are asked only when there is a picture of a package to ask about
     const { got, made } = candidates.some((j) => j.packageId) ? await packagesOf(me) : { got: new Set<string>(), made: new Set<string>() };
     const usable = new Set([...got, ...made]);
     const listed = candidates.filter((j) => BoughtPackages.mayUse(j, me, usable) && HomeFeed.lists(j, only, got, made));
-    // the person's rounds are one question, whatever the number of pictures, and asked only when it decides something: a private picture of somebody else, or only the solved ones
-    const needsRounds = !!only.solved || listed.some((j) => j.visibility === "owner" && j.ownerUid !== me);
-    const rounds = me && needsRounds ? await roundsOf(me) : [];
-    const played = new Set(rounds.map((r) => r.jigsawId));
+    // the person's rounds are one question, whatever the number of pictures, and asked only for the solved ones
+    const rounds = me && only.solved ? await roundsOf(me) : [];
     const solved = new Set(rounds.filter((r) => r.solved).map((r) => r.jigsawId));
     const favored = new Set(mine);
     // with `starred`, only the pictures that have enough rounds for the star (the counts are of all the rounds, and kept for a short while)
     const counts = only.starred && playedCounts ? await playedCounts() : undefined;
     const starred = (j: JigsawSummary) => !only.starred || HomeFeed.roundsMark(counts?.get(j.id) ?? 0) !== undefined;
-    // a private picture is its owner's, and of each player who has a round on it
-    const findable = (j: JigsawSummary) => j.visibility !== "owner" || (!!me && (j.ownerUid === me || played.has(j.id)));
-    return listed.filter((j) => findable(j) && (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)) && starred(j));
+    return { listed: listed.filter((j) => (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)) && starred(j)), added: got };
   }
 
   /** The pictures of a page with the number of their rounds where there are enough of them for the star (`HomeFeed.roundsMark`). */
@@ -89,13 +86,14 @@ export class FeedEngine {
 
   /** Fetch, allow and filter the pictures: all that match, the newest first. */
   private async found(me: string | undefined, query: JigsawQuery): Promise<JigsawSummary[]> {
-    return (await this.pictures(me, query)).filter((j) => JigsawSearch.matches(j, query));
+    const { listed, added } = await this.pictures(me, query);
+    return listed.filter((j) => JigsawSearch.matches(j, query, added));
   }
 
   /** The counts of a filter, over what the home page shows: the pictures and the packages. */
   async facets(me: string | undefined, query: JigsawQuery): Promise<JigsawFacets> {
-    const [pictures, packages] = await Promise.all([this.pictures(me, query), this.tiles(me, (tile) => tile.kind === "package")]);
-    return HomeFeed.counted(JigsawSearch.facets(pictures, query), packages.map((p) => p.tile as PackageItem), query);
+    const [{ listed, added }, packages] = await Promise.all([this.pictures(me, query), this.tiles(me, (tile) => tile.kind === "package")]);
+    return HomeFeed.counted(JigsawSearch.facets(listed, query, added), packages.map((p) => p.tile as PackageItem), query);
   }
 
   /**
@@ -106,7 +104,8 @@ export class FeedEngine {
     const sources = this.tileSources;
     if (!sources) return [];
     const documents = (await Promise.all(sources.documents.map((read) => read()))).flat() as Record<string, unknown>[];
-    const shown: FeedItem[] = FeedItems.shown(documents, sources.now(), me);
+    // only public tiles are on the home page: a private one is its owner's, in their own lists, and a hidden one nobody's
+    const shown: FeedItem[] = FeedItems.shown(documents, sources.now(), me).filter((tile) => tile.isPublic);
     const had = me && shown.some((tile) => tile.kind === "package") ? await sources.had(me) : new Set<string>();
     const made = (tile: FeedItem) => tile.kind === "package" && !!me && (tile as PackageItem).data.ownerUid === me;
     const offered = shown.filter((tile) => wanted(tile) && (tile.kind !== "package" || made(tile) || !had.has(tile.id)));

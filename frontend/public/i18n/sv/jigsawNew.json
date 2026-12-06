@@ -58,7 +58,7 @@
   "kindTitle": "Vad gör du?",
   "kindPicture": "En bild",
   "kindPictureHelp": "Man väljer antal bitar och svårighetsgrad när man startar en rond.",
-  "kindJigsaw": "Ett färdigt pussel",
+  "kindJigsaw": "Ett färdigskuret pussel",
   "kindJigsawHelp": "Du väljer antal bitar och svårighetsgrad nu.",
   "limitCount": "{{ count }} av {{ max }} bilder använda.",
   "limitFull": "Du har {{ max }} bilder, det mesta ett konto som är öppet för alla kan ha. Lås det med användarnamn och lösenord, eller ta bort en bild.",

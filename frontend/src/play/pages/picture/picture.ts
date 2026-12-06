@@ -6,6 +6,7 @@ import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { PackageMark } from '../../../app/jigsaw/package-mark/package-mark';
+import { OriginalNotice } from '../../components/original-notice/original-notice';
 import { PictureForm } from '../../components/picture-form/picture-form';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { SharePicture } from '../../components/share-picture/share-picture';
@@ -20,7 +21,7 @@ import { BackLink } from '../../../app/back-link/back-link';
  */
 @Component({
   selector: 'play-picture',
-  imports: [TranslocoDirective, RouterLink, PictureForm, PictureRounds, SharePicture, PackageMark, AdminClassify, BackLink],
+  imports: [TranslocoDirective, RouterLink, PictureForm, OriginalNotice, PictureRounds, SharePicture, PackageMark, AdminClassify, BackLink],
   providers: [provideTranslocoScope('jigsawUser', 'play')],
   host: { class: 'd-block' },
   templateUrl: './picture.html',

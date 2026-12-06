@@ -58,7 +58,7 @@
   "kindTitle": "Hvad laver du?",
   "kindPicture": "Et billede",
   "kindPictureHelp": "Man vælger antal brikker og sværhedsgrad, når man starter en runde.",
-  "kindJigsaw": "Et færdigt puslespil",
+  "kindJigsaw": "Et færdigskåret puslespil",
   "kindJigsawHelp": "Du vælger antal brikker og sværhedsgrad nu.",
   "limitCount": "{{ count }} af {{ max }} billeder brugt.",
   "limitFull": "Du har {{ max }} billeder, det meste en konto, der er åben for alle, kan have. Lås den med brugernavn og adgangskode, eller slet et billede.",

@@ -11,6 +11,8 @@ export interface BoughtStore {
   list(userId: string): Promise<BoughtPackage[]>;
   /** keeps one; the id of the document is the package, so the same package is kept once */
   add(userId: string, bought: BoughtPackage): Promise<void>;
+  /** takes one away (leaving the package): what is not there is left as it was */
+  remove(userId: string, packageId: string): Promise<void>;
 }
 
 export function firestoreBoughtStore(): BoughtStore {
@@ -22,6 +24,9 @@ export function firestoreBoughtStore(): BoughtStore {
     },
     async add(userId, bought) {
       await of(userId).doc(bought.packageId).set(bought);
+    },
+    async remove(userId, packageId) {
+      await of(userId).doc(packageId).delete();
     },
   };
 }
@@ -42,6 +47,10 @@ export function boughtPackages(store: BoughtStore, now: () => number) {
       await store.add(userId, bought);
       kept.forget(userId);
     },
+    async remove(userId: string, packageId: string): Promise<void> {
+      await store.remove(userId, packageId);
+      kept.forget(userId);
+    },
   };
 }
 
@@ -58,8 +67,9 @@ export interface BoughtDeps {
 }
 
 /**
- * The packages of one account, `/jigsaw-users/:id/bought-packages`: GET the ids, PUT `/:packageId` to get (a free one) or buy (a priced one) a package. Only the account itself (or an admin) asks: the
- * header `X-Jigsaw-User` is that account (the gate has seen that the login may act as it, when it needs one). A package that is had already is left as it was.
+ * The packages of one account, `/jigsaw-users/:id/bought-packages`: GET the ids, PUT `/:packageId` to get (a free one) or buy (a priced one) a package, and DELETE `/:packageId` to leave it again (204, also for a package
+ * that is not had). Only the account itself (or an admin) asks: the header `X-Jigsaw-User` is that account (the gate has seen that the login may act as it, when it needs one). A package that is had already is left as it was.
+ * **Leaving takes only the record away**: the package is then as before it was added (its pictures are out of the account's lists and locked, no round of them is started), and the rounds already played are kept (`BoughtPackages.mayUse`).
  */
 export function boughtRouter(deps: BoughtDeps): express.Router {
   const router = apiRouter({ mergeParams: true });
@@ -87,6 +97,12 @@ export function boughtRouter(deps: BoughtDeps): express.Router {
     if (!pack) return bad(res, "No such package.", 404);
     await deps.bought.add(id, BoughtPackages.of(pack, deps.now()));
     res.status(201).json({ packageId });
+  });
+
+  router.delete("/:packageId", async (req, res) => {
+    const { id, packageId } = req.params as { id: string; packageId: string };
+    if (await deps.bought.has(id, packageId)) await deps.bought.remove(id, packageId);
+    res.status(204).end(); // a package that is not had is as it should be
   });
 
   return router;

@@ -4,8 +4,10 @@
   "difficulty": "Difficulty",
   "kind": "What it is",
   "kinds": {
-    "jigsaw": "Ready jigsaws",
-    "picture": "Pictures"
+    "jigsaw": "Ready cut",
+    "picture": "Picture",
+    "package": "Package",
+    "addedPackage": "From my packages"
   },
   "category": "Category",
   "size": "Size",
@@ -30,9 +32,5 @@
   "choosePieces": "Choose pieces",
   "choosePiecesTitle": "The number of pieces and the difficulty are chosen when you start a round",
   "noneMatchTitle": "No pictures match",
-  "noneMatchHelp": "Try other choices.",
-  "package": "Package",
-  "private": "View private",
-  "access": "Public, private or package",
-  "public": "View public"
+  "noneMatchHelp": "Try other choices."
 }

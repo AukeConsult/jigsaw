@@ -4,8 +4,10 @@
   "difficulty": "Poziom trudności",
   "kind": "Rodzaj",
   "kinds": {
-    "jigsaw": "Gotowe układanki",
-    "picture": "Obrazki"
+    "jigsaw": "Wstępnie pocięta układanka",
+    "picture": "Obrazek",
+    "package": "Pakiet",
+    "addedPackage": "Z moich pakietów"
   },
   "category": "Kategoria",
   "size": "Rozmiar",
@@ -30,9 +32,5 @@
   "choosePieces": "Wybierz elementy",
   "choosePiecesTitle": "Liczbę elementów i poziom trudności wybierasz, gdy zaczynasz rundę",
   "noneMatchTitle": "Żaden obrazek nie pasuje",
-  "noneMatchHelp": "Spróbuj innych ustawień.",
-  "package": "Pakiet",
-  "private": "Widok prywatny",
-  "access": "Publiczne, prywatne lub pakiet",
-  "public": "Widok publiczny"
+  "noneMatchHelp": "Spróbuj innych ustawień."
 }

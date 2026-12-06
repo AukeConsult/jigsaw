@@ -84,7 +84,7 @@ describe("a package among the pictures", () => {
     const facets = JigsawSearch.facets([], { sort: "new", limit: 36, page: 1 });
     const two = [pack("one", { categories: ["nature/forest"], ownerUid: "karin" }), pack("two", { categories: ["animals"], ownerUid: "leif" })] as PackageItem[];
     const all = HomeFeed.counted(facets, two, { sort: "new", limit: 36, page: 1 });
-    expect(all).toMatchObject({ total: 0, packages: 2, visibilities: { public: 2, package: 2 }, categories: { nature: 1, "nature/forest": 1, animals: 1 } });
+    expect(all).toMatchObject({ total: 0, packages: 2, kinds: { package: 2 }, categories: { nature: 1, "nature/forest": 1, animals: 1 } });
     expect(all.owners.map((o) => [o.id, o.count])).toEqual([["karin", 1], ["leif", 1]]);
     const chosen = HomeFeed.counted(facets, two, { sort: "new", limit: 36, page: 1, owners: ["leif"], categories: ["animals"] });
     expect(chosen.packages).toBe(1);
@@ -143,15 +143,16 @@ describe("what the filter lets through", () => {
 
   it("lets a package through when nothing is chosen, or only lists that are empty", () => {
     expect(through({})).toBe(true);
-    expect(through({ kinds: [], categories: [], sizes: [], difficulties: [], motives: [], owners: [], visibilities: [], text: "" })).toBe(true);
+    expect(through({ kinds: [], categories: [], sizes: [], difficulties: [], motives: [], owners: [], text: "" })).toBe(true);
   });
 
-  it("by access: with Public or Package, not with Private alone", () => {
-    expect(through({ visibilities: ["public"] })).toBe(true);
-    expect(through({ visibilities: ["package"] })).toBe(true);
-    expect(through({ visibilities: ["private", "package"] })).toBe(true);
-    expect(through({ visibilities: ["private", "public"] })).toBe(true);
-    expect(through({ visibilities: ["private"] })).toBe(false);
+  it("by kind: only when Package is chosen, or no kind is (Picture and Ready jigsaw leave a package out)", () => {
+    expect(through({ kinds: ["package"] })).toBe(true);
+    expect(through({ kinds: ["picture", "package"] })).toBe(true);
+    expect(through({ kinds: ["picture", "jigsaw", "package"] })).toBe(true);
+    expect(through({ kinds: ["picture"] })).toBe(false);
+    expect(through({ kinds: ["jigsaw"] })).toBe(false);
+    expect(through({ kinds: ["picture", "jigsaw"] })).toBe(false);
   });
 
   it("by category, words and who made it, as a picture is", () => {
@@ -166,12 +167,6 @@ describe("what the filter lets through", () => {
     expect(pack("none").matchesFilter({ owners: [NO_OWNER] })).toBe(true);
   });
 
-  it("not when only ready jigsaws are asked for", () => {
-    expect(through({ kinds: ["picture"] })).toBe(true);
-    expect(through({ kinds: ["picture", "jigsaw"] })).toBe(true);
-    expect(through({ kinds: ["jigsaw"] })).toBe(false);
-  });
-
   it("not when something is asked that a package can not have", () => {
     expect(through({ sizes: ["small"] })).toBe(false);
     expect(through({ difficulties: ["easy"] })).toBe(false);
@@ -181,7 +176,7 @@ describe("what the filter lets through", () => {
   });
 
   it("never stops an information or an offer: they are not content", () => {
-    const asked: Partial<JigsawQuery> = { visibilities: ["private"], categories: ["animals"], text: "nothing", favorites: true, sizes: ["small"] };
+    const asked: Partial<JigsawQuery> = { kinds: ["picture"], categories: ["animals"], text: "nothing", favorites: true, sizes: ["small"] };
     expect(info("i").matchesFilter(asked)).toBe(true);
     expect(offer("o").matchesFilter(asked)).toBe(true);
   });

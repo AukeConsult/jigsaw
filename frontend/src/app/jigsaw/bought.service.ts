@@ -35,4 +35,9 @@ export class BoughtService {
   async get(userId: string, packageId: string): Promise<void> {
     await firstValueFrom(this.http.put(`${this.base(userId)}/${encodeURIComponent(packageId)}`, {}));
   }
+
+  /** leaves the package again: it is as it was before it was added (the rounds already played are kept) */
+  async leave(userId: string, packageId: string): Promise<void> {
+    await firstValueFrom(this.http.delete(`${this.base(userId)}/${encodeURIComponent(packageId)}`));
+  }
 }

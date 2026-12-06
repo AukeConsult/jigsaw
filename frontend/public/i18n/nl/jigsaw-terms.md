@@ -20,7 +20,7 @@ Je mag alleen foto's toevoegen die je legaal mag publiceren. Door een foto toe t
 - herkenbare personen toestemming hebben gegeven, en bij kinderen hun ouders of voogden,
 - hij niets illegaals, beledigends, haatdragends of seksueel expliciets bevat, en niets dat de privacy van een ander schendt.
 
-**Een foto die je openbaar maakt of in een pakket stopt, moet je eigen oorspronkelijke werk zijn.** Toestemming van een ander is daarvoor niet genoeg. Een foto die met AI is gemaakt, is alleen toegestaan als dat duidelijk is vermeld. Een foto die je privé houdt, mag ook een foto zijn waarvoor je toestemming hebt.
+**Een foto die je openbaar maakt of in een pakket stopt, moet je eigen oorspronkelijke werk zijn.** Toestemming van een ander is daarvoor niet genoeg. Een foto die met AI is gemaakt, is alleen toegestaan als dat duidelijk is vermeld. Je vermeldt dat door voor de foto de categorie **Door AI gegenereerd** te kiezen. Een foto die je privé houdt, mag ook een foto zijn waarvoor je toestemming hebt.
 
 Alleen jij bent verantwoordelijk voor de foto's die je toevoegt. Als een foto het auteursrecht, de privacy of andere rechten van iemand schendt, zijn het risico en eventuele claims voor jou. Je moet minstens 13 jaar zijn om een account te hebben en in te loggen; een jonger kind heeft toestemming van een ouder of voogd nodig.
 
@@ -43,7 +43,7 @@ Hoe we met persoonsgegevens omgaan, staat in de [privacyverklaring](/play/info/p
 
 ### Voor uitgevers
 
-Uitgevers mogen foto's in pakketten bundelen en aan andere gebruikers verkopen. Door een pakket te koop aan te bieden bevestig je dat elke foto erin je eigen oorspronkelijke werk is en dat een foto die met AI is gemaakt duidelijk als zodanig is vermeld. Toestemming om een foto te publiceren of te delen is niet genoeg.
+Uitgevers mogen foto's in pakketten bundelen en aan andere gebruikers verkopen. Door een pakket te koop aan te bieden bevestig je dat elke foto erin je eigen oorspronkelijke werk is en dat een foto die met AI is gemaakt duidelijk als zodanig is vermeld (met de categorie **Door AI gegenereerd**). Toestemming om een foto te publiceren of te delen is niet genoeg.
 
 Je bent verantwoordelijk voor de inhoud en de prijs van je pakketten, en voor eventuele belasting over je inkomsten. Als iemand stelt dat een foto in je pakket zijn of haar rechten schendt, zijn het risico en eventuele claims voor jou, ook terugbetalingen aan kopers.
 
@@ -57,7 +57,7 @@ Wij mogen een foto of een pakket verwijderen, of een account sluiten, dat deze v
 
 Je kunt je eigen foto's altijd verwijderen.
 
-Je kunt je account altijd verwijderen, op de accountpagina. De afbeeldingen, kant-en-klare puzzels en rondes worden mee verwijderd, ook wat anderen op de afbeeldingen hebben gespeeld, en de pakketten die je hebt toegevoegd of gekocht zijn dan ook weg. Dit kan niet ongedaan worden gemaakt. Een uitgever verwijdert eerst zijn eigen pakketten. Het centrale inlogaccount, dat meerdere van onze apps delen, wordt niet mee verwijderd; schrijf ons als je het verwijderd wilt hebben.
+Je kunt je account altijd verwijderen, op de accountpagina. De afbeeldingen, voorgesneden puzzels en rondes worden mee verwijderd, ook wat anderen op de afbeeldingen hebben gespeeld, en de pakketten die je hebt toegevoegd of gekocht zijn dan ook weg. Dit kan niet ongedaan worden gemaakt. Een uitgever verwijdert eerst zijn eigen pakketten. Het centrale inlogaccount, dat meerdere van onze apps delen, wordt niet mee verwijderd; schrijf ons als je het verwijderd wilt hebben.
 
 **Als een pakket dat je hebt gekocht, of een foto daarin, wordt verwijderd, krijg je je geld terug.** Dat geldt zowel wanneer wij het verwijderen als wanneer de uitgever dat doet. Je krijgt de volledige prijs van het pakket terug. De uitgever draagt de terugbetaling.
 
@@ -69,4 +69,4 @@ Als je vindt dat een foto jouw rechten schendt, schrijf dan naar [karinauke2@gma
 
 Wij kunnen deze voorwaarden aanpassen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 5 december 2026*
+*Laatst bijgewerkt: 6 december 2026*

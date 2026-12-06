@@ -19,8 +19,8 @@ export interface ChallengeListing {
 
 /**
  * **Challenges as a list**: **the rounds of one picture with the same number of pieces and the same difficulty are one challenge**, shown as one card (the id the rounds linked by the Challenge button share, `PlaySpec.challengeId`, is not what
- * groups them here: such rounds are of the same size and difficulty anyway). **A challenge is two rounds or more**: one round alone has nothing to be compared with. The rules of the list are here (what is one challenge, who is first, which round the card leads to, and where in
- * the list a challenge stands); the server reads the rounds and decides which of them the person may see (`Plays.listedForAll`), and gives them to these as they are.
+ * groups them: such rounds are of the same size and difficulty anyway; it is what lets a **private** round into the challenge of its players, `inCircle`). **A challenge is two rounds or more**: one round alone has nothing to be compared with. The rules of the list are here (what is one challenge, who is first, which round the card leads to, and where in
+ * the list a challenge stands); the server reads the rounds and decides which of them the person may see (`Plays.listedPublic` for the public list; for the list of their own also their own rounds and the circle), and gives them to these as they are.
  * **Only a finished round takes part** (solved, with a piece moved in it, `updatedAt`): one that is going or only opened has no result to compare.
  */
 export class Challenges {
@@ -30,7 +30,7 @@ export class Challenges {
   static readonly MIN = 2;
   /**
    * **The fields of a round the list of challenges needs, and no others**: the database is asked for these only (`select`), so the cut, the look, the login and the width of the store, which a round holds too, are not read. They are what is told of a round on a
-   * card, and what decides whether it is listed (`Plays.listedForAll`), of one challenge (`same`) and in what order (`ranked`, `head`). A round read with only these is made whole with the defaults of `Plays.stored`.
+   * card, and what decides whether it is listed (`Plays.listedPublic`), of one challenge (`same`) and in what order (`ranked`, `head`). A round read with only these is made whole with the defaults of `Plays.stored`.
    */
   static readonly FIELDS = ['userId', 'userName', 'status', 'startedAt', 'updatedAt', 'solvedAt', 'matched', 'total', 'elapsedMs', 'timed', 'snapPercent', 'private', 'fresh', 'challengeId'] as const;
 
@@ -60,10 +60,23 @@ export class Challenges {
 
   /**
    * **The whole challenge of a round, for its page**: the finished rounds among `seen` that are of the same number of pieces and difficulty as `lead`, the shortest time first, all of them (a card shows only the top `SHOWN`). The lead round is
-   * in it when it is finished; `seen` is what the asker may see, which the server decides (`Plays.listedForAll`). One round alone is a result too: the page of a challenge is for whoever holds the id of a round.
+   * in it when it is finished; `seen` is what the asker may see, which the server decides (`Plays.listedPublic`, their own, and the circle). One round alone is a result too: the page of a challenge is for whoever holds the id of a round.
    */
   static results(jigsaw: Pick<JigsawSpec, 'snapPercent' | 'lineWidth' | 'lineColor' | 'backColor'>, lead: PlaySpec, seen: readonly PlaySpec[]): PlaySpec[] {
     return Challenges.ranked(seen.filter((p) => Challenges.counts(p) && Challenges.same(jigsaw, p, lead)));
+  }
+
+  /**
+   * **Whether a round is in the circle of a challenge**: it shares its `challengeId` (every round linked by the Challenge button has the same one, also the first, whose own id it is), so a friend's private round is shown in the
+   * challenge it is in, to those in it. `circle` are the ids that name the challenge for the person (the `challengeId` of their rounds in it and their rounds' own ids, which others may name); none: nobody is in a circle.
+   */
+  static inCircle(play: Pick<PlaySpec, 'id' | 'challengeId'>, circle: ReadonlySet<string>): boolean {
+    return circle.has(play.id) || (!!play.challengeId && circle.has(play.challengeId));
+  }
+
+  /** The ids that name the challenge of these rounds, as `inCircle` asks for them: the ids of the rounds and the `challengeId` they carry. */
+  static circleOf(rounds: readonly Pick<PlaySpec, 'id' | 'challengeId'>[]): Set<string> {
+    return new Set(rounds.flatMap((p) => (p.challengeId ? [p.id, p.challengeId] : [p.id])));
   }
 
   /**

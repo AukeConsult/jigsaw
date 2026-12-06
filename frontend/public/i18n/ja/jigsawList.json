@@ -4,8 +4,10 @@
   "difficulty": "難易度",
   "kind": "種類",
   "kinds": {
-    "jigsaw": "完成済みパズル",
-    "picture": "画像"
+    "jigsaw": "カット済みパズル",
+    "picture": "画像",
+    "package": "パッケージ",
+    "addedPackage": "マイパッケージから"
   },
   "category": "カテゴリー",
   "size": "サイズ",
@@ -30,9 +32,5 @@
   "choosePieces": "ピースを選ぶ",
   "choosePiecesTitle": "ピースの数と難易度は、ラウンドを始めるときに選びます",
   "noneMatchTitle": "該当する画像がありません",
-  "noneMatchHelp": "ほかの条件を試してください。",
-  "package": "パッケージ",
-  "private": "非公開",
-  "access": "公開、非公開、パッケージ",
-  "public": "公開"
+  "noneMatchHelp": "ほかの条件を試してください。"
 }

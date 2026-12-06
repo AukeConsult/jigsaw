@@ -58,7 +58,7 @@
   "kindTitle": "Mitä teet?",
   "kindPicture": "Kuva",
   "kindPictureHelp": "Palojen määrä ja vaikeustaso valitaan kierrosta aloitettaessa.",
-  "kindJigsaw": "Valmis palapeli",
+  "kindJigsaw": "Valmiiksi leikattu palapeli",
   "kindJigsawHelp": "Valitset palojen määrän ja vaikeustason nyt.",
   "limitCount": "{{ count }}/{{ max }} kuvaa käytössä.",
   "limitFull": "Sinulla on {{ max }} kuvaa, enempää ei kaikille avoimella tilillä voi olla. Lukitse tili käyttäjätunnuksella ja salasanalla tai poista kuva.",

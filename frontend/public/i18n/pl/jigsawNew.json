@@ -71,7 +71,7 @@
   "kindTitle": "Co tworzysz?",
   "kindPicture": "Obrazek",
   "kindPictureHelp": "Liczbę elementów i poziom trudności wybierają osoby, które zaczynają rundę.",
-  "kindJigsaw": "Gotową układankę",
+  "kindJigsaw": "Wstępnie pociętą układankę",
   "kindJigsawHelp": "Liczbę elementów i poziom trudności wybierasz teraz.",
   "limitCount": "Wykorzystano obrazków: {{ count }} z {{ max }}.",
   "limitFull": "Masz {{ max }} obrazków, czyli tyle, ile najwyżej może mieć konto otwarte dla wszystkich. Zablokuj je nazwą użytkownika i hasłem albo usuń jakiś obrazek.",

@@ -36,7 +36,7 @@ function setup() {
     jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id),
     shareSecret: TEST_KEY_SECRET,
     site: SITE, // (the card of a preview is made as the app makes it: none is given)
-    bought: { list: async () => [], add: async () => {} },
+    bought: { list: async () => [], add: async () => {}, remove: async () => {} },
     feedInfo: noTiles().feedInfo,
     feedOffers: noTiles().feedOffers,
     feedPackages: noTiles().feedPackages,
@@ -268,7 +268,8 @@ describe("a round of a private or hidden picture", () => {
     expect((await call("get", "/jigsaw-users/anna/plays")).body).toEqual([]);
     expect(((await call("get", "/jigsaw-rounds", "cy")).body as { games: unknown[] }).games).toEqual([]);
     // their own, told as private, with a word that there is no choice
-    for (const games of [(await call("get", "/jigsaw-users/anna/plays", "anna")).body, (await call("get", "/jigsaw-rounds", "anna")).body.games]) {
+    expect(((await call("get", "/jigsaw-rounds", "anna")).body as { games: unknown[] }).games).toEqual([]); // not in the public list, their own not either
+    for (const games of [(await call("get", "/jigsaw-users/anna/plays", "anna")).body, (await call("get", "/jigsaw-rounds?scope=mine", "anna")).body.games]) {
       expect(games).toHaveLength(1);
       expect(games[0].play.private).toBe(true);
       expect(games[0].jigsaw.onlyPrivate).toBe(true);

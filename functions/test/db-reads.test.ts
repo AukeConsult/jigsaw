@@ -43,7 +43,7 @@ async function setup() {
     feedOffers: counting(feeds.feedOffers, asked, "offers"),
     feedPackages: counting(packages, asked, "packages"),
     packagePictures: counting(picturesOf, asked, "packagePictures"),
-    bought: { list: async () => [], add: async () => {} },
+    bought: { list: async () => [], add: async () => {}, remove: async () => {} },
     now: () => clock.now,
   });
   const as = (who: string) => request.agent(app).set("X-Jigsaw-User", who);
@@ -79,17 +79,21 @@ describe("what a read of the database asks for", () => {
     expect(await plays.listOfUser("nobody")).toEqual([]);
   });
 
-  it("asks for a person's rounds once on the home page, however many private pictures there are, and not at all for nobody", async () => {
+  it("asks for no rounds on the home page (only public pictures are on it, whoever asks), and for a person's rounds once when the solved ones are asked for, and not at all for nobody", async () => {
     const t = await setup();
     await t.plays.create(t.privates[1].id, round("bo"), {});
     t.reset();
     const page = await t.as("bo").get("/jigsaw/api/jigsaw-search/home");
     expect(page.status).toBe(200);
-    expect((page.body.entries as { picture?: JigsawSpec }[]).map((e) => e.picture?.name).sort()).toEqual(["Private 1", "Ready"]);
-    expect(t.asked["plays.listOfUser"]).toBe(1);
-    expect(t.asked["plays.list"]).toBeUndefined(); // not one question for each private picture
+    expect((page.body.entries as { picture?: JigsawSpec }[]).map((e) => e.picture?.name).sort()).toEqual(["Ready"]); // a private picture is not on it, not even for a player with a round on it
+    expect(t.asked["plays.listOfUser"]).toBeUndefined();
+    expect(t.asked["plays.list"]).toBeUndefined();
     t.reset();
-    await request(t.app).get("/jigsaw/api/jigsaw-search/home");
+    expect((await t.as("bo").get("/jigsaw/api/jigsaw-search/home?solved=true")).status).toBe(200);
+    expect(t.asked["plays.listOfUser"]).toBe(1);
+    expect(t.asked["plays.list"]).toBeUndefined(); // not one question for each picture
+    t.reset();
+    await request(t.app).get("/jigsaw/api/jigsaw-search/home?solved=true");
     expect(t.asked["plays.listOfUser"]).toBeUndefined();
   });
 

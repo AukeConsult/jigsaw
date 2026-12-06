@@ -1,6 +1,6 @@
 {
   "title": "Wiele naraz",
-  "intro": "Wybierz obrazki ze swojego komputera, a potem zamień je w gotowe układanki (z rozmiarem i poziomem trudności wybranymi tutaj) albo zapisz je jako obrazki, w których osoba grająca sama wybiera liczbę elementów i poziom trudności. Tak czy inaczej AI ustawia kategorie i nazwę każdego z nich.",
+  "intro": "Wybierz obrazki ze swojego komputera, a potem zamień je w wstępnie pocięte układanki (z rozmiarem i poziomem trudności wybranymi tutaj) albo zapisz je jako obrazki, w których osoba grająca sama wybiera liczbę elementów i poziom trudności. Tak czy inaczej AI ustawia kategorie i nazwę każdego z nich.",
   "sectionSettings": "Rozmiar i poziom trudności",
   "pieces": "Liczba elementów",
   "width": "Szerokość obrazka (px)",

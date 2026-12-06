@@ -1,23 +1,12 @@
 <ng-container *transloco="let t">
-  @if (shows('visibilities')) {
-    <!-- public, private and package, always there at the top (they do not depend on what pictures there are): any of them; none or all is every picture -->
-    <fieldset class="mb-2">
-      <legend class="form-label">{{ t('jigsawList.access') || 'Public, private or package' }}</legend>
-      <div class="choice-group">
-        @for (v of visibilities; track v) {
-          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('visibilities', v)" [class.btn-outline-secondary]="!chosen('visibilities', v)" [attr.aria-pressed]="chosen('visibilities', v)" (click)="toggle('visibilities', v)"><i class="bi" [class]="v === 'private' ? 'bi-lock' : v === 'package' ? 'bi-box-seam' : 'bi-globe2'" aria-hidden="true"></i> {{ t('jigsawList.' + v) || v }}@if (chosen('visibilities', v)) {<span class="choice-count">{{ count('visibilities', v) }}</span>}</button>
-        }
-      </div>
-    </fieldset>
-  }
   <!-- every choice is a row of small buttons (`choice-group` in styles.scss, the same format as the forms), the chosen ones filled, with how many jigsaws each has -->
-  @if (shows('kinds') && shownKinds().length) {
-    <!-- what the entry is: a ready jigsaw (cut already) or a picture (cut in each round) -->
+  @if (shows('kinds') && showKinds()) {
+    <!-- what the tile is: a picture (cut in each round), a ready cut (a jigsaw cut already), a package, or From my packages (the pictures of the packages the person has added). Only the ones there are, and only while there are two to choose between: any of them; none or all is everything -->
     <fieldset class="mb-2">
       <legend class="form-label">{{ t('jigsawList.kind') || 'Type' }}</legend>
       <div class="choice-group">
         @for (k of shownKinds(); track k) {
-          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('kinds', k)" [class.btn-outline-secondary]="!chosen('kinds', k)" [attr.aria-pressed]="chosen('kinds', k)" (click)="toggle('kinds', k)"><i class="bi" [class]="k === 'picture' ? 'bi-image' : 'bi-puzzle'" aria-hidden="true"></i> {{ t('jigsawList.kinds.' + k) || k }}@if (chosen('kinds', k)) {<span class="choice-count">{{ count('kinds', k) }}</span>}</button>
+          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('kinds', k)" [class.btn-outline-secondary]="!chosen('kinds', k)" [attr.aria-pressed]="chosen('kinds', k)" (click)="toggle('kinds', k)"><i class="bi" [class]="k === 'picture' ? 'bi-image' : k === 'package' ? 'bi-box-seam' : k === 'addedPackage' ? 'bi-bag-check' : 'bi-puzzle'" aria-hidden="true"></i> {{ t('jigsawList.kinds.' + k) || k }}@if (chosen('kinds', k)) {<span class="choice-count">{{ count('kinds', k) }}</span>}</button>
         }
       </div>
     </fieldset>

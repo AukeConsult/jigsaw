@@ -76,7 +76,7 @@
     "ask": "Slette {{ name }} ({{ username }}) for godt?",
     "askNameless": "Slette denne kontoen for godt?",
     "removes": "Dette fjernes:",
-    "pictures": "kontoens bilder og ferdige puslespill, også rundene og favorittene andre har på dem",
+    "pictures": "kontoens bilder og ferdigkuttede puslespill, også rundene og favorittene andre har på dem",
     "rounds": "kontoens runder og favoritter",
     "packages": "pakkene kontoen har lagt til eller kjøpt",
     "rest": "kontoens navn, bilde og innstillinger, og informasjonen og tilbudene den har skrevet",

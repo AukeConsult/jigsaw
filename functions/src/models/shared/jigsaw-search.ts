@@ -3,7 +3,7 @@ import { JigsawTexts } from './jigsaw-texts';
 import { JigsawMotives, MotiveLevel } from './motive';
 import { pieceGrid } from './jigsaw';
 import { JigsawSettings, JigsawSpec } from './jigsaw-settings';
-import { JIGSAW_KINDS, JigsawKind, JigsawKinds } from './jigsaw-kind';
+import { FILTER_KINDS, FilterKind, JigsawKinds } from './jigsaw-kind';
 
 // Looking for jigsaws: the summary a list needs, what is worked out from a jigsaw to match it, and the search itself (what matches, the counts, the order and the pages). The jigsaws
 // are read from Firestore as the newest ones (see `functions/src/jigsaw/jigsaw-search.ts`), and everything here is done on those summaries.
@@ -32,6 +32,8 @@ export const SEARCH_PAGE = 36;
 export const SEARCH_PAGE_MAX = 100;
 /** What stands for "no owner" among the owners (a jigsaw from before owners has none): not a user id, so no user can have it. */
 export const NO_OWNER = '~none';
+/** The packages somebody has added, when there are none (a visitor, or a search that does not know who asks): no picture is From my packages. */
+const NO_PACKAGES: ReadonlySet<string> = new Set();
 /** The most owners one search can ask for. */
 export const SEARCH_MAX_OWNERS = 10;
 /** The longest free text a search takes. */
@@ -122,13 +124,6 @@ export interface MineAnswer {
 /** what the list of the user's own pictures can be narrowed to: who sees them, or the recommended ones */
 export type MineShown = 'everyone' | 'owner' | 'hidden' | 'recommended' | 'package';
 
-/**
- * What a filter asks for about access: public (everybody), private (only the owner and the players) and package (only the pictures of packages). **A picture of a package is public, by definition**, so it is among the
- * public ones and among the package ones: ticking Package alone narrows to them. A hidden jigsaw is none of them: it is only found when no choice is made.
- */
-export const FILTER_VISIBILITIES = ['public', 'private', 'package'] as const;
-export type FilterVisibility = (typeof FILTER_VISIBILITIES)[number];
-
 /** How many jigsaws there are for each choice a filter has, the way the person would see it with the other choices made: what to tick, and how many each tick would give. */
 export interface JigsawFacets {
   /** how many jigsaws match everything that is chosen */
@@ -139,12 +134,10 @@ export interface JigsawFacets {
   categories: Record<string, number>;
   sizes: Record<string, number>;
   difficulties: Record<string, number>;
-  /** by kind: a ready jigsaw or a picture (only the kinds that there are entries of are there) */
+  /** by kind: a ready jigsaw or a picture (only the kinds that there are entries of are there); the home page's counts add the packages (`HomeFeed.counted`) */
   kinds: Record<string, number>;
   /** by level of the motive difficulty (only the levels that jigsaws have are there) */
   motives: Record<string, number>;
-  /** by choice of access: public, private, package (only the ones that jigsaws have are there) */
-  visibilities: Record<string, number>;
   /** the users who made the jigsaws, by name, each with how many; the jigsaws from before owners are one more, with `NO_OWNER` as the id and no name, last */
   owners: { id: string; name: string; count: number }[];
 }
@@ -158,8 +151,8 @@ export interface JigsawQuery {
   categories?: string[];
   sizes?: SizeClass[];
   difficulties?: Difficulty[];
-  /** the kinds: ready jigsaws, pictures, or both (a picture is cut in each round, a ready jigsaw is cut already) */
-  kinds?: JigsawKind[];
+  /** the kinds: ready jigsaws, pictures, packages, or any of them (a picture is cut in each round, a ready jigsaw is cut already, a package holds pictures: only its tile matches `package`) */
+  kinds?: FilterKind[];
   /** levels of the motive difficulty (a jigsaw that has none is never found by it) */
   motives?: MotiveLevel[];
   /** the users (UIDs) whose jigsaws are looked for (at most `SEARCH_MAX_OWNERS`) */
@@ -172,8 +165,6 @@ export interface JigsawQuery {
   solved?: true;
   /** only the jigsaws that have been played in two rounds or more (the star of a tile, `HomeFeed.ROUNDS_MARKED`; the engine finds them) */
   starred?: true;
-  /** who sees the jigsaws: public, private, or both (any of them; the route has already left out the ones the person may not find) */
-  visibilities?: FilterVisibility[];
   sort: SearchSort;
   limit: number;
   /** from 1 */
@@ -189,7 +180,7 @@ export class JigsawSearch {
       if (v === undefined || v === '') return undefined;
       return typeof v === 'string' ? v : { error: `${name} must be text.` };
     };
-    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'visibilities', 'sort', 'limit', 'page'] as const;
+    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'sort', 'limit', 'page'] as const;
     const fields = Object.fromEntries(names.map((n) => [n, text(n)])) as Record<string, string | undefined | { error: string }>;
     for (const v of Object.values(fields)) if (v && typeof v === 'object') return v;
     const f = fields as Partial<Record<(typeof names)[number], string>>;
@@ -201,7 +192,7 @@ export class JigsawSearch {
       if (wrong !== undefined) return { error: `"${wrong}" is not allowed in ${name}.` };
       return values.length > most ? { error: `At most ${most} can be asked for in ${name}.` } : values;
     };
-    const kinds = list(f.kinds, 'kinds', (x) => JigsawKinds.is(x), JIGSAW_KINDS.length);
+    const kinds = list(f.kinds, 'kinds', (x) => JigsawKinds.isFilter(x), FILTER_KINDS.length);
     if (!Array.isArray(kinds)) return kinds;
     const categories = list(f.categories, 'categories', (x) => JigsawCategories.of(x) !== undefined, SEARCH_MAX_CATEGORIES);
     if (!Array.isArray(categories)) return categories;
@@ -213,8 +204,6 @@ export class JigsawSearch {
     if (!Array.isArray(motives)) return motives;
     const owners = list(f.owners, 'owners', (x) => x === NO_OWNER || (x.length > 0 && x.length <= 60 && !/[/\s~]/.test(x)), SEARCH_MAX_OWNERS);
     if (!Array.isArray(owners)) return owners;
-    const visibilities = list(f.visibilities, 'visibilities', (x) => FILTER_VISIBILITIES.some((v) => v === x), FILTER_VISIBILITIES.length);
-    if (!Array.isArray(visibilities)) return visibilities;
     const words = (f.text ?? '').trim().replace(/\s+/g, ' ');
     if (words.length > SEARCH_MAX_TEXT) return { error: `The text can be at most ${SEARCH_MAX_TEXT} characters.` };
     if (f.favorites !== undefined && f.favorites !== 'true' && f.favorites !== '1') return { error: 'The favorites must be true.' };
@@ -232,7 +221,7 @@ export class JigsawSearch {
     if (typeof page === 'object') return page;
     return {
       query: {
-        ...(kinds.length ? { kinds: kinds as JigsawKind[] } : {}),
+        ...(kinds.length ? { kinds: kinds as FilterKind[] } : {}),
         ...(categories.length ? { categories } : {}),
         ...(sizes.length ? { sizes: sizes as SizeClass[] } : {}),
         ...(difficulties.length ? { difficulties: difficulties as Difficulty[] } : {}),
@@ -242,7 +231,6 @@ export class JigsawSearch {
         ...(f.favorites !== undefined ? { favorites: true as const } : {}),
         ...(f.solved !== undefined ? { solved: true as const } : {}),
         ...(f.starred !== undefined ? { starred: true as const } : {}),
-        ...(visibilities.length ? { visibilities: visibilities as FilterVisibility[] } : {}),
         sort: (f.sort as SearchSort | undefined) ?? 'new',
         limit: limit === -1 ? SEARCH_PAGE : limit,
         page: page === -1 ? 1 : page,
@@ -250,31 +238,26 @@ export class JigsawSearch {
     };
   }
 
-  /** Whether a jigsaw is what the query asks for: any of each list, every list, and the text. */
-  static matches(jigsaw: JigsawSummary, query: JigsawQuery): boolean {
+  /** The choices of the row "What it is" a jigsaw is among: its kind, and From my packages when it is a picture of a package the asker has added (`added`: the ids of those packages, which the service knows). */
+  static kindsOf(jigsaw: Pick<JigsawSummary, 'kind' | 'packageId'>, added: ReadonlySet<string> = NO_PACKAGES): FilterKind[] {
+    return [JigsawKinds.of(jigsaw), ...(jigsaw.packageId && added.has(jigsaw.packageId) ? (['addedPackage'] as const) : [])];
+  }
+
+  /**
+   * Whether a jigsaw is what the query asks for: any of each list, every list, and the text. `added` are the ids of the packages the person who asks has added: only they make a picture match From my packages (none: no picture does, so a
+   * visitor never finds any).
+   */
+  static matches(jigsaw: JigsawSummary, query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES): boolean {
     const index = JigsawIndex.of(jigsaw);
     return (
-      (!query.kinds?.length || query.kinds.includes(JigsawKinds.of(jigsaw))) &&
+      (!query.kinds?.length || JigsawSearch.kindsOf(jigsaw, added).some((kind) => query.kinds!.includes(kind))) &&
       (!query.categories?.length || query.categories.some((key) => (index.tags ?? []).includes(key))) &&
       (!query.sizes?.length || JigsawIndex.sizeClassesOf(jigsaw).some((s) => query.sizes!.includes(s))) &&
       (!query.difficulties?.length || JigsawIndex.levelsOf(jigsaw).some((d) => query.difficulties!.includes(d))) &&
       (!query.motives?.length || (!!index.motive && query.motives.includes(index.motive))) &&
       (!query.owners?.length || query.owners.includes(jigsaw.ownerUid ?? NO_OWNER)) &&
-      (!query.visibilities?.length || JigsawSearch.isAmong(jigsaw, query.visibilities)) &&
       JigsawSearch.hasWords(jigsaw, query.text)
     );
-  }
-
-  /** The choices of access this jigsaw is among (see `FILTER_VISIBILITIES`): a picture of a package is public and a package picture. */
-  static accessOf(jigsaw: Pick<JigsawSummary, 'visibility' | 'packageId'>): FilterVisibility[] {
-    if (jigsaw.packageId) return ['public', 'package'];
-    const seen = jigsaw.visibility ?? 'everyone';
-    return seen === 'everyone' ? ['public'] : seen === 'owner' ? ['private'] : [];
-  }
-
-  /** Whether the jigsaw is among any of these choices. */
-  static isAmong(jigsaw: Pick<JigsawSummary, 'visibility' | 'packageId'>, visibilities: readonly FilterVisibility[]): boolean {
-    return JigsawSearch.accessOf(jigsaw).some((choice) => visibilities.includes(choice));
   }
 
   /** Whether every word of the text is in the name, the author or the description of the jigsaw, in any language it has them in (a part of a word is enough, case does not matter); no text matches all. */
@@ -288,8 +271,8 @@ export class JigsawSearch {
    * The counts for a filter, over these jigsaws: for each list, how many jigsaws there are for each of its choices when everything else that is chosen is kept and that list is not
    * (so ticking one more in the list is what the number says), and in all how many match everything. A choice that no jigsaw has is not there; the owners are by name.
    */
-  static facets(items: readonly JigsawSummary[], query: JigsawQuery): JigsawFacets {
-    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners' | 'visibilities') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }));
+  static facets(items: readonly JigsawSummary[], query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES): JigsawFacets {
+    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }, added));
     const count = (found: readonly JigsawSummary[], keysOf: (j: JigsawSummary) => string[]): Record<string, number> => {
       const counts: Record<string, number> = {};
       for (const j of found) for (const key of keysOf(j)) counts[key] = (counts[key] ?? 0) + 1;
@@ -303,13 +286,12 @@ export class JigsawSearch {
       owners.set(id, seen);
     }
     return {
-      total: items.filter((j) => JigsawSearch.matches(j, query)).length,
-      kinds: count(without('kinds'), (j) => [JigsawKinds.of(j)]),
+      total: items.filter((j) => JigsawSearch.matches(j, query, added)).length,
+      kinds: count(without('kinds'), (j) => JigsawSearch.kindsOf(j, added)),
       categories: count(without('categories'), (j) => JigsawIndex.tagsOf(j.categories)),
       sizes: count(without('sizes'), (j) => JigsawIndex.sizeClassesOf(j)),
       difficulties: count(without('difficulties'), (j) => JigsawIndex.levelsOf(j)),
       motives: count(without('motives'), (j) => (j.motive ? [j.motive] : [])),
-      visibilities: count(without('visibilities'), (j) => JigsawSearch.accessOf(j)),
       owners: [...owners.values()].sort((a, b) => (a.id === NO_OWNER ? 1 : 0) - (b.id === NO_OWNER ? 1 : 0) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })), // no owner last
     };
   }

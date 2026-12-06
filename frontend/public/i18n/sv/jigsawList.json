@@ -4,8 +4,10 @@
   "difficulty": "Svårighetsgrad",
   "kind": "Vad det är",
   "kinds": {
-    "jigsaw": "Färdiga pussel",
-    "picture": "Bilder"
+    "jigsaw": "Färdigskuret pussel",
+    "picture": "Bild",
+    "package": "Paket",
+    "addedPackage": "Från mina paket"
   },
   "category": "Kategori",
   "size": "Storlek",
@@ -30,9 +32,5 @@
   "choosePieces": "Välj bitar",
   "choosePiecesTitle": "Antal bitar och svårighetsgrad väljs när du startar en rond",
   "noneMatchTitle": "Inga bilder passar",
-  "noneMatchHelp": "Prova andra val.",
-  "package": "Paket",
-  "private": "Visa privat",
-  "access": "Offentligt, privat eller paket",
-  "public": "Visa offentligt"
+  "noneMatchHelp": "Prova andra val."
 }

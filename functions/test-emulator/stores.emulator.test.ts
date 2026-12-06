@@ -388,12 +388,14 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     await firestoreUserStore().changeLogons(first, () => []);
     expect((await raw("jigsaw-users", first)).level).toBeUndefined();
     expect((await raw("jigsaw-users", first)).firebaseUids).toBeUndefined();
-    // a private picture of a verified account is found by that account, not by others
+    // a private picture of a verified account is found in that account's own pictures, never on the home page (public only), and not by others
     await firestoreUserStore().changeLogons(second, () => ["fb-b"]);
     const picture = await api("post", "/jigsaw", second, "tok-b").send({ name: `Private ${suffix}`, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [], ownerUid: second, visibility: "owner" });
     expect(picture.status).toBe(201); // private is for every account (public is for a publisher)
     const found = async (as?: string, tok?: string) => ((await api("get", "/jigsaw-search/home?limit=50", as, tok)).body.entries as { picture?: { id: string } }[]).flatMap((e) => (e.picture ? [e.picture] : [])).map((j) => j.id);
-    expect(await found(second, "tok-b")).toContain(picture.body.id);
+    expect(await found(second, "tok-b")).not.toContain(picture.body.id); // not on the home page, which is public only: not even for its owner
+    const mine = ((await api("get", "/jigsaw-search/mine", second, "tok-b")).body.items as { id: string }[]).map((j) => j.id);
+    expect(mine).toContain(picture.body.id); // its owner finds it among their own pictures
     expect(await found(open)).not.toContain(picture.body.id);
     expect(await found()).not.toContain(picture.body.id);
     await api("delete", `/jigsaw/${picture.body.id}`, second, "tok-b");

@@ -94,11 +94,25 @@ describe("the dialogs of play-have-account", () => {
     const menus = front("helper/menus.ts");
     expect(menus).toContain("(user ? [BRAND, MY_STUFF, PACKAGES, ALL_ROUNDS] : [BRAND, ADD_PICTURE, ALL_ROUNDS])");
     expect(menus).toContain("export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, HOME_INFO, ...mainTail(user)];");
-    expect(menus).toContain("export const packagesMenu: PlayMenu = browseMenu(PACKAGES);");
+    expect(menus).toContain("export const packagesMenu: PlayMenu = browseMenu(PACKAGES);"); // no Packages (it is that page)
+    expect(menus).toContain("[...mainEntries(user).filter((entry) => entry !== leaving), HELP, ...mainTail(user)];"); // no Preferences on any of the pages that browse
     expect(menus).toContain("export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);");
+    // the page of one package: with Packages (the way to the list), without Preferences
+    expect(menus).toContain("export const pictureRoundsMenu: PlayMenu = browseMenu();"); // a picture and its rounds: all of it
+    expect(menus).toContain("export const packageMenu: PlayMenu = browseMenu();");
     const routes = front("../play/play.routes.ts");
     expect(routes).toContain("title: 'Rounds', data: { menu: roundsMenu,");
     expect(routes).toContain("title: 'All packages', data: { menu: packagesMenu,");
+    expect(routes).toContain("title: 'Package', data: { menu: packageMenu,");
+  });
+
+  it("hides in the user menu the entry of the page that is open: Packages, Pictures, Rounds and Add picture (`hideWhenOpen`, which the helper checks against the open address)", () => {
+    const menus = front("helper/menus.ts");
+    expect(menus).toContain("route: '/play/mine/my-packages', hideWhenOpen: true");
+    expect(menus).toContain("route: '/play/mine/pictures', hideWhenOpen: true");
+    expect(menus).toContain("route: '/play/mine/rounds', hideWhenOpen: true");
+    expect(menus).toContain("route: '/play/mine/addpicture', hideWhenOpen: true");
+    expect(front("helper/helper.ts")).toContain("!(item.hideWhenOpen && item.route && this.isOpen(item.route))");
   });
 
   it("has no Delete my account under the question of somebody who is not signed in", () => {

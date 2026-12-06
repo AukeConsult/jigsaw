@@ -4,8 +4,10 @@
   "difficulty": "Difficoltà",
   "kind": "Che cos'è",
   "kinds": {
-    "jigsaw": "Puzzle pronti",
-    "picture": "Immagini"
+    "jigsaw": "Puzzle già tagliato",
+    "picture": "Immagine",
+    "package": "Pacchetto",
+    "addedPackage": "Dai miei pacchetti"
   },
   "category": "Categoria",
   "size": "Dimensione",
@@ -30,9 +32,5 @@
   "choosePieces": "Scegli i pezzi",
   "choosePiecesTitle": "Il numero di pezzi e la difficoltà si scelgono quando inizi una partita",
   "noneMatchTitle": "Nessuna immagine corrisponde",
-  "noneMatchHelp": "Prova altre scelte.",
-  "package": "Pacchetto",
-  "private": "Vista privata",
-  "access": "Pubblico, privato o pacchetto",
-  "public": "Vista pubblica"
+  "noneMatchHelp": "Prova altre scelte."
 }

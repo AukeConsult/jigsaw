@@ -8,6 +8,6 @@ Os puzzles que outros estão a fazer e concluíram, com o último trabalhado pri
 - Uma ronda marcada com **Você** é sua: **Continuar** ou **Eliminar**.
 - Desloque-se para baixo para ver rondas mais antigas.
 - Mostre-as como lista ou como cartões.
-- As suas próprias rondas aparecem sempre na sua lista. Escolha **Ver público** ou **Ver privado** em cada uma; uma ronda de uma imagem privada é sempre privada.
+- As suas próprias rondas públicas aparecem aqui entre as outras. Escolha **Ver público** ou **Ver privado** em cada uma; uma ronda de uma imagem privada é sempre privada, e uma ronda privada não aparece aqui: encontra-a em **As minhas rondas**.
 - Só aparecem as rondas definidas como **Ver público** de imagens que todos veem.
 - Numa ronda sua, **Desafio** envia um convite. Quem receber a ligação vê a ronda e a sua imagem e pode jogá-la, mesmo quando são privadas. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada.

@@ -10,8 +10,6 @@ import { TtlCache } from "../common/ttl-cache";
 
 /** The most plays of one jigsaw that are listed for a user. */
 const LIST_LIMIT = 100;
-/** How many rounds of a user are answered at a time in My rounds (`/jigsaw-users/:id/plays/batch`). */
-const USER_PAGE = 20;
 /** How many pieces are written in one Firestore batch. */
 const PIECES_BATCH = 400;
 
@@ -199,8 +197,8 @@ export function gameOf(play: PlaySpec, jigsaw: JigsawSpec, noShare: boolean): Us
 
 /**
  * The games of one user over all the jigsaws, `/jigsaw-users/:id/plays`: GET: the rounds worked on last first, from one question over the plays of every jigsaw (`PlayStore.listOfUser`).
- * Only the jigsaws of the games listed are read. At most `LIST_LIMIT` games (what the band of the rounds going and the solved marks read). **`/batch?before=`** gives the same games `USER_PAGE` at a time, as
- * `{games, next?}` (`next` is the `before` of the part after; none: no more), with no limit: My rounds reads them as one scrolls, as everybody's rounds.
+ * Only the jigsaws of the games listed are read. At most `LIST_LIMIT` games (what the band of the rounds going and the solved marks read). **My rounds does not read this**: it reads `/jigsaw-rounds?scope=mine`, a part at a time
+ * (`all-rounds.ts`), the same reader as the Rounds page.
  */
 /** Moves that would pull apart pieces that stick together (see `Plays.bondsError`): they are refused, 409. */
 class BondBroken extends Error {}
@@ -245,17 +243,6 @@ export function userPlaysRouter(
     if (found) res.json(await told(found.sorted.slice(0, LIST_LIMIT), found.me));
   });
 
-  // a part at a time, as everybody's rounds: `before` is the `next` of the part before (a time), none for the first
-  router.get("/batch", async (req, res) => {
-    const before = req.query.before === undefined ? undefined : Number(req.query.before);
-    if (before !== undefined && !(Number.isSafeInteger(before) && before > 0)) return bad(res, "`before` is a time in milliseconds.");
-    const found = await listable(req, res);
-    if (!found) return;
-    const rest = before === undefined ? found.sorted : found.sorted.filter((r) => Plays.lastActive(r.play) < before);
-    const part = rest.slice(0, USER_PAGE);
-    const next = rest.length > USER_PAGE ? Plays.lastActive(part[part.length - 1].play) : undefined;
-    res.json({ games: await told(part, found.me), ...(next !== undefined ? { next } : {}) });
-  });
   return router;
 }
 

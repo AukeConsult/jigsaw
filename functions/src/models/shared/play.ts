@@ -252,11 +252,12 @@ export class Plays {
   }
 
   /**
-   * Whether the round is among everybody's rounds (`/play/rounds`) for the person who asks (`me`, the UID): a piece has been moved in it, and its player has not made it private or it is their own. Of another's round the
-   * page asks more of the picture: it has to be one that is neither private nor hidden, and one whoever asks may see.
+   * Whether the round is among the **public** rounds (`/play/rounds`, scope `public`), for whoever asks: a piece has been moved in it and it is not private (marked so, or its player has no name). **Never a private round, its
+   * player's own not either** (those are in My rounds, scope `mine`). The page asks more of the picture: it has to be one that is neither private nor hidden, and one whoever asks may see (a round of a private or hidden picture is
+   * private, `isPrivate`).
    */
-  static listedForAll(play: Pick<PlaySpec, 'userId' | 'private' | 'userName' | 'fresh'>, me: string | undefined): boolean {
-    return !play.fresh && Plays.mayList(play, me);
+  static listedPublic(play: Pick<PlaySpec, 'private' | 'userName' | 'fresh'>): boolean {
+    return !play.fresh && !Plays.isPrivate(play);
   }
 
   /**

@@ -63,7 +63,7 @@ function setup() {
     feedOffers: memoryFeed(),
     feedPackages,
     packagePictures,
-    bought: { list: async () => [], add: async () => {} },
+    bought: { list: async () => [], add: async () => {}, remove: async () => {} },
     favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
     translator,
     tokenUsage: { add: async (userId, u) => ({ ...u, id: "u" }), list: async () => [] },
@@ -153,10 +153,10 @@ describe("a package", () => {
     await picture("pub", { packageId: id, visibility: undefined });
     await picture("boss", { packageId: id, visibility: undefined });
     for (const who of ["pub", "pub2", undefined]) {
-      const entries = (await call("get", "/jigsaw-search/home?visibilities=package", who)).body.entries as { picture?: JigsawSpec; tile?: { id: string } }[];
+      const entries = (await call("get", "/jigsaw-search/home?kinds=package", who)).body.entries as { picture?: JigsawSpec; tile?: { id: string } }[];
       expect(entries.map((e) => e.picture?.id ?? e.tile?.id), String(who)).toEqual([id]);
     }
-    expect((await call("get", "/jigsaw-search/facets", "pub")).body).toMatchObject({ total: 0, packages: 1, visibilities: { package: 1, public: 1 } });
+    expect((await call("get", "/jigsaw-search/facets", "pub")).body).toMatchObject({ total: 0, packages: 1, kinds: { package: 1 } });
   });
 
   it("gives a picture back when it is taken out: in no package and private, by somebody who may change the package", async () => {

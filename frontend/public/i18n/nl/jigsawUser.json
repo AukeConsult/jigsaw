@@ -76,7 +76,7 @@
     "ask": "{{ name }} ({{ username }}) definitief verwijderen?",
     "askNameless": "Dit account definitief verwijderen?",
     "removes": "Dit wordt verwijderd:",
-    "pictures": "de afbeeldingen en kant-en-klare puzzels van het account, ook de rondes en favorieten die anderen erop hebben",
+    "pictures": "de afbeeldingen en voorgesneden puzzels van het account, ook de rondes en favorieten die anderen erop hebben",
     "rounds": "de rondes en favorieten van het account",
     "packages": "de pakketten die het account heeft toegevoegd of gekocht",
     "rest": "de naam, afbeelding en instellingen van het account, en de informatie en aanbiedingen die het heeft geschreven",

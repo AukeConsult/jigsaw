@@ -43,17 +43,17 @@ export class HomeFeed {
   }
 
   /**
-   * **The counts of the filter with the packages in them**: the counts of the pictures, and each package that the choices let through counted where it is found (in its categories, among the public and the
-   * package ones, and with who published it; it has no size and no difficulty). A publisher with packages only is among the publishers too, with no name here (the page says it by the account). `packages`
-   * says how many packages match everything that is chosen; `total` stays the pictures.
+   * **The counts of the filter with the packages in them**: the counts of the pictures, and each package that the choices let through counted where it is found (in its categories, under the kind Package, and with who
+   * published it; it has no size and no difficulty). A publisher with packages only is among the publishers too, with no name here (the page says it by the account). `packages` says how many packages match everything
+   * that is chosen; `total` stays the pictures.
    */
   static counted(facets: JigsawFacets, packages: readonly PackageItem[], query: JigsawQuery): JigsawFacets {
     const through = (without: Partial<JigsawQuery>) => packages.filter((p) => p.matchesFilter({ ...query, ...without }));
     const categories = { ...facets.categories };
     for (const p of through({ categories: undefined })) for (const tag of JigsawIndex.tagsOf(p.categories)) categories[tag] = (categories[tag] ?? 0) + 1;
-    const visibilities = { ...facets.visibilities };
-    const seen = through({ visibilities: undefined }).length;
-    if (seen) for (const choice of ['public', 'package']) visibilities[choice] = (visibilities[choice] ?? 0) + seen;
+    const kinds = { ...facets.kinds };
+    const seen = through({ kinds: undefined }).length;
+    if (seen) kinds['package'] = (kinds['package'] ?? 0) + seen;
     const owners = facets.owners.map((owner) => ({ ...owner }));
     for (const p of through({ owners: undefined })) {
       const id = p.data.ownerUid ?? NO_OWNER;
@@ -61,7 +61,7 @@ export class HomeFeed {
       if (known) known.count++;
       else owners.push({ id, name: '', count: 1 });
     }
-    return { ...facets, categories, visibilities, owners, packages: through({}).length };
+    return { ...facets, categories, kinds, owners, packages: through({}).length };
   }
 
   /** **The one order of the home page**, for pictures and packages alike: by class (A first), and the newest first within a class. */

@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { packageEditorGuard, publisherGuard } from '../app/jigsaw/publisher.guard';
 import { verifiedGuard } from '../app/jigsaw/verified.guard';
-import { accountMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, pictureMenu, roundMenu, mineMenu, packagesMenu, pictureRoundsMenu, publishMenu, roundsMenu } from './helper/menus';
+import { accountMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, pictureMenu, roundMenu, mineMenu, packageMenu, packagesMenu, pictureRoundsMenu, publishMenu, roundsMenu } from './helper/menus';
 import { PlayAccount } from './pages/account/account';
 import { PlayAddPicture } from './pages/add-picture/add-picture';
 import { PlayMany } from './pages/many/many';
@@ -77,7 +77,7 @@ export const PLAY_ROUTES: Routes = [
       { path: 'rounds', component: PlayRounds, title: 'Rounds', data: { menu: roundsMenu, help: helpPage('rounds') } }, // everybody's public rounds
       { path: 'challenge/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: nullMenu, help: helpPage('challenge') } }, // where an invitation to a challenge leads: it shows the round, with no menu
       { path: 'packages', component: PlayPackages, title: 'All packages', data: { menu: packagesMenu, help: helpPage('packages') } }, // every package there is to get, as tiles
-      { path: 'package/:id', component: PlayPackage, title: 'Package', data: { menu: packagesMenu, help: helpPage('package') } }, // where a package tile of the home page leads: the package and its pictures
+      { path: 'package/:id', component: PlayPackage, title: 'Package', data: { menu: packageMenu, help: helpPage('package') } }, // where a package tile of the home page leads: the package and its pictures
       { path: 'prefs', component: PlayPrefs, title: 'Picture preferences', data: { menu: pageMenu, help: helpPage('prefs') } },
       {
         path: 'mine', // the user's own pages: the route is only the frame of them, so its menu is the menu of every sub page

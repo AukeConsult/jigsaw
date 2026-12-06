@@ -71,7 +71,7 @@
   "kindTitle": "O que está a criar?",
   "kindPicture": "Uma imagem",
   "kindPictureHelp": "As pessoas escolhem o número de peças e a dificuldade quando iniciam uma ronda.",
-  "kindJigsaw": "Um puzzle pronto",
+  "kindJigsaw": "Um puzzle pré-cortado",
   "kindJigsawHelp": "Escolhe agora o número de peças e a dificuldade.",
   "limitCount": "{{ count }} de {{ max }} imagens utilizadas.",
   "limitFull": "Tem {{ max }} imagens, o máximo que uma conta aberta a todos pode ter. Bloqueie-a com nome de utilizador e palavra-passe ou elimine uma imagem.",

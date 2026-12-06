@@ -1,9 +1,6 @@
-<main class="container-fluid page-margin page-max" *transloco="let t">
-  <!-- the page and its two tabs stay when a challenge is pressed: only what is under them changes -->
-  <app-back-link class="mb-2" />
-  <h1 class="page-title">{{ t('play.allRounds') || 'Rounds' }}</h1>
+<ng-container *transloco="let t">
   <!-- the two tabs: the rounds themselves, and the challenges they are linked by (the one open is kept on the device) -->
-  <div class="nav nav-pills nav-fill step-tabs gap-2 mb-3" role="tablist" [attr.aria-label]="t('play.allRounds') || 'Rounds'">
+  <div class="nav nav-pills nav-fill step-tabs gap-2 mb-3" role="tablist" [attr.aria-label]="scope === 'public' ? (t('play.allRounds') || 'Rounds') : (t('play.myRounds') || 'My rounds')">
     @for (name of tabs; track name) {
       <button type="button" class="nav-link" role="tab" [class.active]="tab() === name" [attr.aria-selected]="tab() === name" (click)="open(name)">
         <i class="bi me-2" [class]="name === 'rounds' ? roundIcon : ''" [class.bi-trophy]="name === 'challenges'" aria-hidden="true"></i>{{ name === 'rounds' ? (t('play.allRoundsTabRounds') || 'Rounds') : (t('play.allRoundsTabChallenges') || 'Challenges') }}
@@ -20,20 +17,30 @@
   <div [class.d-none]="challenge()">
     @if (tab() === 'rounds') {
       @if (rounds.items().length) {
-        <app-round-list class="mb-3" [games]="rounds.items()" (gamesChange)="setGames($event)" [me]="users.player()" [players]="true" from="rounds" [(view)]="view" [(cardInfo)]="cardInfo" />
+        <app-round-list class="mb-3" [games]="rounds.items()" (gamesChange)="setGames($event)" [me]="users.player()" [players]="scope === 'public'" [from]="scope === 'public' ? 'rounds' : undefined" [(view)]="view" [(cardInfo)]="cardInfo" />
       }
       @if (rounds.failed()) {
-        <div class="alert alert-warning py-2 small" role="alert">{{ t('play.allRoundsFailed') || 'Could not read the rounds: try again.' }}</div>
+        <div class="alert alert-warning py-2 small" role="alert">{{ scope === 'public' ? (t('play.allRoundsFailed') || 'Could not read the rounds: try again.') : (t('jigsawUser.roundsFailed') || 'Could not read your rounds: reload the page.') }}</div>
       }
       @if (rounds.next() !== undefined) {
         <!-- endless scroll, as on the home page: the older rounds are added when the end comes near -->
         <app-load-more [loading]="rounds.reading()" [read]="rounds.items()" (more)="rounds.read()" />
-      } @else if (rounds.reading()) {
-        <div class="text-body-secondary" role="status">{{ t('play.allRoundsLoading') || 'Reading rounds…' }}</div>
+      } @else if (rounds.reading() || !rounds.started()) {
+        <div class="text-body-secondary" role="status">{{ scope === 'public' ? (t('play.allRoundsLoading') || 'Reading rounds…') : (t('jigsawUser.lookingRounds') || 'Looking for your rounds…') }}</div>
       } @else if (rounds.failed() && !rounds.items().length) {
         <button type="button" class="btn btn-main btn-outline-primary" (click)="rounds.read()">{{ t('play.more') || 'Show more' }}</button>
       } @else if (!rounds.items().length) {
-        <p class="text-body-secondary">{{ t('play.allRoundsNone') || 'No round to show yet.' }}</p>
+        @if (scope === 'public') {
+          <p class="text-body-secondary">{{ t('play.allRoundsNone') || 'No round to show yet.' }}</p>
+        } @else {
+          <!-- a new person: the way to begin, as a button -->
+          <div class="text-center py-4">
+            <p class="text-body-secondary mb-3">{{ t('jigsawUser.noRounds') || 'You have not played any jigsaw yet.' }}</p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <a class="btn btn-main btn-primary" routerLink="/"><i class="bi bi-play-fill" aria-hidden="true"></i>{{ t('jigsawUser.startButton') || 'Start playing' }}</a>
+            </div>
+          </div>
+        }
       }
     } @else {
       @if (challenges.items().length) {
@@ -53,4 +60,4 @@
       }
     }
   </div>
-</main>
+</ng-container>

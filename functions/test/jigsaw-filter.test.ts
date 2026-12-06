@@ -6,7 +6,7 @@ const on = (over: Partial<JigsawFilter>): JigsawFilter => ({ ...JigsawFilters.em
 
 describe("a filter of jigsaws", () => {
   it("asks for everything when it is empty, and is on when any choice is made", () => {
-    expect(JigsawFilters.empty()).toEqual({ text: "", kinds: [], categories: [], sizes: [], difficulties: [], motives: [], owners: [], visibilities: [] });
+    expect(JigsawFilters.empty()).toEqual({ text: "", kinds: [], categories: [], sizes: [], difficulties: [], motives: [], owners: [] });
     expect(JigsawFilters.isOn(JigsawFilters.empty())).toBe(false);
     expect(JigsawFilters.isOn(on({ text: "  " }))).toBe(false); // no words
     expect(JigsawFilters.isOn(on({ text: "harbour" }))).toBe(true);
@@ -150,28 +150,22 @@ describe("the filter of the list kept with a user", () => {
   });
 });
 
-describe("who sees the jigsaws, a choice of a filter: public, private, or both", () => {
+describe("the type, a choice of a filter: picture, ready jigsaw, package", () => {
   it("is a choice like the others: on when one is chosen, and asked for in the query only then", () => {
-    expect(JigsawFilters.isOn(on({ visibilities: ["private"] }))).toBe(true);
-    expect(JigsawFilters.query(on({ visibilities: ["public", "private"] }))).toEqual({ visibilities: ["public", "private"], page: 1 });
+    expect(JigsawFilters.isOn(on({ kinds: ["package"] }))).toBe(true);
+    expect(JigsawFilters.query(on({ kinds: ["picture", "package"] }))).toEqual({ kinds: ["picture", "package"], page: 1 });
     expect(JigsawFilters.query(on({}))).toEqual({ page: 1 });
   });
 
-  it("is ticked and taken away like the others, and only public and private can be ticked", () => {
-    const one = JigsawFilters.toggled(on({}), "visibilities", "private");
-    expect(one.visibilities).toEqual(["private"]);
-    expect(JigsawFilters.toggled(one, "visibilities", "public").visibilities).toEqual(["private", "public"]);
-    expect(JigsawFilters.toggled(one, "visibilities", "private").visibilities).toEqual([]);
-    expect(JigsawFilters.toggled(on({}), "visibilities", "hidden").visibilities).toEqual([]);
-  });
-
-  it("gets the visibility of a new picture added, unless none is chosen (every picture is shown then) or it is chosen already", () => {
-    const empty = on({});
-    expect(JigsawFilters.withVisibility(empty, "private")).toBe(empty);
-    const publicOnly = on({ visibilities: ["public"] });
-    expect(JigsawFilters.withVisibility(publicOnly, "private").visibilities).toEqual(["public", "private"]);
-    const both = on({ visibilities: ["public", "private"] });
-    expect(JigsawFilters.withVisibility(both, "private")).toBe(both);
+  it("is ticked and taken away like the others, and only picture, ready jigsaw and package can be ticked (the home page is public only: no private, no hidden)", () => {
+    const one = JigsawFilters.toggled(on({}), "kinds", "package");
+    expect(one.kinds).toEqual(["package"]);
+    expect(JigsawFilters.toggled(one, "kinds", "picture").kinds).toEqual(["package", "picture"]);
+    expect(JigsawFilters.toggled(one, "kinds", "package").kinds).toEqual([]);
+    expect(JigsawFilters.toggled(one, "kinds", "addedPackage").kinds).toEqual(["package", "addedPackage"]); // From my packages
+    expect(JigsawFilters.toggled(on({}), "kinds", "private").kinds).toEqual([]);
+    expect(JigsawFilters.toggled(on({}), "kinds", "public").kinds).toEqual([]);
+    expect(JigsawFilters.toggled(on({}), "kinds", "hidden").kinds).toEqual([]);
   });
 
   it("adds the publisher of what was just made only when publishers are chosen, and there is room", () => {
@@ -184,11 +178,11 @@ describe("who sees the jigsaws, a choice of a filter: public, private, or both",
     expect(JigsawFilters.withOwner(full, "me")).toBe(full);
   });
 
-  it("is a filter that is allowed with none (one kept before it was there), and is always kept as a list", () => {
-    const old = { ...on({}) } as Partial<JigsawFilter>;
-    delete old.visibilities;
+  it("is a filter that is allowed with none (one kept before it was there), a filter kept with the old choice of public or package just loses it, and a kind that is not one is not allowed", () => {
+    const old = { ...on({}), visibilities: ["public"] } as unknown as JigsawFilter;
     expect(JigsawFilters.is(old)).toBe(true);
-    expect(JigsawFilters.is(on({ visibilities: ["secret" as never] }))).toBe(false);
-    expect(JigsawFilters.stored(old as JigsawFilter).visibilities).toEqual([]);
+    expect("visibilities" in JigsawFilters.stored(old)).toBe(false);
+    expect(JigsawFilters.is(on({ kinds: ["secret" as never] }))).toBe(false);
+    expect(JigsawFilters.is(on({ kinds: ["private" as never] }))).toBe(false);
   });
 });

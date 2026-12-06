@@ -8,6 +8,6 @@ Układanki, które inni układają i ułożyli, ostatnio używane na początku.
 - Runda oznaczona **Twoja** jest twoją własną: **Kontynuuj** ją albo **Usuń**.
 - Przewiń w dół, aby zobaczyć starsze rundy.
 - Pokaż je jako listę lub jako karty.
-- Twoje własne rundy są zawsze widoczne na liście dla ciebie. Wybierz **Widok publiczny** lub **Widok prywatny** przy każdej; runda prywatnego obrazka jest zawsze prywatna.
+- Twoje własne publiczne rundy są tu na liście razem z innymi. Wybierz **Widok publiczny** lub **Widok prywatny** przy każdej; runda prywatnego obrazka jest zawsze prywatna, a runda prywatna nie jest tu wyświetlana: znajdziesz ją w **Moje rundy**.
 - Na liście są tylko rundy ustawione na **Widok publiczny** obrazków, które widzą wszyscy.
 - Przy własnej rundzie **Wyzwanie** wysyła zaproszenie. Kto dostanie link, widzi rundę i jej obrazek i może w nią grać, także gdy są prywatne. Nic ukrytego nie można udostępnić: ani ukrytego obrazka, ani ukrytego pakietu. Konto bez imienia niczego nie udostępnia.

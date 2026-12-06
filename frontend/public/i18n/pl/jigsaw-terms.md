@@ -20,7 +20,7 @@ Możesz dodawać tylko obrazki, które wolno legalnie publikować. Dodając obra
 - osoby, które można na nim rozpoznać, wyraziły zgodę, a w przypadku dzieci ich rodzice lub opiekunowie,
 - nie zawiera niczego nielegalnego, obraźliwego, nienawistnego ani o charakterze jednoznacznie seksualnym i niczego, co narusza prywatność innej osoby.
 
-**Obrazek, który upubliczniasz lub umieszczasz w pakiecie, musi być twoim własnym, oryginalnym dziełem.** Zgoda kogoś innego nie wystarcza. Obrazek wykonany za pomocą AI jest dozwolony tylko wtedy, gdy jest to wyraźnie zaznaczone. Obrazek, który zachowujesz jako prywatny, może być też takim, do którego masz zgodę.
+**Obrazek, który upubliczniasz lub umieszczasz w pakiecie, musi być twoim własnym, oryginalnym dziełem.** Zgoda kogoś innego nie wystarcza. Obrazek wykonany za pomocą AI jest dozwolony tylko wtedy, gdy jest to wyraźnie zaznaczone. Zaznaczasz to, wybierając dla obrazka kategorię **Wygenerowane przez AI**. Obrazek, który zachowujesz jako prywatny, może być też takim, do którego masz zgodę.
 
 Wyłącznie ty odpowiadasz za dodawane obrazki. Jeśli obrazek narusza czyjeś prawa autorskie, prywatność lub inne prawa, ryzyko i wszelkie roszczenia spadają na ciebie. Aby mieć konto i się logować, musisz mieć co najmniej 13 lat; młodsze dziecko potrzebuje zgody rodzica lub opiekuna.
 
@@ -43,7 +43,7 @@ Jak postępujemy z danymi osobowymi, wyjaśnia [oświadczenie o prywatności](/p
 
 ### Dla wydawców
 
-Wydawcy mogą łączyć obrazki w pakiety i sprzedawać je innym osobom. Oferując pakiet do sprzedaży, potwierdzasz, że każdy obrazek w nim jest twoim własnym, oryginalnym dziełem, a obrazek wykonany za pomocą AI jest wyraźnie tak oznaczony. Pozwolenie na publikowanie lub udostępnianie obrazka nie wystarcza.
+Wydawcy mogą łączyć obrazki w pakiety i sprzedawać je innym osobom. Oferując pakiet do sprzedaży, potwierdzasz, że każdy obrazek w nim jest twoim własnym, oryginalnym dziełem, a obrazek wykonany za pomocą AI jest wyraźnie tak oznaczony (kategorią **Wygenerowane przez AI**). Pozwolenie na publikowanie lub udostępnianie obrazka nie wystarcza.
 
 Odpowiadasz za zawartość i cenę swoich pakietów oraz za podatek od swojego dochodu. Jeśli ktoś twierdzi, że obrazek w twoim pakiecie narusza jego prawa, ryzyko i wszelkie roszczenia spadają na ciebie, w tym zwroty pieniędzy dla kupujących.
 
@@ -57,7 +57,7 @@ Możemy usunąć obrazek lub pakiet albo zamknąć konto, które łamie te warun
 
 Swoje obrazki możesz usunąć w dowolnej chwili.
 
-Swoje konto możesz usunąć w dowolnej chwili, na stronie konta. Razem z nim usuwane są jego obrazki, gotowe układanki i rundy, także to, co inni rozegrali na jego obrazkach, a pakiety dodane lub kupione przez ciebie też znikają. Tego nie można cofnąć. Wydawca najpierw usuwa własne pakiety. Centralne konto logowania, wspólne dla kilku naszych aplikacji, nie jest z nim usuwane; napisz do nas, jeśli chcesz je usunąć.
+Swoje konto możesz usunąć w dowolnej chwili, na stronie konta. Razem z nim usuwane są jego obrazki, wstępnie pocięte układanki i rundy, także to, co inni rozegrali na jego obrazkach, a pakiety dodane lub kupione przez ciebie też znikają. Tego nie można cofnąć. Wydawca najpierw usuwa własne pakiety. Centralne konto logowania, wspólne dla kilku naszych aplikacji, nie jest z nim usuwane; napisz do nas, jeśli chcesz je usunąć.
 
 **Jeśli kupiony przez ciebie pakiet lub obrazek w nim zostanie usunięty, dostajesz zwrot pieniędzy.** Dotyczy to zarówno usunięcia przez nas, jak i przez wydawcę. Dostajesz z powrotem pełną cenę pakietu. Zwrot pokrywa wydawca.
 
@@ -69,4 +69,4 @@ Jeśli uważasz, że obrazek narusza twoje prawa, napisz na adres [karinauke2@gm
 
 Możemy aktualizować te warunki. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 5 grudnia 2026*
+*Ostatnia aktualizacja: 6 grudnia 2026*

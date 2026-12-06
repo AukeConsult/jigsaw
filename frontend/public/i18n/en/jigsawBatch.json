@@ -1,6 +1,6 @@
 {
   "title": "Many at once",
-  "intro": "Pick pictures from your computer, then make them into ready jigsaws (with the size and difficulty chosen here) or store them as pictures, where the one who plays chooses the pieces and the difficulty. Either way the AI sets the categories and the name of each one.",
+  "intro": "Pick pictures from your computer, then make them into ready-cut jigsaws (with the size and difficulty chosen here) or store them as pictures, where the one who plays chooses the pieces and the difficulty. Either way the AI sets the categories and the name of each one.",
   "sectionSettings": "Size and difficulty",
   "pieces": "Number of pieces",
   "width": "Width of the picture (px)",

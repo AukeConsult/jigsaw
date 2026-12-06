@@ -1,7 +1,6 @@
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 import { JigsawFilter, JigsawFilters } from '../app/models/shared/jigsaw-filter';
 import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
-import { FilterVisibility } from '../app/models/shared/jigsaw-search';
 import { readFinderPreferences, writeFinderPreferences } from '../app/jigsaw/jigsaw-finder/finder-preferences';
 import { forgetPreference } from '../app/core/preferences';
 
@@ -57,14 +56,13 @@ export class PlayListFilter {
   }
 
   /**
-   * A picture was made: its categories, who sees it (`visibility`: none for a hidden one, which is on no list) and who made it are added to the filter, so the picture is not left out of the list (see
-   * `JigsawFilters.withCategories`, `withVisibility` and `withOwner`: a choice that is not made shows everything already, so nothing is added to it).
+   * A picture was made: its categories and who made it are added to the filter, so the picture is not left out of the list (see `JigsawFilters.withCategories` and `withOwner`: a choice that is not made shows everything
+   * already, so nothing is added to it).
    */
-  addPicture(categories: readonly string[], visibility: FilterVisibility | null): void {
+  addPicture(categories: readonly string[]): void {
     const withCategories = JigsawFilters.withCategories(this.filter(), categories);
-    const seen = visibility ? JigsawFilters.withVisibility(withCategories, visibility) : withCategories;
     const me = this.users.acting()?.id;
-    this.set(me ? JigsawFilters.withOwner(seen, me) : seen);
+    this.set(me ? JigsawFilters.withOwner(withCategories, me) : withCategories);
   }
 
   /** Takes what belongs to whoever plays: at the start the user's own (the device's when the user has none), later the user's own or everything. */

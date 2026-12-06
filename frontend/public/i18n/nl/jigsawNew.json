@@ -58,7 +58,7 @@
   "kindTitle": "Wat maak je?",
   "kindPicture": "Een afbeelding",
   "kindPictureHelp": "Je kiest het aantal stukjes en de moeilijkheid als je een ronde start.",
-  "kindJigsaw": "Een kant-en-klare puzzel",
+  "kindJigsaw": "Een voorgesneden puzzel",
   "kindJigsawHelp": "Je kiest nu het aantal stukjes en de moeilijkheid.",
   "limitCount": "{{ count }} van {{ max }} afbeeldingen gebruikt.",
   "limitFull": "Je hebt {{ max }} afbeeldingen, meer kan een account dat open is voor iedereen niet hebben. Vergrendel het met gebruikersnaam en wachtwoord, of verwijder een afbeelding.",
