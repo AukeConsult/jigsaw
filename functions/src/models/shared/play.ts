@@ -95,10 +95,12 @@ export interface PlaySpec {
   /** a round of a picture: the cut it was started with (its pieces are the documents under it); a round of a ready jigsaw has none and inherits the cut of the jigsaw */
   cut?: PlayCut;
   /**
-   * The challenge the round is part of: the same on every round linked by challenges (the one challenged, the one that took it, and those that challenged either), so they can be found and shown together. It is the id of the
-   * round the first of them was taken from. Left out: no challenge was taken from or with the round. Set by the server alone (`Plays.challengeIdOf`).
+   * The challenge the round is part of: the same on every round linked by challenges (the one challenged, the one that took it, and those that challenged either). It is the id of the round the first of them was taken from,
+   * and **it always has a document** (`ChallengeSpec`, under the account that made it: `challengeOwner`). Left out: no challenge was taken from or with the round. Set by the server alone (`Plays.challengeOf`).
    */
   challengeId?: string;
+  /** the account that made the challenge (the player of the round it was taken from): the document of `challengeId` is `jigsaw-users/<challengeOwner>/challenges/<challengeId>`. Set with `challengeId`. */
+  challengeOwner?: string;
   /** a round of a picture: the difficulty it was started with (the snap range in percent of the grid); without it the round follows the jigsaw's */
   snapPercent?: number;
   /** a round of a picture: `false` when it was started without a clock (left out: the round follows the picture) */
@@ -288,7 +290,7 @@ export class Plays {
    * of the other round. Only a round with a cut of its own can be started like this (a ready jigsaw is the same for everybody as it is). Who sees the new round is not taken from the other.
    */
   static startLike(
-    original: Pick<PlaySpec, 'id' | 'jigsawId' | 'cut' | 'challengeId' | 'snapPercent' | 'timed'>,
+    original: Pick<PlaySpec, 'id' | 'jigsawId' | 'userId' | 'cut' | 'challengeId' | 'challengeOwner' | 'snapPercent' | 'timed'>,
     pieces: readonly JigsawPiece[],
     user: { id: string; name: string },
     now: number,
@@ -298,12 +300,15 @@ export class Plays {
     if (!cut || snapPercent === undefined || !pieces.length) return { error: 'That round has no cut of its own to start from.' };
     const started = Plays.start({ id: original.jigsawId, width: cut.columns * cut.grid, height: cut.rows * cut.grid, gridSize: cut.grid }, user, pieces, now, random);
     if ('error' in started) return started;
-    return { play: { ...started.play, cut: { ...cut }, challengeId: Plays.challengeIdOf(original), snapPercent, ...(original.timed === false ? { timed: false as const } : {}) }, positions: started.positions, pieces: [...pieces] };
+    return { play: { ...started.play, cut: { ...cut }, ...Plays.challengeOf(original), snapPercent, ...(original.timed === false ? { timed: false as const } : {}) }, positions: started.positions, pieces: [...pieces] };
   }
 
-  /** The id of the challenge a challenge of this round belongs to: the one the round is part of already, else a new one, which is the round's own id. */
-  static challengeIdOf(play: Pick<PlaySpec, 'id' | 'challengeId'>): string {
-    return play.challengeId ?? play.id;
+  /**
+   * The challenge a challenge taken from this round belongs to, and who made it: the one the round is part of already, else a new one, which is the round's own id, made by its player. (The server sees to a round that has an
+   * id and no owner, from before the owner was kept, before it asks: `ChallengeBook.ensure`.)
+   */
+  static challengeOf(play: Pick<PlaySpec, 'id' | 'userId' | 'challengeId' | 'challengeOwner'>): { challengeId: string; challengeOwner: string } {
+    return play.challengeId ? { challengeId: play.challengeId, challengeOwner: play.challengeOwner ?? play.userId } : { challengeId: play.id, challengeOwner: play.userId };
   }
 
   /** The number of pieces to have chosen when the round is started: the offered one nearest to the one the person chose last time, one that is not in `avoid` (sizes already solved) if there is one; none when nothing is offered. */
@@ -413,7 +418,7 @@ export class Plays {
   ): { play: PlaySpec; positions: PlayPositions } | { error: string } {
     const started = Plays.start(jigsaw, { id: play.userId, name: play.userName }, pieces, now, random);
     if ('error' in started) return started;
-    return { play: { ...started.play, id: play.id, overrides: play.overrides ?? {}, ...(play.cut ? { cut: play.cut } : {}), ...(play.challengeId ? { challengeId: play.challengeId } : {}), ...(play.snapPercent !== undefined ? { snapPercent: play.snapPercent } : {}), ...(play.timed === false ? { timed: false as const } : {}), ...(play.look ? { look: play.look } : {}), ...(play.private ? { private: true as const } : {}), ...(play.logonUid ? { logonUid: play.logonUid } : {}) }, positions: started.positions };
+    return { play: { ...started.play, id: play.id, overrides: play.overrides ?? {}, ...(play.cut ? { cut: play.cut } : {}), ...(play.challengeId ? { challengeId: play.challengeId } : {}), ...(play.challengeOwner ? { challengeOwner: play.challengeOwner } : {}), ...(play.snapPercent !== undefined ? { snapPercent: play.snapPercent } : {}), ...(play.timed === false ? { timed: false as const } : {}), ...(play.look ? { look: play.look } : {}), ...(play.private ? { private: true as const } : {}), ...(play.logonUid ? { logonUid: play.logonUid } : {}) }, positions: started.positions };
   }
 
   /**
@@ -521,6 +526,7 @@ export class Plays {
       ...(play.fresh ? { fresh: true } : {}),
       ...(play.cut ? { cut: { columns: play.cut.columns, rows: play.cut.rows, grid: play.cut.grid, ...(CutShapes.kept(play.cut.shape) ? { shape: play.cut.shape } : {}) } } : {}),
       ...(typeof play.challengeId === 'string' && play.challengeId ? { challengeId: play.challengeId } : {}),
+      ...(typeof play.challengeOwner === 'string' && play.challengeOwner ? { challengeOwner: play.challengeOwner } : {}),
       ...(typeof play.snapPercent === 'number' ? { snapPercent: play.snapPercent } : {}),
       ...(play.timed === false ? { timed: false as const } : {}),
       ...(play.private ? { private: true as const } : {}),

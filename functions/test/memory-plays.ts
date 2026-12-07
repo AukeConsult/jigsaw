@@ -3,11 +3,12 @@ import type { UserStore } from "../src/jigsaw/jigsaw-users";
 import { etagOf } from "../src/jigsaw/jigsaw-image";
 import type { ImageStore, Picture, ThumbStore } from "../src/jigsaw/jigsaw-image";
 import type { PlayRecord, PlayStore } from "../src/jigsaw/plays";
+import type { ChallengeStore } from "../src/jigsaw/challenge-store";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import type { FavoriteStore } from "../src/jigsaw/jigsaw-favorites";
 import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
-import { JigsawPiece, JigsawSpec, JigsawUserSpec, JigsawUsers, PlaySpec, Plays } from "../src/models";
+import { ChallengeSpec, JigsawPiece, JigsawSpec, JigsawUserSpec, JigsawUsers, PlaySpec, Plays } from "../src/models";
 
 /** the plays in memory: what the subcollection of a jigsaw is in the app */
 export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRecord>> } {
@@ -29,7 +30,7 @@ export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRe
     async list(jigsawId, userId) {
       return [...of(jigsawId).values()].map((r) => r.play).filter((p) => !userId || p.userId === userId).sort((a, b) => b.startedAt - a.startedAt);
     },
-    async latest(limit, before, _fields) {
+    async latest(limit, before) {
       const moved = [...all.entries()]
         .flatMap(([jigsawId, rounds]) => [...rounds.values()].map((r) => ({ jigsawId, play: r.play })))
         .filter((r) => r.play.updatedAt !== undefined && (before === undefined || r.play.updatedAt < before))
@@ -37,8 +38,13 @@ export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRe
       const rounds = moved.slice(0, limit);
       return { rounds, ...(rounds.length === limit ? { next: rounds[limit - 1].play.updatedAt } : {}) };
     },
-    async ofSize(jigsawId, total) {
-      return [...of(jigsawId).values()].map((r) => r.play).filter((p) => p.total === total);
+    async ofChallenge(jigsawId, challengeId) {
+      return [...of(jigsawId).values()].map((r) => r.play).filter((p) => p.challengeId === challengeId);
+    },
+    async challenged(jigsawId) {
+      const found = new Map<string, { challengeId: string; challengeOwner?: string }>();
+      for (const { play } of of(jigsawId).values()) if (play.challengeId) found.set(`${play.challengeOwner}/${play.challengeId}`, { challengeId: play.challengeId, ...(play.challengeOwner ? { challengeOwner: play.challengeOwner } : {}) });
+      return [...found.values()];
     },
     async listOfUser(userId) {
       return [...all.entries()].flatMap(([jigsawId, rounds]) => [...rounds.values()].filter((r) => r.play.userId === userId).map((r) => ({ jigsawId, play: r.play })));
@@ -57,7 +63,7 @@ export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRe
       return of(jigsawId).delete(playId);
     },
     async playedCounts() {
-      return new Map([...all.entries()].map(([jigsawId, rounds]) => [jigsawId, [...rounds.values()].filter((r) => !r.play.fresh).length] as const).filter(([, n]) => n > 0));
+      return new Map([...all.entries()].map(([jigsawId, rounds]) => [jigsawId, [...rounds.values()].filter((r) => Plays.listedPublic(r.play)).length] as const).filter(([, n]) => n > 0)); // public rounds only, as the real store counts
     },
     async has(jigsawId) {
       return [...of(jigsawId).values()].some((r) => !r.play.fresh);
@@ -67,6 +73,44 @@ export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRe
     },
     async removeAll(jigsawId) {
       all.delete(jigsawId);
+    },
+  };
+}
+
+/** the challenges in memory: what `jigsaw-users/<id>/challenges` is in the app (a copy of each, as a database keeps one) */
+export function memoryChallenges(): ChallengeStore & { all: Map<string, ChallengeSpec> } {
+  const all = new Map<string, ChallengeSpec>();
+  const key = (ownerId: string, id: string) => `${ownerId}/${id}`;
+  const copy = (c: ChallengeSpec): ChallengeSpec => structuredClone(c);
+  return {
+    all,
+    async get(ownerId, id) {
+      const found = all.get(key(ownerId, id));
+      return found ? copy(found) : null;
+    },
+    async create(challenge) {
+      const k = key(challenge.ownerId, challenge.id);
+      if (!all.has(k)) all.set(k, copy(challenge));
+      return copy(all.get(k)!);
+    },
+    async put(challenge) {
+      all.set(key(challenge.ownerId, challenge.id), copy(challenge));
+    },
+    async many(refs) {
+      return refs.flatMap((r) => (all.has(key(r.ownerId, r.id)) ? [copy(all.get(key(r.ownerId, r.id))!)] : []));
+    },
+    async listed(limit, before) {
+      return [...all.values()]
+        .filter((c) => c.listedAt !== undefined && (before === undefined || c.listedAt < before))
+        .sort((a, b) => b.listedAt! - a.listedAt!)
+        .slice(0, limit)
+        .map(copy);
+    },
+    async remove(ownerId, id) {
+      all.delete(key(ownerId, id));
+    },
+    async removeOwnedBy(ownerId) {
+      for (const k of [...all.keys()]) if (k.startsWith(`${ownerId}/`)) all.delete(k);
     },
   };
 }

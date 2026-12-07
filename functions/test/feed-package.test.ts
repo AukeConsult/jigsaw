@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
 import { FeedItemData, FeedItemInput, JIGSAW_LANGUAGES, JigsawCut, JigsawSettings, JigsawSpec, JigsawVisibilities, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryPlays, memoryUsers } from "./memory-plays";
 
 // A package is like an offer, free or with a price, and it holds pictures. The pictures are ordinary pictures in the same collection as all the others, each linked to the package by `packageId`; they
 // are not in the general list. A tile of the home page shows a package with how many pictures it holds and a few of their ids (chosen at random), and its page has all of them.
@@ -49,7 +49,7 @@ function setup() {
   /** the pictures of a package, read from the jigsaws that are kept (the real one asks Firestore for `packageId`) */
   const packagePictures: PackagePictures = { list: async (packageId) => ((await jigsaws.list()) as JigsawSpec[]).filter((j) => j.packageId === packageId).sort((a, b) => b.createdAt - a.createdAt) };
   const users = memoryUsers("boss", "pub", "pub2", "plain");
-  const app = createJigsawApp({
+  const app = createJigsawApp({ challenges: memoryChallenges(),
     users,
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
     jigsaw: jigsaws,

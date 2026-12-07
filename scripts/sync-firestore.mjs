@@ -52,7 +52,7 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 // ---------- indexes ----------
 
 /** the collection groups that are this app's: the collections named `jigsaw...` and what is under them */
-const OURS = /^(jigsaw(-.*)?|pieces|plays|state|bought-packages|token-usage|logon-codes)$/;
+const OURS = /^(jigsaw(-.*)?|pieces|plays|state|bought-packages|token-usage|logon-codes|challenges)$/;
 const ours = (entry) => OURS.test(entry.collectionGroup);
 
 const indexKey = (i) => `${i.collectionGroup}|${i.queryScope}|${(i.fields ?? []).map((f) => `${f.fieldPath}:${f.order ?? f.arrayConfig}`).join(",")}`;

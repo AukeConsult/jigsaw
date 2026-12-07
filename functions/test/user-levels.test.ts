@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { AccountDirectory, AccountStore, TokenVerifier } from "../src/logons";
 import { JigsawCut, JigsawPieces, JigsawSpec, JigsawUsers, LogonAccounts, UserLevels } from "../src/models";
 import type { LogonToken } from "../src/models";
-import { TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryThumbs, memoryUsers, noTiles } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryPlays, memoryThumbs, memoryUsers, noTiles } from "./memory-plays";
 
 // The level of an account: user, publisher or admin. It counts only for an account that needs a login (the header `X-Jigsaw-User` is not a lock for one that does not), the gate has seen that the
 // login may act as it, and only an admin sets levels. No test calls Firebase: tokens are fakes.
@@ -76,7 +76,7 @@ async function setup() {
   const jigsaws = memoryJigsaws();
   const pieces = memoryPieces();
   const plays = memoryPlays();
-  const app = createJigsawApp({ ...noTiles(), users, plays, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), shareSecret: TEST_KEY_SECRET, accountPictures: memoryImages(), favorites: memoryFavorites(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { verifier, accounts, directory } });
+  const app = createJigsawApp({ challenges: memoryChallenges(), ...noTiles(), users, plays, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), shareSecret: TEST_KEY_SECRET, accountPictures: memoryImages(), favorites: memoryFavorites(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { verifier, accounts, directory } });
   for (const [id, uid] of [["boss", "fb-boss"], ["boss2", "fb-boss2"], ["pub", "fb-pub"], ["plain", "fb-plain"]]) await users.changeLogons(id, () => [uid]);
   await users.update("boss", { level: "admin" });
   await users.update("boss2", { level: "admin" });
@@ -303,7 +303,7 @@ describe("setting a level while there is no admin", () => {
   it("is open to any account that exists, so the first admin can be made; once there is one it is for admins only", async () => {
     const users = memoryUsers("ann", "bob", "cy");
     for (const [id, uid] of [["ann", "fb-boss"], ["bob", "fb-pub"]]) await users.changeLogons(id, () => [uid]);
-    const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory } });
+    const app = createJigsawApp({ challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory } });
     const put = (target: string, level: string, as: string | undefined, token?: string) => {
       const r = request(app).put(`/jigsaw/api/jigsaw-levels/${target}`);
       if (as) r.set("X-Jigsaw-User", as);
@@ -325,7 +325,7 @@ describe("setting a level while there is no admin", () => {
   it("does not count an admin on paper (an account that needs no login) as an admin", async () => {
     const users = memoryUsers("ann");
     await users.update("ann", { level: "admin" });
-    const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory } });
+    const app = createJigsawApp({ challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory } });
     expect((await request(app).get("/jigsaw/api/jigsaw-levels/open")).body.open).toBe(true);
     expect(UserLevels.hasAdmin([{ level: "admin" }])).toBe(false);
     expect(UserLevels.hasAdmin([{ level: "admin", firebaseUids: ["x"] }])).toBe(true);
@@ -520,7 +520,7 @@ describe("an account that has just been made an admin", () => {
     const users = memoryUsers("me", "other");
     await users.changeLogons("me", () => ["fb-boss"]);
     await users.changeLogons("other", () => ["fb-pub"]);
-    const app = createJigsawApp({ users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory } });
+    const app = createJigsawApp({ challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory } });
     const rename = () => request(app).put("/jigsaw/api/jigsaw-users/other").set("X-Jigsaw-User", "me").set("Authorization", "Bearer boss").send({ name: "Renamed" });
     expect((await rename()).status).toBe(403); // no admin yet, and `me` is not one: it is locked to other sign-ins
     // there is no admin at all, so `me` may make itself one (and the gate has just looked at `me`)
@@ -584,7 +584,7 @@ describe("an admin's login cannot leak (every way I could think of to get admin 
     const users = memoryUsers("plain", "other");
     await users.changeLogons("plain", () => ["fb-plain"]);
     const down = { ...users, linkedTo: async () => { throw new Error("the database is not there"); } };
-    const app = createJigsawApp({ users: down, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory } });
+    const app = createJigsawApp({ challenges: memoryChallenges(), users: down, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { verifier, accounts, directory } });
     const res = await request(app).put("/jigsaw/api/jigsaw-users/plain").set("X-Jigsaw-User", "plain").set("Authorization", "Bearer boss").send({ name: "Taken" });
     expect(res.status).toBe(503);
     expect((await users.get("plain"))?.name).toBe("Plain");

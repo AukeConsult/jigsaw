@@ -1,5 +1,63 @@
+import { CutShapes } from './cut-shape';
 import { JigsawSpec } from './jigsaw-settings';
-import { PlaySpec, Plays } from './play';
+import { PlayCut, PlaySpec, Plays } from './play';
+
+/** The collection under an account that holds the challenges it made: `jigsaw-users/<account id>/challenges/<challenge id>`. */
+export const CHALLENGES = 'challenges';
+
+/** What a challenge keeps of one finished round: enough to show it as a result (who, how long). */
+export interface ChallengeResult {
+  id: string;
+  userId: string;
+  userName: string;
+  startedAt: number;
+  solvedAt: number;
+  updatedAt: number;
+  elapsedMs?: number;
+  /** `false`: the round had no clock */
+  timed?: false;
+  /** the round is private (only in the summary of all the rounds, never in that of the public ones) */
+  private?: true;
+}
+
+/** The finished rounds of a challenge, as far as a list needs them. */
+export interface ChallengeSummary {
+  /** how many finished rounds */
+  count: number;
+  /** the round a press on the card leads to: the round the challenge was made from when it is among them, else the one started first */
+  leadId: string;
+  /** when the latest of them was worked on (milliseconds since 1970): where the challenge stands in a list */
+  lastAt: number;
+  /** the best `Challenges.SHOWN`, the shortest time first */
+  top: ChallengeResult[];
+}
+
+/**
+ * **One challenge, a document** (`jigsaw-users/<ownerId>/challenges/<id>`, under the account that made it): **every challenge id has one** (`PlaySpec.challengeId`). It is made the first time the challenge is accepted, by the
+ * account whose round it was taken from, and the id is the id of that round. **A challenge is always rounds with the same cut and the same difficulty** (and the same clock): that is its identity (`pieces`, `snapPercent`,
+ * `timed`, `cut`), and a round that does not fit is never given the challenge (`Challenges.fits`). The rest is what the lists show, **worked out again from the rounds each time one of them is finished, deleted or made private or
+ * public, never counted up** (`Challenges.refreshed`).
+ */
+export interface ChallengeSpec {
+  id: string;
+  /** the account that made it (its UID): where the document is */
+  ownerId: string;
+  jigsawId: string;
+  /** the number of pieces */
+  pieces: number;
+  /** the difficulty: the snap range in percent of the grid */
+  snapPercent: number;
+  timed: boolean;
+  /** the cut of a round of a picture; none for a ready jigsaw, which is cut once for everybody */
+  cut?: PlayCut;
+  createdAt: number;
+  /** every finished round of the challenge, private ones too: what its players see */
+  all?: ChallengeSummary;
+  /** only the finished rounds that are public: what everybody's list shows */
+  open?: ChallengeSummary;
+  /** when the latest public round was worked on, **only while there are two or more of them**: a challenge with it is in everybody's list, ordered by it (so the list is one question) */
+  listedAt?: number;
+}
 
 /** One challenge as the list of challenges shows it: the rounds of it, the shortest time first. */
 export interface ChallengeListing {
@@ -17,27 +75,19 @@ export interface ChallengeListing {
   mine?: string;
 }
 
+/** The part of a jigsaw a challenge asks about. */
+type JigsawOfChallenge = Pick<JigsawSpec, 'snapPercent' | 'lineWidth' | 'lineColor' | 'backColor' | 'timed'>;
+
 /**
- * **Challenges as a list**: **the rounds of one picture with the same number of pieces and the same difficulty are one challenge**, shown as one card (the id the rounds linked by the Challenge button share, `PlaySpec.challengeId`, is not what
- * groups them: such rounds are of the same size and difficulty anyway; it is what lets a **private** round into the challenge of its players, `inCircle`). **A challenge is two rounds or more**: one round alone has nothing to be compared with. The rules of the list are here (what is one challenge, who is first, which round the card leads to, and where in
- * the list a challenge stands); the server reads the rounds and decides which of them the person may see (`Plays.listedPublic` for the public list; for the list of their own also their own rounds and the circle), and gives them to these as they are.
- * **Only a finished round takes part** (solved, with a piece moved in it, `updatedAt`): one that is going or only opened has no result to compare.
+ * **Challenges**: the rules of the document and of the list that reads it. The server keeps the documents (`ChallengeBook`) and decides which of them the person may see; the rules are here: what makes the rounds one challenge,
+ * who is first, what is kept of the finished rounds, which round the card leads to, and where in the list a challenge stands.
+ * **Only a finished round takes part** (solved, with a piece moved, `updatedAt`): one that is going or only opened has no result to compare.
  */
 export class Challenges {
   /** how many of the rounds of a challenge a card shows (the top three: the page of the challenge shows them all) */
   static readonly SHOWN = 3;
-  /** how many rounds make a challenge */
+  /** how many finished rounds make a challenge that is listed: one round alone has nothing to be compared with */
   static readonly MIN = 2;
-  /**
-   * **The fields of a round the list of challenges needs, and no others**: the database is asked for these only (`select`), so the cut, the look, the login and the width of the store, which a round holds too, are not read. They are what is told of a round on a
-   * card, and what decides whether it is listed (`Plays.listedPublic`), of one challenge (`same`) and in what order (`ranked`, `head`). A round read with only these is made whole with the defaults of `Plays.stored`.
-   */
-  static readonly FIELDS = ['userId', 'userName', 'status', 'startedAt', 'updatedAt', 'solvedAt', 'matched', 'total', 'elapsedMs', 'timed', 'snapPercent', 'private', 'fresh', 'challengeId'] as const;
-
-  /** Whether two rounds of one jigsaw are of one challenge: the same number of pieces and the same difficulty (the round's own, or else the jigsaw's). */
-  static same(jigsaw: Pick<JigsawSpec, 'snapPercent' | 'lineWidth' | 'lineColor' | 'backColor'>, a: PlaySpec, b: PlaySpec): boolean {
-    return a.total === b.total && Plays.effective(jigsaw, a).snapPercent === Plays.effective(jigsaw, b).snapPercent;
-  }
 
   /**
    * The rounds in the order of their results: **the shortest time first** (a round with no time, an untimed one or one from before the clock, after those with a time, and among themselves the one solved first first).
@@ -52,52 +102,140 @@ export class Challenges {
     return play.status === 'solved' && play.updatedAt !== undefined && !play.fresh;
   }
 
-  /** The finished rounds, and no others, when there are enough of them to make a challenge. */
-  static taken(rounds: readonly PlaySpec[]): PlaySpec[] {
+  /** **The whole challenge, for its page**: the finished rounds that carry its id, the shortest time first, all of them (a card shows only the top `SHOWN`). */
+  static results(rounds: readonly PlaySpec[]): PlaySpec[] {
+    return Challenges.ranked(rounds.filter(Challenges.counts));
+  }
+
+  /** The cut as a challenge keeps it: only the known fields. */
+  private static cutOf(cut: PlayCut): PlayCut {
+    return { columns: cut.columns, rows: cut.rows, grid: cut.grid, ...(CutShapes.kept(cut.shape) ? { shape: cut.shape } : {}) };
+  }
+
+  /** **What makes rounds one challenge**: the number of pieces, the difficulty (the round's own, else the picture's), the clock, and the cut of a round of a picture. A round that takes the challenge is started like the first (`Plays.startLike`). */
+  static identityOf(jigsaw: JigsawOfChallenge, play: Pick<PlaySpec, 'total' | 'cut' | 'snapPercent' | 'timed' | 'overrides'>): Pick<ChallengeSpec, 'pieces' | 'snapPercent' | 'timed' | 'cut'> {
+    return {
+      pieces: play.total,
+      snapPercent: Plays.effective(jigsaw, play).snapPercent,
+      timed: play.timed !== false && jigsaw.timed !== false,
+      ...(play.cut ? { cut: Challenges.cutOf(play.cut) } : {}),
+    };
+  }
+
+  /** **Whether a round is of this challenge**: the same number of pieces, difficulty, clock and cut. The server refuses to give a challenge a round that is not. */
+  static fits(challenge: Pick<ChallengeSpec, 'pieces' | 'snapPercent' | 'timed' | 'cut'>, jigsaw: JigsawOfChallenge, play: Pick<PlaySpec, 'total' | 'cut' | 'snapPercent' | 'timed' | 'overrides'>): boolean {
+    const own = Challenges.identityOf(jigsaw, play);
+    const [a, b] = [own.cut, challenge.cut];
+    const sameCut = !a && !b ? true : !!a && !!b && a.columns === b.columns && a.rows === b.rows && a.grid === b.grid && CutShapes.of(a.shape) === CutShapes.of(b.shape);
+    return own.pieces === challenge.pieces && own.snapPercent === challenge.snapPercent && own.timed === challenge.timed && sameCut;
+  }
+
+  /** The new document of a challenge taken from this round: its identity, and nothing of the results yet. */
+  static made(id: string, ownerId: string, jigsaw: JigsawOfChallenge & Pick<JigsawSpec, 'id'>, play: Parameters<typeof Challenges.identityOf>[1], now: number): ChallengeSpec {
+    return { id, ownerId, jigsawId: jigsaw.id, ...Challenges.identityOf(jigsaw, play), createdAt: now };
+  }
+
+  /** What is kept of a finished round. */
+  static resultOf(play: PlaySpec, jigsaw?: { visibility?: string } | null): ChallengeResult {
+    return {
+      id: play.id,
+      userId: play.userId,
+      userName: play.userName,
+      startedAt: play.startedAt,
+      solvedAt: play.solvedAt ?? play.updatedAt ?? play.startedAt,
+      updatedAt: Plays.lastActive(play),
+      ...(play.elapsedMs !== undefined ? { elapsedMs: play.elapsedMs } : {}),
+      ...(play.timed === false ? { timed: false as const } : {}),
+      ...(Plays.isPrivate(play, jigsaw) ? { private: true as const } : {}),
+    };
+  }
+
+  /** A kept result as a round, as the lists tell one (everything a card and the results of a challenge show). */
+  static roundOf(challenge: ChallengeSpec, result: ChallengeResult): PlaySpec {
+    return {
+      id: result.id,
+      jigsawId: challenge.jigsawId,
+      userId: result.userId,
+      userName: result.userName,
+      status: 'solved',
+      startedAt: result.startedAt,
+      solvedAt: result.solvedAt,
+      updatedAt: result.updatedAt,
+      matched: challenge.pieces,
+      total: challenge.pieces,
+      storeWidth: 0,
+      challengeId: challenge.id,
+      challengeOwner: challenge.ownerId,
+      overrides: {},
+      ...(result.elapsedMs !== undefined ? { elapsedMs: result.elapsedMs } : {}),
+      ...(result.timed === false ? { timed: false as const } : {}),
+      ...(result.private ? { private: true as const } : {}),
+    };
+  }
+
+  /**
+   * The summary of these rounds of the challenge `id`: only the finished ones count, the best are kept, and the card leads to the round the challenge was made from when it is among them, else to the one started
+   * first. None when no round is finished.
+   */
+  static summarize(id: string, rounds: readonly PlaySpec[], jigsaw?: { visibility?: string } | null): ChallengeSummary | undefined {
     const taken = rounds.filter(Challenges.counts);
-    return taken.length >= Challenges.MIN ? taken : [];
-  }
-
-  /**
-   * **The whole challenge of a round, for its page**: the finished rounds among `seen` that are of the same number of pieces and difficulty as `lead`, the shortest time first, all of them (a card shows only the top `SHOWN`). The lead round is
-   * in it when it is finished; `seen` is what the asker may see, which the server decides (`Plays.listedPublic`, their own, and the circle). One round alone is a result too: the page of a challenge is for whoever holds the id of a round.
-   */
-  static results(jigsaw: Pick<JigsawSpec, 'snapPercent' | 'lineWidth' | 'lineColor' | 'backColor'>, lead: PlaySpec, seen: readonly PlaySpec[]): PlaySpec[] {
-    return Challenges.ranked(seen.filter((p) => Challenges.counts(p) && Challenges.same(jigsaw, p, lead)));
-  }
-
-  /**
-   * **Whether a round is in the circle of a challenge**: it shares its `challengeId` (every round linked by the Challenge button has the same one, also the first, whose own id it is), so a friend's private round is shown in the
-   * challenge it is in, to those in it. `circle` are the ids that name the challenge for the person (the `challengeId` of their rounds in it and their rounds' own ids, which others may name); none: nobody is in a circle.
-   */
-  static inCircle(play: Pick<PlaySpec, 'id' | 'challengeId'>, circle: ReadonlySet<string>): boolean {
-    return circle.has(play.id) || (!!play.challengeId && circle.has(play.challengeId));
-  }
-
-  /** The ids that name the challenge of these rounds, as `inCircle` asks for them: the ids of the rounds and the `challengeId` they carry. */
-  static circleOf(rounds: readonly Pick<PlaySpec, 'id' | 'challengeId'>[]): Set<string> {
-    return new Set(rounds.flatMap((p) => (p.challengeId ? [p.id, p.challengeId] : [p.id])));
-  }
-
-  /**
-   * The round that puts the challenge in its place in a list read the last worked on first: the one worked on last of those that take part (an equal time goes to the greater id); none when the rounds are not a challenge. **A challenge
-   * stands where its latest round does, and is listed once**: in a list read a batch at a time it is taken when that round is met, and the older rounds of it, met later, are left out.
-   */
-  static head(rounds: readonly PlaySpec[]): PlaySpec | undefined {
-    return Challenges.taken(rounds).reduce<PlaySpec | undefined>((best, p) => (!best || Plays.lastActive(p) > Plays.lastActive(best) || (Plays.lastActive(p) === Plays.lastActive(best) && p.id > best.id) ? p : best), undefined);
-  }
-
-  /**
-   * The challenge these rounds make (all of one jigsaw, of one size and difficulty, those the person may see), or none when they are not a challenge. **The card leads to the round the others were taken from** (the round whose
-   * id is the `challengeId` of the rest) **when it is among them, else to the one started first**: a round the person may not see is never named. **`me`, who asks: when they are one of the players their best round is `mine`**, so
-   * the card can offer them to share the challenge by it (it may be a round not among the few shown).
-   */
-  static listing(jigsaw: Pick<JigsawSpec, 'id' | 'snapPercent' | 'lineWidth' | 'lineColor' | 'backColor'>, rounds: readonly PlaySpec[], me?: string): ChallengeListing | undefined {
-    const taken = Challenges.taken(rounds);
     if (!taken.length) return undefined;
-    const lead = taken.find((p) => taken.some((o) => o.challengeId === p.id)) ?? [...taken].sort((a, b) => a.startedAt - b.startedAt || a.id.localeCompare(b.id))[0];
-    const ranked = Challenges.ranked(taken);
-    const mine = me ? ranked.find((p) => p.userId === me)?.id : undefined;
-    return { jigsawId: jigsaw.id, pieces: lead.total, snapPercent: Plays.effective(jigsaw, lead).snapPercent, leadId: lead.id, rounds: ranked.slice(0, Challenges.SHOWN), more: Math.max(0, ranked.length - Challenges.SHOWN), ...(mine ? { mine } : {}) };
+    const lead = taken.find((p) => p.id === id) ?? [...taken].sort((a, b) => a.startedAt - b.startedAt || a.id.localeCompare(b.id))[0];
+    return { count: taken.length, leadId: lead.id, lastAt: Math.max(...taken.map(Plays.lastActive)), top: Challenges.ranked(taken).slice(0, Challenges.SHOWN).map((p) => Challenges.resultOf(p, jigsaw)) };
+  }
+
+  /**
+   * **The document as it is after these rounds** (all the rounds that carry its id, read again whole: **it is worked out, never counted up**): the summary of the finished rounds, and of the public ones, and `listedAt`
+   * while two or more of the public ones are finished. A round of a private or hidden picture is private (`Plays.isPrivate`).
+   */
+  static refreshed(challenge: ChallengeSpec, jigsaw: { visibility?: string } | null, rounds: readonly PlaySpec[]): ChallengeSpec {
+    const { all: _all, open: _open, listedAt: _listedAt, ...base } = challenge;
+    const all = Challenges.summarize(challenge.id, rounds, jigsaw);
+    const open = Challenges.summarize(challenge.id, rounds.filter((p) => !Plays.isPrivate(p, jigsaw)), jigsaw);
+    return { ...base, ...(all ? { all } : {}), ...(open ? { open } : {}), ...(open && open.count >= Challenges.MIN ? { listedAt: open.lastAt } : {}) };
+  }
+
+  /** Whether the challenge is in everybody's list, as far as its own rounds say (the picture is asked besides). */
+  static isListed(challenge: Pick<ChallengeSpec, 'listedAt'>): boolean {
+    return challenge.listedAt !== undefined;
+  }
+
+  /** **The card of a challenge**: the summary of the rounds the person may see (`all` for one who is in it, `open` for everybody), shown as a list shows it. `mine`: the round of the one who asks that is their best in it. */
+  static card(challenge: ChallengeSpec, summary: ChallengeSummary, mine?: string): ChallengeListing {
+    return {
+      jigsawId: challenge.jigsawId,
+      pieces: challenge.pieces,
+      snapPercent: challenge.snapPercent,
+      leadId: summary.leadId,
+      rounds: summary.top.map((r) => Challenges.roundOf(challenge, r)),
+      more: Math.max(0, summary.count - Challenges.SHOWN),
+      ...(mine ? { mine } : {}),
+    };
+  }
+
+  /** The document as it is stored: only the known fields (a document read from the database is made whole by `fromStored`). */
+  static stored(challenge: ChallengeSpec): Omit<ChallengeSpec, 'id'> {
+    const summary = (s: ChallengeSummary | undefined): ChallengeSummary | undefined => (s ? { count: s.count, leadId: s.leadId, lastAt: s.lastAt, top: s.top.map((r) => ({ ...r })) } : undefined);
+    const all = summary(challenge.all);
+    const open = summary(challenge.open);
+    return {
+      ownerId: challenge.ownerId,
+      jigsawId: challenge.jigsawId,
+      pieces: challenge.pieces,
+      snapPercent: challenge.snapPercent,
+      timed: challenge.timed,
+      ...(challenge.cut ? { cut: Challenges.cutOf(challenge.cut) } : {}),
+      createdAt: challenge.createdAt,
+      ...(all ? { all } : {}),
+      ...(open ? { open } : {}),
+      ...(typeof challenge.listedAt === 'number' ? { listedAt: challenge.listedAt } : {}),
+    };
+  }
+
+  /** The challenge a document of the database is (the id is the id of the document), or none when it is not one. */
+  static fromStored(id: string, data: unknown): ChallengeSpec | undefined {
+    const d = data as Partial<ChallengeSpec> | undefined;
+    if (!d || typeof d.ownerId !== 'string' || typeof d.jigsawId !== 'string' || typeof d.pieces !== 'number' || typeof d.snapPercent !== 'number') return undefined;
+    return { id, ...(d as Omit<ChallengeSpec, 'id'>), timed: d.timed !== false, createdAt: typeof d.createdAt === 'number' ? d.createdAt : 0 };
   }
 }

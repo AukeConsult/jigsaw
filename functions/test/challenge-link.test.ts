@@ -3,7 +3,7 @@ import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawCut, JigsawPieces, JigsawSpec, PlaySpec, Plays, SHARE_CARD, SharePage, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
 
 // Two rules that belong together.
 // 1. **The link of a challenge is the right to it**: whoever holds the id of a round may look at the round and at its picture, and play it, also when both are private. No account and no key are needed.
@@ -23,7 +23,7 @@ function setup() {
   const plays = memoryPlays();
   const images = memoryImages();
   const users = memoryUsers("anna", "bo", "cy", "boss");
-  const app = createJigsawApp({
+  const app = createJigsawApp({ challenges: memoryChallenges(),
     users,
     // no token is good, and no translation is made
     logons: { verifier: { verify: async () => { throw new Error("no sign-in"); } }, directory: { gone: async () => [] } },

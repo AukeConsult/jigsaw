@@ -7,9 +7,10 @@ import { firestoreJigsawStore } from "../src/common/jigsaw-list";
 import { etagOf, storageImageStore, storageThumbStore } from "../src/jigsaw/jigsaw-image";
 import { firestorePieceStore } from "../src/jigsaw/jigsaw-pieces";
 import { firestorePlayStore } from "../src/jigsaw/plays";
+import { firestoreChallengeStore } from "../src/jigsaw/challenge-store";
 import { firestoreUserStore } from "../src/jigsaw/jigsaw-users";
 import { firestoreJigsawSearch } from "../src/jigsaw/jigsaw-search";
-import { Challenges, DEFAULT_OBJECT, JIGSAW, JIGSAW_PIECES, JigsawCut, JigsawPieces, JigsawFilters, DEFAULT_PREFERENCES } from "../src/models";
+import { ChallengeSpec, DEFAULT_OBJECT, JIGSAW, JIGSAW_PIECES, JigsawCut, JigsawPieces, JigsawFilters, DEFAULT_PREFERENCES } from "../src/models";
 
 // The real stores on the real Firestore emulator (npm run test:emulator, which starts it). The other tests use a small fake collection.
 describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firestore emulator", () => {
@@ -116,6 +117,12 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     expect(found.map((r) => r.jigsawId).sort()).toEqual([one.id, two.id, two.id].sort());
     expect(await plays.listOfUser("nobody-at-all")).toEqual([]);
     expect([await plays.has(one.id), await plays.has("none")]).toEqual([true, false]);
+    // the numbers of the star count public rounds only: of each, only what says whether it is public is read
+    await plays.create(one.id, { ...round("zed"), updatedAt: 2 }, {});
+    await plays.create(one.id, { ...round("other"), updatedAt: 3 }, {});
+    await plays.create(one.id, { ...round("other"), private: true, updatedAt: 4 }, {});
+    await plays.create(one.id, { ...round("guest"), userName: "", updatedAt: 5 }, {});
+    expect((await plays.playedCounts()).get(one.id)).toBe(2);
     for (const id of [one.id, two.id]) {
       await plays.removeAll(id);
       await store.remove(id);
@@ -141,28 +148,42 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     await store.remove(one.id);
   });
 
-  it("reads the rounds of a challenge with only the fields the list uses (`select`), and the latest rounds the same way, and they still make a challenge", async () => {
+  it("finds the rounds of a challenge by its id, and the challenges the rounds of a jigsaw are part of", async () => {
     const store = firestoreJigsawStore(JIGSAW);
     const plays = firestorePlayStore();
     const one = await store.add(jigsaw);
-    const round = (userId: string, total: number, updatedAt: number, elapsedMs: number) => ({
-      jigsawId: "-", userId, userName: userId, status: "solved" as const, startedAt: 1, solvedAt: updatedAt, updatedAt, elapsedMs, matched: total, total, storeWidth: 777, overrides: {}, cut: { columns: 2, rows: 2, grid: 50 }, snapPercent: 25,
-    });
-    await plays.create(one.id, round("slow", 4, 20, 90_000), {});
-    await plays.create(one.id, round("fast", 4, 30, 60_000), {});
-    await plays.create(one.id, round("other", 9, 40, 10_000), {});
-    const same = await plays.ofSize(one.id, 4);
-    expect(same.map((p) => p.userId).sort()).toEqual(["fast", "slow"]); // only this number of pieces
-    expect(same.every((p) => p.storeWidth === undefined && p.cut === undefined)).toBe(true); // what the list does not use is not read
-    const [fast] = Challenges.ranked(same);
-    expect(fast).toMatchObject({ userId: "fast", elapsedMs: 60_000, total: 4, snapPercent: 25 });
-    expect(Challenges.listing({ id: one.id, snapPercent: 25 }, same)?.rounds.map((p) => p.userId)).toEqual(["fast", "slow"]);
-    const part = await plays.latest(2, undefined, Challenges.FIELDS);
-    expect(part.rounds.map((r) => r.play.userId)).toEqual(["other", "fast"]);
-    expect(part.rounds.every((r) => r.play.storeWidth === undefined)).toBe(true);
-    expect(part.next).toBe(30); // `updatedAt` is read too: it is what the next part is asked from
+    const round = (userId: string, over: Record<string, unknown> = {}) => ({ jigsawId: "-", userId, userName: userId, status: "solved" as const, startedAt: 1, solvedAt: 5, updatedAt: 5, elapsedMs: 1000, matched: 4, total: 4, storeWidth: 0, overrides: {}, ...over });
+    await plays.create(one.id, round("anna", { challengeId: "c1", challengeOwner: "anna" }), {});
+    await plays.create(one.id, round("bo", { challengeId: "c1", challengeOwner: "anna" }), {});
+    await plays.create(one.id, round("cy", { challengeId: "c2", challengeOwner: "cy" }), {});
+    await plays.create(one.id, round("di"), {});
+    expect((await plays.ofChallenge(one.id, "c1")).map((p) => p.userId).sort()).toEqual(["anna", "bo"]); // one equality inside the jigsaw: no index
+    expect((await plays.challenged(one.id)).map((c) => `${c.challengeOwner}/${c.challengeId}`).sort()).toEqual(["anna/c1", "cy/c2"]); // each once, and not the round that is in none
     await plays.removeAll(one.id);
     await store.remove(one.id);
+  });
+
+  it("keeps a challenge under the account that made it: made once, read by id, listed over every account by when it was worked on, and taken away with the account", async () => {
+    const challenges = firestoreChallengeStore();
+    const made = (id: string, ownerId: string, listedAt?: number): ChallengeSpec => ({ id, ownerId, jigsawId: "j", pieces: 4, snapPercent: 25, timed: true, cut: { columns: 2, rows: 2, grid: 50 }, createdAt: 1, ...(listedAt ? { listedAt, open: { count: 2, leadId: "r1", lastAt: listedAt, top: [] } } : {}) });
+    const first = await challenges.create(made("ch-a", "emu-anna", 30));
+    expect(first).toMatchObject({ id: "ch-a", ownerId: "emu-anna" });
+    expect(await challenges.create({ ...made("ch-a", "emu-anna"), pieces: 99 })).toMatchObject({ pieces: 4 }); // there already: the one that is there
+    await challenges.create(made("ch-b", "emu-bo", 20));
+    await challenges.create(made("ch-c", "emu-bo"));
+    expect((await raw("jigsaw-users/emu-anna/challenges", "ch-a")).ownerId).toBe("emu-anna"); // the document is under the account
+    expect(await challenges.get("emu-anna", "ch-a")).toEqual(first);
+    expect(await challenges.get("emu-anna", "nothing")).toBeNull();
+    expect((await challenges.many([{ ownerId: "emu-anna", id: "ch-a" }, { ownerId: "emu-bo", id: "ch-b" }, { ownerId: "emu-bo", id: "gone" }])).map((c) => c.id).sort()).toEqual(["ch-a", "ch-b"]);
+    const part = await challenges.listed(1);
+    expect(part.map((c) => c.id)).toEqual(["ch-a"]); // the latest first; ch-c has no listedAt and is not in the list
+    expect((await challenges.listed(5, 30)).map((c) => c.id)).toEqual(["ch-b"]);
+    await challenges.put({ ...first, listedAt: undefined, open: undefined });
+    expect((await challenges.listed(5)).map((c) => c.id)).toEqual(["ch-b"]);
+    await challenges.removeOwnedBy("emu-bo");
+    expect(await challenges.get("emu-bo", "ch-b")).toBeNull();
+    await challenges.remove("emu-anna", "ch-a");
+    expect(await challenges.get("emu-anna", "ch-a")).toBeNull();
   });
 
   it("writes every setting of a change of a user, and nothing it was not given", async () => {

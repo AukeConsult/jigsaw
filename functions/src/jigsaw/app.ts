@@ -25,6 +25,8 @@ import { allRoundsRouter, challengesRouter } from "./all-rounds";
 import { localeRouter } from "./locale";
 import { TtlCache } from "../common/ttl-cache";
 import { PlayStore, firestorePlayStore, playsRouter, userPlaysRouter } from "./plays";
+import { ChallengeStore, firestoreChallengeStore } from "./challenge-store";
+import { ChallengeBook, withChallenges } from "./challenge-book";
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
 import { answerFailure, apiRouter, askerOf, bad, ROUND_HEADER } from "../common/http";
 import { findById, patchById } from "../common/document-store";
@@ -36,7 +38,7 @@ const PURGE_AT_ONCE = 10;
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   // **an answer is asked about every time, unless its route says otherwise** (the pictures, the pages of a posted link): said here, since Hosting passes on what the function says (its header rules leave the API alone)
@@ -55,7 +57,6 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const jigsaw = stores.jigsaw ?? firestoreJigsawStore(JIGSAW);
   const pieces = stores.jigsawPieces ?? firestorePieceStore();
   const jigsawExists = stores.jigsawExists ?? firestoreJigsawExists;
-  const plays = stores.plays ?? firestorePlayStore();
   const images = stores.jigsawImages ?? storageImageStore();
   // the whole picture each was cut from, kept so the owner can cut it anew
   const originals = stores.jigsawOriginals ?? storageImageStore(JIGSAW_ROOT, "original");
@@ -63,6 +64,11 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const thumbs = stores.jigsawThumbs ?? storageThumbStore();
   // one jigsaw by its id: read by itself (the list is only the newest), so an old jigsaw is found too
   const jigsawById = (id: string) => findById(jigsaw, id);
+  // the rounds, and the challenges made of them (a document each, under the account that made it): **a round that is finished, deleted or made private or public works its challenge out again** (`withChallenges`)
+  const challengeStore = stores.challenges ?? firestoreChallengeStore();
+  const playStore = stores.plays ?? firestorePlayStore();
+  const challenges = new ChallengeBook(playStore, challengeStore, jigsawById, stores.now);
+  const plays = withChallenges(playStore, challenges);
   // the jigsaw of the address, read once for a call however many ask about it on its way through
   const jigsawOfCall = (req: express.Request, res: express.Response): Promise<JigsawSpec | null> => (res.locals.jigsaw ??= jigsawById(String(req.params.id)));
   // these jigsaws and no others
@@ -158,13 +164,13 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     next();
   });
   router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById, async (c, me) => c.ownerUid === me || (!!c.packageId && (await ownsOrHas(c, me))), (c) => noShare(c)));
-  router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: async (c, userId, req) => (await ownsOrHas(c, userId)) || (await byLink(c, req)), random: stores.random }));
+  router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: async (c, userId, req) => (await ownsOrHas(c, userId)) || (await byLink(c, req)), random: stores.random, challenges }));
   // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
   const roundLists = { jigsaws: jigsawsByIds, listed: async (c: JigsawSpec, me: string | undefined) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), noShare: (c: JigsawSpec) => noShare(c) };
   router.use("/jigsaw-locale", localeRouter());
   router.use("/jigsaw-rounds", allRoundsRouter(plays, roundLists));
-  // everybody's challenges (the second tab of `/play/rounds`): one entry for each challenge, with the rounds of it the asker may see by the same rule
-  router.use("/jigsaw-challenges", challengesRouter(plays, roundLists));
+  // everybody's challenges (the second tab of `/play/rounds`): one entry for each challenge document, with the rounds of it the asker may see
+  router.use("/jigsaw-challenges", challengesRouter(plays, challengeStore, roundLists));
   // the owner of a jigsaw is a user that exists (chosen from the users); the author of the jigsaw is then that user's name, put there here, not taken from the request
   const stampOwner: express.RequestHandler = async (req, res, next) => {
     const body = (req.body ?? {}) as { ownerUid?: unknown; author?: unknown };
@@ -236,6 +242,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
         await Promise.all(next.map(removeJigsaw));
       }
     }
+    await challenges.removeOwnedBy(userId); // the challenges it made (before its rounds, which would work them out again)
     await Promise.all((await plays.listOfUser(userId)).map((r) => plays.remove(r.jigsawId, r.play.id)));
     await Promise.all((await favorites.list(userId)).map((jigsawId) => favorites.remove(userId, jigsawId)));
   };

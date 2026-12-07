@@ -1,9 +1,10 @@
 import express from "express";
 import { ChallengeListing, Challenges, JigsawSpec, PlaySpec, Plays } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
-import { PlayStore, UserGame, gameOf } from "./plays";
+import type { ChallengeStore } from "./challenge-store";
+import { PlayStore, UserGame, gameOf, namedJigsaw } from "./plays";
 
-// Everybody's rounds (`/play/rounds`), as the rounds themselves and as challenges. Both read the rounds worked on last a batch at a time and keep what the asker may see; they differ in what one answer holds.
+// Everybody's rounds (`/play/rounds`) and their challenges. The rounds are read the last worked on first, a batch at a time, keeping what the asker may see; the challenges are read from their documents (`ChallengeSpec`).
 
 /** About how many are answered at a time, how many rounds are read in one question, and how many questions one answer asks at most (many may be left out: private, or of a picture that is not public). */
 const ALL_PAGE = 20;
@@ -19,26 +20,18 @@ export interface RoundListDeps {
   noShare: (jigsaw: JigsawSpec) => Promise<boolean>;
 }
 
-/** A round that the asker may see in a list, with its jigsaw and whether the rounds of others of that jigsaw are listed for the asker. */
-interface ListedRound {
-  jigsawId: string;
-  play: PlaySpec;
-  jigsaw: JigsawSpec;
-  forAll: boolean;
-}
-
 /**
  * **The public rounds** (scope `public`): reads the rounds with a piece moved, the last worked on first, until about `ALL_PAGE` answers are made (or the reads are used up), and gives each round that is public (`Plays.listedPublic`) of a jigsaw that is
- * listed for the asker to `answer`, which says what it is in the answer (nothing, one or more). **Never a private round, the asker's own not either**: those are in the scope `mine`. An admin is shown no more than others. `next` is what to ask `before` for
- * more (left out: there is no more); `fields` are the only fields of a round that are read, where the answer needs no more (`select`); an answer can hold fewer (also none) and still have one, when much of what was read is not for the list.
+ * listed for the asker to `answer`. **Never a private round, the asker's own not either**: those are in the scope `mine`. An admin is shown no more than others. `next` is what to ask `before` for
+ * more (left out: there is no more); an answer can hold fewer (also none) and still have one, when much of what was read is not for the list.
  */
-async function readListed<T>(plays: PlayStore, deps: RoundListDeps, me: string | undefined, before: number | undefined, answer: (round: ListedRound) => Promise<T[]>, fields?: readonly string[]): Promise<{ items: T[]; next?: number }> {
+async function readListed(plays: PlayStore, deps: RoundListDeps, me: string | undefined, before: number | undefined): Promise<{ items: { play: PlaySpec; jigsaw: JigsawSpec }[]; next?: number }> {
   /** the jigsaws asked about so far (nothing: it is gone), and whether the rounds of others of it are listed */
   const known = new Map<string, { jigsaw: JigsawSpec; forAll: boolean } | undefined>();
-  const items: T[] = [];
+  const items: { play: PlaySpec; jigsaw: JigsawSpec }[] = [];
   let next = before;
   for (let asked = 0; asked < ALL_READS; asked++) {
-    const read = await plays.latest(ALL_READ, next, fields);
+    const read = await plays.latest(ALL_READ, next);
     const open = read.rounds.filter((r) => Plays.listedPublic(r.play));
     const unknown = [...new Set(open.map((r) => r.jigsawId))].filter((id) => !known.has(id));
     for (const id of unknown) known.set(id, undefined);
@@ -47,7 +40,7 @@ async function readListed<T>(plays: PlayStore, deps: RoundListDeps, me: string |
     }
     for (const r of open) {
       const found = known.get(r.jigsawId);
-      if (found?.forAll) items.push(...(await answer({ jigsawId: r.jigsawId, play: r.play, ...found })));
+      if (found?.forAll) items.push({ play: r.play, jigsaw: found.jigsaw });
     }
     next = read.next;
     if (next === undefined || items.length >= ALL_PAGE) break;
@@ -93,47 +86,6 @@ async function readMine(plays: PlayStore, deps: RoundListDeps, me: string, befor
 }
 
 /**
- * **Scope `mine`, the challenges**: every challenge the asker has a finished round in, whatever its visibility, so **both players of a private challenge have it on their list**. The rounds of a challenge are the asker's own, **the rounds in its
- * circle** (they share its `challengeId`: a friend's private round too, `Challenges.inCircle`; nothing of a jigsaw that may not be shared) and the public rounds of jigsaws listed for the asker; two or more finished rounds make a challenge.
- * A challenge stands where its latest round does, and is listed once; `ALL_PAGE` at a time, `before` and `next` as in the rounds.
- */
-async function readMineChallenges(plays: PlayStore, deps: RoundListDeps, me: string, before: number | undefined): Promise<{ challenges: ChallengeCard[]; next?: number }> {
-  const finished = (await plays.listOfUser(me)).filter((r) => Challenges.counts(r.play));
-  const jigsaws = new Map((await deps.jigsaws([...new Set(finished.map((r) => r.jigsawId))])).map((j) => [j.id, j]));
-  // the asker's finished rounds, by picture and number of pieces: one question about all the rounds of that size for each
-  const sizes = new Map<string, { jigsaw: JigsawSpec; total: number; own: PlaySpec[] }>();
-  for (const { jigsawId, play } of finished) {
-    const jigsaw = jigsaws.get(jigsawId);
-    if (!jigsaw) continue;
-    const key = `${jigsawId}/${play.total}`;
-    sizes.set(key, { jigsaw, total: play.total, own: [...(sizes.get(key)?.own ?? []), play] });
-  }
-  const found: { at: number; id: string; card: ChallengeCard }[] = [];
-  await Promise.all(
-    [...sizes.values()].map(async ({ jigsaw, total, own }) => {
-      const [all, forAll, noShare] = await Promise.all([plays.ofSize(jigsaw.id, total), deps.listed(jigsaw, me), deps.noShare(jigsaw)]);
-      const covered = new Set<string>();
-      for (const lead of own) {
-        if (covered.has(lead.id)) continue;
-        const mine = own.filter((p) => Challenges.same(jigsaw, p, lead)); // the asker's rounds in this challenge (one size and difficulty)
-        for (const p of mine) covered.add(p.id);
-        const circle = noShare ? new Set<string>() : Challenges.circleOf(mine);
-        const seen = all.filter((p) => Challenges.same(jigsaw, p, lead) && (p.userId === me || Challenges.inCircle(p, circle) || (forAll && Plays.listedPublic(p))));
-        const head = Challenges.head(seen);
-        const listing = Challenges.listing(jigsaw, seen, me);
-        if (!head || !listing) continue;
-        const { jigsawId: _same, rounds, ...card } = listing;
-        found.push({ at: Plays.lastActive(head), id: head.id, card: { ...card, jigsaw: gameOf(head, jigsaw, noShare).jigsaw, rounds: rounds.map((p) => Plays.publicOf(p, jigsaw)) } });
-      }
-    }),
-  );
-  found.sort((a, b) => b.at - a.at || (a.id < b.id ? 1 : -1));
-  const rest = before === undefined ? found : found.filter((f) => f.at < before);
-  const part = rest.slice(0, ALL_PAGE);
-  return { challenges: part.map((f) => f.card), ...(rest.length > ALL_PAGE ? { next: part[part.length - 1].at } : {}) };
-}
-
-/**
  * The rounds, `/jigsaw-rounds`: GET ?scope=&before=: `{games, next?}`, the last worked on first, about `ALL_PAGE` at a time. **`scope=public`** (what none says, the Rounds page): the public rounds of all the players (`Plays.listedPublic`) on the
  * jigsaws that are listed for whoever asks, **never a private one, the asker's own not either**. **`scope=mine`** (My rounds): all of the asker's own rounds, public and private, and no other player's (401 when nobody says who asks). `next` is what to send as `before` for more.
  */
@@ -147,7 +99,8 @@ export function allRoundsRouter(plays: PlayStore, deps: RoundListDeps): express.
       const me = askerOfMine(req, res);
       return me === false ? undefined : void res.json(await readMine(plays, deps, me, before));
     }
-    const { items: games, next } = await readListed(plays, deps, askerOf(req), before, async (r) => [gameOf(r.play, r.jigsaw, await deps.noShare(r.jigsaw))]);
+    const { items, next } = await readListed(plays, deps, askerOf(req), before);
+    const games = await Promise.all(items.map(async (r) => gameOf(r.play, r.jigsaw, await deps.noShare(r.jigsaw))));
     res.json({ games, ...(next !== undefined ? { next } : {}) });
   });
   return router;
@@ -159,26 +112,83 @@ export interface ChallengeCard extends Omit<ChallengeListing, "rounds" | "jigsaw
   rounds: PlaySpec[];
 }
 
+/** The finished rounds of the asker, by the challenge they are in (`challengeId`): what tells which round is theirs in each. */
+function byChallenge(rounds: readonly PlaySpec[]): Map<string, PlaySpec[]> {
+  const found = new Map<string, PlaySpec[]>();
+  for (const p of rounds) if (p.challengeId && Challenges.counts(p)) found.set(p.challengeId, [...(found.get(p.challengeId) ?? []), p]);
+  return found;
+}
+
+/** The round of the asker that is their best in a challenge (the one their Challenge button shares), or none. */
+const bestOf = (own: readonly PlaySpec[] | undefined): string | undefined => (own?.length ? Challenges.ranked(own)[0].id : undefined);
+
 /**
- * The challenges, `/jigsaw-challenges`: GET ?scope=&before=: `{challenges, next?}`, **one entry for each challenge: the finished rounds of one picture with the same number of pieces and the same difficulty, two or more** (`Challenges`), the one
- * with the latest work first, about `ALL_PAGE` at a time. **`scope=public`** (what none says): only public rounds of jigsaws listed for the asker count, the asker's own private ones not either. **`scope=mine`**: every challenge the asker has a finished
- * round in, private ones too, with the asker's own rounds, the rounds in its circle (`challengeId`) and the public ones (`readMineChallenges`). The shortest time first; a challenge of fewer than two such rounds is not listed. The public ones are read in the
- * same batches as the rounds, a challenge met when its latest round is (`Challenges.head`), so each is listed once and in its place. `before` and `next` are as in the rounds.
+ * **Scope `public`, the challenges**: the challenges that are in everybody's list (`ChallengeSpec.listedAt`: two or more public finished rounds), the latest work first, read from their documents a batch at a time, keeping those of jigsaws
+ * that are listed for the asker. **Only public rounds are in it** (`ChallengeSpec.open`), the asker's own private ones not either.
  */
-export function challengesRouter(plays: PlayStore, deps: RoundListDeps): express.Router {
+async function readOpenChallenges(plays: PlayStore, challenges: ChallengeStore, deps: RoundListDeps, me: string | undefined, before: number | undefined): Promise<{ challenges: ChallengeCard[]; next?: number }> {
+  const own = me ? (await plays.listOfUser(me)).map((r) => r.play) : [];
+  const mine = byChallenge(own);
+  const cards: ChallengeCard[] = [];
+  let next = before;
+  for (let asked = 0; asked < ALL_READS; asked++) {
+    const batch = await challenges.listed(ALL_READ, next);
+    const jigsaws = new Map((await deps.jigsaws([...new Set(batch.map((c) => c.jigsawId))])).map((j) => [j.id, j]));
+    for (const challenge of batch) {
+      const jigsaw = jigsaws.get(challenge.jigsawId);
+      if (!jigsaw || !challenge.open || !Challenges.isListed(challenge) || !(await deps.listed(jigsaw, me))) continue;
+      const { jigsawId: _same, rounds, ...card } = Challenges.card(challenge, challenge.open, bestOf(mine.get(challenge.id)?.filter((p) => !Plays.isPrivate(p, jigsaw))));
+      cards.push({ ...card, jigsaw: namedJigsaw(jigsaw, await deps.noShare(jigsaw)), rounds: rounds.map((p) => Plays.publicOf(p, jigsaw)) });
+    }
+    next = batch.length === ALL_READ ? batch[batch.length - 1].listedAt : undefined;
+    if (next === undefined || cards.length >= ALL_PAGE) break;
+  }
+  return { challenges: cards, ...(next !== undefined ? { next } : {}) };
+}
+
+/**
+ * **Scope `mine`, the challenges**: every challenge the asker has a finished round in, whatever its visibility (**both players of a private challenge have it on their list**), found by their own rounds (each carries the
+ * challenge it is in, and whose it is: `challengeId`, `challengeOwner`) and read from the documents. A challenge of a jigsaw that may not be shared shows only the asker's own rounds. Two finished rounds or more make a challenge;
+ * the latest work first, `ALL_PAGE` at a time, `before` and `next` as in the rounds.
+ */
+async function readMineChallenges(plays: PlayStore, challenges: ChallengeStore, deps: RoundListDeps, me: string, before: number | undefined): Promise<{ challenges: ChallengeCard[]; next?: number }> {
+  const own = byChallenge((await plays.listOfUser(me)).map((r) => r.play));
+  const refs = new Map<string, { ownerId: string; id: string }>();
+  for (const rounds of own.values()) for (const p of rounds) if (p.challengeOwner) refs.set(`${p.challengeOwner}/${p.challengeId}`, { ownerId: p.challengeOwner, id: p.challengeId! });
+  const documents = await challenges.many([...refs.values()]);
+  const jigsaws = new Map((await deps.jigsaws([...new Set(documents.map((c) => c.jigsawId))])).map((j) => [j.id, j]));
+  const found: { at: number; id: string; card: ChallengeCard }[] = [];
+  for (const challenge of documents) {
+    const jigsaw = jigsaws.get(challenge.jigsawId);
+    if (!jigsaw) continue;
+    const noShare = await deps.noShare(jigsaw);
+    const rounds = own.get(challenge.id) ?? [];
+    const summary = noShare ? Challenges.summarize(challenge.id, rounds, jigsaw) : challenge.all;
+    if (!summary || summary.count < Challenges.MIN) continue;
+    const { jigsawId: _same, rounds: top, ...card } = Challenges.card(challenge, summary, bestOf(rounds));
+    found.push({ at: summary.lastAt, id: challenge.id, card: { ...card, jigsaw: namedJigsaw(jigsaw, noShare), rounds: top.map((p) => Plays.publicOf(p, jigsaw)) } });
+  }
+  found.sort((a, b) => b.at - a.at || (a.id < b.id ? 1 : -1));
+  const rest = before === undefined ? found : found.filter((f) => f.at < before);
+  const part = rest.slice(0, ALL_PAGE);
+  return { challenges: part.map((f) => f.card), ...(rest.length > ALL_PAGE ? { next: part[part.length - 1].at } : {}) };
+}
+
+/**
+ * The challenges, `/jigsaw-challenges`: GET ?scope=&before=: `{challenges, next?}`, **one entry for each challenge document** (`ChallengeSpec`: always rounds with the same cut and difficulty, two or more finished), the one
+ * with the latest work first, about `ALL_PAGE` at a time. **`scope=public`** (what none says): the challenges with two or more public finished rounds, of jigsaws listed for the asker, with their public rounds only
+ * (`readOpenChallenges`). **`scope=mine`**: every challenge the asker has a finished round in, private ones too (`readMineChallenges`). The shortest time first. `before` and `next` are as in the rounds.
+ */
+export function challengesRouter(plays: PlayStore, challenges: ChallengeStore, deps: RoundListDeps): express.Router {
   const router = apiRouter();
-  // GET /:jigsawId/:playId: `{rounds}`, **the whole challenge of that round** (the page of a challenge), the shortest time first. `Challenges.results`: the finished rounds of that size and difficulty that the asker may see: their own, the rounds in
-  // the circle of that round (they share its `challengeId`, private too) and the public rounds of a jigsaw that is listed for the asker, and the round itself when it is finished: **whoever holds the id of a round sees it** (the link is the right to it).
-  // Nothing of a jigsaw that may not be shared.
+  // GET /:jigsawId/:playId: `{rounds}`, **the whole challenge of that round** (the page of a challenge), the shortest time first: every finished round that carries the challenge id of that round (`Challenges.results`), private ones too:
+  // **whoever holds the id of a round sees the challenge it is in** (the link is the right to it). A round that is in no challenge is a result alone, when it is finished. Nothing of a jigsaw that may not be shared.
   router.get("/:jigsawId/:playId", async (req, res) => {
-    const me = askerOf(req);
     const [jigsaw] = await deps.jigsaws([req.params.jigsawId]);
     const lead = jigsaw && (await plays.get(jigsaw.id, req.params.playId))?.play;
     if (!jigsaw || !lead || (await deps.noShare(jigsaw))) return bad(res, "No such challenge.", 404);
-    const forAll = await deps.listed(jigsaw, me);
-    const circle = Challenges.circleOf([lead]);
-    const seen = (await plays.ofSize(jigsaw.id, lead.total)).filter((p) => p.id === lead.id || p.userId === me || Challenges.inCircle(p, circle) || (Plays.listedPublic(p) && forAll));
-    res.json({ rounds: Challenges.results(jigsaw, lead, seen).map((p) => Plays.publicOf(p, jigsaw)) });
+    const rounds = lead.challengeId ? await plays.ofChallenge(jigsaw.id, lead.challengeId) : [lead];
+    res.json({ rounds: Challenges.results(rounds).map((p) => Plays.publicOf(p, jigsaw)) });
   });
   router.get("/", async (req, res) => {
     const before = beforeOf(req, res);
@@ -186,23 +196,9 @@ export function challengesRouter(plays: PlayStore, deps: RoundListDeps): express
     if (before === false || scope === false) return;
     if (scope === "mine") {
       const mine = askerOfMine(req, res);
-      return mine === false ? undefined : void res.json(await readMineChallenges(plays, deps, mine, before));
+      return mine === false ? undefined : void res.json(await readMineChallenges(plays, challenges, deps, mine, before));
     }
-    const me = askerOf(req);
-    /** the rounds of a jigsaw with a number of pieces, asked once however many of them are met */
-    const asked = new Map<string, Promise<PlaySpec[]>>();
-    const { items: challenges, next } = await readListed<ChallengeCard>(plays, deps, me, before, async ({ jigsawId, play, jigsaw, forAll }) => {
-      if (!Challenges.counts(play)) return []; // a round that is not finished is in no challenge: nothing more is read for it
-      const key = `${jigsawId}/${play.total}`;
-      if (!asked.has(key)) asked.set(key, plays.ofSize(jigsawId, play.total));
-      // the rounds of this challenge that the asker may see, by the very test of the list of rounds: public ones only
-      const seen = (await asked.get(key)!).filter((p) => Challenges.same(jigsaw, p, play) && Plays.listedPublic(p) && forAll);
-      if (Challenges.head(seen)?.id !== play.id) return []; // listed with its latest round (and not at all when there is only one), not again with an older one
-      const { jigsawId: _same, rounds, ...card } = Challenges.listing(jigsaw, seen, me)!;
-      const { jigsaw: named } = gameOf(play, jigsaw, await deps.noShare(jigsaw));
-      return [{ ...card, jigsaw: named, rounds: rounds.map((p) => Plays.publicOf(p, jigsaw)) }];
-    }, Challenges.FIELDS); // a round is read with the fields the list uses only
-    res.json({ challenges, ...(next !== undefined ? { next } : {}) });
+    res.json(await readOpenChallenges(plays, challenges, deps, askerOf(req), before));
   });
   return router;
 }
