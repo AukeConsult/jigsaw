@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 /**
- * One-time: gives the challenges that were made before challenge documents their documents.
+ * One-time: gives the challenges that were made before challenge documents their documents, and those that do not say whether they are public or private their mode.
  *
  * Before, a challenge was only rounds that carry the same `challengeId`. Now **every challenge id has a document**, `jigsaw-users/<challengeOwner>/challenges/<challengeId>`, and every round of a challenge carries
  * `challengeOwner` too (`docs/guide/rounds-and-plays.md`, "Challenge documents"). For each challenge id found on the rounds of a picture this script
  *   1. finds who made the challenge: the player of the round whose id is the challenge id; if that round is gone, the player of the round started first;
  *   2. makes the document from the round it was made from (the cut, the difficulty and the clock), if it is not there;
  *   3. puts `challengeOwner` on every round of the challenge that lacks it (or has another);
- *   4. works the document out from the rounds, as the service does it (`ChallengeBook.refresh`), using the BUILT code in `functions/lib` (run `npm --prefix functions run build` first).
+ *   4. works the document out from the rounds, as the service does it (`ChallengeBook.refresh`), using the BUILT code in `functions/lib` (run `npm --prefix functions run build` first);
+ *   5. when the document does not say whether the challenge is public or private: takes the mode of the round it was made from and **gives every round of it the same** (`ChallengeBook.choose`), so a round can become public by this. A
+ *      document that says it already is left as it is.
  * A round of the challenge that does not fit it (another cut or difficulty) is reported and counted as it is: nothing is taken away from a round.
  *
  * **It writes to the database that the service account belongs to. Without --apply nothing is written: it only reads and says what it would do.** It is safe to run again: it only makes what is missing and works the rest out anew.
@@ -65,7 +67,7 @@ const jigsawOf = async (id) => {
 };
 const book = new ChallengeBook(plays, store, jigsawOf);
 
-const found = { jigsaws: 0, challenges: 0, made: 0, kept: 0, stamped: 0, odd: 0, failed: 0 };
+const found = { jigsaws: 0, challenges: 0, made: 0, kept: 0, stamped: 0, moded: 0, changed: 0, odd: 0, failed: 0 };
 const jigsawIds = (await db.collection(JIGSAW).select().get()).docs.map((d) => d.id);
 for (const jigsawId of jigsawIds) {
   found.jigsaws++;
@@ -95,9 +97,18 @@ for (const jigsawId of jigsawIds) {
           if (apply) await db.collection(JIGSAW).doc(jigsawId).collection("plays").doc(round.id).update({ challengeOwner: owner });
         }
       }
+      // the mode of the challenge, when the document does not say it yet: that of the round it was made from, for all its rounds
+      const mode = existing?.private === undefined ? Challenges.modeOf(challengeId, rounds, jigsaw) : undefined;
+      if (mode !== undefined) {
+        found.moded++;
+        const differ = rounds.filter((r) => !!r.private !== (mode || r.userName === ""));
+        found.changed += differ.length;
+        for (const r of differ) console.log(`  ${jigsawId}: the round ${r.id} becomes ${mode ? "private" : "public"}, as the challenge ${challengeId}`);
+      }
       if (apply) {
         if (!existing) await store.create(identity);
-        await book.refresh({ challengeId, challengeOwner: owner });
+        if (mode === undefined) await book.refresh({ challengeId, challengeOwner: owner });
+        else await book.choose(jigsawId, { challengeId, challengeOwner: owner }, mode);
       }
     } catch (err) {
       found.failed++;
@@ -108,7 +119,7 @@ for (const jigsawId of jigsawIds) {
 
 console.log(
   `${apply ? "Done" : "Would do"}: ${found.jigsaws} pictures read, ${found.challenges} challenges found, ${found.made} documents ${apply ? "made" : "to make"}, ${found.kept} there already, ` +
-    `${found.stamped} rounds ${apply ? "given" : "to give"} their challengeOwner, ${found.odd} rounds that do not fit, ${found.failed} failed.`,
+    `${found.stamped} rounds ${apply ? "given" : "to give"} their challengeOwner, ${found.moded} challenges ${apply ? "given" : "to give"} their mode, ${found.changed} rounds ${apply ? "made" : "to make"} public or private with it, ${found.odd} rounds that do not fit, ${found.failed} failed.`,
 );
 if (!apply) console.log("Nothing was written. Run it again with --apply to write.");
 process.exitCode = found.failed ? 1 : 0;

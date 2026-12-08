@@ -48,7 +48,7 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 
 Alle som kan se et bilde, kan også få navnet på filen du valgte. Hele bildet du la inn, er for deg og administratorer, men i en åpen konto kan alle som bruker kontoen, se det. Et bilde i en pakke kan også ses av dem som har pakken, og bildefilen av alle som har adressen.
 
-**Runder:** en offentlig runde viser navnet, framgangen og tiden din til andre som kan åpne bildet. En privat runde står bare i listene til deg og administratorer, men den som får en utfordringslenke til den, kan se den og bildet og pusle det. En runde med et privat bilde er alltid privat. Runder fra en konto uten navn er alltid private. Med navn er en ny runde offentlig hvis du ikke velger noe annet.
+**Runder:** en offentlig runde viser navnet, framgangen og tiden din til andre som kan åpne bildet. En privat runde står bare i listene til deg og administratorer, men den som får en utfordringslenke til den, kan se den og bildet og pusle det. En runde med et privat bilde er alltid privat. Runder fra en konto uten navn er alltid private. Med navn er en ny runde offentlig hvis du ikke velger noe annet. Alle rundene i en utfordring er offentlige eller private sammen: tar du imot en offentlig utfordring, blir runden din også offentlig, og den som laget utfordringen, kan endre dette for alle rundene i den (runder fra en konto uten navn forblir private).
 
 **Lenker du deler:** den som får lenken til et privat bilde, kan se og pusle det. En lenke inneholder bare det som deles, og for et privat bilde nøkkelen. En utfordringslenke viser bildet, navnet ditt og resultatet ditt og lar den som har den pusle, også når bildet eller runden er privat; den kan sendes videre, og bare det å slette runden stopper den. Et sosialt nettsted som viser en forhåndsvisning, beholder sin egen kopi.
 
@@ -119,4 +119,4 @@ Du må være minst **13 år** for å ha en konto og logge inn. Yngre barn trenge
 
 Vi kan endre erklæringen. Den nyeste versjonen står alltid i appen.
 
-*Sist oppdatert: 7. desember 2026*
+*Sist oppdatert: 8. desember 2026*

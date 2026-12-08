@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { ArrivingPicture } from '../../core/arriving-picture';
 import { tr } from '../../core/i18n';
-import { PlaySpec } from '../../models/shared/play';
+import { PlaySpec, Plays } from '../../models/shared/play';
 import { ChallengeButton } from '../challenge-button/challenge-button';
 import { clockOf } from '../duration';
 import { JigsawUserService } from '../jigsaw-user.service';
@@ -14,7 +14,7 @@ import { CardInfo, ViewShape } from '../view-switch/view-switch';
 /**
  * **One round of a jigsaw, as a row or a card of a list**: the one way a round is shown, with the same rules wherever it is (under a picture, in My rounds, in everybody's rounds). It says who plays it (**Yours**, or their
  * name; left out where all are the user's own), going or solved, how many pieces are in place, the time played and when it was started. A round of the user's own (`mine`) has Continue (or Look, for a solved one), Challenge, Delete
- * (asked first) and who sees it, View public or View private (both saved here, at once; not for a round of a private or hidden picture, which is private), and a private one has the yellow border of everything private; another's is only looked at. **Only Continue and Look open the puzzle**, of that very round.
+ * (asked first) and who sees it, View public or View private (both saved here, at once; not for a round of a private or hidden picture, which is private; **in a challenge only who made it chooses, for every round of it**), and a private one has the yellow border of everything private; another's is only looked at. **Only Continue and Look open the puzzle**, of that very round.
  * In a list of rounds of many jigsaws it also has the picture and the name of its jigsaw, and a press on the row or card shows the picture with its rounds (`/play/picture/:id`); under a picture, where both are
  * there already, a press does nothing. A card can show only the picture (`cardInfo`).
  */
@@ -43,7 +43,7 @@ export class RoundItem {
   readonly mine = input(false);
   /** who plays it is said (a list that can have the rounds of more than one player) */
   readonly player = input(true);
-  /** the jigsaw has a clock: the time played is shown */
+  /** the round has a clock: the time played is shown, and it can be challenged */
   readonly timed = input(true);
   /** nothing of the jigsaw may be shared (hidden, or of a hidden package): no Challenge */
   readonly noShare = input<boolean>();
@@ -75,6 +75,16 @@ export class RoundItem {
   protected readonly saving = signal(false);
   /** something was not saved or deleted */
   protected readonly error = signal('');
+
+  /** the round has Challenge when it is the user's own: it is against the clock and may be shared */
+  protected challengeable(): boolean {
+    return !this.noShare() && this.timed();
+  }
+
+  /** the user says who sees this round: not when it is in a challenge somebody else made */
+  protected chooses(): boolean {
+    return Plays.choosesPrivacy(this.game());
+  }
 
   /** where a press on the row or card leads: the picture with its rounds */
   protected pictureLink(): string[] {

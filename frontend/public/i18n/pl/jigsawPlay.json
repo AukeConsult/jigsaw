@@ -24,6 +24,10 @@
   "couldNotStart": "Nie udało się zresetować rundy: spróbuj ponownie.",
   "finishedTitle": "Gotowe!",
   "finishedTime": "Czas: {{ time }}",
+  "finishedResults": "Zobacz wyniki",
+  "finishedChallenge": "Wyślij komuś link: ułoży te same puzzle o tym samym poziomie trudności, na czas.",
+  "finishedResultsFailed": "Nie udało się wczytać wyników: spróbuj ponownie.",
+  "finishedClose": "Zamknij",
   "table": "Stół",
   "tables": {
     "plain": "Gładki",

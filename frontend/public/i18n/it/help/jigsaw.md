@@ -11,4 +11,5 @@ Componi l'immagine. Tutto viene salvato da solo.
 - Un amministratore imposta anche la **Classe** (A, B o C) di ciò che qui è pubblico, e cambia il suo **Nome e categorie**.
 - Se aperto da **Partite**, il menu ha **Indietro alle partite**.
 - La partita di un altro giocatore si può solo guardare: il suo nome è impresso sull'immagine. Il menu allora non ha strumenti per giocare.
-- Su una tua partita, **Sfida** invia un invito. Chi riceve il link vede la partita e la sua immagine e può giocarla, anche quando sono private. Nulla di nascosto può essere condiviso: né un'immagine nascosta né un pacchetto nascosto. Un account senza nome non condivide nulla.
+- Su una tua partita, **Sfida** invia un invito. Chi riceve il link vede la partita e la sua immagine e può giocarla, anche quando sono private. Nulla di nascosto può essere condiviso: né un'immagine nascosta né un pacchetto nascosto. Un account senza nome non condivide nulla. Lo ha solo una partita a tempo.
+- Quando una tua partita a tempo è finita, una scheda sull’immagine ha **Sfida**, e **Vedi i risultati** se la partita fa parte di una sfida. Chiudi la scheda per vedere tutta l’immagine.

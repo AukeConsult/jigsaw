@@ -9,4 +9,4 @@ Altere uma imagem sua e veja as suas rondas.
 - **Eliminar** remove a imagem e todas as suas rondas.
 - Mostre as rondas como lista ou como cartões.
 - Um administrador também define aqui a **Classe** (A, B ou C) de uma imagem pública.
-- Numa ronda sua, **Desafio** envia um convite. Quem receber a ligação vê a ronda e a sua imagem e pode jogá-la, mesmo quando são privadas. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada.
+- Numa ronda sua, **Desafio** envia um convite. Quem receber a ligação vê a ronda e a sua imagem e pode jogá-la, mesmo quando são privadas. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só uma ronda com relógio o tem.

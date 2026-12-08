@@ -9,4 +9,4 @@ Titta på bilden och gör en runda klar.
 - **Fortsätt** fortsätter på din egen; **Titta** visar en annan spelares omgång, som du inte kan ändra.
 - Visa omgångarna som lista eller som kort.
 - En admin anger också **Klass** (A, B eller C) för det som är offentligt här och ändrar **Namn och kategorier**.
-- På en egen omgång skickar **Utmana** en inbjudan. Den som får länken ser rundan och bilden och kan lägga den, även när de är privata. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting.
+- På en egen omgång skickar **Utmana** en inbjudan. Den som får länken ser rundan och bilden och kan lägga den, även när de är privata. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting. Bara en omgång på tid har den.

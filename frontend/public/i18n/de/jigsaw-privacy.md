@@ -48,7 +48,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 Wer ein Bild sehen kann, kann auch den Namen der gewählten Datei erhalten. Das ganze hinzugefügte Bild ist für dich und Administratoren, in einem offenen Konto aber für alle, die das Konto nutzen. Ein Bild in einem Paket kann auch sehen, wer das Paket hat, und die Bilddatei jeder, der ihre Adresse hat.
 
-**Runden:** Eine öffentliche Runde zeigt deinen Namen, deinen Fortschritt und deine Zeit allen, die das Bild öffnen können. Eine private Runde steht nur in den Listen von dir und Administratoren, aber wer einen Herausforderungslink dazu bekommt, kann sie und das Bild sehen und puzzeln. Eine Runde eines privaten Bildes ist immer privat. Runden eines Kontos ohne Namen sind immer privat. Mit Namen ist eine neue Runde öffentlich, wenn du nichts anderes wählst.
+**Runden:** Eine öffentliche Runde zeigt deinen Namen, deinen Fortschritt und deine Zeit allen, die das Bild öffnen können. Eine private Runde steht nur in den Listen von dir und Administratoren, aber wer einen Herausforderungslink dazu bekommt, kann sie und das Bild sehen und puzzeln. Eine Runde eines privaten Bildes ist immer privat. Runden eines Kontos ohne Namen sind immer privat. Mit Namen ist eine neue Runde öffentlich, wenn du nichts anderes wählst. Alle Runden einer Herausforderung sind gemeinsam öffentlich oder privat: Wenn du eine öffentliche Herausforderung annimmst, ist auch deine Runde öffentlich, und wer die Herausforderung gestellt hat, kann das für alle Runden darin ändern (Runden eines Kontos ohne Namen bleiben privat).
 
 **Geteilte Links:** Wer den Link zu einem privaten Bild erhält, kann es ansehen und puzzeln. Ein Link enthält nur das Geteilte und bei einem privaten Bild den Schlüssel. Ein Herausforderungslink zeigt das Bild, deinen Namen und dein Ergebnis und lässt jeden mit dem Link puzzeln, auch wenn das Bild oder die Runde privat ist; er kann weitergegeben werden, und nur das Löschen der Runde sperrt ihn. Eine soziale Website, die eine Vorschau zeigt, behält ihre eigene Kopie.
 
@@ -119,4 +119,4 @@ Für ein Konto und die Anmeldung musst du mindestens **13 Jahre** alt sein. Jün
 
 Wir können diese Erklärung ändern. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 7. Dezember 2026*
+*Zuletzt aktualisiert: 8. Dezember 2026*

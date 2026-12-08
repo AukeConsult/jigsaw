@@ -23,7 +23,7 @@ export interface PlayDetail {
 export interface UserGame {
   play: PlaySpec;
   /** `noShare`: nothing of it may be shared (hidden, or of a hidden package), so no Challenge. `onlyPrivate`: its rounds are private, so there is no choice of who sees them */
-  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true };
+  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true; untimed?: true };
 }
 
 /** One challenge of the list of challenges (the finished rounds of one picture with the same number of pieces and difficulty): the rounds the asker may see, the shortest time first, and the round the card leads to (`/play/challenge/:jigsawId/:leadId`). `more`: how many rounds there are besides those shown. */
@@ -99,8 +99,8 @@ export class PlaysService {
   }
 
   /** the whole challenge of a round (its page): every finished round of that size and difficulty the asker may see, the shortest time first */
-  async challengeOf(jigsawId: string, playId: string): Promise<PlaySpec[]> {
-    return (await firstValueFrom(this.http.get<{ rounds: PlaySpec[] }>(`${environment.jigsawApi}/jigsaw-challenges/${jigsawId}/${playId}`))).rounds;
+  challengeOf(jigsawId: string, playId: string): Promise<{ rounds: PlaySpec[]; private: boolean }> {
+    return firstValueFrom(this.http.get<{ rounds: PlaySpec[]; private: boolean }>(`${environment.jigsawApi}/jigsaw-challenges/${jigsawId}/${playId}`));
   }
 
   /** whether anyone has started a game of the jigsaw (if not, the whole jigsaw can still be edited) */
@@ -119,10 +119,10 @@ export class PlaysService {
     return firstValueFrom(this.http.post<PlaySpec>(this.base(jigsawId), { userId, ...choice }, { headers: { 'X-Jigsaw-User': userId } }));
   }
 
-  /** takes the challenge of a round: starts one with its exact cut, difficulty and clock (a ready jigsaw is the same for everybody) */
-  startLike(jigsawId: string, userId: string, playId: string, isPrivate: boolean): Promise<PlaySpec> {
+  /** takes the challenge of a round: starts one with its exact cut, difficulty and clock (a ready jigsaw is the same for everybody), public or private as the challenge is */
+  startLike(jigsawId: string, userId: string, playId: string): Promise<PlaySpec> {
     this.asking.clear();
-    return firstValueFrom(this.http.post<PlaySpec>(this.base(jigsawId), { userId, challengeOf: playId, ...(isPrivate ? { private: true } : {}) }, { headers: { 'X-Jigsaw-User': userId } }));
+    return firstValueFrom(this.http.post<PlaySpec>(this.base(jigsawId), { userId, challengeOf: playId }, { headers: { 'X-Jigsaw-User': userId } }));
   }
 
   /** starts this round over: the pieces are scattered anew and the time played is nothing again */

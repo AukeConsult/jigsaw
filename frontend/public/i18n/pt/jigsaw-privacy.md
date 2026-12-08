@@ -48,7 +48,7 @@ Esta declaração abrange o site e as aplicações Android, iPhone e Windows, qu
 
 Quem pode ver uma imagem também pode receber o nome do ficheiro que escolheu. A imagem inteira que adicionou é para si e para os administradores, exceto que, numa conta aberta, qualquer pessoa que use a conta a pode ver. Uma imagem num pacote também pode ser vista por quem tem o pacote, e o seu ficheiro de imagem por quem tiver o seu endereço.
 
-**Rondas:** uma ronda pública mostra o seu nome, progresso e tempo a outros que possam abrir a imagem. Uma ronda privada só é listada para si e para os administradores, mas quem receber uma ligação de desafio para ela pode vê-la, ver a sua imagem e jogá-la. Uma ronda de uma imagem privada é sempre privada. As rondas de uma conta sem nome são sempre privadas. Com um nome, uma ronda nova é pública, a menos que escolha de outra forma.
+**Rondas:** uma ronda pública mostra o seu nome, progresso e tempo a outros que possam abrir a imagem. Uma ronda privada só é listada para si e para os administradores, mas quem receber uma ligação de desafio para ela pode vê-la, ver a sua imagem e jogá-la. Uma ronda de uma imagem privada é sempre privada. As rondas de uma conta sem nome são sempre privadas. Com um nome, uma ronda nova é pública, a menos que escolha de outra forma. Todas as rondas de um desafio são públicas ou privadas em conjunto: ao aceitar um desafio público, a sua ronda também é pública, e quem criou o desafio pode mudar isso para todas as rondas dele (as rondas de uma conta sem nome continuam privadas).
 
 **Ligações que partilha:** quem receber a ligação para uma imagem privada pode vê-la e jogá-la. Uma ligação contém apenas o que é partilhado e, no caso de uma imagem privada, a sua chave. Uma ligação de desafio mostra a imagem, o seu nome e o seu resultado e permite que quem a tiver jogue, também quando a imagem ou a ronda é privada; pode ser reencaminhada e só eliminar a ronda lhe põe fim. Um site social que mostre uma pré-visualização guarda a sua própria cópia.
 
@@ -119,4 +119,4 @@ Tem de ter pelo menos **13** anos para ter uma conta e iniciar sessão. Uma cria
 
 Podemos alterar esta declaração. A versão mais recente está sempre na aplicação.
 
-*Última atualização: 7 de dezembro de 2026*
+*Última atualização: 8 de dezembro de 2026*

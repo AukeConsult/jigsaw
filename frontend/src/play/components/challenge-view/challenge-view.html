@@ -44,6 +44,7 @@
               <button type="button" class="btn btn-main btn-primary" disabled><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
               <p class="small mt-2 mb-0" role="status">
                 @switch (why) {
+                  @case ('untimed') { {{ t('play.challengeNoClock') || 'This round was played without a clock, so it can not be taken as a challenge.' }} }
                   @case ('own') { {{ t('play.challengeOwn') || 'This is your own challenge: others take it with this button.' }} }
                   @case ('solved') { {{ t('play.challengeSolvedAlready') || 'You have solved this already, so you can not take this challenge.' }} }
                 }
@@ -55,6 +56,9 @@
               <play-have-account [busy]="busy()" (continued)="take(true)" (account)="toAccount($event)" />
             } @else {
               <button type="button" class="btn btn-main btn-primary" data-tip="take-challenge" [disabled]="busy()" (click)="take()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
+              @if (saysListed()) {
+                <p class="small text-body-secondary mt-2 mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('play.challengeListed') || 'This challenge is public: your name and time will be listed.' }}</p>
+              }
             }
             @if (error()) {
               <div class="alert alert-warning py-2 small mt-3" role="alert">{{ error() }}</div>

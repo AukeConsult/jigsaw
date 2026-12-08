@@ -24,6 +24,10 @@
   "couldNotStart": "Não foi possível reiniciar a ronda: tente de novo.",
   "finishedTitle": "Concluído!",
   "finishedTime": "Tempo: {{ time }}",
+  "finishedResults": "Ver resultados",
+  "finishedChallenge": "Envie uma ligação a alguém: essa pessoa joga o mesmo puzzle com a mesma dificuldade, contra o relógio.",
+  "finishedResultsFailed": "Não foi possível ler os resultados: tente novamente.",
+  "finishedClose": "Fechar",
   "table": "Mesa",
   "tables": {
     "plain": "Simples",

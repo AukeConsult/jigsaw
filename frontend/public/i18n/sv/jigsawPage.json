@@ -30,5 +30,7 @@
   "snapTitle": "Snap-avstånd",
   "snapHelp": "Hur nära en bit måste vara sin plats innan den klickar på plats. Lätt: långt ifrån. Svår: bara precis intill.",
   "roundWho": "Vem ser rundan",
-  "roundWhoHelp": "Visa offentligt: rundan finns i listorna för alla. Visa privat: bara du har den i listorna; en utmaning kan ändå visa den."
+  "roundWhoHelp": "Visa offentligt: rundan finns i listorna för alla. Visa privat: bara du har den i listorna; en utmaning kan ändå visa den.",
+  "challengeAll": "Gäller hela utmaningen",
+  "challengeByMaker": "Den som skapade utmaningen väljer"
 }

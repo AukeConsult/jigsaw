@@ -24,9 +24,6 @@ interface RoundDefaults {
 const isRoundDefaults = (v: unknown): v is RoundDefaults => !!v && typeof v === 'object' && Number.isInteger((v as RoundDefaults).pieces) && (v as RoundDefaults).pieces > 0 && SNAP_LEVELS.some((l) => l.percent === (v as RoundDefaults).snapPercent) && ((v as RoundDefaults).timed === undefined || typeof (v as RoundDefaults).timed === 'boolean') && ((v as RoundDefaults).cutShape === undefined || CutShapes.is((v as RoundDefaults).cutShape));
 const FIRST_TIME: RoundDefaults = { pieces: 24, snapPercent: 25 };
 
-/** Whether the person chose a private round last time: a round that is started without this choice being shown (a challenge) is kept as private as that. */
-export const privateLastTime = (): boolean => readPreference(ROUND_DEFAULTS_KEY, FIRST_TIME, isRoundDefaults).private === true;
-
 /**
  * The choice at the start of a round of a picture: the number of pieces (the numbers that fit the shape of the picture, `JigsawCut.pieceChoices`; the sizes the person has solved are left out
  * of the choice) and the difficulty. It starts as the person chose last time (`jigsaw.roundDefaults`), and every choice is kept as it is made (also when the round is then not started). It only says what was chosen:

@@ -24,6 +24,10 @@
   "couldNotStart": "Impossible de réinitialiser la partie : réessaie.",
   "finishedTitle": "Terminé !",
   "finishedTime": "Temps : {{ time }}",
+  "finishedResults": "Voir les résultats",
+  "finishedChallenge": "Envoyez un lien à quelqu’un : il joue le même puzzle avec la même difficulté, contre la montre.",
+  "finishedResultsFailed": "Impossible de lire les résultats : réessayez.",
+  "finishedClose": "Fermer",
   "table": "Table",
   "tables": {
     "plain": "Simple",

@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
-  <!-- on a white frame, so it is read on a plain ground and not on the pattern of the page -->
-  <div class="card card-body">
+  <!-- on a white frame, so it is read on a plain ground and not on the pattern of the page (not where the page has framed it already) -->
+  <div [class.card]="!bare()" [class.card-body]="!bare()">
     <div class="welcome-grid">
       <div class="welcome-text">
         <!-- somebody who has seen it before is welcomed back -->

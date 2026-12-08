@@ -11,4 +11,5 @@ Monte a imagem. Tudo é guardado automaticamente.
 - Um administrador também define a **Classe** (A, B ou C) do que aqui é público e altera o seu **Nome e categorias**.
 - Aberto a partir de **Rondas**, o menu tem **Voltar às rondas**.
 - A ronda de outro jogador só pode ser vista: o nome dessa pessoa está carimbado na imagem. O menu fica então sem ferramentas para jogar.
-- Numa ronda sua, **Desafio** envia um convite. Quem receber a ligação vê a ronda e a sua imagem e pode jogá-la, mesmo quando são privadas. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada.
+- Numa ronda sua, **Desafio** envia um convite. Quem receber a ligação vê a ronda e a sua imagem e pode jogá-la, mesmo quando são privadas. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só uma ronda com relógio o tem.
+- Quando uma ronda sua com relógio termina, um cartão sobre a imagem tem **Desafio**, e **Ver resultados** se a ronda estiver num desafio. Feche o cartão para ver a imagem toda.

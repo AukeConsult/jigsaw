@@ -48,7 +48,7 @@ Esta declaración abarca el sitio web y las aplicaciones para Android, iPhone y 
 
 Quien puede ver una imagen también puede recibir el nombre del archivo elegido. La imagen entera que añadiste es para ti y los administradores, pero en una cuenta abierta puede verla cualquiera que use la cuenta. Una imagen de un paquete también la ven quienes tienen el paquete, y su archivo cualquiera que tenga la dirección.
 
-**Partidas:** una partida pública muestra tu nombre, tu avance y tu tiempo a quienes pueden abrir la imagen. Una privada solo aparece en tus listas y en las de los administradores, pero quien recibe un enlace de reto sobre ella puede verla, ver la imagen y armarla. Una partida de una imagen privada es siempre privada. Las partidas de una cuenta sin nombre son siempre privadas. Con nombre, una partida nueva es pública salvo que elijas otra cosa.
+**Partidas:** una partida pública muestra tu nombre, tu avance y tu tiempo a quienes pueden abrir la imagen. Una privada solo aparece en tus listas y en las de los administradores, pero quien recibe un enlace de reto sobre ella puede verla, ver la imagen y armarla. Una partida de una imagen privada es siempre privada. Las partidas de una cuenta sin nombre son siempre privadas. Con nombre, una partida nueva es pública salvo que elijas otra cosa. Todas las partidas de un reto son públicas o privadas a la vez: si aceptas un reto público, tu partida también es pública, y quien creó el reto puede cambiarlo para todas sus partidas (las partidas de una cuenta sin nombre siguen siendo privadas).
 
 **Enlaces que compartes:** quien recibe el enlace de una imagen privada puede verla y armarla. Un enlace contiene solo lo que se comparte y, en una imagen privada, su clave. Un enlace de reto muestra la imagen, tu nombre y tu resultado y permite jugar a quien lo tiene, aunque la imagen o la partida sea privada; puede reenviarse, y solo borrar la partida lo anula. Una red social que muestra una vista previa guarda su propia copia.
 
@@ -119,4 +119,4 @@ Debes tener al menos **13 años** para tener una cuenta e iniciar sesión. Un me
 
 Podemos cambiar esta declaración. La versión más reciente está siempre en la aplicación.
 
-*Última actualización: 7 de diciembre de 2026*
+*Última actualización: 8 de diciembre de 2026*

@@ -9,4 +9,4 @@
 - **Löschen** entfernt das Bild und alle seine Runden.
 - Zeige die Runden als Liste oder als Karten.
 - Ein Admin setzt hier außerdem die **Klasse** (A, B oder C) eines öffentlichen Bildes.
-- Bei einer eigenen Runde verschickt **Herausfordern** eine Einladung. Wer den Link bekommt, sieht die Runde und das Bild und kann es puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts.
+- Bei einer eigenen Runde verschickt **Herausfordern** eine Einladung. Wer den Link bekommt, sieht die Runde und das Bild und kann es puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts. Nur eine Runde auf Zeit hat sie.

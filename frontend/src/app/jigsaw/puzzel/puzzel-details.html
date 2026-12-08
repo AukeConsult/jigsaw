@@ -35,16 +35,19 @@
       <fieldset class="mb-3">
         <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the round' }}</legend>
         <div class="d-flex flex-wrap gap-2">
-          <input id="side-round-public" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!play.private" [disabled]="round.privacyBusy()" (change)="round.setPrivate(false)">
+          <input id="side-round-public" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!play.private" [disabled]="round.privacyBusy() || !chooses()" (change)="round.setPrivate(false)">
           <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-public"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'View public' }}</label>
-          <input id="side-round-private" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!!play.private" [disabled]="round.privacyBusy()" (change)="round.setPrivate(true)">
+          <input id="side-round-private" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!!play.private" [disabled]="round.privacyBusy() || !chooses()" (change)="round.setPrivate(true)">
           <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'View private' }}</label>
         </div>
+        @if (play.challengeId) {
+          <div class="form-text"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ chooses() ? (t('jigsawPage.challengeAll') || 'For the whole challenge') : (t('jigsawPage.challengeByMaker') || 'The challenge maker chooses') }}</div>
+        }
       </fieldset>
     }
 
-    <!-- invite somebody to a challenge: on a round of one's own -->
-    @if (!round.viewOnly() && !round.item()?.noShare && round.play(); as play) {
+    <!-- invite somebody to a challenge: on a timed round of one's own -->
+    @if (!round.viewOnly() && !round.item()?.noShare && round.item()?.timed !== false && round.play(); as play) {
       <app-challenge-button class="d-block text-center mb-3" [jigsawId]="play.jigsawId" [playId]="play.id" />
     }
 

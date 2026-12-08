@@ -35,8 +35,8 @@ export interface ChallengeSummary {
 /**
  * **One challenge, a document** (`jigsaw-users/<ownerId>/challenges/<id>`, under the account that made it): **every challenge id has one** (`PlaySpec.challengeId`). It is made the first time the challenge is accepted, by the
  * account whose round it was taken from, and the id is the id of that round. **A challenge is always rounds with the same cut and the same difficulty** (and the same clock): that is its identity (`pieces`, `snapPercent`,
- * `timed`, `cut`), and a round that does not fit is never given the challenge (`Challenges.fits`). The rest is what the lists show, **worked out again from the rounds each time one of them is finished, deleted or made private or
- * public, never counted up** (`Challenges.refreshed`).
+ * `timed`, `cut`), and a round that does not fit is never given the challenge (`Challenges.fits`). **A challenge is public or private as a whole** (`private`), and so is every round of it: the round it was made from decides,
+ * and only the player who made it changes it afterwards. The rest is what the lists show, **worked out again from the rounds each time one of them is finished, deleted or made private or public, never counted up** (`Challenges.refreshed`).
  */
 export interface ChallengeSpec {
   id: string;
@@ -51,11 +51,13 @@ export interface ChallengeSpec {
   /** the cut of a round of a picture; none for a ready jigsaw, which is cut once for everybody */
   cut?: PlayCut;
   createdAt: number;
+  /** **who sees the challenge**: the mode of the round it was made from, shared by every round of it, and what decides whether it is listed. Left out: a document from before this was kept; it is taken from that round when it is worked out. */
+  private?: boolean;
   /** every finished round of the challenge, private ones too: what its players see */
   all?: ChallengeSummary;
   /** only the finished rounds that are public: what everybody's list shows */
   open?: ChallengeSummary;
-  /** when the latest public round was worked on, **only while there are two or more of them**: a challenge with it is in everybody's list, ordered by it (so the list is one question) */
+  /** when the latest public round was worked on, **only while the challenge is public and there are two or more of them**: a challenge with it is in everybody's list, ordered by it (so the list is one question) */
   listedAt?: number;
 }
 
@@ -90,6 +92,13 @@ export class Challenges {
   static readonly MIN = 2;
 
   /**
+   * **A challenge is against the clock** (decided 2026-12-08): only a round with a clock, its own and the picture's, can be challenged, and a challenge made without one before that is taken by nobody and is in no list.
+   */
+  static timed(jigsaw: Pick<JigsawSpec, 'timed'> | null | undefined, play: Pick<PlaySpec, 'timed'>): boolean {
+    return jigsaw?.timed !== false && play.timed !== false;
+  }
+
+  /**
    * The rounds in the order of their results: **the shortest time first** (a round with no time, an untimed one or one from before the clock, after those with a time, and among themselves the one solved first first).
    * The same round always comes in the same place.
    */
@@ -117,7 +126,7 @@ export class Challenges {
     return {
       pieces: play.total,
       snapPercent: Plays.effective(jigsaw, play).snapPercent,
-      timed: play.timed !== false && jigsaw.timed !== false,
+      timed: Challenges.timed(jigsaw, play),
       ...(play.cut ? { cut: Challenges.cutOf(play.cut) } : {}),
     };
   }
@@ -184,20 +193,27 @@ export class Challenges {
     return { count: taken.length, leadId: lead.id, lastAt: Math.max(...taken.map(Plays.lastActive)), top: Challenges.ranked(taken).slice(0, Challenges.SHOWN).map((p) => Challenges.resultOf(p, jigsaw)) };
   }
 
+  /** The mode of a challenge that has none kept: that of the round it was made from, else of the round of it that was started first. */
+  static modeOf(id: string, rounds: readonly PlaySpec[], jigsaw?: { visibility?: string } | null): boolean {
+    const first = rounds.find((p) => p.id === id) ?? [...rounds].sort((a, b) => a.startedAt - b.startedAt || a.id.localeCompare(b.id))[0];
+    return !!first && Plays.isPrivate(first, jigsaw);
+  }
+
   /**
    * **The document as it is after these rounds** (all the rounds that carry its id, read again whole: **it is worked out, never counted up**): the summary of the finished rounds, and of the public ones, and `listedAt`
-   * while two or more of the public ones are finished. A round of a private or hidden picture is private (`Plays.isPrivate`).
+   * while the challenge is public and two or more of the public ones are finished. A round of a private or hidden picture is private (`Plays.isPrivate`).
    */
   static refreshed(challenge: ChallengeSpec, jigsaw: { visibility?: string } | null, rounds: readonly PlaySpec[]): ChallengeSpec {
     const { all: _all, open: _open, listedAt: _listedAt, ...base } = challenge;
     const all = Challenges.summarize(challenge.id, rounds, jigsaw);
     const open = Challenges.summarize(challenge.id, rounds.filter((p) => !Plays.isPrivate(p, jigsaw)), jigsaw);
-    return { ...base, ...(all ? { all } : {}), ...(open ? { open } : {}), ...(open && open.count >= Challenges.MIN ? { listedAt: open.lastAt } : {}) };
+    const isPrivate = challenge.private ?? Challenges.modeOf(challenge.id, rounds, jigsaw);
+    return { ...base, private: isPrivate, ...(all ? { all } : {}), ...(open ? { open } : {}), ...(!isPrivate && open && open.count >= Challenges.MIN ? { listedAt: open.lastAt } : {}) };
   }
 
-  /** Whether the challenge is in everybody's list, as far as its own rounds say (the picture is asked besides). */
-  static isListed(challenge: Pick<ChallengeSpec, 'listedAt'>): boolean {
-    return challenge.listedAt !== undefined;
+  /** Whether the challenge is in everybody's list, as far as the document says: it is against the clock, public and has the rounds for it (the picture is asked besides). */
+  static isListed(challenge: Pick<ChallengeSpec, 'listedAt' | 'private' | 'timed'>): boolean {
+    return challenge.timed !== false && !challenge.private && challenge.listedAt !== undefined;
   }
 
   /** **The card of a challenge**: the summary of the rounds the person may see (`all` for one who is in it, `open` for everybody), shown as a list shows it. `mine`: the round of the one who asks that is their best in it. */
@@ -226,6 +242,7 @@ export class Challenges {
       timed: challenge.timed,
       ...(challenge.cut ? { cut: Challenges.cutOf(challenge.cut) } : {}),
       createdAt: challenge.createdAt,
+      ...(typeof challenge.private === 'boolean' ? { private: challenge.private } : {}),
       ...(all ? { all } : {}),
       ...(open ? { open } : {}),
       ...(typeof challenge.listedAt === 'number' ? { listedAt: challenge.listedAt } : {}),

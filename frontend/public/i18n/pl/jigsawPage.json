@@ -30,5 +30,7 @@
   "snapTitle": "Przyciąganie",
   "snapHelp": "Jak blisko miejsca musi być element, aby wskoczył na swoje miejsce. Łatwe: z daleka. Trudne: tylko tuż obok.",
   "roundWho": "Kto widzi rundę",
-  "roundWhoHelp": "Widok publiczny: runda jest na listach dla wszystkich. Widok prywatny: tylko na twoich listach; wyzwanie nadal może ją pokazać."
+  "roundWhoHelp": "Widok publiczny: runda jest na listach dla wszystkich. Widok prywatny: tylko na twoich listach; wyzwanie nadal może ją pokazać.",
+  "challengeAll": "Dotyczy całego wyzwania",
+  "challengeByMaker": "Wybiera autor wyzwania"
 }

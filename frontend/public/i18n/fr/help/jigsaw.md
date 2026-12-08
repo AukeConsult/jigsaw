@@ -11,4 +11,5 @@ Reconstitue l’image. Tout s’enregistre tout seul.
 - Un admin définit aussi ici la **Classe** (A, B ou C) de ce qui est public et modifie **Nom et catégories**.
 - Ouvert depuis **Parties**, le menu a **Retour aux parties**.
 - La partie d’une autre personne peut seulement être regardée : son nom est tamponné sur l’image. Le menu n’a alors aucun outil pour jouer.
-- Sur une de vos parties, **Défier** envoie une invitation. La personne qui reçoit le lien voit la partie et l’image et peut la reconstituer, même quand elles sont privées. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué. Un compte sans nom ne partage rien.
+- Sur une de vos parties, **Défier** envoie une invitation. La personne qui reçoit le lien voit la partie et l’image et peut la reconstituer, même quand elles sont privées. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué. Un compte sans nom ne partage rien. Seule une partie chronométrée le propose.
+- Quand une de vos parties chronométrées est terminée, une carte sur l’image propose **Défier**, et **Voir les résultats** si la partie fait partie d’un défi. Fermez la carte pour voir toute l’image.

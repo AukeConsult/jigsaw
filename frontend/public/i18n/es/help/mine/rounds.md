@@ -7,5 +7,6 @@ Todas tus partidas, públicas y privadas.
 - **Eliminar** quita una partida.
 - Muéstralas en lista o en tarjetas.
 - Pulsa tu nombre en el menú para ver tu cuenta o elegir otra.
-- En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada.
+- En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada. Solo lo tiene una partida con reloj.
 - La página tiene dos pestañas, **Partidas** y **Retos**. **Retos** muestra cada reto en el que has participado, también los privados: quien aceptó contigo un reto privado lo tiene también en su lista.
+- En un reto todas las partidas son públicas o privadas a la vez: quien creó el reto elige **Vista pública** o **Vista privada** para todas.

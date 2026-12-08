@@ -24,6 +24,10 @@
   "couldNotStart": "Kunde inte nollställa omgången: försök igen.",
   "finishedTitle": "Klart!",
   "finishedTime": "Tid: {{ time }}",
+  "finishedResults": "Se resultat",
+  "finishedChallenge": "Skicka en länk till någon: de lägger samma pussel med samma svårighetsgrad, på tid.",
+  "finishedResultsFailed": "Det gick inte att läsa resultaten: försök igen.",
+  "finishedClose": "Stäng",
   "table": "Bord",
   "tables": {
     "plain": "Enkelt",

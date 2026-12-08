@@ -11,4 +11,5 @@ Monta la imagen. Todo se guarda solo.
 - Un admin también pone aquí la **Clase** (A, B o C) de lo que es público y cambia **Nombre y categorías**.
 - Si se abre desde **Partidas**, el menú tiene **Volver a las partidas**.
 - La partida de otra persona solo se puede mirar: su nombre está estampado en la imagen. El menú no tiene entonces herramientas para jugar.
-- En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada.
+- En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada. Solo lo tiene una partida con reloj.
+- Cuando terminas una partida con reloj, una tarjeta sobre la imagen tiene **Retar**, y **Ver resultados** si la partida está en un reto. Cierra la tarjeta para ver la imagen entera.

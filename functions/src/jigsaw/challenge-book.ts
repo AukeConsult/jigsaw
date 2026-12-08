@@ -2,7 +2,7 @@ import { Challenges, JigsawSpec, PlaySpec, Plays } from "../models";
 import type { ChallengeStore } from "./challenge-store";
 import type { PlayStore } from "./plays";
 
-// The challenges as the service keeps them: made the first time a challenge is accepted, and **worked out again from the rounds every time one of them is finished, deleted, or made private or public. Never counted up.**
+// The challenges as the service keeps them: made the first time a challenge is accepted, public or private as a whole, and **worked out again from the rounds every time one of them is finished, deleted, or made private or public. Never counted up.**
 
 /** Makes the challenges, and keeps what the lists show of them right. */
 export class ChallengeBook {
@@ -17,17 +17,33 @@ export class ChallengeBook {
   /**
    * **The challenge a challenge taken from `other` is part of, made now when it is not there yet** (the first time a challenge is accepted): under the account whose round `other` is, with the id of that round, or the
    * challenge the round is part of already. The round is marked with its id and owner (`PlaySpec.challengeId`, `challengeOwner`). A round marked before the owner was kept gets the player of the round the challenge was made from.
+   * **The round it was made from says whether the challenge is public or private** (`ChallengeSpec.private`), and the answer says it, for the round that takes the challenge (`Plays.joined`).
    * **A challenge is always rounds with the same cut and difficulty**: `taking`, the round that would take the challenge, has to fit it (`Challenges.fits`); **none** when it does not, and nothing is marked.
    */
-  async ensure(jigsaw: JigsawSpec, other: PlaySpec, taking: Parameters<typeof Challenges.fits>[2]): Promise<{ challengeId: string; challengeOwner: string } | null> {
-    const marked = Plays.challengeOf(other);
-    if (other.challengeId && !other.challengeOwner) marked.challengeOwner = (await this.plays.get(jigsaw.id, other.challengeId))?.play.userId ?? other.userId;
-    const challenge = await this.store.create(Challenges.made(marked.challengeId, marked.challengeOwner, jigsaw, other, this.now()));
+  async ensure(jigsaw: JigsawSpec, other: PlaySpec, taking: Parameters<typeof Challenges.fits>[2]): Promise<{ mark: { challengeId: string; challengeOwner: string }; isPrivate: boolean } | null> {
+    const mark = Plays.challengeOf(other);
+    const first = other.challengeId && other.challengeId !== other.id ? ((await this.plays.get(jigsaw.id, other.challengeId))?.play ?? other) : other;
+    if (other.challengeId && !other.challengeOwner) mark.challengeOwner = first.userId;
+    const mode = Plays.isPrivate(first, jigsaw);
+    const challenge = await this.store.create({ ...Challenges.made(mark.challengeId, mark.challengeOwner, jigsaw, other, this.now()), private: mode });
     if (!Challenges.fits(challenge, jigsaw, taking)) return null;
-    if (other.challengeId !== marked.challengeId || other.challengeOwner !== marked.challengeOwner) {
-      await this.plays.update(jigsaw.id, other.id, (cur) => ({ ...cur, play: { ...cur.play, ...marked } }));
+    const isPrivate = challenge.private ?? mode;
+    if (challenge.private === undefined) await this.store.put({ ...challenge, private: isPrivate });
+    if (other.challengeId !== mark.challengeId || other.challengeOwner !== mark.challengeOwner) {
+      // a round that joins now (the first one) takes the mode; one that was in the challenge already keeps what it has
+      await this.plays.update(jigsaw.id, other.id, (cur) => ({ ...cur, play: other.challengeId ? { ...cur.play, ...mark } : Plays.joined(cur.play, mark, isPrivate) }));
     }
-    return marked;
+    return { mark, isPrivate };
+  }
+
+  /** **Who made the challenge changes who sees it**: the document and every round of it (a round of an account without a name stays private), and it is worked out again. */
+  async choose(jigsawId: string, round: Pick<PlaySpec, "challengeId" | "challengeOwner">, isPrivate: boolean): Promise<void> {
+    if (!round.challengeId) return;
+    const challenge = round.challengeOwner ? await this.store.get(round.challengeOwner, round.challengeId) : null;
+    if (challenge) await this.store.put({ ...challenge, private: isPrivate });
+    const rounds = await this.plays.ofChallenge(jigsawId, round.challengeId);
+    await Promise.all(rounds.map((one) => this.plays.update(jigsawId, one.id, (cur) => ({ ...cur, play: Plays.withPrivacy(cur.play, isPrivate || cur.play.userName === "") }))));
+    await this.refresh(round);
   }
 
   /**

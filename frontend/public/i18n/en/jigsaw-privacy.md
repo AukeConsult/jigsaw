@@ -48,7 +48,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 Anyone who can see a picture can also receive the name of the file you chose. The whole picture you added is for you and administrators, except that in an open account anyone who uses the account can see it. A picture in a package can also be seen by those who have the package, and its picture file by anyone who has its address.
 
-**Rounds:** a public round shows your name, progress and time to others who can open the picture. A private round is listed only for you and administrators, but whoever gets a challenge link to it can see it and its picture and play it. A round of a private picture is always private. Rounds of an account without a name are always private. With a name, a new round is public unless you choose otherwise.
+**Rounds:** a public round shows your name, progress and time to others who can open the picture. A private round is listed only for you and administrators, but whoever gets a challenge link to it can see it and its picture and play it. A round of a private picture is always private. Rounds of an account without a name are always private. With a name, a new round is public unless you choose otherwise. All rounds of a challenge are public or private together: when you take a public challenge your round is public too, and whoever made the challenge can change this for every round in it (rounds of an account without a name stay private).
 
 **Links you share:** whoever gets the link to a private picture can look at it and play it. A link contains only what is shared, and for a private picture its key. A challenge link shows the picture, your name and your result and lets whoever has it play, also when the picture or the round is private; it can be passed on, and only deleting the round stops it. A social site that shows a preview keeps its own copy.
 
@@ -119,4 +119,4 @@ You must be at least **13** to have an account and sign in. A younger child need
 
 We may change this statement. The newest version is always in the app.
 
-*Last updated: 7 December 2026*
+*Last updated: 8 December 2026*

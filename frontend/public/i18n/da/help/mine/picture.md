@@ -9,4 +9,4 @@ Ret et af dine billeder og se runderne.
 - **Slet** fjerner billedet og alle runder.
 - Vis runderne som liste eller som kort.
 - En admin sætter også **Klasse** (A, B eller C) på et offentligt billede her.
-- På en af dine egne runder sender **Udfordr** en invitation. Den, der får linket, ser runden og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting.
+- På en af dine egne runder sender **Udfordr** en invitation. Den, der får linket, ser runden og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun en runde på tid har den.

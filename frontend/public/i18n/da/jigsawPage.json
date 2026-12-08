@@ -30,5 +30,7 @@
   "snapTitle": "Snap-afstand",
   "snapHelp": "Hvor tæt en brik skal være på sin plads, før den klikker på plads. Let: langt væk. Svær: kun lige ved siden af.",
   "roundWho": "Hvem ser runden",
-  "roundWhoHelp": "Vis offentligt: runden står på listerne for alle. Vis privat: kun du har den på listerne; en udfordring kan dog vise den."
+  "roundWhoHelp": "Vis offentligt: runden står på listerne for alle. Vis privat: kun du har den på listerne; en udfordring kan dog vise den.",
+  "challengeAll": "Gælder hele udfordringen",
+  "challengeByMaker": "Den, der lavede udfordringen, vælger"
 }

@@ -11,4 +11,5 @@ Kokoa kuva. Kaikki tallentuu itsestään.
 - Ylläpitäjä asettaa täällä myös julkisen sisällön **Luokan** (A, B tai C) ja muuttaa kohtaa **Nimi ja kategoriat**.
 - Kohdasta **Kierrokset** avattuna valikossa on **Takaisin kierroksiin**.
 - Toisen pelaajan kierrosta voi vain katsoa: hänen nimensä on leimattu kuvaan. Valikossa ei silloin ole pelaamisen työkaluja.
-- Omalla kierroksellasi **Haasta** lähettää kutsun. Linkin saaja näkee kierroksen ja kuvan ja voi koota sen, vaikka ne olisivat yksityisiä. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja. Nimetön tili ei jaa mitään.
+- Omalla kierroksellasi **Haasta** lähettää kutsun. Linkin saaja näkee kierroksen ja kuvan ja voi koota sen, vaikka ne olisivat yksityisiä. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja. Nimetön tili ei jaa mitään. Se on vain kierroksella, jolla on kello.
+- Kun kellolla pelattu kierroksesi on valmis, kuvan päällä olevalla kortilla on **Haasta** ja **Näytä tulokset**, jos kierros kuuluu haasteeseen. Sulje kortti nähdäksesi koko kuvan.

@@ -24,6 +24,10 @@
   "couldNotStart": "Kunne ikke nullstille runden: prøv igjen.",
   "finishedTitle": "Ferdig!",
   "finishedTime": "Tid: {{ time }}",
+  "finishedResults": "Se resultater",
+  "finishedChallenge": "Send en lenke til noen: de spiller det samme puslespillet med samme vanskelighetsgrad, på tid.",
+  "finishedResultsFailed": "Kunne ikke hente resultatene: prøv igjen.",
+  "finishedClose": "Lukk",
   "table": "Bord",
   "tables": {
     "plain": "Enkelt",

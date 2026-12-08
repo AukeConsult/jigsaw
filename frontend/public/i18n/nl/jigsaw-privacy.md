@@ -48,7 +48,7 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 Wie een afbeelding kan zien, kan ook de naam van het gekozen bestand krijgen. De hele toegevoegde afbeelding is voor jou en beheerders, maar in een open account kan iedereen die het account gebruikt haar zien. Een afbeelding in een pakket is ook zichtbaar voor wie het pakket heeft, en het bestand voor iedereen die het adres heeft.
 
-**Rondes:** een openbare ronde toont je naam, voortgang en tijd aan anderen die de afbeelding kunnen openen. Een privéronde staat alleen in de lijsten van jou en beheerders, maar wie er een uitdagingslink naar krijgt, kan haar en de afbeelding zien en leggen. Een ronde van een privéafbeelding is altijd privé. Rondes van een account zonder naam zijn altijd privé. Met naam is een nieuwe ronde openbaar, tenzij je anders kiest.
+**Rondes:** een openbare ronde toont je naam, voortgang en tijd aan anderen die de afbeelding kunnen openen. Een privéronde staat alleen in de lijsten van jou en beheerders, maar wie er een uitdagingslink naar krijgt, kan haar en de afbeelding zien en leggen. Een ronde van een privéafbeelding is altijd privé. Rondes van een account zonder naam zijn altijd privé. Met naam is een nieuwe ronde openbaar, tenzij je anders kiest. Alle rondes van een uitdaging zijn samen openbaar of privé: ga je een openbare uitdaging aan, dan is jouw ronde ook openbaar, en de maker van de uitdaging kan dit voor alle rondes erin wijzigen (rondes van een account zonder naam blijven privé).
 
 **Links die je deelt:** wie de link naar een privé-afbeelding krijgt, kan haar bekijken en leggen. Een link bevat alleen wat gedeeld wordt en bij een privé-afbeelding de sleutel. Een uitdagingslink toont de afbeelding, je naam en je resultaat en laat wie de link heeft spelen, ook als de afbeelding of de ronde privé is; hij kan worden doorgestuurd, en alleen de ronde verwijderen stopt hem. Een sociale site die een voorbeeld toont, houdt een eigen kopie.
 
@@ -119,4 +119,4 @@ Je moet minstens **13 jaar** zijn om een account te hebben en in te loggen. Een 
 
 We kunnen deze verklaring wijzigen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 7 december 2026*
+*Laatst bijgewerkt: 8 december 2026*

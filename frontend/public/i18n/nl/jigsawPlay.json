@@ -24,6 +24,10 @@
   "couldNotStart": "De ronde kon niet worden gereset: probeer het opnieuw.",
   "finishedTitle": "Klaar!",
   "finishedTime": "Tijd: {{ time }}",
+  "finishedResults": "Resultaten bekijken",
+  "finishedChallenge": "Stuur iemand een link: die speelt dezelfde puzzel met dezelfde moeilijkheid, tegen de klok.",
+  "finishedResultsFailed": "De resultaten konden niet worden gelezen: probeer het opnieuw.",
+  "finishedClose": "Sluiten",
   "table": "Tafel",
   "tables": {
     "plain": "Effen",

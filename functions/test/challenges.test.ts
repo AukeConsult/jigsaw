@@ -2,12 +2,13 @@ import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { ChallengeBook, withChallenges } from "../src/jigsaw/challenge-book";
+import { namedJigsaw } from "../src/jigsaw/plays";
 import { ChallengeSpec, Challenges, JigsawCut, PlaySpec, Plays } from "../src/models";
 import type { JigsawSpec } from "../src/models";
 import { PUBLISHER, TEST_KEY_SECRET, memoryChallenges, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // **Challenges are documents** (`jigsaw-users/<account>/challenges/<id>`, `ChallengeSpec`). Rule 1: every challenge id has one, under the account that made it; it is made the first time the challenge is accepted. Rule 2: a challenge is always
-// rounds with the same cut and difficulty. Rule 4: it is worked out again from its rounds every time one is finished, deleted or made private or public, never counted up. The model first (the rules), then the routes.
+// rounds with the same cut and difficulty. Rule 3: it is public or private as a whole, as the round it was made from, and who made it changes it. Rule 4: it is worked out again from its rounds every time one is finished, deleted or made private or public, never counted up. The model first (the rules), then the routes.
 
 const round = (id: string, over: Partial<PlaySpec> = {}): PlaySpec => ({
   id,
@@ -113,7 +114,8 @@ async function setup() {
   const jigsaws = memoryJigsaws();
   const plays = memoryPlays();
   const docs = memoryChallenges();
-  const app = createJigsawApp({ now: () => 1_000_000, shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, challenges: docs, users: memoryUsers("anna", "bo", "cy", "di", "ed", "flo"), feedPackages: { list: async () => [] } as never, bought: { list: async () => [] } as never });
+  const users = memoryUsers("anna", "bo", "cy", "di", "ed", "flo");
+  const app = createJigsawApp({ now: () => 1_000_000, shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, challenges: docs, users, feedPackages: { list: async () => [] } as never, bought: { list: async () => [] } as never });
   const picture = async (name: string, visibility = "everyone") =>
     (await request(app).post("/jigsaw/api/jigsaw").set("X-Jigsaw-User", "anna").send({ name, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [], visibility })).body as JigsawSpec;
   const url = (jigsawId: string) => `/jigsaw/api/jigsaw/${jigsawId}/plays`;
@@ -146,7 +148,11 @@ async function setup() {
   const as = (user: string) => ({ "X-Jigsaw-User": user });
   /** the document of a challenge */
   const doc = (ownerId: string, id: string) => docs.all.get(`${ownerId}/${id}`);
-  return { app, plays, docs, picture, played, finish, challenges, url, as, doc };
+  /** whether these rounds are private, as they are stored */
+  const modes = async (jigsawId: string, ...rounds: PlaySpec[]) => Promise.all(rounds.map(async (r) => !!(await plays.get(jigsawId, r.id))!.play.private));
+  const privacy = (jigsawId: string, playId: string, who: string, isPrivate: boolean) => request(app).patch(`${url(jigsawId)}/${playId}/privacy`).set(as(who)).send({ private: isPrivate });
+  const whole = (jigsawId: string, playId: string) => request(app).get(`/jigsaw/api/jigsaw-challenges/${jigsawId}/${playId}`);
+  return { app, plays, docs, users, picture, played, finish, challenges, url, as, doc, modes, privacy, whole };
 }
 
 type Answer = { challenges: { leadId: string; more: number; mine?: string; pieces: number; jigsaw: { id: string; name: string }; rounds: PlaySpec[] }[]; next?: number };
@@ -219,6 +225,142 @@ describe("a challenge is rounds with the same cut and difficulty (rule 2)", () =
   });
 });
 
+describe("a challenge is against the clock (rule 2b)", () => {
+  it("takes the clock from the round and from the picture, and a challenge without one is not listed", () => {
+    expect(Challenges.timed({}, {})).toBe(true);
+    expect(Challenges.timed({ timed: false }, {})).toBe(false);
+    expect(Challenges.timed({ timed: true }, { timed: false })).toBe(false);
+    expect(Challenges.isListed({ listedAt: 1, private: false, timed: true })).toBe(true);
+    expect(Challenges.isListed({ listedAt: 1, private: false, timed: false })).toBe(false);
+  });
+
+  it("is not taken from a round without a clock: nothing is made, and no round", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const untimed = await request(t.app).post(t.url(harbour.id)).set(t.as("anna")).send({ userId: "anna", columns: choice.columns, rows: choice.rows, snapPercent: 25, timed: false });
+    expect(untimed.status).toBe(201);
+    const refused = await request(t.app).post(t.url(harbour.id)).set(t.as("bo")).send({ userId: "bo", challengeOf: untimed.body.id });
+    expect(refused.status).toBe(409);
+    expect(refused.body.error).toMatch(/without a clock/);
+    expect(t.docs.all.size).toBe(0);
+    expect((await t.plays.list(harbour.id, "bo")).length).toBe(0);
+  });
+
+  it("leaves a challenge without a clock, made before the rule, out of both lists", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100);
+    const second = await t.played(harbour.id, "bo", 200, { of: first.id });
+    await t.finish(harbour.id, first.id, "anna", 300, 100_000);
+    await t.finish(harbour.id, second.id, "bo", 310, 90_000);
+    expect(names((await t.challenges()).body as Answer)).toHaveLength(1);
+    t.doc("anna", first.id)!.timed = false;
+    expect(names((await t.challenges()).body as Answer)).toEqual([]);
+    expect(names((await t.challenges("?scope=mine", "anna")).body as Answer)).toEqual([]);
+  });
+
+  it("is told to a list of rounds when the jigsaw itself has no clock", () => {
+    const jigsaw = { id: "j", name: "n" } as JigsawSpec;
+    expect(namedJigsaw({ ...jigsaw, timed: false }, false)).toMatchObject({ untimed: true });
+    expect(namedJigsaw(jigsaw, false)).not.toHaveProperty("untimed");
+  });
+});
+
+describe("a challenge is public or private as a whole (rule 3)", () => {
+  it("is public when the round it was made from is, and so is every round that takes it, whatever the taker asks", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100);
+    const second = await t.played(harbour.id, "bo", 200, { of: first.id, private: true });
+    expect(t.doc("anna", first.id)!.private).toBe(false);
+    expect(await t.modes(harbour.id, first, second)).toEqual([false, false]);
+    expect((await t.whole(harbour.id, first.id)).body.private).toBe(false);
+  });
+
+  it("is private when the round it was made from is, and so is every round that takes it, or takes one of those", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100, { private: true });
+    expect((await t.whole(harbour.id, first.id)).body.private).toBe(true); // said before anybody has taken it
+    const second = await t.played(harbour.id, "bo", 200, { of: first.id });
+    const third = await t.played(harbour.id, "cy", 300, { of: second.id });
+    expect(t.doc("anna", first.id)!.private).toBe(true);
+    expect(await t.modes(harbour.id, first, second, third)).toEqual([true, true, true]);
+    expect((await t.whole(harbour.id, third.id)).body.private).toBe(true);
+  });
+
+  it("is changed by who made it only, and that changes the challenge and every round of it", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100);
+    const second = await t.played(harbour.id, "bo", 200, { of: first.id });
+    await t.finish(harbour.id, first.id, "anna", 300, 120_000);
+    await t.finish(harbour.id, second.id, "bo", 310, 90_000);
+    for (const flag of [true, false]) {
+      const refused = await t.privacy(harbour.id, second.id, "bo", flag);
+      expect(refused.status).toBe(409);
+      expect(refused.body.error).toMatch(/who made the challenge/);
+    }
+    expect(await t.modes(harbour.id, first, second)).toEqual([false, false]);
+    const hidden = await t.privacy(harbour.id, first.id, "anna", true);
+    expect(hidden.body).toMatchObject({ id: first.id, private: true });
+    expect(await t.modes(harbour.id, first, second)).toEqual([true, true]);
+    expect(t.doc("anna", first.id)).toMatchObject({ private: true, all: { count: 2 } });
+    expect(t.doc("anna", first.id)).not.toHaveProperty("listedAt");
+    expect(((await t.challenges()).body as Answer).challenges).toEqual([]);
+    expect(((await t.challenges("", "bo")).body as Answer).challenges).toEqual([]);
+    expect(names((await t.challenges("?scope=mine", "bo")).body as Answer)).toEqual([["bo", "anna"]]); // the players have it either way
+    expect((await t.privacy(harbour.id, first.id, "anna", false)).status).toBe(200);
+    expect(await t.modes(harbour.id, first, second)).toEqual([false, false]);
+    expect(names((await t.challenges()).body as Answer)).toEqual([["bo", "anna"]]);
+  });
+
+  it("keeps its mode when the round it was made from is deleted", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100, { private: true });
+    const second = await t.played(harbour.id, "bo", 200, { of: first.id });
+    await t.finish(harbour.id, second.id, "bo", 310, 90_000);
+    await request(t.app).delete(`${t.url(harbour.id)}/${first.id}`).set(t.as("anna"));
+    expect(t.doc("anna", first.id)!.private).toBe(true);
+    const third = await t.played(harbour.id, "cy", 400, { of: second.id });
+    expect(await t.modes(harbour.id, second, third)).toEqual([true, true]);
+  });
+
+  it("keeps the round of an account without a name private, also in a public challenge", async () => {
+    const t = await setup();
+    (await t.users.get("flo"))!.name = "";
+    const harbour = await t.picture("Harbour");
+    const first = await t.played(harbour.id, "anna", 100);
+    const nameless = await t.played(harbour.id, "flo", 200, { of: first.id });
+    expect(t.doc("anna", first.id)!.private).toBe(false);
+    expect(await t.modes(harbour.id, first, nameless)).toEqual([false, true]);
+    await t.privacy(harbour.id, first.id, "anna", true);
+    await t.privacy(harbour.id, first.id, "anna", false);
+    expect(await t.modes(harbour.id, first, nameless)).toEqual([false, true]);
+  });
+
+  it("is what the document says that decides the list, and a document from before gets it from the round it was made from", () => {
+    const rounds = [solved("c", 1, { startedAt: 20, private: true }), solved("b", 2, { startedAt: 10 }), solved("d", 3)];
+    expect(Challenges.refreshed(spec(), { visibility: "everyone" }, rounds)).toMatchObject({ private: true });
+    expect(Challenges.refreshed(spec(), { visibility: "everyone" }, rounds)).not.toHaveProperty("listedAt"); // two public rounds, but the challenge is private
+    expect(Challenges.refreshed(spec(), { visibility: "everyone" }, rounds.slice(1)).private).toBe(false); // that round is gone: the one started first
+    expect(Challenges.refreshed(spec({ private: false }), { visibility: "everyone" }, rounds)).toMatchObject({ private: false, open: { count: 2 } });
+    expect(Challenges.isListed({ listedAt: 5, private: true })).toBe(false);
+    expect(Challenges.isListed({ listedAt: 5, private: false })).toBe(true);
+    expect(Challenges.stored(spec({ private: true })).private).toBe(true);
+  });
+
+  it("leaves who sees a round to its player, unless it is in a challenge somebody else made", () => {
+    expect(Plays.choosesPrivacy(round("a"))).toBe(true);
+    expect(Plays.choosesPrivacy(round("a", { challengeId: "a", challengeOwner: "a" }))).toBe(true);
+    expect(Plays.choosesPrivacy(round("b", { challengeId: "a", challengeOwner: "a" }))).toBe(false);
+    expect(Plays.choosesPrivacy(round("again", { userId: "a", challengeId: "a", challengeOwner: "a" }))).toBe(true); // the maker's other round of it
+    expect(Plays.joined(round("b", { private: true }), { challengeId: "a", challengeOwner: "a" }, false)).not.toHaveProperty("private");
+    expect(Plays.joined(round("b", { userName: "" }), { challengeId: "a", challengeOwner: "a" }, false).private).toBe(true);
+  });
+});
+
 describe("a challenge is worked out again from its rounds (rule 4)", () => {
   it("when a round is finished, and is listed with two finished public rounds, with the best first and the round it was made from as the lead", async () => {
     const t = await setup();
@@ -269,9 +411,10 @@ describe("a challenge is worked out again from its rounds (rule 4)", () => {
     await t.finish(harbour.id, first.id, "anna", 300, 120_000);
     await t.finish(harbour.id, second.id, "bo", 310, 90_000);
     expect(names((await t.challenges()).body as Answer)).toEqual([["bo", "anna"]]);
-    const privacy = (private_: boolean) => request(t.app).patch(`${t.url(harbour.id)}/${second.id}/privacy`).set(t.as("bo")).send({ private: private_ });
+    const privacy = (private_: boolean) => t.privacy(harbour.id, first.id, "anna", private_);
     expect((await privacy(true)).status).toBe(200);
-    expect(t.doc("anna", first.id)).toMatchObject({ all: { count: 2 }, open: { count: 1 } });
+    expect(t.doc("anna", first.id)).toMatchObject({ all: { count: 2 } });
+    expect(t.doc("anna", first.id)).not.toHaveProperty("open");
     expect(t.doc("anna", first.id)).not.toHaveProperty("listedAt");
     expect(((await t.challenges()).body as Answer).challenges).toEqual([]);
     expect(((await t.challenges("", "bo")).body as Answer).challenges).toEqual([]); // their own private round is not in the public list

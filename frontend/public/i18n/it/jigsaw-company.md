@@ -1,3 +1,1 @@
 © 2026 [sevenfriends.io](https://sevenfriends.io), una controllata di Blueboot R&D AS, n. org. NO 929 934 512 MVA, Drammen, Norvegia.
-
-Karin's jigsaw, Seven Friends, sevenfriends.io e i relativi loghi sono marchi di Blueboot R&D AS.

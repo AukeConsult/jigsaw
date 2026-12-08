@@ -48,7 +48,7 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 Alla som kan se en bild kan också få namnet på filen du valde. Hela bilden du lade till är för dig och administratörer, men i ett öppet konto kan alla som använder kontot se den. En bild i ett paket kan också ses av dem som har paketet, och bildfilen av alla som har adressen.
 
-**Omgångar:** en offentlig omgång visar ditt namn, dina framsteg och din tid för andra som kan öppna bilden. En privat omgång står bara i listorna för dig och administratörer, men den som får en utmaningslänk till den kan se den och bilden och lägga den. En omgång av en privat bild är alltid privat. Omgångar från ett konto utan namn är alltid privata. Med namn är en ny omgång offentlig om du inte väljer annat.
+**Omgångar:** en offentlig omgång visar ditt namn, dina framsteg och din tid för andra som kan öppna bilden. En privat omgång står bara i listorna för dig och administratörer, men den som får en utmaningslänk till den kan se den och bilden och lägga den. En omgång av en privat bild är alltid privat. Omgångar från ett konto utan namn är alltid privata. Med namn är en ny omgång offentlig om du inte väljer annat. Alla omgångar i en utmaning är offentliga eller privata tillsammans: antar du en offentlig utmaning är din omgång också offentlig, och den som skapade utmaningen kan ändra det för alla omgångar i den (omgångar från ett konto utan namn förblir privata).
 
 **Länkar du delar:** den som får länken till en privat bild kan se och lägga den. En länk innehåller bara det som delas och, för en privat bild, nyckeln. En utmaningslänk visar bilden, ditt namn och ditt resultat och låter den som har den lägga pusslet, även när bilden eller omgången är privat; den kan skickas vidare, och bara att ta bort omgången stoppar den. En social webbplats som visar en förhandsvisning behåller sin egen kopia.
 
@@ -119,4 +119,4 @@ Du måste vara minst **13 år** för att ha ett konto och logga in. Yngre barn b
 
 Vi kan ändra policyn. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 7 december 2026*
+*Senast uppdaterad: 8 december 2026*

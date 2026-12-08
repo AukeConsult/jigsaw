@@ -24,6 +24,10 @@
   "couldNotStart": "Could not reset the round: try again.",
   "finishedTitle": "Finished!",
   "finishedTime": "Time: {{ time }}",
+  "finishedResults": "See results",
+  "finishedChallenge": "Send a link to somebody: they play the same puzzle with the same difficulty, against the clock.",
+  "finishedResultsFailed": "Could not read the results: try again.",
+  "finishedClose": "Close",
   "table": "Table",
   "tables": {
     "plain": "Plain",

@@ -21,6 +21,11 @@ export class PuzzelDetails {
   private readonly users = inject(JigsawUserService);
   /** an account without a name shares nothing: no choice of who sees the round, no Challenge */
   protected readonly nameless = this.users.anonymous;
+  /** the player says who sees the round: not when it is in a challenge somebody else made */
+  protected readonly chooses = computed(() => {
+    const play = this.round.play();
+    return !!play && Plays.choosesPrivacy(play);
+  });
   /** the picture is private or hidden: its rounds are private, with no choice */
   protected readonly onlyPrivate = computed(() => Plays.onlyPrivate(this.round.item()));
 

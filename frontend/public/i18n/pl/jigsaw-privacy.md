@@ -48,7 +48,7 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 
 Każdy, kto może zobaczyć obrazek, może też otrzymać nazwę wybranego przez ciebie pliku. Cały dodany przez ciebie obrazek jest dla ciebie i administratorów, z tym że na koncie otwartym może go zobaczyć każdy, kto z tego konta korzysta. Obrazek w pakiecie mogą też zobaczyć ci, którzy mają pakiet, a jego plik obrazka każdy, kto zna jego adres.
 
-**Rundy:** runda publiczna pokazuje twoją nazwę, postęp i czas innym osobom, które mogą otworzyć obrazek. Runda prywatna jest widoczna na liście tylko dla ciebie i administratorów, ale kto dostanie link do wyzwania dla niej, może zobaczyć ją i jej obrazek oraz w nią grać. Runda prywatnego obrazka jest zawsze prywatna. Rundy konta bez imienia są zawsze prywatne. Z imieniem nowa runda jest publiczna, chyba że wybierzesz inaczej.
+**Rundy:** runda publiczna pokazuje twoją nazwę, postęp i czas innym osobom, które mogą otworzyć obrazek. Runda prywatna jest widoczna na liście tylko dla ciebie i administratorów, ale kto dostanie link do wyzwania dla niej, może zobaczyć ją i jej obrazek oraz w nią grać. Runda prywatnego obrazka jest zawsze prywatna. Rundy konta bez imienia są zawsze prywatne. Z imieniem nowa runda jest publiczna, chyba że wybierzesz inaczej. Wszystkie rundy wyzwania są razem publiczne albo prywatne: gdy podejmujesz publiczne wyzwanie, twoja runda też jest publiczna, a autor wyzwania może to zmienić dla wszystkich jego rund (rundy konta bez imienia pozostają prywatne).
 
 **Linki, które udostępniasz:** kto dostanie link do prywatnego obrazka, może go oglądać i w niego grać. Link zawiera tylko to, co jest udostępniane, a dla prywatnego obrazka jego klucz. Link do wyzwania pokazuje obrazek, twoją nazwę i twój wynik i pozwala grać każdemu, kto go ma, także gdy obrazek lub runda są prywatne; można go przekazać dalej, a zatrzymać go może tylko usunięcie rundy. Serwis społecznościowy, który pokazuje podgląd, przechowuje własną kopię.
 
@@ -119,4 +119,4 @@ Aby mieć konto i się logować, musisz mieć co najmniej **13** lat. Młodsze d
 
 Możemy zmieniać to oświadczenie. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 7 grudnia 2026*
+*Ostatnia aktualizacja: 8 grudnia 2026*

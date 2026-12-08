@@ -30,5 +30,7 @@
   "snapTitle": "Klikafstand",
   "snapHelp": "Hoe dicht een stukje bij zijn plek moet zijn voordat het vastklikt. Makkelijk: van ver. Moeilijk: pas helemaal dichtbij.",
   "roundWho": "Wie ziet de ronde",
-  "roundWhoHelp": "Openbaar tonen: de ronde staat voor iedereen in de lijsten. Privé tonen: alleen in jouw lijsten; een uitdaging kan haar toch tonen."
+  "roundWhoHelp": "Openbaar tonen: de ronde staat voor iedereen in de lijsten. Privé tonen: alleen in jouw lijsten; een uitdaging kan haar toch tonen.",
+  "challengeAll": "Geldt voor de hele uitdaging",
+  "challengeByMaker": "De maker van de uitdaging kiest"
 }

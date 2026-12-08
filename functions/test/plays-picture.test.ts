@@ -100,12 +100,14 @@ describe("taking the challenge of a round", () => {
   const piecesOf = async (app: Parameters<typeof request>[0], jigsawId: string, playId: string) => (await as(app, "anna").get(`${startUrl(jigsawId)}/${playId}`)).body.pieces as JigsawPiece[];
   const edges = (pieces: JigsawPiece[]) => pieces.map(({ number, col, row, size, top, right, bottom, left, shape }) => ({ number, col, row, size, top, right, bottom, left, shape })).sort((x, y) => x.number - y.number);
 
-  it("gives exactly the same cut, difficulty and clock, with nothing in place and who sees it chosen by the taker", async () => {
+  it("gives exactly the same cut, difficulty and clock, with nothing in place and who sees it taken from the challenge, not from the taker", async () => {
     const { app, picture } = await setup();
-    const theirs = (await as(app, "anna").post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(big, 40), timed: false, cutShape: "wave" })).body as PlaySpec;
+    const theirs = (await as(app, "anna").post(startUrl(picture.id)).send({ userId: "anna", ...choiceOf(big, 40), cutShape: "wave" })).body as PlaySpec;
     const res = await as(app, "bo").post(startUrl(picture.id)).send({ userId: "bo", challengeOf: theirs.id, private: true });
     expect(res.status).toBe(201);
-    expect(res.body).toMatchObject({ userId: "bo", cut: theirs.cut, snapPercent: 40, timed: false, private: true, total: theirs.total, fresh: true });
+    expect(res.body).toMatchObject({ userId: "bo", cut: theirs.cut, snapPercent: 40, total: theirs.total, fresh: true });
+    expect(res.body).not.toHaveProperty("timed"); // timed, as a challenge always is
+    expect(res.body).not.toHaveProperty("private"); // anna's round is public, so the challenge is
     const taken = await as(app, "bo").get(`${startUrl(picture.id)}/${res.body.id}`);
     expect(edges(taken.body.pieces)).toEqual(edges(await piecesOf(app, picture.id, theirs.id)));
     // pressed again before a piece is moved: one round, not two

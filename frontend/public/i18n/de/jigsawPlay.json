@@ -24,6 +24,10 @@
   "couldNotStart": "Die Runde konnte nicht zurückgesetzt werden: versuche es noch einmal.",
   "finishedTitle": "Geschafft!",
   "finishedTime": "Zeit: {{ time }}",
+  "finishedResults": "Ergebnisse ansehen",
+  "finishedChallenge": "Schick jemandem einen Link: Er oder sie legt dasselbe Puzzle mit demselben Schwierigkeitsgrad, auf Zeit.",
+  "finishedResultsFailed": "Die Ergebnisse konnten nicht geladen werden: versuch es noch einmal.",
+  "finishedClose": "Schließen",
   "table": "Tisch",
   "tables": {
     "plain": "Schlicht",

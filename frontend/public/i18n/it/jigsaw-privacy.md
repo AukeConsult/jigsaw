@@ -48,7 +48,7 @@ Questa informativa riguarda il sito web e le app per Android, iPhone e Windows, 
 
 Chiunque possa vedere un'immagine può anche ricevere il nome del file che hai scelto. L'intera immagine che hai aggiunto è per te e per gli amministratori, tranne che in un account aperto, dove chiunque usi l'account può vederla. Un'immagine in un pacchetto può essere vista anche da chi ha il pacchetto, e il suo file immagine da chiunque ne abbia l'indirizzo.
 
-**Partite:** una partita pubblica mostra il tuo nome, i tuoi progressi e il tuo tempo agli altri che possono aprire l'immagine. Una partita privata è elencata solo per te e per gli amministratori, ma chiunque riceva un link di sfida a essa può vederla, vedere la sua immagine e giocarla. Una partita di un'immagine privata è sempre privata. Le partite di un account senza nome sono sempre private. Con un nome, una nuova partita è pubblica a meno che tu non scelga diversamente.
+**Partite:** una partita pubblica mostra il tuo nome, i tuoi progressi e il tuo tempo agli altri che possono aprire l'immagine. Una partita privata è elencata solo per te e per gli amministratori, ma chiunque riceva un link di sfida a essa può vederla, vedere la sua immagine e giocarla. Una partita di un'immagine privata è sempre privata. Le partite di un account senza nome sono sempre private. Con un nome, una nuova partita è pubblica a meno che tu non scelga diversamente. Tutte le partite di una sfida sono pubbliche o private insieme: se accetti una sfida pubblica, anche la tua partita è pubblica, e chi ha creato la sfida può cambiarlo per tutte le sue partite (le partite di un account senza nome restano private).
 
 **Link che condividi:** chiunque riceva il link a un'immagine privata può guardarla e giocarla. Un link contiene solo ciò che viene condiviso e, per un'immagine privata, la sua chiave. Un link di sfida mostra l'immagine, il tuo nome e il tuo risultato e permette a chiunque lo abbia di giocare, anche quando l'immagine o la partita è privata; può essere inoltrato e solo eliminando la partita lo si ferma. Un sito social che mostra un'anteprima conserva una propria copia.
 
@@ -119,4 +119,4 @@ Devi avere almeno **13** anni per avere un account e accedere. Un bambino più p
 
 Possiamo modificare questa informativa. La versione più recente è sempre nell'app.
 
-*Ultimo aggiornamento: 7 dicembre 2026*
+*Ultimo aggiornamento: 8 dicembre 2026*

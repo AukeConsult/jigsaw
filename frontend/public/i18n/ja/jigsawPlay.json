@@ -24,6 +24,10 @@
   "couldNotStart": "ラウンドをリセットできませんでした。もう一度お試しください。",
   "finishedTitle": "完成！",
   "finishedTime": "タイム：{{ time }}",
+  "finishedResults": "結果を見る",
+  "finishedChallenge": "リンクを誰かに送ると、その人は同じパズルを同じ難易度で、時間を競って遊びます。",
+  "finishedResultsFailed": "結果を読み込めませんでした。もう一度お試しください。",
+  "finishedClose": "閉じる",
   "table": "テーブル",
   "tables": {
     "plain": "無地",

@@ -30,5 +30,7 @@
   "snapTitle": "Imán",
   "snapHelp": "A qué distancia de su sitio encaja una pieza. Fácil: desde lejos. Difícil: solo muy cerca.",
   "roundWho": "Quién ve la partida",
-  "roundWhoHelp": "Vista pública: la partida aparece en las listas para todos. Vista privada: solo en tus listas; un reto aún puede mostrarla."
+  "roundWhoHelp": "Vista pública: la partida aparece en las listas para todos. Vista privada: solo en tus listas; un reto aún puede mostrarla.",
+  "challengeAll": "Para todo el reto",
+  "challengeByMaker": "Elige quien creó el reto"
 }

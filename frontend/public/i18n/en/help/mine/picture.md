@@ -9,4 +9,4 @@ Change a picture of yours and see its rounds.
 - **Delete** removes the picture and all its rounds.
 - Show the rounds as a list or as cards.
 - An admin also sets the **Class** (A, B or C) of a public picture here.
-- On a round of your own, **Challenge** sends an invitation. Whoever gets the link sees the round and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing.
+- On a round of your own, **Challenge** sends an invitation. Whoever gets the link sees the round and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing. Only a timed round has it.

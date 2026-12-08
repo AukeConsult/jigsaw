@@ -17,4 +17,6 @@ import { ArrivingPicture } from '../../core/arriving-picture';
 export class Welcome {
   /** the person has seen it before (the splash): it welcomes back */
   readonly back = input(false);
+  /** it lies on the white frame of a page (the info), so it has none of its own */
+  readonly bare = input(false);
 }

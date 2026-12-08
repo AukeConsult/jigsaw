@@ -48,7 +48,7 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 
 Alle, der kan se et billede, kan også få navnet på filen, du valgte. Hele billedet, du tilføjede, er for dig og administratorer, men i en åben konto kan alle, der bruger kontoen, se det. Et billede i en pakke kan også ses af dem, der har pakken, og billedfilen af alle, der har adressen.
 
-**Runder:** en offentlig runde viser dit navn, din fremgang og din tid til andre, der kan åbne billedet. En privat runde står kun på listerne for dig og administratorer, men den, der får et udfordringslink til den, kan se den og billedet og samle det. En runde med et privat billede er altid privat. Runder fra en konto uden navn er altid private. Med navn er en ny runde offentlig, medmindre du vælger andet.
+**Runder:** en offentlig runde viser dit navn, din fremgang og din tid til andre, der kan åbne billedet. En privat runde står kun på listerne for dig og administratorer, men den, der får et udfordringslink til den, kan se den og billedet og samle det. En runde med et privat billede er altid privat. Runder fra en konto uden navn er altid private. Med navn er en ny runde offentlig, medmindre du vælger andet. Alle runder i en udfordring er offentlige eller private sammen: tager du imod en offentlig udfordring, er din runde også offentlig, og den, der lavede udfordringen, kan ændre det for alle runder i den (runder fra en konto uden navn forbliver private).
 
 **Links, du deler:** den, der får linket til et privat billede, kan se og samle det. Et link indeholder kun det, der deles, og for et privat billede nøglen. Et udfordringslink viser billedet, dit navn og dit resultat og lader den, der har det, spille, også når billedet eller runden er privat; det kan sendes videre, og kun det at slette runden stopper det. Et socialt websted, der viser en forhåndsvisning, beholder sin egen kopi.
 
@@ -119,4 +119,4 @@ Du skal være mindst **13 år** for at have en konto og logge ind. Yngre børn s
 
 Vi kan ændre politikken. Den nyeste version findes altid i appen.
 
-*Sidst opdateret: 7. december 2026*
+*Sidst opdateret: 8. december 2026*

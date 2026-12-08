@@ -9,4 +9,4 @@ Se på bildet og gjør en runde klar.
 - **Fortsett** fortsetter på din egen; **Se** viser runden til en annen spiller, som du ikke kan endre.
 - Vis rundene som liste eller som kort.
 - En admin setter også **Klasse** (A, B eller C) på det som er offentlig her, og endrer **Navn og kategorier**.
-- På en runde av dine egne sender **Utfordre** en invitasjon. Den som får lenken, ser runden og bildet og kan pusle det, også når de er private. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting.
+- På en runde av dine egne sender **Utfordre** en invitasjon. Den som får lenken, ser runden og bildet og kan pusle det, også når de er private. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting. Bare en runde på tid har den.

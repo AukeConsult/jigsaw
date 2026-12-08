@@ -48,7 +48,7 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 Jokainen, joka näkee kuvan, voi saada myös valitsemasi tiedoston nimen. Koko lisäämäsi kuva on sinulle ja ylläpitäjille, mutta avoimella tilillä kaikki tiliä käyttävät näkevät sen. Paketissa olevan kuvan näkevät myös ne, joilla on paketti, ja kuvatiedoston jokainen, jolla on sen osoite.
 
-**Kierrokset:** julkinen kierros näyttää nimesi, edistymisesi ja aikasi muille, jotka voivat avata kuvan. Yksityinen kierros näkyy vain sinun ja ylläpitäjien listoilla, mutta sen haastelinkin saaja voi nähdä kierroksen ja kuvan ja koota sen. Yksityisen kuvan kierros on aina yksityinen. Nimettömän tilin kierrokset ovat aina yksityisiä. Nimellisellä tilillä uusi kierros on julkinen, ellet valitse toisin.
+**Kierrokset:** julkinen kierros näyttää nimesi, edistymisesi ja aikasi muille, jotka voivat avata kuvan. Yksityinen kierros näkyy vain sinun ja ylläpitäjien listoilla, mutta sen haastelinkin saaja voi nähdä kierroksen ja kuvan ja koota sen. Yksityisen kuvan kierros on aina yksityinen. Nimettömän tilin kierrokset ovat aina yksityisiä. Nimellisellä tilillä uusi kierros on julkinen, ellet valitse toisin. Haasteen kaikki kierrokset ovat yhdessä julkisia tai yksityisiä: kun otat vastaan julkisen haasteen, myös sinun kierroksesi on julkinen, ja haasteen tekijä voi muuttaa tämän kaikille sen kierroksille (nimettömän tilin kierrokset pysyvät yksityisinä).
 
 **Jakamasi linkit:** yksityisen kuvan linkin saaja voi katsoa ja koota sen. Linkissä on vain jaettava kohde ja yksityisellä kuvalla avain. Haastelinkki näyttää kuvan, nimesi ja tuloksesi ja antaa linkin haltijan pelata, vaikka kuva tai kierros olisi yksityinen; sen voi välittää eteenpäin, ja vain kierroksen poistaminen pysäyttää sen. Esikatselun näyttävä sosiaalisen median sivusto säilyttää oman kopionsa.
 
@@ -119,4 +119,4 @@ Sinun on oltava vähintään **13-vuotias**, jotta voit pitää tiliä ja kirjau
 
 Voimme muuttaa selostetta. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 7. joulukuuta 2026*
+*Päivitetty viimeksi: 8. joulukuuta 2026*

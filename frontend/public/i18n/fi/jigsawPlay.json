@@ -24,6 +24,10 @@
   "couldNotStart": "Kierrosta ei voitu nollata: yritä uudelleen.",
   "finishedTitle": "Valmis!",
   "finishedTime": "Aika: {{ time }}",
+  "finishedResults": "Näytä tulokset",
+  "finishedChallenge": "Lähetä linkki jollekulle: hän kokoaa saman palapelin samalla vaikeustasolla aikaa vastaan.",
+  "finishedResultsFailed": "Tuloksia ei voitu lukea: yritä uudelleen.",
+  "finishedClose": "Sulje",
   "table": "Pöytä",
   "tables": {
     "plain": "Pelkkä",

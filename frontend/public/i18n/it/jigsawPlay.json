@@ -24,6 +24,10 @@
   "couldNotStart": "Impossibile ricominciare la partita: riprova.",
   "finishedTitle": "Finito!",
   "finishedTime": "Tempo: {{ time }}",
+  "finishedResults": "Vedi i risultati",
+  "finishedChallenge": "Manda un link a qualcuno: giocherà lo stesso puzzle con la stessa difficoltà, a tempo.",
+  "finishedResultsFailed": "Impossibile leggere i risultati: riprova.",
+  "finishedClose": "Chiudi",
   "table": "Tavolo",
   "tables": {
     "plain": "Semplice",

@@ -48,7 +48,7 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 
 Toute personne qui peut voir une image peut aussi recevoir le nom du fichier choisi. L'image entière ajoutée est réservée à toi et aux administrateurs, mais dans un compte ouvert, quiconque utilise le compte peut la voir. Une image d'un lot est aussi visible pour ceux qui ont le lot, et son fichier pour quiconque en a l'adresse.
 
-**Parties :** une partie publique montre ton nom, ta progression et ton temps à ceux qui peuvent ouvrir l'image. Une partie privée ne figure que dans tes listes et celles des administrateurs, mais celui qui reçoit un lien de défi vers elle peut la voir, voir l'image et la reconstituer. Une partie d'une image privée est toujours privée. Les parties d'un compte sans nom sont toujours privées. Avec un nom, une nouvelle partie est publique sauf si tu choisis autrement.
+**Parties :** une partie publique montre ton nom, ta progression et ton temps à ceux qui peuvent ouvrir l'image. Une partie privée ne figure que dans tes listes et celles des administrateurs, mais celui qui reçoit un lien de défi vers elle peut la voir, voir l'image et la reconstituer. Une partie d'une image privée est toujours privée. Les parties d'un compte sans nom sont toujours privées. Avec un nom, une nouvelle partie est publique sauf si tu choisis autrement. Toutes les parties d’un défi sont publiques ou privées ensemble : si vous relevez un défi public, votre partie est publique aussi, et l’auteur du défi peut changer cela pour toutes ses parties (les parties d’un compte sans nom restent privées).
 
 **Liens partagés :** celui qui reçoit le lien d'une image privée peut la regarder et la reconstituer. Un lien ne contient que ce qui est partagé et, pour une image privée, sa clé. Un lien de défi montre l'image, ton nom et ton résultat et permet à celui qui l'a de jouer, même quand l'image ou la partie est privée ; il peut être transmis, et seule la suppression de la partie le bloque. Un réseau social qui affiche un aperçu en garde sa propre copie.
 
@@ -119,4 +119,4 @@ Il faut avoir au moins **13 ans** pour avoir un compte et se connecter. Un enfan
 
 Nous pouvons modifier cette déclaration. La version la plus récente est toujours dans l'application.
 
-*Dernière mise à jour : 7 décembre 2026*
+*Dernière mise à jour : 8 décembre 2026*

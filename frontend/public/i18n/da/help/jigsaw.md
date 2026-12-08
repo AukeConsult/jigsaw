@@ -11,4 +11,5 @@ Saml billedet. Alt gemmes af sig selv.
 - En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.
 - Åbnet fra **Runder** har menuen **Tilbage til runder**.
 - En anden spillers runde kan kun ses på: navnet er stemplet på billedet. Menuen har så ingen værktøjer til at spille.
-- På en af dine egne runder sender **Udfordr** en invitation. Den, der får linket, ser runden og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting.
+- På en af dine egne runder sender **Udfordr** en invitation. Den, der får linket, ser runden og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun en runde på tid har den.
+- Når en runde på tid er færdig, har et kort på billedet **Udfordr**, og **Se resultater** hvis runden er med i en udfordring. Luk kortet for at se hele billedet.

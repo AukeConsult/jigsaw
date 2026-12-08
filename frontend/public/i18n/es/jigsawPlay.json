@@ -24,6 +24,10 @@
   "couldNotStart": "No se pudo reiniciar la partida: inténtalo de nuevo.",
   "finishedTitle": "¡Terminado!",
   "finishedTime": "Tiempo: {{ time }}",
+  "finishedResults": "Ver resultados",
+  "finishedChallenge": "Envía un enlace a alguien: jugará el mismo puzle con la misma dificultad, contra el reloj.",
+  "finishedResultsFailed": "No se pudieron leer los resultados: inténtalo de nuevo.",
+  "finishedClose": "Cerrar",
   "table": "Mesa",
   "tables": {
     "plain": "Lisa",

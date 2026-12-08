@@ -287,7 +287,7 @@ export class Plays {
 
   /**
    * Starts a round with the exact cut of another, to take its challenge: the same pieces with the same edges and shape, the same difficulty and clock; only where the pieces lie to begin with is new. `pieces` are those
-   * of the other round. Only a round with a cut of its own can be started like this (a ready jigsaw is the same for everybody as it is). Who sees the new round is not taken from the other.
+   * of the other round. Only a round with a cut of its own can be started like this (a ready jigsaw is the same for everybody as it is). Who sees the new round is the challenge's (`joined`).
    */
   static startLike(
     original: Pick<PlaySpec, 'id' | 'jigsawId' | 'userId' | 'cut' | 'challengeId' | 'challengeOwner' | 'snapPercent' | 'timed'>,
@@ -309,6 +309,19 @@ export class Plays {
    */
   static challengeOf(play: Pick<PlaySpec, 'id' | 'userId' | 'challengeId' | 'challengeOwner'>): { challengeId: string; challengeOwner: string } {
     return play.challengeId ? { challengeId: play.challengeId, challengeOwner: play.challengeOwner ?? play.userId } : { challengeId: play.id, challengeOwner: play.userId };
+  }
+
+  /** The round as part of a challenge: marked with it, and **public or private as the challenge is**. A round of an account without a name stays private: it shares nothing. */
+  static joined<T extends Omit<PlaySpec, 'id'>>(play: T, mark: { challengeId: string; challengeOwner: string }, isPrivate: boolean): T {
+    return Plays.withPrivacy({ ...play, ...mark }, isPrivate || play.userName === '');
+  }
+
+  /**
+   * Whether the player of the round says who sees it: **not of a round in a challenge somebody else made**; that player's choice is the choice for every round of the challenge. (The round the challenge was made from has the
+   * challenge's id as its own.)
+   */
+  static choosesPrivacy(play: Pick<PlaySpec, 'id' | 'userId' | 'challengeId' | 'challengeOwner'>): boolean {
+    return !play.challengeId || play.challengeId === play.id || play.challengeOwner === play.userId;
   }
 
   /** The number of pieces to have chosen when the round is started: the offered one nearest to the one the person chose last time, one that is not in `avoid` (sizes already solved) if there is one; none when nothing is offered. */

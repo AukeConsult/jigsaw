@@ -13,9 +13,9 @@ import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { PlaysService } from '../../../app/jigsaw/plays.service';
-import { privateLastTime } from '../../../app/jigsaw/round-choice/round-choice';
 import { keepChallengeRound } from '../../../app/jigsaw/share-keys';
 import { AuthService } from '../../../app/logons/auth.service';
+import { Challenges } from '../../../app/models/shared/challenge';
 import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
 import { JigsawIndex } from '../../../app/models/shared/jigsaw-search';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
@@ -25,8 +25,8 @@ import { PuzzelView } from '../../puzzel-view';
 
 /**
  * **A challenge, as one component** (the picture and the round it is of are its inputs), framed by two places: the page of the route `/play/challenge/:jigsawId/:playId` (`PlayChallenge`), where the invitation of the Challenge button leads, with no menu, and everybody's rounds (`PlayRounds`), where it opens in place of the lists when a challenge is pressed, with that page's menu and a way back. It shows: **the picture, who challenges, the result of their round** (pieces in place or solved, the time, the number
- * of pieces, the difficulty, the clock) **and Take the challenge**, which **starts the round at once, with the exact cut of theirs (the same pieces and edges, the difficulty, the clock; only where the pieces lie is new) and opens the puzzle: nothing is chosen** (`Plays.startLike`; who sees the round is as
- * the person chose last time). The account is looked to as on the page before the puzzle: somebody with no account here, or with one without a name, is asked after pressing whether they have an account (`play-have-account`), an account that needs a login logs in and comes back, **and whoever was sent away to log in or choose an account comes back with `?take=1`, which takes the challenge at once (no second press)**, and a
+ * of pieces, the difficulty, the clock) **and Take the challenge**, which **starts the round at once, with the exact cut of theirs (the same pieces and edges, the difficulty, the clock; only where the pieces lie is new) and opens the puzzle: nothing is chosen** (`Plays.startLike`; **the round is public or private as
+ * the challenge is**, and under the button it is said when it will be listed). The account is looked to as on the page before the puzzle: somebody with no account here, or with one without a name, is asked after pressing whether they have an account (`play-have-account`), an account that needs a login logs in and comes back, **and whoever was sent away to log in or choose an account comes back with `?take=1`, which takes the challenge at once (no second press)**, and a
  * picture of a package needs no package here (the invitation is the right to play it). **Somebody who has a round of the picture going has that one opened by the button** (nothing new is started). **Under it are the results of the whole challenge, the best time first** (`app-challenge-players`). It says why
  * when it can not be taken: one's own challenge, or a picture solved at that size. **The link is the right to it: whoever holds the id of the round sees the round and its picture and takes the challenge, also when both are private** (the id
  * is kept on the device and sent with the calls about the picture, `keepChallengeRound`). Nothing hidden (`noShare`) is shown, nor a round of an account without a name. **The whole challenge is on it: every finished round of that size and difficulty the person may see, as the results, the best first** (`app-challenge-players`, `GET /jigsaw-challenges/:jigsawId/:playId`; a card of the list shows the top three and leads here).
@@ -70,10 +70,14 @@ export class ChallengeView implements OnInit {
   /** the whole challenge: the finished rounds of this size and difficulty the person may see, the best first */
   protected readonly results = signal<readonly PlaySpec[]>([]);
   protected readonly me = computed(() => this.users.player());
+  /** the challenge is public */
+  private readonly open = signal(false);
+  /** taking it makes a round that is listed, which is not chosen, so it is said first (not when a round going is only opened, nor to an account without a name, whose rounds are private) */
+  protected readonly saysListed = computed(() => this.open() && !this.going() && !this.users.anonymous());
 
   protected readonly clock = clockOf;
   protected readonly mine = computed(() => !!this.play() && this.play()!.userId === this.users.player());
-  protected readonly timed = computed(() => this.jigsaw()?.timed !== false && this.play()?.timed !== false);
+  protected readonly timed = computed(() => !!this.play() && Challenges.timed(this.jigsaw(), this.play()!));
   protected readonly level = computed(() => JigsawIndex.levelOf(this.play()?.snapPercent ?? this.jigsaw()?.snapPercent));
   /** what the account asks for before the round can be started: nothing, or a login */
   protected readonly needs = signal<'logon' | null>(null);
@@ -83,10 +87,11 @@ export class ChallengeView implements OnInit {
   protected readonly error = signal('');
   /** the round of this picture the person has going: the button opens it, and starts no other */
   private readonly going = computed(() => this.theirs().find((r) => r.status !== 'solved'));
-  /** why the person can not take the challenge (nothing: they can): their own, or (with no round going) solved at that size already */
-  protected readonly stopped = computed<'own' | 'solved' | null>(() => {
+  /** why the person can not take the challenge (nothing: they can): the round has no clock, their own, or (with no round going) solved at that size already */
+  protected readonly stopped = computed<'untimed' | 'own' | 'solved' | null>(() => {
     const [jigsaw, play] = [this.jigsaw(), this.play()];
     if (!jigsaw || !play) return null;
+    if (!this.timed()) return 'untimed';
     if (this.mine()) return 'own';
     return !this.going() && Plays.blockedBy(this.theirs(), JigsawKinds.isPicture(jigsaw) ? play.total : undefined) ? 'solved' : null;
   });
@@ -109,7 +114,9 @@ export class ChallengeView implements OnInit {
       if (!jigsaw || jigsaw.noShare || !detail) return this.state.set('gone'); // nothing hidden is shown through an invitation, to anybody
       const me = this.users.player();
       this.theirs.set(me ? await this.plays.list(jigsawId, me).catch(() => []) : []);
-      this.results.set(await this.plays.challengeOf(jigsawId, playId).catch(() => []));
+      const whole = await this.plays.challengeOf(jigsawId, playId).catch(() => null);
+      this.results.set(whole?.rounds ?? []);
+      this.open.set(whole?.private === false);
       this.needs.set(this.askedOf());
       this.jigsaw.set(jigsaw);
       this.play.set(detail.play);
@@ -139,7 +146,7 @@ export class ChallengeView implements OnInit {
     try {
       const me = await this.users.ensure();
       if (!me) return void this.busy.set(false);
-      const round = await this.plays.startLike(jigsaw.id, me, play.id, privateLastTime());
+      const round = await this.plays.startLike(jigsaw.id, me, play.id);
       await this.openRound(jigsaw.id, round.id);
     } catch (err) {
       this.error.set(apiError(err) ?? tr('jigsawPage.couldNotStart', 'Could not start a round: try again.'));

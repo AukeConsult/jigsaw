@@ -3,7 +3,7 @@ import express from "express";
 import { documentExists } from "./jigsaw-image";
 import { PieceStore } from "./jigsaw-pieces";
 import type { ChallengeBook } from "./challenge-book";
-import { CutShapes, JIGSAW_MAX_SIDE, JigsawPiece, JigsawPieces, JigsawSpec, JigsawTexts, Translations, JIGSAW, PLAYS, PLAY_PIECES, PLAY_POSITIONS_DOC, PLAY_STATE, PieceMove, PlayChoice, PlayPositions, PlaySpec, Plays, PlayLookSetup } from "../models";
+import { Challenges, CutShapes, JIGSAW_MAX_SIDE, JigsawPiece, JigsawPieces, JigsawSpec, JigsawTexts, Translations, JIGSAW, PLAYS, PLAY_PIECES, PLAY_POSITIONS_DOC, PLAY_STATE, PieceMove, PlayChoice, PlayPositions, PlaySpec, Plays, PlayLookSetup } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
 
@@ -197,7 +197,8 @@ export interface UserGame {
   play: PlaySpec;
   /** `noShare`: nothing of it may be shared (`JigsawVisibilities.noSharing`) */
   /** `onlyPrivate`: its rounds are private, whatever their player would like (`Plays.onlyPrivate`) */
-  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true };
+  /** `untimed`: the jigsaw has no clock, so its rounds can not be challenged (`Challenges.timed`; a round of a picture says its own) */
+  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true; untimed?: true };
 }
 
 /** A round and the jigsaw it is a round of, as a list of rounds is answered: the round as everybody is told it, and of the jigsaw its name (in its languages). */
@@ -209,7 +210,7 @@ export function gameOf(play: PlaySpec, jigsaw: JigsawSpec, noShare: boolean): Us
 export function namedJigsaw(jigsaw: JigsawSpec, noShare: boolean): UserGame["jigsaw"] {
   const { id, name, language, translations, pictureAt } = jigsaw;
   const words = { name, ...(language ? { language } : {}), ...(translations ? { translations: JigsawTexts.namesOnly(translations) } : {}) };
-  return { id, ...words, ...(pictureAt ? { pictureAt } : {}), ...(noShare ? { noShare: true as const } : {}), ...(Plays.onlyPrivate(jigsaw) ? { onlyPrivate: true as const } : {}) };
+  return { id, ...words, ...(pictureAt ? { pictureAt } : {}), ...(noShare ? { noShare: true as const } : {}), ...(Plays.onlyPrivate(jigsaw) ? { onlyPrivate: true as const } : {}), ...(jigsaw.timed === false ? { untimed: true as const } : {}) };
 }
 
 /**
@@ -354,15 +355,16 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     const body = req.body as { columns?: unknown; rows?: unknown; snapPercent?: unknown; timed?: unknown; private?: unknown; cutShape?: unknown; challengeOf?: unknown };
     // a round of a private or hidden jigsaw, and a round of an account without a name (which shares nothing), is private whatever is asked
     if (Plays.onlyPrivate(jigsaw) || !user.name) body.private = true;
-    // a challenge is taken with the exact cut of the other round; a ready jigsaw's round is the same for everybody, and is started as any other. Both rounds are marked with the id of the challenge
+    // a challenge is taken with the exact cut of the other round; a ready jigsaw's round is the same for everybody, and is started as any other. Both rounds are marked with the id of the challenge, and a round that takes one is public or private as the challenge is, whatever is asked
     let other: PlaySpec | null = null;
     if (body.challengeOf !== undefined) {
       other = await challenged(req, jigsaw.id, body.challengeOf);
       if (!other) return bad(res, "No such play.", 404);
+      if (!Challenges.timed(jigsaw, other)) return bad(res, "This round was played without a clock, so it can not be a challenge.", 409);
     }
     // a round of a picture of a package is only for a player who has it (asked for the player of the round, not for who sends the request), or who holds a link to it: a challenge of a round of it, or the key of its link
     if (!other && deps.mayStart && !(await deps.mayStart(jigsaw, user.id, req))) return bad(res, "This picture is in a package you do not have: add the package to your pictures first.", 403);
-    if (other?.cut) return startOfChallenge(res, jigsaw, user, other, body.private, await plays.list(jigsaw.id, user.id));
+    if (other?.cut) return startOfChallenge(res, jigsaw, user, other, await plays.list(jigsaw.id, user.id));
     const asked = body.columns !== undefined || body.rows !== undefined || body.snapPercent !== undefined ? { columns: body.columns, rows: body.rows, snapPercent: body.snapPercent, ...(body.timed !== undefined ? { timed: body.timed } : {}), ...(body.private !== undefined ? { private: body.private } : {}), ...(body.cutShape !== undefined ? { cutShape: body.cutShape } : {}) } : undefined;
     const wrong = Plays.choiceError(jigsaw, asked) || Plays.privateError(body.private);
     if (wrong) return bad(res, wrong);
@@ -374,25 +376,26 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     const waiting = theirs.find((p) => p.fresh);
     if (waiting && !other) return void res.status(200).json(Plays.publicOf(waiting, jigsaw));
     if (waiting && other) {
-      const marked = await deps.challenges.ensure(jigsaw, other, waiting);
-      if (!marked) return unfit(res);
-      const saved = await plays.update(jigsaw.id, waiting.id, (cur) => ({ ...cur, play: { ...cur.play, ...marked } }));
+      const challenge = await deps.challenges.ensure(jigsaw, other, waiting);
+      if (!challenge) return unfit(res);
+      const saved = await plays.update(jigsaw.id, waiting.id, (cur) => ({ ...cur, play: Plays.joined(cur.play, challenge.mark, challenge.isPrivate) }));
       return void res.status(200).json(Plays.publicOf(saved?.play ?? waiting, jigsaw));
     }
     const started = Plays.start(jigsaw, { id: user.id, name: user.name }, await deps.pieces.list(jigsaw.id), Date.now());
     if ("error" in started) return bad(res, started.error, 409);
-    const marked = other ? await deps.challenges.ensure(jigsaw, other, started.play) : undefined;
-    if (marked === null) return unfit(res);
-    await keepStarted(res, jigsaw.id, user, marked ? { ...started, play: { ...started.play, ...marked } } : started, body.private);
+    if (!other) return keepStarted(res, jigsaw, user, started, body.private);
+    const challenge = await deps.challenges.ensure(jigsaw, other, started.play);
+    if (!challenge) return unfit(res);
+    await keepStarted(res, jigsaw, user, { ...started, play: Plays.joined(started.play, challenge.mark, challenge.isPrivate) });
   });
 
   /** **A challenge is always rounds with the same cut and difficulty**: a round that does not fit the challenge it would take is refused, and nothing is made. */
   const unfit = (res: express.Response): void => void bad(res, "A challenge is played with the same cut and difficulty: this round is not.", 409);
 
   /** Keeps a round that was just started, private when that was asked, and answers 201 with it. A login of the account that plays marks it (its UID is kept for later use; the page is told only that the round is protected). */
-  const keepStarted = async (res: express.Response, jigsawId: string, user: { id: string; name: string; firebaseUids?: string[] }, started: { play: Omit<PlaySpec, "id">; positions: PlayPositions; pieces?: JigsawPiece[] }, isPrivate: unknown): Promise<void> => {
+  const keepStarted = async (res: express.Response, jigsaw: JigsawSpec, user: { id: string; name: string; firebaseUids?: string[] }, started: { play: Omit<PlaySpec, "id">; positions: PlayPositions; pieces?: JigsawPiece[] }, isPrivate?: unknown): Promise<void> => {
     const marked = Plays.withPrivacy(Plays.marked(started.play, user, res.locals.logonUid as string | undefined), isPrivate);
-    res.status(201).json(Plays.publicOf(await plays.create(jigsawId, marked, started.positions, started.pieces)));
+    res.status(201).json(Plays.publicOf(await plays.create(jigsaw.id, marked, started.positions, started.pieces), jigsaw));
   };
 
   /** Changes the play of the round of the address (not where its pieces are), and answers with it. */
@@ -412,7 +415,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     await Promise.all(waiting.map((p) => plays.remove(jigsaw.id, p.id))); // nothing was moved in them: nothing is lost
     const started = Plays.startOwn(jigsaw, { id: user.id, name: user.name }, choice, Date.now(), deps.random);
     if ("error" in started) return bad(res, started.error, 409);
-    await keepStarted(res, jigsaw.id, user, started, choice.private);
+    await keepStarted(res, jigsaw, user, started, choice.private);
   };
 
   /** Whether whoever asks may open this round by its address (`Plays.mayOpen`). */
@@ -429,18 +432,16 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
   };
 
   /** Starts a round with the cut of the challenger's: by the same rules as any round of a picture (not at a size solved, not while another is going). */
-  const startOfChallenge = async (res: express.Response, jigsaw: JigsawSpec, user: { id: string; name: string; firebaseUids?: string[] }, other: PlaySpec, isPrivate: unknown, theirs: PlaySpec[]) => {
-    const wrong = Plays.privateError(isPrivate);
-    if (wrong) return bad(res, wrong);
+  const startOfChallenge = async (res: express.Response, jigsaw: JigsawSpec, user: { id: string; name: string; firebaseUids?: string[] }, other: PlaySpec, theirs: PlaySpec[]) => {
     const blocked = Plays.blockedBy(theirs, other.total) || Plays.goingError(theirs);
     if (blocked) return bad(res, blocked, 409);
     const started = Plays.startLike(other, await plays.roundPieces(jigsaw.id, other.id), { id: user.id, name: user.name }, Date.now(), deps.random);
     if ("error" in started) return bad(res, started.error, 409);
     // the challenge is made now when it is the first time it is accepted (its document is under the account whose round it was taken from), and both rounds are marked with it
-    const marked = await deps.challenges.ensure(jigsaw, other, started.play);
-    if (!marked) return unfit(res);
+    const challenge = await deps.challenges.ensure(jigsaw, other, started.play);
+    if (!challenge) return unfit(res);
     await Promise.all(theirs.filter((p) => p.fresh).map((p) => plays.remove(jigsaw.id, p.id))); // nothing was moved in them: nothing is lost
-    await keepStarted(res, jigsaw.id, user, { ...started, play: { ...started.play, ...marked } }, isPrivate);
+    await keepStarted(res, jigsaw, user, { ...started, play: Plays.joined(started.play, challenge.mark, challenge.isPrivate) });
   };
 
   router.get("/summary", async (req, res) => {
@@ -527,7 +528,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     res.json({ moved: (moves as PieceMove[]).length, matched: saved.play.matched, total: saved.play.total, status: saved.play.status });
   });
 
-  // PATCH /:playId/privacy {private}: the player makes the round private (listed for them only) or public again (not a round of a private or hidden jigsaw)
+  // PATCH /:playId/privacy {private}: the player makes the round private (listed for them only) or public again (not a round of a private or hidden jigsaw). A round in a challenge is changed by who made the challenge only, and that changes the whole challenge
   router.patch("/:playId/privacy", ownRound, async (req, res) => {
     const jigsaw = await jigsawOf(req, res);
     if (!jigsaw) return;
@@ -535,7 +536,13 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     if (typeof flag !== "boolean") return bad(res, "Say whether the round is private: yes or no.");
     if (flag === false && (res.locals.round as PlaySpec | undefined)?.userName === "") return bad(res, "An account without a name shares nothing: make an account first.", 409);
     if (flag === false && Plays.onlyPrivate(jigsaw)) return bad(res, "A round of a private or hidden picture is private.", 409);
-    await changePlay(req, res, jigsaw, (play) => Plays.withPrivacy(play, flag));
+    const round = res.locals.round as PlaySpec | undefined;
+    if (!round?.challengeId) return changePlay(req, res, jigsaw, (play) => Plays.withPrivacy(play, flag));
+    if (!Plays.choosesPrivacy(round)) return bad(res, "This round is in a challenge: who made the challenge chooses who sees it.", 409);
+    await deps.challenges.choose(jigsaw.id, round, flag);
+    const now = await plays.get(jigsaw.id, round.id);
+    if (!now) return bad(res, "No such play.", 404);
+    res.json(Plays.publicOf(now.play, jigsaw));
   });
 
   // PATCH /:playId/look {look}: the pieces, effects and sound of this round only (its table is the account's, `PlayLooks.shown`), or {look: null}: the round follows its player's preference again
