@@ -316,6 +316,7 @@
   "showPictures": "Mostrar imágenes",
   "piecesAndEffects": "Piezas y efectos",
   "tips": {
+    "license": "La licencia completa se paga una sola vez y se queda en tu cuenta.",
     "home": "Este es el botón de inicio. Te lleva de vuelta a las imágenes desde cualquier página.",
     "menu": "Este es el menú. Arrástralo a un borde de la ventana para fijarlo allí.",
     "adjust": "Ajustar tiene el tema, el tamaño del texto, el idioma y lo que muestra la página de inicio.",

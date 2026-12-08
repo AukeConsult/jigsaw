@@ -41,6 +41,8 @@ export interface UserStore {
    * overwrite each other. `change` gets the list now and gives the list it should be, or `{ error }`, which is given back and nothing is written. The list as it is then; null when there is no such user.
    */
   changeLogons(id: string, change: (now: string[]) => string[] | { error: string }): Promise<string[] | { error: string } | null>;
+  /** Writes when the account last made a picture public by its license, but only if it still says `was`, as one step (so two saves at once get one turn). Whether it was written; undefined for `next` takes it away. */
+  setPublishedAt(id: string, was: number | undefined, next: number | undefined): Promise<boolean>;
   /** Deletes the user for good, with what is kept under it (its link codes, its AI use); false when there is no such user. */
   remove(id: string): Promise<boolean>;
   /** Makes the account of a visitor who has not given a name (`anonymous.ts`): an account like any other, with an empty name and alias. */
@@ -132,6 +134,15 @@ export function firestoreUserStore(): UserStore {
         if (!Array.isArray(next)) return next;
         if (next.length !== now.length || next.some((u, i) => u !== now[i])) tx.update(ref, next.length ? { firebaseUids: next } : { firebaseUids: FieldValue.delete(), level: FieldValue.delete() }); // an account that is open again has no level: it could be taken by the next login
         return next;
+      });
+    },
+    async setPublishedAt(id, was, next) {
+      const ref = users().doc(id);
+      return db().runTransaction(async (tx) => {
+        const doc = await tx.get(ref);
+        if (!doc.exists || doc.data()!.publishedAt !== was) return false;
+        tx.update(ref, { publishedAt: next ?? FieldValue.delete() });
+        return true;
       });
     },
     async remove(id) {

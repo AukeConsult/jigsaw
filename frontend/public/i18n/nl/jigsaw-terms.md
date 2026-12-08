@@ -51,7 +51,15 @@ Je bent verantwoordelijk voor de inhoud en de prijs van je pakketten, en voor ev
 
 Met de aankoop van een pakket krijg je het recht de foto's ervan in Karin's jigsaw te spelen voor persoonlijk gebruik. Je krijgt geen eigendom van de foto's. Je mag ze niet kopiëren, publiceren, verkopen of doorgeven.
 
-## 6. Verwijdering en terugbetaling
+## 6. De volledige licentie
+
+Een account kan de volledige licentie krijgen door één keer te betalen, tegen de prijs die bij het kopen wordt getoond. Daarmee kan het account tot 250 privé-afbeeldingen bewaren en tot één afbeelding per dag op de startpagina publiceren. Het is geen abonnement: er wordt niets opnieuw afgeschreven.
+
+De licentie hoort bij het account waarvoor ze is gekocht en kan niet naar een ander worden verplaatst. Ze vervalt als het account wordt verwijderd of gesloten. Als de betaling volledig wordt terugbetaald, wordt de licentie ingetrokken.
+
+Stripe neemt de betaling aan. Niets hier beperkt de rechten die de wet je als koper geeft. Voor terugbetaling schrijf je naar [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Verwijdering en terugbetaling
 
 Wij mogen een foto of een pakket verwijderen, of een account sluiten, dat deze voorwaarden overtreedt of waartegen iemand een geldige claim heeft. Dat kan zonder waarschuwing, ook nadat een pakket is gekocht.
 
@@ -61,12 +69,12 @@ Je kunt je account altijd verwijderen, op de accountpagina. De afbeeldingen, voo
 
 **Als een pakket dat je hebt gekocht, of een foto daarin, wordt verwijderd, krijg je je geld terug.** Dat geldt zowel wanneer wij het verwijderen als wanneer de uitgever dat doet. Je krijgt de volledige prijs van het pakket terug. De uitgever draagt de terugbetaling.
 
-## 7. Een probleem melden
+## 8. Een probleem melden
 
 Als je vindt dat een foto jouw rechten schendt, schrijf dan naar [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Wij onderzoeken het en verwijderen de foto zo nodig.
 
-## 8. Wijzigingen
+## 9. Wijzigingen
 
 Wij kunnen deze voorwaarden aanpassen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 6 december 2026*
+*Laatst bijgewerkt: 7 december 2026*

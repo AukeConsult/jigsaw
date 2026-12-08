@@ -101,6 +101,7 @@
           <!-- there is no Save and nothing to press: every change is saved by itself a moment after the last one, and what is waiting is saved when the page is left -->
         </form>
       }
+      <app-license-card [account]="me.id" [locked]="!!me.protected" />
       @if (users.mayPublish()) {
         <!-- a publisher or an admin: that they can make packages for others, and the way there -->
         <div class="card card-body mt-2">

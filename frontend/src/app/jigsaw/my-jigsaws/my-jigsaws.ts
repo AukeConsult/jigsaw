@@ -11,7 +11,8 @@ import { isBoolean, preferenceSignal } from '../../core/preferences';
 import { pieceGrid } from '../../models/shared/jigsaw';
 import { JigsawKinds } from '../../models/shared/jigsaw-kind';
 import { JigsawCategories } from '../../models/shared/category';
-import { AccountLimits, RECOMMENDED_FULL, RECOMMENDED_PICTURES_MAX } from '../../models/shared/account-limits';
+import { AccountLimits, PUBLISH_WAIT, RECOMMENDED_FULL, RECOMMENDED_PICTURES_MAX } from '../../models/shared/account-limits';
+import { AccountLicense } from '../../payments/account-license';
 import { JigsawChange } from '../../models/shared/field-change';
 import { JIGSAW_MAX_DESCRIPTION, JIGSAW_MAX_NAME, JigsawSpec, JigsawVisibility } from '../../models/shared/jigsaw-settings';
 import { JigsawSummary, SearchSort } from '../../models/shared/jigsaw-search';
@@ -62,6 +63,7 @@ export class MyJigsaws {
   }
 
   protected readonly users = inject(JigsawUserService);
+  protected readonly license = inject(AccountLicense);
   private readonly images = inject(JigsawImageService);
   protected readonly texts = inject(JigsawWords);
   private readonly jigsaws = inject(JigsawService);
@@ -72,6 +74,10 @@ export class MyJigsaws {
   protected readonly noPicture = signal<ReadonlySet<string>>(new Set());
 
   constructor() {
+    // the row of a picture offers Public to a license whose turn of the day is free
+    effect(() => {
+      if (this.users.user() && !this.users.mayPublish()) untracked(() => void this.license.refresh());
+    });
     this.solved.refresh(); // a round may have been solved since the list was last shown (the green check is there while there is one)
     // the words are used a moment after the last key, so the list is not asked for at every key
     effect((onCleanup) => {
@@ -204,11 +210,12 @@ export class MyJigsaws {
       this.visibilityCounts.update((c) => ({ ...c, [before]: c[before] - 1, [visibility]: c[visibility] + 1 }));
       if (!['all', 'recommended', visibility].includes(this.shownFilter())) this.dropLocal(new Set([j.id]), false);
       else this.mine.update((all) => (all ?? []).map((x) => (x.id === j.id ? saved : x)));
-    } catch {
+    } catch (err) {
       this.visRev.update((n) => n + 1);
-      this.error.set(tr('jigsawUser.someNotChanged', 'Could not change {{ count }} of the jigsaws: try again.', { count: 1 }));
+      this.error.set(apiError(err) === PUBLISH_WAIT ? tr('jigsawUser.publishTooSoon', 'With the full license you can make one picture public a day: try again later.') : tr('jigsawUser.someNotChanged', 'Could not change {{ count }} of the jigsaws: try again.', { count: 1 }));
     } finally {
       this.changingVisibilityId.set(null);
+      if (!this.users.mayPublish()) void this.license.refresh(); // the turn of the day may be used now
     }
   }
 

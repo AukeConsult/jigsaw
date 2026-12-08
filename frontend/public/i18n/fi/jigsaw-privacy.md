@@ -26,7 +26,9 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 **Kuvasi:** rajaamasi kuva, pieni kopio, **koko lisäämäsi kuva** (jotta voit rajata sen uudelleen), valitsemasi tiedoston nimi, kuvan nimi, kuvaus, luokat, käännökset, koko, kuka saa nähdä sen, tilisi ja päivämäärät. Sitä, mitä kamera kirjoitti tiedostoon, esimerkiksi kuvauspaikkaa, sovellus ei tallenna.
 
-**Pelaamisesi:** kierroksesi (missä palat ovat, ajat, onko ratkaistu tai yksityinen), suosikit, lisäämäsi tai ostamasi paketit (päivämäärä ja hinta; maksuja ei nyt oteta, eikä meillä ole korttitietoja), mitä julkaiset julkaisijana sekä tieto siitä, kuinka paljon tekoälyä on käytetty kuviisi.
+**Pelaamisesi:** kierroksesi (missä palat ovat, ajat, onko ratkaistu tai yksityinen), suosikit, lisäämäsi tai ostamasi paketit (päivämäärä ja hinta; paketeista ei nyt veloiteta mitään), mitä julkaiset julkaisijana sekä tieto siitä, kuinka paljon tekoälyä on käytetty kuviisi.
+
+**Jos maksat täydestä lisenssistä**, maksat Stripen lomakkeella: emme koskaan saa emmekä säilytä kortin numeroa. Pidämme kirjaa rahasta: maksun tunnus Stripessä, tilisi tunnus, mitä ostettiin, summa ja valuutta, maksettiinko vai hyvitettiinkö, ja milloin. Tilisi muistaa, että sillä on lisenssi ja mistä lähtien. Se muistaa myös, milloin viimeksi teit kuvan julkiseksi lisenssillä. Se kerrotaan vain sinulle.
 
 **Tekniset lokit:** kun laitteesi on yhteydessä palveluun, me ja palveluntarjoajamme Google saamme IP-osoitteesi, mitä pyydettiin, ajan ja tietoja selaimesta. Linkki yksityiseen kuvaan sisältää avaimen, joka näkyy siksi lokeissa. Haastelinkki sisältää kierroksen tunnisteen, joka näkyy niissä myös. Uusien vierastilien tulvan estämiseksi laskemme niitä IP-osoitteittain noin tunnin ajan tallentamatta tietoa.
 
@@ -56,6 +58,7 @@ Jokainen, joka näkee kuvan, voi saada myös valitsemasi tiedoston nimen. Koko l
 
 - **Google** (Firebase ja Google Cloud) ylläpitää sovellusta, tietokantaa, tiedostoja ja kirjautumista.
 - **OpenAI** saa rajaamasi kuvan sekä kuvien nimet ja kuvaukset ehdottaakseen nimeä, luokkia ja vaikeustasoa ja kääntääkseen sovelluksen kielille. OpenAI ei saa tilisi nimeä, tunnistetta tai sähköpostiosoitetta eikä koko lisäämääsi kuvaa. Kaikki kuvassa näkyvä tai tekstissä luettava kulkee mukana. Tämä tapahtuu itsestään, kun tallennat uuden kuvan ja kun nimi tai kuvaus pitää kääntää. Sitä ei voi kytkeä sovelluksessa pois. OpenAI ilmoittaa, ettei se kouluta malleja näin lähetetyllä aineistolla, säilyttää sitä enintään 30 päivää väärinkäytösten havaitsemiseksi (pidempään, jos laki vaatii) ja tarkistaa kuvat lasten seksuaalisen hyväksikäytön aineiston varalta.
+- **Stripe** vastaanottaa täyden lisenssin maksut. Se saa sen, mitä kirjoitat sen lomakkeelle (kuten kortti- ja laskutustiedot), IP-osoitteesi ja tietoja selaimestasi, sekä meiltä summan, valuutan, ostettavan tuotteen ja tilisi tunnuksen. Osan näistä se käsittelee omien sääntöjensä mukaan, esimerkiksi petosten estämiseksi.
 - **Seven Friends**, toinen sovelluksemme, käyttää samaa kirjautumistietuetta.
 - **Sosiaalisen median sivustot ja viestisovellukset** saavat sen, mitä jakamasi linkki näyttää niille.
 
@@ -68,6 +71,7 @@ Voimme myös joutua luovuttamaan tietoja, kun laki vaatii.
 - Ohjelmakoodimme toimii Belgiassa.
 - Kirjautuminen käsitellään Yhdysvalloissa.
 - OpenAI on yhdysvaltalainen yritys.
+- Stripe on yhdysvaltalainen yritys, jolla on Eurooppaa varten yhtiö Irlannissa.
 
 Tietokanta ja tiedostot ovat yksityisiä: sovellus pääsee niihin vain oman palvelumme kautta. Tietoja siirtyy siis ETA:n ulkopuolelle. Google ilmoittaa olevansa sertifioitu EU:n ja Yhdysvaltojen tietosuojakehyksessä (Data Privacy Framework). Kysy meiltä näiden siirtojen suojatoimista.
 
@@ -83,6 +87,7 @@ Mikään laki ei vaadi sinua antamaan meille tietoja. Ilman tiliä voit vain kat
 
 - Kuvat, kierrokset ja tilit säilytetään, kunnes poistat ne. Kun poistat kuvan, myös kaikkien kierrokset siitä poistuvat.
 - **Poista tilini** tilisivulla poistaa kuvasi (ja muiden kierrokset niistä), kierroksesi, suosikit, tarjoukset ja tiedotteet, tilikuvan, pakettiluettelon ja tekoälyn käyttötiedot. Julkaisija poistaa ensin pakettinsa, ja tilin muut kirjautumiset poistetaan ensin.
+- **Tiedot maksuista säilytetään myös tilin poistamisen jälkeen**, koska kirjanpitolaki vaatii sitä.
 - Nimetön vierastili voidaan poistaa, kun sitä ei ole käytetty 30 päivään; poisto voi kestää pidempään.
 - **Keskitettyä kirjautumistiliä ei poisteta palapelitilin mukana**, koska useat sovelluksemme käyttävät sitä. Kirjoita meille, jos haluat sen poistettavan.
 - Pyyntö- ja virhelokit säilytetään 7 päivää. Google säilyttää omia lokejaan: IP-osoitteita muutaman kuukauden sivuston ylläpitoa varten ja muutaman viikon kirjautumista varten.
@@ -94,7 +99,7 @@ Kuvan kopio voi säilyä enintään vuorokauden selaimessa, joka on näyttänyt 
 
 **Karin's jigsaw ei käytä evästeitä.** Sovellus käyttää selaimen omaa tallennustilaa muistaakseen, mikä tili pelaa, vierastilin tunnisteen, valintasi kullakin sivulla (myös hakukenttiin kirjoittamasi), avaamiesi yksityisten linkkien avaimet ja haastelinkkien tunnisteet, kirjautumisesi ja joitakin käyntiä koskevia tietoja. Uloskirjautuminen poistaa kirjautumisen ja tiedon pelaavasta tilistä, mutta vierastili ja yksityisten linkkien avaimet jäävät laitteelle, joten muista tämä jaetulla tietokoneella. Sivuston tietojen tyhjentäminen selaimessa poistaa kaiken; vierastiliä ei sen jälkeen voi löytää uudelleen.
 
-Kirjautuminen on Googlen palvelu. Jos kirjaudut Googlella, Google käyttää omia evästeitään ja sääntöjään. Puhelimilla, tableteilla ja Safarissa kirjautumisosa voi ottaa yhteyttä Googleen, kun sovellus avataan, vaikka et kirjautuisi.
+Kirjautuminen on Googlen palvelu. Jos kirjaudut Googlella, Google käyttää omia evästeitään ja sääntöjään. Puhelimilla, tableteilla ja Safarissa kirjautumisosa voi ottaa yhteyttä Googleen, kun sovellus avataan, vaikka et kirjautuisi. Kun maksat, Stripen lomake käyttää omia evästeitään ja sääntöjään.
 
 Sovellukset pyytävät vain internetyhteyttä: eivät sijaintia, yhteystietoja, mikrofonia, ilmoituksia tai kameraa.
 
@@ -114,4 +119,4 @@ Sinun on oltava vähintään **13-vuotias**, jotta voit pitää tiliä ja kirjau
 
 Voimme muuttaa selostetta. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 2. joulukuuta 2026*
+*Päivitetty viimeksi: 7. joulukuuta 2026*

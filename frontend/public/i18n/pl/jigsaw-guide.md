@@ -25,6 +25,7 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 
 - [Twoje konto](/play/info/help/account)
 - [Preferencje](/play/info/help/account/preferences)
+- [Pełna licencja](/play/info/help/license)
 
 ## Dla wydawców
 
@@ -39,7 +40,7 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 
 ## Warto wiedzieć
 
-- Aby ustawić obrazki na **Widok publiczny**, tak by wszyscy mogli je układać, musisz zostać zatwierdzony jako **Wydawca**: wyślij e-mail na adres [karinauke2@gmail.com](mailto:karinauke2@gmail.com) i poproś o to.
+- Z [pełną licencją](/play/info/help/license) możesz sam ustawić jeden obrazek dziennie na **Widok publiczny**, tak by wszyscy mogli go układać. Aby publikować więcej, musisz zostać zatwierdzony jako **Wydawca**: wyślij e-mail na adres [karinauke2@gmail.com](mailto:karinauke2@gmail.com) i poproś o to.
 - Możesz też udostępnić prywatny obrazek przyjaciołom: naciśnij pod nim **Udostępnij**. Każdy, kto dostanie link, może go układać. Tam, gdzie wkleisz link, pokaże się obrazek.
 - **Karin's jigsaw nie jest sejfem.** Prywatny obrazek nie jest wymieniany innym na listach, ale każdy, kto ma bezpośredni link do niego albo do jego rundy, może go zobaczyć, a link można przekazać dalej.
 - Możesz grać i dodawać obrazki bez podawania imienia. Są przechowywane dla tej przeglądarki i usuwane po 30 dniach bez używania. Podaj imię, aby je zachować. Konto bez imienia niczego nie udostępnia. Konto z imieniem jest prywatne dopiero wtedy, gdy zweryfikujesz je logowaniem.

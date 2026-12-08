@@ -316,6 +316,7 @@
   "showPictures": "Vis bilder",
   "piecesAndEffects": "Brikker og effekter",
   "tips": {
+    "license": "Full lisens betales én gang og blir på kontoen din.",
     "home": "Dette er hjem-knappen. Den tar deg tilbake til bildene fra hvilken som helst side.",
     "menu": "Dette er menyen. Dra den til en kant av vinduet for å feste den der.",
     "adjust": "Tilpass har tema, tekststørrelse, språk og hva hjemmesiden viser.",

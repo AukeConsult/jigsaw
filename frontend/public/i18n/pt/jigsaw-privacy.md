@@ -26,7 +26,9 @@ Esta declaração abrange o site e as aplicações Android, iPhone e Windows, qu
 
 **As suas imagens:** a imagem tal como a cortou, uma cópia pequena, **a imagem inteira que adicionou** (para a poder cortar de novo), o nome do ficheiro que escolheu, o seu nome, descrição, categorias, traduções, tamanho, quem a pode ver, a sua conta e datas. O que a câmara escreveu no ficheiro, como o local onde foi tirada, não é guardado pela aplicação.
 
-**O seu jogo:** as suas rondas (onde estão as peças, tempos, se concluídas ou privadas), favoritos, os pacotes que adicionou ou comprou (data e preço; hoje não é cobrado nenhum pagamento e não guardamos dados de cartões), o que publica como publicador e um registo de quanto a IA foi usada para as suas imagens.
+**O seu jogo:** as suas rondas (onde estão as peças, tempos, se concluídas ou privadas), favoritos, os pacotes que adicionou ou comprou (data e preço; hoje não se cobra nada pelos pacotes), o que publica como publicador e um registo de quanto a IA foi usada para as suas imagens.
+
+**Se pagar a licença completa**, paga no formulário da Stripe: nunca recebemos nem guardamos o número do seu cartão. Mantemos um registo do dinheiro: o id do pagamento na Stripe, o id da sua conta, o que foi comprado, o valor e a moeda, se foi pago ou reembolsado, e quando. A sua conta guarda que tem a licença e desde quando. Também guarda quando tornou pública uma imagem com a licença pela última vez. Só você é informado disso.
 
 **Registos técnicos:** quando o seu dispositivo comunica com o serviço, nós e o nosso fornecedor Google recebemos o seu endereço IP, o que foi pedido, a hora e informações sobre o seu navegador. Uma ligação para uma imagem privada contém a sua chave, que por isso aparece nos registos. Uma ligação de desafio contém o identificador da sua ronda, que também aí aparece. Para travar vagas de novas contas de convidado, contamo-las por endereço IP durante cerca de uma hora, sem o guardar.
 
@@ -56,6 +58,7 @@ Quem pode ver uma imagem também pode receber o nome do ficheiro que escolheu. A
 
 - A **Google** (Firebase e Google Cloud) aloja a aplicação, a sua base de dados, os ficheiros e o início de sessão.
 - A **OpenAI** recebe a imagem tal como a cortou e os nomes e descrições das imagens, para sugerir um nome, categorias e dificuldade e para traduzir para os idiomas da aplicação. Não recebe o nome da sua conta, o identificador nem o endereço de e-mail, nem a imagem inteira que adicionou. Tudo o que possa ser visto na imagem ou lido no texto segue junto. Isto acontece automaticamente quando guarda uma imagem nova e quando um nome ou descrição precisa de ser traduzido. Não há na aplicação nenhuma definição para o desligar. A OpenAI declara que não treina com o que é enviado desta forma, guarda-o até 30 dias para vigiar abusos (mais tempo se a lei o exigir) e analisa imagens à procura de material de abuso sexual de crianças.
+- A **Stripe** processa os pagamentos da licença completa. Recebe o que escreve no formulário dela (como dados do cartão e de faturação), o seu endereço IP e informação sobre o seu navegador, e de nós o valor, a moeda, o que é comprado e o id da sua conta. Parte disto é tratada segundo as regras dela, por exemplo para travar fraudes.
 - O **Seven Friends**, a nossa outra aplicação, partilha o registo do início de sessão.
 - **Sites sociais e aplicações de mensagens** recebem o que uma ligação que partilha lhes mostra.
 
@@ -68,6 +71,7 @@ Também podemos ter de divulgar dados quando a lei o exigir.
 - O nosso código de programa corre na Bélgica.
 - O início de sessão é tratado nos Estados Unidos.
 - A OpenAI é uma empresa dos Estados Unidos.
+- A Stripe é uma empresa dos Estados Unidos, com uma sociedade na Irlanda para a Europa.
 
 A base de dados e os ficheiros são privados: a aplicação só lhes acede através do nosso próprio serviço. Por isso, os dados saem do Espaço Económico Europeu. A Google declara estar certificada ao abrigo do Quadro de Privacidade de Dados UE-EUA. Peça-nos informações sobre as garantias para estas transferências.
 
@@ -83,6 +87,7 @@ Nenhuma lei o obriga a dar-nos dados. Sem conta só pode olhar; para iniciar ses
 
 - As imagens, rondas e contas são guardadas até as eliminar. Eliminar uma imagem também remove as rondas de todos nela.
 - **Eliminar a minha conta**, na página da conta, remove as suas imagens (com as rondas de outras pessoas nelas), as suas rondas, favoritos, ofertas e informações, a imagem da conta, a lista de pacotes e os registos da IA. Um publicador elimina primeiro os seus pacotes e os outros inícios de sessão da conta são removidos primeiro.
+- **Os registos de pagamentos são guardados mesmo depois de eliminar a sua conta**, porque a lei da contabilidade o exige.
 - Uma conta de convidado sem nome pode ser removida quando não for usada durante 30 dias; pode demorar mais tempo.
 - **A conta de início de sessão central não é eliminada com a sua conta de puzzle**, porque é partilhada por várias das nossas aplicações. Escreva-nos se a quiser eliminada.
 - Os registos de pedidos e de erros são guardados durante 7 dias. A Google guarda alguns registos próprios: endereços IP durante alguns meses para o alojamento e algumas semanas para o início de sessão.
@@ -94,7 +99,7 @@ Uma cópia de uma imagem pode permanecer até um dia num navegador que a tenha m
 
 **Karin's jigsaw não usa cookies.** Usa o armazenamento do próprio navegador para se lembrar de que conta está a jogar, do identificador da sua conta de convidado, das suas escolhas em cada página (incluindo o que escreveu nos campos de pesquisa), das chaves das ligações privadas e dos identificadores das ligações de desafio que abriu, do seu início de sessão e de algumas coisas para a visita. Terminar sessão remove o seu início de sessão e a conta que está a jogar, mas a sua conta de convidado e as chaves das ligações privadas permanecem no dispositivo, por isso tenha isso em conta num computador partilhado. Limpar os dados do site no navegador remove tudo isto; uma conta de convidado deixa então de poder ser encontrada.
 
-O início de sessão é um serviço da Google. Se iniciar sessão com o Google, a Google usa os seus próprios cookies e regras. Em telemóveis, tablets e no Safari, a parte do início de sessão pode contactar a Google quando a aplicação abre, mesmo que não inicie sessão.
+O início de sessão é um serviço da Google. Se iniciar sessão com o Google, a Google usa os seus próprios cookies e regras. Em telemóveis, tablets e no Safari, a parte do início de sessão pode contactar a Google quando a aplicação abre, mesmo que não inicie sessão. Quando paga, o formulário da Stripe usa os seus próprios cookies e regras.
 
 As aplicações pedem acesso apenas à internet: não à sua localização, contactos, microfone, notificações nem câmara.
 
@@ -114,4 +119,4 @@ Tem de ter pelo menos **13** anos para ter uma conta e iniciar sessão. Uma cria
 
 Podemos alterar esta declaração. A versão mais recente está sempre na aplicação.
 
-*Última atualização: 2 de dezembro de 2026*
+*Última atualização: 7 de dezembro de 2026*

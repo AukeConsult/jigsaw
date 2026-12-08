@@ -26,7 +26,9 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 
 **Tes images :** l'image telle que tu l'as découpée, une petite copie, **l'image entière que tu as ajoutée** (pour pouvoir la redécouper), le nom du fichier choisi, le nom, la description, les catégories, les traductions, la taille, qui peut la voir, ton compte et des dates. Ce que l'appareil photo a écrit dans le fichier, comme le lieu de la prise de vue, n'est pas conservé par l'application.
 
-**Ton jeu :** tes parties (position des pièces, durées, résolues ou privées), les favoris, les lots ajoutés ou achetés (date et prix ; aucun paiement n'est encaissé aujourd'hui et nous n'avons aucune donnée de carte), ce que tu publies en tant qu'éditeur, et un relevé de l'utilisation de l'IA pour tes images.
+**Ton jeu :** tes parties (position des pièces, durées, résolues ou privées), les favoris, les lots ajoutés ou achetés (date et prix ; rien n'est facturé pour les lots aujourd'hui), ce que tu publies en tant qu'éditeur, et un relevé de l'utilisation de l'IA pour tes images.
+
+**Si tu paies la licence complète**, tu paies dans le formulaire de Stripe : nous ne recevons et ne conservons jamais ton numéro de carte. Nous gardons une trace de l'argent : l'identifiant du paiement chez Stripe, celui de ton compte, ce qui a été acheté, le montant et la devise, s'il a été payé ou remboursé, et quand. Ton compte retient qu'il a la licence et depuis quand. Il retient aussi quand tu as rendu une image publique avec la licence pour la dernière fois. Toi seul en es informé.
 
 **Journaux techniques :** quand ton appareil communique avec le service, nous et notre fournisseur Google recevons ton adresse IP, la demande, l'heure et des informations sur le navigateur. Un lien vers une image privée contient une clé, qui apparaît donc dans les journaux. Un lien de défi contient l'identifiant de sa partie, qui y apparaît aussi. Pour arrêter les afflux de nouveaux comptes invités, nous les comptons par adresse IP pendant environ une heure sans l'enregistrer.
 
@@ -56,6 +58,7 @@ Toute personne qui peut voir une image peut aussi recevoir le nom du fichier cho
 
 - **Google** (Firebase et Google Cloud) héberge l'application, la base de données, les fichiers et la connexion.
 - **OpenAI** reçoit l'image telle que tu l'as découpée ainsi que les noms et descriptions des images, pour proposer un nom, des catégories et une difficulté et pour traduire dans les langues de l'application. OpenAI ne reçoit ni ton nom de compte, ton identifiant ou ton adresse e-mail, ni l'image entière ajoutée. Tout ce qui est visible dans l'image ou lisible dans le texte est transmis. Cela se fait tout seul quand tu enregistres une nouvelle image et quand un nom ou une description doit être traduit. Aucun réglage de l'application ne permet de l'arrêter. OpenAI indique ne pas entraîner ses modèles avec ces envois, les conserver jusqu'à 30 jours pour détecter les abus (plus longtemps si la loi l'exige) et analyser les images pour repérer des contenus d'abus sexuels sur des enfants.
+- **Stripe** encaisse les paiements de la licence complète. Il reçoit ce que tu saisis dans son formulaire (comme les données de carte et de facturation), ton adresse IP et des informations sur ton navigateur, et de notre part le montant, la devise, ce qui est acheté et l'identifiant de ton compte. Il en traite une partie selon ses propres règles, par exemple pour empêcher la fraude.
 - **Seven Friends**, notre autre application, partage la fiche de connexion.
 - **Les réseaux sociaux et messageries** reçoivent ce qu'un lien que tu partages leur montre.
 
@@ -68,6 +71,7 @@ Nous pouvons aussi devoir communiquer des données lorsque la loi l'exige.
 - Notre code s'exécute en Belgique.
 - La connexion est traitée aux États-Unis.
 - OpenAI est une société américaine.
+- Stripe est une société américaine, avec une société en Irlande pour l'Europe.
 
 La base de données et les fichiers sont privés : l'application n'y accède que par notre propre service. Des données quittent donc l'Espace économique européen. Google indique être certifié au titre du cadre de protection des données UE–États-Unis. Demande-nous des informations sur les garanties de ces transferts.
 
@@ -83,6 +87,7 @@ Aucune loi ne t'oblige à nous donner des données. Sans compte, tu peux seuleme
 
 - Les images, parties et comptes sont conservés jusqu'à ce que tu les supprimes. Supprimer une image supprime aussi les parties de tous sur celle-ci.
 - **Supprimer mon compte**, sur la page du compte, retire tes images (avec les parties des autres dessus), tes parties, favoris, offres et informations, l'image du compte, la liste des lots et les relevés d'IA. Un éditeur supprime d'abord ses lots, et les autres connexions du compte sont d'abord retirées.
+- **Les traces des paiements sont conservées même après la suppression de ton compte**, parce que le droit comptable l'exige.
 - Un compte invité sans nom peut être retiré après 30 jours sans utilisation ; cela peut prendre plus longtemps.
 - **Le compte de connexion central n'est pas supprimé avec le compte de puzzle**, car plusieurs de nos applications l'utilisent. Écris-nous si tu veux qu'il soit supprimé.
 - Les journaux de requêtes et d'erreurs sont conservés 7 jours. Google conserve ses propres journaux : les adresses IP quelques mois pour l'hébergement et quelques semaines pour la connexion.
@@ -94,7 +99,7 @@ Une copie d'une image peut rester jusqu'à un jour dans un navigateur qui l'a af
 
 **Karin's jigsaw n'utilise pas de cookies.** L'application utilise le stockage propre du navigateur pour se souvenir du compte qui joue, de l'identifiant de ton compte invité, de tes choix sur chaque page (y compris ce que tu as saisi dans les champs de recherche), des clés des liens privés et des identifiants des liens de défi ouverts, de ta connexion et de quelques éléments de la visite. La déconnexion retire ta connexion et le compte qui joue, mais le compte invité et les clés des liens privés restent sur l'appareil : penses-y sur un ordinateur partagé. Effacer les données du site dans le navigateur retire tout ; un compte invité ne peut alors plus être retrouvé.
 
-La connexion est un service de Google. Si tu te connectes avec Google, Google utilise ses propres cookies et règles. Sur téléphone, tablette et dans Safari, le module de connexion peut contacter Google à l'ouverture de l'application, même si tu ne te connectes pas.
+La connexion est un service de Google. Si tu te connectes avec Google, Google utilise ses propres cookies et règles. Sur téléphone, tablette et dans Safari, le module de connexion peut contacter Google à l'ouverture de l'application, même si tu ne te connectes pas. Quand tu paies, le formulaire de Stripe utilise ses propres cookies et règles.
 
 Les applications demandent seulement l'accès à internet : ni la position, ni les contacts, ni le micro, ni les notifications, ni l'appareil photo.
 
@@ -114,4 +119,4 @@ Il faut avoir au moins **13 ans** pour avoir un compte et se connecter. Un enfan
 
 Nous pouvons modifier cette déclaration. La version la plus récente est toujours dans l'application.
 
-*Dernière mise à jour : 2 décembre 2026*
+*Dernière mise à jour : 7 décembre 2026*

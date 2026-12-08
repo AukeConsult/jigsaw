@@ -15,6 +15,7 @@ The statement leaves these out or states them only as far as is known.
 - What Seven Friends does with the shared sign-in record, for example whether others can find a person by e-mail or phone.
 - Who has access to the Firebase project and its logs, and who the administrators are.
 - What the browser sends to Google when the app opens (not observed in a browser).
+- Paying (Stripe): the data processing terms are accepted; which Stripe company the agreement is with and the safeguard of the transfer; that records of payments are removed once bookkeeping law no longer asks for them (nothing does it by itself); VAT, and the right to cancel a license (the terms only say that the law's rights are not limited).
 - How a request is handled: confirming who asks, deleting the central sign-in account, objections to the AI (there is no switch), and deleting again what was deleted if a backup is restored.
 - Whether a data protection officer is needed, and a data protection impact assessment (pictures of people and children sent to an AI).
 - The legal basis and the translations have not been read by a lawyer or by native speakers.

@@ -26,7 +26,9 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Deine Bilder:** das Bild, wie du es zugeschnitten hast, eine kleine Kopie, **das ganze hinzugefügte Bild** (damit du es neu zuschneiden kannst), den Namen der gewählten Datei, Name, Beschreibung, Kategorien, Übersetzungen, Größe, wer es sehen darf, dein Konto und Daten. Was die Kamera in die Datei geschrieben hat, etwa den Aufnahmeort, speichert die App nicht.
 
-**Dein Spiel:** deine Runden (wo die Teile liegen, Zeiten, ob gelöst oder privat), Favoriten, hinzugefügte oder gekaufte Pakete (Datum und Preis; derzeit wird keine Zahlung eingezogen, und wir haben keine Kartendaten), was du als Herausgeber veröffentlichst, und eine Aufzeichnung, wie viel die KI für deine Bilder genutzt wurde.
+**Dein Spiel:** deine Runden (wo die Teile liegen, Zeiten, ob gelöst oder privat), Favoriten, hinzugefügte oder gekaufte Pakete (Datum und Preis; für Pakete wird derzeit nichts berechnet), was du als Herausgeber veröffentlichst, und eine Aufzeichnung, wie viel die KI für deine Bilder genutzt wurde.
+
+**Wenn du für die Volllizenz bezahlst**, gibst du die Zahlung im Formular von Stripe ein: Wir erhalten und speichern deine Kartennummer nie. Wir führen einen Nachweis über das Geld: die Kennung der Zahlung bei Stripe, die Kennung deines Kontos, was gekauft wurde, Betrag und Währung, ob bezahlt oder erstattet wurde, und wann. Dein Konto speichert, dass es die Lizenz hat und seit wann. Es speichert auch, wann du zuletzt mit der Lizenz ein Bild öffentlich gemacht hast. Das erfährst nur du.
 
 **Technische Protokolle:** Wenn dein Gerät mit dem Dienst spricht, erhalten wir und unser Anbieter Google deine IP-Adresse, die Anfrage, die Zeit und Angaben zum Browser. Ein Link zu einem privaten Bild enthält einen Schlüssel, der deshalb in den Protokollen erscheint. Ein Herausforderungslink enthält die ID seiner Runde, die dort ebenfalls erscheint. Um Fluten neuer Gastkonten zu stoppen, zählen wir sie etwa eine Stunde lang je IP-Adresse, ohne dies zu speichern.
 
@@ -56,6 +58,7 @@ Wer ein Bild sehen kann, kann auch den Namen der gewählten Datei erhalten. Das 
 
 - **Google** (Firebase und Google Cloud) betreibt App, Datenbank, Dateien und Anmeldung.
 - **OpenAI** erhält das Bild, wie du es zugeschnitten hast, sowie Namen und Beschreibungen von Bildern, um Name, Kategorien und Schwierigkeit vorzuschlagen und in die Sprachen der App zu übersetzen. OpenAI erhält weder deinen Kontonamen, deine ID oder E-Mail-Adresse noch das ganze hinzugefügte Bild. Alles, was im Bild zu sehen oder im Text zu lesen ist, geht mit. Das geschieht von selbst, wenn du ein neues Bild speicherst und wenn ein Name oder eine Beschreibung übersetzt werden muss. In der App lässt es sich nicht abschalten. OpenAI gibt an, mit so gesendeten Daten nicht zu trainieren, sie bis zu 30 Tage zur Missbrauchserkennung aufzubewahren (länger, wenn das Gesetz es verlangt) und Bilder auf Darstellungen sexuellen Kindesmissbrauchs zu prüfen.
+- **Stripe** nimmt die Zahlungen für die Volllizenz entgegen. Stripe erhält, was du in sein Formular eingibst (etwa Karten- und Rechnungsdaten), deine IP-Adresse und Angaben zu deinem Browser, und von uns Betrag, Währung, das Gekaufte und die Kennung deines Kontos. Einen Teil davon verarbeitet Stripe nach eigenen Regeln, etwa um Betrug zu verhindern.
 - **Seven Friends**, unsere andere App, nutzt den Anmeldeeintrag mit.
 - **Soziale Websites und Nachrichten-Apps** erhalten, was ein von dir geteilter Link ihnen zeigt.
 
@@ -68,6 +71,7 @@ Wir müssen Daten auch herausgeben, wenn das Gesetz es verlangt.
 - Unser Programmcode läuft in Belgien.
 - Die Anmeldung wird in den USA verarbeitet.
 - OpenAI ist ein US-Unternehmen.
+- Stripe ist ein US-Unternehmen mit einer Gesellschaft in Irland für Europa.
 
 Datenbank und Dateien sind privat: Die App erreicht sie nur über unseren eigenen Dienst. Daten verlassen also den Europäischen Wirtschaftsraum. Google gibt an, nach dem EU-US Data Privacy Framework zertifiziert zu sein. Frag uns nach den Garantien für diese Übermittlungen.
 
@@ -83,6 +87,7 @@ Kein Gesetz verpflichtet dich, uns Daten zu geben. Ohne Konto kannst du nur scha
 
 - Bilder, Runden und Konten bleiben, bis du sie löschst. Löschst du ein Bild, werden auch die Runden aller darauf entfernt.
 - **Mein Konto löschen** auf der Kontoseite entfernt deine Bilder (mit den Runden anderer darauf), deine Runden, Favoriten, Angebote und Informationen, das Kontobild, die Paketliste und die KI-Aufzeichnungen. Ein Herausgeber löscht zuerst seine Pakete, und andere Anmeldungen am Konto werden zuerst entfernt.
+- **Nachweise über Zahlungen bleiben auch nach dem Löschen deines Kontos erhalten**, weil das Buchführungsrecht es verlangt.
 - Ein Gastkonto ohne Namen kann entfernt werden, wenn es 30 Tage nicht genutzt wurde; es kann länger dauern.
 - **Das zentrale Anmeldekonto wird nicht mit dem Puzzlekonto gelöscht**, weil mehrere unserer Apps es nutzen. Schreib uns, wenn du es gelöscht haben möchtest.
 - Anfrage- und Fehlerprotokolle werden 7 Tage aufbewahrt. Google bewahrt eigene Protokolle auf: IP-Adressen einige Monate für das Hosting und einige Wochen für die Anmeldung.
@@ -94,7 +99,7 @@ Eine Kopie eines Bildes kann bis zu einen Tag in einem Browser bleiben, der es g
 
 **Karin's jigsaw verwendet keine Cookies.** Die App nutzt den eigenen Speicher des Browsers, um zu behalten, welches Konto spielt, die ID deines Gastkontos, deine Auswahl auf jeder Seite (auch Eingaben in Suchfeldern), Schlüssel geöffneter privater Links und IDs geöffneter Herausforderungslinks, deine Anmeldung und einiges für den Besuch. Beim Abmelden werden die Anmeldung und das spielende Konto entfernt, das Gastkonto und die Schlüssel privater Links bleiben aber auf dem Gerät – denk daran bei einem geteilten Computer. Das Löschen der Website-Daten im Browser entfernt alles; ein Gastkonto lässt sich dann nicht wiederfinden.
 
-Die Anmeldung ist ein Dienst von Google. Meldest du dich mit Google an, nutzt Google eigene Cookies und Regeln. Auf Telefonen, Tablets und in Safari kann der Anmeldeteil beim Öffnen der App Google kontaktieren, auch wenn du dich nicht anmeldest.
+Die Anmeldung ist ein Dienst von Google. Meldest du dich mit Google an, nutzt Google eigene Cookies und Regeln. Auf Telefonen, Tablets und in Safari kann der Anmeldeteil beim Öffnen der App Google kontaktieren, auch wenn du dich nicht anmeldest. Wenn du bezahlst, verwendet das Formular von Stripe eigene Cookies und Regeln.
 
 Die Apps verlangen nur Zugriff auf das Internet: nicht auf Standort, Kontakte, Mikrofon, Benachrichtigungen oder Kamera.
 
@@ -114,4 +119,4 @@ Für ein Konto und die Anmeldung musst du mindestens **13 Jahre** alt sein. Jün
 
 Wir können diese Erklärung ändern. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 2. Dezember 2026*
+*Zuletzt aktualisiert: 7. Dezember 2026*

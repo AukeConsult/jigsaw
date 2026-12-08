@@ -25,6 +25,7 @@ Choose what you want to read about. The **Help** button on a page opens the help
 
 - [Your account](/play/info/help/account)
 - [Preferences](/play/info/help/account/preferences)
+- [Full license](/play/info/help/license)
 
 ## For publishers
 
@@ -39,7 +40,7 @@ Choose what you want to read about. The **Help** button on a page opens the help
 
 ## Good to know
 
-- To set pictures to **View public**, so that everybody can play them, you must be approved as **Publisher**: send an e-mail to [karinauke2@gmail.com](mailto:karinauke2@gmail.com) and ask.
+- With the [full license](/play/info/help/license) you can set one picture a day to **View public** yourself, so that everybody can play it. To publish more, you must be approved as **Publisher**: send an e-mail to [karinauke2@gmail.com](mailto:karinauke2@gmail.com) and ask.
 - You can also share a private picture with friends: press **Share** under it. Anybody who gets the link can play it. Where you post the link, the picture is shown.
 - **Karin's jigsaw is not a safe.** A private picture is not listed for others, but whoever has a direct link to it, or to a round of it, can see it, and a link can be passed on.
 - You can play and add pictures without giving a name. They are kept for this browser, and removed after 30 days without use. Give your name to keep them. An account without a name shares nothing. An account with a name is private only after you verify it with a sign-in.

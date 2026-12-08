@@ -26,7 +26,9 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 **Dina bilder:** bilden så som du beskar den, en liten kopia, **hela bilden du lade till** (så att du kan beskära den igen), namnet på filen du valde, bildens namn, beskrivning, kategorier, översättningar, storlek, vem som får se den, ditt konto och datum. Det kameran skrev in i filen, till exempel var bilden togs, sparar appen inte.
 
-**Ditt spelande:** dina omgångar (var bitarna ligger, tider, om de är lösta eller privata), favoriter, paket du lagt till eller köpt (datum och pris; ingen betalning tas i dag och vi har inga kortuppgifter), det du publicerar som utgivare och en uppgift om hur mycket AI:n använts för dina bilder.
+**Ditt spelande:** dina omgångar (var bitarna ligger, tider, om de är lösta eller privata), favoriter, paket du lagt till eller köpt (datum och pris; ingen betalning tas för paket i dag), det du publicerar som utgivare och en uppgift om hur mycket AI:n använts för dina bilder.
+
+**Betalar du för full licens** gör du det i formuläret från Stripe: vi får och sparar aldrig ditt kortnummer. Vi för en uppgift om pengarna: betalningens id hos Stripe, ditt kontos id, vad som köptes, belopp och valuta, om det betalades eller återbetalades, och när. Ditt konto sparar att det har licensen och sedan när. Det sparar också när du senast gjorde en bild offentlig med licensen. Det får bara du veta.
 
 **Tekniska loggar:** när din enhet pratar med tjänsten tar vi och vår leverantör Google emot din IP-adress, vad som efterfrågades, tiden och uppgifter om webbläsaren. En länk till en privat bild innehåller en nyckel, som därför syns i loggarna. En utmaningslänk innehåller omgångens id, som också syns där. För att stoppa översvämningar av nya gästkonton räknar vi dem per IP-adress i ungefär en timme utan att spara det.
 
@@ -56,6 +58,7 @@ Alla som kan se en bild kan också få namnet på filen du valde. Hela bilden du
 
 - **Google** (Firebase och Google Cloud) driver appen, databasen, filerna och inloggningen.
 - **OpenAI** får bilden så som du beskar den och bildernas namn och beskrivningar, för att föreslå namn, kategorier och svårighetsgrad och för att översätta till appens språk. OpenAI får inte ditt kontonamn, id eller din e-postadress, och inte hela bilden du lade till. Allt som syns i bilden eller kan läsas i texten följer med. Det sker av sig självt när du sparar en ny bild och när ett namn eller en beskrivning behöver översättas. Det går inte att stänga av i appen. OpenAI uppger att det inte tränar på det som skickas så, sparar det i upp till 30 dagar för att upptäcka missbruk (längre om lagen kräver det) och söker i bilder efter material med övergrepp mot barn.
+- **Stripe** tar emot betalningar för full licens. De får det du skriver i deras formulär (som kort- och fakturauppgifter), din IP-adress och uppgifter om din webbläsare, och från oss beloppet, valutan, vad som köps och ditt kontos id. En del av detta behandlar de enligt egna regler, till exempel för att stoppa bedrägeri.
 - **Seven Friends**, vår andra app, delar posten om inloggningen.
 - **Sociala webbplatser och meddelandeappar** får det som en länk du delar visar dem.
 
@@ -68,6 +71,7 @@ Vi kan också behöva lämna ut uppgifter när lagen kräver det.
 - Vår programkod körs i Belgien.
 - Inloggning behandlas i USA.
 - OpenAI är ett amerikanskt företag.
+- Stripe är ett amerikanskt företag, med ett bolag på Irland för Europa.
 
 Databasen och filerna är privata: appen når dem bara genom vår egen tjänst. Uppgifter lämnar alltså EES. Google uppger att företaget är certifierat enligt EU–US Data Privacy Framework. Fråga oss om skyddsåtgärderna för dessa överföringar.
 
@@ -83,6 +87,7 @@ Ingen lag kräver att du lämnar uppgifter till oss. Utan konto kan du bara titt
 
 - Bilder, omgångar och konton sparas tills du raderar dem. Raderar du en bild tas också allas omgångar på den bort.
 - **Ta bort mitt konto**, på kontosidan, tar bort dina bilder (med andras omgångar på dem), dina omgångar, favoriter, erbjudanden och information, kontobilden, listan över paket och AI-uppgifterna. En utgivare tar bort sina paket först, och andra inloggningar på kontot tas bort först.
+- **Uppgifter om betalningar sparas även efter att du raderat ditt konto**, eftersom bokföringslagen kräver det.
 - Ett gästkonto utan namn kan tas bort när det inte använts på 30 dagar; det kan dröja längre.
 - **Det centrala inloggningskontot raderas inte med pusselkontot**, eftersom det delas av flera av våra appar. Skriv till oss om du vill få det raderat.
 - Loggar över förfrågningar och fel sparas i 7 dagar. Google sparar egna loggar: IP-adresser i några månader för drift av webbplatsen och några veckor för inloggning.
@@ -94,7 +99,7 @@ En kopia av en bild kan finnas kvar i upp till ett dygn i en webbläsare som vis
 
 **Karin's jigsaw använder inga kakor.** Appen använder webbläsarens egen lagring för att minnas vilket konto som spelar, gästkontots id, dina val på varje sida (även det du skrivit i sökfält), nycklar till privata länkar och id:n från utmaningslänkar du öppnat, din inloggning och något för besöket. Loggar du ut tas inloggningen och vilket konto som spelar bort, men gästkontot och nycklarna till privata länkar finns kvar på enheten, så tänk på det på en delad dator. Rensar du webbplatsens data i webbläsaren tas allt bort; ett gästkonto kan då inte hittas igen.
 
-Inloggningen är Googles tjänst. Loggar du in med Google använder Google sina egna kakor och regler. På telefoner, surfplattor och i Safari kan inloggningsdelen kontakta Google när appen öppnas, även om du inte loggar in.
+Inloggningen är Googles tjänst. Loggar du in med Google använder Google sina egna kakor och regler. På telefoner, surfplattor och i Safari kan inloggningsdelen kontakta Google när appen öppnas, även om du inte loggar in. När du betalar använder formuläret från Stripe egna kakor och regler.
 
 Apparna begär bara åtkomst till internet: inte plats, kontakter, mikrofon, aviseringar eller kamera.
 
@@ -114,4 +119,4 @@ Du måste vara minst **13 år** för att ha ett konto och logga in. Yngre barn b
 
 Vi kan ändra policyn. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 2 december 2026*
+*Senast uppdaterad: 7 december 2026*

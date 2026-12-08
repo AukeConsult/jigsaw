@@ -86,5 +86,6 @@
     "cannotUndo": "Non si può annullare.",
     "yes": "Sì, elimina l'account",
     "failed": "Impossibile eliminare l'account: riprova."
-  }
+  },
+  "publishTooSoon": "Con la licenza completa puoi rendere pubblica un’immagine al giorno: riprova più tardi."
 }

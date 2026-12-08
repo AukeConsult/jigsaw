@@ -26,7 +26,9 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 
 **Twoje obrazki:** obrazek tak, jak go wyciąłeś, jego małą kopię, **cały dodany przez ciebie obrazek** (abyś mógł wyciąć go ponownie), nazwę wybranego przez ciebie pliku, jego nazwę, opis, kategorie, tłumaczenia, rozmiar, kto może go widzieć, twoje konto i daty. To, co aparat zapisał w pliku, na przykład miejsce wykonania zdjęcia, nie jest przechowywane przez aplikację.
 
-**Twoja gra:** twoje rundy (gdzie leżą elementy, czasy, czy ułożone lub prywatne), ulubione, pakiety, które dodałeś lub kupiłeś (data i cena; obecnie nie pobiera się żadnych płatności i nie mamy danych żadnej karty), to, co publikujesz jako wydawca, oraz zapis tego, ile AI zostało użyte dla twoich obrazków.
+**Twoja gra:** twoje rundy (gdzie leżą elementy, czasy, czy ułożone lub prywatne), ulubione, pakiety, które dodałeś lub kupiłeś (data i cena; obecnie za pakiety nie pobiera się opłat), to, co publikujesz jako wydawca, oraz zapis tego, ile AI zostało użyte dla twoich obrazków.
+
+**Jeśli płacisz za pełną licencję**, płacisz w formularzu Stripe: nigdy nie otrzymujemy ani nie przechowujemy numeru twojej karty. Prowadzimy zapis pieniędzy: identyfikator płatności w Stripe, identyfikator twojego konta, co kupiono, kwotę i walutę, czy zapłacono, czy zwrócono, i kiedy. Twoje konto zapisuje, że ma licencję i od kiedy. Zapisuje też, kiedy ostatnio upubliczniono obrazek dzięki licencji. Dowiadujesz się o tym tylko ty.
 
 **Logi techniczne:** gdy twoje urządzenie łączy się z usługą, my i nasz dostawca Google otrzymujemy twój adres IP, to, o co poproszono, czas oraz informacje o twojej przeglądarce. Link do prywatnego obrazka zawiera jego klucz, który dlatego pojawia się w logach. Link do wyzwania zawiera identyfikator jego rundy, który też się tam pojawia. Aby powstrzymać zalew nowych kont gości, liczymy je według adresu IP przez około godzinę, nie zapisując go.
 
@@ -56,6 +58,7 @@ Każdy, kto może zobaczyć obrazek, może też otrzymać nazwę wybranego przez
 
 - **Google** (Firebase i Google Cloud) hostuje aplikację, jej bazę danych, pliki i logowanie.
 - **OpenAI** otrzymuje obrazek tak, jak go wyciąłeś, oraz nazwy i opisy obrazków, aby zaproponować nazwę, kategorie i poziom trudności oraz przetłumaczyć na języki aplikacji. Nie otrzymuje nazwy twojego konta, identyfikatora ani adresu e-mail, ani całego dodanego przez ciebie obrazka. Wszystko, co widać na obrazku lub można przeczytać w tekście, idzie razem z nim. Dzieje się to samoczynnie, gdy zapisujesz nowy obrazek oraz gdy nazwa lub opis wymaga tłumaczenia. W aplikacji nie ma ustawienia, które to wyłącza. OpenAI oświadcza, że nie trenuje na tym, co zostaje w ten sposób wysłane, przechowuje to do 30 dni w celu wykrywania nadużyć (dłużej, jeśli wymaga tego prawo) i skanuje obrazki pod kątem materiałów przedstawiających seksualne wykorzystywanie dzieci.
+- **Stripe** przyjmuje płatności za pełną licencję. Otrzymuje to, co wpisujesz w jego formularzu (np. dane karty i rozliczeniowe), twój adres IP i informacje o przeglądarce, a od nas kwotę, walutę, to, co kupujesz, i identyfikator twojego konta. Część z tego przetwarza według własnych zasad, np. aby zapobiegać oszustwom.
 - **Seven Friends**, nasza druga aplikacja, dzieli zapis logowania.
 - **Serwisy społecznościowe i komunikatory** otrzymują to, co pokazuje im udostępniony przez ciebie link.
 
@@ -68,6 +71,7 @@ Możemy też być zmuszeni do ujawnienia danych, gdy wymaga tego prawo.
 - Nasz kod programu działa w Belgii.
 - Logowanie jest przetwarzane w Stanach Zjednoczonych.
 - OpenAI jest firmą ze Stanów Zjednoczonych.
+- Stripe to firma ze Stanów Zjednoczonych, ze spółką w Irlandii dla Europy.
 
 Baza danych i pliki są prywatne: aplikacja dociera do nich tylko przez naszą własną usługę. Dane opuszczają więc Europejski Obszar Gospodarczy. Google oświadcza, że jest certyfikowany w ramach EU-U.S. Data Privacy Framework. Poproś nas o informacje o zabezpieczeniach tych transferów.
 
@@ -83,6 +87,7 @@ Baza danych i pliki są prywatne: aplikacja dociera do nich tylko przez naszą w
 
 - Obrazki, rundy i konta są przechowywane, dopóki ich nie usuniesz. Usunięcie obrazka usuwa też rundy wszystkich osób na nim.
 - **Usuń moje konto**, na stronie konta, usuwa twoje obrazki (razem z rundami innych osób na nich), twoje rundy, ulubione, oferty i informacje, obrazek konta, listę pakietów i zapisy AI. Wydawca najpierw usuwa swoje pakiety, a inne logowania na koncie są usuwane najpierw.
+- **Zapisy płatności są przechowywane także po usunięciu konta**, ponieważ wymagają tego przepisy o rachunkowości.
 - Konto gościa bez imienia może zostać usunięte, gdy nie było używane przez 30 dni; może to potrwać dłużej.
 - **Konto centralnego logowania nie jest usuwane razem z twoim kontem układanki**, ponieważ jest wspólne dla kilku naszych aplikacji. Napisz do nas, jeśli chcesz je usunąć.
 - Logi żądań i błędów są przechowywane przez 7 dni. Google przechowuje niektóre własne logi: adresy IP przez kilka miesięcy dla hostingu i przez kilka tygodni dla logowania.
@@ -94,7 +99,7 @@ Kopia obrazka może pozostać do jednego dnia w przeglądarce, która go pokaza�
 
 **Karin's jigsaw nie używa plików cookie.** Używa własnej pamięci twojej przeglądarki, aby zapamiętać, które konto gra, identyfikator twojego konta gościa, twoje wybory na każdej stronie (w tym to, co wpisałeś w polach wyszukiwania), klucze linków prywatnych i identyfikatory linków do wyzwań, które otworzyłeś, twoje logowanie oraz kilka rzeczy na czas wizyty. Wylogowanie usuwa twoje logowanie i informację, które konto gra, ale twoje konto gościa i klucze linków prywatnych zostają na urządzeniu, więc pamiętaj o tym na wspólnym komputerze. Wyczyszczenie danych witryny w przeglądarce usuwa wszystko to; konta gościa nie da się wtedy odnaleźć.
 
-Logowanie jest usługą Google. Jeśli logujesz się przez Google, Google używa własnych plików cookie i zasad. Na telefonach, tabletach i w Safari część odpowiedzialna za logowanie może łączyć się z Google po otwarciu aplikacji, nawet jeśli się nie logujesz.
+Logowanie jest usługą Google. Jeśli logujesz się przez Google, Google używa własnych plików cookie i zasad. Na telefonach, tabletach i w Safari część odpowiedzialna za logowanie może łączyć się z Google po otwarciu aplikacji, nawet jeśli się nie logujesz. Gdy płacisz, formularz Stripe używa własnych plików cookie i zasad.
 
 Aplikacje proszą tylko o dostęp do internetu: nie do twojej lokalizacji, kontaktów, mikrofonu, powiadomień ani aparatu.
 
@@ -114,4 +119,4 @@ Aby mieć konto i się logować, musisz mieć co najmniej **13** lat. Młodsze d
 
 Możemy zmieniać to oświadczenie. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 2 grudnia 2026*
+*Ostatnia aktualizacja: 7 grudnia 2026*

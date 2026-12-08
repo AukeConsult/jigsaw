@@ -15,6 +15,7 @@ import { UserLogins } from '../../../app/logons/user-logins/user-logins';
 import { JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, USER_NAME_MAX } from '../../../app/models/shared/jigsaw-user';
 import { AccountEdit } from '../../../app/jigsaw/account-edit';
 import { BackLink } from '../../../app/back-link/back-link';
+import { LicenseCard } from '../../../app/payments/license-card/license-card';
 import { LogonReturn } from '../../../app/models/shared/logon';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
@@ -22,11 +23,11 @@ import { map } from 'rxjs';
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
  * login to one with a link code; `app-user-logins`, the logins verified for the account that plays; and `app-account-avatar`) An account that plays is shown
- * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. A publisher or an admin also has a note there on making packages for the public, with the way to them. At the bottom, the account that plays (with a name) can be deleted (`app-delete-account`); not an account without a name, which has only the question and goes by itself after 30 days. **Somebody who is not signed in, and has no account with a name, has nothing on the page but the question every page asks, `play-have-account`** (the dialogs D1 to D4: do you have an account, log in, press your name, make a guest account or one with a login, or continue anonymously); a signed-in person has the box of their accounts and the list of the open ones to press a name in (`play-open-accounts`; for a locked one a person logs on first).
+ * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. The full license is there too (`app-license-card`: that the account has it, or the way to buying it). A publisher or an admin also has a note there on making packages for the public, with the way to them. At the bottom, the account that plays (with a name) can be deleted (`app-delete-account`); not an account without a name, which has only the question and goes by itself after 30 days. **Somebody who is not signed in, and has no account with a name, has nothing on the page but the question every page asks, `play-have-account`** (the dialogs D1 to D4: do you have an account, log in, press your name, make a guest account or one with a login, or continue anonymously); a signed-in person has the box of their accounts and the list of the open ones to press a name in (`play-open-accounts`; for a locked one a person logs on first).
  */
 @Component({
   selector: 'play-account',
-  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, BackLink],
+  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, BackLink, LicenseCard],
   providers: [provideTranslocoScope('play', 'userLevels'), AccountEdit],
   host: { class: 'd-block' },
   templateUrl: './account.html',

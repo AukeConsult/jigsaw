@@ -86,5 +86,6 @@
     "cannotUndo": "Das lässt sich nicht rückgängig machen.",
     "yes": "Ja, Konto löschen",
     "failed": "Das Konto konnte nicht gelöscht werden: versuche es noch einmal."
-  }
+  },
+  "publishTooSoon": "Mit der Volllizenz kannst du ein Bild pro Tag öffentlich machen: Versuche es später noch einmal."
 }

@@ -5,7 +5,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
 import { FeedWords } from '../../../app/jigsaw/feed-words.service';
 import { FeedAdminService } from '../../../app/jigsaw/feed-admin.service';
-import { priceText } from '../feed/feed-kind';
+import { priceText } from '../../../app/payments/price-text';
 import { PackageInEdit } from './package-in-edit';
 
 /**

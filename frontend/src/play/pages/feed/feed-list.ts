@@ -8,7 +8,8 @@ import { FeedAdminKind, FeedAdminService } from '../../../app/jigsaw/feed-admin.
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { FeedItemData, FeedItems, FeedStatus, PackageItem } from '../../../app/models/shared/feed-item';
-import { FEED_ICONS, FEED_PATHS, priceText } from './feed-kind';
+import { priceText } from '../../../app/payments/price-text';
+import { FEED_ICONS, FEED_PATHS } from './feed-kind';
 import { BackLink } from '../../../app/back-link/back-link';
 import { LoadMore } from '../../../app/load-more/load-more';
 import { Revealed } from '../../../app/load-more/revealed';

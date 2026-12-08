@@ -43,3 +43,4 @@ export * from './default-preferences';
 export * from './package-move';
 export * from './grade';
 export * from './field-change';
+export * from './payment';

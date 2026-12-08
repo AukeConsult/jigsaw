@@ -11,8 +11,12 @@ initializeApp();
  */
 const openAiKey = defineSecret("JIGSAW_OPENAI_API_KEY");
 
+/** The two keys of Stripe (`payments/settings.ts`): secrets for the same reasons, set the same way. Before there are keys they hold "not-set", which is no key. */
+const stripeKey = defineSecret("JIGSAW_STRIPE_SECRET_KEY");
+const stripeWebhookSecret = defineSecret("JIGSAW_STRIPE_WEBHOOK_SECRET");
+
 /** The API of the app is one Cloud Function: Hosting sends `/jigsaw/api/**` to it. */
 export const jigsawApi = onRequest(
-  { region: "europe-west1", invoker: "public", secrets: [openAiKey], memory: "256MiB", timeoutSeconds: 60, maxInstances: 10, concurrency: 80, cpu: 1 },
+  { region: "europe-west1", invoker: "public", secrets: [openAiKey, stripeKey, stripeWebhookSecret], memory: "256MiB", timeoutSeconds: 60, maxInstances: 10, concurrency: 80, cpu: 1 },
   createJigsawApp(),
 );

@@ -51,7 +51,15 @@ Du bist für Inhalt und Preis deiner Pakete sowie für etwaige Steuern auf deine
 
 Mit dem Kauf eines Pakets erhältst du das Recht, seine Bilder in Karin's jigsaw zum eigenen persönlichen Gebrauch zu spielen. Du erwirbst kein Eigentum an den Bildern. Du darfst sie nicht kopieren, veröffentlichen, verkaufen oder weitergeben.
 
-## 6. Entfernung und Rückerstattung
+## 6. Die Volllizenz
+
+Ein Konto kann die Volllizenz durch eine einmalige Zahlung bekommen, zu dem Preis, der beim Kauf angezeigt wird. Mit ihr kann das Konto bis zu 250 private Bilder haben und bis zu ein Bild pro Tag auf der Startseite veröffentlichen. Sie ist kein Abonnement: Es wird nichts erneut abgebucht.
+
+Die Lizenz gehört zu dem Konto, für das sie gekauft wurde, und kann nicht auf ein anderes übertragen werden. Sie endet, wenn das Konto gelöscht oder geschlossen wird. Wird die Zahlung vollständig erstattet, wird die Lizenz entzogen.
+
+Stripe nimmt die Zahlung entgegen. Nichts hier schränkt die Rechte ein, die dir das Gesetz als Käufer gibt. Wegen einer Rückerstattung schreibe an [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Entfernung und Rückerstattung
 
 Wir dürfen ein Bild oder ein Paket entfernen oder ein Konto schließen, das gegen diese Bedingungen verstößt oder gegen das jemand einen berechtigten Anspruch hat. Das kann ohne Ankündigung geschehen, auch nachdem ein Paket gekauft wurde.
 
@@ -61,12 +69,12 @@ Du kannst dein Konto jederzeit auf der Kontoseite löschen. Seine Bilder, vorges
 
 **Wird ein von dir gekauftes Paket oder ein Bild darin entfernt, bekommst du dein Geld zurück.** Das gilt unabhängig davon, ob wir oder der Herausgeber es entfernen. Du erhältst den vollen Preis des Pakets zurück. Die Rückerstattung trägt der Herausgeber.
 
-## 7. Ein Problem melden
+## 8. Ein Problem melden
 
 Wenn du meinst, dass ein Bild deine Rechte verletzt, schreibe an [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Wir prüfen den Fall und entfernen das Bild, wenn nötig.
 
-## 8. Änderungen
+## 9. Änderungen
 
 Wir können diese Bedingungen aktualisieren. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 6. Dezember 2026*
+*Zuletzt aktualisiert: 7. Dezember 2026*

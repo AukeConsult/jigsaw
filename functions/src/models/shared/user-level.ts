@@ -65,13 +65,17 @@ export class UserLevels {
   }
 
   /**
-   * The reason a jigsaw may not get the visibility asked for, or '': public (`everyone`, which is also what none says) is for publishers; private and hidden are for anybody. A jigsaw that is
-   * public already (`was`) may stay public, so its owner can still change its name; `was` is null for a new one.
+   * Whether giving a jigsaw this visibility is **making it public by somebody who is no publisher** (public is `everyone`, which is also what none says). A jigsaw that is public already (`was`)
+   * may stay so, so its owner can still change its name; `was` is null for a new one.
    */
-  static publishError(level: UserLevel, visibility: unknown, was: { visibility?: string } | null): string {
+  static publishes(level: UserLevel, visibility: unknown, was: { visibility?: string } | null): boolean {
     const isPublic = (v: unknown) => v === undefined || v === null || v === 'everyone';
-    if (!isPublic(visibility) || UserLevels.mayPublish(level) || (was && isPublic(was.visibility))) return '';
-    return 'Only a publisher can make a jigsaw public: make it private or hidden.';
+    return isPublic(visibility) && !UserLevels.mayPublish(level) && !(was && isPublic(was.visibility));
+  }
+
+  /** The reason a jigsaw may not get the visibility asked for, or '': public is for publishers; private and hidden are for anybody. (An account with the full license also makes one picture a day public: the API asks that, `AccountLimits.publishAgainAt`.) */
+  static publishError(level: UserLevel, visibility: unknown, was: { visibility?: string } | null): string {
+    return UserLevels.publishes(level, visibility, was) ? 'Only a publisher can make a jigsaw public: make it private or hidden.' : '';
   }
 
   /** The reason an account may not be given `level`, or '': an account with no verified login can only be a `user` (what it is for anybody who knows its id). */

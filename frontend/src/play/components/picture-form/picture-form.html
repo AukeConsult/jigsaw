@@ -187,7 +187,7 @@
         }
         }
       </div>
-      <app-visibility-choice draft [attr.inert]="n.inert() ? '' : null" [(visibility)]="n.visibility" [ownerKnown]="!!n.ownerUid() || mayBecomeAnonymous()" />
+      <app-visibility-choice draft [attr.inert]="n.inert() ? '' : null" [(visibility)]="n.visibility" [ownerKnown]="!!n.ownerUid() || mayBecomeAnonymous()" [newTab]="!n.editId()" />
       <!-- the one thing worth saying about who sees it: what Hidden does -->
       <div draft class="form-text mb-3">{{ t('play.hiddenHelp') || 'Hidden: the picture is removed from the home page.' }}</div>
     </app-jigsaw-header>

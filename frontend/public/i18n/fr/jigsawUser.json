@@ -86,5 +86,6 @@
     "cannotUndo": "Cette action est irréversible.",
     "yes": "Oui, supprimer le compte",
     "failed": "Impossible de supprimer le compte : réessaie."
-  }
+  },
+  "publishTooSoon": "Avec la licence complète, tu peux rendre publique une image par jour : réessaie plus tard."
 }

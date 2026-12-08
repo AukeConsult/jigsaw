@@ -54,6 +54,7 @@ export const PLAY_ROUTES: Routes = [
           { path: 'preferences', component: PlayAccountPrefs, title: 'Preferences', data: { help: helpPage('account/preferences') } },
         ],
       },
+      { path: 'license', loadComponent: () => import('../app/payments/license/license').then((m) => m.LicensePage), title: 'Full license', data: { menu: accountMenu, help: helpPage('license') } }, // the full license of the account: paying for it
       { path: 'pictureview/:id', component: PlayPictureView, title: 'Picture', data: { menu: nullMenu, tips: 'pictureview' } }, // where a posted link to a picture leads: a welcome with the picture, with no menu
       { path: 'picture/:id', component: PlayPictureView, title: 'Picture', data: { menu: pictureRoundsMenu, help: helpPage('picture'), rounds: true } }, // where a press on a round leads: the picture and its rounds, with a menu
       { path: 'round/:id', component: PlayRound, title: 'Start a round', data: { menu: roundMenu, help: helpPage('round') } }, // where a picture leads: the choice of the pieces and the difficulty

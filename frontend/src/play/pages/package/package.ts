@@ -19,7 +19,8 @@ import { TileDetailsSwitch } from '../../../app/jigsaw/tile-details-switch/tile-
 import { LoadMore } from '../../../app/load-more/load-more';
 import { Revealed } from '../../../app/load-more/revealed';
 import { PlayCard } from '../../components/play-card/play-card';
-import { FEED_PATHS, priceText } from '../feed/feed-kind';
+import { priceText } from '../../../app/payments/price-text';
+import { FEED_PATHS } from '../feed/feed-kind';
 import { BackLink } from '../../../app/back-link/back-link';
 
 /**

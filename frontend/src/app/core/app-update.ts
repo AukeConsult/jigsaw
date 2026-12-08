@@ -35,7 +35,7 @@ export function isNewer(live: AppVersion, mine: AppVersion): boolean {
  * Keeps an app that stays open on the newest web app. The apps for Android and Windows show the live site, and a page that is open keeps the version it loaded, so
  * this asks for the small file `version.json` (made at every build, never cached) when the app opens, when the person comes back to it, and every ten minutes. When the
  * live version is newer the web app is loaded again. At the start and on coming back nothing is in the middle of being done, so it is loaded at once; found while the
- * person is working, it waits until they open another page (everything is saved by then). A development server never asks.
+ * person is working, it waits until they open another page (everything is saved by then). **While something is under way that a reload would break (`hold`, a payment), it always waits.** A development server never asks.
  */
 @Injectable({ providedIn: 'root' })
 export class AppUpdate {
@@ -43,6 +43,8 @@ export class AppUpdate {
   /** the newer version that is live, when the page is to be loaded again as the person goes to another page (null: none) */
   private waiting: string | null = null;
   private lastCheck = 0;
+  /** how many things are under way that a reload would break */
+  private holds = 0;
 
   constructor() {
     if (version.dev) return;
@@ -52,8 +54,18 @@ export class AppUpdate {
     document.addEventListener('visibilitychange', back);
     window.addEventListener('focus', back); // a web view does not always say that the app is back in front
     this.router.events.subscribe((event) => {
-      if (this.waiting !== null && event instanceof NavigationStart) this.reload(this.waiting, event.url);
+      if (this.waiting !== null && !this.holds && event instanceof NavigationStart) this.reload(this.waiting, event.url);
     });
+  }
+
+  /** The page is not loaded again until the returned function is called. */
+  hold(): () => void {
+    this.holds++;
+    let held = true;
+    return () => {
+      if (held) this.holds--;
+      held = false;
+    };
   }
 
   /** Asks which version is live; `now`: load again at once when it is newer, else when the person goes to another page. */
@@ -66,7 +78,7 @@ export class AppUpdate {
       if (!isAppVersion(live) || !isNewer(live, version)) return;
       const name = `${live.major}.${live.minor}.${live.number}`;
       if (readSession(RELOADED_FOR_KEY, '', isText) === name) return; // already tried for this one: the page asked for is not the new one yet
-      if (now) this.reload(name);
+      if (now && !this.holds) this.reload(name);
       else this.waiting = name;
     } catch {
       /* no answer (offline, a host that has no such file): the app stays as it is */

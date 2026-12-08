@@ -18,9 +18,10 @@ import { GuestStore, firestoreGuestStore, sweepGuests, takeGuestRouter } from ".
 import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions } from "../models";
+import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions, Licenses, PUBLISH_WAIT } from "../models";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
+import { PaymentDeps, createPayments } from "../payments";
 import { allRoundsRouter, challengesRouter } from "./all-rounds";
 import { localeRouter } from "./locale";
 import { TtlCache } from "../common/ttl-cache";
@@ -38,7 +39,7 @@ const PURGE_AT_ONCE = 10;
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; now?: () => number; random?: () => number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; payments?: PaymentDeps; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   // **an answer is asked about every time, unless its route says otherwise** (the pictures, the pages of a posted link): said here, since Hosting passes on what the function says (its header rules leave the API alone)
@@ -46,6 +47,10 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     res.set("Cache-Control", "no-cache");
     next();
   });
+  const users = stores.users ?? firestoreUserStore();
+  // paying (`functions/src/payments/`); the webhook comes before the JSON parser, since Stripe signs the exact bytes it sends
+  const payments = createPayments(users, { now: stores.now, ...stores.payments });
+  app.use(`${JIGSAW_API}/payments/webhook`, payments.webhook);
   app.use(express.json({ limit: "600kb" }));
 
   const router = apiRouter();
@@ -76,7 +81,6 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // how many jigsaws an account owns, however old: counted by the database, none is read
   const countOwned = async (ownerUid: string): Promise<number> => (jigsaw.countOwned ? jigsaw.countOwned(ownerUid) : (await jigsaw.list()).filter((j) => j.ownerUid === ownerUid).length);
   // the plays of a jigsaw: one game each, by one user; a play chooses only the difficulty and the look, never the size, the picture or the pieces
-  const users = stores.users ?? firestoreUserStore();
   // a jigsaw user that has verified Firebase accounts is used only by somebody signed in with one of them: the gate looks at the token that comes with every call, and the user the call acts as decides
   // whether it is needed (`functions/src/logons/`); a user with none is used as before
   const logons = createLogons(users, { ...stores.logons, now: stores.now });
@@ -183,7 +187,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // Who may change a jigsaw, said once and used by every route that changes it (the header `X-Jigsaw-User` is the UID of who asks; there is no sign-in yet, so this keeps the
   // app honest, it is not a lock):
   //  - only its owner (or an admin) changes or deletes a jigsaw; one from before owners has none, and is any account's (`accountOnly`);
-  //  - only a publisher (or an admin) makes a jigsaw public: an account makes private or hidden ones (`UserLevels.publishError`);
+  //  - only a publisher (or an admin) makes a jigsaw public, and an account with the full license one picture a day: others make private or hidden ones (`publishRefusal`);
   //  - once somebody has started a round of it, nobody (the owner too) changes what every round shares: its size, pieces, picture, difficulty and clock.
   const ownerOnly = (what: string): express.RequestHandler => async (req, res, next) => {
     const now = await jigsawOfCall(req, res);
@@ -387,11 +391,34 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     await plays.removeAll(req.params.id);
     res.status(204).end();
   });
-  // a jigsaw is made public by a publisher or an admin only; one that is public already can stay so (its owner may still change its name); asked after the owner check, so it says nothing about a jigsaw the person may not see
+  // **Why the one who asks may not give a jigsaw this visibility, or ''.** A publisher or an admin makes it public; so does an account with the full license, one picture a day (not in a package: a license gives
+  // none). The license's turn is taken here, as one step (two saves at once get one), and given back when the save is refused or fails
+  const clock = stores.now ?? Date.now;
+  const publishRefusal = async (req: express.Request, res: express.Response, visibility: unknown, was: JigsawSpec | null, packageId: unknown): Promise<string> => {
+    const me = askerOf(req);
+    const level = await levels.of(me);
+    if (!UserLevels.publishes(level, visibility, was)) return "";
+    const account = packageId ? null : await accountOf(me);
+    if (!account || !Licenses.has(account)) return UserLevels.publishError(level, visibility, was);
+    const at = clock();
+    if (AccountLimits.publishAgainAt(account.publishedAt, at) || !(await users.setPublishedAt(account.id, account.publishedAt, at))) return PUBLISH_WAIT;
+    res.once("finish", () => {
+      if (res.statusCode >= 400) users.setPublishedAt(account.id, at, account.publishedAt).catch((err) => console.error(`The turn of ${account.id} to publish was not given back`, err));
+    });
+    return "";
+  };
+  // a new picture whose file never arrived (the page takes it away again) was never on the home page: the license's turn it took is given back. It is the one that took it: public, and made after the turn
+  const turnBackOf = async (gone: JigsawSpec): Promise<void> => {
+    if (gone.pictureAt || gone.packageId || JigsawVisibilities.restricted(gone.visibility)) return;
+    const owner = await accountOf(gone.ownerUid);
+    if (owner?.publishedAt !== undefined && gone.createdAt >= owner.publishedAt) await users.setPublishedAt(owner.id, owner.publishedAt, undefined);
+  };
+  // one that is public already can stay so (its owner may still change its name); asked after the owner check, so it says nothing about a jigsaw the person may not see
   const publishing: express.RequestHandler = async (req, res, next) => {
     const was = req.method === "PUT" ? await jigsawOfCall(req, res) : null;
     if (req.method === "PUT" && !was) return next(); // no such jigsaw: the route says so
-    const error = UserLevels.publishError(await levels.of(askerOf(req)), (req.body as { visibility?: unknown } | undefined)?.visibility, was);
+    const body = (req.body ?? {}) as { visibility?: unknown; packageId?: unknown };
+    const error = await publishRefusal(req, res, body.visibility, was, was ? was.packageId : body.packageId);
     if (error) return bad(res, error, 403);
     next();
   };
@@ -407,7 +434,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     if (req.method === "POST") req.body = { ...(req.body as object), language: (pack as { masterLanguage?: string }).masterLanguage };
     next();
   };
-  // how many pictures an account can have (`AccountLimits`: few when it is not verified; a user who is no publisher has a limit on the ones that are not public): a new one for it is refused when it is full, and so is giving it one that was another's (an admin is not stopped)
+  // how many pictures an account can have (`AccountLimits`: few when it is not verified; a user who is no publisher has a limit on the ones that are not public, a higher one with the full license): a new one for it is refused when it is full, and so is giving it one that was another's (an admin is not stopped)
   const pictureLimit: express.RequestHandler = async (req, res, next) => {
     const me = askerOf(req);
     if (await isAdmin(me)) return next();
@@ -422,7 +449,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
       const level = await levels.of(owner);
       if (UserLevels.mayPublish(level) || !JigsawVisibilities.restricted(visibility)) return next();
       const mine = jigsaw.countNotPublic ? await jigsaw.countNotPublic(owner) : (await jigsaw.list()).filter((j) => j.ownerUid === owner && JigsawVisibilities.restricted(j.visibility)).length;
-      const full = AccountLimits.privateError(level, visibility, mine);
+      const full = AccountLimits.privateError(level, visibility, mine, Licenses.has(account));
       if (full) return bad(res, full, 403);
       return next();
     }
@@ -499,7 +526,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     if (!now || (JigsawVisibilities.restricted(now.visibility) && me !== now.ownerUid && !admin)) return bad(res, "No such jigsaw.", 404);
     const read = JigsawFieldChange.read(req.body);
     if ("error" in read) return bad(res, read.error);
-    const refused = JigsawFieldChange.refusal(now, read.change, { me, admin }) || ("visibility" in read.change ? UserLevels.publishError(await levels.of(me), read.change.visibility, now) : "");
+    const refused = JigsawFieldChange.refusal(now, read.change, { me, admin }) || ("visibility" in read.change ? await publishRefusal(req, res, read.change.visibility, now, now.packageId) : "");
     if (refused) return bad(res, refused, 403);
     const write = JigsawFieldChange.write(now, read.change);
     if ("error" in write) return bad(res, write.error);
@@ -526,7 +553,12 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
         },
         list: () => jigsaw.list(),
         get: jigsawById, // one jigsaw by its id (also an old one), not found in the list of all of them
-        remove: (id) => removeJigsaw(id),
+        remove: async (id) => {
+          const gone = await jigsawById(id);
+          const removed = await removeJigsaw(id);
+          if (removed && gone) await turnBackOf(gone);
+          return removed;
+        },
       },
       async (c, me, req) => (!!req && (await byLink(c, req))) || (await mayLook(c, me)), // one jigsaw by its id: a link opens it too
       told,
@@ -542,6 +574,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.use("/jigsaw-pieces", jigsawPiecesRouter(pieces, jigsawExists));
   // signing in with Firebase, beside the users above (which are not changed): the account is shared with Seven Friends
   router.use("/session", logons.session);
+  router.use("/payments", payments.router);
   app.use(JIGSAW_API, router);
   // the page behind a link that is posted on social media (`share-page.ts`): not part of the API, nobody acts as anybody there
   const site = stores.site ?? (process.env.FUNCTIONS_EMULATOR === "true" ? "http://localhost:4210" : SITE_ORIGIN);

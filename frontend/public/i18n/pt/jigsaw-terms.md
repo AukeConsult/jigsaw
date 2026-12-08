@@ -51,7 +51,15 @@ Os publicadores podem reunir imagens em pacotes e vendê-los a outras pessoas. A
 
 Comprar um pacote dá-lhe o direito de jogar as suas imagens em Karin's jigsaw para seu uso pessoal. Não fica com a propriedade das imagens. Não as pode copiar, publicar, vender nem transmitir.
 
-## 6. Remoção e reembolsos
+## 6. A licença completa
+
+Uma conta pode obter a licença completa pagando uma só vez, ao preço mostrado quando a compra. Com ela a conta pode guardar até 250 imagens privadas e publicar até uma imagem por dia na página inicial. Não é uma subscrição: nada é cobrado outra vez.
+
+A licença pertence à conta para a qual foi comprada e não pode ser passada para outra. Desaparece quando a conta é eliminada ou encerrada. Se o pagamento for totalmente reembolsado, a licença é retirada.
+
+O pagamento é feito pela Stripe. Nada aqui limita os direitos que a lei lhe dá como comprador. Sobre um reembolso, escreva para [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Remoção e reembolsos
 
 Podemos remover uma imagem ou um pacote, ou encerrar uma conta, que infrinja estes termos ou contra os quais alguém tenha uma reclamação válida. Podemos fazê-lo sem aviso prévio, também depois de um pacote ter sido comprado.
 
@@ -61,12 +69,12 @@ Pode eliminar a sua conta a qualquer momento, na página da conta. As suas image
 
 **Se um pacote que comprou, ou uma imagem nele, for removido, recebe o seu dinheiro de volta.** Isto aplica-se quer sejamos nós a removê-lo, quer seja o publicador. Recebe de volta o preço total do pacote. O publicador suporta o reembolso.
 
-## 7. Comunicar um problema
+## 8. Comunicar um problema
 
 Se acredita que uma imagem viola os seus direitos, escreva para [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Analisaremos o caso e removeremos a imagem, se necessário.
 
-## 8. Alterações
+## 9. Alterações
 
 Podemos atualizar estes termos. A versão mais recente está sempre na aplicação.
 
-*Última atualização: 6 de dezembro de 2026*
+*Última atualização: 7 de dezembro de 2026*

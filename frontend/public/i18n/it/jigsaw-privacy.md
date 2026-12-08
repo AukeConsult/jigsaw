@@ -26,7 +26,9 @@ Questa informativa riguarda il sito web e le app per Android, iPhone e Windows, 
 
 **Le tue immagini:** l'immagine come l'hai ritagliata, una copia piccola, **l'intera immagine che hai aggiunto** (così puoi ritagliarla di nuovo), il nome del file che hai scelto, il suo nome, la descrizione, le categorie, le traduzioni, le dimensioni, chi può vederla, il tuo account e le date. Ciò che la fotocamera ha scritto nel file, per esempio il luogo in cui è stata scattata, non viene conservato dall'app.
 
-**Il tuo gioco:** le tue partite (dove si trovano i pezzi, i tempi, se risolte o private), i preferiti, i pacchetti che hai aggiunto o acquistato (data e prezzo; oggi non viene effettuato alcun pagamento e non conserviamo dati di carte), ciò che pubblichi come editore e una registrazione di quanto è stata usata l'IA per le tue immagini.
+**Il tuo gioco:** le tue partite (dove si trovano i pezzi, i tempi, se risolte o private), i preferiti, i pacchetti che hai aggiunto o acquistato (data e prezzo; oggi per i pacchetti non si addebita nulla), ciò che pubblichi come editore e una registrazione di quanto è stata usata l'IA per le tue immagini.
+
+**Se paghi la licenza completa**, paghi nel modulo di Stripe: non riceviamo né conserviamo mai il numero della tua carta. Teniamo traccia del denaro: l'id del pagamento presso Stripe, l'id del tuo account, che cosa è stato acquistato, l'importo e la valuta, se è stato pagato o rimborsato, e quando. Il tuo account ricorda di avere la licenza e da quando. Ricorda anche quando hai reso pubblica l'ultima volta un'immagine con la licenza. Lo diciamo solo a te.
 
 **Log tecnici:** quando il tuo dispositivo comunica con il servizio, noi e il nostro fornitore Google riceviamo il tuo indirizzo IP, ciò che è stato richiesto, l'ora e informazioni sul tuo browser. Un link a un'immagine privata contiene la sua chiave, che quindi compare nei log. Un link di sfida contiene l'id della sua partita, che compare anch'esso nei log. Per evitare ondate di nuovi account ospite, li contiamo per indirizzo IP per circa un'ora senza salvarlo.
 
@@ -56,6 +58,7 @@ Chiunque possa vedere un'immagine può anche ricevere il nome del file che hai s
 
 - **Google** (Firebase e Google Cloud) ospita l'app, il suo database, i file e l'accesso.
 - **OpenAI** riceve l'immagine come l'hai ritagliata e i nomi e le descrizioni delle immagini, per suggerire un nome, categorie e difficoltà e per tradurre nelle lingue dell'app. Non riceve il nome, l'id o l'indirizzo e-mail del tuo account, né l'intera immagine che hai aggiunto. Va con essa tutto ciò che si può vedere nell'immagine o leggere nel testo. Questo avviene automaticamente quando salvi una nuova immagine e quando un nome o una descrizione ha bisogno di essere tradotto. Nell'app non c'è alcuna impostazione per disattivarlo. OpenAI dichiara di non addestrare i propri modelli su ciò che viene inviato in questo modo, di conservarlo fino a 30 giorni per individuare abusi (più a lungo se la legge lo richiede) e di analizzare le immagini alla ricerca di materiale pedopornografico.
+- **Stripe** gestisce i pagamenti della licenza completa. Riceve ciò che scrivi nel suo modulo (come i dati della carta e di fatturazione), il tuo indirizzo IP e informazioni sul browser, e da noi l'importo, la valuta, che cosa si acquista e l'id del tuo account. Una parte la tratta secondo le proprie regole, per esempio per fermare le frodi.
 - **Seven Friends**, la nostra altra app, condivide la registrazione dell'accesso.
 - **Siti social e app di messaggistica** ricevono ciò che un link che condividi mostra loro.
 
@@ -68,6 +71,7 @@ Potremmo anche essere tenuti a fornire dati quando la legge lo richiede.
 - Il codice del nostro programma viene eseguito in Belgio.
 - L'accesso viene trattato negli Stati Uniti.
 - OpenAI è una società statunitense.
+- Stripe è una società statunitense, con una società in Irlanda per l'Europa.
 
 Il database e i file sono privati: l'app vi accede solo tramite il nostro servizio. I dati quindi lasciano lo Spazio economico europeo. Google dichiara di essere certificata ai sensi dell'EU-U.S. Data Privacy Framework. Chiedici informazioni sulle garanzie per questi trasferimenti.
 
@@ -83,6 +87,7 @@ Nessuna legge ti obbliga a fornirci dati. Senza un account puoi solo guardare; p
 
 - Le immagini, le partite e gli account vengono conservati finché non li elimini. Eliminare un'immagine rimuove anche le partite di tutti su di essa.
 - **Elimina il mio account**, nella pagina dell'account, rimuove le tue immagini (con le partite di altre persone su di esse), le tue partite, i preferiti, le offerte e le informazioni, l'immagine dell'account, l'elenco dei pacchetti e le registrazioni dell'IA. Un editore elimina prima i propri pacchetti, e gli altri accessi sull'account vengono rimossi per primi.
+- **Le registrazioni dei pagamenti si conservano anche dopo che elimini il tuo account**, perché lo richiede la normativa contabile.
 - Un account ospite senza nome può essere rimosso quando non viene usato da 30 giorni; può volerci più tempo.
 - **L'account di accesso centrale non viene eliminato insieme al tuo account del puzzle**, perché è condiviso da diverse nostre app. Scrivici se vuoi che venga eliminato.
 - I log delle richieste e degli errori vengono conservati per 7 giorni. Google conserva alcuni log propri: indirizzi IP per qualche mese per l'hosting e per alcune settimane per l'accesso.
@@ -94,7 +99,7 @@ Una copia di un'immagine può restare fino a un giorno in un browser che l'ha mo
 
 **Karin's jigsaw non usa cookie.** Usa la memoria propria del tuo browser per ricordare quale account sta giocando, l'id del tuo account ospite, le tue scelte in ogni pagina (compreso ciò che hai digitato nei campi di ricerca), le chiavi dei link privati e gli id dei link di sfida che hai aperto, il tuo accesso e alcune cose per la visita. Uscire rimuove il tuo accesso e l'account che sta giocando, ma il tuo account ospite e le chiavi dei link privati restano sul dispositivo, quindi pensaci su un computer condiviso. Cancellare i dati del sito nel tuo browser rimuove tutto; un account ospite non potrà poi più essere ritrovato.
 
-L'accesso è un servizio di Google. Se accedi con Google, Google usa i propri cookie e le proprie regole. Su telefoni, tablet e in Safari, la parte di accesso può contattare Google quando l'app si apre, anche se non effettui l'accesso.
+L'accesso è un servizio di Google. Se accedi con Google, Google usa i propri cookie e le proprie regole. Su telefoni, tablet e in Safari, la parte di accesso può contattare Google quando l'app si apre, anche se non effettui l'accesso. Quando paghi, il modulo di Stripe usa i propri cookie e le proprie regole.
 
 Le app chiedono solo l'accesso a internet: non alla tua posizione, ai contatti, al microfono, alle notifiche o alla fotocamera.
 
@@ -114,4 +119,4 @@ Devi avere almeno **13** anni per avere un account e accedere. Un bambino più p
 
 Possiamo modificare questa informativa. La versione più recente è sempre nell'app.
 
-*Ultimo aggiornamento: 2 dicembre 2026*
+*Ultimo aggiornamento: 7 dicembre 2026*

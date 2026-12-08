@@ -51,7 +51,15 @@ Du ansvarar för innehållet och priset i dina paket, och för eventuell skatt p
 
 När du köper ett paket får du rätt att spela dess bilder i Karin's jigsaw för eget personligt bruk. Du får inte äganderätt till bilderna. Du får inte kopiera, publicera, sälja eller föra dem vidare.
 
-## 6. Borttagning och återbetalning
+## 6. Full licens
+
+Ett konto kan få full licens genom att betala en gång, till det pris som visas när du köper den. Med den kan kontot ha upp till 250 privata bilder och publicera upp till en bild om dagen på startsidan. Det är inte en prenumeration: inget dras igen.
+
+Licensen hör till kontot den köptes för och kan inte flyttas till ett annat. Den följer kontot när kontot raderas eller stängs. Om hela betalningen återbetalas tas licensen bort.
+
+Stripe tar emot betalningen. Inget här begränsar de rättigheter lagen ger dig som köpare. Om återbetalning, skriv till [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Borttagning och återbetalning
 
 Vi får ta bort en bild eller ett paket, eller stänga ett konto, som bryter mot dessa villkor eller som någon har ett giltigt krav mot. Vi får göra det utan förvarning, även efter att ett paket har köpts.
 
@@ -61,12 +69,12 @@ Du kan när som helst radera ditt konto, på kontosidan. Dess bilder, färdigsku
 
 **Om ett paket du har köpt, eller en bild i det, tas bort får du pengarna tillbaka.** Det gäller oavsett om det är vi eller utgivaren som tar bort det. Du får tillbaka hela priset för paketet. Utgivaren står för återbetalningen.
 
-## 7. Anmäl ett problem
+## 8. Anmäl ett problem
 
 Om du anser att en bild kränker dina rättigheter, skriv till [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Vi undersöker saken och tar bort bilden om det behövs.
 
-## 8. Ändringar
+## 9. Ändringar
 
 Vi kan uppdatera dessa villkor. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 6 december 2026*
+*Senast uppdaterad: 7 december 2026*

@@ -316,6 +316,7 @@
   "showPictures": "Visa bilder",
   "piecesAndEffects": "Bitar och effekter",
   "tips": {
+    "license": "Full licens betalas en gång och stannar på ditt konto.",
     "home": "Det här är hemknappen. Den tar dig tillbaka till bilderna från vilken sida som helst.",
     "menu": "Det här är menyn. Dra den till en kant av fönstret för att fästa den där.",
     "adjust": "Anpassa har tema, textstorlek, språk och vad startsidan visar.",

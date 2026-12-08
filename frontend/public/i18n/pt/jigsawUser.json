@@ -86,5 +86,6 @@
     "cannotUndo": "Isto não pode ser desfeito.",
     "yes": "Sim, eliminar a conta",
     "failed": "Não foi possível eliminar a conta: tente de novo."
-  }
+  },
+  "publishTooSoon": "Com a licença completa pode tornar pública uma imagem por dia: tente mais tarde."
 }

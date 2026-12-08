@@ -51,7 +51,15 @@ Sei responsabile del contenuto e del prezzo dei tuoi pacchetti e di qualsiasi im
 
 Acquistare un pacchetto ti dà il diritto di giocare le sue immagini in Karin's jigsaw per uso personale. Non ottieni la proprietà delle immagini. Non puoi copiarle, pubblicarle, venderle o cederle ad altri.
 
-## 6. Rimozione e rimborsi
+## 6. La licenza completa
+
+Un account può ottenere la licenza completa pagando una volta sola, al prezzo mostrato al momento dell’acquisto. Con essa l’account può tenere fino a 250 immagini private e pubblicare fino a un’immagine al giorno nella pagina iniziale. Non è un abbonamento: non viene addebitato altro.
+
+La licenza appartiene all’account per cui è stata acquistata e non può essere spostata su un altro. Viene meno quando l’account è eliminato o chiuso. Se il pagamento viene rimborsato per intero, la licenza viene tolta.
+
+Il pagamento è gestito da Stripe. Nulla qui limita i diritti che la legge ti dà come acquirente. Per un rimborso scrivi a [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Rimozione e rimborsi
 
 Possiamo rimuovere un'immagine o un pacchetto, o chiudere un account, che violi queste condizioni o contro cui qualcuno abbia una pretesa valida. Possiamo farlo senza preavviso, anche dopo che un pacchetto è stato acquistato.
 
@@ -61,12 +69,12 @@ Puoi eliminare il tuo account in qualsiasi momento, nella pagina dell'account. L
 
 **Se un pacchetto che hai acquistato, o un'immagine in esso, viene rimosso, ricevi i tuoi soldi indietro.** Questo vale sia che lo rimuoviamo noi sia che lo rimuova l'editore. Ricevi indietro il prezzo intero del pacchetto. Il rimborso è a carico dell'editore.
 
-## 7. Segnala un problema
+## 8. Segnala un problema
 
 Se ritieni che un'immagine violi i tuoi diritti, scrivi a [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Esamineremo la questione e la rimuoveremo se necessario.
 
-## 8. Modifiche
+## 9. Modifiche
 
 Possiamo aggiornare queste condizioni. La versione più recente è sempre nell'app.
 
-*Ultimo aggiornamento: 6 dicembre 2026*
+*Ultimo aggiornamento: 7 dicembre 2026*

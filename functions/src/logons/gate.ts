@@ -44,14 +44,14 @@ function open(req: Request): boolean {
 
 /**
  * A read that is not about the user (a jigsaw, its picture, the search, the rounds of a jigsaw): it can be answered for nobody, so a user that needs a login but is not signed in can still LOOK.
- * What is the user's own is not here (the routes of one user, the favorites, "your jigsaws") and neither is opening a round (`/jigsaw/:id/plays/:playId`): those need the login, **except the round of the link the call
+ * What is the user's own is not here (the routes of one user, the favorites, "your jigsaws", what is paid for) and neither is opening a round (`/jigsaw/:id/plays/:playId`): those need the login, **except the round of the link the call
  * holds** (`ROUND_HEADER`: what is linked is open to anybody). Asking for the words of a picture in a language (`translate`) changes nothing of anybody's and is looking too.
  */
 function looking(req: Request): boolean {
   const p = req.path;
   if (req.method === "POST" && /^\/jigsaw\/[^/]+\/translate\/?$/.test(p)) return true;
   if (req.method !== "GET" && req.method !== "HEAD") return false;
-  if (/^\/jigsaw-users(\/|$)/.test(p) || p.startsWith("/jigsaw-favorites") || p.startsWith("/jigsaw-search/mine") || p.startsWith("/session")) return false;
+  if (/^\/jigsaw-users(\/|$)/.test(p) || p.startsWith("/jigsaw-favorites") || p.startsWith("/jigsaw-search/mine") || p.startsWith("/payments") || p.startsWith("/session")) return false;
   const round = /^\/jigsaw\/[^/]+\/plays\/([^/]+)/.exec(p)?.[1];
   if (round) return req.get(ROUND_HEADER) === round; // entering a round
   return true;

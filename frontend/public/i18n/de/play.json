@@ -316,6 +316,7 @@
   "showPictures": "Bilder anzeigen",
   "piecesAndEffects": "Teile und Effekte",
   "tips": {
+    "license": "Die Volllizenz wird einmal bezahlt und bleibt bei deinem Konto.",
     "home": "Das ist die Startseiten-Taste. Sie bringt dich von jeder Seite zurück zu den Bildern.",
     "menu": "Das ist das Menü. Zieh es an einen Rand des Fensters, um es dort anzudocken.",
     "adjust": "Unter „Anpassen“ stellst du Design, Textgröße, Sprache und den Inhalt der Startseite ein.",

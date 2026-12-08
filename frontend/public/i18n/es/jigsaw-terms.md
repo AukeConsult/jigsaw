@@ -51,7 +51,15 @@ Respondes del contenido y del precio de tus paquetes, y de los impuestos sobre t
 
 Comprar un paquete te da derecho a jugar con sus imágenes en Karin's jigsaw para tu uso personal. No obtienes la propiedad de las imágenes. No puedes copiarlas, publicarlas, venderlas ni pasarlas a otros.
 
-## 6. Eliminación y reembolsos
+## 6. La licencia completa
+
+Una cuenta puede obtener la licencia completa pagando una sola vez, al precio que se muestra al comprarla. Con ella la cuenta puede guardar hasta 250 imágenes privadas y publicar hasta una imagen al día en la página de inicio. No es una suscripción: no se vuelve a cobrar nada.
+
+La licencia pertenece a la cuenta para la que se compró y no se puede pasar a otra. Desaparece cuando la cuenta se elimina o se cierra. Si el pago se reembolsa por completo, la licencia se retira.
+
+Stripe cobra el pago. Nada de esto limita los derechos que la ley te da como comprador. Para un reembolso, escribe a [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Eliminación y reembolsos
 
 Podemos eliminar una imagen o un paquete, o cerrar una cuenta, que incumpla estas condiciones o contra la que alguien tenga una reclamación válida. Podemos hacerlo sin previo aviso, también después de que se haya comprado un paquete.
 
@@ -61,12 +69,12 @@ Puedes eliminar tu cuenta en cualquier momento, en la página de la cuenta. Sus 
 
 **Si se elimina un paquete que has comprado, o una imagen que contiene, se te devuelve el dinero.** Esto vale tanto si lo eliminamos nosotros como si lo hace el editor. Recuperas el precio completo del paquete. El editor asume el reembolso.
 
-## 7. Informar de un problema
+## 8. Informar de un problema
 
 Si crees que una imagen vulnera tus derechos, escribe a [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Lo revisaremos y eliminaremos la imagen si es necesario.
 
-## 8. Cambios
+## 9. Cambios
 
 Podemos actualizar estas condiciones. La versión más reciente está siempre en la aplicación.
 
-*Última actualización: 6 de diciembre de 2026*
+*Última actualización: 7 de diciembre de 2026*

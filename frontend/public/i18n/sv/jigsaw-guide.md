@@ -25,6 +25,7 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 
 - [Ditt konto](/play/info/help/account)
 - [Inställningar](/play/info/help/account/preferences)
+- [Full licens](/play/info/help/license)
 
 ## För utgivare
 
@@ -39,7 +40,7 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 
 ## Bra att veta
 
-- För att sätta bilder till **Visa offentligt**, så att alla kan spela dem, måste du godkännas som **Utgivare**: skicka ett e-postmeddelande till [karinauke2@gmail.com](mailto:karinauke2@gmail.com) och be om det.
+- Med [full licens](/play/info/help/license) kan du själv sätta en bild om dagen till **Visa offentligt**, så att alla kan spela den. Vill du publicera fler måste du godkännas som **Utgivare**: skicka ett e-postmeddelande till [karinauke2@gmail.com](mailto:karinauke2@gmail.com) och be om det.
 - Du kan också dela en privat bild med vänner: tryck på **Dela** under den. Alla som får länken kan spela den. Där du lägger ut länken visas bilden.
 - **Karin's jigsaw är inget kassaskåp.** En privat bild finns inte i andras listor, men den som har en direktlänk till den, eller till en omgång av den, kan se den, och en länk kan skickas vidare.
 - Du kan spela och lägga till bilder utan att ange namn. De sparas för den här webbläsaren och tas bort efter 30 dagar utan användning. Ange ditt namn för att behålla dem. Ett konto utan namn delar ingenting. Ett konto med namn är privat först när du har verifierat det med en inloggning.

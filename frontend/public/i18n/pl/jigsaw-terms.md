@@ -51,7 +51,15 @@ Odpowiadasz za zawartość i cenę swoich pakietów oraz za podatek od swojego d
 
 Zakup pakietu daje ci prawo układania jego obrazków w Karin's jigsaw do własnego użytku osobistego. Nie stajesz się właścicielem obrazków. Nie wolno ci ich kopiować, publikować, sprzedawać ani przekazywać dalej.
 
-## 6. Usuwanie i zwroty pieniędzy
+## 6. Pełna licencja
+
+Konto może otrzymać pełną licencję po jednorazowej płatności, w cenie pokazanej przy zakupie. Dzięki niej konto może przechowywać do 250 prywatnych obrazków i publikować do jednego obrazka dziennie na stronie głównej. To nie jest subskrypcja: nic nie jest pobierane ponownie.
+
+Licencja należy do konta, dla którego ją kupiono, i nie można jej przenieść na inne. Wygasa, gdy konto zostanie usunięte lub zamknięte. Jeśli płatność zostanie w całości zwrócona, licencja jest odbierana.
+
+Płatność przyjmuje Stripe. Nic tutaj nie ogranicza praw, które prawo daje ci jako kupującemu. W sprawie zwrotu napisz na [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Usuwanie i zwroty pieniędzy
 
 Możemy usunąć obrazek lub pakiet albo zamknąć konto, które łamie te warunki lub wobec którego ktoś ma uzasadnione roszczenie. Możemy to zrobić bez uprzedzenia, także po zakupie pakietu.
 
@@ -61,12 +69,12 @@ Swoje konto możesz usunąć w dowolnej chwili, na stronie konta. Razem z nim us
 
 **Jeśli kupiony przez ciebie pakiet lub obrazek w nim zostanie usunięty, dostajesz zwrot pieniędzy.** Dotyczy to zarówno usunięcia przez nas, jak i przez wydawcę. Dostajesz z powrotem pełną cenę pakietu. Zwrot pokrywa wydawca.
 
-## 7. Zgłoś problem
+## 8. Zgłoś problem
 
 Jeśli uważasz, że obrazek narusza twoje prawa, napisz na adres [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Zajmiemy się tym i w razie potrzeby go usuniemy.
 
-## 8. Zmiany
+## 9. Zmiany
 
 Możemy aktualizować te warunki. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 6 grudnia 2026*
+*Ostatnia aktualizacja: 7 grudnia 2026*

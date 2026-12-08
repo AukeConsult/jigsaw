@@ -316,6 +316,7 @@
   "showPictures": "Show pictures",
   "piecesAndEffects": "Pieces and effects",
   "tips": {
+    "license": "The full license is paid once and stays with your account.",
     "home": "This is the home button. It takes you back to the pictures from any page.",
     "menu": "This is the menu. Drag it to any edge of the window to dock it there.",
     "adjust": "Adjust has the theme, the size of the text, the language and what the home page shows.",

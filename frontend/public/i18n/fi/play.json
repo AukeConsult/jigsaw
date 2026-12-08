@@ -316,6 +316,7 @@
   "showPictures": "Näytä kuvat",
   "piecesAndEffects": "Palat ja tehosteet",
   "tips": {
+    "license": "Täysi lisenssi maksetaan kerran ja se pysyy tililläsi.",
     "home": "Tämä on kotipainike. Se vie sinut takaisin kuviin miltä sivulta tahansa.",
     "menu": "Tämä on valikko. Vedä se ikkunan reunaan kiinnittääksesi sen sinne.",
     "adjust": "Säädä sisältää teeman, tekstin koon, kielen ja sen, mitä etusivu näyttää.",

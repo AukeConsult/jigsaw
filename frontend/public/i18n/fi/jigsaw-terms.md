@@ -51,7 +51,15 @@ Vastaat pakettiesi sisällöstä ja hinnasta sekä tuloistasi mahdollisesti maks
 
 Paketin ostaminen antaa sinulle oikeuden pelata sen kuvia Karin's jigsaw -sovelluksessa omaan henkilökohtaiseen käyttöösi. Et saa kuvien omistusoikeutta. Et saa kopioida, julkaista, myydä etkä välittää niitä eteenpäin.
 
-## 6. Poistaminen ja hyvitykset
+## 6. Täysi lisenssi
+
+Tili voi saada täyden lisenssin maksamalla kerran, ostohetkellä näytettävään hintaan. Sen avulla tili voi säilyttää enintään 250 yksityistä kuvaa ja julkaista enintään yhden kuvan päivässä etusivulla. Se ei ole tilaus: mitään ei veloiteta uudelleen.
+
+Lisenssi kuuluu tilille, jolle se ostettiin, eikä sitä voi siirtää toiselle. Se päättyy, kun tili poistetaan tai suljetaan. Jos maksu hyvitetään kokonaan, lisenssi poistetaan.
+
+Maksun vastaanottaa Stripe. Mikään tässä ei rajoita oikeuksia, jotka laki antaa sinulle ostajana. Hyvitysasioissa kirjoita osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Poistaminen ja hyvitykset
 
 Voimme poistaa kuvan tai paketin tai sulkea tilin, joka rikkoo näitä ehtoja tai johon jollakulla on pätevä vaatimus. Voimme tehdä sen ilman ennakkoilmoitusta, myös paketin ostamisen jälkeen.
 
@@ -61,12 +69,12 @@ Voit poistaa tilisi milloin tahansa tilisivulla. Sen kuvat, valmiiksi leikatut p
 
 **Jos ostamasi paketti tai sen kuva poistetaan, saat rahasi takaisin.** Tämä koskee sekä meidän että julkaisijan tekemää poistoa. Saat takaisin paketin koko hinnan. Julkaisija maksaa hyvityksen.
 
-## 7. Ilmoita ongelmasta
+## 8. Ilmoita ongelmasta
 
 Jos katsot, että kuva loukkaa oikeuksiasi, kirjoita osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Selvitämme asian ja poistamme kuvan tarvittaessa.
 
-## 8. Muutokset
+## 9. Muutokset
 
 Voimme päivittää näitä ehtoja. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 6. joulukuuta 2026*
+*Päivitetty viimeksi: 7. joulukuuta 2026*

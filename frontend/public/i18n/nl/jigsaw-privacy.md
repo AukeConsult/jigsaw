@@ -26,7 +26,9 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 **Je afbeeldingen:** de afbeelding zoals je die hebt uitgesneden, een kleine kopie, **de hele afbeelding die je toevoegde** (zodat je opnieuw kunt uitsnijden), de naam van het gekozen bestand, naam, beschrijving, categorieën, vertalingen, formaat, wie haar mag zien, je account en datums. Wat de camera in het bestand schreef, zoals waar de foto is gemaakt, bewaart de app niet.
 
-**Je spel:** je rondes (waar de stukjes liggen, tijden, of ze opgelost of privé zijn), favorieten, pakketten die je hebt toegevoegd of gekocht (datum en prijs; er wordt nu niets betaald en we hebben geen kaartgegevens), wat je als uitgever publiceert, en een overzicht van hoeveel de AI voor je afbeeldingen is gebruikt.
+**Je spel:** je rondes (waar de stukjes liggen, tijden, of ze opgelost of privé zijn), favorieten, pakketten die je hebt toegevoegd of gekocht (datum en prijs; voor pakketten wordt nu niets in rekening gebracht), wat je als uitgever publiceert, en een overzicht van hoeveel de AI voor je afbeeldingen is gebruikt.
+
+**Betaal je voor de volledige licentie**, dan doe je dat in het formulier van Stripe: wij ontvangen en bewaren je kaartnummer nooit. We houden bij wat er met het geld is gebeurd: de id van de betaling bij Stripe, de id van je account, wat er is gekocht, bedrag en valuta, of het is betaald of terugbetaald, en wanneer. Je account onthoudt dat het de licentie heeft en sinds wanneer. Het onthoudt ook wanneer je voor het laatst met de licentie een afbeelding openbaar maakte. Dat krijg alleen jij te horen.
 
 **Technische logboeken:** als je apparaat met de dienst praat, ontvangen wij en onze leverancier Google je IP-adres, wat werd gevraagd, de tijd en informatie over de browser. Een link naar een privé-afbeelding bevat een sleutel, die daarom in de logboeken staat. Een uitdagingslink bevat de id van de ronde, die daar ook in staat. Om stortvloeden van nieuwe gastaccounts te stoppen, tellen we ze ongeveer een uur per IP-adres zonder dit op te slaan.
 
@@ -56,6 +58,7 @@ Wie een afbeelding kan zien, kan ook de naam van het gekozen bestand krijgen. De
 
 - **Google** (Firebase en Google Cloud) host de app, de database, de bestanden en het inloggen.
 - **OpenAI** ontvangt de afbeelding zoals je die hebt uitgesneden en namen en beschrijvingen van afbeeldingen, om een naam, categorieën en moeilijkheid voor te stellen en naar de talen van de app te vertalen. OpenAI ontvangt niet je accountnaam, id of e-mailadres en niet de hele toegevoegde afbeelding. Alles wat op de afbeelding te zien of in de tekst te lezen is, gaat mee. Dit gebeurt vanzelf als je een nieuwe afbeelding opslaat en als een naam of beschrijving vertaald moet worden. In de app kun je het niet uitzetten. OpenAI verklaart niet te trainen met wat zo wordt gestuurd, het tot 30 dagen te bewaren om misbruik te ontdekken (langer als de wet dat eist) en afbeeldingen te controleren op materiaal van seksueel kindermisbruik.
+- **Stripe** neemt de betalingen voor de volledige licentie aan. Het ontvangt wat je in zijn formulier typt (zoals kaart- en factuurgegevens), je IP-adres en gegevens over je browser, en van ons het bedrag, de valuta, wat er wordt gekocht en de id van je account. Een deel daarvan verwerkt het volgens eigen regels, bijvoorbeeld om fraude tegen te gaan.
 - **Seven Friends**, onze andere app, deelt de gegevensregel over de login.
 - **Sociale sites en berichtenapps** ontvangen wat een link die je deelt hun toont.
 
@@ -68,6 +71,7 @@ We kunnen ook verplicht zijn gegevens te verstrekken als de wet dat eist.
 - Onze programmacode draait in België.
 - Inloggen wordt in de Verenigde Staten verwerkt.
 - OpenAI is een Amerikaans bedrijf.
+- Stripe is een Amerikaans bedrijf, met een vennootschap in Ierland voor Europa.
 
 De database en de bestanden zijn privé: de app bereikt ze alleen via onze eigen dienst. Gegevens verlaten dus de Europese Economische Ruimte. Google verklaart gecertificeerd te zijn onder het EU-VS Data Privacy Framework. Vraag ons naar de waarborgen voor deze doorgiften.
 
@@ -83,6 +87,7 @@ Geen wet verplicht je ons gegevens te geven. Zonder account kun je alleen kijken
 
 - Afbeeldingen, rondes en accounts blijven tot je ze verwijdert. Verwijder je een afbeelding, dan verdwijnen ook ieders rondes erop.
 - **Mijn account verwijderen**, op de accountpagina, verwijdert je afbeeldingen (met de rondes van anderen erop), je rondes, favorieten, aanbiedingen en informatie, de accountafbeelding, de pakkettenlijst en de AI-overzichten. Een uitgever verwijdert eerst zijn pakketten, en andere logins op het account worden eerst verwijderd.
+- **Gegevens over betalingen worden ook bewaard nadat je je account hebt verwijderd**, omdat de boekhoudwet dat eist.
 - Een gastaccount zonder naam kan worden verwijderd als het 30 dagen niet is gebruikt; het kan langer duren.
 - **Het centrale inlogaccount wordt niet met het puzzelaccount verwijderd**, omdat meerdere van onze apps het gebruiken. Schrijf ons als je het verwijderd wilt hebben.
 - Logboeken van verzoeken en fouten worden 7 dagen bewaard. Google bewaart eigen logboeken: IP-adressen enkele maanden voor de hosting en enkele weken voor het inloggen.
@@ -94,7 +99,7 @@ Een kopie van een afbeelding kan tot een dag in een browser blijven die haar hee
 
 **Karin's jigsaw gebruikt geen cookies.** De app gebruikt de eigen opslag van de browser om te onthouden welk account speelt, de id van je gastaccount, je keuzes op elke pagina (ook wat je in zoekvelden typte), sleutels van geopende privélinks en id's van geopende uitdagingslinks, je login en iets voor het bezoek. Uitloggen verwijdert je login en welk account speelt, maar het gastaccount en de sleutels van privélinks blijven op het apparaat; denk daaraan op een gedeelde computer. De sitegegevens in de browser wissen verwijdert alles; een gastaccount is dan niet meer terug te vinden.
 
-Inloggen is een dienst van Google. Log je in met Google, dan gebruikt Google eigen cookies en regels. Op telefoons, tablets en in Safari kan het inlogdeel contact maken met Google als de app opent, ook als je niet inlogt.
+Inloggen is een dienst van Google. Log je in met Google, dan gebruikt Google eigen cookies en regels. Op telefoons, tablets en in Safari kan het inlogdeel contact maken met Google als de app opent, ook als je niet inlogt. Als je betaalt, gebruikt het formulier van Stripe eigen cookies en regels.
 
 De apps vragen alleen toegang tot internet: niet tot locatie, contacten, microfoon, meldingen of camera.
 
@@ -114,4 +119,4 @@ Je moet minstens **13 jaar** zijn om een account te hebben en in te loggen. Een 
 
 We kunnen deze verklaring wijzigen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 2 december 2026*
+*Laatst bijgewerkt: 7 december 2026*

@@ -15,7 +15,7 @@ describe("copying the settings from /.env to the functions", () => {
   });
 
   it("keeps the key apart from the settings that are not secret, so the key is never in the file that is deployed", () => {
-    expect(SECRET_KEYS).toEqual(["OPENAI_API_KEY"]);
+    expect(SECRET_KEYS).toEqual(["OPENAI_API_KEY", "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]);
     for (const key of SECRET_KEYS) expect(PUBLIC_KEYS).not.toContain(key);
     expect(REQUIRED_KEYS).toEqual(["OPENAI_API_KEY", "OPENAI_MODEL"]);
   });
@@ -34,7 +34,7 @@ describe("copying the settings from /.env to the functions", () => {
   it("writes functions/.env without the key and functions/.secret.local with only the key, and nothing else of /.env", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sync-env-"));
     const from = path.join(dir, ".env");
-    fs.writeFileSync(from, "FIREBASE_PROJECT_ID=p\nCANVAS_KEYSTORE_PASSWORD=never-copied\nOPENAI_API_KEY=sk-test-123\nOPENAI_MODEL=some-model\nOPENAI_IMAGE_DETAIL=low\nOPENAI_ORG_ID=org-1\nOPENAI_PROJECT_ID=proj-1\n");
+    fs.writeFileSync(from, "FIREBASE_PROJECT_ID=p\nCANVAS_KEYSTORE_PASSWORD=never-copied\nOPENAI_API_KEY=sk-test-123\nOPENAI_MODEL=some-model\nOPENAI_IMAGE_DETAIL=low\nOPENAI_ORG_ID=org-1\nOPENAI_PROJECT_ID=proj-1\nPAYMENT=on\nLICENSE_PRICES=EUR:1000\nSTRIPE_PUBLISHABLE_KEY=pk_test_1\nSTRIPE_SECRET_KEY=sk_test_secret\n");
     const to = path.join(dir, "functions");
     fs.mkdirSync(to);
     const run = spawnSync(process.execPath, [script, "--from", from, "--to", to], { encoding: "utf8" });
@@ -49,6 +49,12 @@ describe("copying the settings from /.env to the functions", () => {
     expect(secretFile).toContain("JIGSAW_OPENAI_API_KEY=sk-test-123"); // the name of the Firebase secret: the emulator reads a declared secret by it
     expect(secretFile).not.toContain("OPENAI_MODEL");
     expect(run.stdout).not.toContain("sk-test-123"); // and what is said never has it
+    // paying: the switch, the prices and the publishable key are settings; the keys of Stripe are secrets, under the names of their Firebase secrets
+    for (const line of ["PAYMENT=on", "LICENSE_PRICES=EUR:1000", "STRIPE_PUBLISHABLE_KEY=pk_test_1"]) expect(publicFile).toContain(line);
+    expect(publicFile).not.toContain("sk_test_secret");
+    expect(secretFile).toContain("JIGSAW_STRIPE_SECRET_KEY=sk_test_secret");
+    expect(secretFile).toContain("JIGSAW_STRIPE_WEBHOOK_SECRET=not-set"); // a declared secret has to be there
+    expect(run.stdout).not.toContain("sk_test_secret");
   });
 
   it("stops (exit 1) when /.env or a setting is missing, unless it is soft, and then only says so; --check changes nothing", () => {

@@ -86,5 +86,6 @@
     "cannotUndo": "Tego nie można cofnąć.",
     "yes": "Tak, usuń konto",
     "failed": "Nie udało się usunąć konta: spróbuj ponownie."
-  }
+  },
+  "publishTooSoon": "Z pełną licencją możesz upublicznić jeden obrazek dziennie: spróbuj później."
 }

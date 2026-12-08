@@ -34,7 +34,7 @@ describe("the way back", () => {
     expect(folders).toEqual([...Object.keys(PAGES), "challenge", "jigsaw", "list", "splash"].sort());
   });
 
-  it.each(Object.values(PAGES).flat().concat("app/logons/login/login.html"))("is on %s", (file) => {
+  it.each(Object.values(PAGES).flat().concat("app/logons/login/login.html", "app/payments/license/license.html"))("is on %s", (file) => {
     expect(source(file)).toMatch(BACK);
   });
 

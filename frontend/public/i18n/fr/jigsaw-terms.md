@@ -51,7 +51,15 @@ Vous êtes responsable du contenu et du prix de vos lots, ainsi que des impôts 
 
 L’achat d’un lot vous donne le droit de jouer avec ses images dans Karin's jigsaw pour votre usage personnel. Vous n’acquérez pas la propriété des images. Vous ne pouvez pas les copier, les publier, les vendre ni les transmettre.
 
-## 6. Suppression et remboursement
+## 6. La licence complète
+
+Un compte peut obtenir la licence complète en payant une seule fois, au prix affiché au moment de l’achat. Avec elle, le compte peut garder jusqu’à 250 images privées et publier jusqu’à une image par jour sur la page d’accueil. Ce n’est pas un abonnement : rien n’est prélevé à nouveau.
+
+La licence appartient au compte pour lequel elle a été achetée et ne peut pas être transférée à un autre. Elle disparaît quand le compte est supprimé ou fermé. Si le paiement est remboursé en totalité, la licence est retirée.
+
+Stripe encaisse le paiement. Rien ici ne limite les droits que la loi vous donne en tant qu’acheteur. Pour un remboursement, écrivez à [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Suppression et remboursement
 
 Nous pouvons supprimer une image ou un lot, ou fermer un compte, qui enfreint ces conditions ou qui fait l’objet d’une réclamation fondée. Nous pouvons le faire sans préavis, même après l’achat d’un lot.
 
@@ -61,12 +69,12 @@ Vous pouvez supprimer votre compte à tout moment, sur la page du compte. Ses im
 
 **Si un lot que vous avez acheté, ou une image qu’il contient, est supprimé, vous êtes remboursé.** Cela vaut que la suppression vienne de nous ou de l’éditeur. Vous récupérez le prix total du lot. Le remboursement est à la charge de l’éditeur.
 
-## 7. Signaler un problème
+## 8. Signaler un problème
 
 Si vous estimez qu’une image viole vos droits, écrivez à [karinauke2@gmail.com](mailto:karinauke2@gmail.com). Nous examinerons le cas et supprimerons l’image si nécessaire.
 
-## 8. Modifications
+## 9. Modifications
 
 Nous pouvons mettre à jour ces conditions. La version la plus récente se trouve toujours dans l’application.
 
-*Dernière mise à jour : 6 décembre 2026*
+*Dernière mise à jour : 7 décembre 2026*

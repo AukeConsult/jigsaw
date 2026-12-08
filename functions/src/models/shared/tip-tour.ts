@@ -58,6 +58,7 @@ export const TIP_STEPS = {
   publishForm: { icon: 'bi-pencil-square', english: 'Fill in the form and save. The words are translated to every language.' },
   packagePictures: { icon: 'bi-images', english: 'Upload pictures to the package, or move your own pictures into it.' },
   infoMenu: { icon: 'bi-info-circle', english: 'The menu lists every info page: welcome, help, about, terms and privacy.' },
+  license: { icon: 'bi-patch-check', english: 'The full license is paid once and stays with your account.' },
   welcome: { icon: 'bi-hand-thumbs-up', english: 'Welcome! Press Show pictures to see the pictures and choose one to play.' },
 } as const satisfies Record<string, TipStep>;
 
@@ -78,6 +79,7 @@ const TOURS: Readonly<Record<string, readonly TipId[]>> = {
   challenge: ['takeChallenge'],
   account: [...MENU, 'anonymous', 'signIn', 'lockAccount'],
   'account/preferences': [...MENU, 'theme', 'tipsSwitch'],
+  license: [...MENU, 'license'],
   prefs: [...MENU, 'filter'],
   picture: [...MENU, 'startPlaying', 'pictureRounds'],
   round: [...MENU, 'pieces', 'visibility', 'startRound'],

@@ -86,5 +86,6 @@
     "cannotUndo": "Esto no se puede deshacer.",
     "yes": "Sí, eliminar la cuenta",
     "failed": "No se pudo eliminar la cuenta: inténtalo de nuevo."
-  }
+  },
+  "publishTooSoon": "Con la licencia completa puedes hacer pública una imagen al día: inténtalo más tarde."
 }

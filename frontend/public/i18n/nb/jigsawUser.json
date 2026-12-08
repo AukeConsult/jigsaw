@@ -86,5 +86,6 @@
     "cannotUndo": "Dette kan ikke angres.",
     "yes": "Ja, slett kontoen",
     "failed": "Kunne ikke slette kontoen: prøv igjen."
-  }
+  },
+  "publishTooSoon": "Med full lisens kan du gjøre ett bilde offentlig om dagen: prøv igjen senere."
 }

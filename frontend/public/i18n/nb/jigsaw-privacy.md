@@ -26,7 +26,9 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 
 **Bildene dine:** bildet slik du beskar det, en liten kopi, **hele bildet du la inn** (så du kan beskjære det på nytt), navnet på filen du valgte, bildets navn, beskrivelse, kategorier, oversettelser, størrelse, hvem som kan se det, kontoen din og datoer. Det kameraet skrev inn i filen, som hvor bildet ble tatt, lagrer appen ikke.
 
-**Spillingen din:** rundene dine (hvor brikkene ligger, tider, om de er løst eller private), favoritter, pakkene du har lagt til eller kjøpt (dato og pris; det tas ingen betaling i dag, og vi har ingen kortopplysninger), det du publiserer som utgiver, og en oversikt over hvor mye KI-en er brukt på bildene dine.
+**Spillingen din:** rundene dine (hvor brikkene ligger, tider, om de er løst eller private), favoritter, pakkene du har lagt til eller kjøpt (dato og pris; det tas ikke betalt for pakker i dag), det du publiserer som utgiver, og en oversikt over hvor mye KI-en er brukt på bildene dine.
+
+**Betaler du for full lisens**, betaler du i skjemaet fra Stripe: vi får og lagrer aldri kortnummeret ditt. Vi fører en oversikt over pengene: id-en til betalingen hos Stripe, id-en til kontoen din, hva som ble kjøpt, beløp og valuta, om det ble betalt eller refundert, og når. Kontoen din husker at den har lisensen og siden når. Den husker også når du sist gjorde et bilde offentlig med lisensen. Det får bare du vite.
 
 **Tekniske logger:** når enheten din snakker med tjenesten, mottar vi og leverandøren vår Google IP-adressen din, hva det ble spurt om, tidspunktet og opplysninger om nettleseren. En lenke til et privat bilde inneholder en nøkkel, som derfor vises i loggene. En utfordringslenke inneholder rundens id, som også vises der. For å stoppe oversvømmelser av nye gjestekontoer teller vi dem per IP-adresse i omtrent en time uten å lagre det.
 
@@ -56,6 +58,7 @@ Alle som kan se et bilde, kan også få navnet på filen du valgte. Hele bildet 
 
 - **Google** (Firebase og Google Cloud) drifter appen, databasen, filene og innloggingen.
 - **OpenAI** mottar bildet slik du beskar det og navn og beskrivelser av bilder, for å foreslå navn, kategorier og vanskelighetsgrad og for å oversette til appens språk. OpenAI får ikke kontonavnet, id-en eller e-postadressen din, og ikke hele bildet du la inn. Alt som kan ses i bildet eller leses i teksten, følger med. Dette skjer av seg selv når du lagrer et nytt bilde, og når et navn eller en beskrivelse må oversettes. Det kan ikke slås av i appen. OpenAI opplyser at det ikke trener på det som sendes slik, beholder det i inntil 30 dager for å oppdage misbruk (lenger hvis loven krever det), og skanner bilder for overgrepsmateriale mot barn.
+- **Stripe** tar imot betalinger for full lisens. De får det du skriver i skjemaet deres (som kort- og fakturaopplysninger), IP-adressen din og opplysninger om nettleseren, og fra oss beløpet, valutaen, hva som kjøpes og id-en til kontoen din. Noe av dette behandler de etter egne regler, for eksempel for å stoppe svindel.
 - **Seven Friends**, den andre appen vår, deler oppføringen om innloggingen.
 - **Sosiale nettsteder og meldingsapper** mottar det en lenke du deler, viser dem.
 
@@ -68,6 +71,7 @@ Vi kan også måtte utlevere opplysninger når loven krever det.
 - Programkoden vår kjører i Belgia.
 - Innlogging behandles i USA.
 - OpenAI er et amerikansk selskap.
+- Stripe er et amerikansk selskap, med et selskap i Irland for Europa.
 
 Databasen og filene er private: appen når dem bare gjennom vår egen tjeneste. Opplysninger forlater altså EØS. Google opplyser at selskapet er sertifisert under EU–US Data Privacy Framework. Spør oss om garantiene for disse overføringene.
 
@@ -83,6 +87,7 @@ Ingen lov krever at du gir oss opplysninger. Uten konto kan du bare se; for å l
 
 - Bilder, runder og kontoer lagres til du sletter dem. Sletter du et bilde, fjernes også alles runder på det.
 - **Slett kontoen min**, på kontosiden, fjerner bildene dine (med andres runder på dem), rundene dine, favoritter, tilbud og informasjon, kontobildet, listen over pakker og KI-oversikten. En utgiver sletter pakkene sine først, og andre innlogginger på kontoen fjernes først.
+- **Oversikten over betalinger beholdes også etter at du sletter kontoen din**, fordi bokføringsloven krever det.
 - En gjestekonto uten navn kan fjernes når den ikke har vært brukt på 30 dager; det kan ta lenger tid.
 - **Den sentrale innloggingskontoen slettes ikke sammen med puslespillkontoen**, fordi den deles av flere av appene våre. Skriv til oss hvis du vil ha den slettet.
 - Logger over forespørsler og feil lagres i 7 dager. Google lagrer noen egne logger: IP-adresser i noen måneder for drift av nettstedet og noen uker for innlogging.
@@ -94,7 +99,7 @@ En kopi av et bilde kan bli liggende i inntil et døgn i en nettleser som har vi
 
 **Karin's jigsaw bruker ikke informasjonskapsler.** Appen bruker nettleserens egen lagring til å huske hvilken konto som spiller, id-en til gjestekontoen, valgene dine på hver side (også det du har skrevet i søkefelt), nøkler til private lenker og id-er fra utfordringslenker du har åpnet, innloggingen din og noe for besøket. Logger du ut, fjernes innloggingen og hvilken konto som spiller, men gjestekontoen og nøklene til private lenker blir liggende på enheten, så tenk på det på en delt datamaskin. Sletter du nettstedets data i nettleseren, fjernes alt; en gjestekonto kan da ikke finnes igjen.
 
-Innloggingen er Googles tjeneste. Logger du inn med Google, bruker Google sine egne informasjonskapsler og regler. På telefoner, nettbrett og i Safari kan innloggingsdelen kontakte Google når appen åpnes, selv om du ikke logger inn.
+Innloggingen er Googles tjeneste. Logger du inn med Google, bruker Google sine egne informasjonskapsler og regler. På telefoner, nettbrett og i Safari kan innloggingsdelen kontakte Google når appen åpnes, selv om du ikke logger inn. Når du betaler, bruker skjemaet fra Stripe egne informasjonskapsler og regler.
 
 Appene ber bare om tilgang til internett: ikke posisjon, kontakter, mikrofon, varsler eller kamera.
 
@@ -114,4 +119,4 @@ Du må være minst **13 år** for å ha en konto og logge inn. Yngre barn trenge
 
 Vi kan endre erklæringen. Den nyeste versjonen står alltid i appen.
 
-*Sist oppdatert: 2. desember 2026*
+*Sist oppdatert: 7. desember 2026*

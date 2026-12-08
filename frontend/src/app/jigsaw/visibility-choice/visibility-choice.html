@@ -12,5 +12,8 @@
     <input id="visibility-hidden" name="visibility" class="btn-check" type="radio" autocomplete="off" [checked]="visibility() === 'hidden'" [disabled]="!ownerKnown()" (change)="visibility.set('hidden')">
     <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="visibility-hidden"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityHidden') || 'Hidden' }}</label>
   </div>
+  @if (byLicense()) {
+    <app-license-hint what="publish" [newTab]="newTab()" />
+  }
 </fieldset>
 </ng-container>

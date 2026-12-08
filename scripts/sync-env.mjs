@@ -2,9 +2,9 @@
 /**
  * Copies the settings of the functions from the top-level `/.env` (not committed) to the functions folder, and splits them in two, because Firebase treats a secret differently:
  *
- *   /.env  ->  functions/.env           the settings that are not secret (the model, how closely a picture is looked at, the organization and project):
- *                                       the emulator reads it, and a deploy takes it with the function
- *              functions/.secret.local  the key, only for the emulator: it is never deployed (a deployed function gets its key from a Firebase secret)
+ *   /.env  ->  functions/.env           the settings that are not secret (the AI model, how closely a picture is looked at, the organization and project; paying: on or off, the prices and
+ *                                       Stripe's publishable key): the emulator reads it, and a deploy takes it with the function
+ *              functions/.secret.local  the keys (OpenAI, Stripe), only for the emulator: it is never deployed (a deployed function gets its keys from Firebase secrets)
  *
  * It runs before every build of the functions (an npm pre-hook), and by hand with:
  *   npm run sync:env
@@ -22,10 +22,12 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 /** What goes to `functions/.env` (not secret), and what goes to `functions/.secret.local` (secret). */
-export const PUBLIC_KEYS = ["OPENAI_MODEL", "OPENAI_IMAGE_DETAIL", "OPENAI_ORG_ID", "OPENAI_PROJECT_ID"];
-export const SECRET_KEYS = ["OPENAI_API_KEY"];
-/** The name the key has as a Firebase secret of the deployed function (the emulator reads a declared secret by this name from `.secret.local`). */
-export const SECRET_NAME = "JIGSAW_OPENAI_API_KEY";
+export const PUBLIC_KEYS = ["OPENAI_MODEL", "OPENAI_IMAGE_DETAIL", "OPENAI_ORG_ID", "OPENAI_PROJECT_ID", "PAYMENT", "LICENSE_PRICES", "STRIPE_PUBLISHABLE_KEY"];
+/** The secret keys of /.env, each with the name it has as a Firebase secret of the deployed function (the emulator reads a declared secret by this name from `.secret.local`). */
+export const SECRETS = { OPENAI_API_KEY: "JIGSAW_OPENAI_API_KEY", STRIPE_SECRET_KEY: "JIGSAW_STRIPE_SECRET_KEY", STRIPE_WEBHOOK_SECRET: "JIGSAW_STRIPE_WEBHOOK_SECRET" };
+export const SECRET_KEYS = Object.keys(SECRETS);
+/** What a secret of Stripe holds before there is a key: a declared secret has to exist, and the function takes this for no key (`payments/settings.ts`). */
+export const NOT_SET = "not-set";
 /** What has to be there for the classification to work. */
 export const REQUIRED_KEYS = ["OPENAI_API_KEY", "OPENAI_MODEL"];
 
@@ -39,6 +41,12 @@ export function parseEnv(text) {
     env[match[1]] = value;
   }
   return env;
+}
+
+/** What `functions/.secret.local` holds: the OpenAI key under both its names (when there is one), and Stripe's keys under the names of their secrets (`NOT_SET` when there is none). */
+export function secretsOf(env) {
+  const stripe = ["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"].map((key) => [SECRETS[key], env[key] || NOT_SET]);
+  return { OPENAI_API_KEY: env.OPENAI_API_KEY, [SECRETS.OPENAI_API_KEY]: env.OPENAI_API_KEY, ...Object.fromEntries(stripe) };
 }
 
 /** What is missing of what is required (a name with no value is missing too). */
@@ -69,8 +77,9 @@ function main(args) {
   if (checkOnly) return missing.length ? 1 : 0;
 
   fs.writeFileSync(path.join(to, ".env"), envText(env, PUBLIC_KEYS, "# Copied from /.env by scripts/sync-env.mjs: not secret, not committed. Edit /.env, not this file."));
-  fs.writeFileSync(path.join(to, ".secret.local"), envText({ ...env, [SECRET_NAME]: env.OPENAI_API_KEY }, [...SECRET_KEYS, SECRET_NAME], "# Copied from /.env by scripts/sync-env.mjs: the emulator reads it, it is never deployed, never committed. Edit /.env, not this file."));
-  console.log(`sync-env: ${path.relative(root, from)} -> ${path.relative(root, to)}/.env (${PUBLIC_KEYS.filter((k) => env[k]).length} settings) and .secret.local (${SECRET_KEYS.filter((k) => env[k]).length} secret)`);
+  const secrets = secretsOf(env);
+  fs.writeFileSync(path.join(to, ".secret.local"), envText(secrets, Object.keys(secrets), "# Copied from /.env by scripts/sync-env.mjs: the emulator reads it, it is never deployed, never committed. Edit /.env, not this file."));
+  console.log(`sync-env: ${path.relative(root, from)} -> ${path.relative(root, to)}/.env (${PUBLIC_KEYS.filter((k) => env[k]).length} settings) and .secret.local (secret keys: ${SECRET_KEYS.filter((k) => env[k]).length})`);
   return missing.length && !soft ? 1 : 0;
 }
 

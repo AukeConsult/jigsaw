@@ -25,6 +25,7 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 
 - [Tu cuenta](/play/info/help/account)
 - [Preferencias](/play/info/help/account/preferences)
+- [Licencia completa](/play/info/help/license)
 
 ## Para editores
 
@@ -39,7 +40,7 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 
 ## Conviene saber
 
-- Para poner imágenes en **Vista pública**, de modo que todos puedan jugarlas, hace falta que te aprueben como **Editor**: envía un correo a [karinauke2@gmail.com](mailto:karinauke2@gmail.com) y pídelo.
+- Con la [licencia completa](/play/info/help/license) puedes poner tú mismo una imagen al día en **Vista pública**, para que todos puedan jugarla. Para publicar más, hace falta que te aprueben como **Editor**: envía un correo a [karinauke2@gmail.com](mailto:karinauke2@gmail.com) y pídelo.
 - También puedes compartir una imagen privada con amigos: pulsa **Compartir** debajo de ella. Cualquiera que reciba el enlace puede jugarla. Donde publiques el enlace se muestra la imagen.
 - **Karin's jigsaw no es una caja fuerte.** Una imagen privada no aparece en las listas de otros, pero quien tenga un enlace directo a ella, o a una partida de ella, puede verla, y un enlace puede reenviarse.
 - Puedes jugar y añadir imágenes sin dar tu nombre. Se guardan para este navegador y se eliminan tras 30 días sin uso. Da tu nombre para conservarlas. Una cuenta sin nombre no comparte nada. Una cuenta con nombre solo es privada cuando la verificas con un inicio de sesión.

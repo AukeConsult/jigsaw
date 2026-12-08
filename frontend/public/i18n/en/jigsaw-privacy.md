@@ -26,7 +26,9 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **Your pictures:** the picture as you cut it, a small copy, **the whole picture you added** (so you can cut it again), the name of the file you chose, its name, description, categories, translations, size, who may see it, your account and dates. What the camera wrote into the file, such as where it was taken, is not kept by the app.
 
-**Your play:** your rounds (where the pieces lie, times, whether solved or private), favorites, the packages you have added or bought (date and price; no payment is taken today and we hold no card details), what you publish as a publisher, and a record of how much the AI has been used for your pictures.
+**Your play:** your rounds (where the pieces lie, times, whether solved or private), favorites, the packages you have added or bought (date and price; nothing is charged for packages today), what you publish as a publisher, and a record of how much the AI has been used for your pictures.
+
+**If you pay for the full license**, you pay in Stripe's form: we never receive or keep your card number. We keep a record of the money: the id of the payment at Stripe, the id of your account, what was bought, the amount and currency, whether it was paid or refunded, and when. Your account keeps that it has the license and since when. It also keeps when you last made a picture public with the license. Only you are told that.
 
 **Technical logs:** when your device talks to the service, we and our provider Google receive your IP address, what was asked for, the time and information about your browser. A link to a private picture contains its key, which therefore appears in the logs. A challenge link contains the id of its round, which appears there too. To stop floods of new guest accounts, we count them by IP address for about an hour without saving it.
 
@@ -56,6 +58,7 @@ Anyone who can see a picture can also receive the name of the file you chose. Th
 
 - **Google** (Firebase and Google Cloud) hosts the app, its database, files and sign-in.
 - **OpenAI** receives the picture as you cut it and the names and descriptions of pictures, to suggest a name, categories and difficulty and to translate into the app's languages. It does not receive your account name, id or e-mail address, or the whole picture you added. Whatever can be seen in the picture or read in the text goes along. This happens by itself when you save a new picture, and when a name or description needs translating. There is no setting to turn it off in the app. OpenAI states that it does not train on what is sent this way, keeps it for up to 30 days to watch for abuse (longer if the law requires it), and scans pictures for child sexual abuse material.
+- **Stripe** takes payments for the full license. It receives what you type in its form (such as card and billing details), your IP address and information about your browser, and from us the amount, the currency, what is bought and the id of your account. It handles some of this under its own rules, for example to stop fraud.
 - **Seven Friends**, our other app, shares the sign-in record.
 - **Social sites and messaging apps** receive what a link you share shows them.
 
@@ -68,6 +71,7 @@ We may also have to give out data when the law requires it.
 - Our program code runs in Belgium.
 - Sign-in is processed in the United States.
 - OpenAI is a United States company.
+- Stripe is a United States company, with a company in Ireland for Europe.
 
 The database and files are private: the app reaches them only through our own service. Data therefore leaves the European Economic Area. Google states that it is certified under the EU-U.S. Data Privacy Framework. Ask us for information about the safeguards for these transfers.
 
@@ -83,6 +87,7 @@ No law requires you to give us data. Without an account you can only look; to si
 
 - Pictures, rounds and accounts are kept until you delete them. Deleting a picture also removes everyone's rounds on it.
 - **Delete my account**, on the account page, removes your pictures (with other people's rounds on them), your rounds, favorites, offers and information, account picture, list of packages and AI records. A publisher deletes their packages first, and other sign-ins on the account are removed first.
+- **Records of payments are kept also after you delete your account**, because the law on bookkeeping requires it.
 - A guest account without a name may be removed once it has not been used for 30 days; it can take longer.
 - **The central sign-in account is not deleted with your jigsaw account**, because it is shared by several of our apps. Write to us if you want it deleted.
 - Request and error logs are kept for 7 days. Google keeps some logs of its own: IP addresses for a few months for hosting and a few weeks for sign-in.
@@ -94,7 +99,7 @@ A copy of a picture can stay for up to a day in a browser that has shown it, and
 
 **Karin's jigsaw does not use cookies.** It uses your browser's own storage to remember which account is playing, the id of your guest account, your choices on each page (including what you typed in search fields), keys of private links and ids of challenge links you have opened, your sign-in, and a few things for the visit. Signing out removes your sign-in and which account is playing, but your guest account and the keys of private links stay on the device, so think of that on a shared computer. Clearing the site's data in your browser removes all of it; a guest account can then not be found again.
 
-Sign-in is Google's service. If you sign in with Google, Google uses its own cookies and rules. On phones, tablets and in Safari, the sign-in part may contact Google when the app opens, even if you do not sign in.
+Sign-in is Google's service. If you sign in with Google, Google uses its own cookies and rules. On phones, tablets and in Safari, the sign-in part may contact Google when the app opens, even if you do not sign in. When you pay, Stripe's form uses its own cookies and rules.
 
 The apps ask for access to the internet only: not your location, contacts, microphone, notifications or camera.
 
@@ -114,4 +119,4 @@ You must be at least **13** to have an account and sign in. A younger child need
 
 We may change this statement. The newest version is always in the app.
 
-*Last updated: 2 December 2026*
+*Last updated: 7 December 2026*

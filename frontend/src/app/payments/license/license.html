@@ -1,0 +1,67 @@
+<main class="container-fluid page-margin page-max" *transloco="let t">
+  <div class="form-card card card-body mx-auto vstack gap-3">
+    <app-back-link />
+    <h1 class="page-title mb-0 d-flex align-items-center gap-2"><i class="bi bi-patch-check text-primary" aria-hidden="true"></i>{{ t('payments.title') || 'Full license' }}</h1>
+    <div>
+      <p class="mb-1">{{ t('payments.gives') || 'With the full license your account can:' }}</p>
+      <ul class="mb-1">
+        <li>{{ t('payments.privatePictures', { count: privatePictures }) || 'keep up to ' + privatePictures + ' private pictures' }}</li>
+        <li>{{ t('payments.publishDaily') || 'publish up to one picture a day on the home page' }}</li>
+      </ul>
+      <p class="text-body-secondary small mb-0">{{ t('payments.once') || 'You pay once, and the license stays with your account.' }}</p>
+    </div>
+
+    @if (failed()) {
+      <div class="alert alert-warning py-2 mb-0" role="alert">{{ t('payments.lookFailed') || 'The license could not be looked up.' }}</div>
+      <button type="button" class="btn btn-sm btn-outline-primary align-self-start" (click)="again()">{{ t('payments.tryAgain') || 'Try again' }}</button>
+    } @else if (offer(); as o) {
+      @if (o.state === 'licensed') {
+        <div class="alert alert-success mb-0" role="status">
+          <i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ o.boughtAt ? (t('payments.licensedSince', { date: day(o.boughtAt) }) || 'This account has the full license, since ' + day(o.boughtAt) + '.') : (t('payments.licensed') || 'This account has the full license.') }}
+        </div>
+      } @else if (o.state === 'unlimited') {
+        <div class="alert alert-info mb-0" role="status">{{ t('payments.unlimited') || 'Your account has no limits: it needs no license.' }}</div>
+      } @else if (waiting() === 'asking') {
+        <div class="d-flex align-items-center gap-2" role="status"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>{{ t('payments.confirming') || 'Waiting for the payment to be confirmed…' }}</div>
+      } @else if (waiting() === 'long') {
+        <div class="alert alert-info mb-0" role="status">{{ t('payments.slow') || 'Your payment is being handled. The license comes by itself when it is through: look here again in a while.' }}</div>
+        <button type="button" class="btn btn-sm btn-outline-primary align-self-start" (click)="again()">{{ t('payments.lookAgain') || 'Look again' }}</button>
+      } @else if (!buyHere) {
+        <div class="alert alert-info mb-0" role="status">{{ t('payments.notHere') || 'The license cannot be bought in this app.' }}</div>
+      } @else if (!o.enabled) {
+        <div class="alert alert-info mb-0" role="status">{{ t('payments.notYet') || 'The license cannot be bought yet.' }}</div>
+      } @else if (price(); as p) {
+        @if (o.prices.length > 1) {
+          <div class="btn-group align-self-start" role="group" [attr.aria-label]="t('payments.currency') || 'Currency'">
+            @for (each of o.prices; track each.currency) {
+              <input [id]="'license-currency-' + each.currency" type="radio" class="btn-check" name="license-currency" autocomplete="off" [checked]="each.currency === p.currency" (change)="choose(each.currency)">
+              <label class="btn btn-sm btn-outline-primary" [for]="'license-currency-' + each.currency">{{ each.currency }}</label>
+            }
+          </div>
+        }
+        <div class="fs-3 fw-semibold">{{ money(p.amount, p.currency) }}</div>
+        @if (note() === 'notStarted') {
+          <div class="alert alert-warning py-2 small mb-0" role="alert">{{ t('payments.notStarted') || 'The payment could not be started. Try again in a while.' }}</div>
+        } @else if (note() === 'notPaid') {
+          <div class="alert alert-warning py-2 small mb-0" role="alert">{{ t('payments.notPaid') || 'The payment did not go through. Nothing was paid.' }}</div>
+        }
+        @if (checkout(); as c) {
+          <app-stripe-element [checkout]="c" [label]="t('payments.pay', { price: money(c.amount, c.currency) }) || 'Pay ' + money(c.amount, c.currency)" (paid)="confirm()" (cancelled)="close()" />
+        } @else {
+          @if (o.state === 'login') {
+            <p class="text-body-secondary mb-0">{{ t('payments.needsLogin') || 'The license belongs to an account with a login.' }}</p>
+          }
+          <button type="button" class="btn btn-primary align-self-start" [disabled]="starting()" (click)="buy()">
+            {{ o.state === 'login' ? (t('payments.logOnToBuy') || 'Log on to buy') : (t('payments.buy') || 'Buy the full license') }}
+          </button>
+        }
+        <p class="text-body-secondary small mb-0">
+          {{ t('payments.stripe') || 'Stripe takes the payment: we never see your card.' }}
+          <a routerLink="/play/info/terms">{{ t('payments.terms') || 'Terms of use' }}</a> · <a routerLink="/play/info/privacy">{{ t('payments.privacy') || 'Privacy statement' }}</a>
+        </p>
+      }
+    } @else {
+      <div class="text-body-secondary" role="status">{{ t('payments.looking') || 'Looking…' }}</div>
+    }
+  </div>
+</main>

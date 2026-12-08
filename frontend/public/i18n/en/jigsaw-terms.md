@@ -51,7 +51,15 @@ You are responsible for the content and the price of your packages, and for any 
 
 Buying a package gives you the right to play its pictures in Karin's jigsaw for your own personal use. You do not get ownership of the pictures. You may not copy, publish, sell or pass them on.
 
-## 6. Removal and refunds
+## 6. The full license
+
+An account can get the full license by paying once, at the price shown when you buy it. With it the account can keep up to 250 private pictures and publish up to one picture a day on the home page. It is not a subscription: nothing is charged again.
+
+The license belongs to the account it was bought for and cannot be moved to another. It goes with the account when the account is deleted or closed. If the payment is refunded in full, the license is taken away.
+
+Stripe takes the payment. Nothing here limits the rights the law gives you as a buyer. About a refund, write to [karinauke2@gmail.com](mailto:karinauke2@gmail.com).
+
+## 7. Removal and refunds
 
 We may remove a picture or a package, or close an account, that breaks these terms or that someone has a valid claim against. We may do this without notice, also after a package has been bought.
 
@@ -61,12 +69,12 @@ You can delete your account at any time, on the account page. Its pictures, read
 
 **If a package you have bought, or a picture in it, is removed, you get your money back.** This applies whether we remove it or the publisher does. You get back the full price of the package. The publisher covers the refund.
 
-## 7. Report a problem
+## 8. Report a problem
 
 If you believe a picture violates your rights, write to [karinauke2@gmail.com](mailto:karinauke2@gmail.com). We will look into it and remove it if needed.
 
-## 8. Changes
+## 9. Changes
 
 We may update these terms. The newest version is always in the app.
 
-*Last updated: 6 December 2026*
+*Last updated: 7 December 2026*

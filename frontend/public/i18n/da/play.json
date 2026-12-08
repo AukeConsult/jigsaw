@@ -316,6 +316,7 @@
   "showPictures": "Vis billeder",
   "piecesAndEffects": "Brikker og effekter",
   "tips": {
+    "license": "Fuld licens betales én gang og bliver på din konto.",
     "home": "Det er hjem-knappen. Den fører dig tilbage til billederne fra enhver side.",
     "menu": "Det er menuen. Træk den til en kant af vinduet for at fastgøre den dér.",
     "adjust": "Tilpas har tema, tekststørrelse, sprog og hvad forsiden viser.",

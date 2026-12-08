@@ -265,7 +265,7 @@
   <!-- who sees it, chosen on the spot -->
   <ng-template #who let-item>
     @for (v of visibilityChoices; track v.value) {
-      @if (v.value !== 'everyone' || users.mayPublish() || (item.visibility ?? 'everyone') === 'everyone') {
+      @if (v.value !== 'everyone' || users.mayPublish() || (item.visibility ?? 'everyone') === 'everyone' || (license.mayPublish() && !item.packageId)) {
         <div class="form-check mb-0 text-nowrap position-relative z-2">
           <input class="form-check-input" type="radio" [id]="'vis-' + item.id + '-' + v.value" [name]="'vis-' + item.id" [checked]="(item.visibility ?? 'everyone') === v.value" [disabled]="changingVisibilityId() === item.id" (change)="setVisibility(item, v.value)">
           <label class="form-check-label" [for]="'vis-' + item.id + '-' + v.value" [title]="t(v.label) || v.english"><i class="bi me-1" [class]="v.icon" aria-hidden="true"></i><span class="who-word">{{ t(v.label) || v.english }}</span></label>

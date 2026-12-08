@@ -26,7 +26,9 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 
 **Dine billeder:** billedet, som du beskar det, en lille kopi, **hele billedet, du tilføjede** (så du kan beskære det igen), navnet på filen, du valgte, billedets navn, beskrivelse, kategorier, oversættelser, størrelse, hvem der må se det, din konto og datoer. Det, kameraet skrev i filen, fx hvor billedet blev taget, gemmer appen ikke.
 
-**Dit spil:** dine runder (hvor brikkerne ligger, tider, om de er løst eller private), favoritter, pakker du har tilføjet eller købt (dato og pris; der tages ingen betaling i dag, og vi har ingen kortoplysninger), det du udgiver som udgiver, og en opgørelse over, hvor meget AI'en er brugt på dine billeder.
+**Dit spil:** dine runder (hvor brikkerne ligger, tider, om de er løst eller private), favoritter, pakker du har tilføjet eller købt (dato og pris; der tages ikke betaling for pakker i dag), det du udgiver som udgiver, og en opgørelse over, hvor meget AI'en er brugt på dine billeder.
+
+**Betaler du for fuld licens**, betaler du i formularen fra Stripe: vi modtager og gemmer aldrig dit kortnummer. Vi fører en opgørelse over pengene: betalingens id hos Stripe, din kontos id, hvad der blev købt, beløb og valuta, om det blev betalt eller refunderet, og hvornår. Din konto husker, at den har licensen, og siden hvornår. Den husker også, hvornår du sidst gjorde et billede offentligt med licensen. Det får kun du at vide.
 
 **Tekniske logfiler:** når din enhed taler med tjenesten, modtager vi og vores leverandør Google din IP-adresse, hvad der blev spurgt om, tidspunktet og oplysninger om browseren. Et link til et privat billede indeholder en nøgle, som derfor ses i logfilerne. Et udfordringslink indeholder rundens id, som også ses der. For at stoppe oversvømmelser af nye gæstekonti tæller vi dem pr. IP-adresse i omkring en time uden at gemme det.
 
@@ -56,6 +58,7 @@ Alle, der kan se et billede, kan også få navnet på filen, du valgte. Hele bil
 
 - **Google** (Firebase og Google Cloud) driver appen, databasen, filerne og login.
 - **OpenAI** modtager billedet, som du beskar det, og billeders navne og beskrivelser for at foreslå navn, kategorier og sværhedsgrad og for at oversætte til appens sprog. OpenAI får ikke dit kontonavn, id eller din e-mailadresse og ikke hele billedet, du tilføjede. Alt, der kan ses i billedet eller læses i teksten, følger med. Det sker af sig selv, når du gemmer et nyt billede, og når et navn eller en beskrivelse skal oversættes. Det kan ikke slås fra i appen. OpenAI oplyser, at de ikke træner på det, der sendes sådan, gemmer det i op til 30 dage for at opdage misbrug (længere, hvis loven kræver det), og scanner billeder for materiale med seksuelt misbrug af børn.
+- **Stripe** tager imod betalinger for fuld licens. De modtager det, du skriver i deres formular (fx kort- og faktureringsoplysninger), din IP-adresse og oplysninger om din browser, og fra os beløbet, valutaen, hvad der købes, og din kontos id. Noget af dette behandler de efter egne regler, fx for at stoppe svindel.
 - **Seven Friends**, vores anden app, deler posten om login.
 - **Sociale websteder og beskedapps** modtager det, et link, du deler, viser dem.
 
@@ -68,6 +71,7 @@ Vi kan også blive nødt til at udlevere oplysninger, når loven kræver det.
 - Vores programkode kører i Belgien.
 - Login behandles i USA.
 - OpenAI er et amerikansk selskab.
+- Stripe er et amerikansk selskab med et selskab i Irland for Europa.
 
 Databasen og filerne er private: appen når dem kun gennem vores egen tjeneste. Oplysninger forlader altså EØS. Google oplyser, at selskabet er certificeret under EU–US Data Privacy Framework. Spørg os om garantierne for disse overførsler.
 
@@ -83,6 +87,7 @@ Ingen lov kræver, at du giver os oplysninger. Uden konto kan du kun kigge; for 
 
 - Billeder, runder og konti gemmes, indtil du sletter dem. Sletter du et billede, fjernes også alles runder på det.
 - **Slet min konto** på kontosiden fjerner dine billeder (med andres runder på dem), dine runder, favoritter, tilbud og information, kontobilledet, listen over pakker og AI-opgørelsen. En udgiver sletter først sine pakker, og andre logins på kontoen fjernes først.
+- **Oplysninger om betalinger gemmes også, efter at du har slettet din konto**, fordi bogføringsloven kræver det.
 - En gæstekonto uden navn kan fjernes, når den ikke har været brugt i 30 dage; det kan tage længere.
 - **Den centrale loginkonto slettes ikke sammen med puslespilskontoen**, fordi den deles af flere af vores apps. Skriv til os, hvis du vil have den slettet.
 - Logfiler over forespørgsler og fejl gemmes i 7 dage. Google gemmer nogle egne logfiler: IP-adresser i nogle måneder til drift af webstedet og nogle uger til login.
@@ -94,7 +99,7 @@ En kopi af et billede kan blive liggende i op til et døgn i en browser, der har
 
 **Karin's jigsaw bruger ikke cookies.** Appen bruger browserens eget lager til at huske, hvilken konto der spiller, gæstekontoens id, dine valg på hver side (også det, du har skrevet i søgefelter), nøgler til private links og id'er fra udfordringslinks, du har åbnet, dit login og lidt til besøget. Logger du ud, fjernes dit login og hvilken konto der spiller, men gæstekontoen og nøglerne til private links bliver på enheden, så tænk over det på en delt computer. Sletter du webstedets data i browseren, fjernes det hele; en gæstekonto kan så ikke findes igen.
 
-Login er Googles tjeneste. Logger du ind med Google, bruger Google sine egne cookies og regler. På telefoner, tablets og i Safari kan logindelen kontakte Google, når appen åbnes, selv om du ikke logger ind.
+Login er Googles tjeneste. Logger du ind med Google, bruger Google sine egne cookies og regler. På telefoner, tablets og i Safari kan logindelen kontakte Google, når appen åbnes, selv om du ikke logger ind. Når du betaler, bruger formularen fra Stripe egne cookies og regler.
 
 Apps beder kun om adgang til internettet: ikke placering, kontakter, mikrofon, notifikationer eller kamera.
 
@@ -114,4 +119,4 @@ Du skal være mindst **13 år** for at have en konto og logge ind. Yngre børn s
 
 Vi kan ændre politikken. Den nyeste version findes altid i appen.
 
-*Sidst opdateret: 2. december 2026*
+*Sidst opdateret: 7. december 2026*

@@ -152,6 +152,13 @@ export function memoryUsers(...names: string[]): UserStore {
     async remove(id) {
       return users.delete(id);
     },
+    async setPublishedAt(id, was, next) {
+      const user = users.get(id);
+      if (!user || user.publishedAt !== was) return false;
+      const { publishedAt: _was, ...rest } = user;
+      users.set(id, next === undefined ? rest : { ...rest, publishedAt: next });
+      return true;
+    },
     async changeLogons(id, change) {
       const user = users.get(id);
       if (!user) return null;

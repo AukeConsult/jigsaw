@@ -86,5 +86,6 @@
     "cannotUndo": "This cannot be undone.",
     "yes": "Yes, delete the account",
     "failed": "Could not delete the account: try again."
-  }
+  },
+  "publishTooSoon": "With the full license you can make one picture public a day: try again later."
 }
