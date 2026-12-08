@@ -1,4 +1,5 @@
 import { UserLevel } from './user-level';
+import { REASONS } from './reasons';
 
 // A person who signs in with Firebase (Google, e-mail, phone). Karin's jigsaw and Seven Friends are in the same Firebase project, so a login is one login for both, and the
 // account of a person is ONE document in the collection `user-account` (the id is the Firebase UID). This is the same document that Seven Friends keeps, written with the same
@@ -105,7 +106,7 @@ export class LinkCodes {
   /** The reason a code is not one, or ''. */
   static error(text: unknown): string {
     const code = LinkCodes.normalise(text);
-    return code.length === LinkCodes.LENGTH && [...code].every((c) => LinkCodes.ALPHABET.includes(c)) ? '' : 'That is not a link code.';
+    return code.length === LinkCodes.LENGTH && [...code].every((c) => LinkCodes.ALPHABET.includes(c)) ? '' : REASONS.notCode;
   }
 
   /** The code for showing: two groups of five. */

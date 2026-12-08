@@ -2,6 +2,7 @@ import { JIGSAW_MAX_SIDE, JigsawSettings, STORE_HEIGHT_FACTOR } from './jigsaw-s
 import { DEFAULT_OBJECT, OBJECT_MAX_SIDE } from './base-object';
 import { DEFAULT_LAYER, MAX_LAYER, MAX_PIECE_INDEX, PiecePlace, PlacedObject, STORE_LEFT } from './placed';
 import { CutShape, CutShapes, EdgePoint } from './cut-shape';
+import { REASONS, Reasons } from './reasons';
 
 // The jigsaw: a picture cut into pieces, one for each cell of the grid, with the edges of a jigsaw puzzle.
 
@@ -142,8 +143,8 @@ export class JigsawCut {
    */
   static cut(width: number, height: number, grid: number, random: () => number = Math.random, shape?: CutShape): JigsawCutResult {
     const { columns, rows } = pieceGrid(width, height, grid);
-    if (columns * rows < 2) return { error: 'The jigsaw needs a grid and room for at least two pieces.' };
-    if (columns * rows > JIGSAW_MAX_PIECES) return { error: `That would be ${columns * rows} pieces, and at most ${JIGSAW_MAX_PIECES} fit in a jigsaw: use a bigger grid.` };
+    if (columns * rows < 2) return { error: REASONS.needsGrid };
+    if (columns * rows > JIGSAW_MAX_PIECES) return { error: Reasons.say('tooManyPieces', { pieces: columns * rows, max: JIGSAW_MAX_PIECES }) };
 
     const sign = () => (random() < 0.5 ? -1 : 1) as -1 | 1;
     // the tab of each edge between two pieces: right of (c, r) is the left of (c + 1, r), bottom of (c, r) is the top of (c, r + 1), opposite for the neighbour

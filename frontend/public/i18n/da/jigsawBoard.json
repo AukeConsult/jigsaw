@@ -14,5 +14,10 @@
   "scrollDown": "Rul brikkerne ned",
   "dragHint": "Træk en brik hen til billedet",
   "addHere": "Læg brikkerne her",
+  "hintSnap": "Slip en brik tæt på dens plads, så klikker den på plads.",
+  "hintStick": "Brikker, der passer sammen, hænger sammen.",
+  "hintHelp": "Brug for hjælp? Vælg i menuen:",
+  "hintPicture": ": en lille kopi af det færdige billede, som du kan flytte",
+  "hintEdges": ": viser kun hjørne- og kantbrikkerne",
   "halfway": "Halvvejs!"
 }

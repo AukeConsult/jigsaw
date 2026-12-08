@@ -29,7 +29,7 @@ describe("the header rules of Hosting", () => {
   });
 
   it("have the pages of the app asked about every time", () => {
-    for (const path of ["/", "/index.html", "/version.json", "/play", "/play/list", "/play/info/help/mine/pictures", "/login", "/login/email", "/jigsaw", "/jigsaw/ai-use", "/install"]) {
+    for (const path of ["/", "/index.html", "/version.json", "/play", "/play/list", "/play/info/help/mine/pictures", "/login", "/login/email", "/jigsaw", "/jigsaw/ai-use", "/install", "/i18n/nb/common.json", "/i18n/nb/jigsawBoard.json", "/i18n/nb/help/mine/pictures.md"]) {
       expect(cacheFor(path), path).toEqual(["no-cache"]);
     }
   });

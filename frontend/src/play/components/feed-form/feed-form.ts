@@ -12,9 +12,9 @@ import { FeedAdminKind, FeedAdminService, FeedBody, TranslationResult } from '..
 import { FEED_LABEL_MAX, FEED_TEXT_MAX, FEED_TITLE_MAX, FeedItemData, FeedItems, FeedTexts } from '../../../app/models/shared/feed-item';
 import { dayToMs, msToDay } from '../../pages/feed/feed-dates';
 import { FEED_PATHS } from '../../pages/feed/feed-kind';
-import { apiError } from '../../../app/core/api-error';
 import { tr } from '../../../app/core/i18n';
 import { isBoolean, preferenceSignal, readPreference, writePreference } from '../../../app/core/preferences';
+import { refusalText } from '../../../app/core/reason';
 
 /** what was chosen for the last new tile (rule 12 of `CLAUDE.md`): the language it is written in and, for a package, free or not and the currency; what is typed belongs to that tile */
 interface NewTileDefaults {
@@ -241,7 +241,7 @@ export class PlayFeedForm implements OnInit {
       if (!id || id === 'new') this.id.set(answer.item.id);
       return answer;
     } catch (err) {
-      this.error.set(apiError(err) ?? '');
+      this.error.set(refusalText(err, ''));
       this.saved.set(null);
       this.failed.set(true);
       return null;

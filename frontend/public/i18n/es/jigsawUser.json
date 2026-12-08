@@ -35,7 +35,6 @@
   "inPackage": "En un paquete",
   "recommend": "Recomendar",
   "unrecommend": "Quitar de Recomendado",
-  "recommendedFull": "Puedes tener {{ max }} imágenes recomendadas: quita primero la marca a una.",
   "couldNotRecommend": "No se pudo cambiar el puzle: solo su propietario puede.",
   "changing": "Cambiando…",
   "visibilityChanged": "{{ count }} cambiados",
@@ -86,6 +85,5 @@
     "cannotUndo": "Esto no se puede deshacer.",
     "yes": "Sí, eliminar la cuenta",
     "failed": "No se pudo eliminar la cuenta: inténtalo de nuevo."
-  },
-  "publishTooSoon": "Con la licencia completa puedes hacer pública una imagen al día: inténtalo más tarde."
+  }
 }

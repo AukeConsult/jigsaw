@@ -5,6 +5,7 @@ import { apiRouter, askerOf, bad } from "../common/http";
 import { mayCharge } from "./settings";
 import { complete } from "./settle";
 import { WebhookDeps } from "./webhook";
+import { REASONS } from "../models/shared/reasons";
 
 /** How far back a payment that is still pending is asked about at Stripe (milliseconds), and the most that are. */
 const PENDING_MS = 24 * 60 * 60 * 1000;
@@ -48,7 +49,7 @@ export function licenseRouter(deps: WebhookDeps & { users: UserStore }): express
 
   router.post("/license/intent", async (req, res) => {
     const settings = deps.settings();
-    if (!mayCharge(settings)) return bad(res, "Paying is not available now.", 503);
+    if (!mayCharge(settings)) return bad(res, REASONS.payingOff, 503);
     const account = await accountOf(askerOf(req));
     const refused = Licenses.refusal(Licenses.state(account));
     if (!account || refused) return bad(res, refused, 403);

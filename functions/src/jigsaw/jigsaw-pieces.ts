@@ -4,6 +4,7 @@ import express from "express";
 import { JIGSAW_ROOT, documentExists, isPictureId } from "./jigsaw-image";
 import { JIGSAW, JIGSAW_MAX_PIECES, JIGSAW_PIECES, JigsawPiece, JigsawPieces } from "../models";
 import { apiRouter, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // The pieces of a jigsaw: one document each in the subcollection `jigsaw/<id>/pieces`, with its number, its edges, where it is, on which layer and
 // whether it is matched (the server says so, from where the piece is). Opening a saved jigsaw reads them back, so the game goes on where it was left.
@@ -64,7 +65,7 @@ export function jigsawPiecesRouter(store: PieceStore, exists: (id: string) => Pr
   });
 
   router.get("/:id", async (req, res) => {
-    if (!(await exists(req.params.id))) return bad(res, "No such jigsaw.", 404);
+    if (!(await exists(req.params.id))) return bad(res, REASONS.noJigsaw, 404);
     res.json({ pieces: await store.list(req.params.id) });
   });
 
@@ -79,7 +80,7 @@ export function jigsawPiecesRouter(store: PieceStore, exists: (id: string) => Pr
       if (ids.has(piece.id)) return bad(res, "A piece is repeated.");
       ids.add(piece.id);
     }
-    if (!(await store.replaceAll(req.params.id, list.map((p) => JigsawPieces.stored(p))))) return bad(res, "No such jigsaw.", 404);
+    if (!(await store.replaceAll(req.params.id, list.map((p) => JigsawPieces.stored(p))))) return bad(res, REASONS.noJigsaw, 404);
     res.json({ pieces: list.length });
   });
 

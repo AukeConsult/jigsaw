@@ -5,6 +5,7 @@ import { Anonymous, JIGSAW_USERS, JigsawUserSpec, JigsawUsers, UserLevel, UserLe
 import { Levels, adminsAmong } from "./user-levels";
 import { LocaleData } from "./locale-data";
 import { apiRouter, askerOf, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // The users of the jigsaws: one document each in the collection `jigsaw-users`, with an id the database makes (the UID, the one a play is kept by), the user name the
 // person chose (the extra, for looking a user up and showing who is who: unique) and a name. There is no sign-in: knowing a user name is enough to play as that user, for
@@ -208,7 +209,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const id = String(req.params.id);
     const idError = JigsawUsers.idError(id);
     const user = idError ? null : await store.get(id);
-    if (!user) bad(res, idError || "No such account.", idError ? 400 : 404);
+    if (!user) bad(res, idError || REASONS.noAccount, idError ? 400 : 404);
     return user;
   };
 
@@ -229,7 +230,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     if (error) return bad(res, error);
     const logonUid = res.locals.logonUid as string | undefined; // set by the logons when the body asks for a user linked to the login that is signed in (`linkLogon`); never taken from the body
     const made = await store.create({ ...JigsawUsers.stored(body as { username: string; name: string; language?: string }, now()), ...(logonUid ? { firebaseUids: [logonUid] } : {}) });
-    if (!made) return bad(res, "That alias is taken: choose another.", 409);
+    if (!made) return bad(res, REASONS.aliasTaken, 409);
     res.status(201).json(JigsawUsers.ownerView(made)); // the person who made the user gets it back (never the verified accounts)
   });
 
@@ -237,7 +238,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const error = JigsawUsers.usernameError(req.params.username);
     if (error) return bad(res, error);
     const user = await store.findByUsername(JigsawUsers.normalised(req.params.username));
-    if (!user) return bad(res, "No such account.", 404);
+    if (!user) return bad(res, REASONS.noAccount, 404);
     res.json(JigsawUsers.publicOf(user));
   });
 
@@ -257,18 +258,18 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const naming = rest.name !== undefined && Anonymous.is(await store.get(req.params.id));
     let pictureAt: number | null | undefined;
     if (picture !== undefined) {
-      if (!(await store.get(req.params.id))) return bad(res, "No such account.", 404);
+      if (!(await store.get(req.params.id))) return bad(res, REASONS.noAccount, 404);
       if (picture === null) await pictures.remove(req.params.id);
       else {
         const bytes = Buffer.from(picture.slice(picture.indexOf(",") + 1), "base64"); // a picture that `JigsawUsers.pictureError` allowed
-        if (pictureType(bytes) !== "image/jpeg") return bad(res, "The picture must be a small JPEG.");
+        if (pictureType(bytes) !== "image/jpeg") return bad(res, REASONS.jpeg);
         await pictures.put(req.params.id, bytes, "image/jpeg");
       }
       pictureAt = picture === null ? null : now();
     }
     const user = await store.update(req.params.id, { ...rest, ...(pictureAt !== undefined ? { pictureAt } : {}) });
-    if (user === "taken") return bad(res, "That alias is taken: choose another.", 409);
-    if (!user) return bad(res, "No such account.", 404);
+    if (user === "taken") return bad(res, REASONS.aliasTaken, 409);
+    if (!user) return bad(res, REASONS.noAccount, 404);
     if (naming) await use?.named?.(user.id, user.name);
     res.json(JigsawUsers.publicOf(user, askerOf(req))); // the e-mail address is private: it is not given back
   });
@@ -297,7 +298,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     if (!user) return;
     const me = askerOf(req);
     const admin = !!levels && UserLevels.isAdmin(await levels.of(me));
-    if (!admin && me !== user.id && !JigsawUsers.requiresLogon(user)) return bad(res, "Only the account itself can delete it.", 403);
+    if (!admin && me !== user.id && !JigsawUsers.requiresLogon(user)) return bad(res, REASONS.accountDeleteSelf, 403);
     // an admin deleting the account of another is not one of its logins and cannot take them away: the logins do not count then; the last admin is not deleted
     const byAdmin = admin && me !== user.id;
     const why = JigsawUsers.removeError({ packages: use ? await use.packages(user.id) : 0, logins: byAdmin ? 0 : JigsawUsers.logonsOf(user).length });

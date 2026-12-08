@@ -9,6 +9,7 @@ import { Countries } from './locale';
 import { UserLevel, UserLevels } from './user-level';
 import { Anonymous } from './anonymous';
 import { License, Licenses } from './payment';
+import { REASONS, Reasons } from './reasons';
 
 // A user of the jigsaws: someone who plays. There is no sign-in yet: a person chooses a user name and a name, and plays as that user (the plays of a jigsaw say which user
 // played them). The users are kept in the collection `jigsaw-users`, one document each, with an id the database makes (the UID, which is what a play is kept by). The user
@@ -108,7 +109,7 @@ export class JigsawUsers {
   /** The list with this account added (as it is when it is there already), or the reason it cannot be: there are `LOGONS_MAX` already. */
   static withLogon(list: readonly string[], uid: string): { list: string[] } | { error: string } {
     if (list.includes(uid)) return { list: [...list] };
-    if (list.length >= LOGONS_MAX) return { error: `A user can have at most ${LOGONS_MAX} logins: take one away first.` };
+    if (list.length >= LOGONS_MAX) return { error: Reasons.say('tooManyLogins', { max: LOGONS_MAX }) };
     return { list: [...list, uid] };
   }
 
@@ -158,23 +159,23 @@ export class JigsawUsers {
 
   /** The reason a user name is not allowed, or ''. */
   static usernameError(value: unknown): string {
-    if (typeof value !== 'string') return 'Choose an alias.';
+    if (typeof value !== 'string') return REASONS.alias;
     const username = JigsawUsers.normalised(value);
-    if (username.length < USERNAME_MIN || username.length > USERNAME_MAX) return `The alias must be ${USERNAME_MIN} to ${USERNAME_MAX} characters.`;
+    if (username.length < USERNAME_MIN || username.length > USERNAME_MAX) return Reasons.say('aliasLength', { min: USERNAME_MIN, max: USERNAME_MAX });
     return '';
   }
 
   /** The reason a name is not allowed, or ''. */
   static nameError(value: unknown): string {
-    if (typeof value !== 'string' || !value.trim()) return 'Give your name.';
-    if (value.trim().length > USER_NAME_MAX) return `The name can be at most ${USER_NAME_MAX} characters.`;
+    if (typeof value !== 'string' || !value.trim()) return REASONS.yourName;
+    if (value.trim().length > USER_NAME_MAX) return Reasons.say('nameLong', { max: USER_NAME_MAX });
     return '';
   }
 
   /** The reason a text about oneself is not allowed, or '' (empty takes it away). */
   static bioError(value: unknown): string {
     if (typeof value !== 'string') return 'Write about yourself in words.';
-    if (value.trim().length > USER_BIO_MAX) return `The text about you can be at most ${USER_BIO_MAX} characters.`;
+    if (value.trim().length > USER_BIO_MAX) return Reasons.say('bioLong', { max: USER_BIO_MAX });
     return '';
   }
 
@@ -267,8 +268,8 @@ export class JigsawUsers {
   /** The reason a picture is not allowed, or '': a JPEG as a data address (the page cuts it square and shrinks it to 128 px first; the server keeps it as a file), not larger than `PICTURE_MAX_CHARS`. null takes the picture away. */
   static pictureError(value: unknown): string {
     if (value === null) return '';
-    if (typeof value !== 'string' || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)) return 'The picture must be a small JPEG.';
-    if (value.length > JigsawUsers.PICTURE_MAX_CHARS) return 'The picture is too large: choose a smaller one.';
+    if (typeof value !== 'string' || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)) return REASONS.jpeg;
+    if (value.length > JigsawUsers.PICTURE_MAX_CHARS) return REASONS.pictureLarge;
     return '';
   }
 
@@ -299,8 +300,8 @@ export class JigsawUsers {
    * they are deleted first, one by one) or another login besides the one that asks (`logins` is how many logins are verified for it; the one that asks may be one of them).
    */
   static removeError(has: { packages: number; logins: number }): string {
-    if (has.packages) return 'This account has packages: delete them first.';
-    if (has.logins > 1) return 'Other logins are verified for this account: take them away first.';
+    if (has.packages) return REASONS.hasPackages;
+    if (has.logins > 1) return REASONS.hasLogins;
     return '';
   }
 

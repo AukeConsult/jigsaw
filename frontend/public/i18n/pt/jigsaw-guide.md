@@ -40,7 +40,7 @@ Escolha sobre o que quer ler. O botão **Ajuda** numa página abre a ajuda dessa
 
 ## Bom saber
 
-- Com a [licença completa](/play/info/help/license) pode definir você mesmo uma imagem por dia como **Ver público**, de modo a que todos a possam jogar. Para publicar mais, tem de ser aprovado como **Publicador**: envie um e-mail para [karinauke2@gmail.com](mailto:karinauke2@gmail.com) e peça.
+- Com a [licença completa](/play/info/help/license) pode definir você mesmo uma imagem por dia como **Ver público**, de modo a que todos a possam jogar. Para publicar mais, tem de ser aprovado como **Publicador**: envie um e-mail para [karinauke2@gmail.com](mailto:karinauke2@gmail.com) e peça. A licença completa chega em breve.
 - Também pode partilhar uma imagem privada com amigos: prima **Partilhar** por baixo dela. Quem receber a ligação pode jogá-la. Onde publicar a ligação, a imagem é mostrada.
 - **Karin's jigsaw não é um cofre.** Uma imagem privada não aparece listada para os outros, mas quem tiver uma ligação direta para ela, ou para uma ronda dela, pode vê-la, e uma ligação pode ser reencaminhada.
 - Pode jogar e adicionar imagens sem indicar um nome. Ficam guardadas para este navegador e são removidas após 30 dias sem utilização. Indique o seu nome para as manter. Uma conta sem nome não partilha nada. Uma conta com nome só é privada depois de a verificar com um início de sessão.

@@ -96,6 +96,8 @@ A price can be in any currency the app knows (`CURRENCIES`, all with two decimal
 
 `deploy-secrets.mjs` puts the keys in the secrets (and stops when `PAYMENT=on` and one is missing; a secret with no key yet holds `not-set`).
 
+**While `PAYMENT` is off the help says the full license is coming soon** (written text, it does not follow the setting): in every language, `help/license.md`, the sentence about the license in `jigsaw-guide.md` and in `help/mine/pictures.md`. Take it away when paying is switched on.
+
 **In Stripe, by hand:** a webhook address `https://karins-jigsaw.web.app/jigsaw/api/payments/webhook` for `payment_intent.succeeded`, `payment_intent.payment_failed` and `charge.refunded`.
 
 **On this computer**, with test keys and `npm run dev`:

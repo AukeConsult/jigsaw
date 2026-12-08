@@ -1,3 +1,5 @@
+import { Reasons } from './reasons';
+
 
 // The settings of a placed object. The jigsaw only places pieces, which are square figures: a name and a size is all an object has.
 
@@ -48,7 +50,7 @@ export class BaseObject {
     const d = this.data;
     const name = typeof d.name === 'string' ? d.name.trim() : '';
     if (!name) return 'Give the object a name.';
-    if (name.length > OBJECT_MAX_NAME) return `The name can be at most ${OBJECT_MAX_NAME} characters.`;
+    if (name.length > OBJECT_MAX_NAME) return Reasons.say('nameLong', { max: OBJECT_MAX_NAME });
     for (const [label, value] of [['Width', d.width], ['Height', d.height]] as const) {
       if (typeof value !== 'number' || !Number.isInteger(value) || value < OBJECT_MIN_SIDE || value > OBJECT_MAX_SIDE) {
         return `${label} must be a whole number of pixels from ${OBJECT_MIN_SIDE} to ${OBJECT_MAX_SIDE}.`;

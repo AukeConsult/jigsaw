@@ -35,7 +35,6 @@
   "inPackage": "In einem Paket",
   "recommend": "Empfehlen",
   "unrecommend": "Aus Empfohlen entfernen",
-  "recommendedFull": "Du kannst {{ max }} empfohlene Bilder haben: entferne zuerst bei einem die Markierung.",
   "couldNotRecommend": "Das Puzzle konnte nicht geändert werden: nur der Besitzer kann das.",
   "changing": "Wird geändert …",
   "visibilityChanged": "{{ count }} geändert",
@@ -86,6 +85,5 @@
     "cannotUndo": "Das lässt sich nicht rückgängig machen.",
     "yes": "Ja, Konto löschen",
     "failed": "Das Konto konnte nicht gelöscht werden: versuche es noch einmal."
-  },
-  "publishTooSoon": "Mit der Volllizenz kannst du ein Bild pro Tag öffentlich machen: Versuche es später noch einmal."
+  }
 }

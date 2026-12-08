@@ -8,6 +8,7 @@ import { JigsawMotives, MotiveLevel } from './motive';
 import { JigsawKind, JigsawKinds, PICTURE_MAX_SIDE } from './jigsaw-kind';
 import { CutShape, CutShapes } from './cut-shape';
 import { PictureVersions } from './picture-version';
+import { REASONS, Reasons } from './reasons';
 
 // A saved jigsaw: its settings, and the check of what comes from outside.
 
@@ -175,7 +176,7 @@ export class JigsawSettings {
   static readonly DEFAULT_BACK_COLOR = '#ffffff';
 
   /** What is said when a change is refused because the jigsaw has been played. */
-  static readonly PLAYED_MESSAGE = 'This jigsaw has been played: its size, pieces, picture, difficulty and clock can not change.';
+  static readonly PLAYED_MESSAGE = REASONS.played;
 
   /**
    * Whether a change of a jigsaw that has been played touches what every round of it shares: its size, its cut into pieces (the grid and the store), its difficulty or its
@@ -277,8 +278,8 @@ export class JigsawSettings {
   error(): string {
     const input = this.input;
     const name = typeof input.name === 'string' ? input.name.trim() : '';
-    if (!name) return 'Give the jigsaw a name.';
-    if (name.length > JIGSAW_MAX_NAME) return `The name can be at most ${JIGSAW_MAX_NAME} characters.`;
+    if (!name) return REASONS.jigsawName;
+    if (name.length > JIGSAW_MAX_NAME) return Reasons.say('nameLong', { max: JIGSAW_MAX_NAME });
     if (input.author !== undefined && (typeof input.author !== 'string' || input.author.trim().length > JIGSAW_MAX_NAME)) return `The author can be at most ${JIGSAW_MAX_NAME} characters.`;
     if (input.ownerUid !== undefined && (typeof input.ownerUid !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(input.ownerUid))) return 'The owner must be the id of an account.';
     const kind = JigsawKinds.error(input.kind);
@@ -291,7 +292,7 @@ export class JigsawSettings {
       return `The name of the picture file can be at most ${JIGSAW_MAX_PICTURE_NAME} characters.`;
     }
     if (input.description !== undefined && (typeof input.description !== 'string' || input.description.trim().length > JIGSAW_MAX_DESCRIPTION)) {
-      return `The description can be at most ${JIGSAW_MAX_DESCRIPTION} characters.`;
+      return Reasons.say('descriptionLong', { max: JIGSAW_MAX_DESCRIPTION });
     }
     if (input.categories !== undefined) {
       const bad = JigsawCategories.error(input.categories);

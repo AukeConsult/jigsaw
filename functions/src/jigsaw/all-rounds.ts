@@ -3,6 +3,7 @@ import { ChallengeListing, Challenges, JigsawSpec, PlaySpec, Plays } from "../mo
 import { apiRouter, askerOf, bad } from "../common/http";
 import type { ChallengeStore } from "./challenge-store";
 import { PlayStore, UserGame, gameOf, namedJigsaw } from "./plays";
+import { REASONS } from "../models/shared/reasons";
 
 // Everybody's rounds (`/play/rounds`) and their challenges. The rounds are read the last worked on first, a batch at a time, keeping what the asker may see; the challenges are read from their documents (`ChallengeSpec`).
 
@@ -186,7 +187,7 @@ export function challengesRouter(plays: PlayStore, challenges: ChallengeStore, d
   router.get("/:jigsawId/:playId", async (req, res) => {
     const [jigsaw] = await deps.jigsaws([req.params.jigsawId]);
     const lead = jigsaw && (await plays.get(jigsaw.id, req.params.playId))?.play;
-    if (!jigsaw || !lead || (await deps.noShare(jigsaw))) return bad(res, "No such challenge.", 404);
+    if (!jigsaw || !lead || (await deps.noShare(jigsaw))) return bad(res, REASONS.noChallenge, 404);
     const rounds = lead.challengeId ? await plays.ofChallenge(jigsaw.id, lead.challengeId) : [lead];
     const document = lead.challengeId && lead.challengeOwner ? await challenges.get(lead.challengeOwner, lead.challengeId) : null;
     const isPrivate = Plays.onlyPrivate(jigsaw) || (document?.private ?? Plays.isPrivate(lead, jigsaw));

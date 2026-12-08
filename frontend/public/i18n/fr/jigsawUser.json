@@ -35,7 +35,6 @@
   "inPackage": "Dans un pack",
   "recommend": "Recommander",
   "unrecommend": "Retirer de Recommandé",
-  "recommendedFull": "Tu peux avoir {{ max }} images recommandées : retire d’abord la marque de l’une d’elles.",
   "couldNotRecommend": "Impossible de modifier le puzzle : seul son propriétaire le peut.",
   "changing": "Modification…",
   "visibilityChanged": "{{ count }} modifié(s)",
@@ -86,6 +85,5 @@
     "cannotUndo": "Cette action est irréversible.",
     "yes": "Oui, supprimer le compte",
     "failed": "Impossible de supprimer le compte : réessaie."
-  },
-  "publishTooSoon": "Avec la licence complète, tu peux rendre publique une image par jour : réessaie plus tard."
+  }
 }

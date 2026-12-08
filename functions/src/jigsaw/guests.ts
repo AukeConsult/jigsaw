@@ -3,6 +3,7 @@ import { getFirestore } from "firebase-admin/firestore";
 import { Guests, GuestSpec, JigsawUserSpec, JigsawUsers, JIGSAW_GUESTS } from "../models";
 import type { PlayStore } from "./plays";
 import { apiRouter, askerOf, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // The guests an earlier version made (somebody who played without an account; an anonymous account is what such a visitor gets now, `anonymous.ts`): no guest is made any more. What is left is moving a guest's rounds
 // into the account of the device, and removing the guests that are never used again.
@@ -57,7 +58,7 @@ export function takeGuestRouter(guests: GuestStore, plays: PlayStore, userOf: (i
     const guestId = (req.body as { guestId?: unknown } | undefined)?.guestId;
     if (askerOf(req) !== userId) return bad(res, "Only the account itself can take the rounds of a guest.", 403);
     const user = JigsawUsers.idError(userId) ? null : await userOf(userId);
-    if (!user) return bad(res, "No such account.", 404);
+    if (!user) return bad(res, REASONS.noAccount, 404);
     if (!Guests.isId(guestId) || !(await guests.get(guestId))) return bad(res, "No such guest.", 404);
     const mine = new Set((await plays.listOfUser(userId)).map((r) => r.jigsawId));
     const theirs = await plays.listOfUser(guestId);

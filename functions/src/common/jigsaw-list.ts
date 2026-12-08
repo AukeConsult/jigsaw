@@ -3,6 +3,7 @@ import express from "express";
 import { DocumentStore, documentStore, findById } from "./document-store";
 import { JIGSAW_HEAD_FIELDS, JigsawSettings, JigsawInput, JigsawSpec, JigsawVisibilities } from "../models";
 import { apiRouter, askerOf, bad } from "./http";
+import { REASONS } from "../models/shared/reasons";
 
 /** Where the jigsaws are kept (Firestore in the app, a memory store in the tests). */
 export type JigsawStore = DocumentStore<JigsawInput, JigsawSpec> & {
@@ -62,7 +63,7 @@ export function jigsawListRouter(
   // one jigsaw by its id (for the page of a jigsaw, a round and the forms: they do not need the whole list); a jigsaw the person may not see is not there
   router.get("/:id", async (req, res) => {
     const one = await findById(store, req.params.id);
-    if (!one || !(await canSee(one, askerOf(req), req))) return bad(res, "No such jigsaw.", 404);
+    if (!one || !(await canSee(one, askerOf(req), req))) return bad(res, REASONS.noJigsaw, 404);
     res.json(await told(one, askerOf(req)));
   });
 
@@ -83,7 +84,7 @@ export function jigsawListRouter(
     }
     const saved = await store.update(req.params.id, read.input);
     if (!saved) {
-      bad(res, "No such jigsaw.", 404);
+      bad(res, REASONS.noJigsaw, 404);
       return;
     }
     res.json(await told(saved, askerOf(req)));
@@ -91,7 +92,7 @@ export function jigsawListRouter(
 
   router.delete("/:id", async (req, res) => {
     if (!(await store.remove(req.params.id))) {
-      bad(res, "No such jigsaw.", 404);
+      bad(res, REASONS.noJigsaw, 404);
       return;
     }
     res.status(204).end();

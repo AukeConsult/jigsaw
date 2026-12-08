@@ -28,7 +28,6 @@
   "difficultyTitle": "Quanto vicino al suo posto va lasciato un pezzo perché si incastri: più è facile, più può essere lontano",
   "picture": "Immagine",
   "changePicture": "Cambia immagine",
-  "recommendedFull": "Puoi avere {{ max }} immagini consigliate: togli prima il segno a una.",
   "takePhoto": "Scatta una foto",
   "cameraStarting": "Apertura della fotocamera…",
   "cameraDenied": "La fotocamera non è consentita. Consentila per questa pagina e riprova.",

@@ -15,7 +15,6 @@
   "difficultyTitle": "Hvor nær plassen en brikke må slippes for å klikke på plass: jo lettere, jo lenger unna kan den være",
   "picture": "Bilde",
   "changePicture": "Bytt bilde",
-  "recommendedFull": "Du kan ha {{ max }} anbefalte bilder: fjern merket på ett først.",
   "takePhoto": "Ta et bilde",
   "cameraStarting": "Åpner kameraet…",
   "cameraDenied": "Kameraet er ikke tillatt. Tillat det for denne siden og prøv igjen.",

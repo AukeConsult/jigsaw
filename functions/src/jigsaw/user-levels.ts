@@ -4,6 +4,7 @@ import { JigsawUsers, UserLevel, UserLevels } from "../models";
 import type { UserStore } from "./jigsaw-users";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
+import { REASONS } from "../models/shared/reasons";
 
 // The level of the account that asks (the header `X-Jigsaw-User`; the gate has seen that the login may act as it when it needs one), and the route an admin sets levels with.
 
@@ -60,7 +61,7 @@ export function userLevelRouter(users: UserStore, levels: Levels, onChanged: (us
     const level = (req.body as { level?: unknown } | undefined)?.level;
     if (!UserLevels.is(level)) return bad(res, UserLevels.error(level));
     const target = await users.get(req.params.id);
-    if (!target) return bad(res, "No such account.", 404);
+    if (!target) return bad(res, REASONS.noAccount, 404);
     const notVerified = UserLevels.setError(target, level);
     if (notVerified) return bad(res, notVerified, 409);
     const otherAdmins = UserLevels.otherAdmins(await adminsAmong(users), target.id);
@@ -69,7 +70,7 @@ export function userLevelRouter(users: UserStore, levels: Levels, onChanged: (us
     const changed = await users.update(target.id, { level });
     levels.forget(target.id);
     onChanged(target.id); // the gate keeps an account 10 seconds: an account that is an admin now must not be refused as what it was before
-    if (!changed || changed === "taken") return bad(res, "No such account.", 404);
+    if (!changed || changed === "taken") return bad(res, REASONS.noAccount, 404);
     res.json(JigsawUsers.publicOf(changed));
   });
   return router;

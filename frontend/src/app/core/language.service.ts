@@ -109,6 +109,8 @@ export class LanguageService {
     this.lang.set(chosen);
     this.transloco.setActiveLang(chosen);
     document.documentElement.lang = chosen;
+    // why something was refused may be said on any page, at any moment (`reasonText`), so those texts are there for every language that is shown (not at once: the loader may not be asked while this service is made)
+    void Promise.resolve().then(() => this.transloco.load(`reasons/${chosen}`).subscribe());
   }
 
   private async ask(): Promise<void> {

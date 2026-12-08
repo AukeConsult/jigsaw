@@ -17,6 +17,8 @@ import { SNAP_LEVELS, SnapLevelKey } from '../snap-level';
 import { CategoryTags } from '../category-tags/category-tags';
 import { apiError } from '../../core/api-error';
 import { BackLink } from '../../back-link/back-link';
+import { reasonText } from '../../core/reason';
+import { REASONS } from '../../models/shared/reasons';
 
 /** How many pictures can be made into jigsaws at one time (each is cut and drawn in the browser, so many at once would take long). */
 export const BATCH_MAX = 30;
@@ -68,7 +70,7 @@ export interface BatchItem {
 @Component({
   selector: 'app-jigsaw-batch',
   imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags, BackLink, LanguageField],
-  providers: [provideTranslocoScope('jigsawBatch')],
+  providers: [provideTranslocoScope('jigsawBatch', 'jigsawLevels')],
   templateUrl: './jigsaw-batch.html',
 })
 export class JigsawBatch implements OnDestroy {
@@ -200,6 +202,6 @@ export class JigsawBatch implements OnDestroy {
 
 /** Why something failed, in words (the API says why when it can). */
 function reasonOf(err: unknown): string {
-  if (err instanceof HttpErrorResponse) return apiError(err) ?? `${err.status} ${err.statusText}`.trim();
-  return err instanceof Error ? err.message : 'Something went wrong.';
+  if (err instanceof HttpErrorResponse) return reasonText(apiError(err), `${err.status} ${err.statusText}`.trim());
+  return reasonText((err instanceof Error && err.message) || REASONS.other);
 }

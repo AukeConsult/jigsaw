@@ -5,6 +5,7 @@ import { JIGSAW_VISIBILITIES, JigsawVisibility } from './jigsaw-settings';
 import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from './language';
 import { DEFAULT_CURRENCY } from './locale';
 import { JigsawIndex, JigsawQuery, JigsawSummary, NO_OWNER } from './jigsaw-search';
+import { REASONS, Reasons } from './reasons';
 
 // A tile of the home page. The home page is a list of tiles, and a tile is a picture, a piece of information, an offer or a package. `FeedItem` is the parent: what every tile has is here, and each kind
 // overrides small hooks (what is wrong with it, where a press leads, where it goes among the pictures) instead of a branch on the kind anywhere. A picture is made from what a search found
@@ -193,7 +194,7 @@ export abstract class FeedItem {
   error(): string {
     if (!ID.test(this.id)) return 'Not a tile id.';
     if (this.slot !== undefined && (!Number.isInteger(this.slot) || this.slot < 0)) return 'A place is a whole number of pictures, 0 or more.';
-    if (this.from !== undefined && this.to !== undefined && this.to < this.from) return 'It expires before it is shown from.';
+    if (this.from !== undefined && this.to !== undefined && this.to < this.from) return REASONS.expiresFirst;
     return this.extraError();
   }
 
@@ -305,7 +306,7 @@ export abstract class KeptItem extends FeedItem {
   protected override extraError(): string {
     const d = this.data;
     if (!JigsawLanguages.is(d.masterLanguage)) return `The language you write in must be one of ${JIGSAW_LANGUAGES.map((l) => l.code).join(', ')}.`;
-    if (!this.master || !this.master.title.trim()) return `A title of 1 to ${FEED_TITLE_MAX} letters.`;
+    if (!this.master || !this.master.title.trim()) return Reasons.say('titleLength', { max: FEED_TITLE_MAX });
     if (d.texts.length !== new Set(d.texts.map((t) => t.language)).size) return 'One entry for each language.';
     return this.kindError();
   }
@@ -325,7 +326,7 @@ export class InfoItem extends KeptItem {
   }
 
   protected override kindError(): string {
-    if (!this.master?.text) return `The words of an information: 1 to ${FEED_TEXT_MAX} letters.`;
+    if (!this.master?.text) return Reasons.say('infoWords', { max: FEED_TEXT_MAX });
     return FeedItems.routeError(this.data.route);
   }
 
@@ -345,9 +346,9 @@ export class OfferItem extends KeptItem {
   }
 
   protected override kindError(): string {
-    if (!this.master?.label) return `The mark of an offer: 1 to ${FEED_LABEL_MAX} letters.`;
-    if (!this.data.route && !this.data.link) return 'An offer leads somewhere: a page of the site or a link.';
-    if (this.data.link && !/^https:\/\/[^\s]+$/.test(this.data.link)) return 'A link starts with https://.';
+    if (!this.master?.label) return Reasons.say('offerMark', { max: FEED_LABEL_MAX });
+    if (!this.data.route && !this.data.link) return REASONS.offerLeads;
+    if (this.data.link && !/^https:\/\/[^\s]+$/.test(this.data.link)) return REASONS.httpsLink;
     return FeedItems.routeError(this.data.route);
   }
 
@@ -402,8 +403,8 @@ export class PackageItem extends KeptItem {
 
   protected override kindError(): string {
     const d = this.data;
-    if (d.price !== undefined && (!Number.isInteger(d.price) || d.price < 0 || d.price > FEED_PRICE_MAX)) return 'A price is a whole number of cents, 0 or more.';
-    if (d.currency !== undefined && !/^[A-Z]{3}$/.test(d.currency)) return 'A currency is three capital letters, for example EUR.';
+    if (d.price !== undefined && (!Number.isInteger(d.price) || d.price < 0 || d.price > FEED_PRICE_MAX)) return REASONS.price;
+    if (d.currency !== undefined && !/^[A-Z]{3}$/.test(d.currency)) return REASONS.currency;
     if (d.categories !== undefined && JigsawCategories.error(d.categories)) return JigsawCategories.error(d.categories);
     return '';
   }

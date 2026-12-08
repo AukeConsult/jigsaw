@@ -35,7 +35,6 @@
   "inPackage": "In een pakket",
   "recommend": "Aanbevelen",
   "unrecommend": "Uit Aanbevolen halen",
-  "recommendedFull": "Je kunt {{ max }} aanbevolen afbeeldingen hebben: haal eerst bij één het merkje weg.",
   "couldNotRecommend": "De puzzel kon niet worden gewijzigd: alleen de eigenaar kan dat.",
   "changing": "Bezig met wijzigen…",
   "visibilityChanged": "{{ count }} gewijzigd",
@@ -86,6 +85,5 @@
     "cannotUndo": "Dit kan niet ongedaan worden gemaakt.",
     "yes": "Ja, account verwijderen",
     "failed": "Het account kon niet worden verwijderd: probeer het opnieuw."
-  },
-  "publishTooSoon": "Met de volledige licentie kun je één afbeelding per dag openbaar maken: probeer het later opnieuw."
+  }
 }

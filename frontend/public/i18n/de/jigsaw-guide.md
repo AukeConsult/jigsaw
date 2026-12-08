@@ -40,7 +40,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 
 ## Gut zu wissen
 
-- Mit der [Volllizenz](/play/info/help/license) kannst du selbst ein Bild pro Tag auf **Öffentlich zeigen** stellen, damit alle es spielen können. Um mehr zu veröffentlichen, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum.
+- Mit der [Volllizenz](/play/info/help/license) kannst du selbst ein Bild pro Tag auf **Öffentlich zeigen** stellen, damit alle es spielen können. Um mehr zu veröffentlichen, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum. Die Volllizenz kommt bald.
 - Du kannst ein privates Bild auch mit Freunden teilen: Tippe darunter auf **Teilen**. Jeder, der den Link bekommt, kann es spielen. Dort, wo du den Link veröffentlichst, wird das Bild gezeigt.
 - **Karin's jigsaw ist kein Tresor.** Ein privates Bild steht nicht in den Listen anderer, aber wer einen direkten Link zu ihm oder zu einer Runde davon hat, kann es sehen, und ein Link kann weitergegeben werden.
 - Du kannst ohne Angabe eines Namens spielen und Bilder hinzufügen. Sie werden für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung entfernt. Gib deinen Namen an, um sie zu behalten. Ein Konto ohne Namen teilt nichts. Ein Konto mit Namen ist erst privat, wenn du es mit einer Anmeldung bestätigt hast.

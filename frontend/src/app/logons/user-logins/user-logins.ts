@@ -7,8 +7,8 @@ import { LinkCodes, UserLogon } from '../../models/shared/logon';
 import { AuthService } from '../auth.service';
 import { LogonLanding } from '../logon-landing';
 import { LogonsService } from '../logons.service';
-import { apiError } from '../../core/api-error';
 import { AccountEdit } from '../../jigsaw/account-edit';
+import { refusalText } from '../../core/reason';
 
 /**
  * The logins of the user who plays, in the edit form on the page of the account (`/play/account`): the list of the Firebase accounts that are verified for it (any one of them is enough to use it; the person is signed in with one at a time). A user with no login is open to
@@ -80,7 +80,7 @@ export class UserLogins {
   }
 
   private reason(err: unknown): string {
-    return apiError(err) ?? tr('logons.userLogins.failed', 'That did not work: try again.');
+    return refusalText(err, tr('logons.userLogins.failed', 'That did not work: try again.'));
   }
 
   /** The name that shows which login is signed in: the name of the account, else its address. */

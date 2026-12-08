@@ -1,4 +1,5 @@
 import express from "express";
+import { REASONS } from "../models/shared/reasons";
 
 // What the routes of the API share about requests and answers.
 //
@@ -49,5 +50,5 @@ export function apiRouter(options?: express.RouterOptions): express.Router {
 export const answerFailure: express.ErrorRequestHandler = (err, req, res, next) => {
   if (res.headersSent || (err as { expose?: boolean }).expose) return next(err);
   console.error(`Could not answer ${req.method} ${req.path}`, err);
-  bad(res, "Try again.", 503);
+  bad(res, REASONS.tryAgain, 503);
 };

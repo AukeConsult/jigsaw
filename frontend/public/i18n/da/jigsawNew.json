@@ -15,7 +15,6 @@
   "difficultyTitle": "Hvor tæt på pladsen en brik skal slippes for at klikke på plads: jo lettere, jo længere væk kan den være",
   "picture": "Billede",
   "changePicture": "Skift billede",
-  "recommendedFull": "Du kan have {{ max }} anbefalede billeder: fjern mærket på et først.",
   "takePhoto": "Tag et foto",
   "cameraStarting": "Åbner kameraet…",
   "cameraDenied": "Kameraet er ikke tilladt. Tillad det for denne side og prøv igen.",

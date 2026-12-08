@@ -14,5 +14,10 @@
   "scrollDown": "Rulla bitarna nedåt",
   "dragHint": "Dra en bit till bilden",
   "addHere": "Lägg bitarna här",
+  "hintSnap": "Släpp en bit nära dess plats så klickar den på plats.",
+  "hintStick": "Bitar som passar ihop sitter ihop.",
+  "hintHelp": "Behöver du hjälp? Välj i menyn:",
+  "hintPicture": ": en liten kopia av den färdiga bilden, som du kan flytta",
+  "hintEdges": ": visar bara hörn- och kantbitarna",
   "halfway": "Halvvägs!"
 }

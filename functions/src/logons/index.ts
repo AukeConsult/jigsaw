@@ -8,6 +8,7 @@ import { linkRouter } from "./link";
 import { LinkCodeStore, firestoreLinkCodes } from "./link-codes";
 import { TokenVerifier, firebaseVerifier, requireAuth, tokenOf, verifiedToken } from "./require-auth";
 import { apiRouter, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // Everything about people who sign in with Firebase lives in this folder: the check of the token (`require-auth.ts`), the account kept for each person, shared with Seven Friends
 // (`account-store.ts`, the model is `models/shared/logon.ts`), the route that the page calls after it has signed in, and what makes a jigsaw user verified by Firebase accounts: the gate in
@@ -57,7 +58,7 @@ export function createLogons(users: UserStore, deps: LogonDeps = {}): Logons {
       res.json(answer);
     } catch (err) {
       console.error("Could not keep the account", err);
-      bad(res, "Could not keep your account: try again.", 500);
+      bad(res, REASONS.notKept, 500);
     }
   });
 

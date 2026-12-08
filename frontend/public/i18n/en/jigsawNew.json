@@ -28,7 +28,6 @@
   "difficultyTitle": "How close a piece must be dropped to its place to click into it: the easier, the farther away it can be",
   "picture": "Picture",
   "changePicture": "Change picture",
-  "recommendedFull": "You can have {{ max }} recommended pictures: take the mark off one first.",
   "takePhoto": "Take a photo",
   "cameraStarting": "Opening the camera…",
   "cameraDenied": "The camera is not allowed. Allow it for this page and try again.",

@@ -35,7 +35,6 @@
   "inPackage": "I en pakke",
   "recommend": "Anbefal",
   "unrecommend": "Fjern fra Anbefalt",
-  "recommendedFull": "Du kan ha {{ max }} anbefalte bilder: fjern merket på ett først.",
   "couldNotRecommend": "Kunne ikke endre puslespillet: bare eieren kan.",
   "changing": "Endrer …",
   "visibilityChanged": "Endret {{ count }}",
@@ -86,6 +85,5 @@
     "cannotUndo": "Dette kan ikke angres.",
     "yes": "Ja, slett kontoen",
     "failed": "Kunne ikke slette kontoen: prøv igjen."
-  },
-  "publishTooSoon": "Med full lisens kan du gjøre ett bilde offentlig om dagen: prøv igjen senere."
+  }
 }

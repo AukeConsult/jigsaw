@@ -35,7 +35,6 @@
   "inPackage": "I ett paket",
   "recommend": "Rekommendera",
   "unrecommend": "Ta bort från Rekommenderat",
-  "recommendedFull": "Du kan ha {{ max }} rekommenderade bilder: ta bort märkningen på en först.",
   "couldNotRecommend": "Kunde inte ändra pusslet: bara ägaren kan.",
   "changing": "Ändrar …",
   "visibilityChanged": "Ändrade {{ count }}",
@@ -86,6 +85,5 @@
     "cannotUndo": "Det går inte att ångra.",
     "yes": "Ja, ta bort kontot",
     "failed": "Det gick inte att ta bort kontot: försök igen."
-  },
-  "publishTooSoon": "Med full licens kan du göra en bild offentlig om dagen: försök igen senare."
+  }
 }

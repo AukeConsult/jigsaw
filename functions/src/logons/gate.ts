@@ -5,6 +5,7 @@ import { AccountDirectory } from "./account-directory";
 import { TokenVerifier, verifiedToken } from "./require-auth";
 import { TtlCache } from "../common/ttl-cache";
 import { ROUND_HEADER, askerOf, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // The gate in front of the API: a jigsaw user that has verified Firebase accounts is used only by somebody signed in with one of them. The token is sent with every call (when somebody is signed
 // in) and this decides, from the user the call acts as, whether it is needed: a user with no verified account ignores it, as before. The user a call acts as is the one in the header `X-Jigsaw-User`
@@ -142,13 +143,13 @@ export function createGate(deps: { verifier: TokenVerifier; users: UserStore; di
           return next();
         }
         return void (who
-          ? res.status(403).json({ error: "This account belongs to other logins: sign in with one of them.", code: "wrong-logon" })
-          : res.status(401).json({ error: "This account needs a login: sign in first.", code: "logon-required" }));
+          ? res.status(403).json({ error: REASONS.otherLogins, code: "wrong-logon" })
+          : res.status(401).json({ error: REASONS.needsLogin, code: "logon-required" }));
       }
       next();
     } catch (err) {
       console.error("Could not tell who may act as a user", err);
-      bad(res, "Try again.", 503);
+      bad(res, REASONS.tryAgain, 503);
     }
   };
 

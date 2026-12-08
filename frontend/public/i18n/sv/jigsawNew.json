@@ -15,7 +15,6 @@
   "difficultyTitle": "Hur nära platsen en bit måste släppas för att klicka på plats: ju lättare, desto längre bort kan den vara",
   "picture": "Bild",
   "changePicture": "Byt bild",
-  "recommendedFull": "Du kan ha {{ max }} rekommenderade bilder: ta bort märkningen på en först.",
   "takePhoto": "Ta ett foto",
   "cameraStarting": "Öppnar kameran…",
   "cameraDenied": "Kameran är inte tillåten. Tillåt den för den här sidan och försök igen.",

@@ -7,6 +7,7 @@ import { Puzzle, STICK_TOLERANCE_PX } from './puzzle';
 import { STORE_LEFT } from './placed';
 import { JigsawUsers } from './jigsaw-user';
 import { CutShape, CutShapes } from './cut-shape';
+import { REASONS } from './reasons';
 
 // A play: one game of a jigsaw, by one user. The jigsaw is what is fixed (its picture, size, grid and the cut into pieces, and the defaults of difficulty and look);
 // a play holds what a person changes while playing: where the pieces are, how far the game has come, and the few settings a player may choose for themselves.
@@ -333,12 +334,12 @@ export class Plays {
 
   /** The reason a user may not start a round at this size because they solved it at that size already, or '' (a number of pieces solved is not played twice, another is). Without a size (a ready jigsaw) any solved round blocks. */
   static blockedBy(rounds: readonly Pick<PlaySpec, 'status' | 'total'>[], total?: number): string {
-    return rounds.some((p) => p.status === 'solved' && (total === undefined || p.total === total)) ? 'You have solved this jigsaw: it cannot be played again.' : '';
+    return rounds.some((p) => p.status === 'solved' && (total === undefined || p.total === total)) ? REASONS.solved : '';
   }
 
   /** The reason a user may not start another round of a picture because one is going (a piece moved, not solved), or ''. A round that is only opened is replaced instead. */
   static goingError(rounds: readonly Pick<PlaySpec, 'status' | 'fresh'>[]): string {
-    return rounds.some((p) => p.status !== 'solved' && !p.fresh) ? 'You have a round of this picture going: finish it or delete it to start another.' : '';
+    return rounds.some((p) => p.status !== 'solved' && !p.fresh) ? REASONS.going : '';
   }
 
   /** How many of the pieces are in their own place, of how many there are, for these positions. A piece that has no position is not in place. */

@@ -2,6 +2,7 @@ import { NextFunction, Request, RequestHandler, Response } from "express";
 import { getAuth } from "firebase-admin/auth";
 import { LogonToken } from "../models";
 import { bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 /** Checks a Firebase ID token and answers what it says; throws when it is not good. (In the app Firebase checks it, in the tests a fake does.) */
 export interface TokenVerifier {
@@ -57,11 +58,11 @@ export async function verifiedToken(req: Request, verifier: TokenVerifier): Prom
 export function requireAuth(verifier: TokenVerifier): RequestHandler {
   return async (req: Request, res: Response, next: NextFunction) => {
     const bearer = bearerOf(req);
-    if (!bearer) return bad(res, "Sign in first.", 401);
+    if (!bearer) return bad(res, REASONS.signIn, 401);
     try {
       res.locals.token = await verifier.verify(bearer);
     } catch {
-      return bad(res, "Your sign-in is not valid any more: sign in again.", 401);
+      return bad(res, REASONS.signInAgain, 401);
     }
     next();
   };

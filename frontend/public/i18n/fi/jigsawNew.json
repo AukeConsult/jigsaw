@@ -15,7 +15,6 @@
   "difficultyTitle": "Kuinka lähelle paikkaansa pala on pudotettava, jotta se napsahtaa paikalleen: mitä helpompi, sitä kauempaa se käy",
   "picture": "Kuva",
   "changePicture": "Vaihda kuva",
-  "recommendedFull": "Sinulla voi olla {{ max }} suositeltua kuvaa: poista ensin yhden merkintä.",
   "takePhoto": "Ota valokuva",
   "cameraStarting": "Avataan kameraa…",
   "cameraDenied": "Kameran käyttöä ei ole sallittu. Salli se tälle sivulle ja yritä uudelleen.",

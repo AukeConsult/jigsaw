@@ -3,6 +3,7 @@ import express from "express";
 import { AccountLimits, BoughtPackage, BoughtPackages, JIGSAW_BOUGHT, JIGSAW_USERS, PackageItem, Verifiable } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
+import { REASONS } from "../models/shared/reasons";
 
 // The packages a person has got or bought: `jigsaw-users/<id>/bought-packages`. No money is taken (payment is not built, see `BoughtPackages`).
 
@@ -79,7 +80,7 @@ export function boughtRouter(deps: BoughtDeps): express.Router {
     const me = askerOf(req);
     if (me !== id && !(await deps.isAdmin(me))) return bad(res, "These are another account's packages.", 403);
     const account = await deps.accountOf(id);
-    if (!account) return bad(res, "No such account.", 404);
+    if (!account) return bad(res, REASONS.noAccount, 404);
     res.locals.account = account;
     next();
   });
@@ -94,7 +95,7 @@ export function boughtRouter(deps: BoughtDeps): express.Router {
     const limit = (await deps.isAdmin(askerOf(req))) ? "" : AccountLimits.packageError(res.locals.account as Verifiable);
     if (limit) return bad(res, limit, 403);
     const pack = await deps.packageFor(packageId, id);
-    if (!pack) return bad(res, "No such package.", 404);
+    if (!pack) return bad(res, REASONS.noPackage, 404);
     await deps.bought.add(id, BoughtPackages.of(pack, deps.now()));
     res.status(201).json({ packageId });
   });

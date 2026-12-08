@@ -4,6 +4,7 @@
 
 import { JigsawVisibilities } from './jigsaw-settings';
 import { UserLevel, UserLevels } from './user-level';
+import { REASONS, Reasons } from './reasons';
 
 /** how many uploaded pictures an account that is not verified can have (pictures and ready jigsaws; deleting one makes room) */
 export const UNVERIFIED_PICTURES_MAX = 5;
@@ -14,12 +15,8 @@ export const PRIVATE_PICTURES_MAX = 20;
 export const LICENSE_PRIVATE_PICTURES = 250;
 /** how long after an account has made a picture public by its license it may make the next one (milliseconds): 24 hours, not a calendar day */
 export const LICENSE_PUBLISH_EVERY_MS = 24 * 60 * 60 * 1000;
-/** what the server says to a license that has had its turn (the page says it in the person's language) */
-export const PUBLISH_WAIT = 'With the full license you can make one picture public a day: try again later.';
 /** the most pictures of one owner that are in the category Recommended at a time */
 export const RECOMMENDED_PICTURES_MAX = 5;
-/** what the server says when there is no room (the page says it in the person's language) */
-export const RECOMMENDED_FULL = `You can have ${RECOMMENDED_PICTURES_MAX} recommended pictures: take the mark off one first.`;
 
 /** The part of an account that says whether it is verified: the verified logins on the server (`firebaseUids`), `protected` as the page gets it. */
 export interface Verifiable {
@@ -30,7 +27,7 @@ export interface Verifiable {
 export class AccountLimits {
   /** Why one more picture of an owner who has `has` recommended ones may not be recommended, or ''. It is for everybody, publishers and admins too. */
   static recommendedError(has: number): string {
-    return has < RECOMMENDED_PICTURES_MAX ? '' : RECOMMENDED_FULL;
+    return has < RECOMMENDED_PICTURES_MAX ? '' : Reasons.say('recommendedFull', { max: RECOMMENDED_PICTURES_MAX });
   }
 
   /** How many pictures that are not public a verified account that is no publisher can have. */
@@ -42,7 +39,7 @@ export class AccountLimits {
   static privateError(level: UserLevel, visibility: string | undefined, has: number, licensed = false): string {
     const max = AccountLimits.privateMax(licensed);
     if (UserLevels.mayPublish(level) || !JigsawVisibilities.restricted(visibility) || has < max) return '';
-    return `You can have ${max} pictures that are not public: delete one to add another.`;
+    return Reasons.say('privateFull', { max: max });
   }
 
   /** When an account that last made a picture public by its license at `publishedAt` may make the next one, or null when it may now. */
@@ -62,11 +59,11 @@ export class AccountLimits {
 
   /** The reason this account may not add a package, or ''. */
   static packageError(account: Verifiable | null | undefined): string {
-    return AccountLimits.verified(account) ? '' : 'Only a locked account can add packages: lock the account with user name and password first.';
+    return AccountLimits.verified(account) ? '' : REASONS.packagesLocked;
   }
 
   /** The reason this account may not have one more uploaded picture when it has `has` of them, or ''. */
   static pictureError(account: Verifiable | null | undefined, has: number): string {
-    return AccountLimits.verified(account) || has < UNVERIFIED_PICTURES_MAX ? '' : `An account that is open to everyone can have ${UNVERIFIED_PICTURES_MAX} uploaded pictures: lock it with user name and password, or delete one.`;
+    return AccountLimits.verified(account) || has < UNVERIFIED_PICTURES_MAX ? '' : Reasons.say('openPictures', { max: UNVERIFIED_PICTURES_MAX });
   }
 }

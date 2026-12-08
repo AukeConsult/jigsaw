@@ -1,8 +1,8 @@
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { apiError } from '../../core/api-error';
 import { tr } from '../../core/i18n';
 import { JigsawUserService } from '../jigsaw-user.service';
+import { refusalText } from '../../core/reason';
 
 /**
  * **Asking before an account is deleted, and deleting it**: what goes with it, that it cannot be undone, Yes and Cancel. The one such question, framed by the account page (the account that plays), the page of the
@@ -40,7 +40,7 @@ export class DeleteAccount {
       await this.users.remove(id);
       this.deleted.emit();
     } catch (err) {
-      this.error.set(apiError(err) ?? tr('jigsawUser.deleteAccount.failed', 'Could not delete the account: try again.'));
+      this.error.set(refusalText(err, tr('jigsawUser.deleteAccount.failed', 'Could not delete the account: try again.')));
       this.busy.set(false);
     }
   }

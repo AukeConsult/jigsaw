@@ -3,6 +3,7 @@ import { AiUsage, FEED_LABEL_MAX, JIGSAW_MAX_DESCRIPTION, JIGSAW_MAX_NAME, Jigsa
 import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { Translator } from "./translator";
+import { REASONS } from "../models/shared/reasons";
 
 // Translating the name and the description of a picture. The page only names the picture: the words are read here, from what is saved, so nobody can have a text of their own translated, and all AI is the
 // service's (rule 15 of CLAUDE.md).
@@ -62,7 +63,7 @@ export function jigsawTranslateRouter(deps: TranslateDeps): express.Router {
   router.post("/", async (req, res) => {
     const id = (req.params as { id: string }).id;
     const jigsaw = await deps.jigsawById(id);
-    if (!jigsaw || !(await deps.maySee(jigsaw, req))) return bad(res, "No such jigsaw.", 404);
+    if (!jigsaw || !(await deps.maySee(jigsaw, req))) return bad(res, REASONS.noJigsaw, 404);
     const to = JigsawTexts.lacking(jigsaw);
     if (!to.length) return void res.json({ translations: jigsaw.translations ?? {} });
 

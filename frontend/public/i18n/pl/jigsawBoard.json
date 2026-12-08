@@ -14,5 +14,10 @@
   "scrollDown": "Przewiń elementy w dół",
   "dragHint": "Przeciągnij element na obrazek",
   "addHere": "Dodaj elementy tutaj",
+  "hintSnap": "Upuść element blisko jego miejsca, a wskoczy na nie.",
+  "hintStick": "Pasujące do siebie elementy łączą się.",
+  "hintHelp": "Potrzebujesz pomocy? Wybierz w menu:",
+  "hintPicture": ": mała kopia gotowego obrazka, którą można przesuwać",
+  "hintEdges": ": pokazuje tylko narożniki i brzegi",
   "halfway": "Już połowa!"
 }

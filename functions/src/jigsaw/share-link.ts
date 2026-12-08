@@ -5,6 +5,7 @@ import { JigsawSpec, JigsawVisibilities } from "../models";
 import { isPictureId } from "./jigsaw-image";
 import { isPlayId } from "./plays";
 import { apiRouter, askerOf, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // **A link to one picture that opens it for whoever gets it**: the owner of a private picture sends it, and the person who has it may see that picture and play it, and nothing else. The link carries a key, worked out
 // from the id of the picture with a secret only the server has: **the key itself is never kept**. **A link cannot be stopped** (a button that made a new one was removed on 2026-12-01; the `.0` in the key is the number it
@@ -87,12 +88,12 @@ export function shareLinkRouter(keys: ShareKeys, jigsawById: (id: string) => Pro
       const id = String((req.params as { id?: string }).id);
       const me = askerOf(req);
       const jigsaw = isPictureId(id) ? await jigsawById(id) : null;
-      if (!jigsaw || !me || res.locals.inOthersAccount || !(await mayShare(jigsaw, me))) return bad(res, "No such jigsaw.", 404);
-      if (!ShareKeys.shareable(jigsaw) || (await noShare(jigsaw)) || (await keys.keptToItself(jigsaw))) return bad(res, "A hidden picture, a picture of a hidden package and a picture of an account without a name have no link to send.", 409);
+      if (!jigsaw || !me || res.locals.inOthersAccount || !(await mayShare(jigsaw, me))) return bad(res, REASONS.noJigsaw, 404);
+      if (!ShareKeys.shareable(jigsaw) || (await noShare(jigsaw)) || (await keys.keptToItself(jigsaw))) return bad(res, REASONS.noLink, 409);
       res.json({ key: await keys.keyFor(id) });
     } catch (err) {
       console.error("Could not make a link to a picture", err);
-      bad(res, "Try again.", 503);
+      bad(res, REASONS.tryAgain, 503);
     }
   });
   return router;

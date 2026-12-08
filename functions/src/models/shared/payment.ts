@@ -6,6 +6,7 @@
 import { AccountLimits, Verifiable } from './account-limits';
 import { CURRENCIES } from './locale';
 import { Levelled, UserLevels } from './user-level';
+import { REASONS } from './reasons';
 
 /** The collection of the transactions. Not under the account: they stay when the account is deleted. */
 export const JIGSAW_TRANSACTIONS = 'jigsaw-transactions';
@@ -115,9 +116,9 @@ export class Licenses {
 
   /** Why an account that stands like this cannot pay for the license, or ''. */
   static refusal(state: LicenseState): string {
-    if (state === 'login') return 'Only an account with a login can buy the license: log on first.';
-    if (state === 'licensed') return 'This account has the license already.';
-    return state === 'unlimited' ? 'This account has no limits: it needs no license.' : '';
+    if (state === 'login') return REASONS.loginToBuy;
+    if (state === 'licensed') return REASONS.hasLicense;
+    return state === 'unlimited' ? REASONS.noLimits : '';
   }
 
   /** The license the transactions of an account give it: one that was taken and not given back (the first, should there be more). */

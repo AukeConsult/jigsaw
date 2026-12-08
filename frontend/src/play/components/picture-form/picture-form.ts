@@ -19,6 +19,7 @@ import { JIGSAW_MAX_DESCRIPTION, JIGSAW_MAX_NAME, JigsawSettings } from '../../.
 import { MOTIVES } from '../../../app/models/shared/motive';
 import { NewPicture } from './new-picture';
 import { PhotoShot } from '../../photo-shot';
+import { reasonText } from '../../../app/core/reason';
 
 /**
  * **The form of a picture, a component that is framed into different pages**: `/play/mine/addpicture` (a new picture) and `/play/mine/picture/:id` (a picture that is there, with `pictureId`), so the person sees the same layout each time. It is made
@@ -30,11 +31,13 @@ import { PhotoShot } from '../../photo-shot';
 @Component({
   selector: 'play-picture-form',
   imports: [TranslocoDirective, RouterLink, UploadLimit, JigsawHeader, JigsawExample, PictureCropper, CameraCapture, CategoryPicker, VisibilityChoice, CutShapeChoice, HaveAccount],
-  providers: [provideTranslocoScope('jigsawNew'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawPage'), provideTranslocoScope('play'), NewPicture],
+  providers: [provideTranslocoScope('jigsawNew'), provideTranslocoScope('jigsawPlay'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawPage'), provideTranslocoScope('play'), NewPicture],
   host: { class: 'd-block' },
   templateUrl: './picture-form.html',
 })
 export class PictureForm implements OnInit, OnDestroy {
+  /** a rule says why not in English: shown in the language of the app */
+  protected readonly reasonText = reasonText;
   protected readonly n = inject(NewPicture);
   private readonly users = inject(JigsawUserService);
   /** a new visitor gets an account as they save, so who sees the picture can be chosen already */

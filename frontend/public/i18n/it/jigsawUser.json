@@ -35,7 +35,6 @@
   "inPackage": "In un pacchetto",
   "recommend": "Consiglia",
   "unrecommend": "Togli dai Consigliati",
-  "recommendedFull": "Puoi avere {{ max }} immagini consigliate: togli prima il segno a una.",
   "couldNotRecommend": "Impossibile modificare il puzzle: solo il suo proprietario può farlo.",
   "changing": "Modifica in corso…",
   "visibilityChanged": "Modificati {{ count }}",
@@ -86,6 +85,5 @@
     "cannotUndo": "Non si può annullare.",
     "yes": "Sì, elimina l'account",
     "failed": "Impossibile eliminare l'account: riprova."
-  },
-  "publishTooSoon": "Con la licenza completa puoi rendere pubblica un’immagine al giorno: riprova più tardi."
+  }
 }

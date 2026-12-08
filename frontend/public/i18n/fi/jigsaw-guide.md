@@ -40,7 +40,7 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 
 ## Hyvä tietää
 
-- [Täydellä lisenssillä](/play/info/help/license) voit itse valita yhdelle kuvalle päivässä **Näytä julkisena**, jolloin kaikki voivat pelata sitä. Jos haluat julkaista enemmän, tilisi tason pitää olla **Julkaisija**: lähetä sähköpostia osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com) ja pyydä sitä.
+- [Täydellä lisenssillä](/play/info/help/license) voit itse valita yhdelle kuvalle päivässä **Näytä julkisena**, jolloin kaikki voivat pelata sitä. Jos haluat julkaista enemmän, tilisi tason pitää olla **Julkaisija**: lähetä sähköpostia osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com) ja pyydä sitä. Täysi lisenssi tulee pian.
 - Voit jakaa yksityisen kuvan myös ystävien kanssa: paina sen alla **Jaa**. Jokainen, joka saa linkin, voi pelata sitä. Kuva näkyy siellä, minne julkaiset linkin.
 - **Karin's jigsaw ei ole kassakaappi.** Yksityinen kuva ei näy muiden listoilla, mutta se, jolla on suora linkki kuvaan tai sen kierrokseen, voi nähdä sen, ja linkin voi välittää eteenpäin.
 - Voit pelata ja lisätä kuvia antamatta nimeä. Ne säilytetään tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Anna nimesi säilyttääksesi ne. Nimetön tili ei jaa mitään. Nimellinen tili on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.

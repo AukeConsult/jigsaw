@@ -1,6 +1,5 @@
 import { Component, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { apiError } from '../../core/api-error';
 import { tr } from '../../core/i18n';
 import { isBoolean, preferenceSignal } from '../../core/preferences';
 import { FEED_TITLE_MAX, FeedItemData } from '../../models/shared/feed-item';
@@ -12,6 +11,7 @@ import { FeedAdminService } from '../feed-admin.service';
 import { JigsawUserService } from '../jigsaw-user.service';
 import { JigsawService } from '../jigsaw.service';
 import { JigsawWords } from '../jigsaw-words.service';
+import { refusalText } from '../../core/reason';
 
 /**
  * **What an admin does with a public picture or package where it is looked at**: sets its class (A, B or C), and changes its name and categories. Each is saved by itself as it is chosen (only that field is
@@ -96,7 +96,7 @@ export class AdminClassify {
           this.packSaved.emit(item);
         }
       } catch (err) {
-        this.error.set(apiError(err) ?? tr('userLevels.classify.couldNotSave', 'Could not save: try again.'));
+        this.error.set(refusalText(err, tr('userLevels.classify.couldNotSave', 'Could not save: try again.')));
         // back to what is saved
         this.grade.set(Grades.of(this.item()!));
         this.name.set(this.item()!.name);

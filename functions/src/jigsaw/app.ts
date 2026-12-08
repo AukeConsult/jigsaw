@@ -18,7 +18,7 @@ import { GuestStore, firestoreGuestStore, sweepGuests, takeGuestRouter } from ".
 import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions, Licenses, PUBLISH_WAIT } from "../models";
+import { AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions, Licenses } from "../models";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
 import { PaymentDeps, createPayments } from "../payments";
@@ -31,6 +31,7 @@ import { ChallengeBook, withChallenges } from "./challenge-book";
 import { Levels, intoAccount, userLevelRouter, userLevels } from "./user-levels";
 import { answerFailure, apiRouter, askerOf, bad, ROUND_HEADER } from "../common/http";
 import { findById, patchById } from "../common/document-store";
+import { REASONS } from "../models/shared/reasons";
 
 /** How many pictures of an account that is deleted are taken away at the same time. */
 const PURGE_AT_ONCE = 10;
@@ -163,8 +164,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     // the rounds of a picture of a package are looked at by anybody (a challenge shows its picture and its result to who has not got the package); starting one is for who has it, or holds a link (below)
     if (req.method === "GET" && c.packageId && (await mayLook(c, me))) return next();
     const linked = await byLink(c, req);
-    if (!linked && !(await canSee(c, me))) return bad(res, "No such jigsaw.", 404);
-    if (JigsawVisibilities.restricted(c.visibility) && req.method === "POST" && !linked && !isOwnerOf(c, me) && !(await isAdmin(me))) return bad(res, "Only its owner can start a round of a jigsaw only they see: you can go on with the round you have.", 403);
+    if (!linked && !(await canSee(c, me))) return bad(res, REASONS.noJigsaw, 404);
+    if (JigsawVisibilities.restricted(c.visibility) && req.method === "POST" && !linked && !isOwnerOf(c, me) && !(await isAdmin(me))) return bad(res, REASONS.onlyOwnerRound, 403);
     next();
   });
   router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById, async (c, me) => c.ownerUid === me || (!!c.packageId && (await ownsOrHas(c, me))), (c) => noShare(c)));
@@ -204,7 +205,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const accountOnly: express.RequestHandler = async (req, res, next) => {
     const me = askerOf(req);
     if ((await isAdmin(me)) || (await accountOf(me))) return next();
-    bad(res, "Only an account can do this: choose or make an account first.", 403);
+    bad(res, REASONS.needAccount, 403);
   };
   router.post(["/jigsaw", "/jigsaw/:id/classify"], accountOnly);
   router.put(["/jigsaw/:id", "/jigsaw-image/:id", "/jigsaw-image/:id/original", "/jigsaw-pieces/:id"], accountOnly);
@@ -336,7 +337,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.put("/jigsaw/:id/package", accountOnly, async (req, res) => {
     const me = askerOf(req);
     const picture = await jigsawById(req.params.id);
-    if (!picture) return bad(res, "No such jigsaw.", 404);
+    if (!picture) return bad(res, REASONS.noJigsaw, 404);
     const packageId = (req.body as { packageId?: unknown } | undefined)?.packageId;
     const pack = typeof packageId === "string" ? await packageById(packageId) : null;
     if (!pack) return bad(res, "That package does not exist.");
@@ -351,7 +352,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.delete("/jigsaw/:id/package", accountOnly, async (req, res) => {
     const me = askerOf(req);
     const picture = await jigsawById(req.params.id);
-    if (!picture) return bad(res, "No such jigsaw.", 404);
+    if (!picture) return bad(res, REASONS.noJigsaw, 404);
     const refused = PackageMoves.outError(picture);
     if (refused) return bad(res, refused);
     const pack = await packageById(picture.packageId!);
@@ -387,7 +388,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.delete("/jigsaw/:id", ownerOnly("delete"));
   // the owner takes away all the rounds of a jigsaw (also other players'), so its picture, size, pieces and difficulty can be changed again
   router.delete("/jigsaw/:id/plays", ownerOnly("take away the rounds of"), async (req, res) => {
-    if (!(await jigsawOfCall(req, res))) return bad(res, "No such jigsaw.", 404);
+    if (!(await jigsawOfCall(req, res))) return bad(res, REASONS.noJigsaw, 404);
     await plays.removeAll(req.params.id);
     res.status(204).end();
   });
@@ -401,7 +402,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     const account = packageId ? null : await accountOf(me);
     if (!account || !Licenses.has(account)) return UserLevels.publishError(level, visibility, was);
     const at = clock();
-    if (AccountLimits.publishAgainAt(account.publishedAt, at) || !(await users.setPublishedAt(account.id, account.publishedAt, at))) return PUBLISH_WAIT;
+    if (AccountLimits.publishAgainAt(account.publishedAt, at) || !(await users.setPublishedAt(account.id, account.publishedAt, at))) return REASONS.publishWait;
     res.once("finish", () => {
       if (res.statusCode >= 400) users.setPublishedAt(account.id, at, account.publishedAt).catch((err) => console.error(`The turn of ${account.id} to publish was not given back`, err));
     });
@@ -482,7 +483,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // a jigsaw only its owner sees can be changed by its owner only (for anyone else it is not there)
   router.put("/jigsaw/:id", async (req, res, next) => {
     const now = await jigsawOfCall(req, res);
-    if (now && JigsawVisibilities.restricted(now.visibility) && askerOf(req) !== now.ownerUid && !(await isAdmin(askerOf(req)))) return bad(res, "No such jigsaw.", 404);
+    if (now && JigsawVisibilities.restricted(now.visibility) && askerOf(req) !== now.ownerUid && !(await isAdmin(askerOf(req)))) return bad(res, REASONS.noJigsaw, 404);
     next();
   });
   router.put("/jigsaw/:id", ownerOnly("change"), publishing, pictureLimit, recommendedLimit);
@@ -523,7 +524,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     const now = await jigsawOfCall(req, res);
     const me = askerOf(req);
     const admin = await isAdmin(me);
-    if (!now || (JigsawVisibilities.restricted(now.visibility) && me !== now.ownerUid && !admin)) return bad(res, "No such jigsaw.", 404);
+    if (!now || (JigsawVisibilities.restricted(now.visibility) && me !== now.ownerUid && !admin)) return bad(res, REASONS.noJigsaw, 404);
     const read = JigsawFieldChange.read(req.body);
     if ("error" in read) return bad(res, read.error);
     const refused = JigsawFieldChange.refusal(now, read.change, { me, admin }) || ("visibility" in read.change ? await publishRefusal(req, res, read.change.visibility, now, now.packageId) : "");
@@ -535,7 +536,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   };
   router.patch("/jigsaw/:id", accountOnly, mayPatch, recommendedLimit, async (req, res) => {
     const id = String(req.params.id);
-    if (!(await written(patchById(jigsaw, id, res.locals.write as FieldWrite)))) return bad(res, "No such jigsaw.", 404);
+    if (!(await written(patchById(jigsaw, id, res.locals.write as FieldWrite)))) return bad(res, REASONS.noJigsaw, 404);
     res.json(await told((await jigsawById(id))!, askerOf(req)));
   });
   router.use(

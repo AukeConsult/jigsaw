@@ -6,6 +6,7 @@ import { AccountStore } from "./account-store";
 import { LinkCodeStore, hashOf, newCode } from "./link-codes";
 import { TokenVerifier, requireAuth, tokenOf } from "./require-auth";
 import { apiRouter, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // The logins of one jigsaw user, `/jigsaw-users/:id/logons` (the gate has already seen to it that the person is signed in with one of the user's accounts, except for `/redeem`):
 //   GET /                the verified logins, each as {ref, you, provider, name, email, phone, photoURL}, and how many there can be;
@@ -45,7 +46,7 @@ export function linkRouter(deps: LinkDeps): express.Router {
 
   router.get("/", async (req, res) => {
     const user = await deps.users.get(idOf(req));
-    if (!user) return bad(res, "No such account.", 404);
+    if (!user) return bad(res, REASONS.noAccount, 404);
     const uids = JigsawUsers.logonsOf(user);
     const accounts = await deps.accounts.read(uids);
     const items: UserLogon[] = uids.map((uid) => ({ ref: refOf(uid), you: uid === tokenOf(res).uid, ...LogonAccounts.shown(accounts[uid]) }));
@@ -61,7 +62,7 @@ export function linkRouter(deps: LinkDeps): express.Router {
       return "error" in next ? next : next.list;
     });
     deps.changed(id);
-    if (!done) return bad(res, "No such account.", 404);
+    if (!done) return bad(res, REASONS.noAccount, 404);
     if (!Array.isArray(done)) return bad(res, done.error, 409);
     res.json({ linked: true, count: done.length });
   };
@@ -70,8 +71,8 @@ export function linkRouter(deps: LinkDeps): express.Router {
 
   router.post("/codes", async (req, res) => {
     const user = await deps.users.get(idOf(req));
-    if (!user) return bad(res, "No such account.", 404);
-    if (!JigsawUsers.requiresLogon(user)) return bad(res, "This account has no login yet: verify your login for it directly.", 409);
+    if (!user) return bad(res, REASONS.noAccount, 404);
+    if (!JigsawUsers.requiresLogon(user)) return bad(res, REASONS.noLoginYet, 409);
     const code = newCode();
     const expiresAt = deps.now() + LinkCodes.MINUTES * 60_000;
     await deps.codes.create(user.id, hashOf(code), expiresAt);
@@ -84,12 +85,12 @@ export function linkRouter(deps: LinkDeps): express.Router {
     const error = LinkCodes.error(body.code);
     if (error) return bad(res, error);
     const tries = wrong.get(id);
-    if (tries && deps.now() - tries.since < WRONG_FOR_MS && tries.count >= WRONG_CODES) return bad(res, "Too many wrong codes: wait a while and ask for a new one.", 429);
+    if (tries && deps.now() - tries.since < WRONG_FOR_MS && tries.count >= WRONG_CODES) return bad(res, REASONS.manyCodes, 429);
     if (!(await deps.codes.consume(id, hashOf(body.code as string), deps.now()))) {
       const fresh = !tries || deps.now() - tries.since >= WRONG_FOR_MS;
       if (wrong.size > 5000) wrong.clear();
       wrong.set(id, { count: fresh ? 1 : tries.count + 1, since: fresh ? deps.now() : tries.since });
-      return bad(res, "That code is not right, or it has run out: ask for a new one.", 400);
+      return bad(res, REASONS.wrongCode, 400);
     }
     wrong.delete(id);
     await addLogon(req, res);
@@ -104,7 +105,7 @@ export function linkRouter(deps: LinkDeps): express.Router {
       return uid === undefined ? now : JigsawUsers.withoutLogon(now, uid);
     });
     deps.changed(idOf(req));
-    if (!done) return bad(res, "No such account.", 404);
+    if (!done) return bad(res, REASONS.noAccount, 404);
     if (!Array.isArray(done) || !removed) return bad(res, "No such login.", 404);
     res.json({ count: done.length });
   });

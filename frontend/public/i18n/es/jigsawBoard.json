@@ -14,5 +14,10 @@
   "scrollDown": "Desplazar las piezas hacia abajo",
   "dragHint": "Arrastra una pieza a la imagen",
   "addHere": "Pon las piezas aquí",
+  "hintSnap": "Suelta una pieza cerca de su sitio y encaja sola.",
+  "hintStick": "Las piezas que casan se quedan unidas.",
+  "hintHelp": "¿Necesitas ayuda? Elige en el menú:",
+  "hintPicture": ": una copia pequeña de la imagen terminada, que puedes mover",
+  "hintEdges": ": muestra solo las piezas de las esquinas y los bordes",
   "halfway": "¡A mitad de camino!"
 }

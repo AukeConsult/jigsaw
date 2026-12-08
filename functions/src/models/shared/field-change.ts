@@ -5,6 +5,7 @@ import { FeedItemData, FeedItems, FeedTexts } from './feed-item';
 import { Grades } from './grade';
 import { JigsawSettings, JigsawSpec } from './jigsaw-settings';
 import { JigsawTexts, Worded } from './jigsaw-texts';
+import { REASONS } from './reasons';
 
 /** What is written: these fields get these values, and these are taken away. */
 export interface FieldWrite {
@@ -40,7 +41,7 @@ function fieldsOf(body: unknown, allowed: readonly string[]): { change: Record<s
 function gradeRefusal(item: { visibility?: unknown }, change: object, { admin }: Asker): string {
   if (!('grade' in change)) return '';
   if (!admin) return 'Only an admin sets the class.';
-  return Grades.isPublic(item) ? '' : 'What is private or hidden is class C: make it public first.';
+  return Grades.isPublic(item) ? '' : REASONS.privateClass;
 }
 
 export class JigsawFieldChange {
@@ -56,7 +57,7 @@ export class JigsawFieldChange {
     const grade = gradeRefusal(before, change, who);
     if (grade) return grade;
     if (!before.ownerUid || before.ownerUid === who.me) return '';
-    if (!who.admin) return 'Only the owner of a jigsaw can change it.';
+    if (!who.admin) return REASONS.ownerChange;
     if (!Grades.isPublic(before)) return 'An admin changes only the public pictures of others.';
     return Object.keys(change).every((name) => ADMIN_JIGSAW_FIELDS.includes(name)) ? '' : 'An admin changes only the name, the categories and the class of the pictures of others.';
   }
@@ -92,7 +93,7 @@ export class PackageFieldChange {
     const grade = gradeRefusal(before, change, who);
     if (grade) return grade;
     if (FeedItems.mayChange(before, who.me, false)) return '';
-    if (!who.admin) return 'Only its owner can change it.';
+    if (!who.admin) return REASONS.itsOwnerChange;
     return Grades.isPublic(before) ? '' : 'An admin changes only the public packages of others.';
   }
 

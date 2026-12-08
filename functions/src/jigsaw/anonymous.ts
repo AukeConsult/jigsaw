@@ -2,6 +2,7 @@ import express from "express";
 import { Anonymous, JigsawLanguages, JigsawUserSpec, JigsawUsers } from "../models";
 import type { UserStore } from "./jigsaw-users";
 import { apiRouter, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // Making the account of a visitor who has not given a name (`models/shared/anonymous.ts`): an account that is not verified like any other, with an empty name and alias. The ones that are not used for long are removed,
 // with all they have: a few each time a new one is made, and one that is asked for after its time.
@@ -57,7 +58,7 @@ export const expireAnonymous = (deps: AnonymousDeps): express.RequestHandler => 
     const id = String(req.params.id);
     const account = JigsawUsers.idError(id) ? null : await deps.users.get(id);
     const before = Anonymous.unusedBefore((deps.now ?? Date.now)(), deps.keepMs);
-    if (account?.anonymous && (account.lastUsedAt ?? account.createdAt) < before && (await remove(deps, account))) return bad(res, "No such account.", 404);
+    if (account?.anonymous && (account.lastUsedAt ?? account.createdAt) < before && (await remove(deps, account))) return bad(res, REASONS.noAccount, 404);
   } catch (err) {
     console.error("Could not remove an old account", err); // never a reason to refuse to read it
   }
@@ -72,7 +73,7 @@ export function anonymousRouter(deps: AnonymousDeps): express.Router {
   router.post("/", async (req, res) => {
     // the address as Hosting says it (anybody calling the function itself can write what they like: this is a brake against a flood, not a lock)
     const address = req.get("fastly-client-ip") || req.get("x-forwarded-for")?.split(",")[0].trim() || req.ip || "";
-    if (brake.over(`address ${address}`, PER_ADDRESS) || brake.over("all", PER_INSTANCE)) return bad(res, "Too many new visitors just now: try again later.", 429);
+    if (brake.over(`address ${address}`, PER_ADDRESS) || brake.over("all", PER_INSTANCE)) return bad(res, REASONS.manyVisitors, 429);
     try {
       for (const old of await deps.users.anonymousUnusedSince(Anonymous.unusedBefore(now(), deps.keepMs), SWEEP_MAX)) await remove(deps, old);
       await deps.sweep?.();

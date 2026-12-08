@@ -13,6 +13,7 @@ import { apiError } from '../core/api-error';
 import { forgetGuestId, AdminInto, rememberAdminInto, rememberAnonymousId, rememberOpenId, rememberUserId, storedAdminInto, storedAnonymousId, storedGuestId, storedUserId } from '../core/stored-user';
 import { LogonsService } from '../logons/logons.service';
 import { savesArrived } from './saves-in-flight';
+import { reasonText } from '../core/reason';
 
 /** How long the language waits before it is saved again, when the service could not be reached. */
 const LANGUAGE_RETRY_MS = 5000;
@@ -22,7 +23,8 @@ const ALIAS_TRIES = 50;
 
 /** Why a request about a user failed, in words for the person (the API says why when it can). */
 function reasonOf(err: unknown): string {
-  return apiError(err) ?? tr('jigsawUser.couldNotReach', 'Could not reach the server: try again.');
+  const said = apiError(err);
+  return said ? reasonText(said) : tr('jigsawUser.couldNotReach', 'Could not reach the server: try again.');
 }
 
 /**
@@ -213,7 +215,7 @@ export class JigsawUserService {
     for (let attempt = 0; attempt < (withDigits ? ALIAS_TRIES : 1); attempt++) {
       const username = JigsawUsers.usernameFrom(name, withDigits ? String(attempt + 2) : '');
       const error = JigsawUsers.error({ username, name, language: chosen });
-      if (error) return { error, takenUsername: '' };
+      if (error) return { error: reasonText(error), takenUsername: '' };
       try {
         // a visitor without a name gives one to the account they have (the same UID, so what is theirs stays theirs); anybody else makes a new account
         const had = this.anonymous() ? this.user()! : null;

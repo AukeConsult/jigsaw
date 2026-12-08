@@ -35,7 +35,6 @@
   "inPackage": "In a package",
   "recommend": "Recommend",
   "unrecommend": "Take away from Recommended",
-  "recommendedFull": "You can have {{ max }} recommended pictures: take the mark off one first.",
   "couldNotRecommend": "Could not change the jigsaw: only its owner can.",
   "changing": "Changing…",
   "visibilityChanged": "Changed {{ count }}",
@@ -86,6 +85,5 @@
     "cannotUndo": "This cannot be undone.",
     "yes": "Yes, delete the account",
     "failed": "Could not delete the account: try again."
-  },
-  "publishTooSoon": "With the full license you can make one picture public a day: try again later."
+  }
 }

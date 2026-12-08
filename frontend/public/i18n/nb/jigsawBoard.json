@@ -14,5 +14,10 @@
   "scrollDown": "Rull brikkene ned",
   "dragHint": "Dra en brikke til bildet",
   "addHere": "Legg brikkene her",
+  "hintSnap": "Slipp en brikke nær plassen sin, så klikker den på plass.",
+  "hintStick": "Brikker som passer sammen, henger sammen.",
+  "hintHelp": "Trenger du hjelp? Velg i menyen:",
+  "hintPicture": ": et lite bilde av det ferdige, som du kan flytte",
+  "hintEdges": ": bare hjørne- og kantbrikkene vises",
   "halfway": "Halvveis!"
 }

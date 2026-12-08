@@ -18,11 +18,10 @@ import { JigsawKind, JigsawKinds } from '../../../app/models/shared/jigsaw-kind'
 import { JIGSAW_MAX_NAME, JIGSAW_MAX_PICTURE_NAME, JigsawInput, JigsawSettings, JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { JigsawMotives, MotiveLevel } from '../../../app/models/shared/motive';
 import { tr } from '../../../app/core/i18n';
-import { apiError } from '../../../app/core/api-error';
-import { RECOMMENDED_FULL, RECOMMENDED_PICTURES_MAX } from '../../../app/models/shared/account-limits';
 import { PlayListFilter } from '../../play-list-filter';
 import { CutChoice } from './cut-choice';
 import { SIZE_PRESETS, nearestSize } from '../../../app/jigsaw/size-presets';
+import { reasonText, refusalText } from '../../../app/core/reason';
 
 /** how long after the last change a picture that is there is saved */
 const AUTOSAVE_PAUSE_MS = 800;
@@ -585,7 +584,7 @@ export class NewPicture {
     if (!id || !this.canSave()) return false;
     const cutting = file && cut && !this.isPicture() ? JigsawCut.cut(this.width(), this.height(), this.choice.gridSize(), Math.random, this.choice.cutShape()) : null;
     if (cutting && 'error' in cutting) {
-      this.error.set(cutting.error);
+      this.error.set(reasonText(cutting.error));
       return false;
     }
     this.begin();
@@ -618,7 +617,7 @@ export class NewPicture {
       this.savedId.set(id);
       return true;
     } catch (err) {
-      this.error.set(this.recommendedFull(err) || tr('play.picture.couldNotChange', 'Could not save the changes: only the owner can change a picture, and not its picture once rounds have been played.'));
+      this.error.set(refusalText(err, tr('play.picture.couldNotChange', 'Could not save the changes: only the owner can change a picture, and not its picture once rounds have been played.')));
       return false;
     } finally {
       this.saving.set(false);
@@ -639,7 +638,7 @@ export class NewPicture {
     // a picture is not cut here (each round cuts it as chosen): only a ready jigsaw is cut into pieces
     const cutting = this.isPicture() ? null : JigsawCut.cut(this.width(), this.height(), this.choice.gridSize(), Math.random, this.choice.cutShape());
     if (cutting && 'error' in cutting) {
-      this.error.set(cutting.error);
+      this.error.set(reasonText(cutting.error));
       return;
     }
     this.begin();
@@ -653,15 +652,10 @@ export class NewPicture {
       this.savedId.set(made.id);
       this.listFilter.addPicture(this.categories());
     } catch (err) {
-      this.error.set(this.recommendedFull(err) || tr('play.picture.couldNotMake', 'Could not save the picture. Nothing was saved: check the picture and try again.'));
+      this.error.set(refusalText(err, tr('play.picture.couldNotMake', 'Could not save the picture. Nothing was saved: check the picture and try again.')));
     } finally {
       this.saving.set(false);
     }
-  }
-
-  /** what to say when the picture was refused because it is marked Recommended and there is no room ('' for anything else) */
-  private recommendedFull(err: unknown): string {
-    return apiError(err) === RECOMMENDED_FULL ? tr('jigsawNew.recommendedFull', 'You can have {{ max }} recommended pictures: take the mark off one first.', { max: RECOMMENDED_PICTURES_MAX }) : '';
   }
 
   /** The small picture of the chosen file is let go (the page is left). */

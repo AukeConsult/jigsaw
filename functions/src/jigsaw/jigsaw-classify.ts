@@ -4,6 +4,7 @@ import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { Classifier } from "./classifier";
 import { Picture } from "./jigsaw-image";
 import { apiRouter, askerOf, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 /** What the route needs from the app. */
 export interface ClassifyDeps {
@@ -29,7 +30,7 @@ export function jigsawClassifyRouter(deps: ClassifyDeps): express.Router {
   router.post("/", async (req, res) => {
     const id = (req.params as { id: string }).id;
     const jigsaw = await deps.jigsawById(id);
-    if (!jigsaw) return bad(res, "No such jigsaw.", 404);
+    if (!jigsaw) return bad(res, REASONS.noJigsaw, 404);
     if (jigsaw.ownerUid && askerOf(req) !== jigsaw.ownerUid) return bad(res, "Only the owner of a jigsaw can classify it.", 403);
     const language = JigsawLanguages.of(jigsaw); // the name is written in the base language of the picture
     const picture = await deps.pictureOf(id);

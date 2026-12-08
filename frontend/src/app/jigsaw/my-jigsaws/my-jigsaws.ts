@@ -5,13 +5,12 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { apiError } from '../../core/api-error';
 import { tr } from '../../core/i18n';
 import { isBoolean, preferenceSignal } from '../../core/preferences';
 import { pieceGrid } from '../../models/shared/jigsaw';
 import { JigsawKinds } from '../../models/shared/jigsaw-kind';
 import { JigsawCategories } from '../../models/shared/category';
-import { AccountLimits, PUBLISH_WAIT, RECOMMENDED_FULL, RECOMMENDED_PICTURES_MAX } from '../../models/shared/account-limits';
+import { AccountLimits } from '../../models/shared/account-limits';
 import { AccountLicense } from '../../payments/account-license';
 import { JigsawChange } from '../../models/shared/field-change';
 import { JIGSAW_MAX_DESCRIPTION, JIGSAW_MAX_NAME, JigsawSpec, JigsawVisibility } from '../../models/shared/jigsaw-settings';
@@ -32,6 +31,7 @@ import { FavoritesSwitch } from '../favorites-switch/favorites-switch';
 import { SolvedSwitch } from '../solved-switch/solved-switch';
 import { SolvedService } from '../solved.service';
 import { TileSizeSwitch } from '../tile-size-switch/tile-size-switch';
+import { reasonText, refusalText } from '../../core/reason';
 
 /** how the list of the user's jigsaws is put in order */
 export const JIGSAW_SORTS = ['new', 'old', 'name'] as const;
@@ -212,7 +212,7 @@ export class MyJigsaws {
       else this.mine.update((all) => (all ?? []).map((x) => (x.id === j.id ? saved : x)));
     } catch (err) {
       this.visRev.update((n) => n + 1);
-      this.error.set(apiError(err) === PUBLISH_WAIT ? tr('jigsawUser.publishTooSoon', 'With the full license you can make one picture public a day: try again later.') : tr('jigsawUser.someNotChanged', 'Could not change {{ count }} of the jigsaws: try again.', { count: 1 }));
+      this.error.set(refusalText(err, tr('jigsawUser.someNotChanged', 'Could not change {{ count }} of the jigsaws: try again.', { count: 1 })));
     } finally {
       this.changingVisibilityId.set(null);
       if (!this.users.mayPublish()) void this.license.refresh(); // the turn of the day may be used now
@@ -268,7 +268,7 @@ export class MyJigsaws {
     const was = this.isRecommended(j);
     const full = AccountLimits.recommendedError(this.visibilityCounts().recommended);
     this.error.set('');
-    if (!was && full) return this.error.set(this.fullMessage());
+    if (!was && full) return this.error.set(reasonText(full));
     try {
       const saved = await this.changed(j.id, { categories: JigsawCategories.pressed(j.categories ?? [], 'recommended') });
       this.visibilityCounts.update((c) => ({ ...c, recommended: c.recommended + (was ? -1 : 1) }));
@@ -276,14 +276,10 @@ export class MyJigsaws {
       if (was && this.shownFilter() === 'recommended') this.dropLocal(new Set([j.id]), false);
       else this.mine.update((all) => (all ?? []).map((x) => (x.id === saved.id ? saved : x)));
     } catch (err) {
-      this.error.set(apiError(err) === RECOMMENDED_FULL ? this.fullMessage() : tr('jigsawUser.couldNotRecommend', 'Could not change the jigsaw: only its owner can.'));
+      this.error.set(refusalText(err, tr('jigsawUser.couldNotRecommend', 'Could not change the jigsaw: only its owner can.')));
     }
   }
-
-  private fullMessage(): string {
-    return tr('jigsawUser.recommendedFull', 'You can have {{ max }} recommended pictures: take the mark off one first.', { max: RECOMMENDED_PICTURES_MAX });
-  }
-
+
   /** Another choice in the filter: what was ticked is let go, so nothing that is out of sight is deleted or changed. */
   chooseVisibility(filter: VisibilityFilter): void {
     this.visibilityFilter.set(filter);

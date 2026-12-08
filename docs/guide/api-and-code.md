@@ -36,7 +36,7 @@ npm run build
 Emulator ports: UI 4010, Functions 5011, Firestore 8090, Auth 9109, Storage 9209, Hosting 5010. If the emulator runs old code after a model change, run `npm --prefix functions run build`.
 
 ## Deploying
-Shared Firebase project `sevenfriends`: deploy only `hosting:jigsaw` and `functions:jigsaw` (`npm run deploy`; `npm run deploy:jigsaw` for the jigsaw site alone). Never deploy rules or indexes from here; change the live ones in the Seven Friends repo.
+Shared Firebase project `sevenfriends`: deploy only `hosting:jigsaw` and `functions:jigsaw` (`npm run deploy`; `npm run deploy:hosting` for the jigsaw site alone). Never deploy rules or indexes from here; change the live ones in the Seven Friends repo.
 
 ## Reading the database (keep the reads small and at the same time)
 - **Ask only for what is used.** A jigsaw document can be mostly `placed` (the objects on its board). Jigsaws read to be named or listed leave it out (`SUMMARY_FIELDS` in the search, `JIGSAW_HEAD_FIELDS` in `byIds`; a test keeps the latter in step with what is stored). One jigsaw is read by its id (`store.get`), never found in a list. Whether a document is there is asked with `documentExists` (no fields), a change reads only `createdAt` (`peek`), the owners are asked as ids only (`UserStore.ids`), whether there is an admin reads only the admins (`UserStore.admins`), and what is only counted is counted by Firestore (`count()`: the pictures of an account, whether a jigsaw is played), not read.

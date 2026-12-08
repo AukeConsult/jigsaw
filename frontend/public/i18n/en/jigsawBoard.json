@@ -14,5 +14,10 @@
   "scrollDown": "Scroll the pieces down",
   "dragHint": "Drag a piece to the picture",
   "addHere": "Add pieces here",
+  "hintSnap": "Drop a piece close to its place and it clicks in.",
+  "hintStick": "Pieces that fit each other stick together.",
+  "hintHelp": "Need help? Choose in the menu:",
+  "hintPicture": ": a small copy of the finished picture, which you can move",
+  "hintEdges": ": shows just the corner and edge pieces",
   "halfway": "Halfway there!"
 }

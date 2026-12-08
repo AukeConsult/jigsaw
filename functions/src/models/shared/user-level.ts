@@ -1,3 +1,5 @@
+import { REASONS } from './reasons';
+
 // The level of a user: what the account may do beyond playing. `user` plays and makes private or hidden jigsaws; a `publisher` can also make a jigsaw public; an `admin` can do all that, change
 // and delete any jigsaw and round, see the private and hidden jigsaws of others, and set the level of every account. The level is kept on the jigsaw user (`JigsawUserSpec.level`, nothing
 // stored means `user`) and is set only by an admin (`PUT /jigsaw-levels/:id`), never by a body that makes or changes a user.
@@ -75,13 +77,13 @@ export class UserLevels {
 
   /** The reason a jigsaw may not get the visibility asked for, or '': public is for publishers; private and hidden are for anybody. (An account with the full license also makes one picture a day public: the API asks that, `AccountLimits.publishAgainAt`.) */
   static publishError(level: UserLevel, visibility: unknown, was: { visibility?: string } | null): string {
-    return UserLevels.publishes(level, visibility, was) ? 'Only a publisher can make a jigsaw public: make it private or hidden.' : '';
+    return UserLevels.publishes(level, visibility, was) ? REASONS.publisherPublic : '';
   }
 
   /** The reason an account may not be given `level`, or '': an account with no verified login can only be a `user` (what it is for anybody who knows its id). */
   static setError(user: Levelled | null | undefined, level: UserLevel): string {
     const needsLogon = !!user && (user.protected === true || (Array.isArray(user.firebaseUids) && user.firebaseUids.length > 0));
-    return level === DEFAULT_LEVEL || needsLogon ? '' : 'An account without a verified login can only be a user: sign in and protect it first.';
+    return level === DEFAULT_LEVEL || needsLogon ? '' : REASONS.unverifiedLevel;
   }
 
   /** Whether there is an admin among these accounts (one that counts: `of`). While there is none, anybody may set levels, so the first admin can be made. */
@@ -96,6 +98,6 @@ export class UserLevels {
 
   /** The reason an admin may not give `to` to an account that has `from`: the last admin cannot step down (nobody could set levels then). `otherAdmins` is how many other admins there are. */
   static changeError(from: UserLevel, to: UserLevel, otherAdmins: number): string {
-    return from === 'admin' && to !== 'admin' && otherAdmins === 0 ? 'This is the last admin: make another account an admin first.' : '';
+    return from === 'admin' && to !== 'admin' && otherAdmins === 0 ? REASONS.lastAdmin : '';
   }
 }

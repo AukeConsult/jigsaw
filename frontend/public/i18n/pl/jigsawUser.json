@@ -35,7 +35,6 @@
   "inPackage": "W pakiecie",
   "recommend": "Poleć",
   "unrecommend": "Usuń z Polecanych",
-  "recommendedFull": "Możesz mieć najwyżej {{ max }} poleconych obrazków: najpierw zdejmij oznaczenie z jednego.",
   "couldNotRecommend": "Nie udało się zmienić układanki: może to zrobić tylko jej właściciel.",
   "changing": "Zmienianie…",
   "visibilityChanged": "Zmieniono: {{ count }}",
@@ -86,6 +85,5 @@
     "cannotUndo": "Tego nie można cofnąć.",
     "yes": "Tak, usuń konto",
     "failed": "Nie udało się usunąć konta: spróbuj ponownie."
-  },
-  "publishTooSoon": "Z pełną licencją możesz upublicznić jeden obrazek dziennie: spróbuj później."
+  }
 }

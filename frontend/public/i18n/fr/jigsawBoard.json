@@ -14,5 +14,10 @@
   "scrollDown": "Faire défiler les pièces vers le bas",
   "dragHint": "Glisse une pièce vers l'image",
   "addHere": "Posez les pièces ici",
+  "hintSnap": "Lâche une pièce près de sa place et elle s’emboîte.",
+  "hintStick": "Les pièces qui vont ensemble restent attachées.",
+  "hintHelp": "Besoin d’aide ? Choisis dans le menu :",
+  "hintPicture": " : une petite copie de l’image finie, que tu peux déplacer",
+  "hintEdges": " : montre seulement les pièces des coins et des bords",
   "halfway": "À mi-chemin !"
 }

@@ -3,7 +3,6 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LogonLanding } from '../../../app/logons/logon-landing';
 import { wakeSound } from '../../../app/board/snap-sound';
-import { apiError } from '../../../app/core/api-error';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
 import { tr } from '../../../app/core/i18n';
 import { ChallengePlayers } from '../../../app/jigsaw/challenge-players/challenge-players';
@@ -22,6 +21,7 @@ import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { PlaySpec, Plays } from '../../../app/models/shared/play';
 import { HaveAccount } from '../../components/have-account/have-account';
 import { PuzzelView } from '../../puzzel-view';
+import { refusalText } from '../../../app/core/reason';
 
 /**
  * **A challenge, as one component** (the picture and the round it is of are its inputs), framed by two places: the page of the route `/play/challenge/:jigsawId/:playId` (`PlayChallenge`), where the invitation of the Challenge button leads, with no menu, and everybody's rounds (`PlayRounds`), where it opens in place of the lists when a challenge is pressed, with that page's menu and a way back. It shows: **the picture, who challenges, the result of their round** (pieces in place or solved, the time, the number
@@ -149,7 +149,7 @@ export class ChallengeView implements OnInit {
       const round = await this.plays.startLike(jigsaw.id, me, play.id);
       await this.openRound(jigsaw.id, round.id);
     } catch (err) {
-      this.error.set(apiError(err) ?? tr('jigsawPage.couldNotStart', 'Could not start a round: try again.'));
+      this.error.set(refusalText(err, tr('jigsawPage.couldNotStart', 'Could not start a round: try again.')));
       this.busy.set(false);
     }
   }

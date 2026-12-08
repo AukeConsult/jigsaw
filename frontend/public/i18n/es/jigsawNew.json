@@ -15,7 +15,6 @@
   "difficultyTitle": "A qué distancia de su sitio hay que soltar una pieza para que encaje: cuanto más fácil, más lejos puede estar",
   "picture": "Imagen",
   "changePicture": "Cambiar imagen",
-  "recommendedFull": "Puedes tener {{ max }} imágenes recomendadas: quita primero la marca a una.",
   "takePhoto": "Hacer una foto",
   "cameraStarting": "Abriendo la cámara…",
   "cameraDenied": "La cámara no está permitida. Permítela para esta página e inténtalo de nuevo.",

@@ -6,6 +6,7 @@ import type { ChallengeBook } from "./challenge-book";
 import { Challenges, CutShapes, JIGSAW_MAX_SIDE, JigsawPiece, JigsawPieces, JigsawSpec, JigsawTexts, Translations, JIGSAW, PLAYS, PLAY_PIECES, PLAY_POSITIONS_DOC, PLAY_STATE, PieceMove, PlayChoice, PlayPositions, PlaySpec, Plays, PlayLookSetup } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
+import { REASONS } from "../models/shared/reasons";
 
 // The plays of a jigsaw: one game each, `jigsaw/<id>/plays/<play id>`, with the positions of its pieces in one document under it, `state/positions`.
 
@@ -239,7 +240,7 @@ export function userPlaysRouter(
     const error = Plays.userIdError(userId);
     if (error) return void bad(res, error);
     const [user, rounds] = await Promise.all([deps.userOf(userId), plays.listOfUser(userId)]); // asked at the same time
-    if (!user) return void bad(res, "No such account.", 404);
+    if (!user) return void bad(res, REASONS.noAccount, 404);
     const me = askerOf(req);
     const sorted = rounds
       .filter((r) => !r.play.fresh && Plays.mayList(r.play, me)) // a round nobody has moved a piece in is not listed; a private round is its player's
@@ -298,7 +299,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
   /** the jigsaw of the request, or the answer that there is none */
   const jigsawOf = async (req: express.Request, res: express.Response): Promise<JigsawSpec | null> => {
     const jigsaw = await ((res.locals.jigsaw as Promise<JigsawSpec | null> | undefined) ?? deps.jigsaw(idOf(req))); // read already by what let the call in
-    if (!jigsaw) bad(res, "No such jigsaw.", 404);
+    if (!jigsaw) bad(res, REASONS.noJigsaw, 404);
     return jigsaw;
   };
 
@@ -310,7 +311,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     const [jigsawId, playId] = [idOf(req), String(req.params.playId)];
     const play = plays.playOf ? await plays.playOf(jigsawId, playId) : (await plays.get(jigsawId, playId))?.play; // where its pieces are is not asked for here
     const me = askerOf(req);
-    if (play && me !== play.userId && !(await deps.mayManage?.(me))) return bad(res, "This round belongs to someone else: you can look at it, but not change it.", 403);
+    if (play && me !== play.userId && !(await deps.mayManage?.(me))) return bad(res, REASONS.notYourRound, 403);
     res.locals.round = play ?? undefined; // already read: the pieces of the round are found from it without another read
     next(); // no such round: the handler says so
   };
@@ -359,11 +360,11 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     let other: PlaySpec | null = null;
     if (body.challengeOf !== undefined) {
       other = await challenged(req, jigsaw.id, body.challengeOf);
-      if (!other) return bad(res, "No such play.", 404);
-      if (!Challenges.timed(jigsaw, other)) return bad(res, "This round was played without a clock, so it can not be a challenge.", 409);
+      if (!other) return bad(res, REASONS.noPlay, 404);
+      if (!Challenges.timed(jigsaw, other)) return bad(res, REASONS.noClock, 409);
     }
     // a round of a picture of a package is only for a player who has it (asked for the player of the round, not for who sends the request), or who holds a link to it: a challenge of a round of it, or the key of its link
-    if (!other && deps.mayStart && !(await deps.mayStart(jigsaw, user.id, req))) return bad(res, "This picture is in a package you do not have: add the package to your pictures first.", 403);
+    if (!other && deps.mayStart && !(await deps.mayStart(jigsaw, user.id, req))) return bad(res, REASONS.packageNeeded, 403);
     if (other?.cut) return startOfChallenge(res, jigsaw, user, other, await plays.list(jigsaw.id, user.id));
     const asked = body.columns !== undefined || body.rows !== undefined || body.snapPercent !== undefined ? { columns: body.columns, rows: body.rows, snapPercent: body.snapPercent, ...(body.timed !== undefined ? { timed: body.timed } : {}), ...(body.private !== undefined ? { private: body.private } : {}), ...(body.cutShape !== undefined ? { cutShape: body.cutShape } : {}) } : undefined;
     const wrong = Plays.choiceError(jigsaw, asked) || Plays.privateError(body.private);
@@ -371,7 +372,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     // a jigsaw that the user has solved is not played again by them (it can be looked at, or the solved round deleted)
     const theirs = await plays.list(jigsaw.id, user.id);
     if (asked) return startOfPicture(res, jigsaw, user, asked as PlayChoice, theirs);
-    if (theirs.some((p) => p.status === "solved")) return bad(res, "You have solved this jigsaw: it cannot be played again.", 409);
+    if (theirs.some((p) => p.status === "solved")) return bad(res, REASONS.solved, 409);
     // opening a jigsaw again does not make another round: the player's round with no piece moved in it is the one to go on with
     const waiting = theirs.find((p) => p.fresh);
     if (waiting && !other) return void res.status(200).json(Plays.publicOf(waiting, jigsaw));
@@ -390,7 +391,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
   });
 
   /** **A challenge is always rounds with the same cut and difficulty**: a round that does not fit the challenge it would take is refused, and nothing is made. */
-  const unfit = (res: express.Response): void => void bad(res, "A challenge is played with the same cut and difficulty: this round is not.", 409);
+  const unfit = (res: express.Response): void => void bad(res, REASONS.notSameCut, 409);
 
   /** Keeps a round that was just started, private when that was asked, and answers 201 with it. A login of the account that plays marks it (its UID is kept for later use; the page is told only that the round is protected). */
   const keepStarted = async (res: express.Response, jigsaw: JigsawSpec, user: { id: string; name: string; firebaseUids?: string[] }, started: { play: Omit<PlaySpec, "id">; positions: PlayPositions; pieces?: JigsawPiece[] }, isPrivate?: unknown): Promise<void> => {
@@ -401,7 +402,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
   /** Changes the play of the round of the address (not where its pieces are), and answers with it. */
   const changePlay = async (req: express.Request, res: express.Response, jigsaw: JigsawSpec, change: (play: PlaySpec) => PlaySpec): Promise<void> => {
     const saved = await plays.update(idOf(req), String(req.params.playId), (cur) => ({ ...cur, play: change(cur.play) }));
-    if (!saved) return bad(res, "No such play.", 404);
+    if (!saved) return bad(res, REASONS.noPlay, 404);
     res.json(Plays.publicOf(saved.play, jigsaw));
   };
 
@@ -458,8 +459,8 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     const jigsaw = await jigsawOf(req, res);
     if (!jigsaw) return;
     const record = await plays.get(jigsaw.id, req.params.playId);
-    if (!record) return bad(res, "No such play.", 404);
-    if (!(await mayOpen(req, record.play))) return bad(res, "No such play.", 404);
+    if (!record) return bad(res, REASONS.noPlay, 404);
+    if (!(await mayOpen(req, record.play))) return bad(res, REASONS.noPlay, 404);
     const pieces = await piecesOf(jigsaw, record.play);
     const layout = Plays.jigsawFor(jigsaw, record.play);
     const { positions } = Plays.currentPlaces(record.play, record.positions, pieces, layout); // a round saved before is shown as places are written now (it is rewritten when something is saved)
@@ -488,9 +489,9 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
       }
       return again;
     });
-    if (solved) return bad(res, "This round is solved: it cannot be played over.", 409);
+    if (solved) return bad(res, REASONS.solvedOver, 409);
     if (failed) return bad(res, failed, 409);
-    if (!saved) return bad(res, "No such play.", 404);
+    if (!saved) return bad(res, REASONS.noPlay, 404);
     res.json({ matched: saved.play.matched, total: saved.play.total, status: saved.play.status });
   });
 
@@ -524,7 +525,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
       if (err instanceof BondBroken) return bad(res, err.message, 409);
       throw err;
     }
-    if (!saved) return bad(res, "No such play.", 404);
+    if (!saved) return bad(res, REASONS.noPlay, 404);
     res.json({ moved: (moves as PieceMove[]).length, matched: saved.play.matched, total: saved.play.total, status: saved.play.status });
   });
 
@@ -534,14 +535,14 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     if (!jigsaw) return;
     const flag = (req.body as { private?: unknown } | undefined)?.private;
     if (typeof flag !== "boolean") return bad(res, "Say whether the round is private: yes or no.");
-    if (flag === false && (res.locals.round as PlaySpec | undefined)?.userName === "") return bad(res, "An account without a name shares nothing: make an account first.", 409);
-    if (flag === false && Plays.onlyPrivate(jigsaw)) return bad(res, "A round of a private or hidden picture is private.", 409);
+    if (flag === false && (res.locals.round as PlaySpec | undefined)?.userName === "") return bad(res, REASONS.noNameShare, 409);
+    if (flag === false && Plays.onlyPrivate(jigsaw)) return bad(res, REASONS.privateRound, 409);
     const round = res.locals.round as PlaySpec | undefined;
     if (!round?.challengeId) return changePlay(req, res, jigsaw, (play) => Plays.withPrivacy(play, flag));
-    if (!Plays.choosesPrivacy(round)) return bad(res, "This round is in a challenge: who made the challenge chooses who sees it.", 409);
+    if (!Plays.choosesPrivacy(round)) return bad(res, REASONS.challengeMaker, 409);
     await deps.challenges.choose(jigsaw.id, round, flag);
     const now = await plays.get(jigsaw.id, round.id);
-    if (!now) return bad(res, "No such play.", 404);
+    if (!now) return bad(res, REASONS.noPlay, 404);
     res.json(Plays.publicOf(now.play, jigsaw));
   });
 
@@ -557,7 +558,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
 
   // the jigsaw is not asked for: a round that is left of a picture that is gone is deleted like any other
   router.delete("/:playId", ownRound, async (req, res) => {
-    if (!(await plays.remove(idOf(req), req.params.playId))) return bad(res, "No such play.", 404);
+    if (!(await plays.remove(idOf(req), req.params.playId))) return bad(res, REASONS.noPlay, 404);
     res.status(204).end();
   });
 

@@ -35,7 +35,6 @@
   "inPackage": "Num pacote",
   "recommend": "Recomendar",
   "unrecommend": "Retirar das Recomendadas",
-  "recommendedFull": "Pode ter {{ max }} imagens recomendadas: retire primeiro a marca de uma delas.",
   "couldNotRecommend": "Não foi possível alterar o puzzle: só o proprietário o pode fazer.",
   "changing": "A alterar…",
   "visibilityChanged": "Alterados: {{ count }}",
@@ -86,6 +85,5 @@
     "cannotUndo": "Isto não pode ser desfeito.",
     "yes": "Sim, eliminar a conta",
     "failed": "Não foi possível eliminar a conta: tente de novo."
-  },
-  "publishTooSoon": "Com a licença completa pode tornar pública uma imagem por dia: tente mais tarde."
+  }
 }

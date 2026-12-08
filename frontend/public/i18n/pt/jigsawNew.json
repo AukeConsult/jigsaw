@@ -28,7 +28,6 @@
   "difficultyTitle": "A que distância do lugar uma peça tem de ser largada para encaixar: quanto mais fácil, mais longe pode estar",
   "picture": "Imagem",
   "changePicture": "Mudar de imagem",
-  "recommendedFull": "Pode ter {{ max }} imagens recomendadas: retire primeiro a marca de uma delas.",
   "takePhoto": "Tirar uma fotografia",
   "cameraStarting": "A abrir a câmara…",
   "cameraDenied": "A câmara não está autorizada. Autorize-a para esta página e tente de novo.",

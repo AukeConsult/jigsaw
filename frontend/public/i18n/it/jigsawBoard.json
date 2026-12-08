@@ -14,5 +14,10 @@
   "scrollDown": "Scorri i pezzi in basso",
   "dragHint": "Trascina un pezzo sull'immagine",
   "addHere": "Aggiungi i pezzi qui",
+  "hintSnap": "Lascia un pezzo vicino al suo posto e si incastra.",
+  "hintStick": "I pezzi che combaciano restano uniti.",
+  "hintHelp": "Ti serve aiuto? Scegli nel menu:",
+  "hintPicture": ": una piccola copia dell’immagine finita, che puoi spostare",
+  "hintEdges": ": mostra solo i pezzi degli angoli e dei bordi",
   "halfway": "Siamo a metà!"
 }

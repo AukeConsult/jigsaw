@@ -1,7 +1,7 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
-import { AccountLimits, JigsawSpec, JigsawUsers, LICENSE_PRIVATE_PICTURES, LICENSE_PUBLISH_EVERY_MS, PUBLISH_WAIT, UserLevel } from "../src/models";
+import { AccountLimits, JigsawSpec, JigsawUsers, LICENSE_PRIVATE_PICTURES, LICENSE_PUBLISH_EVERY_MS, REASONS, UserLevel } from "../src/models";
 import { TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
 // What the full license gives: room for 250 pictures that are not public, and one picture a day made public (24 hours from the last, not a calendar day).
@@ -74,7 +74,7 @@ describe("making a picture public with the license", () => {
     expect((await offer()).publishAgainAt).toBe(time.now + DAY);
     const kept = await made("owner");
     const second = await add("holder", "everyone");
-    expect([second.status, second.body.error]).toEqual([403, PUBLISH_WAIT]);
+    expect([second.status, second.body.error]).toEqual([403, REASONS.publishWait]);
     expect((await patch(kept, "everyone")).status).toBe(403);
     expect((await save(kept, "everyone")).status).toBe(403);
     await save(first, "everyone").expect(200); // public already

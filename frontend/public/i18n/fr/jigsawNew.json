@@ -15,7 +15,6 @@
   "difficultyTitle": "À quelle distance de sa place il faut lâcher une pièce pour qu'elle s'enclenche : plus c'est facile, plus elle peut être loin",
   "picture": "Image",
   "changePicture": "Changer l'image",
-  "recommendedFull": "Tu peux avoir {{ max }} images recommandées : retire d’abord la marque de l’une d’elles.",
   "takePhoto": "Prendre une photo",
   "cameraStarting": "Ouverture de la caméra…",
   "cameraDenied": "La caméra n’est pas autorisée. Autorise-la pour cette page et réessaie.",

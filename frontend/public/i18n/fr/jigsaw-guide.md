@@ -40,7 +40,7 @@ Choisis ce que tu veux lire. Le bouton **Aide** d’une page ouvre l’aide de c
 
 ## Bon à savoir
 
-- Avec la [licence complète](/play/info/help/license), tu peux toi-même mettre une image par jour en **Vue publique**, pour que tout le monde puisse y jouer. Pour en publier davantage, il faut être approuvé comme **Éditeur** : envoie un e-mail à [karinauke2@gmail.com](mailto:karinauke2@gmail.com) et demande-le.
+- Avec la [licence complète](/play/info/help/license), tu peux toi-même mettre une image par jour en **Vue publique**, pour que tout le monde puisse y jouer. Pour en publier davantage, il faut être approuvé comme **Éditeur** : envoie un e-mail à [karinauke2@gmail.com](mailto:karinauke2@gmail.com) et demande-le. La licence complète arrive bientôt.
 - Tu peux aussi partager une image privée avec des amis : appuie sur **Partager** en dessous. Toute personne qui reçoit le lien peut y jouer. Là où tu publies le lien, l’image est affichée.
 - **Karin's jigsaw n’est pas un coffre-fort.** Une image privée ne figure pas dans les listes des autres, mais la personne qui a un lien direct vers elle, ou vers une de ses parties, peut la voir, et un lien peut être transmis.
 - Tu peux jouer et ajouter des images sans donner ton nom. Elles sont gardées pour ce navigateur et supprimées après 30 jours sans utilisation. Donne ton nom pour les garder. Un compte sans nom ne partage rien. Un compte avec un nom n’est privé qu’après vérification par une connexion.

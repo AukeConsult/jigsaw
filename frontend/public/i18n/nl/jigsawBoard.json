@@ -14,5 +14,10 @@
   "scrollDown": "Scroll de stukjes omlaag",
   "dragHint": "Sleep een stukje naar de afbeelding",
   "addHere": "Leg de stukjes hier",
+  "hintSnap": "Laat een stukje dicht bij zijn plek los en het klikt vast.",
+  "hintStick": "Stukjes die bij elkaar passen, blijven aan elkaar.",
+  "hintHelp": "Hulp nodig? Kies in het menu:",
+  "hintPicture": ": een kleine kopie van de afbeelding, die je kunt verplaatsen",
+  "hintEdges": ": toont alleen de hoek- en randstukjes",
   "halfway": "Halverwege!"
 }

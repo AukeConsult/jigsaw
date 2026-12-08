@@ -5,6 +5,7 @@ import express from "express";
 import { JIGSAW, MAX_ORIGINAL_BYTES, THUMB_MAX_SIDE } from "../models";
 import { apiRouter, bad } from "../common/http";
 import { thumbnail } from "./thumbnail";
+import { REASONS } from "../models/shared/reasons";
 
 // The file of a jigsaw: its background picture. It is kept in Firebase Storage under `jigsaw/<id of the
 // jigsaw>/`, the way Seven Friends keeps its files: written and read by the backend only (the Admin SDK ignores the storage rules, which let nobody
@@ -178,11 +179,11 @@ export function jigsawImageRouter(
     }
     const mime = pictureType(bytes);
     if (!mime) {
-      bad(res, "That is not a supported picture (jpeg, png or webp).", 415);
+      bad(res, REASONS.unsupported, 415);
       return;
     }
     if (!(await exists(req.params.id))) {
-      bad(res, "No such jigsaw.", 404);
+      bad(res, REASONS.noJigsaw, 404);
       return;
     }
     await store.put(req.params.id, bytes, mime);

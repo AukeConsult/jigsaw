@@ -2,6 +2,7 @@ import { Component, inject, input, output, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawUsers, JigsawUserSpec, USER_NAME_MAX } from '../../../app/models/shared/jigsaw-user';
+import { reasonText } from '../../../app/core/reason';
 
 /**
  * **D4, "What is your name?"** (from D3.A): one field and **Play**. The guest account is made from the name (the alias is made from it, plain, with a number only when it is taken) and the page goes on
@@ -64,7 +65,7 @@ export class AccountName {
   protected async make(force = false): Promise<void> {
     const name = this.name().trim();
     const wrong = JigsawUsers.nameError(name);
-    if (wrong) return this.error.set(wrong);
+    if (wrong) return this.error.set(reasonText(wrong));
     this.making.set(true);
     if (!force) {
       const same = await this.sameName(name);

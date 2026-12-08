@@ -243,6 +243,14 @@ export class JigsawBoard {
     return new Set(this.placed().filter((p) => p.piece && !JigsawPieces.isBorder(p.piece, grid)).map((p) => p.id));
   });
   /** no piece lies on the picture area (by its middle) yet: the area then says what to do with it, as a watermark */
+  /** how much of the hint of an empty picture area there is room for, by its size on the screen (counted in the size of the text, so a person's larger text counts too): all of it, all of it in smaller text, or only the big words */
+  protected readonly hintRoom = computed<'full' | 'small' | 'none'>(() => {
+    const em = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const width = (this.width() * this.scale()) / em;
+    const height = (this.height() * this.scale()) / em;
+    if (width >= 30 && height >= 19) return 'full';
+    return width >= 19 && height >= 15 ? 'small' : 'none';
+  });
   readonly emptyPicture = computed(() => {
     const pieces = this.placed().filter((p) => p.piece);
     return pieces.length > 0 && !pieces.some((p) => p.centerX >= 0 && p.centerX <= this.width() && p.centerY >= 0 && p.centerY <= this.height());

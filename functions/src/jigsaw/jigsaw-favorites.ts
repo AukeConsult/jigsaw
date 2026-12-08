@@ -2,6 +2,7 @@ import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
 import { JIGSAW_FAVORITES, JigsawFavorites } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
+import { REASONS } from "../models/shared/reasons";
 
 // The favorites of the users: `/jigsaw-favorites`. Whose favorites they are is said by the header `X-Jigsaw-User` (the UID of the user who plays; there is no sign-in yet, so this
 // keeps the app honest, it is not a lock). GET / gives the ids of the jigsaws the user has as favorites; PUT /:jigsawId makes one a favorite and DELETE /:jigsawId takes it away.
@@ -72,7 +73,7 @@ export function jigsawFavoritesRouter(store: FavoriteStore, deps: FavoriteDeps):
     if (!userId) return;
     const wrong = JigsawFavorites.error(userId, req.params.jigsawId);
     if (wrong) return bad(res, wrong);
-    if (!(await deps.mayFavor(req.params.jigsawId, userId))) return bad(res, "No such jigsaw.", 404);
+    if (!(await deps.mayFavor(req.params.jigsawId, userId))) return bad(res, REASONS.noJigsaw, 404);
     await store.add(userId, req.params.jigsawId, deps.now());
     res.status(204).end();
   });

@@ -7,6 +7,7 @@ import { Translator } from "./translator";
 import type { Levels } from "./user-levels";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
+import { REASONS } from "../models/shared/reasons";
 
 // The tiles of the home page that are not pictures. Each kind has its own collection (`jigsaw-info`, `jigsaw-offers`), its own routes (`feedManageRouter`: a publisher or an admin adds, changes and deletes
 // their own) and, for now, no more than that; what is shown on the home page is decided when the collections are read (`jigsawFeedRouter`: `GET /jigsaw-feed`), where a rule of who is shown what can
@@ -112,7 +113,7 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
   const who: express.RequestHandler = async (req, res, next) => {
     const me = askerOf(req);
     const level = await deps.levels.of(me);
-    if (!me || !UserLevels.mayPublish(level)) return bad(res, "Only a publisher or an admin can do this.", 403);
+    if (!me || !UserLevels.mayPublish(level)) return bad(res, REASONS.publisherOnly, 403);
     res.locals.me = me;
     res.locals.admin = UserLevels.isAdmin(level);
     next();
@@ -187,7 +188,7 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
 
   router.put("/:id", async (req, res) => {
     const { me } = res.locals as { me: string };
-    const before = await mine(req, res, "Only its owner can change it.");
+    const before = await mine(req, res, REASONS.itsOwnerChange);
     if (!before) return;
     const body = (req.body ?? {}) as Record<string, unknown>;
     const made = FeedItems.edited(before, kind, body, me, deps.now());
@@ -204,7 +205,7 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
   if (kind === "package") {
     router.patch("/:id", async (req, res) => {
       const { me, admin } = res.locals as { me: string; admin: boolean };
-      const before = await mine(req, res, "Only its owner can change it.");
+      const before = await mine(req, res, REASONS.itsOwnerChange);
       if (!before) return;
       const read = PackageFieldChange.read(req.body);
       if ("error" in read) return bad(res, read.error);
@@ -229,9 +230,9 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
   }
 
   router.delete("/:id", async (req, res) => {
-    const before = await mine(req, res, "Only its owner can delete it.");
+    const before = await mine(req, res, REASONS.itsOwnerDelete);
     if (!before) return;
-    if (pictures && (await pictures.list(before.id)).length) return bad(res, "This package still has pictures: delete them first.", 409); // none is left without its package
+    if (pictures && (await pictures.list(before.id)).length) return bad(res, REASONS.packagePictures, 409); // none is left without its package
     await store.remove(before.id);
     res.status(204).end();
   });
@@ -291,7 +292,7 @@ export function jigsawFeedRouter(
       res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), ...(item.kind === "package" && mine.has(item.id) ? { had: true } : {}) }))) });
     } catch (err) {
       console.error("Could not read the tiles of the home page", err);
-      bad(res, "Try again.", 503);
+      bad(res, REASONS.tryAgain, 503);
     }
   });
   /** a package a person has got, also when it is not on the home page any more (null: it is deleted) */
@@ -311,7 +312,7 @@ export function jigsawFeedRouter(
       res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), had: true }))) });
     } catch (err) {
       console.error("Could not read the packages of a person", err);
-      bad(res, "Try again.", 503);
+      bad(res, REASONS.tryAgain, 503);
     }
   });
   router.get("/package/:id", async (req, res) => {
@@ -325,12 +326,12 @@ export function jigsawFeedRouter(
         const own = !!kept && kept.data.visibility !== "hidden" && ((!!me && kept.data.ownerUid === me) || (await isAdmin(me)));
         if (kept && (bought || own)) item = kept;
       }
-      if (!item || !pictures) return bad(res, "No such package.", 404);
+      if (!item || !pictures) return bad(res, REASONS.noPackage, 404);
       const found = shownPictures(await pictures.list(item.id));
       res.json({ item: await sent(item, me), pictures: (await isAdmin(me)) ? found : found.map((picture) => Grades.without(picture)), bought, ...(item.status(now()) === "expired" ? { expired: true } : {}) }); // (that its time is past, which its page says on top; never the days)
     } catch (err) {
       console.error("Could not read a package", err);
-      bad(res, "Try again.", 503);
+      bad(res, REASONS.tryAgain, 503);
     }
   });
   return router;

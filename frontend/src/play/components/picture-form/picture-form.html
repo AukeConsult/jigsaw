@@ -135,7 +135,7 @@
       <div draft-actions class="w-100">
         <app-upload-limit #limit [adding]="!n.editId()" />
         @if (n.problem()) {
-          <div class="alert alert-warning py-2 small" role="alert">{{ n.problem() }}</div>
+          <div class="alert alert-warning py-2 small" role="alert">{{ reasonText(n.problem()) }}</div>
         }
         @if (n.error()) {
           <div class="alert alert-danger py-2 small" role="alert">{{ n.error() }}</div>
