@@ -17,6 +17,7 @@ export * from './language';
 export * from './locale';
 export * from './favorite';
 export * from './jigsaw-search';
+export * from './snap-reach';
 export * from './jigsaw-filter';
 export * from './classification';
 export * from './token-usage';

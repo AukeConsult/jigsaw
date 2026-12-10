@@ -31,7 +31,7 @@ export interface UserGame {
 export type RoundsScope = 'public' | 'mine';
 
 export interface ChallengeCard {
-  /** what makes the rounds one challenge: the number of pieces and the difficulty (the snap range in percent) */
+  /** what makes the rounds one challenge: the number of pieces and the difficulty (the number that names the level) */
   pieces: number;
   snapPercent: number;
   leadId: string;

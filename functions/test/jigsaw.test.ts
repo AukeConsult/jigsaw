@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOARD_MAX_PX, JIGSAW_MAX_PIECES, JigsawLanguages, JigsawSettings, Puzzle, DEFAULT_OBJECT, JigsawCut, JigsawPieces, PlacedFigure, pieceGrid, areaMargin, STORE_LEFT } from "../src/models";
+import { BOARD_MAX_PX, JIGSAW_MAX_PIECES, JigsawLanguages, JigsawSettings, SnapReach, SNAP_REACHES, Puzzle, DEFAULT_OBJECT, JigsawCut, JigsawPieces, PlacedFigure, pieceGrid, areaMargin, STORE_LEFT } from "../src/models";
 
 /** a steady "random" so the tests give the same cut every time */
 function seeded(seed: number) {
@@ -224,10 +224,25 @@ describe("the author of a jigsaw", () => {
 describe("how close a piece has to be dropped, a setting of the jigsaw", () => {
   const input = { name: "Puzzle", width: 200, height: 150, gridSize: 50, gridVisible: true, placed: [] };
 
-  it("is a percent of the grid size, 25 when the jigsaw says nothing", () => {
+  it("names the level (medium when the jigsaw says nothing); the distance of a level is SnapReach", () => {
     expect(JigsawSettings.DEFAULT_SNAP_PERCENT).toBe(25);
-    expect([JigsawSettings.snapRangePx(50, 50), JigsawSettings.snapRangePx(20, 50), JigsawSettings.snapRangePx(100, 80), JigsawSettings.snapRangePx(0, 50)]).toEqual([25, 10, 80, 0]);
-    expect([JigsawSettings.snapRangePx(50, 0), JigsawSettings.snapRangePx(-5, 50)]).toEqual([0, 0]); // no grid or a bad percent: never
+    expect(SnapReach.of(undefined)).toEqual(SNAP_REACHES.medium);
+    expect([SnapReach.of(10), SnapReach.of(25), SnapReach.of(40)]).toEqual([SNAP_REACHES.hard, SNAP_REACHES.medium, SNAP_REACHES.easy]);
+    expect(SnapReach.of(30)).toEqual(SNAP_REACHES.medium); // the nearest level
+    expect([SnapReach.of(0), SnapReach.of(-5)]).toEqual([null, null]); // never clicks
+  });
+
+  it("reaches a fixed distance outside the grid square, never less than a finger can hit and never more than a share of a piece", () => {
+    // wide window (scale 1), a big piece: the base
+    expect([SnapReach.rangePx(10, 233, 1), SnapReach.rangePx(25, 233, 1), SnapReach.rangePx(40, 233, 1)]).toEqual([8, 16, 24]);
+    // a small screen draws the board at 0.3: the least on the screen wins (5 / 0.3 = 16.67 board pixels for hard)
+    expect(SnapReach.rangePx(10, 233, 0.3)).toBeCloseTo(5 / 0.3, 9);
+    expect(SnapReach.rangePx(40, 233, 0.3)).toBeCloseTo(15 / 0.3, 9);
+    // many small pieces: never more than a share of the piece (20 % of 30 = 6, 40 % of 30 = 12)
+    expect([SnapReach.rangePx(10, 30, 1), SnapReach.rangePx(40, 30, 1)]).toEqual([6, 12]);
+    expect(SnapReach.rangePx(0, 233, 1)).toBe(0); // never
+    expect([SnapReach.rangePx(25, 0, 1), SnapReach.rangePx(25, 233, 0)]).toEqual([0, 0]); // no grid or no scale
+    expect(SnapReach.rangePx(0, 233, 1, { base: 3, minScreenPx: 0, maxOfPiece: 1 })).toBe(3); // an own setting is used in place of the level
   });
 
   it("is saved with the jigsaw (also 0, which means never), and a jigsaw without it has none", () => {
@@ -602,7 +617,7 @@ describe("pieces that stick together", () => {
 
   describe("when it is dropped", () => {
     it("pieces that click to each other also click to the grid when together they are within range of their own places", () => {
-      const d = world(mk(2, 1, 130, 83), mk(3, 1, 187, 80)); // 2 is 5 px right and 8 down of its place (125, 75), 3 is dropped by it
+      const d = world(mk(2, 1, 130, 83), mk(3, 1, 188, 86)); // 2 is 5 px right and 8 down of its place (125, 75), 3 is dropped by it, 13 px off its own place across (the reach is a square: more than 12.5 in one way is too far)
       const dropped = d.dropPieces(["piece-3-1"], 12.5);
       expect(at(dropped, "piece-2-1")).toEqual([125, 75]);
       expect(at(dropped, "piece-3-1")).toEqual([175, 75]);

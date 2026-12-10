@@ -100,7 +100,7 @@ export interface JigsawSpec {
   placed: PlacedObject[];
   /** a jigsaw: how wide its store frame is in pixels (without it, 0: no store; see `JigsawSettings.storeFrame`) */
   storeWidth?: number;
-  /** a jigsaw, a game setting: how close to the grid point it belongs on a piece has to be dropped to click into place, in percent of the grid size (0: never; without it, `JigsawSettings.DEFAULT_SNAP_PERCENT`) */
+  /** a jigsaw, a game setting: the difficulty, how easy it is to make a piece click into place. The number only names the level (10 hard, 25 medium, 40 easy; the nearest is taken) and 0 means a piece never clicks; the distance each level gives is `SnapReach` (without it, `JigsawSettings.DEFAULT_SNAP_PERCENT`) */
   snapPercent?: number;
   /** what the tabs of a ready jigsaw look like (`CutShapes`); none: classic */
   cutShape?: CutShape;
@@ -197,11 +197,6 @@ export class JigsawSettings {
       (after.timed !== false) !== (before.timed !== false) ||
       CutShapes.of(after.cutShape) !== CutShapes.of(before.cutShape)
     );
-  }
-
-  /** the snap range in pixels: a percent of the grid size */
-  static snapRangePx(percent: number, grid: number): number {
-    return grid > 0 && percent > 0 ? (percent / 100) * grid : 0;
   }
 
   /** The jigsaw as it is stored, for a jigsaw that is allowed (`error()` is ''): only the known fields, the name trimmed, the objects as `PlacedFigure.stored` gives them. */
@@ -320,7 +315,7 @@ export class JigsawSettings {
     }
     const range = input.snapPercent;
     if (range !== undefined && (typeof range !== 'number' || !Number.isInteger(range) || range < 0 || range > 100)) {
-      return 'The snap range must be a whole number of percent of the grid size, from 0 (a piece never clicks into place) to 100.';
+      return 'The snap range must be a whole number from 0 (a piece never clicks into place) to 100: 10, 25 and 40 are the levels hard, medium and easy.';
     }
     if (input.cutShape !== undefined && !CutShapes.is(input.cutShape)) return 'Choose one of the shapes of the pieces.';
     const frame = input.frameWidth;

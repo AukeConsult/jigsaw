@@ -1,3 +1,4 @@
+import { SNAP_REACHES, SnapReach, SnapReachSetting } from '../../models/shared/snap-reach';
 import { PlayLookSetup } from '../../models/shared/play-look';
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { tr, translationsLoaded } from '../../core/i18n';
@@ -53,8 +54,17 @@ export class PuzzelRound {
   readonly message = signal<{ kind: 'success' | 'danger'; text: string } | null>(null);
   /** the cheat is on: the numbers of the grid points and of the pieces are shown, to help find the pieces */
   readonly debug = signal(false);
+  /** ADMIN ONLY, for adjusting the snap reach later: an admin may switch the three numbers of the reach on and change them; they begin as the numbers of the level the round has (`SNAP_REACHES`) and are forgotten when another round is opened; a square of the reach is drawn round each piece at rest */
+  readonly snapTest = signal(false);
+  private readonly snapTestEdits = signal<Partial<SnapReachSetting>>({});
+  readonly snapTestSetting = computed<SnapReachSetting>(() => ({ ...(SnapReach.of(this.snapPercent()) ?? SNAP_REACHES.medium), ...this.snapTestEdits() }));
+  snapTestChange(part: Partial<SnapReachSetting>): void {
+    this.snapTestEdits.update((edits) => ({ ...edits, ...part }));
+  }
+  /** the reach the admin is trying, or null (nobody else ever has one) */
+  readonly snapTestReach = computed<SnapReachSetting | null>(() => (this.snapTest() && this.users.isAdmin() ? this.snapTestSetting() : null));
 
-  /** the difficulty, the jigsaw's own (not a choice of a round): how close to its own grid point a piece has to be dropped to click into place, in percent of the grid size (0: never) */
+  /** the difficulty, the jigsaw's own (not a choice of a round): the name of the level (10 hard, 25 medium, 40 easy; 0: a piece never clicks into place), see `SnapReach` */
   readonly snapPercent = signal(JigsawSettings.DEFAULT_SNAP_PERCENT);
   /** the look the round is drawn with: the line round each piece (how thick in pixels, and what colour, #rrggbb) and the background colour of the picture area; read from the round, there is no choice of them on the page (see `TODO.md`) */
   readonly lineWidth = signal(JigsawSettings.DEFAULT_LINE_WIDTH);
@@ -71,7 +81,6 @@ export class PuzzelRound {
   readonly width = computed(() => this.item()?.width ?? 0);
   readonly height = computed(() => this.item()?.height ?? 0);
   readonly gridSize = computed(() => this.item()?.gridSize ?? 0);
-  readonly snapRangePx = computed(() => JigsawSettings.snapRangePx(this.snapPercent(), this.gridSize()));
   /** how many pieces the grid makes across and down */
   readonly pieceInfo = computed(() => pieceGrid(this.width(), this.height(), this.gridSize()));
   /** the entry is only a picture: it is cut in each round */
@@ -187,6 +196,7 @@ export class PuzzelRound {
       this.item.set({ ...jigsaw, ...detail.layout, storeWidth: detail.play.storeWidth, ...(detail.play.timed === false ? { timed: false } : {}) }); // a round of a picture has the picture area, grid and store of its own cut
       this.play.set(detail.play);
       this.snapPercent.set(detail.settings.snapPercent);
+      this.snapTestEdits.set({});
       this.lineWidth.set(detail.settings.lineWidth);
       this.lineColor.set(detail.settings.lineColor);
       this.backColor.set(detail.settings.backColor);

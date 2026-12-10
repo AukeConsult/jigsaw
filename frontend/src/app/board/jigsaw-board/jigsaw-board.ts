@@ -15,6 +15,7 @@ import { BoardCelebration, Celebration } from '../board-celebration/board-celebr
 import { cssNumber, cssVar, footerTop, onAnyScroll } from '../../core/theme';
 import { JIGSAW_MAX_SIDE, JIGSAW_MIN_SIDE, JigsawSettings } from '../../models/shared/jigsaw-settings';
 import { Puzzle } from '../../models/shared/puzzle';
+import { SnapReach, SnapReachSetting } from '../../models/shared/snap-reach';
 import { JigsawPieces, pieceGrid } from '../../models/shared/jigsaw';
 import { Box, Point } from '../../models/shared/geometry';
 import { FitText } from '../fit-text';
@@ -161,8 +162,12 @@ export class JigsawBoard {
   readonly viewOnly = input(false);
   /** the person has moved a piece on this device before (kept): until then the store says what to do, in words that can be read */
   protected readonly hasMoved = signal(readPreference(HAS_MOVED_KEY, false, isBoolean));
-  /** a jigsaw: how close to its own grid point a piece has to be dropped to click into place, in pixels (0: never) */
-  readonly snapRange = input(0);
+  /** the difficulty of the jigsaw (its `snapPercent`, the name of the level: 0 means a piece never clicks into place); how far a piece may be and still click is `SnapReach` */
+  readonly snapPercent = input(0);
+  /** an own setting of the snap reach used in place of the level's: the admin's test (null: the level's); a square of its reach is drawn round each piece at rest */
+  readonly snapReach = input<SnapReachSetting | null>(null);
+  /** the snap range a drop uses, in stored pixels: a fixed distance outside the grid square, adjusted to the screen and to the size of a piece (`SnapReach.rangePx`) */
+  protected readonly dropRange = computed(() => SnapReach.rangePx(this.snapPercent(), this.gridSize(), this.scale(), this.snapReach()));
   /** the board offers the helper picture (the whole picture, small, in a frame that floats over the page); the switch that shows or hides it is not the board's (`JigsawHelper`) */
   readonly helperBanner = input(false);
   /** whether the helper picture is shown (on to begin with) */
@@ -1112,7 +1117,7 @@ export class JigsawBoard {
 
   /**
    * What is moved is let go. A piece (or the group of pieces that stick together) that is dropped within the range of its own grid point, or of a place
-   * where it fits a neighbour, clicks into place (see `Puzzle.dropPieces` and `snapRange`): it goes exactly there, the piece that was dropped
+   * where it fits a neighbour, clicks into place (see `Puzzle.dropPieces` and `SnapReach`): it goes exactly there, the piece that was dropped
    * blinks (only that one, not the group it joined), and the device vibrates. A piece does not click while it is moved, only when it is dropped after it
    * was moved: a tap (the pointer hardly moved) moves nothing and joins nothing.
    */
@@ -1130,7 +1135,7 @@ export class JigsawBoard {
     const before = this.puzzle();
     const carriedTo = this.movedTo(before, moving); // where the pointer left it, before it clicks
     // neighbours join anywhere on the board, never with a hidden piece nor in the store; a group goes to its own place only on the picture area (the blue one)
-    const dropped = carriedTo.dropPieces(ids, this.snapRange(), { left: 0, top: 0, width: this.width(), height: this.height() }, this.hiddenIds());
+    const dropped = carriedTo.dropPieces(ids, this.dropRange(), { left: 0, top: 0, width: this.width(), height: this.height() }, this.hiddenIds());
     this.commitFree(moving, dropped !== before ? dropped : null);
     if (moving.fromScroller) this.refillScroller(ids);
     const fresh = [...this.matchedAmong(dropped, ids)].filter((id) => !moving.matchedAtStart.has(id)); // in place now, and was not when it was picked up

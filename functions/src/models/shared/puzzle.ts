@@ -19,6 +19,9 @@ export const COLLECT_SCATTER = 0.3;
 /** The layer the pieces that are fixed are on: the bottom one (the picture area is layer 0). Every piece that is free is above it. */
 export const FIXED_LAYER = PICTURE_LAYER + 1;
 /** The pieces beside a piece in the picture: left, right, above, below, as [columns, rows]. */
+/** How far a piece is from where it would click: the larger of the two ways, so the reach is a square round the place (a piece may be this far off across and down), not a circle. */
+const reach = (dx: number, dy: number): number => Math.max(Math.abs(dx), Math.abs(dy));
+
 const PIECE_NEIGHBOURS: readonly (readonly [number, number])[] = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
 /**
@@ -419,7 +422,7 @@ export class Puzzle {
     if (!home || !onPicture) return null;
     const dx = home.x - members[0].centerX; // all of a group are the same distance from their places
     const dy = home.y - members[0].centerY;
-    if (Math.hypot(dx, dy) > range) return null;
+    if (reach(dx, dy) > range) return null;
     if (!dx && !dy) return this;
     // not `moveGroup`: half a pixel off counts as on its place, which it does not move
     const ids = new Set(group);
@@ -432,7 +435,7 @@ export class Puzzle {
     const map = this.pieceMap();
     let best: { dx: number; dy: number; distance: number } | null = null;
     const consider = (dx: number, dy: number) => {
-      const distance = Math.hypot(dx, dy);
+      const distance = reach(dx, dy);
       if (distance <= range && (!best || distance < best.distance - 1e-9)) best = { dx, dy, distance };
     };
     for (const id of group) {

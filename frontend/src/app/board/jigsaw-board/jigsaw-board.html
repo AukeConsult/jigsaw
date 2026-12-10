@@ -112,6 +112,10 @@
         @if (v.piece; as piece) {
           <app-puzzle-piece [id]="p.id" [piece]="piece" [size]="v.object.width" [columns]="pieceGrid().columns" [rows]="pieceGrid().rows" [picture]="picture()" [numbered]="numberPoints()" [matched]="v.matched" [blinking]="blinking().has(p.id)" [lineWidth]="lineWidth()" [lineColor]="lineColor()" [skin]="look().pieces" [glow]="effects().has('glow')" [flash]="flashes().get(p.id) ?? null" />
         }
+        @if (snapReach() && dropRange() > 0 && v.piece && !v.held && !v.inStore) {
+          <!-- TEST ONLY: the grid square (thin line) and how far outside it a drop still clicks (the red square) -->
+          <span class="snap-test" aria-hidden="true" [style.width.px]="v.object.width + 2 * dropRange()" [style.height.px]="v.object.height + 2 * dropRange()" [style.--snap-out.px]="dropRange()"></span>
+        }
         @if (blinking().has(p.id)) {
           <!-- it has just clicked into place: a ring of light spreads from it, and stars twinkle round it, as far as those effects are on -->
           @if (effects().has('ring')) {

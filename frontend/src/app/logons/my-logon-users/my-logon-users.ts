@@ -13,7 +13,7 @@ import { LinkCodes, LinkedUser } from '../../models/shared/logon';
 import { AuthService } from '../auth.service';
 import { LogonLanding } from '../logon-landing';
 import { LogonsService } from '../logons.service';
-import { reasonText, refusalText } from '../../core/reason';
+import { refusalText } from '../../core/reason';
 
 /**
  * What the login that is signed in can do about the users, for a person who has chosen no user yet (or wants another): play as one of the users that the login is verified for, make a new user

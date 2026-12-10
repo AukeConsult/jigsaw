@@ -19,7 +19,7 @@ export interface MakeOptions {
   pieces: number;
   /** how wide the picture area is, in pixels (its height follows the shape of the picture) */
   width: number;
-  /** the snap range, in percent of the grid (the difficulty) */
+  /** the difficulty: the number that names the level (10 hard, 25 medium, 40 easy) */
   snapPercent: number;
   timed: boolean;
   /** the language the name and the description are written in */

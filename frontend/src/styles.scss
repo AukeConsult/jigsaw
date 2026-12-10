@@ -4154,6 +4154,26 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 }
 
 // the ring of light from a piece that has just clicked into place
+// TEST ONLY: the reach of a snap: the grid square of a piece grown by the range on every side (sizes in stored pixels; the lines are 2 px and 1 px on the screen); the inner line is the grid square itself
+.snap-test {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: calc(2px / var(--app-scale, 1)) solid var(--bs-danger);
+  box-shadow: 0 0 0 calc(1px / var(--app-scale, 1)) #fff;
+  background: color-mix(in srgb, var(--bs-danger) 22%, transparent);
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--snap-out, 0px) - 2px / var(--app-scale, 1));
+    border: calc(1px / var(--app-scale, 1)) solid #fff;
+    outline: calc(1px / var(--app-scale, 1)) solid var(--bs-danger);
+  }
+}
+
 .snap-ring {
   position: absolute;
   inset: 0;

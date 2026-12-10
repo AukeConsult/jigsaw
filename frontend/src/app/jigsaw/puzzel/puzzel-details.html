@@ -78,6 +78,24 @@
         <input id="cheat" class="form-check-input" type="checkbox" role="switch" [checked]="round.debug()" (change)="round.debug.set($any($event.target).checked)">
         <label class="form-check-label" for="cheat"><i class="bi bi-bug me-1" aria-hidden="true"></i>{{ t('jigsawPlay.cheat') || 'Cheat' }} <span class="text-body-secondary">{{ t('jigsawPlay.cheatHelp') || '(help find pieces)' }}</span></label>
       </div>
+      @if (isAdmin()) {
+      <!-- ADMIN ONLY, to adjust the snap reach later: the distance outside the grid square is a base in board pixels (drawn at the scale of the window), never less than a number of screen pixels, never more than a share of a piece; the square it gives is drawn round each piece at rest. The levels' own numbers are `SNAP_REACHES`. -->
+      <div class="form-check form-switch mb-1">
+        <input id="snapTest" class="form-check-input" type="checkbox" role="switch" [checked]="round.snapTest()" (change)="round.snapTest.set($any($event.target).checked)">
+        <label class="form-check-label" for="snapTest"><i class="bi bi-bounding-box me-1" aria-hidden="true"></i>Snap reach <span class="text-body-secondary">(admin: try other numbers)</span></label>
+      </div>
+      @if (round.snapTest()) {
+        @let reach = round.snapTestSetting();
+        <div class="small mb-3">
+          <label for="snapBase" class="form-label mb-0">Base: {{ reach.base }} board px</label>
+          <input id="snapBase" type="range" class="form-range" min="1" max="150" step="1" [value]="reach.base" (input)="round.snapTestChange({ base: +$any($event.target).value })">
+          <label for="snapMin" class="form-label mb-0">At least: {{ reach.minScreenPx }} px on the screen</label>
+          <input id="snapMin" type="range" class="form-range" min="0" max="60" step="1" [value]="reach.minScreenPx" (input)="round.snapTestChange({ minScreenPx: +$any($event.target).value })">
+          <label for="snapMax" class="form-label mb-0">At most: {{ Math.round(reach.maxOfPiece * 100) }} % of a piece</label>
+          <input id="snapMax" type="range" class="form-range" min="5" max="100" step="1" [value]="Math.round(reach.maxOfPiece * 100)" (input)="round.snapTestChange({ maxOfPiece: +$any($event.target).value / 100 })">
+        </div>
+      }
+      }
     }
   }
 </ng-container>
