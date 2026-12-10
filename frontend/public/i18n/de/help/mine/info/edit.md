@@ -11,4 +11,4 @@ Ein Blogbeitrag auf der Startseite, mit einer eigenen Seite.
 - Setze den Cursor auf ein Bild oder eine Karte im Text oder markiere es und drücke den Größe-Knopf in der Leiste, um danach Größe und Platz zu ändern.
 - Füge die Tage hinzu, an denen er gezeigt wird, wenn du magst.
 - Wähle, wer sie sieht. Eine neue ist privat, bis du es änderst.
-- Drücke **Speichern**.
+- Änderungen an einem gespeicherten Beitrag werden von selbst gespeichert. Drücke **Speichern und übersetzen**, wenn die anderen Sprachen erstellt werden sollen.

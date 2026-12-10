@@ -11,4 +11,4 @@ Et blogginnlegg på hjemmesiden, med en egen side.
 - Sett markøren på et bilde eller et kort i teksten, eller marker det, og trykk på størrelsesknappen i verktøylinjen for å endre størrelse og plassering etterpå.
 - Legg til datoene den vises, om du vil.
 - Velg hvem som ser den. En ny er privat til du endrer det.
-- Trykk **Lagre**.
+- Endringer i et innlegg som er lagret, lagres av seg selv. Trykk **Lagre og oversett** når du vil ha de andre språkene laget.

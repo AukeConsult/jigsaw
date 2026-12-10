@@ -11,4 +11,4 @@ Una entrada de blog en la página de inicio, con una página propia.
 - Pon el cursor sobre una imagen o una tarjeta del texto, o márcala, y pulsa el botón de tamaño de la barra para cambiar después su tamaño y su posición.
 - Añade las fechas en que se muestra, si quieres.
 - Elige quién lo ve. Uno nuevo es privado hasta que lo cambies.
-- Pulsa **Guardar**.
+- Los cambios de una entrada ya guardada se guardan solos. Pulsa **Guardar y traducir** cuando quieras que se creen los otros idiomas.

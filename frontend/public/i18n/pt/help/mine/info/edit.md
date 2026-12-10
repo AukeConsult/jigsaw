@@ -11,4 +11,4 @@ Um artigo de blog na página inicial, com uma página própria.
 - Ponha o cursor numa imagem ou num cartão do texto, ou escolha-o, e prima o botão de tamanho da barra para mudar depois o tamanho e a posição.
 - Adicione as datas em que é mostrado, se quiser.
 - Escolha quem a vê. Uma nova é privada até a alterar.
-- Prima **Guardar**.
+- As alterações a uma publicação já guardada são guardadas sozinhas. Prima **Guardar e traduzir** quando quiser que os outros idiomas sejam criados.

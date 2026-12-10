@@ -546,6 +546,11 @@ export class FeedItems {
     return v === 'owner' || v === 'hidden' ? v : undefined;
   }
 
+  /** What is sent to a reader of one language: the words in the master language and in that language, not in the other twelve (the tile asks for what is missing). */
+  static inLanguage<T extends { masterLanguage: string; texts: FeedText[] }>(data: T, language: string): T {
+    return { ...data, texts: data.texts.filter((t) => t.language === data.masterLanguage || t.language === language) };
+  }
+
   /** The languages the AI has to make words for: those with no entry, and those whose AI entry was made from other master words. An entry the author wrote is never in the list. */
   static toTranslate(data: FeedItemData): string[] {
     const master = FeedTexts.entryOf(data.texts, data.masterLanguage);

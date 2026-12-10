@@ -11,4 +11,4 @@ A blog post on the home page, with a page of its own.
 - Put the cursor on an image or a card in the text, or choose it, and press the size button in the bar to change its size and position afterwards.
 - Add the dates it is shown, if you like.
 - Choose who sees it. A new one is private until you change it.
-- Press **Save**.
+- Changes to a post that is saved are saved by themselves. Press **Save and translate** when you want the other languages made.

@@ -14,6 +14,11 @@ const context: MarkdownContext = {
 };
 
 describe("a guide (no context)", () => {
+  it("draws the words of a tile: a bullet list and a line, with nothing of the marks left", () => {
+    const html = renderMarkdown("Enjoy my jigsaws.\n\n* Press a picture on the home page.\n* Choose the number of pieces.\n* Drag the pieces to where they belong.");
+    expect(html).toBe("<p>Enjoy my jigsaws.</p><ul><li>Press a picture on the home page.</li><li>Choose the number of pieces.</li><li>Drag the pieces to where they belong.</li></ul>");
+  });
+
   const guide = "# Title\n\nA *plain* paragraph with **bold**, `code` and [a page](/play/info/help).\n\n- one\n- two\n\n![alt](image:abc) and [x](picture:abc)\n\n::picture[abc]\n";
 
   it("is drawn as it always was: the names of a post mean nothing, an image is its words, a link to one is its label", () => {

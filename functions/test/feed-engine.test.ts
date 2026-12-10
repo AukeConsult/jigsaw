@@ -129,6 +129,15 @@ async function setup() {
 const OPEN = (extra: string[] = []) => [...Array.from({ length: 12 }, (_, i) => `Open ${i}`), "Ready", ...extra].sort();
 
 describe("what a person finds on the home page", () => {
+  it("sends the words of the tiles only in the language that is asked for (and the one they were written in), and all of them when none is", async () => {
+    const t = await setup();
+    const languages = (answer: { entries: Entry[] }) => [...new Set(answer.entries.flatMap((e) => (e.tile?.kind === "info" ? (e.tile as unknown as { texts: { language: string }[] }).texts.map((x) => x.language) : [])))].sort();
+    expect(languages(await t.home()).length).toBeGreaterThan(2);
+    expect(languages(await t.home(undefined, "&language=de"))).toEqual(["de", "en"]);
+    expect(languages(await t.home(undefined, "&language=en"))).toEqual(["en"]);
+    expect((await t.call("get", "/jigsaw-search/home?language=xx")).status).toBe(400);
+  });
+
   it("marks a picture that has been played in two rounds or more with their number (a round only opened does not count), and no other", async () => {
     const t = await setup();
     const round = (fresh?: true) => ({ userId: "plain", userName: "Plain", status: "active", total: 20, startedAt: 1, ...(fresh ? { fresh } : { updatedAt: 2 }) }) as never;

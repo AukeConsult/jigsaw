@@ -83,8 +83,9 @@ export class FeedAdminService {
     return firstValueFrom(this.http.post<SavedTile>(this.base(kind), body));
   }
 
-  update(kind: FeedAdminKind, id: string, body: FeedBody): Promise<SavedTile> {
-    return firstValueFrom(this.http.put<SavedTile>(`${this.base(kind)}/${encodeURIComponent(id)}`, body));
+  /** saves the tile; `translate` false leaves the other languages as they are (what the editor's own saving does) */
+  update(kind: FeedAdminKind, id: string, body: FeedBody, translate = true): Promise<SavedTile> {
+    return firstValueFrom(this.http.put<SavedTile>(`${this.base(kind)}/${encodeURIComponent(id)}`, body, translate ? {} : { params: { translate: 'no' } }));
   }
 
   /** saves only these fields of a package (`PackageFieldChange`); a new title is translated anew */

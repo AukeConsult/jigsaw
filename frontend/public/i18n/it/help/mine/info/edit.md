@@ -11,4 +11,4 @@ Un post del blog nella pagina iniziale, con una pagina propria.
 - Metti il cursore su un’immagine o una scheda nel testo, o selezionala, e premi il pulsante della dimensione nella barra per cambiarne poi dimensione e posizione.
 - Aggiungi le date in cui viene mostrato, se vuoi.
 - Scegli chi la vede. Una nuova è privata finché non la cambi.
-- Premi **Salva**.
+- Le modifiche a un articolo già salvato si salvano da sole. Premi **Salva e traduci** quando vuoi che le altre lingue vengano create.

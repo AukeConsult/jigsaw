@@ -172,6 +172,8 @@ export class JigsawBoard {
   readonly helperShown = computed(() => this.helper() && !this.jigsawHelper.solved() && !this.viewOnly());
   /** where the floating frame of the helper picture is on the window (its top left corner, in pixels): it can be moved by its title */
   readonly helperFrame = preferenceSignal('jigsaw.helperFrame', { x: Math.max(8, window.innerWidth - 260), y: 70 }, isPlace);
+  /** the hint on the empty picture area is pressed away: it stays away on this device (the person knows how to play) */
+  readonly hintHidden = preferenceSignal('jigsaw.hintHidden', false, isBoolean);
   /** how big the window is now (it can change after the page was opened: a phone turned, a window made smaller) */
   private readonly viewport = signal({ width: window.innerWidth, height: window.innerHeight });
   /** where the helper picture frame is drawn: where it was put, but always on the window as it is now (so it is never left outside it when the window gets smaller) */

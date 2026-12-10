@@ -1,4 +1,4 @@
-import { Component, Injector, OnInit, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, Injector, OnDestroy, OnInit, computed, effect, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { CategoryPicker } from '../../../app/jigsaw/category-picker/category-picker';
@@ -27,6 +27,8 @@ interface NewTileDefaults {
   currency?: string;
 }
 const NEW_TILE_KEY = 'play.newTile';
+/** how long after the last change a blog post that is there saves itself */
+const AUTOSAVE_PAUSE_MS = 800;
 const isNewTile = (v: unknown): v is NewTileDefaults => {
   const d = v as NewTileDefaults | null;
   return !!d && typeof d === 'object' && (d.language === undefined || JigsawLanguages.is(d.language)) && (d.free === undefined || typeof d.free === 'boolean') && (d.currency === undefined || (CURRENCIES as readonly string[]).includes(d.currency));
@@ -46,7 +48,7 @@ const isNewTile = (v: unknown): v is NewTileDefaults => {
   host: { class: 'd-block' },
   templateUrl: './feed-form.html',
 })
-export class PlayFeedForm implements OnInit {
+export class PlayFeedForm implements OnInit, OnDestroy {
   /** what kind of tile it is */
   readonly of = input.required<FeedAdminKind>();
   /** the tile that is changed (nothing, or `new`: a new one) */
@@ -166,7 +168,7 @@ export class PlayFeedForm implements OnInit {
   private async readBody(id: string, language: string): Promise<void> {
     try {
       this.markdown.set(PostBodies.entryOf(await this.service.bodies(id), language)?.markdown ?? '');
-      this.asSaved = JSON.stringify(this.body());
+      this.asSaved.set(JSON.stringify(this.body()));
     } catch {
       this.bodyFailed.set(true);
     }
@@ -194,11 +196,40 @@ export class PlayFeedForm implements OnInit {
     this.categories.set(data.categories ?? []);
     this.slot.set(data.slot === undefined ? '' : String(data.slot));
     this.grade.set(Grades.of({ grade: data.grade }));
-    this.asSaved = JSON.stringify(this.body());
+    this.asSaved.set(JSON.stringify(this.body()));
   }
 
   /** what a save would send of the tile as it is kept: the form differs from it when something is changed */
-  private asSaved = '';
+  private readonly asSaved = signal('');
+  private readonly current = computed(() => JSON.stringify(this.body()));
+  private readonly changed = computed(() => this.current() !== this.asSaved());
+  /** what a saving by itself that did not go through was of: it is not tried again until something else changes (the press on Save and translate tries again) */
+  private readonly failedKey = signal<string | null>(null);
+  /** the save that is going is the form's own, which leaves the languages alone */
+  protected readonly quiet = signal(false);
+  /** a change was saved by itself and nothing has been saved or has failed since */
+  protected readonly autoSaved = signal(false);
+
+  /** **A blog post that is there saves itself** a pause after the last change (the text, the title, the dates, who sees it): the other languages are made only when the author presses Save and translate. */
+  private readonly autosaveDue = computed(() =>
+    this.kind === 'info' && !!this.postId() && !this.loading() && !this.bodyFailed() && !!this.title().trim() && !!this.markdown().trim() && this.changed() && this.current() !== this.failedKey());
+
+  constructor() {
+    effect((onCleanup) => {
+      if (!this.autosaveDue() || this.busy()) return;
+      const timer = setTimeout(() => void this.autosave(), AUTOSAVE_PAUSE_MS);
+      onCleanup(() => clearTimeout(timer));
+    });
+  }
+
+  /** leaving the page saves what waits */
+  ngOnDestroy(): void {
+    void this.autosave();
+  }
+
+  private async autosave(): Promise<void> {
+    if (this.autosaveDue() && !this.busy()) await this.send(false);
+  }
 
   private body(): FeedBody {
     const num = (v: string) => (v.trim() === '' || Number.isNaN(Number(v)) ? undefined : Math.trunc(Number(v)));
@@ -248,7 +279,7 @@ export class PlayFeedForm implements OnInit {
     const id = this.id();
     const isNew = !id || id === 'new';
     // ("not free" with no price is not seen in what would be sent, but it is not done: one stays and gives the price)
-    if (!isNew && (this.loading() || (!this.priceMissing() && JSON.stringify(this.body()) === this.asSaved))) return id;
+    if (!isNew && (this.loading() || (!this.priceMissing() && !this.changed()))) return id;
     if (isNew && !this.title().trim()) this.title.set(tr('play.feed.newPackage', 'New package'));
     if (!this.title().trim() || this.priceMissing()) {
       this.failed.set(true);
@@ -257,28 +288,40 @@ export class PlayFeedForm implements OnInit {
     return (await this.send())?.item.id ?? null;
   }
 
-  /** The tile is made or changed (the AI makes the other languages); null when that did not go through. */
-  private async send(): Promise<SavedTile | null> {
+  /** The tile is made or changed (the AI makes the other languages, unless `translate` is false: the saving by itself); null when that did not go through. */
+  private async send(translate = true): Promise<SavedTile | null> {
     if (this.busy()) return null;
     this.busy.set(true);
+    this.quiet.set(!translate);
+    this.autoSaved.set(false);
+    const sent = this.current();
     this.error.set('');
     this.failed.set(false);
     this.saved.set(null);
     this.bodyTranslation.set(null);
     try {
       const id = this.id();
-      const answer = id && id !== 'new' ? await this.service.update(this.kind, id, this.body()) : await this.service.create(this.kind, this.body());
-      this.fill(answer.item);
-      this.saved.set(answer.translation);
-      this.bodyTranslation.set(answer.bodyTranslation ?? null);
+      const answer = id && id !== 'new' ? await this.service.update(this.kind, id, this.body(), translate) : await this.service.create(this.kind, this.body());
+      if (translate) {
+        this.fill(answer.item);
+        this.saved.set(answer.translation);
+        this.bodyTranslation.set(answer.bodyTranslation ?? null);
+        this.kept.emit(answer.item);
+      } else {
+        // what was typed since is not overwritten: only what was sent is now kept
+        this.item.set(answer.item);
+        this.hadBody = !!answer.item.hasBody;
+        this.asSaved.set(sent);
+        this.autoSaved.set(true);
+      }
       this.stamp.update((n) => n + 1);
-      this.kept.emit(answer.item);
       if (!id || id === 'new') this.id.set(answer.item.id);
       return answer;
     } catch (err) {
       this.error.set(refusalText(err, ''));
       this.saved.set(null);
       this.failed.set(true);
+      if (!translate) this.failedKey.set(sent);
       return null;
     } finally {
       this.busy.set(false);

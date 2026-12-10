@@ -89,7 +89,7 @@ $fs-stamp: 0.5;
   --app-fs-small: calc(var(--app-font-size) * #{$fs-small}); // labels and the help under a field, notes, the text of every button
   --app-fs-menu: calc(var(--app-font-size) * #{$fs-small}); // the text of the menu of the app (class `.menu-font`): a factor of its own, so the menu is tuned alone
   --app-fs-tiny: calc(var(--app-font-size) * #{$fs-tiny}); // the tiniest text: dates, details, badges, a hint on the board (class `.tiny`)
-  --app-card-factor: 0.9; // **the one factor for all the text on a card** of a grid, times the standard sizes (`.tile-grid .card`)
+  --app-card-factor: 1.2; // **the one factor for all the text on a card** of a grid, times the standard sizes (`.tile-grid .card`)
   --app-fs-stamp: calc(var(--app-font-size) * #{$fs-stamp}); // what is stamped on a picture (class `.stamp`): the smallest of all, for a mark that is there to be seen, not read through
   --app-fs-hint: calc(var(--app-font-size) * 0.65); // the word under an icon of a menu stuck to the top or the bottom
   // the buttons: the text of every button is `--app-fs-small` (the main one `--app-fs-text`); what makes them three sizes is the room round the text, in em, so it
@@ -148,10 +148,10 @@ $fs-stamp: 0.5;
   --app-table-wood: #b27d4b;
   --app-table-wood-edge: #8a5a30;
   --app-table-linen: #e9e1d0;
-  // the board (the picture area) is a little lighter than its table, like a mat laid on it (the scroller is lighter than the table too)
-  --app-mat-felt: rgba(255, 255, 255, 0.14);
-  --app-mat-wood: rgba(255, 248, 235, 0.32);
-  --app-mat-linen: rgba(255, 255, 255, 0.6);
+  // the board (the picture area) is darker than its table, like a mat laid on it, so it stands out (the scroller is lighter than the table)
+  --app-mat-felt: rgba(0, 0, 0, 0.24);
+  --app-mat-wood: rgba(40, 20, 0, 0.26);
+  --app-mat-linen: rgba(60, 40, 10, 0.14);
   // the tables of the seasons
   --app-table-spring: #d9efcf;
   --app-table-spring-edge: #b9ddb0;
@@ -161,18 +161,18 @@ $fs-stamp: 0.5;
   --app-table-autumn-edge: #5a2d14;
   --app-table-winter: #d4e6f4;
   --app-table-winter-edge: #aac8e0;
-  --app-mat-jigsaw: rgba(255, 255, 255, 0.65);
+  --app-mat-jigsaw: rgba(20, 50, 40, 0.13);
   // the tables of two moods
   --app-table-calm: #cfd8ee;
   --app-table-calm-edge: #a9b6da;
   --app-table-angry: #8e1b1b;
   --app-table-angry-edge: #3d0808;
-  --app-mat-calm: rgba(255, 255, 255, 0.55);
-  --app-mat-angry: rgba(255, 220, 200, 0.14);
-  --app-mat-spring: rgba(255, 255, 255, 0.55);
-  --app-mat-summer: rgba(255, 255, 255, 0.2);
-  --app-mat-autumn: rgba(255, 238, 214, 0.2);
-  --app-mat-winter: rgba(255, 255, 255, 0.6);
+  --app-mat-calm: rgba(20, 30, 70, 0.13);
+  --app-mat-angry: rgba(0, 0, 0, 0.3);
+  --app-mat-spring: rgba(20, 60, 20, 0.13);
+  --app-mat-summer: rgba(0, 30, 50, 0.26);
+  --app-mat-autumn: rgba(30, 10, 0, 0.28);
+  --app-mat-winter: rgba(20, 50, 80, 0.13);
   --app-piece-outline: rgba(33, 37, 41, 0.55);
   --app-piece-blank: var(--app-blank); // a piece without a picture
   --app-text-name-from: var(--app-primary); // free text (classes `.text-name`, `.text-author`, `.text-facts`, `.text-count`): change the look of all of it here
@@ -539,6 +539,19 @@ textarea { // (a button and a field do not take the spacing of the page by thems
   -webkit-line-clamp: var(--app-ingress-lines, 8);
   line-clamp: var(--app-ingress-lines, 8);
   overflow: hidden;
+  font-size: calc(var(--app-fs-tiny) * 0.85); // the text of a post on its tile: a little under the tiny size (the one factor of this text; its headings are shares of it)
+}
+
+// the words of a tile drawn as Markdown (`renderMarkdown`, the class `markdown` of the page of a post): the same shares between a title, a heading and the words as on that page (`--app-fs-title`, `--app-fs-heading` and the base size), all of it in the small size of the tile; only the room between the parts is tighter
+.markdown.tile-markdown { // (both classes: the rules of `.markdown` come later in this file and would win)
+  h1, h2, h3, h4 { margin: 0.4em 0 0.25em; }
+  h1 { font-size: 1.6em; }
+  h2, h3, h4 { font-size: 1.25em; }
+  p, ul, ol, blockquote, pre, hr { margin: 0 0 0.25rem; }
+  ul, ol { padding-inline-start: 1.25rem; }
+  li { margin-bottom: 0; }
+  > :first-child { margin-top: 0; }
+  > :last-child { margin-bottom: 0; }
 }
 
 // a description on a picture tile is a few lines at most, so the tiles of a row stay near one height
@@ -672,10 +685,15 @@ play-main[data-tile-details='none'] .tile-picture {
   border-radius: var(--bs-card-inner-border-radius) !important; // the picture is the whole card: round at the bottom too
 }
 
-// **the text of a card is not too big on small tiles**: the one card factor is smaller where the tiles are chosen small (4 to 9 in a line instead of 3 to 6: a little over three quarters as wide), so what is written on a card of every grid
-// (the home page, My pictures, the rounds and the challenges) fits the card. Medium and large keep the one factor. This is the only place that says it: no card sets a size of its own.
+// **the text of a card follows the size of the tiles**: the one card factor is smaller where the tiles are chosen small (4 to 9 in a line instead of 3 to 6: a little over three quarters as wide), so the text of a card
+// (the home page, My pictures, the rounds and the challenges, and the text of a post's tile) fits the card, and a little larger where they are chosen large (2 to 5 in a line: a quarter to a half wider). Medium has the one
+// factor. This is the only place that says it: no card sets a size of its own.
 play-main[data-tiles='small'] {
-  --app-card-factor: 0.75;
+  --app-card-factor: 0.9;
+}
+
+play-main[data-tiles='large'] {
+  --app-card-factor: 1.38;
 }
 
 // **a very narrow tile has no words at all**, only its picture: they would stand letter under letter. Narrow is both under 20 % of the width of the window and under 4.5 em: the share alone took the words from
@@ -1857,6 +1875,11 @@ play-have-account {
 
 .feed-row-main {
   min-width: 12rem;
+}
+
+// the tile of a blog post has a frame in the colour of the theme, so it is seen among the pictures (a package has the same frame and more)
+.feed-post {
+  --bs-card-border-color: color-mix(in srgb, var(--app-primary) 75%, transparent);
 }
 
 .feed-package {
@@ -3403,6 +3426,12 @@ $mood-angry: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
     flex-direction: column;
     gap: calc(0.75rem * var(--app-fit, 1) / var(--app-scale, 1));
   }
+}
+
+// a press on the hint hides it
+.picture-watermark.is-pressable {
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .watermark-hint {

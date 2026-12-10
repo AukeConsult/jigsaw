@@ -108,13 +108,27 @@ const info = { masterLanguage: "en", title: "A post", text: "The ingress.", visi
 const TEXT = "# Hello\n\nThe whole post, with [a picture](picture:abc12345).";
 
 describe("writing a post", () => {
+  it("is saved without translating when the editor saves by itself (`?translate=no`), and translated by the next save", async () => {
+    const { call } = setup();
+    const id = (await call("post", "/jigsaw-info", "pub").send({ ...info, markdown: TEXT })).body.item.id as string;
+    const quiet = await call("put", `/jigsaw-info/${id}?translate=no`, "pub").send({ ...info, title: "A new title", markdown: `${TEXT} More.` });
+    expect(quiet.status).toBe(200);
+    expect(quiet.body.translation).toBe("none");
+    expect(quiet.body.bodyTranslation).toBeUndefined();
+    expect((quiet.body.item as FeedItemData).texts.find((t) => t.language === "en")?.title).toBe("A new title");
+    expect((quiet.body.item as FeedItemData).texts.find((t) => t.language === "de")?.title).not.toBe("A new title de"); // (the other languages wait for the press)
+    const full = await call("put", `/jigsaw-info/${id}`, "pub").send({ ...info, title: "A new title", markdown: `${TEXT} More.` });
+    expect(full.body.translation).toBe("done");
+    expect((full.body.item as FeedItemData).texts.find((t) => t.language === "de")?.title).toBe("A new title de");
+  });
+
   it("keeps the text apart from the tile, in the master language, and marks the tile", async () => {
     const { call, postBodies } = setup();
     const res = await call("post", "/jigsaw-info", "pub").send({ ...info, markdown: TEXT });
     expect(res.status).toBe(201);
     const item = res.body.item as FeedItemData;
     expect(item.hasBody).toBe(true);
-    expect(item.texts.find((t) => t.language === "en")?.text).toBe("Hello The whole post, with a picture."); // the tile carries the start of the text as plain words, never the body itself
+    expect(item.texts.find((t) => t.language === "en")?.text).toBe("# Hello\n\nThe whole post, with a picture."); // the tile carries the start of the text as it is written, a link to a picture as its words, never the body itself
     expect(JSON.stringify(item)).not.toContain("picture:abc12345");
     expect(postBodies.all.get(item.id)?.get("en")).toEqual({ language: "en", markdown: TEXT, by: "author" });
     expect(postBodies.all.get(item.id)?.size).toBe(1);

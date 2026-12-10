@@ -11,4 +11,4 @@ Et blogindlæg på forsiden med en side for sig.
 - Sæt markøren på et billede eller et kort i teksten, eller markér det, og tryk på størrelsesknappen i værktøjslinjen for at ændre størrelse og placering bagefter.
 - Tilføj de datoer, det vises, hvis du vil.
 - Vælg, hvem der ser den. En ny er privat, indtil du ændrer det.
-- Tryk på **Gem**.
+- Ændringer i et opslag, der er gemt, gemmes af sig selv. Tryk på **Gem og oversæt**, når du vil have de andre sprog lavet.

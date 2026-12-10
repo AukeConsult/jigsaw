@@ -6,6 +6,7 @@ import { FeedItem, FeedItemData, FeedItems, FeedStatus, FeedText, PictureItem } 
 import { PostBody } from '../models/shared/post-body';
 import { JigsawSummary } from '../models/shared/jigsaw-search';
 import { storedUserId } from '../core/stored-user';
+import { LanguageService } from '../core/language.service';
 import { homeCache, keepFor } from './home-cache';
 import { JigsawSearchRequest } from './jigsaw.service';
 
@@ -31,6 +32,7 @@ export interface PostRead {
 @Injectable({ providedIn: 'root' })
 export class FeedService {
   private readonly http = inject(HttpClient);
+  private readonly language = inject(LanguageService).lang;
 
   /** the tiles that are not pictures, as the objects */
   readonly others = signal<FeedItem[]>([]);
@@ -103,7 +105,8 @@ export class FeedService {
   async home(request: JigsawSearchRequest): Promise<{ tiles: HomeTile[]; hasMore: boolean }> {
     let params = new HttpParams();
     let question = new HttpParams(); // (the same, without the page)
-    for (const [name, value] of Object.entries(request)) {
+    // the words are sent only in the language that is chosen (and the one they were written in): a change of language asks again
+    for (const [name, value] of Object.entries({ ...request, language: this.language() })) {
       if (value === null || value === undefined) continue;
       const text = Array.isArray(value) ? value.join(',') : String(value);
       params = params.set(name, text);

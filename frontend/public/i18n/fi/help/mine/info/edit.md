@@ -11,4 +11,4 @@ Etusivun blogikirjoitus, jolla on oma sivunsa.
 - Aseta kohdistin tekstissä olevan kuvan tai kortin kohdalle tai valitse se ja paina palkin kokopainiketta muuttaaksesi sen kokoa ja paikkaa jälkeenpäin.
 - Lisää päivät, jolloin se näytetään, jos haluat.
 - Valitse, kuka näkee sen. Uusi on yksityinen, kunnes muutat sen.
-- Paina **Tallenna**.
+- Tallennetun julkaisun muutokset tallentuvat itsestään. Paina **Tallenna ja käännä**, kun haluat muut kielet tehtäviksi.

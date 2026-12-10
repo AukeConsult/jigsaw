@@ -127,6 +127,7 @@ export class PlayCards implements OnInit {
       this.view.favorites();
       this.view.solved();
       this.view.starred();
+      this.language(); // (the words come only in the language that is chosen: another language asks for the page again)
       untracked(() => {
         if (this.started) void this.load(1);
       });

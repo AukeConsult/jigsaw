@@ -130,6 +130,16 @@
       @if (bodyTranslation() === 'partial' || bodyTranslation() === 'unavailable' || bodyTranslation() === 'failed') {
         <div class="alert alert-warning py-2 small" role="status">{{ t('play.post.bodyLater') || 'The text is saved, but it is not made in every language yet: a language is made when you save again, or when a reader first opens the post in it.' }}</div>
       }
+      @if (kind === 'info' && postId()) {
+        <p class="form-text text-center mb-2" role="status">
+          {{ t('play.feed.autoNote') || 'Changes are saved by themselves. Save and translate makes the other languages.' }}
+          @if (busy() && quiet()) {
+            <span class="ms-1">{{ t('play.feed.saving') || 'Saving…' }}</span>
+          } @else if (autoSaved()) {
+            <span class="ms-1 text-success"><i class="bi bi-check-circle" aria-hidden="true"></i> {{ t('play.feed.autoSaved') || 'Saved' }}</span>
+          }
+        </p>
+      }
       <div class="d-flex flex-wrap justify-content-center gap-2">
         <a class="btn btn-outline-secondary" [routerLink]="path">{{ t('play.feed.back') || 'Back to the list' }}</a>
         @if (item(); as kept) {
@@ -137,7 +147,7 @@
             <a class="btn btn-outline-primary" [routerLink]="['/play/post', kept.id]"><i class="bi bi-eye" aria-hidden="true"></i> {{ t('play.post.open') || 'Open the post' }}</a>
           }
         }
-        <button type="submit" class="btn btn-primary" [disabled]="busy() || !title().trim() || priceMissing() || bodyFailed() || (kind === 'info' && !markdown().trim())">{{ busy() ? (t('play.feed.saving') || 'Saving…') : (t('play.feed.save') || 'Save') }}</button>
+        <button type="submit" class="btn btn-primary" [disabled]="busy() || !title().trim() || priceMissing() || bodyFailed() || (kind === 'info' && !markdown().trim())">{{ busy() && !quiet() ? (t('play.feed.saving') || 'Saving…') : kind === 'info' ? (t('play.feed.saveTranslate') || 'Save and translate') : (t('play.feed.save') || 'Save') }}</button>
       </div>
     </form>
 

@@ -43,6 +43,13 @@ export class JigsawTexts {
     return JIGSAW_LANGUAGES.map((l) => l.code).filter((code) => code !== base && !words.translations?.[code]);
   }
 
+  /** What is sent to a reader of one language: the translations of the others are left out (the words as written, and the base language, stay). */
+  static inLanguage<T extends Pick<Worded, 'translations'>>(words: T, language: string): T {
+    if (!words.translations) return words;
+    const { translations, ...rest } = words;
+    return (translations[language] ? { ...rest, translations: { [language]: translations[language] } } : rest) as T;
+  }
+
   /** The words a reader of this language is shown: the translation, else the words as they were written. */
   static pick(words: Worded, language: string): PictureWords {
     const own = { name: words.name, ...(words.description ? { description: words.description } : {}) };

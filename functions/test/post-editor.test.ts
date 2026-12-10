@@ -1,27 +1,55 @@
 import { describe, expect, it } from "vitest";
-import { FEED_TEXT_MAX, FeedItems, FeedTexts, PostBodies } from "../src/models";
+import { FEED_TEXT_MAX, FeedItems, FeedTexts, PartSizes, PostBodies } from "../src/models";
 
-// What the editor of a post does with the text (`docs/info-posts-plan.md`, R1 and R2): the tile shows the beginning of the text as plain words (`ingressOf`), and the marks of the editor work on what is chosen
+// What the editor of a post does with the text (`docs/info-posts-plan.md`, R1 and R2): the tile shows the beginning of the text as it is written (`ingressOf`), and the marks of the editor work on what is chosen
 // (`wrapped`, `prefixed`) and are undone by the same press.
 
 describe("the words of the tile of a post (PostBodies.ingressOf)", () => {
-  it("is the text from the top as a reader reads it: no marks, a link as its words, no images, cards or code", () => {
+  it("is the text from the top as it is written, still Markdown: a link to a picture as its words, no images, cards or code", () => {
     const text = "# A *new* way\n\nYou pick a **picture**, [play it](picture:p1) and `run`.\n\n![an image](image:i1)\n\n::picture[p2]\n\n- one\n- two\n> quoted\n\n```\ncode here\n```\n1. first";
-    expect(PostBodies.ingressOf(text, 600)).toBe("A new way You pick a picture, play it and run. one two quoted first");
+    expect(PostBodies.ingressOf(text, 600)).toBe("# A *new* way\n\nYou pick a **picture**, play it and `run`.\n\n- one\n- two\n> quoted\n\n1. first");
+  });
+
+  it("leaves a link to a web address as it is, and the lists of a welcome as lists", () => {
+    expect(PostBodies.ingressOf("See [the site](https://example.com).\n\n* Press a picture.\n* Choose the pieces.", 600)).toBe("See [the site](https://example.com).\n\n* Press a picture.\n* Choose the pieces.");
   });
 
   it("leaves out a first heading that is the title, and nothing else", () => {
     expect(PostBodies.ingressOf("# The Title\n\nBody.", 600, "the title")).toBe("Body.");
-    expect(PostBodies.ingressOf("# Other\n\nBody.", 600, "The title")).toBe("Other Body.");
-    expect(PostBodies.ingressOf("Body.\n\n# The title", 600, "The title")).toBe("Body. The title"); // only the first line
+    expect(PostBodies.ingressOf("# Other\n\nBody.", 600, "The title")).toBe("# Other\n\nBody.");
+    expect(PostBodies.ingressOf("Body.\n\n# The title", 600, "The title")).toBe("Body.\n\n# The title"); // only the first line
   });
 
-  it("is cut at a word, at most the length asked for, and nothing is cut that fits", () => {
-    expect(PostBodies.ingressOf("one two three four", 18)).toBe("one two three four");
-    expect(PostBodies.ingressOf("one two three four", 12)).toBe("one two");
-    expect(PostBodies.ingressOf("abcdefghijklmnop", 5)).toBe("abcde"); // no space to cut at
+  it("is cut so no mark is left open, and nothing is cut that fits", () => {
+    expect(PostBodies.ingressOf("one two\nthree four", 20)).toBe("one two\nthree four");
+    expect(PostBodies.ingressOf("one **two**\nthree **four**", 20)).toBe("one **two**\nthree"); // (the line that crosses is cut at a word, without its marks)
     expect(PostBodies.ingressOf("", 10)).toBe("");
     expect(PostBodies.ingressOf("![x](image:i1)\n\n::picture[p1]", 10)).toBe("");
+  });
+
+  it("carries at most 55 words: the line that crosses is cut at a word without marks, and no heading is left as the last thing", () => {
+    const sixty = Array.from({ length: 60 }, (_v, i) => `w${i + 1}`).join(" ");
+    const cut = PostBodies.ingressOf(`# Head\n\nShort line.\n\n## Next\n\n**${sixty}**`, 600, "", 55);
+    expect(cut.startsWith("# Head\n\nShort line.\n\n## Next\n\nw1 w2")).toBe(true);
+    expect(cut.split(/\s+/).filter((w) => /^w\d+$/.test(w)).length).toBe(55 - 4); // (Head, Short, line, Next are words too)
+    expect(cut).not.toContain("*");
+    expect(PostBodies.ingressOf(`${sixty}\n\n## Last`, 600, "", 55).endsWith("w55")).toBe(true);
+    expect(PostBodies.ingressOf(`${Array.from({ length: 54 }, (_v, i) => `w${i}`).join(" ")}\n\n## Last\n\nbody`, 600, "", 55).endsWith("## Last")).toBe(false); // (a heading with nothing after it is dropped)
+  });
+
+  it("carries as many words as the size of the tile has room for: 20, 30 or 40, and a tile of a smaller size cuts what was kept for the large one", () => {
+    const sixty = Array.from({ length: 70 }, (_v, i) => `w${i + 1}`).join(" ");
+    const count = (text: string) => text.split(/\s+/).filter(Boolean).length;
+    expect([PartSizes.ingressWords("small"), PartSizes.ingressWords("medium"), PartSizes.ingressWords("large")]).toEqual([20, 30, 40]);
+    const kept = PostBodies.ingressOf(sixty, 600);
+    expect(count(kept)).toBe(40);
+    expect(count(PostBodies.ingressOf(kept, 600, "", PartSizes.ingressWords("medium")))).toBe(30);
+    expect(count(PostBodies.ingressOf(kept, 600, "", PartSizes.ingressWords("small")))).toBe(20);
+  });
+
+  it("cuts a first line that is longer than the room at a word, without its marks", () => {
+    expect(PostBodies.ingressOf("one **two** three four", 12)).toBe("one two");
+    expect(PostBodies.ingressOf("abcdefghijklmnop", 5)).toBe("abcde"); // no space to cut at
   });
 });
 
@@ -96,7 +124,7 @@ describe("the tile of a post is made from its text (FeedItems.edited)", () => {
   it("takes the words of the tile from the beginning of the text, whatever short text is sent", () => {
     const item = FeedItems.edited(null, "info", { ...body, text: "an old short text" }, "me", 1000);
     expect(item.hasBody).toBe(true);
-    expect(FeedTexts.entryOf(item.texts, "en")?.text).toBe("You pick a picture and the cut is made for you.");
+    expect(FeedTexts.entryOf(item.texts, "en")?.text).toBe("You pick a **picture** and the cut is made for you.");
   });
 
   it("cuts the words of the tile to the longest a tile keeps", () => {
@@ -109,7 +137,7 @@ describe("the tile of a post is made from its text (FeedItems.edited)", () => {
     const made = FeedItems.edited(null, "info", body, "me", 1000);
     const again = FeedItems.edited(made, "info", { masterLanguage: "en", title: "A new title" }, "me", 2000);
     expect(again.hasBody).toBe(true);
-    expect(FeedTexts.entryOf(again.texts, "en")?.text).toBe("You pick a picture and the cut is made for you.");
+    expect(FeedTexts.entryOf(again.texts, "en")?.text).toBe("You pick a **picture** and the cut is made for you.");
     const plain = FeedItems.edited(null, "info", { masterLanguage: "en", title: "Old", text: "A plain information." }, "me", 1000);
     expect(plain.hasBody).toBeUndefined();
     expect(FeedTexts.entryOf(plain.texts, "en")?.text).toBe("A plain information.");
@@ -123,8 +151,8 @@ describe("the tile of a post is made from its text (FeedItems.edited)", () => {
 
 describe("the words of a tile and the marks of the text", () => {
   it("leave out italics with underscores and stars, but keep an underscore inside a word", () => {
-    expect(PostBodies.ingressOf("hva skal vi _jeg tror vi må dra til_ Berlin *og* London snake_case", 600)).toBe("hva skal vi jeg tror vi må dra til Berlin og London snake_case");
-    expect(PostBodies.ingressOf("_jeg tror vi må dra til _ Berlin", 600)).toBe("jeg tror vi må dra til Berlin");
+    expect(PostBodies.ingressOf("hva skal vi _jeg tror vi må dra til_ Berlin *og* London snake_case", 10)).toBe("hva skal"); // (a line cut for room has no marks)
+    expect(PostBodies.ingressOf("_jeg tror vi må dra til _ Berlin", 600)).toBe("_jeg tror vi må dra til _ Berlin");
   });
 });
 
@@ -145,14 +173,14 @@ describe("the table mark and the heading marks", () => {
     expect(PostBodies.prefixed("### A line", 0, 0, "# ").text).toBe("# A line");
   });
 
-  it("are words on the tile: a table is its cells, and the line of dashes is left out", () => {
-    expect(PostBodies.ingressOf("Before\n\n| Name | Age |\n| --- | ---: |\n| Ann | 30 |\n\nAfter", 600)).toBe("Before Name Age Ann 30 After");
+  it("stay a table on the tile, as it is written", () => {
+    expect(PostBodies.ingressOf("Before\n\n| Name | Age |\n| --- | ---: |\n| Ann | 30 |\n\nAfter", 600)).toBe("Before\n\n| Name | Age |\n| --- | ---: |\n| Ann | 30 |\n\nAfter");
   });
 });
 
 describe("the size and place of an image on the tile and in the references", () => {
   it("leave no {words} behind on the tile, and the image is still found", () => {
-    expect(PostBodies.ingressOf("Before ![x](image:abc){small left} after", 600)).toBe("Before after");
+    expect(PostBodies.ingressOf("Before ![x](image:abc){small left} after", 600)).toBe("Before  after");
     expect(PostBodies.references("![x](image:abc){small left}").images).toEqual(["abc"]);
   });
 

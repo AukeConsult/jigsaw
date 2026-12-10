@@ -256,13 +256,15 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     const error = sentError(body, made);
     if (error) return bad(res, error, 400);
     if (made.icon && !(post && before.hasImages && (await post.images.list(before.id)).some((i) => i.id === made.icon))) return bad(res, "No such image.", 400); // the icon is one of the post's own images
-    const { data, result, spent } = await translated(made);
+    // `?translate=no`: an autosave of the editor, which saves and leaves the languages as they are (the author's press on Save and translate makes them)
+    const later = req.query.translate === "no";
+    const { data, result, spent } = later ? { data: made, result: "none" as const, spent: undefined } : await translated(made);
     await keepBody(before.id, data, textOf(body));
     if (textOf(body) !== undefined) await pruneImages(before, data.icon);
     const saved = await store.update(before.id, inputOf(data));
     if (!saved) return bad(res, "No such tile.", 404);
     await keep(me, saved.id, spent);
-    const bodyTranslation = await bodyTranslated(saved.id, data, textOf(body), me);
+    const bodyTranslation = later ? undefined : await bodyTranslated(saved.id, data, textOf(body), me);
     res.json({ item: toldTile(res, saved), translation: result, ...(bodyTranslation ? { bodyTranslation } : {}) });
   });
 

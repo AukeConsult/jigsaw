@@ -11,4 +11,4 @@ Een blogbericht op de startpagina, met een eigen pagina.
 - Zet de cursor op een afbeelding of een kaart in de tekst, of kies die, en druk op de grootteknop in de balk om achteraf grootte en plaats te wijzigen.
 - Voeg de dagen toe waarop het getoond wordt, als je wilt.
 - Kies wie het ziet. Een nieuw bericht is privé tot je dat verandert.
-- Druk op **Opslaan**.
+- Wijzigingen in een bericht dat al is opgeslagen worden vanzelf opgeslagen. Druk op **Opslaan en vertalen** als je de andere talen wilt laten maken.

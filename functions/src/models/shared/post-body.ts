@@ -1,5 +1,6 @@
 import { fingerprint } from './fingerprint';
 import { JigsawLanguages } from './language';
+import { PartSizes } from './part-size';
 import { Reasons } from './reasons';
 
 // The body of a post: an information tile (`InfoItem`) that has more to read than its ingress. The ingress is the tile's own text (`FeedText.text`); the body is Markdown, kept apart from the tile, **one entry for
@@ -127,11 +128,14 @@ export class PostBodies {
   }
 
   /**
-   * **The words the tile of a post shows**: the beginning of the text as a reader would read it, without the marks of Markdown (headings, emphasis, lists, quotes), a link as its words, and no images, picture cards or
-   * code (they say nothing as words). A first heading that is the title says nothing new and is left out. Cut at a word, at most `max` letters, with no dots: the tile cuts it to its room and adds them.
+   * **The words the tile of a post shows**: the beginning of the text as it is written, still Markdown (the tile draws it, so a list is a list and a heading a heading), cut at a line so no mark is left open, at most `max`
+   * letters and `limit` words (the most a tile carries, that of the large size, when the tile is saved; the tile cuts it again to its own size), the rest is left out. A link to a picture, a package or a post is its words, and there are no images, picture cards or code (they say nothing in a tile). A first heading that is the title says nothing new and is left out. A first
+   * line that is longer than the room is cut at a word and has no marks, so none is left open.
    */
-  static ingressOf(markdown: string, max: number, title = ''): string {
-    const words: string[] = [];
+  static ingressOf(markdown: string, max: number, title = '', limit = PartSizes.ingressWords('large')): string {
+    const lines: string[] = [];
+    let used = 0;
+    let words = 0;
     let fence = false;
     let first = true;
     for (const raw of markdown.replace(/\r\n?/g, '\n').split('\n')) {
@@ -139,26 +143,52 @@ export class PostBodies {
         fence = !fence;
         continue;
       }
-      if (fence || /^::picture\[[^\]]*\](?:\{[a-z ]*\})?\s*$/.test(raw) || /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(raw)) continue; // (a line under the head of a table says nothing)
-      const heading = /^#{1,6}\s+(.*)$/.exec(raw);
-      const line = (heading ? heading[1] : raw)
+      if (fence || /^::picture\[[^\]]*\](?:\{[a-z ]*\})?\s*$/.test(raw)) continue;
+      const line = raw
         .replace(/!\[[^\]]*\]\([^)]*\)(?:\{[a-z ]*\})?/g, '')
-        .replace(/\[([^\]]*)\]\([^)]*\)(?:\{[a-z ]*\})?/g, '$1')
-        .replace(/^\s*>\s?/, '')
-        .replace(/^\s*\|(.*)$/, (_m, row: string) => row.replace(/\|/g, ' ')) // a row of a table is its cells as words
-        .replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '')
-        .replace(/(^|[\s(])_([^_\s][^_]*)_(?=$|[\s).,;:!?])/g, '$1$2') // an italic with underscores, as the renderer reads it (not inside a word)
-        .replace(/(\*\*|__|~~|`|\*)/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!line) continue;
-      if (first && heading && title && line.toLowerCase() === title.trim().toLowerCase()) continue;
+        .replace(/\[([^\]]*)\]\((?:picture|package|post|image):[^)]*\)(?:\{[a-z ]*\})?/g, '$1')
+        .trimEnd();
+      if (!line.trim()) {
+        if (lines.length && lines[lines.length - 1]) lines.push(''); // one empty line between the parts
+        continue;
+      }
+      const heading = /^#{1,6}\s+(.*)$/.exec(line);
+      if (first && heading && title && heading[1].trim().toLowerCase() === title.trim().toLowerCase()) continue;
       first = false;
-      words.push(line);
+      const count = PostBodies.plain(line).split(' ').filter(Boolean).length;
+      if (used + line.length + 1 > max || words + count > limit) {
+        // the line that does not fit: its first words that do, without marks (none is left open), unless it is a heading, which would stand alone
+        const room = limit - words;
+        const part = heading && lines.length ? '' : PostBodies.cutAtWord(PostBodies.plain(line).split(' ').slice(0, Math.max(room, 0)).join(' '), max - used);
+        if (part && (!lines.length || room >= 3)) lines.push(part);
+        while (lines.length && (!lines[lines.length - 1] || /^#{1,6}\s/.test(lines[lines.length - 1]))) lines.pop(); // (a heading is not left as the last thing)
+        break;
+      }
+      lines.push(line);
+      used += line.length + 1;
+      words += count;
     }
-    const all = words.join(' ');
-    if (all.length <= max) return all;
-    const cut = all.slice(0, max);
+    return lines.join('\n').trim();
+  }
+
+  /** A line of Markdown as words: the marks of headings, lists, quotes, emphasis and code taken away, a link as its words. */
+  private static plain(line: string): string {
+    return (/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(line) ? '' : line)
+      .replace(/^#{1,6}\s+/, '')
+      .replace(/\[([^\]]*)\]\([^)]*\)(?:\{[a-z ]*\})?/g, '$1')
+      .replace(/^\s*>\s?/, '')
+      .replace(/^\s*\|(.*)$/, (_m, row: string) => row.replace(/\|/g, ' '))
+      .replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '')
+      .replace(/(^|[\s(])_([^_\s][^_]*)_(?=$|[\s).,;:!?])/g, '$1$2')
+      .replace(/(\*\*|__|~~|`|\*)/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /** Words cut at a space (when that keeps more than half of them) to at most `max` letters. */
+  private static cutAtWord(words: string, max: number): string {
+    if (words.length <= max) return words;
+    const cut = words.slice(0, max);
     const space = cut.lastIndexOf(' ');
     return (space > max * 0.5 ? cut.slice(0, space) : cut).trim();
   }

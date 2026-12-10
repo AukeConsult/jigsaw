@@ -7,6 +7,12 @@ const picture = { name: "Skog", description: "Trær i tåke.", language: "nb" };
 const translated = { ...picture, translations: { en: { name: "Forest", description: "Trees in fog." }, de: { name: "Wald" } } };
 
 describe("the words of a picture in the languages", () => {
+  it("is sent to a reader in one language only: the translation they read, not the others", () => {
+    expect(JigsawTexts.inLanguage(translated, "en").translations).toEqual({ en: translated.translations.en });
+    expect(JigsawTexts.inLanguage(translated, "fr")).not.toHaveProperty("translations"); // (none in French yet: the page asks for it)
+    expect(JigsawTexts.inLanguage(picture, "en")).toEqual(picture);
+  });
+
   it("lacks every language but its base one until it is translated, and nothing without a name", () => {
     const all = JIGSAW_LANGUAGES.map((l) => l.code);
     expect(JigsawTexts.lacking(picture)).toEqual(all.filter((code) => code !== "nb"));

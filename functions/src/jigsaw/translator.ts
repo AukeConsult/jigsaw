@@ -29,6 +29,7 @@ function prompt(from: string, to: readonly string[], limits: WordLimits): string
     `You translate short texts of an app for jigsaw puzzles from ${name(from)} into these languages: ${to.map(name).join(", ")}.`,
     "Keep the meaning and the friendly tone, and keep it short. Keep numbers, percentages, prices, names and web addresses as they are.",
     `Give each field again in each language: "title" (at most ${limits.title} letters), "text" (at most ${limits.text} letters) and "label" (a short mark such as "-20 %", at most ${limits.label} letters).`,
+    "The text may be Markdown (headings with #, lists with - or *, **bold**, _italics_, links): keep every mark and every line break exactly where it is, and translate only the words.",
     "A field that is empty in the original stays empty.",
   ].join(" ");
 }

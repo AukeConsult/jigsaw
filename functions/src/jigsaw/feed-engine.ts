@@ -1,4 +1,4 @@
-import { FeedItem, FeedItems, Grades, HomeFeed, HomeShake, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
+import { FeedItem, FeedItemData, FeedItems, Grades, HomeFeed, HomeShake, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawTexts, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
 import { PackagePictures, sentTile } from "./jigsaw-feed";
 import type { JigsawSearchStore } from "./jigsaw-search";
 
@@ -128,6 +128,12 @@ export class FeedEngine {
     const shown = await this.withRounds(page.items);
     const all = found.map((jigsaw) => ({ rank: Grades.rank(jigsaw), createdAt: moment(jigsaw) }));
     const entries = HomeFeed.page(admin ? shown : shown.map((summary) => Grades.without(summary)), { from: (query.page - 1) * query.limit, all, seed: query.seed }, tiles.map((t) => t.tile));
-    return { entries: entries.map((entry) => ("tile" in entry ? { tile: sent.get(entry.tile.id)!, at: entry.at } : entry)), total: page.total, hasMore: page.hasMore };
+    // only the words a reader needs are sent (the language they chose, and the one the words were written in); the search above has used them all
+    const only = <T extends object>(value: T, trim: (value: T, language: string) => T): T => (query.language ? trim(value, query.language) : value);
+    return {
+      entries: entries.map((entry) => ("tile" in entry ? { tile: only(sent.get(entry.tile.id)! as FeedItemData, FeedItems.inLanguage), at: entry.at } : { ...entry, picture: only(entry.picture, JigsawTexts.inLanguage) })),
+      total: page.total,
+      hasMore: page.hasMore,
+    };
   }
 }

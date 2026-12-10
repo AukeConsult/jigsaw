@@ -34,16 +34,15 @@
     }
     <!-- what the one who shows the board lays over the picture (the note of a finished round) -->
     <ng-content />
-    @if (emptyPicture() && !viewOnly()) {
-      <!-- an empty picture area says where the pieces go, and how the puzzle is played and helped (the two switches by the names the menu has for them) -->
-      <div class="picture-watermark" appFitText>
+    @if (emptyPicture() && !viewOnly() && !hintHidden()) {
+      <!-- an empty picture area says where the pieces go, and where help is (the two switches by the names the menu has for them); a press on it hides it for good -->
+      <div class="picture-watermark is-pressable" appFitText (click)="hintHidden.set(true)">
         <div>
         <span>{{ t('jigsawBoard.addHere') || 'Add pieces here' }}</span>
-        <p class="watermark-hint">{{ t('jigsawBoard.hintSnap') || 'Drop a piece close to its place and it clicks in.' }}<br>{{ t('jigsawBoard.hintStick') || 'Pieces that fit each other stick together.' }}</p>
+        <p class="watermark-hint">{{ t('jigsawBoard.hintSnap') || 'Drop a piece close to its place and it clicks in.' }}</p>
         <p class="watermark-hint">
-          <strong>{{ t('jigsawBoard.hintHelp') || 'Need help? Choose in the menu:' }}</strong><br>
-          <strong>{{ t('play.puzzelHelp') || 'Whole picture' }}</strong>{{ t('jigsawBoard.hintPicture') || ': a small copy of the finished picture, which you can move' }}<br>
-          <strong>{{ t('play.puzzelEdges') || 'Edges only' }}</strong>{{ t('jigsawBoard.hintEdges') || ': shows just the corner and edge pieces' }}
+          {{ t('jigsawBoard.hintHelp') || 'Need help? Choose in the menu:' }}<br>
+          <strong>{{ t('play.puzzelHelp') || 'Whole picture' }}</strong> · <strong>{{ t('play.puzzelEdges') || 'Edges only' }}</strong>
         </p>
         </div>
       </div>

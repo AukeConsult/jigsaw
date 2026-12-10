@@ -11,4 +11,4 @@ Un article de blog sur la page d’accueil, avec une page à part.
 - Placez le curseur sur une image ou une carte du texte, ou choisissez-la, et appuyez sur le bouton de taille de la barre pour changer ensuite sa taille et sa place.
 - Ajoute les dates d’affichage, si tu veux.
 - Choisis qui la voit. Une nouvelle est privée tant que tu ne changes rien.
-- Appuie sur **Enregistrer**.
+- Les modifications d’un article déjà enregistré s’enregistrent toutes seules. Appuyez sur **Enregistrer et traduire** quand vous voulez que les autres langues soient faites.

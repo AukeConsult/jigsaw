@@ -11,4 +11,4 @@ Wpis na blogu na stronie głównej, z własną stroną.
 - Ustaw kursor na obrazie lub karcie w tekście albo ją zaznacz i naciśnij przycisk rozmiaru na pasku, aby potem zmienić rozmiar i położenie.
 - Dodaj daty, w których jest pokazywany, jeśli chcesz.
 - Wybierz, kto to widzi. Nowa jest prywatna, dopóki jej nie zmienisz.
-- Naciśnij **Zapisz**.
+- Zmiany w zapisanym wpisie zapisują się same. Naciśnij **Zapisz i przetłumacz**, gdy chcesz, żeby powstały inne języki.

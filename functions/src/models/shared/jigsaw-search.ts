@@ -5,6 +5,7 @@ import { pieceGrid } from './jigsaw';
 import { JigsawSettings, JigsawSpec } from './jigsaw-settings';
 import { FILTER_KINDS, FilterKind, JigsawKinds } from './jigsaw-kind';
 import { HomeShake } from './home-shake';
+import { JigsawLanguages } from './language';
 
 // Looking for jigsaws: the summary a list needs, what is worked out from a jigsaw to match it, and the search itself (what matches, the counts, the order and the pages). The jigsaws
 // are read from Firestore as the newest ones (see `functions/src/jigsaw/jigsaw-search.ts`), and everything here is done on those summaries.
@@ -168,6 +169,8 @@ export interface JigsawQuery {
   starred?: true;
   /** the home page only: the order is shaken a little, as this seed says (`HomeShake`); the same seed gives the same order, none gives the newest first */
   seed?: number;
+  /** the home page only: the words are sent only in this language (and the one they were written in): a reader needs no more, and the page asks again when the language is changed */
+  language?: string;
   sort: SearchSort;
   limit: number;
   /** from 1 */
@@ -183,7 +186,7 @@ export class JigsawSearch {
       if (v === undefined || v === '') return undefined;
       return typeof v === 'string' ? v : { error: `${name} must be text.` };
     };
-    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'seed', 'sort', 'limit', 'page'] as const;
+    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'seed', 'language', 'sort', 'limit', 'page'] as const;
     const fields = Object.fromEntries(names.map((n) => [n, text(n)])) as Record<string, string | undefined | { error: string }>;
     for (const v of Object.values(fields)) if (v && typeof v === 'object') return v;
     const f = fields as Partial<Record<(typeof names)[number], string>>;
@@ -212,6 +215,7 @@ export class JigsawSearch {
     if (f.favorites !== undefined && f.favorites !== 'true' && f.favorites !== '1') return { error: 'The favorites must be true.' };
     if (f.solved !== undefined && f.solved !== 'true' && f.solved !== '1') return { error: 'The solved must be true.' };
     if (f.starred !== undefined && f.starred !== 'true' && f.starred !== '1') return { error: 'The starred must be true.' };
+    if (f.language !== undefined && !JigsawLanguages.is(f.language)) return { error: 'The language is not one of the languages.' };
     if (f.sort !== undefined && !['new', 'old', 'name'].includes(f.sort)) return { error: 'The sort must be new, old or name.' };
     const whole = (v: string | undefined, name: string, min: number, max: number): number | { error: string } => {
       if (v === undefined) return -1;
@@ -237,6 +241,7 @@ export class JigsawSearch {
         ...(f.solved !== undefined ? { solved: true as const } : {}),
         ...(f.starred !== undefined ? { starred: true as const } : {}),
         ...(seed !== -1 ? { seed } : {}),
+        ...(f.language !== undefined ? { language: f.language } : {}),
         sort: (f.sort as SearchSort | undefined) ?? 'new',
         limit: limit === -1 ? SEARCH_PAGE : limit,
         page: page === -1 ? 1 : page,

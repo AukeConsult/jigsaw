@@ -15,9 +15,6 @@
   "dragHint": "Vedä pala kuvaan",
   "addHere": "Lisää palat tähän",
   "hintSnap": "Päästä pala lähelle sen paikkaa, niin se napsahtaa kohdalleen.",
-  "hintStick": "Toisiinsa sopivat palat tarttuvat yhteen.",
   "hintHelp": "Tarvitsetko apua? Valitse valikosta:",
-  "hintPicture": ": pieni kopio valmiista kuvasta, jota voit siirtää",
-  "hintEdges": ": näyttää vain kulma- ja reunapalat",
   "halfway": "Puolivälissä!"
 }

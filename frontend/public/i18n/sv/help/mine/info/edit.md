@@ -11,4 +11,4 @@ Ett blogginlägg på startsidan, med en egen sida.
 - Sätt markören på en bild eller ett kort i texten, eller markera det, och tryck på storleksknappen i verktygsraden för att ändra storlek och placering efteråt.
 - Lägg till datumen det visas, om du vill.
 - Välj vem som ser den. En ny är privat tills du ändrar det.
-- Tryck på **Spara**.
+- Ändringar i ett inlägg som är sparat sparas av sig själva. Tryck på **Spara och översätt** när du vill att de andra språken görs.
