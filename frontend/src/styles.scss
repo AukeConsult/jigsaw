@@ -148,10 +148,10 @@ $fs-stamp: 0.5;
   --app-table-wood: #b27d4b;
   --app-table-wood-edge: #8a5a30;
   --app-table-linen: #e9e1d0;
-  // the board (the picture area) is darker than its table, like a mat laid on it, so it stands out (the scroller is lighter than the table)
-  --app-mat-felt: rgba(0, 0, 0, 0.24);
-  --app-mat-wood: rgba(40, 20, 0, 0.26);
-  --app-mat-linen: rgba(60, 40, 10, 0.14);
+  // the board (the picture area) is one solid colour, lighter than its table (the pattern of the table does not show through), like a mat laid on it (the scroller is lighter than the table too)
+  --app-mat-felt: #3f8f68;
+  --app-mat-wood: #c9965f;
+  --app-mat-linen: #f5f0e4;
   // the tables of the seasons
   --app-table-spring: #d9efcf;
   --app-table-spring-edge: #b9ddb0;
@@ -161,18 +161,18 @@ $fs-stamp: 0.5;
   --app-table-autumn-edge: #5a2d14;
   --app-table-winter: #d4e6f4;
   --app-table-winter-edge: #aac8e0;
-  --app-mat-jigsaw: rgba(20, 50, 40, 0.13);
+  --app-mat-jigsaw: #f2f8f5;
   // the tables of two moods
   --app-table-calm: #cfd8ee;
   --app-table-calm-edge: #a9b6da;
   --app-table-angry: #8e1b1b;
   --app-table-angry-edge: #3d0808;
-  --app-mat-calm: rgba(20, 30, 70, 0.13);
-  --app-mat-angry: rgba(0, 0, 0, 0.3);
-  --app-mat-spring: rgba(20, 60, 20, 0.13);
-  --app-mat-summer: rgba(0, 30, 50, 0.26);
-  --app-mat-autumn: rgba(30, 10, 0, 0.28);
-  --app-mat-winter: rgba(20, 50, 80, 0.13);
+  --app-mat-calm: #e6ebf8;
+  --app-mat-angry: #a82a2a;
+  --app-mat-spring: #eaf7e3;
+  --app-mat-summer: #3cb4d4;
+  --app-mat-autumn: #a2602f;
+  --app-mat-winter: #e8f2fa;
   --app-piece-outline: rgba(33, 37, 41, 0.55);
   --app-piece-blank: var(--app-blank); // a piece without a picture
   --app-text-name-from: var(--app-primary); // free text (classes `.text-name`, `.text-author`, `.text-facts`, `.text-count`): change the look of all of it here

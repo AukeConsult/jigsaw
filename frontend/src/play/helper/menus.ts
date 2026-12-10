@@ -184,7 +184,7 @@ export const jigsawMenu: PlayMenu = (user) => [
   BRAND,
   BACK_TO_ROUNDS,
   ...(user ? [MY_STUFF] : []),
-  { icon: PICTURE_ICON, toggle: 'help', ownRound: true, key: 'play.puzzelHelp', english: 'Whole picture' },
+  { icon: PICTURE_ICON, toggle: 'help', ownRound: true, key: 'play.puzzelHelp', english: 'Show picture' },
   { icon: ROUND_ICON, toggle: 'details', key: 'play.puzzelDetails', english: 'Round' },
   { icon: 'bi-bounding-box', toggle: 'edges', ownRound: true, key: 'play.puzzelEdges', english: 'Edges only' },
   { icon: 'bi-palette', toggle: 'look', ownRound: true, key: 'play.puzzelTable', english: 'Look' },

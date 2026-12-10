@@ -4,7 +4,7 @@ Ułóż obrazek. Wszystko zapisuje się samo.
 
 - Przeciągaj elementy z ramki obok obrazka (pod nim na małym ekranie) na obrazek.
 - Puść element blisko jego miejsca, a wskoczy na nie. Elementy, które do siebie pasują, łączą się ze sobą.
-- **Cały obrazek** pokazuje gotowy obrazek, a **Tylko brzegi** pokazuje tylko elementy narożne i brzegowe. Wyłącza się samo, gdy wszystkie elementy brzegowe są na swoich miejscach, i pokazywane są pozostałe.
+- **Pokaż obrazek** pokazuje gotowy obrazek, a **Tylko brzegi** pokazuje tylko elementy narożne i brzegowe. Wyłącza się samo, gdy wszystkie elementy brzegowe są na swoich miejscach, i pokazywane są pozostałe.
 - **Runda** pokazuje czas i postęp oraz pozwala zresetować lub usunąć rundę.
 - **Wygląd** zmienia stół, elementy i dźwięk. Motyw zmienia się w całej aplikacji; elementy i dźwięk tylko w tej rundzie.
 - **Pełny ekran** pozwala układance wypełnić cały ekran, także przy następnym otwarciu układanki (nie na iPhonie ani w aplikacjach na Androida i Windows).

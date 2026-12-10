@@ -4,7 +4,7 @@ Monte a imagem. Tudo é guardado automaticamente.
 
 - Arraste as peças da moldura ao lado da imagem (por baixo dela num ecrã pequeno) para a imagem.
 - Largue uma peça perto do seu lugar e ela encaixa. As peças que se ajustam uma à outra ficam coladas.
-- **Imagem completa** mostra a imagem terminada e **Só os bordos** mostra apenas as peças dos cantos e dos bordos. Desliga-se sozinho quando todas as peças dos bordos estão no lugar e as restantes são mostradas.
+- **Mostrar imagem** mostra a imagem terminada e **Só os bordos** mostra apenas as peças dos cantos e dos bordos. Desliga-se sozinho quando todas as peças dos bordos estão no lugar e as restantes são mostradas.
 - **Ronda** mostra o tempo e o progresso e permite reiniciar ou eliminar a ronda.
 - **Aspeto** altera a mesa, as peças e o som. O tema muda para toda a aplicação; as peças e o som apenas para esta ronda.
 - **Ecrã inteiro** faz o puzzle ocupar todo o ecrã, também da próxima vez que abrir um puzzle (não num iPhone nem nas aplicações Android e Windows).
