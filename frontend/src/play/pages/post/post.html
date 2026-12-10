@@ -1,0 +1,33 @@
+<main class="container-fluid page-margin page-max" *transloco="let t">
+  <!-- the reading page: the text lies on white with a frame, as the pages of the info do; only who may change the post sees more than the post -->
+  <div class="bg-white border rounded-3 shadow-sm p-3 p-md-4">
+  <app-back-link class="mb-2" />
+  @if (loading()) {
+    <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
+  } @else if (item(); as post) {
+    @if (read()?.item?.visibility === 'owner') {
+      <div class="alert alert-warning fw-semibold" role="status"><i class="bi bi-lock-fill" aria-hidden="true"></i> {{ t('play.feed.privateBanner') || 'View private: only you see this. Make it public when it is ready.' }}</div>
+    }
+    @if (read()?.status === 'upcoming') {
+      <div class="alert alert-warning fw-semibold" role="status"><i class="bi bi-calendar-event" aria-hidden="true"></i> {{ t('play.post.notPublished') || 'Not published yet: only its owner and an admin see this post.' }}</div>
+    } @else if (read()?.status === 'expired') {
+      <div class="alert alert-warning fw-semibold" role="status"><i class="bi bi-calendar-x" aria-hidden="true"></i> {{ t('play.post.expired') || 'Expired: only its owner and an admin see this post.' }}</div>
+    }
+    <h1 class="page-title mb-1"><i class="bi bi-card-text me-2" aria-hidden="true"></i>{{ words.of(post).titleFor(language()) }}</h1>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+      @if (publisher()) {
+        <span class="small text-body-secondary text-break" [title]="t('play.feed.publisher') || 'Publisher'"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ publisher() }}</span>
+      }
+      @if (mayEdit()) {
+        <a class="btn btn-main btn-outline-primary ms-auto" [routerLink]="[editPath, post.id]"><i class="bi bi-pencil" aria-hidden="true"></i>{{ t('play.post.edit') || 'Edit the post' }}</a>
+      }
+    </div>
+    @if (translating()) {
+      <p class="small text-body-secondary" role="status"><span class="spinner-border spinner-border-sm me-1" role="presentation" aria-hidden="true"></span>{{ t('play.post.translating') || 'Making the text in your language…' }}</p>
+    }
+    <article class="markdown" [innerHTML]="html(read()!.body.markdown, t('play.post.play') || 'Play this picture', t('play.post.openPackage') || 'Open the package')" (click)="follow($event)"></article>
+  } @else {
+    <div class="alert alert-warning" role="alert">{{ t('play.post.notFound') || 'This post could not be found.' }}</div>
+  }
+  </div>
+</main>

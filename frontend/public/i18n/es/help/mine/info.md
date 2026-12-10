@@ -1,6 +1,6 @@
-# Información
+# Entradas del blog
 
-Avisos cortos que escribes para la página de inicio.
+Entradas de blog que escribes para la página de inicio. Al pulsar una se abre el texto completo.
 
 - **Añadir** crea uno nuevo.
 - Busca, o filtra por estado.

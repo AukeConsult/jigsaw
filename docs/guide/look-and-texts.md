@@ -24,3 +24,6 @@ The API and the rules of the model give their reasons in English. **Every reason
 
 ## The standard look of free text
 Names, authors, facts (descriptions too) and counts use the classes `.text-name`, `.text-author`, `.text-facts` and `.text-count` of `styles.scss`; their colours, weights and spacing are the `--app-text-*` tokens on `:root`, the one place to change them. No template sets a colour or weight of its own for such text.
+
+## Drawn Markdown (`.markdown`)
+Every place that shows Markdown drawn by `renderMarkdown` (the guide and help pages, the install page, a blog post and the preview of its editor) puts the class `markdown` on the element that holds it: its headings, lists, code, quotes, images and wrapping are in that one rule in `styles.scss`, so they look the same everywhere. Never style the drawn text in a component.

@@ -64,8 +64,8 @@ describe("a package among the pictures", () => {
     expect(line(whole(0, [at("B", 2), at("A", 1)]))).toBe("A B");
   });
 
-  it("with the same class and time goes by id, and a priority or a place of its own is not used", () => {
-    expect(line(whole(4, [pack("b", { createdAt: 985 }), pack("a", { createdAt: 985, priority: 9, slot: 0 })]))).toBe("0 1 a 2 b 3");
+  it("with the same class and time goes by id, and a place of its own is not used", () => {
+    expect(line(whole(4, [pack("b", { createdAt: 985 }), pack("a", { createdAt: 985, slot: 0 })]))).toBe("0 1 a 2 b 3");
   });
 
   it("has its pictures listed for who has added it, and stands for them for who made it (except under My favorites and Solved)", () => {
@@ -107,8 +107,8 @@ describe("the information and the offers among the pictures", () => {
     expect(line(whole(0, [info("t", { slot: 3 })]))).toBe("t");
   });
 
-  it("on the same place go by priority, then by id; with a package at the same place they come first", () => {
-    expect(line(whole(2, [info("b", { slot: 1 }), info("a", { slot: 1 }), info("c", { slot: 1, priority: 5 })]))).toBe("0 c a b 1");
+  it("on the same place go by class (A first), then by id; with a package at the same place they come first", () => {
+    expect(line(whole(2, [info("b", { slot: 1 }), info("a", { slot: 1 }), info("c", { slot: 1, grade: "A" })]))).toBe("0 c a b 1");
     const entries = whole(3, [pack("P"), info("t", { slot: 3 })]);
     expect(line(entries)).toBe("0 1 2 t P");
   });

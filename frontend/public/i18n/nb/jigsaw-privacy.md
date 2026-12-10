@@ -86,7 +86,7 @@ Ingen lov krever at du gir oss opplysninger. Uten konto kan du bare se; for å l
 ## 7. Hvor lenge vi lagrer, og sletting
 
 - Bilder, runder og kontoer lagres til du sletter dem. Sletter du et bilde, fjernes også alles runder på det.
-- **Slett kontoen min**, på kontosiden, fjerner bildene dine (med andres runder på dem), rundene dine, favoritter, tilbud og informasjon, kontobildet, listen over pakker og KI-oversikten. En utgiver sletter pakkene sine først, og andre innlogginger på kontoen fjernes først.
+- **Slett kontoen min**, på kontosiden, fjerner bildene dine (med andres runder på dem), rundene dine, favoritter, tilbud og blogginnlegg, kontobildet, listen over pakker og KI-oversikten. En utgiver sletter pakkene sine først, og andre innlogginger på kontoen fjernes først.
 - **Oversikten over betalinger beholdes også etter at du sletter kontoen din**, fordi bokføringsloven krever det.
 - En gjestekonto uten navn kan fjernes når den ikke har vært brukt på 30 dager; det kan ta lenger tid.
 - **Den sentrale innloggingskontoen slettes ikke sammen med puslespillkontoen**, fordi den deles av flere av appene våre. Skriv til oss hvis du vil ha den slettet.

@@ -22,6 +22,8 @@ export * from './classification';
 export * from './token-usage';
 export * from './logon';
 export * from './feed-item';
+export * from './fingerprint';
+export * from './post-body';
 export * from './home-feed';
 export * from './home-shake';
 export * from './bought-package';

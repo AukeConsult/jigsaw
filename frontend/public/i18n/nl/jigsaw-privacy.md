@@ -86,7 +86,7 @@ Geen wet verplicht je ons gegevens te geven. Zonder account kun je alleen kijken
 ## 7. Hoe lang we bewaren, en verwijderen
 
 - Afbeeldingen, rondes en accounts blijven tot je ze verwijdert. Verwijder je een afbeelding, dan verdwijnen ook ieders rondes erop.
-- **Mijn account verwijderen**, op de accountpagina, verwijdert je afbeeldingen (met de rondes van anderen erop), je rondes, favorieten, aanbiedingen en informatie, de accountafbeelding, de pakkettenlijst en de AI-overzichten. Een uitgever verwijdert eerst zijn pakketten, en andere logins op het account worden eerst verwijderd.
+- **Mijn account verwijderen**, op de accountpagina, verwijdert je afbeeldingen (met de rondes van anderen erop), je rondes, favorieten, aanbiedingen en blogberichten, de accountafbeelding, de pakkettenlijst en de AI-overzichten. Een uitgever verwijdert eerst zijn pakketten, en andere logins op het account worden eerst verwijderd.
 - **Gegevens over betalingen worden ook bewaard nadat je je account hebt verwijderd**, omdat de boekhoudwet dat eist.
 - Een gastaccount zonder naam kan worden verwijderd als het 30 dagen niet is gebruikt; het kan langer duren.
 - **Het centrale inlogaccount wordt niet met het puzzelaccount verwijderd**, omdat meerdere van onze apps het gebruiken. Schrijf ons als je het verwijderd wilt hebben.

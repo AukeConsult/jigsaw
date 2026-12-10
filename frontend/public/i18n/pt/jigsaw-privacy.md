@@ -86,7 +86,7 @@ Nenhuma lei o obriga a dar-nos dados. Sem conta só pode olhar; para iniciar ses
 ## 7. Durante quanto tempo os guardamos, e eliminação
 
 - As imagens, rondas e contas são guardadas até as eliminar. Eliminar uma imagem também remove as rondas de todos nela.
-- **Eliminar a minha conta**, na página da conta, remove as suas imagens (com as rondas de outras pessoas nelas), as suas rondas, favoritos, ofertas e informações, a imagem da conta, a lista de pacotes e os registos da IA. Um publicador elimina primeiro os seus pacotes e os outros inícios de sessão da conta são removidos primeiro.
+- **Eliminar a minha conta**, na página da conta, remove as suas imagens (com as rondas de outras pessoas nelas), as suas rondas, favoritos, ofertas e artigos do blog, a imagem da conta, a lista de pacotes e os registos da IA. Um publicador elimina primeiro os seus pacotes e os outros inícios de sessão da conta são removidos primeiro.
 - **Os registos de pagamentos são guardados mesmo depois de eliminar a sua conta**, porque a lei da contabilidade o exige.
 - Uma conta de convidado sem nome pode ser removida quando não for usada durante 30 dias; pode demorar mais tempo.
 - **A conta de início de sessão central não é eliminada com a sua conta de puzzle**, porque é partilhada por várias das nossas aplicações. Escreva-nos se a quiser eliminada.

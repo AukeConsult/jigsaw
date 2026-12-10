@@ -11,7 +11,8 @@ Vælg, hvad du vil læse om. Knappen **Hjælp** på en side åbner hjælpen til 
 - [Puslespillet](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
 - [Pakker](/play/info/help/packages)
-- [En pakke](/play/info/help/package)
+- [En pakke](/play/info/help/package)
+- [Ét opslag](/play/info/help/post)
 
 ## Min side
 
@@ -33,8 +34,8 @@ Vælg, hvad du vil læse om. Knappen **Hjælp** på en side åbner hjælpen til 
 - [Udgiv pakker](/play/info/help/mine/packages)
 - [Om pakken](/play/info/help/mine/packages/edit)
 - [Pakkens billeder](/play/info/help/mine/packages/pictures)
-- [Information](/play/info/help/mine/info)
-- [Skriv information](/play/info/help/mine/info/edit)
+- [Blogindlæg](/play/info/help/mine/info)
+- [Skriv et blogindlæg](/play/info/help/mine/info/edit)
 - [Tilbud](/play/info/help/mine/offers)
 - [Skriv et tilbud](/play/info/help/mine/offers/edit)
 

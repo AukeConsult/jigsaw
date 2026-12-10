@@ -11,7 +11,8 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 - [El puzle](/play/info/help/jigsaw)
 - [Filtro](/play/info/help/prefs)
 - [Paquetes](/play/info/help/packages)
-- [Un paquete](/play/info/help/package)
+- [Un paquete](/play/info/help/package)
+- [Una publicación](/play/info/help/post)
 
 ## Lo mío
 
@@ -33,8 +34,8 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 - [Publicar paquetes](/play/info/help/mine/packages)
 - [Sobre el paquete](/play/info/help/mine/packages/edit)
 - [Imágenes del paquete](/play/info/help/mine/packages/pictures)
-- [Información](/play/info/help/mine/info)
-- [Escribir información](/play/info/help/mine/info/edit)
+- [Entradas del blog](/play/info/help/mine/info)
+- [Escribir una entrada de blog](/play/info/help/mine/info/edit)
 - [Ofertas](/play/info/help/mine/offers)
 - [Escribir una oferta](/play/info/help/mine/offers/edit)
 

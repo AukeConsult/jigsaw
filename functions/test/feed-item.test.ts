@@ -148,11 +148,11 @@ describe("the tiles that are kept", () => {
 });
 
 describe("what an author sends", () => {
-  const body = { masterLanguage: "nb", title: "Hei", text: "Tekst", route: "/play/list", from: 5, to: 9, slot: 2, priority: 1, link: "https://example.com", label: "-10 %", ownerUid: "someone", id: "hack" };
+  const body = { masterLanguage: "nb", title: "Hei", text: "Tekst", route: "/play/list", from: 5, to: 9, slot: 2, grade: "A", link: "https://example.com", label: "-10 %", ownerUid: "someone", id: "hack" };
 
   it("makes a new tile: the master words are the author's, the owner is who asks, only what the kind knows is kept", () => {
     const info1 = FeedItems.edited(null, "info", body, "u1", 1000);
-    expect(info1).toMatchObject({ kind: "info", masterLanguage: "nb", ownerUid: "u1", createdAt: 1000, updatedAt: 1000, route: "/play/list", from: 5, to: 9, slot: 2, priority: 1 });
+    expect(info1).toMatchObject({ kind: "info", masterLanguage: "nb", ownerUid: "u1", createdAt: 1000, updatedAt: 1000, route: "/play/list", from: 5, to: 9, slot: 2, grade: "A" });
     expect(info1.texts).toEqual([{ language: "nb", title: "Hei", text: "Tekst", by: "author" }]); // an information has no mark
     expect(info1).not.toHaveProperty("link");
     expect(info1.id).toBe("");
@@ -309,3 +309,21 @@ describe("public, private or hidden", () => {
   });
 });
 
+
+describe("the class of information and of an offer", () => {
+  const base = { masterLanguage: "nb", title: "Hei", text: "Tekst" };
+
+  it("is chosen in the form: A or B is kept, C or none takes it away, and a save that sends none leaves it", () => {
+    const a = FeedItems.edited(null, "info", { ...base, grade: "A" }, "u1", 1000);
+    expect(a.grade).toBe("A");
+    expect(FeedItems.edited(a, "info", base, "u1", 2000).grade).toBe("A");
+    expect(FeedItems.edited(a, "info", { ...base, grade: "B" }, "u1", 2000).grade).toBe("B");
+    expect(FeedItems.edited(a, "info", { ...base, grade: "C" }, "u1", 2000)).not.toHaveProperty("grade");
+    expect(FeedItems.edited(null, "offer", { ...base, grade: "Z" }, "u1", 1000)).not.toHaveProperty("grade");
+  });
+
+  it("is not set by the form of a package: an admin sets it by itself", () => {
+    const before = FeedItems.edited(null, "package", base, "u1", 1000);
+    expect(FeedItems.edited(before, "package", { ...base, grade: "A" }, "u1", 2000)).not.toHaveProperty("grade");
+  });
+});

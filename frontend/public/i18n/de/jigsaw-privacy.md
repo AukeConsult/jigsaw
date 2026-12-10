@@ -86,7 +86,7 @@ Kein Gesetz verpflichtet dich, uns Daten zu geben. Ohne Konto kannst du nur scha
 ## 7. Wie lange wir speichern, und Löschen
 
 - Bilder, Runden und Konten bleiben, bis du sie löschst. Löschst du ein Bild, werden auch die Runden aller darauf entfernt.
-- **Mein Konto löschen** auf der Kontoseite entfernt deine Bilder (mit den Runden anderer darauf), deine Runden, Favoriten, Angebote und Informationen, das Kontobild, die Paketliste und die KI-Aufzeichnungen. Ein Herausgeber löscht zuerst seine Pakete, und andere Anmeldungen am Konto werden zuerst entfernt.
+- **Mein Konto löschen** auf der Kontoseite entfernt deine Bilder (mit den Runden anderer darauf), deine Runden, Favoriten, Angebote und Blogbeiträge, das Kontobild, die Paketliste und die KI-Aufzeichnungen. Ein Herausgeber löscht zuerst seine Pakete, und andere Anmeldungen am Konto werden zuerst entfernt.
 - **Nachweise über Zahlungen bleiben auch nach dem Löschen deines Kontos erhalten**, weil das Buchführungsrecht es verlangt.
 - Ein Gastkonto ohne Namen kann entfernt werden, wenn es 30 Tage nicht genutzt wurde; es kann länger dauern.
 - **Das zentrale Anmeldekonto wird nicht mit dem Puzzlekonto gelöscht**, weil mehrere unserer Apps es nutzen. Schreib uns, wenn du es gelöscht haben möchtest.

@@ -2,7 +2,8 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { FeedItem, FeedItemData, FeedItems, FeedText, PictureItem } from '../models/shared/feed-item';
+import { FeedItem, FeedItemData, FeedItems, FeedStatus, FeedText, PictureItem } from '../models/shared/feed-item';
+import { PostBody } from '../models/shared/post-body';
 import { JigsawSummary } from '../models/shared/jigsaw-search';
 import { storedUserId } from '../core/stored-user';
 import { homeCache, keepFor } from './home-cache';
@@ -12,6 +13,14 @@ import { JigsawSearchRequest } from './jigsaw.service';
 export interface HomeTile {
   key: string;
   item: FeedItem;
+}
+
+/** What the page of a post is given (`GET /jigsaw-feed/post/:id`): `mine` says the account may change it, and then `status` is told too. */
+export interface PostRead {
+  item: FeedItemData;
+  body: Pick<PostBody, 'language' | 'markdown' | 'by'>;
+  mine: boolean;
+  status?: FeedStatus;
 }
 
 /**
@@ -51,13 +60,36 @@ export class FeedService {
   }
 
   /** A package with all its public pictures, whether the account has got it and may play them (for its page); null when there is no such package. */
-  async package(id: string): Promise<{ item: FeedItem; pictures: JigsawSummary[]; bought: boolean; expired: boolean } | null> {
+  async package(id: string, pictures?: number): Promise<{ item: FeedItem; pictures: JigsawSummary[]; bought: boolean; expired: boolean } | null> {
     try {
-      const found = await firstValueFrom(this.http.get<{ item: FeedItemData; pictures: JigsawSummary[]; bought: boolean; expired?: boolean }>(`${environment.jigsawApi}/jigsaw-feed/package/${encodeURIComponent(id)}`));
+      const found = await firstValueFrom(this.http.get<{ item: FeedItemData; pictures: JigsawSummary[]; bought: boolean; expired?: boolean }>(`${environment.jigsawApi}/jigsaw-feed/package/${encodeURIComponent(id)}${pictures === undefined ? '' : `?pictures=${pictures}`}`));
       return { item: FeedItems.of(found.item), pictures: found.pictures, bought: found.bought, expired: !!found.expired };
     } catch {
       return null;
     }
+  }
+
+  /** A post for its page: the tile, the body in the language (else the master's: its `language` says which) and whether the account may change it (then also its status); null when it is not found. */
+  async post(id: string, language: string): Promise<PostRead | null> {
+    try {
+      return await firstValueFrom(this.http.get<PostRead>(`${environment.jigsawApi}/jigsaw-feed/post/${encodeURIComponent(id)}`, { params: { language } }));
+    } catch {
+      return null;
+    }
+  }
+
+  /** The body of a post in one language, made by the service now (asked when the reader's language has none); null when it cannot be done. */
+  async translatePost(id: string, language: string): Promise<PostBody | null> {
+    try {
+      return (await firstValueFrom(this.http.post<{ body: PostBody }>(`${environment.jigsawApi}/jigsaw-feed/${encodeURIComponent(id)}/body/translate`, { language }))).body;
+    } catch {
+      return null;
+    }
+  }
+
+  /** where an image that belongs to a post is read */
+  postImageUrl(postId: string, imageId: string): string {
+    return `${environment.jigsawApi}/jigsaw-feed/${encodeURIComponent(postId)}/images/${encodeURIComponent(imageId)}`;
   }
 
   /** The words of a tile in every language, the missing ones made by the service now (asked when a reader's language is lacking; fails when it cannot be done). */

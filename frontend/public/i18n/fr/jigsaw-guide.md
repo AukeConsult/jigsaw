@@ -11,7 +11,8 @@ Choisis ce que tu veux lire. Le bouton **Aide** d’une page ouvre l’aide de c
 - [Le puzzle](/play/info/help/jigsaw)
 - [Filtre](/play/info/help/prefs)
 - [Packs](/play/info/help/packages)
-- [Un pack](/play/info/help/package)
+- [Un pack](/play/info/help/package)
+- [Une publication](/play/info/help/post)
 
 ## Mon espace
 
@@ -33,8 +34,8 @@ Choisis ce que tu veux lire. Le bouton **Aide** d’une page ouvre l’aide de c
 - [Publier des packs](/play/info/help/mine/packages)
 - [À propos du pack](/play/info/help/mine/packages/edit)
 - [Images du pack](/play/info/help/mine/packages/pictures)
-- [Informations](/play/info/help/mine/info)
-- [Écrire une information](/play/info/help/mine/info/edit)
+- [Articles de blog](/play/info/help/mine/info)
+- [Écrire un article de blog](/play/info/help/mine/info/edit)
 - [Offres](/play/info/help/mine/offers)
 - [Écrire une offre](/play/info/help/mine/offers/edit)
 

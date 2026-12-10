@@ -11,7 +11,8 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 - [Palapeli](/play/info/help/jigsaw)
 - [Suodatin](/play/info/help/prefs)
 - [Paketit](/play/info/help/packages)
-- [Yksi paketti](/play/info/help/package)
+- [Yksi paketti](/play/info/help/package)
+- [Yksi julkaisu](/play/info/help/post)
 
 ## Omat
 
@@ -33,8 +34,8 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 - [Julkaise paketteja](/play/info/help/mine/packages)
 - [Tietoa paketista](/play/info/help/mine/packages/edit)
 - [Paketin kuvat](/play/info/help/mine/packages/pictures)
-- [Tiedotteet](/play/info/help/mine/info)
-- [Kirjoita tiedote](/play/info/help/mine/info/edit)
+- [Blogikirjoitukset](/play/info/help/mine/info)
+- [Kirjoita blogikirjoitus](/play/info/help/mine/info/edit)
 - [Tarjoukset](/play/info/help/mine/offers)
 - [Kirjoita tarjous](/play/info/help/mine/offers/edit)
 

@@ -86,7 +86,7 @@ Aucune loi ne t'oblige à nous donner des données. Sans compte, tu peux seuleme
 ## 7. Durée de conservation et suppression
 
 - Les images, parties et comptes sont conservés jusqu'à ce que tu les supprimes. Supprimer une image supprime aussi les parties de tous sur celle-ci.
-- **Supprimer mon compte**, sur la page du compte, retire tes images (avec les parties des autres dessus), tes parties, favoris, offres et informations, l'image du compte, la liste des lots et les relevés d'IA. Un éditeur supprime d'abord ses lots, et les autres connexions du compte sont d'abord retirées.
+- **Supprimer mon compte**, sur la page du compte, retire tes images (avec les parties des autres dessus), tes parties, favoris, offres et articles de blog, l'image du compte, la liste des lots et les relevés d'IA. Un éditeur supprime d'abord ses lots, et les autres connexions du compte sont d'abord retirées.
 - **Les traces des paiements sont conservées même après la suppression de ton compte**, parce que le droit comptable l'exige.
 - Un compte invité sans nom peut être retiré après 30 jours sans utilisation ; cela peut prendre plus longtemps.
 - **Le compte de connexion central n'est pas supprimé avec le compte de puzzle**, car plusieurs de nos applications l'utilisent. Écris-nous si tu veux qu'il soit supprimé.

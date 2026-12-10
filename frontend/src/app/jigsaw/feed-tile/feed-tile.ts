@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../core/language.service';
 import { AccountAliases } from '../account-aliases';
+import { FeedService } from '../feed.service';
 import { FeedWords } from '../feed-words.service';
 import { JigsawImageService } from '../jigsaw-image.service';
 import { FeedAction, FeedItem, InfoItem, KeptItem, OfferItem, PackageItem } from '../../models/shared/feed-item';
@@ -27,6 +28,7 @@ export class FeedTile {
   private readonly images = inject(JigsawImageService);
   private readonly aliases = inject(AccountAliases);
   private readonly words = inject(FeedWords);
+  private readonly feed = inject(FeedService);
 
   readonly item = input.required<FeedItem>();
   /** a package the account has got: the tile says so */
@@ -50,6 +52,14 @@ export class FeedTile {
     const item = this.item();
     return item instanceof KeptItem && item.isPrivate;
   });
+
+  /** A post with an icon: the small picture beside its title, read through the API (the image of the post, its small copy). Not shown when it could not be read. */
+  protected readonly icon = computed(() => {
+    const item = this.item();
+    const data = item instanceof KeptItem ? item.data : null;
+    return data?.kind === 'info' && data.icon && !this.noIcon() ? `${this.feed.postImageUrl(data.id, data.icon)}/thumb` : null;
+  });
+  protected readonly noIcon = signal(false);
 
   /** A package: one picture of its collection, chosen at random (the answer names a few: a tile shows another one each time the page is opened), and its address. */
   protected readonly cover = computed(() => {

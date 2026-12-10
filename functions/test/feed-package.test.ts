@@ -259,6 +259,8 @@ describe("a package on the home page", () => {
     expect(res.status).toBe(200);
     expect(res.body.item).toMatchObject({ id, price: 990, currency: "EUR", pictureCount: 2 });
     expect((res.body.pictures as JigsawSpec[]).map((p) => p.name).sort()).toEqual(["A", "B"]);
+    expect(((await call("get", `/jigsaw-feed/package/${id}?pictures=1`)).body.pictures as JigsawSpec[]).length).toBe(1); // (a card asks for a few only)
+    expect(((await call("get", `/jigsaw-feed/package/${id}?pictures=0`)).body.pictures as JigsawSpec[]).length).toBe(0);
     expect((await call("get", `/jigsaw-feed/package/${over}`)).status).toBe(404);
     expect((await call("get", "/jigsaw-feed/package/nothing")).status).toBe(404);
   });

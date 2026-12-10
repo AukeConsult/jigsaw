@@ -1,6 +1,6 @@
-# Informations
+# Articles de blog
 
-De courtes informations que tu écris pour l’accueil.
+Des articles de blog que tu écris pour l’accueil. Un appui ouvre le texte en entier.
 
 - **Ajouter** en crée une nouvelle.
 - Cherche, ou filtre par état.

@@ -11,7 +11,8 @@ Choose what you want to read about. The **Help** button on a page opens the help
 - [The puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
 - [Packages](/play/info/help/packages)
-- [One package](/play/info/help/package)
+- [One package](/play/info/help/package)
+- [One post](/play/info/help/post)
 
 ## My stuff
 
@@ -33,8 +34,8 @@ Choose what you want to read about. The **Help** button on a page opens the help
 - [Publish packages](/play/info/help/mine/packages)
 - [About the package](/play/info/help/mine/packages/edit)
 - [Pictures of the package](/play/info/help/mine/packages/pictures)
-- [Information](/play/info/help/mine/info)
-- [Write information](/play/info/help/mine/info/edit)
+- [Blog posts](/play/info/help/mine/info)
+- [Write a blog post](/play/info/help/mine/info/edit)
 - [Offers](/play/info/help/mine/offers)
 - [Write an offer](/play/info/help/mine/offers/edit)
 

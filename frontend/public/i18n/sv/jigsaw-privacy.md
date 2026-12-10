@@ -86,7 +86,7 @@ Ingen lag kräver att du lämnar uppgifter till oss. Utan konto kan du bara titt
 ## 7. Hur länge vi sparar, och radering
 
 - Bilder, omgångar och konton sparas tills du raderar dem. Raderar du en bild tas också allas omgångar på den bort.
-- **Ta bort mitt konto**, på kontosidan, tar bort dina bilder (med andras omgångar på dem), dina omgångar, favoriter, erbjudanden och information, kontobilden, listan över paket och AI-uppgifterna. En utgivare tar bort sina paket först, och andra inloggningar på kontot tas bort först.
+- **Ta bort mitt konto**, på kontosidan, tar bort dina bilder (med andras omgångar på dem), dina omgångar, favoriter, erbjudanden och blogginlägg, kontobilden, listan över paket och AI-uppgifterna. En utgivare tar bort sina paket först, och andra inloggningar på kontot tas bort först.
 - **Uppgifter om betalningar sparas även efter att du raderat ditt konto**, eftersom bokföringslagen kräver det.
 - Ett gästkonto utan namn kan tas bort när det inte använts på 30 dagar; det kan dröja längre.
 - **Det centrala inloggningskontot raderas inte med pusselkontot**, eftersom det delas av flera av våra appar. Skriv till oss om du vill få det raderat.

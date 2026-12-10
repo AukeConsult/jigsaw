@@ -94,11 +94,20 @@ To do:
 - [ ] **The details switch on the lists of packages** (Packages and My packages, beside the tile size; `app-tile-details-switch` is on the home page, the page of a package and the page of its pictures, not here yet): the tiles of a package (`FeedTile`) have no levels, so the switch would do nothing. Give them: **none** only the picture (the cover; the title as its tooltip), **details** the title, the price, the number of pictures and the package's words. Hide with the same class (`tile-text`; `play-main[data-tile-details]` in `styles.scss`), keep what information and offer tiles show as it is, and write it in `docs/guide/play-app.md`. Decide what a package with no cover shows at none.
 - [ ] A package as a choice in the filter (only the pictures of the chosen packages, `JigsawFilters`; **From my packages**, all the added ones together, is built: the choice of single packages is not), and how many pictures a package shows in the list of packages (`pictureCount`).
 - [ ] Say who a tile is for (language, level, signed in or not) and use it in `GET /jigsaw-feed` (the `Viewer`), and a limit on how many offers are shown.
-- [ ] Let an author correct a translation by hand in the form (the entry then counts as `by: 'author'` and is not overwritten).
+- [ ] Let an author correct a translation by hand in the form (the entry then counts as `by: 'author'` and is not overwritten). **Built for the text of a blog post; not for the words of a tile (title and short text), nor for offers and packages.**
 - [ ] Tiles made in the frontend (`source: 'local'`, for example "add your first picture") added to `FeedService.others`.
 - [ ] Let a person close an information or an offer (kept on the device, then with the user).
 - [ ] `firestore.rules` for the emulator and `npm run sync:firestore` for the live project: the collections `jigsaw-info`, `jigsaw-offers` and `jigsaw-packages` are only read and written by the function (the admin SDK), so no rule is needed unless a client reads them; the picture query by `packageId` is one equality on one field (no composite index). Check before the first deploy.
 - [ ] Texts of the pages (`play.feed.*`) are translated by the assistant and not read by native speakers.
+
+## Blog posts: what is left
+Built (`docs/guide/blog-posts.md`). Left:
+- [ ] **Try on a real phone:** the image button of the editor (a phone offers its camera for it), and a post in more languages than German and English (only those two were looked at in a browser).
+- [ ] **Look at the Storage bucket itself** (`jigsaw/posts/<post>/<image>/picture` and `thumb`): placement was confirmed through the API only.
+- [ ] A mark on the list of blog posts that says which have a text, and a plain information turned into a blog post by editing (it still shows its old short text until it is saved with a text).
+- [ ] The icon is only on the tile; decide if the page of the post (and a social preview link, `/s/post/<id>`) should show it. Comments, likes and a cap on the number of posts per account were left out on purpose.
+- [ ] The texts of the editor and the help are translated by the assistant and not read by native speakers (`play.post.*`, `help/mine/info*.md`, `help/post.md`).
+- [ ] The privacy statement says offers and blog posts are kept; if images of a post (kept in Google Storage, read by anybody with the address) need a sentence of their own, add it in every language with its date.
 
 ## Limits for an account that is not verified
 

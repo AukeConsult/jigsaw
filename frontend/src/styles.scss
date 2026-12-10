@@ -493,6 +493,54 @@ textarea { // (a button and a field do not take the spacing of the page by thems
   }
 }
 
+// the picture of an image of a blog post in the editor: 128 by 128 pixels, the middle of the picture (the whole picture is a press away); a card is as wide as its picture
+.post-image-thumb {
+  display: block;
+  width: 128px;
+  height: 128px;
+  object-fit: cover;
+}
+
+// the popup of the editor of a blog post (the size and place of an image): over the text, under the bar, at its right edge; it takes no room
+.post-popup {
+  z-index: var(--app-z-overlay);
+  width: min(44rem, calc(100vw - 3rem));
+}
+
+// the line of the popup that it is taken by and dragged (one finger, `takenByAnother`)
+// the lists of the panel for one's own pictures, packages and posts scroll inside it, so the choices above them stay in view
+.post-add-chooser {
+  display: block;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.post-popup-grip {
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.post-image-card {
+  width: calc(128px + 1rem + 2px);
+}
+
+// the icon of a blog post on its tile: a small square of the picture, beside the title
+.tile-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+}
+
+// the text of a blog post on its tile: from its first words, as many lines as the tile has room for (`--app-ingress-lines`), then dots, and under it "Read more" (`FeedTile`)
+.tile-ingress {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--app-ingress-lines, 8);
+  line-clamp: var(--app-ingress-lines, 8);
+  overflow: hidden;
+}
+
 // a description on a picture tile is a few lines at most, so the tiles of a row stay near one height
 .tile-description {
   display: -webkit-box;
@@ -4474,13 +4522,57 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 
 // ---- the pages of Karin's jigsaw ----------------------------------------------------------------------------------------------------------------
 .guide {
-  max-width: 50rem; // the user guide, shown from Markdown
+  max-width: 50rem; // the user guide: the width of its page (its text is `.markdown`)
+}
+
+// **Drawn Markdown, the one set of rules for every place it is shown** (`renderMarkdown`: the guide and the help, a blog post, the preview of the editor): put the class `markdown` on the element that holds it, and nothing else decides how it looks.
+// Bootstrap's own looks for text are used (the base size and font), only what Markdown has and Bootstrap leaves bare is set here.
+.markdown {
+  overflow-wrap: anywhere; // a long word or address wraps inside the page
+  display: flow-root; // an image the text runs beside (`{left}`, `{right}`) does not reach out of it
 
   h1 { margin-bottom: 1rem; }
   h2 { margin-top: 2rem; }
   h3 { margin-top: 1.5rem; }
+  h4 { margin-top: 1.25rem; }
   pre { overflow-x: auto; }
   li { margin-bottom: 0.35rem; }
+
+  em { font-style: italic; }
+
+  code {
+    overflow-wrap: normal;
+  }
+
+  blockquote {
+    margin: 1rem 0;
+    padding: 0.25rem 0 0.25rem 1rem;
+    border-inline-start: 0.25rem solid var(--bs-border-color);
+    color: var(--bs-secondary-color);
+
+    p { margin-bottom: 0; }
+  }
+
+  img { max-width: 100%; height: auto; }
+  hr { margin: 1.5rem 0; }
+
+  // **Flat, a part of the text: nothing inside drawn Markdown has a shadow** (a theme, Bootstrap's `.card` or an effect of the pictures may add one by a rule of its own, so this is `!important`)
+  *, *::before, *::after {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  // a picture card (`::picture[ID]`): the picture and its button on the page itself, with only a thin line round it
+  .card {
+    background: transparent;
+    border-color: var(--bs-border-color);
+  }
+
+  // a table (Bootstrap's `table table-sm table-bordered` in a `table-responsive`: a wide one scrolls sideways inside the page)
+  .table-responsive { margin: 1rem 0; }
+  table { margin-bottom: 0; }
+  th { background: var(--bs-tertiary-bg); }
 }
 
 // the master page of the info (`PlayInfoFrame`): the page that is open and under it the fine print, **which is never higher than the bottom of what is seen**: a short page is stretched to the screen, a long one has it after its end

@@ -86,7 +86,7 @@ Baza danych i pliki są prywatne: aplikacja dociera do nich tylko przez naszą w
 ## 7. Jak długo je przechowujemy i usuwanie
 
 - Obrazki, rundy i konta są przechowywane, dopóki ich nie usuniesz. Usunięcie obrazka usuwa też rundy wszystkich osób na nim.
-- **Usuń moje konto**, na stronie konta, usuwa twoje obrazki (razem z rundami innych osób na nich), twoje rundy, ulubione, oferty i informacje, obrazek konta, listę pakietów i zapisy AI. Wydawca najpierw usuwa swoje pakiety, a inne logowania na koncie są usuwane najpierw.
+- **Usuń moje konto**, na stronie konta, usuwa twoje obrazki (razem z rundami innych osób na nich), twoje rundy, ulubione, oferty i wpisy na blogu, obrazek konta, listę pakietów i zapisy AI. Wydawca najpierw usuwa swoje pakiety, a inne logowania na koncie są usuwane najpierw.
 - **Zapisy płatności są przechowywane także po usunięciu konta**, ponieważ wymagają tego przepisy o rachunkowości.
 - Konto gościa bez imienia może zostać usunięte, gdy nie było używane przez 30 dni; może to potrwać dłużej.
 - **Konto centralnego logowania nie jest usuwane razem z twoim kontem układanki**, ponieważ jest wspólne dla kilku naszych aplikacji. Napisz do nas, jeśli chcesz je usunąć.

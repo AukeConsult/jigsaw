@@ -2,8 +2,10 @@ import { Grades, KeptGrade } from './grade';
 import { JigsawCategories } from './category';
 import { JigsawKinds } from './jigsaw-kind';
 import { JIGSAW_VISIBILITIES, JigsawVisibility } from './jigsaw-settings';
+import { fingerprint } from './fingerprint';
 import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from './language';
 import { DEFAULT_CURRENCY } from './locale';
+import { PostBodies } from './post-body';
 import { JigsawIndex, JigsawQuery, JigsawSummary, NO_OWNER } from './jigsaw-search';
 import { REASONS, Reasons } from './reasons';
 
@@ -69,13 +71,19 @@ export interface FeedItemData {
   /** where an information or an offer leads: a page of the site (a route) or, for an offer, another site (https) */
   route?: string;
   link?: string;
+  /** an information: it is a post, with a body to read (kept apart from the tile, `PostBody`); set by the service when a body is saved, never by what an author sends */
+  hasBody?: boolean;
+  /** an information: an image has been uploaded to it (`jigsaw/posts/<id>/…`): only then are its images looked for when it is saved or deleted; set by the service when one is stored, never by what an author sends, and never sent to readers */
+  hasImages?: boolean;
+  /** an information that is a post: the id of one of its own images, shown on its tile as its icon (a choice of the author's, sent with the form; the service checks that the image is the post's) */
+  icon?: string;
   /** a package: what it costs, in the smallest unit of its currency (cents); none, or 0, is free */
   price?: number;
   /** a package: the currency of the price, as three capital letters (EUR when it says nothing) */
   currency?: string;
   /** a package: the categories it is in, the same as a picture's (`JigsawCategories`), by which the person's search finds it */
   categories?: string[];
-  /** a package: its class, set by an admin (`Grades`; nothing is C) */
+  /** its class (`Grades`; nothing is C): a package's is set by an admin, the class of information and of an offer is chosen in its form (where it comes among the others of its place) */
   grade?: KeptGrade;
   /** **sent, never kept**: a package says how many pictures it holds and the ids of a few of them (chosen at random each time it is asked), so a tile can show one */
   pictureCount?: number;
@@ -84,8 +92,6 @@ export interface FeedItemData {
   had?: boolean;
   /** after how many pictures it comes (nothing: its kind says) */
   slot?: number;
-  /** the higher one comes first when two have the same place */
-  priority?: number;
   /** milliseconds since 1970: it is shown from and to this time (the day it is shown from, and the day it expires) */
   from?: number;
   to?: number;
@@ -111,12 +117,7 @@ const clean = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o
 export class FeedTexts {
   /** A short fingerprint of the master words (FNV-1a), to tell that the AI entries were made from them. */
   static hashOf(words: FeedWords): string {
-    let h = 0x811c9dc5;
-    for (const ch of JSON.stringify([words.title, words.text ?? '', words.label ?? ''])) {
-      h ^= ch.charCodeAt(0);
-      h = Math.imul(h, 0x01000193) >>> 0;
-    }
-    return h.toString(16);
+    return fingerprint(JSON.stringify([words.title, words.text ?? '', words.label ?? '']));
   }
 
   /** The entries as they are kept: only the known ones, one for each language, the words trimmed and cut. */
@@ -148,14 +149,12 @@ export abstract class FeedItem {
   abstract readonly kind: FeedKind;
   readonly id: string;
   readonly slot?: number;
-  readonly priority: number;
   readonly from?: number;
   readonly to?: number;
 
-  constructor(common: { id: string; slot?: number; priority?: number; from?: number; to?: number }) {
+  constructor(common: { id: string; slot?: number; from?: number; to?: number }) {
     this.id = common.id;
     this.slot = common.slot;
-    this.priority = common.priority ?? 0;
     this.from = common.from;
     this.to = common.to;
   }
@@ -321,7 +320,9 @@ export abstract class KeptItem extends FeedItem {
 export class InfoItem extends KeptItem {
   readonly kind = 'info';
 
+  /** **A post leads to its own page** (`/play/post/:id`, whatever route it also has); any other information leads where its route says, or nowhere. */
   action(): FeedAction {
+    if (this.data.hasBody) return { type: 'route', to: `/play/post/${this.data.id}` };
     return this.data.route ? { type: 'route', to: this.data.route } : { type: 'none' };
   }
 
@@ -438,14 +439,16 @@ export class FeedItems {
       sourceHash: text(raw['sourceHash'], 16),
       route: text(raw['route'], 200),
       link: text(raw['link'], 300),
+      hasBody: kind === 'info' && raw['hasBody'] === true ? true : undefined, // only an information can be a post
+      hasImages: kind === 'info' && raw['hasImages'] === true ? true : undefined,
+      icon: kind === 'info' ? FeedItems.iconId(raw['icon']) : undefined,
       price: price !== undefined && price !== 0 ? price : undefined, // free is what none says (a price below 0 is kept, so `error()` can say it is wrong)
       currency: price !== undefined && price > 0 ? (text(raw['currency'], 3)?.toUpperCase() ?? DEFAULT_CURRENCY) : undefined,
       slot: whole(raw['slot']),
-      priority: whole(raw['priority']),
       from: whole(raw['from']),
       to: whole(raw['to']),
       categories: kind === 'package' && JigsawCategories.stored(raw['categories']).length ? JigsawCategories.stored(raw['categories']) : undefined, // only the known ones
-      grade: kind === 'package' ? Grades.kept(raw['grade']) : undefined,
+      grade: Grades.kept(raw['grade']),
       visibility: raw['visibility'] === 'owner' ? ('owner' as const) : raw['visibility'] === 'hidden' ? ('hidden' as const) : undefined, // public is what none says
       ownerUid: text(raw['ownerUid'], 128),
       createdAt: whole(raw['createdAt']),
@@ -486,19 +489,29 @@ export class FeedItems {
    */
   static edited(before: FeedItemData | null, kind: StoredFeedKind, body: Record<string, unknown>, me: string | undefined, now: number): FeedItemData {
     const masterLanguage = JigsawLanguages.is(body['masterLanguage']) ? body['masterLanguage'] : (before?.masterLanguage ?? DEFAULT_LANGUAGE);
-    const master: FeedText = clean({ language: masterLanguage, title: text(body['title'], FEED_TITLE_MAX) ?? '', text: text(body['text'], FEED_TEXT_MAX), label: kind === 'offer' ? text(body['label'], FEED_LABEL_MAX) : undefined, by: 'author' as const });
+    const title = text(body['title'], FEED_TITLE_MAX) ?? '';
+    // a post (an information with a text of its own): **the words of its tile are the beginning of its text** (`PostBodies.ingressOf`), so there is no short text to write; the tile cuts them to its room and says "Read more"
+    const markdown = body['markdown'];
+    const fromText = kind === 'info' && typeof markdown === 'string' ? PostBodies.ingressOf(markdown, FEED_TEXT_MAX, title) : '';
+    const kept = kind === 'info' && before?.hasBody && typeof markdown !== 'string' ? FeedTexts.entryOf(before.texts, masterLanguage)?.text : undefined; // a save that does not send the text leaves the tile's words as they were
+    const master: FeedText = clean({ language: masterLanguage, title, text: fromText || text(body['text'], FEED_TEXT_MAX) || kept, label: kind === 'offer' ? text(body['label'], FEED_LABEL_MAX) : undefined, by: 'author' as const });
     const others = (before?.texts ?? []).filter((t) => t.language !== masterLanguage);
     const own: Record<StoredFeedKind, readonly string[]> = { info: ['route'], offer: ['route', 'link'], package: ['price', 'currency', 'categories'] };
-    const fields = [...own[kind], 'slot', 'priority', 'from', 'to'];
+    const fields = [...own[kind], 'slot', 'from', 'to'];
     const sent = Object.fromEntries(fields.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));
+    // a post: sending its text (`markdown`) makes it one, sending it empty takes the body away, and sending none leaves it as it is (a form that does not know the body cannot lose it)
+    const hasBody = typeof markdown === 'string' ? !!markdown.trim() : before?.hasBody;
     return FeedItems.stored({
       ...sent,
       id: before?.id ?? '',
       kind,
+      hasBody,
+      hasImages: before?.hasImages, // set when an image is stored, never by a save of the form
+      icon: kind === 'info' && body['icon'] !== undefined ? body['icon'] : before?.icon, // the form sends the id of the icon, or an empty one to take it away; a save that sends none leaves it
       masterLanguage,
       texts: [master, ...others],
       sourceHash: before?.sourceHash,
-      grade: before?.grade, // an admin sets it by itself: a save of the form keeps it
+      grade: kind === 'package' ? before?.grade : body['grade'] !== undefined ? body['grade'] : before?.grade, // a package's class is set by an admin by itself (a save of the form keeps it); the class of information and of an offer is in its form (none sent leaves it)
       visibility: FeedItems.visibilityOf(body['visibility'], before),
       ownerUid: before?.ownerUid ?? me,
       createdAt: before?.createdAt ?? now,
@@ -506,9 +519,19 @@ export class FeedItems {
     }) as FeedItemData;
   }
 
+  /** The id of an image as it is kept (letters, digits, `-` and `_`, as the service makes them); anything else is no icon. */
+  static iconId(value: unknown): string | undefined {
+    return typeof value === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(value) ? value : undefined;
+  }
+
   /** The reason the categories an author sent are not allowed (nothing sent is fine), or ''. Asked of what was sent, before it is cut to what is kept. */
   static categoriesError(value: unknown): string {
     return value === undefined ? '' : JigsawCategories.error(value);
+  }
+
+  /** The reason the text of a post an author sent is not allowed (nothing sent is fine), or ''. */
+  static bodyError(value: unknown): string {
+    return value === undefined ? '' : PostBodies.error(value);
   }
 
   /** The reason a visibility sent is not allowed (nothing sent is fine), or ''. */
@@ -553,14 +576,24 @@ export class FeedItems {
   }
 
   /**
-   * **What whoever looks at a tile is sent of it: what is shown.** Never how it is published (the days it is shown from and to, its place and priority, who sees it, when it was made and changed): that is for
+   * **What whoever looks at a tile is sent of it: what is shown.** Never how it is published (the days it is shown from and to, its place and class, who sees it, when it was made and changed): that is for
    * whoever may change it, who reads it by the routes of the editor. Only its owner is told that it is private, for the banner on it, and only an admin the class. Only the fields named here go out: a new one does not until it is added.
    */
   static publicOf(data: FeedItemData, me?: string, admin = false): FeedItemData {
-    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'price', 'currency', 'categories', 'ownerUid', 'pictureCount', 'coverIds', 'had'] as const;
+    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'hasBody', 'icon', 'price', 'currency', 'categories', 'ownerUid', 'pictureCount', 'coverIds', 'had'] as const;
     const out = Object.fromEntries(shown.filter((field) => data[field] !== undefined).map((field) => [field, data[field]])) as unknown as FeedItemData;
     if (admin && data.grade) out.grade = data.grade;
     return data.visibility === 'owner' && !!me && data.ownerUid === me ? { ...out, visibility: 'owner' } : out;
+  }
+
+  /**
+   * **Who may open the page of a post** (a tile with a body): `'shown'` when it is shown to this reader (public, its time, nothing wrong with it: the same as the feed), `'own'` for its owner and an admin when it is
+   * not (private, not yet published, expired), and null for anybody else. **A hidden post is opened by nobody** (as a hidden package: it is kept in its owner's list, and put right in the editor), and a tile with no body is no post.
+   */
+  static postAccess(data: FeedItemData, now: number, me: string | undefined, admin: boolean): 'shown' | 'own' | null {
+    if (data.kind !== 'info' || !data.hasBody || data.visibility === 'hidden') return null;
+    if (FeedItems.shown([data as unknown as Record<string, unknown>], now, me).length) return 'shown';
+    return !!me && !!data.ownerUid && FeedItems.mayChange(data, me, admin) ? 'own' : null;
   }
 
   /** Whether this account may change the tile: the one who made it, and an admin. A tile from before owners has none, and is anybody's who may publish. */

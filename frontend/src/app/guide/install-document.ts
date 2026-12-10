@@ -19,7 +19,7 @@ type Download = keyof typeof DOWNLOADS;
   providers: [provideTranslocoScope('install')],
   template: `
     <ng-container *transloco="let t">
-      <article class="guide mx-auto" [attr.aria-label]="t('install.title') || 'Get the app'">
+      <article class="guide markdown mx-auto" [attr.aria-label]="t('install.title') || 'Get the app'">
         <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
           <h1 class="mb-0 me-auto">{{ t('install.title') || 'Get the app' }}</h1>
           <app-share-button />

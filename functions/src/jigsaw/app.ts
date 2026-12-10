@@ -7,6 +7,11 @@ import { FavoriteStore, firestoreFavoriteStore, jigsawFavoritesRouter } from "./
 import { BoughtStore, boughtPackages, boughtRouter, firestoreBoughtStore } from "./jigsaw-bought";
 import { FeedStore, KeptTiles, PackagePictures, feedManageRouter, firestoreFeedStore, firestorePackagePictures, jigsawFeedRouter } from "./jigsaw-feed";
 import { feedTranslateRouter } from "./feed-translate";
+import { PostBodyStore, firestorePostBodies } from "./post-bodies";
+import { postReadRouter } from "./post-read";
+import { PostImageStore, postImageRouter, removePostImages, storagePostImages } from "./post-images";
+import { BodyTranslator, configuredBodyTranslator } from "./body-translator";
+import { bodyTranslateRouter } from "./body-translate";
 import { Translator, configuredTranslator } from "./translator";
 import { Classifier, configuredClassifier } from "./classifier";
 import { jigsawClassifyRouter } from "./jigsaw-classify";
@@ -40,7 +45,7 @@ const PURGE_AT_ONCE = 10;
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; payments?: PaymentDeps; now?: () => number; random?: () => number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; feedInfo?: FeedStore; postBodies?: PostBodyStore; postImages?: PostImageStore; bodyTranslator?: BodyTranslator; bodyBudgetMs?: number; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; payments?: PaymentDeps; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   // **an answer is asked about every time, unless its route says otherwise** (the pictures, the pages of a posted link): said here, since Hosting passes on what the function says (its header rules leave the API alone)
@@ -266,15 +271,26 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   const feedInfo = stores.feedInfo ?? firestoreFeedStore(JIGSAW_INFO, "info");
   const feedOffers = stores.feedOffers ?? firestoreFeedStore(JIGSAW_OFFERS, "offer");
   const translator = stores.translator ?? configuredTranslator();
-  const feedDeps = { levels, translator, keepUsage: (userId: string, usage: Parameters<typeof tokenUsage.add>[1]) => tokenUsage.add(userId, usage), now: stores.now ?? Date.now };
+  const bodyTranslator = stores.bodyTranslator ?? configuredBodyTranslator();
+  const feedDeps = { levels, translator, bodyTranslator, bodyBudgetMs: stores.bodyBudgetMs, keepUsage: (userId: string, usage: Parameters<typeof tokenUsage.add>[1]) => tokenUsage.add(userId, usage), now: stores.now ?? Date.now };
   const packagePictures = stores.packagePictures ?? firestorePackagePictures();
-  router.use("/jigsaw-info", feedManageRouter("info", keptTiles.writing(feedInfo), feedDeps));
+  const postBodies = stores.postBodies ?? firestorePostBodies();
+  const postImages = stores.postImages ?? storagePostImages();
+  router.use("/jigsaw-info", feedManageRouter("info", keptTiles.writing(feedInfo), feedDeps, undefined, { bodies: postBodies, images: postImages }));
   router.use("/jigsaw-offers", feedManageRouter("offer", keptTiles.writing(feedOffers), feedDeps));
   router.use("/jigsaw-packages", feedManageRouter("package", keptTiles.writing(feedPackages), feedDeps, packagePictures));
   // the information and offers an account has written go with it when it is deleted (its packages are deleted by hand first: `JigsawUsers.removeError`)
   const removeTiles = async (userId: string): Promise<void> => {
     for (const store of [keptTiles.writing(feedInfo), keptTiles.writing(feedOffers)]) {
-      await Promise.all((await store.list()).filter((t) => t.ownerUid === userId).map((t) => store.remove(t.id)));
+      await Promise.all(
+        (await store.list())
+          .filter((t) => t.ownerUid === userId)
+          .map(async (t) => {
+            if (t.hasBody) await postBodies.removeAll(t.id); // the bodies of a post are not deleted with its tile
+            if (t.hasImages) await removePostImages(postImages, t.id); // nor are its images
+            await store.remove(t.id);
+          }),
+      );
     }
   };
   // what the home page reads of the tiles, kept for some seconds
@@ -286,19 +302,26 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     find: packageById,
   }));
   // the words of a tile in a language it lacks, made when a reader's page asks (a language that came after the tile was saved): only for a tile that is shown to whoever asks
-  router.use("/jigsaw-feed", feedTranslateRouter({
-    translator,
-    find: async (id, me) => {
-      for (const store of [keptTiles.writing(feedInfo), keptTiles.writing(feedOffers), keptTiles.writing(feedPackages)]) {
-        const data = await findById(store, id);
-        if (!data) continue;
-        return FeedItems.shown([data as unknown as Record<string, unknown>], feedDeps.now(), me).length ? { data, write: (write) => patchById(store, id, write) } : null;
-      }
-      return null;
-    },
-    keepUsage: feedDeps.keepUsage,
-    now: feedDeps.now,
-  }));
+  const findShownTile = async (id: string, me: string | undefined) => {
+    for (const store of [keptTiles.writing(feedInfo), keptTiles.writing(feedOffers), keptTiles.writing(feedPackages)]) {
+      const data = await findById(store, id);
+      if (!data) continue;
+      return FeedItems.shown([data as unknown as Record<string, unknown>], feedDeps.now(), me).length ? { data, write: (write: FieldWrite) => patchById(store, id, write) } : null;
+    }
+    return null;
+  };
+  router.use("/jigsaw-feed", feedTranslateRouter({ translator, find: findShownTile, keepUsage: feedDeps.keepUsage, now: feedDeps.now }));
+  // the body of a post in a language it lacks, made when a reader's page asks: one language, only for a post that is shown to whoever asks
+  const postStore = keptTiles.writing(feedInfo);
+  // a post: opened by whoever it is shown to, and by its owner and an admin when it is not (`FeedItems.postAccess`); this is what both the page and the translation of its body ask
+  const findPost = async (id: string, me: string | undefined) => {
+    const data = await findById(postStore, id);
+    return data && FeedItems.postAccess(data, feedDeps.now(), me, !!me && (await isAdmin(me))) ? { data, write: (write: FieldWrite) => patchById(postStore, id, write) } : null;
+  };
+  router.use("/jigsaw-feed", postReadRouter({ bodies: postBodies, find: (id) => findById(postStore, id), isAdmin, now: feedDeps.now }));
+  router.use("/jigsaw-feed", bodyTranslateRouter({ translator: bodyTranslator, bodies: postBodies, find: findPost, keepUsage: feedDeps.keepUsage, now: feedDeps.now }));
+  // the images of a post are read by their address, as the pictures are (an `<img>` carries no account, and the app is not a safe): who sees the post is the page's rule (`postReadRouter`), not the file's
+  router.use("/jigsaw-feed", postImageRouter({ store: postImages, find: (id) => findById(postStore, id) }));
   router.use("/jigsaw-search", jigsawSearchRouter(search, () => (users.ids ? users.ids() : users.list().then((all) => all.map((u) => u.id))), (userId) => favorites.list(userId), roundsOf, async (userId) => {
     // what the home page lists of packages' pictures hangs on both: added (listed) and made (the tile stands for them)
     const [got, packages] = await Promise.all([bought.ids(userId), userId ? keptTiles.list("package", feedPackages) : Promise.resolve([])]);

@@ -1,0 +1,38 @@
+<ng-container *transloco="let t">
+  <section class="mt-4">
+    <h2 class="section-title"><i class="bi bi-translate me-2" aria-hidden="true"></i>{{ t('play.post.translationsTitle') || 'The text in other languages' }}</h2>
+    <p class="form-text mt-0">{{ t('play.post.translationsHelp') || 'The AI makes these from the main text when you save. Correct one by hand if you like: it is then yours, and the AI never writes over it. Links and images must lead where those of the main text do.' }}</p>
+    @if (failed()) {
+      <div class="alert alert-warning py-2 small" role="alert">{{ t('play.post.translationsFailed') || 'The texts could not be read.' }}</div>
+    }
+    @if (error()) {
+      <div class="alert alert-danger py-2 small" role="alert">{{ error() }}</div>
+    }
+    <div class="list-group">
+      @for (row of rows(); track row.code) {
+        <details class="list-group-item">
+          <summary class="d-flex flex-wrap align-items-baseline gap-2">
+            <span class="fw-semibold">{{ row.name }}</span>
+            @if (row.entry) {
+              <span class="badge" [class.text-bg-primary]="row.entry.by === 'author'" [class.text-bg-secondary]="row.entry.by === 'ai'">{{ row.entry.by === 'author' ? (t('play.feed.byAuthor') || 'written by hand') : (t('play.feed.byAi') || 'by the AI') }}</span>
+              @if (row.stale) {
+                <span class="badge text-bg-warning">{{ t('play.feed.stale') || 'out of date' }}</span>
+              }
+            } @else {
+              <span class="badge text-bg-warning">{{ t('play.feed.missing') || 'missing' }}</span>
+            }
+          </summary>
+          @if (row.entry) {
+            <textarea class="form-control font-monospace mt-2" rows="8" [attr.aria-label]="row.name" [value]="text(row.code, row.entry)" (input)="type(row.code, $event)"></textarea>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              <button type="button" class="btn btn-primary btn-sm" [disabled]="!!busy() || !changed(row.code, row.entry)" (click)="save(row.code, row.entry)">{{ t('play.post.saveCorrection') || 'Save my text' }}</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm" [disabled]="!!busy()" (click)="reset(row.code)">{{ t('play.post.giveBack') || 'Let the AI make it again' }}</button>
+            </div>
+          } @else {
+            <p class="form-text mt-2 mb-0">{{ t('play.post.notMadeYet') || 'Not made yet: it is made when you save, or when a reader first opens the post in this language.' }}</p>
+          }
+        </details>
+      }
+    </div>
+  </section>
+</ng-container>

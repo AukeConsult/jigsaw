@@ -86,7 +86,7 @@ Nessuna legge ti obbliga a fornirci dati. Senza un account puoi solo guardare; p
 ## 7. Per quanto tempo li conserviamo e come eliminarli
 
 - Le immagini, le partite e gli account vengono conservati finché non li elimini. Eliminare un'immagine rimuove anche le partite di tutti su di essa.
-- **Elimina il mio account**, nella pagina dell'account, rimuove le tue immagini (con le partite di altre persone su di esse), le tue partite, i preferiti, le offerte e le informazioni, l'immagine dell'account, l'elenco dei pacchetti e le registrazioni dell'IA. Un editore elimina prima i propri pacchetti, e gli altri accessi sull'account vengono rimossi per primi.
+- **Elimina il mio account**, nella pagina dell'account, rimuove le tue immagini (con le partite di altre persone su di esse), le tue partite, i preferiti, le offerte e i post del blog, l'immagine dell'account, l'elenco dei pacchetti e le registrazioni dell'IA. Un editore elimina prima i propri pacchetti, e gli altri accessi sull'account vengono rimossi per primi.
 - **Le registrazioni dei pagamenti si conservano anche dopo che elimini il tuo account**, perché lo richiede la normativa contabile.
 - Un account ospite senza nome può essere rimosso quando non viene usato da 30 giorni; può volerci più tempo.
 - **L'account di accesso centrale non viene eliminato insieme al tuo account del puzzle**, perché è condiviso da diverse nostre app. Scrivici se vuoi che venga eliminato.

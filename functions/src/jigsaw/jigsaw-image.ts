@@ -131,6 +131,43 @@ export function sendPicture(req: express.Request, res: express.Response, picture
   res.end(req.method === "HEAD" ? undefined : picture.data);
 }
 
+/** The file kept under this key as the answer: "not changed" (304) when the browser has the one with the tag the store says, **without reading the file**; else the file, or 404. */
+export async function sendStored(req: express.Request, res: express.Response, key: string, store: ImageStore, cache: string = KEPT): Promise<void> {
+  if (req.headers["if-none-match"] && store.tag) {
+    const tag = await store.tag(key);
+    if (tag && req.headers["if-none-match"] === `"${tag}"`) return void unchanged(req, res, tag, cache);
+  }
+  const picture = await store.get(key);
+  if (!picture) {
+    bad(res, "No picture.", 404);
+    return;
+  }
+  sendPicture(req, res, picture, cache);
+}
+
+/** The small copy (`THUMB_MAX_SIDE`) of the picture kept under this key: made when it is first asked for and kept, made anew when the picture has been replaced; the picture itself when no copy can be made. */
+export async function sendThumb(req: express.Request, res: express.Response, key: string, images: ImageStore, thumbs: ThumbStore): Promise<void> {
+  const of = images.tag ? await images.tag(key) : ((await images.get(key))?.etag ?? null);
+  if (!of) return void bad(res, "No picture.", 404);
+  const tag = `${of}-${THUMB_MAX_SIDE}`; // another size would be another copy
+  if (unchanged(req, res, tag)) return;
+  let data = await thumbs.get(key, tag);
+  if (!data) {
+    const picture = await images.get(key);
+    if (!picture) return void bad(res, "No picture.", 404);
+    try {
+      data = await thumbnail(picture.data);
+    } catch (err) {
+      console.warn(`No small copy of the picture of ${key}: the picture itself is given`, err);
+      res.removeHeader("ETag"); // the tag is the small one's
+      return sendPicture(req, res, picture);
+    }
+    await thumbs.put(key, data, tag).catch((err) => console.warn(`The small copy of the picture of ${key} was not kept`, err));
+  }
+  res.set({ "Content-Type": "image/jpeg", "Content-Length": String(data.length) });
+  res.end(req.method === "HEAD" ? undefined : data);
+}
+
 /** Says what a picture is kept as, and answers "not changed" (304) when the browser has the one with this tag: true then. */
 function unchanged(req: express.Request, res: express.Response, tag: string, cache: string = KEPT): boolean {
   const etag = `"${tag}"`;
@@ -189,41 +226,8 @@ export function jigsawImageRouter(
     await store.put(req.params.id, bytes, mime);
     res.json({ mime, bytes: bytes.length, etag: etagOf(bytes), ...(kept ? { pictureAt: await kept(req.params.id) } : {}) });
   };
-  const give = (store: ImageStore, cache: string = KEPT): express.RequestHandler => async (req, res) => {
-    if (req.headers["if-none-match"] && store.tag) {
-      const tag = await store.tag(req.params.id);
-      if (tag && req.headers["if-none-match"] === `"${tag}"`) return void unchanged(req, res, tag, cache);
-    }
-    const picture = await store.get(req.params.id);
-    if (!picture) {
-      bad(res, "No picture.", 404);
-      return;
-    }
-    sendPicture(req, res, picture, cache);
-  };
-
-  const small: express.RequestHandler = async (req, res) => {
-    const id = req.params.id;
-    const of = images.tag ? await images.tag(id) : ((await images.get(id))?.etag ?? null);
-    if (!of) return bad(res, "No picture.", 404);
-    const tag = `${of}-${THUMB_MAX_SIDE}`; // another size would be another copy
-    if (unchanged(req, res, tag)) return;
-    let data = await thumbs.get(id, tag);
-    if (!data) {
-      const picture = await images.get(id);
-      if (!picture) return bad(res, "No picture.", 404);
-      try {
-        data = await thumbnail(picture.data);
-      } catch (err) {
-        console.warn(`No small copy of the picture of ${id}: the picture itself is given`, err);
-        res.removeHeader("ETag"); // the tag is the small one's
-        return sendPicture(req, res, picture);
-      }
-      await thumbs.put(id, data, tag).catch((err) => console.warn(`The small copy of the picture of ${id} was not kept`, err));
-    }
-    res.set({ "Content-Type": "image/jpeg", "Content-Length": String(data.length) });
-    res.end(req.method === "HEAD" ? undefined : data);
-  };
+  const give = (store: ImageStore, cache: string = KEPT): express.RequestHandler => (req, res) => sendStored(req, res, req.params.id, store, cache);
+  const small: express.RequestHandler = (req, res) => sendThumb(req, res, req.params.id, images, thumbs);
 
   router.put("/:id", express.raw({ type: () => true, limit: MAX_PICTURE_BYTES }), keep(images, stored));
   router.put("/:id/original", express.raw({ type: () => true, limit: MAX_ORIGINAL_BYTES }), keep(originals));

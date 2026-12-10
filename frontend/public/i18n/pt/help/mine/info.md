@@ -1,6 +1,6 @@
-# Informação
+# Artigos do blog
 
-Pequenas informações que escreve para a página inicial.
+Artigos de blog que escreve para a página inicial. Um toque abre o texto completo.
 
 - **Adicionar** escreve uma nova.
 - Pesquise ou filtre por estado.

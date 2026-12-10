@@ -11,7 +11,8 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 - [Pusslet](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
 - [Paket](/play/info/help/packages)
-- [Ett paket](/play/info/help/package)
+- [Ett paket](/play/info/help/package)
+- [Ett inlägg](/play/info/help/post)
 
 ## Min sida
 
@@ -33,8 +34,8 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 - [Publicera paket](/play/info/help/mine/packages)
 - [Om paketet](/play/info/help/mine/packages/edit)
 - [Paketets bilder](/play/info/help/mine/packages/pictures)
-- [Information](/play/info/help/mine/info)
-- [Skriv information](/play/info/help/mine/info/edit)
+- [Blogginlägg](/play/info/help/mine/info)
+- [Skriv ett blogginlägg](/play/info/help/mine/info/edit)
 - [Erbjudanden](/play/info/help/mine/offers)
 - [Skriv ett erbjudande](/play/info/help/mine/offers/edit)
 

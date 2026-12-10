@@ -1,11 +1,12 @@
 import { Routes } from '@angular/router';
 import { packageEditorGuard, publisherGuard } from '../app/jigsaw/publisher.guard';
 import { verifiedGuard } from '../app/jigsaw/verified.guard';
-import { accountMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, pictureMenu, roundMenu, mineMenu, packageMenu, packagesMenu, pictureRoundsMenu, publishMenu, roundsMenu } from './helper/menus';
+import { accountMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, pictureMenu, roundMenu, mineMenu, packageMenu, packagesMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu } from './helper/menus';
 import { PlayAccount } from './pages/account/account';
 import { PlayAddPicture } from './pages/add-picture/add-picture';
 import { PlayMany } from './pages/many/many';
 import { PlayPackage } from './pages/package/package';
+import { PlayPost } from './pages/post/post';
 import { PlayPackages } from './pages/packages/packages';
 import { PlayMyPackages } from './pages/my-packages/my-packages';
 import { PlayPackagePictures } from './pages/package-edit/pictures/package-pictures';
@@ -79,6 +80,7 @@ export const PLAY_ROUTES: Routes = [
       { path: 'challenge/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: nullMenu, help: helpPage('challenge') } }, // where an invitation to a challenge leads: it shows the round, with no menu
       { path: 'packages', component: PlayPackages, title: 'All packages', data: { menu: packagesMenu, help: helpPage('packages') } }, // every package there is to get, as tiles
       { path: 'package/:id', component: PlayPackage, title: 'Package', data: { menu: packageMenu, help: helpPage('package') } }, // where a package tile of the home page leads: the package and its pictures
+      { path: 'post/:id', component: PlayPost, title: 'Post', data: { menu: postMenu, help: helpPage('post') } }, // where the tile of a post leads: the whole post
       { path: 'prefs', component: PlayPrefs, title: 'Picture preferences', data: { menu: pageMenu, help: helpPage('prefs') } },
       {
         path: 'mine', // the user's own pages: the route is only the frame of them, so its menu is the menu of every sub page
@@ -88,9 +90,9 @@ export const PLAY_ROUTES: Routes = [
           { path: 'publish', pathMatch: 'full', redirectTo: () => lastPage('publish') }, // where Publish leads: the page of the publisher that was open last
           { path: 'addpicture', component: PlayAddPicture, title: 'Add picture', data: { help: helpPage('mine/addpicture') } },
           { path: 'many', component: PlayMany, title: 'Many pictures', canActivate: [publisherGuard], data: { menu: publishMenu, help: helpPage('mine/many') } }, // many pictures at once: for a publisher or an admin
-          { path: 'info', component: PlayFeedList, title: 'Information', data: { kind: 'info', menu: publishMenu, help: helpPage('mine/info') }, canActivate: [publisherGuard] }, // the information of the home page a publisher or an admin writes
-          { path: 'info/new', component: PlayFeedEdit, title: 'New information', data: { kind: 'info', menu: publishMenu, help: helpPage('mine/info/edit') }, canActivate: [publisherGuard] },
-          { path: 'info/:id', component: PlayFeedEdit, title: 'Information', data: { kind: 'info', menu: publishMenu, help: helpPage('mine/info/edit') }, canActivate: [publisherGuard] },
+          { path: 'info', component: PlayFeedList, title: 'Blog posts', data: { kind: 'info', menu: publishMenu, help: helpPage('mine/info') }, canActivate: [publisherGuard] }, // the information of the home page a publisher or an admin writes
+          { path: 'info/new', component: PlayFeedEdit, title: 'New blog post', data: { kind: 'info', menu: publishMenu, help: helpPage('mine/info/edit') }, canActivate: [publisherGuard] },
+          { path: 'info/:id', component: PlayFeedEdit, title: 'Blog post', data: { kind: 'info', menu: publishMenu, help: helpPage('mine/info/edit') }, canActivate: [publisherGuard] },
           { path: 'offers', component: PlayFeedList, title: 'Offers', data: { kind: 'offer', menu: publishMenu, help: helpPage('mine/offers') }, canActivate: [publisherGuard] }, // the offers of the home page
           { path: 'offers/new', component: PlayFeedEdit, title: 'New offer', data: { kind: 'offer', menu: publishMenu, help: helpPage('mine/offers/edit') }, canActivate: [publisherGuard] },
           { path: 'offers/:id', component: PlayFeedEdit, title: 'Offer', data: { kind: 'offer', menu: publishMenu, help: helpPage('mine/offers/edit') }, canActivate: [publisherGuard] },

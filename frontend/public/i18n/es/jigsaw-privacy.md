@@ -86,7 +86,7 @@ Ninguna ley te obliga a darnos datos. Sin cuenta solo puedes mirar; para iniciar
 ## 7. Cuánto tiempo guardamos y cómo borrar
 
 - Las imágenes, partidas y cuentas se guardan hasta que las borres. Al borrar una imagen se borran también las partidas de todos en ella.
-- **Eliminar mi cuenta**, en la página de la cuenta, quita tus imágenes (con las partidas de otros en ellas), tus partidas, favoritos, ofertas e información, la imagen de la cuenta, la lista de paquetes y los registros de IA. Un editor borra antes sus paquetes, y antes se quitan otros inicios de sesión de la cuenta.
+- **Eliminar mi cuenta**, en la página de la cuenta, quita tus imágenes (con las partidas de otros en ellas), tus partidas, favoritos, ofertas y entradas de blog, la imagen de la cuenta, la lista de paquetes y los registros de IA. Un editor borra antes sus paquetes, y antes se quitan otros inicios de sesión de la cuenta.
 - **Los registros de pagos se conservan también después de eliminar tu cuenta**, porque la ley contable lo exige.
 - Una cuenta de invitado sin nombre puede eliminarse tras 30 días sin uso; puede tardar más.
 - **La cuenta central de inicio de sesión no se borra con la cuenta del puzle**, porque la usan varias de nuestras aplicaciones. Escríbenos si quieres que se borre.

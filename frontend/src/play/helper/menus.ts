@@ -145,6 +145,9 @@ export const packagesMenu: PlayMenu = browseMenu(PACKAGES);
 /** The menu of the page of **one** package (`/play/package/:id`): the whole main menu, with Packages, which leads to the list of all of them (Back only goes where one came from). */
 export const packageMenu: PlayMenu = browseMenu();
 
+/** The menu of the page of a post (`/play/post/:id`): the whole main menu (Back only goes where one came from). */
+export const postMenu: PlayMenu = browseMenu();
+
 /** The menu of everybody's rounds: the main menu without Rounds. */
 export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);
 
@@ -221,7 +224,7 @@ export const publishMenu: PlayMenu = (user) =>
         MY_STUFF,
         { icon: 'bi-box-seam', route: '/play/mine/packages', key: 'play.makePackages', english: 'Publish packages' },
         { icon: 'bi-collection', route: '/play/mine/many', key: 'play.manyPictures', english: 'Many pictures' },
-        { icon: 'bi-card-text', route: '/play/mine/info', key: 'play.feedInfo', english: 'Information' },
+        { icon: 'bi-card-text', route: '/play/mine/info', key: 'play.feedInfo', english: 'Blog posts' },
         { icon: 'bi-tag', route: '/play/mine/offers', key: 'play.feedOffers', english: 'Offers' },
         HELP,
       ]

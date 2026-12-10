@@ -11,7 +11,8 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 - [De puzzel](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
 - [Pakketten](/play/info/help/packages)
-- [Eén pakket](/play/info/help/package)
+- [Eén pakket](/play/info/help/package)
+- [Eén bericht](/play/info/help/post)
 
 ## Mijn spullen
 
@@ -33,8 +34,8 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 - [Pakketten publiceren](/play/info/help/mine/packages)
 - [Over het pakket](/play/info/help/mine/packages/edit)
 - [Afbeeldingen van het pakket](/play/info/help/mine/packages/pictures)
-- [Informatie](/play/info/help/mine/info)
-- [Informatie schrijven](/play/info/help/mine/info/edit)
+- [Blogberichten](/play/info/help/mine/info)
+- [Een blogbericht schrijven](/play/info/help/mine/info/edit)
 - [Aanbiedingen](/play/info/help/mine/offers)
 - [Aanbieding schrijven](/play/info/help/mine/offers/edit)
 

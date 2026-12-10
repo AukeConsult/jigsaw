@@ -1,13 +1,19 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
 import { DocumentStore, documentStore, findById, patchById } from "../common/document-store";
-import { AiUsage, FeedItemData, FeedItemInput, FeedItems, Grades, JIGSAW, JigsawIndex, JigsawLanguages, JigsawSummary, JigsawVisibilities, PackageFieldChange, StoredFeedKind, SUMMARY_FIELDS, TokenUsages, UserLevels } from "../models";
+import { AiUsage, FeedItemData, FeedItemInput, FeedItems, Grades, JIGSAW, JIGSAW_LANGUAGES, JigsawIndex, JigsawLanguages, JigsawSummary, POST_IMAGE_GRACE_MS, POST_IMAGES_MAX, PostBodies, PostBody, JigsawVisibilities, PackageFieldChange, StoredFeedKind, SUMMARY_FIELDS, TokenUsages, UserLevels } from "../models";
 import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { Translator } from "./translator";
+import { randomBytes } from "crypto";
+import type { PostBodyStore } from "./post-bodies";
+import { MAX_PICTURE_BYTES, etagOf, pictureType } from "./jigsaw-image";
+import { PostImageStore, postImageKey, removePostImage, removePostImages } from "./post-images";
+import type { BodyTranslator } from "./body-translator";
+import { type BodyTranslation, SAVE_BUDGET_MS, translateBodies } from "./body-translate";
 import type { Levels } from "./user-levels";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
-import { REASONS } from "../models/shared/reasons";
+import { REASONS, Reasons } from "../models/shared/reasons";
 
 // The tiles of the home page that are not pictures. Each kind has its own collection (`jigsaw-info`, `jigsaw-offers`), its own routes (`feedManageRouter`: a publisher or an admin adds, changes and deletes
 // their own) and, for now, no more than that; what is shown on the home page is decided when the collections are read (`jigsawFeedRouter`: `GET /jigsaw-feed`), where a rule of who is shown what can
@@ -95,6 +101,10 @@ export interface FeedDeps {
   /** keeps what a call used for the account that pays for it (the token use); a failure here never fails the save */
   keepUsage?(userId: string, usage: ReturnType<typeof TokenUsages.record>): Promise<unknown>;
   now: () => number;
+  /** makes the bodies of a post in the other languages when it is saved (none: they are not made, and a reader's page makes the one it needs) */
+  bodyTranslator?: BodyTranslator;
+  /** how long a save waits for them (milliseconds) */
+  bodyBudgetMs?: number;
 }
 
 /** How the translation of a save went: nothing to make, made, the AI could not be asked (no settings), or it failed. The tile is saved in every case. */
@@ -104,9 +114,13 @@ export type TranslationResult = "none" | "done" | "unavailable" | "failed";
  * The routes of one kind of tile, for a publisher or an admin (`/jigsaw-info`, `/jigsaw-offers`): the list with a search and a status, one tile, and add, change and delete. **A publisher sees and changes
  * their own, an admin any** (`FeedItems.mayChange`). Every save checks the tile with the one rule (`error()`), and has the AI make the words of the languages that have none or are out of date
  * (`FeedItems.toTranslate`) from the master language; if that cannot be done the tile is saved as it is and the answer says so.
+ * **A post** (an information, given `post`): the text of the post is sent with the tile as `markdown` and kept apart from it, in the master language (`PostBodyStore`); sending none leaves the body as it is, sending it empty
+ * takes it away. Its images are uploaded to it (`POST /:id/images`, at most `POST_IMAGES_MAX`; listed by `GET /:id/images`, deleted one by one): plain files that belong to the post (`post-images.ts`). **A save that sends
+ * a text takes away the images no body names**, except those stored in the last day (one uploaded before the text that names it is saved is not lost), and deleting the post takes away all of them.
  */
-export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: FeedDeps, pictures?: PackagePictures): express.Router {
+export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: FeedDeps, pictures?: PackagePictures, post?: { bodies: PostBodyStore; images: PostImageStore }): express.Router {
   const router = apiRouter();
+  const bodies = post?.bodies;
   const byId = (id: string) => findById(store, id);
 
   /** who asks, when they may publish: an account with a level of publisher or admin */
@@ -122,6 +136,8 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
 
   /** a tile or a picture as this account is sent it: only an admin is sent the class */
   const told = <T extends object>(res: express.Response, item: T): T => (res.locals.admin ? item : Grades.without(item));
+  /** a tile of the editor: the class of information and of an offer is the author's own, a package's is an admin's alone */
+  const toldTile = <T extends { kind?: string }>(res: express.Response, item: T): T => (item.kind === 'package' ? told(res, item) : item);
 
   /** The words of the languages that are missing or out of date are made by the AI; the tile as it is then, how it went, and what the call used (kept for who saves once the tile has its id). */
   const translated = async (data: FeedItemData): Promise<{ data: FeedItemData; result: TranslationResult; spent?: { usage: AiUsage; status: "ok" | "failed" } }> => {
@@ -157,7 +173,44 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
 
   /** Why what was sent cannot be saved as this tile ('' when it can). */
   const sentError = (body: Record<string, unknown>, made: FeedItemData): string =>
-    languageError(body) || FeedItems.visibilityError(body["visibility"]) || (kind === "package" ? FeedItems.categoriesError(body["categories"]) : "") || FeedItems.of(made).error();
+    languageError(body) || FeedItems.visibilityError(body["visibility"]) || (kind === "package" ? FeedItems.categoriesError(body["categories"]) : "") || (bodies ? FeedItems.bodyError(body["markdown"]) : "") || FeedItems.of(made).error();
+
+  /** The text of the post that was sent with the tile (trimmed; empty means no body); nothing when none was sent or this is not a kind that has posts. */
+  const textOf = (body: Record<string, unknown>): string | undefined => (bodies && typeof body["markdown"] === "string" ? body["markdown"].trim() : undefined);
+
+  /** Keeps the text that was sent as the body in the master language of the tile; an empty text takes every body of the tile away. The bodies of the other languages stay as they are. */
+  const keepBody = async (id: string, data: FeedItemData, markdown: string | undefined) => {
+    if (markdown === undefined || !bodies) return;
+    if (!markdown) await bodies.removeAll(id);
+    else await bodies.put(id, { language: data.masterLanguage, markdown, by: "author" });
+  };
+
+  /**
+   * Takes away the images of a post that no body of it names and that are not its icon (not those stored in the last day). Only a post that has had an image uploaded is looked at, and a failure is told and goes on: the save is done.
+   */
+  const pruneImages = async (tile: FeedItemData, icon?: string): Promise<void> => {
+    if (!post || !bodies || !tile.hasImages) return;
+    try {
+      const named = new Set((await bodies.list(tile.id)).flatMap((b) => PostBodies.references(b.markdown).images));
+      if (icon) named.add(icon); // the icon of the tile is in use too
+      const recent = deps.now() - POST_IMAGE_GRACE_MS;
+      for (const image of await post.images.list(tile.id)) if (!named.has(image.id) && image.storedAt < recent) await removePostImage(post.images, tile.id, image.id);
+    } catch (err) {
+      console.warn(`The unused images of the post ${tile.id} were not taken away`, err);
+    }
+  };
+
+  /**
+   * The text that was sent is made in the languages that have no body or one made from other words, within a time (`SAVE_BUDGET_MS`): the post is saved whatever comes of it, and what is not made is made when a
+   * reader's page first asks for the language (`body-translate.ts`). The answer says how it went; nothing when no text was sent. The account that saves pays.
+   */
+  const bodyTranslated = async (id: string, data: FeedItemData, markdown: string | undefined, me: string): Promise<BodyTranslation | undefined> => {
+    if (!markdown || !bodies || !deps.bodyTranslator) return undefined;
+    const master = { language: data.masterLanguage, markdown, by: "author" as const };
+    const missing = PostBodies.outOfDate(await bodies.list(id), master.language, JIGSAW_LANGUAGES.map((l) => l.code));
+    const done = await translateBodies({ translator: deps.bodyTranslator, bodies, keepUsage: deps.keepUsage, now: deps.now }, { id, payer: me }, master, missing, deps.bodyBudgetMs ?? SAVE_BUDGET_MS);
+    return done.result;
+  };
 
   router.get("/", async (req, res) => {
     const { me, admin } = res.locals as { me: string; admin: boolean };
@@ -166,12 +219,12 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     const status = typeof req.query.status === "string" ? req.query.status : "";
     const items = (await store.list())
       .filter((d) => d.kind === kind && FeedItems.mayChange(d, me, admin) && FeedItems.matches(d, search) && (!status || FeedItems.of(d).status(now) === status));
-    res.json({ items: items.map((item) => told(res, item)), now });
+    res.json({ items: items.map((item) => toldTile(res, item)), now });
   });
 
   router.get("/:id", async (req, res) => {
     const data = await mine(req, res, "This is not yours.");
-    if (data) res.json({ item: told(res, data), now: deps.now() });
+    if (data) res.json({ item: toldTile(res, data), now: deps.now() });
   });
 
   router.post("/", async (req, res) => {
@@ -180,10 +233,18 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     const made = FeedItems.edited(null, kind, body, me, deps.now());
     const error = sentError(body, { ...made, id: "new" });
     if (error) return bad(res, error, 400);
+    if (made.icon) return bad(res, "No such image.", 400); // a new post has no images yet
     const { data, result, spent } = await translated(made);
     const saved = await store.add(inputOf(data));
+    try {
+      await keepBody(saved.id, data, textOf(body));
+    } catch (err) {
+      await store.remove(saved.id).catch(() => undefined); // a tile that says it has a body and has none is not left
+      throw err;
+    }
     await keep(me, saved.id, spent);
-    res.status(201).json({ item: told(res, saved), translation: result });
+    const bodyTranslation = await bodyTranslated(saved.id, data, textOf(body), me);
+    res.status(201).json({ item: toldTile(res, saved), translation: result, ...(bodyTranslation ? { bodyTranslation } : {}) });
   });
 
   router.put("/:id", async (req, res) => {
@@ -194,11 +255,15 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     const made = FeedItems.edited(before, kind, body, me, deps.now());
     const error = sentError(body, made);
     if (error) return bad(res, error, 400);
+    if (made.icon && !(post && before.hasImages && (await post.images.list(before.id)).some((i) => i.id === made.icon))) return bad(res, "No such image.", 400); // the icon is one of the post's own images
     const { data, result, spent } = await translated(made);
+    await keepBody(before.id, data, textOf(body));
+    if (textOf(body) !== undefined) await pruneImages(before, data.icon);
     const saved = await store.update(before.id, inputOf(data));
     if (!saved) return bad(res, "No such tile.", 404);
     await keep(me, saved.id, spent);
-    res.json({ item: told(res, saved), translation: result });
+    const bodyTranslation = await bodyTranslated(saved.id, data, textOf(body), me);
+    res.json({ item: toldTile(res, saved), translation: result, ...(bodyTranslation ? { bodyTranslation } : {}) });
   });
 
   // a package: only some fields are saved (`PackageFieldChange`: the title, the categories and the class); a new title is translated anew
@@ -217,7 +282,7 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
       const { data, result, spent } = PackageFieldChange.renames(before, changed) ? await translated(changed) : { data: changed, result: "none" as const, spent: undefined };
       if (!(await patchById(store, before.id, PackageFieldChange.write(before, data, read.change)))) return bad(res, "No such tile.", 404);
       await keep(me, before.id, spent);
-      res.json({ item: told(res, (await byId(before.id))!), translation: result });
+      res.json({ item: toldTile(res, (await byId(before.id))!), translation: result });
     });
   }
 
@@ -229,10 +294,89 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     });
   }
 
+  // a post: its bodies in every language, for the editor (who may change the tile)
+  if (bodies) {
+    router.get("/:id/body", async (req, res) => {
+      const data = await mine(req, res, "This is not yours.");
+      if (data) res.json({ bodies: data.hasBody ? await bodies.list(data.id) : [] });
+    });
+  }
+
+  // a post: the text in another language corrected by hand (it is then the author's and never overwritten), or given back to the AI to make again. The text in the master language is the form's.
+  if (bodies) {
+    const other = async (req: express.Request, res: express.Response, notYours: string): Promise<{ data: FeedItemData; language: string; master: PostBody } | null> => {
+      const data = await mine(req, res, notYours);
+      if (!data) return null;
+      const language = String(req.params.language);
+      const refused = !JigsawLanguages.is(language) ? JigsawLanguages.error(language) || "Say which language." : language === data.masterLanguage ? "The text in the main language is changed in the form." : "";
+      if (refused) {
+        bad(res, refused);
+        return null;
+      }
+      const master = PostBodies.entryOf(data.hasBody ? await bodies.list(data.id) : [], data.masterLanguage);
+      if (!master) {
+        bad(res, "This is no post.", 404);
+        return null;
+      }
+      return { data, language, master };
+    };
+    router.put("/:id/body/:language", async (req, res) => {
+      const found = await other(req, res, REASONS.itsOwnerChange);
+      if (!found) return;
+      const markdown = (req.body as { markdown?: unknown } | undefined)?.markdown;
+      if (typeof markdown !== "string" || !markdown.trim()) return bad(res, "Send the text.");
+      const wrong = PostBodies.error(markdown);
+      if (wrong) return bad(res, wrong);
+      if (!PostBodies.sameTargets(found.master.markdown, markdown)) return bad(res, REASONS.postLinksChanged);
+      const body: PostBody = { language: found.language, markdown: markdown.trim(), by: "author" };
+      await bodies.put(found.data.id, body);
+      res.json({ body });
+    });
+    router.delete("/:id/body/:language", async (req, res) => {
+      const found = await other(req, res, REASONS.itsOwnerDelete);
+      if (!found) return;
+      await bodies.remove(found.data.id, found.language);
+      res.status(204).end();
+    });
+  }
+
+  // a post: its images, plain files that belong to it (who may change the tile uploads, lists and deletes them; readers get them by `postImageRouter`)
+  if (post) {
+    const { images } = post;
+    router.get("/:id/images", async (req, res) => {
+      const data = await mine(req, res, "This is not yours.");
+      if (data) res.json({ images: data.hasImages ? await images.list(data.id) : [] });
+    });
+    router.post("/:id/images", express.raw({ type: () => true, limit: MAX_PICTURE_BYTES }), async (req, res) => {
+      const data = await mine(req, res, REASONS.itsOwnerChange);
+      if (!data) return;
+      const bytes = Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0);
+      if (!bytes.length) return bad(res, "Send the image as the request body.");
+      const mime = pictureType(bytes);
+      if (!mime) return bad(res, REASONS.unsupported, 415);
+      if ((await images.list(data.id)).length >= POST_IMAGES_MAX) return bad(res, Reasons.say("postImagesFull", { max: POST_IMAGES_MAX }));
+      const id = randomBytes(9).toString("base64url");
+      await images.images.put(postImageKey(data.id, id), bytes, mime);
+      if (!data.hasImages) await patchById(store, data.id, { set: { hasImages: true }, remove: [] }); // from now on this post's images are looked after when it is saved or deleted
+      res.status(201).json({ id, mime, bytes: bytes.length, etag: etagOf(bytes) });
+    });
+    router.delete("/:id/images/:image", async (req, res) => {
+      const data = await mine(req, res, REASONS.itsOwnerDelete);
+      if (!data) return;
+      const image = String(req.params.image);
+      if (!data.hasImages || !(await images.list(data.id)).some((i) => i.id === image)) return bad(res, "No such image.", 404);
+      await removePostImage(images, data.id, image);
+      if (data.icon === image) await patchById(store, data.id, { set: {}, remove: ["icon"] }); // a tile never names an image that is gone
+      res.status(204).end();
+    });
+  }
+
   router.delete("/:id", async (req, res) => {
     const before = await mine(req, res, REASONS.itsOwnerDelete);
     if (!before) return;
     if (pictures && (await pictures.list(before.id)).length) return bad(res, REASONS.packagePictures, 409); // none is left without its package
+    if (bodies && before.hasBody) await bodies.removeAll(before.id); // a subcollection is not deleted with its document
+    if (post && before.hasImages) await removePostImages(post.images, before.id);
     await store.remove(before.id);
     res.status(204).end();
   });
@@ -327,7 +471,8 @@ export function jigsawFeedRouter(
         if (kept && (bought || own)) item = kept;
       }
       if (!item || !pictures) return bad(res, REASONS.noPackage, 404);
-      const found = shownPictures(await pictures.list(item.id));
+      const all = shownPictures(await pictures.list(item.id));
+      const found = req.query.pictures === undefined ? all : all.slice(0, Math.max(0, Math.floor(Number(req.query.pictures)) || 0)); // (`?pictures=3`: only the first few, for a card that shows three)
       res.json({ item: await sent(item, me), pictures: (await isAdmin(me)) ? found : found.map((picture) => Grades.without(picture)), bought, ...(item.status(now()) === "expired" ? { expired: true } : {}) }); // (that its time is past, which its page says on top; never the days)
     } catch (err) {
       console.error("Could not read a package", err);

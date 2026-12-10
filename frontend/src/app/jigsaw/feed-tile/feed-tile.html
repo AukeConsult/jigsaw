@@ -48,10 +48,18 @@
     } @else if (info(); as i) {
       <!-- information: words to read; a small icon in the upper left corner and the title beside it -->
       <div class="d-flex align-items-start gap-2">
-        <i class="bi bi-info-circle-fill card-name text-primary" aria-hidden="true"></i>
+        @if (icon(); as src) {
+          <img class="tile-icon rounded-2 flex-shrink-0" [src]="src" loading="lazy" decoding="async" alt="" (error)="noIcon.set(true)">
+        } @else {
+          <i class="bi bi-info-circle-fill card-name text-primary" aria-hidden="true"></i>
+        }
         <div class="card-name text-name my-0 min-w-0 text-break">{{ i.titleFor(language()) }}</div>
       </div>
-      <div class="tiny text-body-secondary">{{ i.textFor(language()) }}</div>
+      <!-- the text from its first words, as much as the tile has room for, and a way on to the whole post -->
+      <div class="tiny text-body-secondary tile-ingress">{{ i.textFor(language()) }}</div>
+      @if (i.data.hasBody) {
+        <div class="tiny text-primary fw-semibold">{{ t('play.feed.readMore') || 'Read more…' }}</div>
+      }
     }
   </div>
   @if (private()) {

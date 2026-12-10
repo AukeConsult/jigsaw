@@ -1,6 +1,6 @@
-# Information
+# Blog posts
 
-Short pieces of information that you write for the home page.
+Blog posts that you write for the home page. A press on one opens the whole text.
 
 - **Add** writes a new one.
 - Search, or filter by status.

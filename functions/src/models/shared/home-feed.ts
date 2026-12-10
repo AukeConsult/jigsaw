@@ -94,20 +94,20 @@ export class HomeFeed {
   }
 
   /**
-   * **Where the information and the offers go**: each once, after as many pictures as its place says (its own `slot`, or what its kind says, `defaultSlot`, numbered by priority among its kind). With the same place,
-   * the higher priority first, then by id.
+   * **Where the information and the offers go**: each once, after as many pictures as its place says (its own `slot`, or what its kind says, `defaultSlot`, numbered by class among its kind). With the same place,
+   * the better class first (A, then B, then C), then by id.
    */
   static fixed(tiles: readonly FeedItem[]): { tile: FeedItem; at: number }[] {
     const seen = new Map<string, number>();
     return tiles
       .filter((tile) => tile.kind !== 'package')
-      .sort((a, b) => b.priority - a.priority || (a.id < b.id ? -1 : 1))
+      .sort((a, b) => a.rank - b.rank || (a.id < b.id ? -1 : 1))
       .map((tile) => {
         const order = seen.get(tile.kind) ?? 0;
         seen.set(tile.kind, order + 1);
         return { tile, at: tile.slot ?? tile.defaultSlot(order) };
       })
-      .sort((a, b) => a.at - b.at || b.tile.priority - a.tile.priority || (a.tile.id < b.tile.id ? -1 : 1));
+      .sort((a, b) => a.at - b.at || a.tile.rank - b.tile.rank || (a.tile.id < b.tile.id ? -1 : 1));
   }
 
   /**

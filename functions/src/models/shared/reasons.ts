@@ -81,7 +81,10 @@ export const REASONS = {
 
   expiresFirst: 'It expires before it is shown from.',
   titleLength: 'A title of 1 to {{max}} letters.',
-  infoWords: 'The words of an information: 1 to {{max}} letters.',
+  infoWords: 'The words of a blog post: 1 to {{max}} letters.',
+  postBodyLong: 'The text of a post can be at most {{max}} characters.',
+  postLinksChanged: 'The links, images and picture cards of a translation must lead where those of the main text do.',
+  postImagesFull: 'A post can have at most {{max}} images: delete one first.',
   offerMark: 'The mark of an offer: 1 to {{max}} letters.',
   offerLeads: 'An offer leads somewhere: a page of the site or a link.',
   httpsLink: 'A link starts with https://.',

@@ -1,6 +1,6 @@
-# Informasjon
+# Blogginnlegg
 
-Korte opplysninger du skriver til hjemmesiden.
+Blogginnlegg du skriver til hjemmesiden. Et trykk åpner hele teksten.
 
 - **Legg til** lager en ny.
 - Søk, eller filtrer på status.

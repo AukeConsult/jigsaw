@@ -11,7 +11,8 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - [Das Puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
 - [Pakete](/play/info/help/packages)
-- [Ein Paket](/play/info/help/package)
+- [Ein Paket](/play/info/help/package)
+- [Ein Beitrag](/play/info/help/post)
 
 ## Meins
 
@@ -33,8 +34,8 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - [Pakete veröffentlichen](/play/info/help/mine/packages)
 - [Über das Paket](/play/info/help/mine/packages/edit)
 - [Bilder des Pakets](/play/info/help/mine/packages/pictures)
-- [Informationen](/play/info/help/mine/info)
-- [Information schreiben](/play/info/help/mine/info/edit)
+- [Blogbeiträge](/play/info/help/mine/info)
+- [Blogbeitrag schreiben](/play/info/help/mine/info/edit)
 - [Angebote](/play/info/help/mine/offers)
 - [Angebot schreiben](/play/info/help/mine/offers/edit)
 

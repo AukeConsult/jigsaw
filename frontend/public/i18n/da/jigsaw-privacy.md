@@ -86,7 +86,7 @@ Ingen lov kræver, at du giver os oplysninger. Uden konto kan du kun kigge; for 
 ## 7. Hvor længe vi gemmer, og sletning
 
 - Billeder, runder og konti gemmes, indtil du sletter dem. Sletter du et billede, fjernes også alles runder på det.
-- **Slet min konto** på kontosiden fjerner dine billeder (med andres runder på dem), dine runder, favoritter, tilbud og information, kontobilledet, listen over pakker og AI-opgørelsen. En udgiver sletter først sine pakker, og andre logins på kontoen fjernes først.
+- **Slet min konto** på kontosiden fjerner dine billeder (med andres runder på dem), dine runder, favoritter, tilbud og blogindlæg, kontobilledet, listen over pakker og AI-opgørelsen. En udgiver sletter først sine pakker, og andre logins på kontoen fjernes først.
 - **Oplysninger om betalinger gemmes også, efter at du har slettet din konto**, fordi bogføringsloven kræver det.
 - En gæstekonto uden navn kan fjernes, når den ikke har været brugt i 30 dage; det kan tage længere.
 - **Den centrale loginkonto slettes ikke sammen med puslespilskontoen**, fordi den deles af flere af vores apps. Skriv til os, hvis du vil have den slettet.

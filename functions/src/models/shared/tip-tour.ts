@@ -87,6 +87,7 @@ const TOURS: Readonly<Record<string, readonly TipId[]>> = {
   jigsaw: [...MENU, 'board', 'helperPicture', 'edges', 'look', 'fullScreen', 'details'],
   packages: [...MENU, 'packageTile'],
   package: [...MENU, 'getPackage'],
+  post: [...MENU],
   'mine/addpicture': [...MENU, 'takePhoto', 'file', 'pictureVisibility', 'save'],
   'mine/pictures': [...MENU, 'myList', 'takePhoto'],
   'mine/my-packages': [...MENU, 'myPackages'],

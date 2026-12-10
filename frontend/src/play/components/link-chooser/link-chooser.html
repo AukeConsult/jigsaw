@@ -1,0 +1,73 @@
+<ng-container *transloco="let t">
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    <button type="button" class="btn btn-outline-primary btn-sm" [class.active]="tab() === 'pictures'" [attr.aria-pressed]="tab() === 'pictures'" (click)="show('pictures')"><i class="bi bi-images" aria-hidden="true"></i> {{ t('play.post.chooseMyPictures') || 'My pictures' }}</button>
+    <button type="button" class="btn btn-outline-primary btn-sm" [class.active]="tab() === 'packages'" [attr.aria-pressed]="tab() === 'packages'" (click)="show('packages')"><i class="bi bi-box-seam" aria-hidden="true"></i> {{ t('play.post.chooseMyPackages') || 'My packages' }}</button>
+    <button type="button" class="btn btn-outline-primary btn-sm" [class.active]="tab() === 'posts'" [attr.aria-pressed]="tab() === 'posts'" (click)="show('posts')"><i class="bi bi-journal-text" aria-hidden="true"></i> {{ t('play.post.chooseMyPosts') || 'My posts' }}</button>
+  </div>
+
+  @if (failed()) {
+    <div class="alert alert-warning py-2 small mt-2 mb-0" role="alert">{{ t('play.post.chooseFailed') || 'The list could not be read: try again.' }}</div>
+  }
+
+  @if (tab() === 'pictures') {
+    <input class="form-control form-control-sm mt-2" type="search" [value]="search()" [attr.aria-label]="t('play.post.chooseSearch') || 'Search your pictures'" [placeholder]="t('play.post.chooseSearch') || 'Search your pictures'" (input)="typed($any($event.target).value)" (keydown.enter)="$event.preventDefault()">
+    @if (tiles(); as list) {
+      @if (list.length) {
+        <ul class="d-flex flex-wrap gap-2 list-unstyled mt-2 mb-0">
+          @for (tile of list; track tile.id) {
+            <li>
+              <button type="button" class="post-image-card btn btn-outline-secondary p-1 text-start" [title]="tile.name" (click)="pickPicture(tile)">
+                <img appArriving class="post-image-thumb rounded mb-1" [src]="tile.url" loading="lazy" decoding="async" alt="">
+                <span class="d-block small text-truncate">{{ tile.name }}</span>
+                @if (added().has(tile.id)) { <span class="small text-success"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('play.post.addedMark') || 'Added' }}</span> }
+              </button>
+            </li>
+          }
+        </ul>
+      } @else if (!loading() && !hasMore()) {
+        <p class="form-text mt-2 mb-0">{{ t('play.post.chooseNone') || 'There is nothing to choose here yet.' }}</p>
+      }
+    }
+    @if (loading()) {
+      <div class="text-center py-2"><span class="spinner-border spinner-border-sm" role="presentation" aria-hidden="true"></span></div>
+    } @else if (hasMore()) {
+      <button type="button" class="btn btn-link btn-sm mt-1" (click)="more()">{{ t('play.post.chooseMore') || 'Show more' }}</button>
+    }
+  }
+
+  @if (tab() === 'packages') {
+    @if (packages(); as list) {
+      @if (list.length) {
+        <ul class="list-group mt-2">
+          @for (pack of list; track pack.id) {
+            <li class="list-group-item list-group-item-action p-0">
+              <button type="button" class="btn btn-link text-start text-decoration-none w-100" (click)="pickPackage(pack)"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ pack.name }} @if (added().has(pack.id)) { <span class="small text-success"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('play.post.addedMark') || 'Added' }}</span> }</button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="form-text mt-2 mb-0">{{ t('play.post.chooseNone') || 'There is nothing to choose here yet.' }}</p>
+      }
+    } @else {
+      <div class="text-center py-2"><span class="spinner-border spinner-border-sm" role="presentation" aria-hidden="true"></span></div>
+    }
+  }
+
+  @if (tab() === 'posts') {
+    @if (posts(); as list) {
+      @if (list.length) {
+        <ul class="list-group mt-2">
+          @for (post of list; track post.id) {
+            <li class="list-group-item list-group-item-action p-0">
+              <button type="button" class="btn btn-link text-start text-decoration-none w-100" (click)="pickPost(post)"><i class="bi bi-journal-text me-2" aria-hidden="true"></i>{{ post.name }} @if (added().has(post.id)) { <span class="small text-success"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('play.post.addedMark') || 'Added' }}</span> }</button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="form-text mt-2 mb-0">{{ t('play.post.chooseNone') || 'There is nothing to choose here yet.' }}</p>
+      }
+    } @else {
+      <div class="text-center py-2"><span class="spinner-border spinner-border-sm" role="presentation" aria-hidden="true"></span></div>
+    }
+  }
+</ng-container>

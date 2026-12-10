@@ -86,7 +86,7 @@ No law requires you to give us data. Without an account you can only look; to si
 ## 7. How long we keep it, and deleting
 
 - Pictures, rounds and accounts are kept until you delete them. Deleting a picture also removes everyone's rounds on it.
-- **Delete my account**, on the account page, removes your pictures (with other people's rounds on them), your rounds, favorites, offers and information, account picture, list of packages and AI records. A publisher deletes their packages first, and other sign-ins on the account are removed first.
+- **Delete my account**, on the account page, removes your pictures (with other people's rounds on them), your rounds, favorites, offers and blog posts, account picture, list of packages and AI records. A publisher deletes their packages first, and other sign-ins on the account are removed first.
 - **Records of payments are kept also after you delete your account**, because the law on bookkeeping requires it.
 - A guest account without a name may be removed once it has not been used for 30 days; it can take longer.
 - **The central sign-in account is not deleted with your jigsaw account**, because it is shared by several of our apps. Write to us if you want it deleted.

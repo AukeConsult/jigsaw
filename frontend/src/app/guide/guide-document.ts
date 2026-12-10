@@ -24,7 +24,7 @@ import { renderMarkdown } from '../core/markdown';
         } @else if (html() === null) {
           <p class="text-body-secondary">{{ t('guide.opening') || 'Opening the help…' }}</p>
         } @else {
-          <div [innerHTML]="html()" (click)="follow($event)"></div>
+          <div class="markdown" [innerHTML]="html()" (click)="follow($event)"></div>
         }
       </article>
     </ng-container>

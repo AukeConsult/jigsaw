@@ -86,7 +86,7 @@ Mikään laki ei vaadi sinua antamaan meille tietoja. Ilman tiliä voit vain kat
 ## 7. Kuinka kauan säilytämme, ja poistaminen
 
 - Kuvat, kierrokset ja tilit säilytetään, kunnes poistat ne. Kun poistat kuvan, myös kaikkien kierrokset siitä poistuvat.
-- **Poista tilini** tilisivulla poistaa kuvasi (ja muiden kierrokset niistä), kierroksesi, suosikit, tarjoukset ja tiedotteet, tilikuvan, pakettiluettelon ja tekoälyn käyttötiedot. Julkaisija poistaa ensin pakettinsa, ja tilin muut kirjautumiset poistetaan ensin.
+- **Poista tilini** tilisivulla poistaa kuvasi (ja muiden kierrokset niistä), kierroksesi, suosikit, tarjoukset ja blogikirjoitukset, tilikuvan, pakettiluettelon ja tekoälyn käyttötiedot. Julkaisija poistaa ensin pakettinsa, ja tilin muut kirjautumiset poistetaan ensin.
 - **Tiedot maksuista säilytetään myös tilin poistamisen jälkeen**, koska kirjanpitolaki vaatii sitä.
 - Nimetön vierastili voidaan poistaa, kun sitä ei ole käytetty 30 päivään; poisto voi kestää pidempään.
 - **Keskitettyä kirjautumistiliä ei poisteta palapelitilin mukana**, koska useat sovelluksemme käyttävät sitä. Kirjoita meille, jos haluat sen poistettavan.

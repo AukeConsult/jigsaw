@@ -33,6 +33,8 @@ export interface AiQuestion {
   task: string;
   /** what the record of the use says besides the model */
   usage?: { imageDetail?: OpenAiSettings["detail"] };
+  /** stops the call when it is aborted (a call that is not needed any more); the wait of `TIMEOUT_MS` is kept besides */
+  signal?: AbortSignal;
 }
 
 /** Asks, and gives the JSON of the answer with what the call used. Throws `AiFailed` when the answer cannot be used, an error when the service says no. `fetchFn` is the one thing a test replaces. */
@@ -45,7 +47,7 @@ export async function askOpenAi(settings: OpenAiSettings, question: AiQuestion, 
       ...(settings.orgId ? { "OpenAI-Organization": settings.orgId } : {}),
       ...(settings.projectId ? { "OpenAI-Project": settings.projectId } : {}),
     },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: question.signal ? AbortSignal.any([question.signal, AbortSignal.timeout(TIMEOUT_MS)]) : AbortSignal.timeout(TIMEOUT_MS),
     body: JSON.stringify({ model: settings.model, messages: question.messages, response_format: { type: "json_schema", json_schema: { name: question.schema.name, strict: true, schema: question.schema.schema } } }),
   });
   const body = (await response.json().catch(() => null)) as { error?: { message?: string }; choices?: { message?: { content?: string; refusal?: string } }[] } | null;

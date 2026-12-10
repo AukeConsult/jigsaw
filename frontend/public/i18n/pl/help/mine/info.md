@@ -1,6 +1,6 @@
-# Informacje
+# Wpisy na blogu
 
-Krótkie informacje, które piszesz na stronę główną.
+Wpisy na blogu, które piszesz na stronę główną. Naciśnięcie otwiera cały tekst.
 
 - **Dodaj** pisze nową.
 - Szukaj albo filtruj według stanu.

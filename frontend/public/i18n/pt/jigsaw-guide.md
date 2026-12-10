@@ -11,7 +11,8 @@ Escolha sobre o que quer ler. O botão **Ajuda** numa página abre a ajuda dessa
 - [O puzzle](/play/info/help/jigsaw)
 - [Filtro](/play/info/help/prefs)
 - [Pacotes](/play/info/help/packages)
-- [Um pacote](/play/info/help/package)
+- [Um pacote](/play/info/help/package)
+- [Uma publicação](/play/info/help/post)
 
 ## O meu espaço
 
@@ -33,8 +34,8 @@ Escolha sobre o que quer ler. O botão **Ajuda** numa página abre a ajuda dessa
 - [Publicar pacotes](/play/info/help/mine/packages)
 - [Sobre o pacote](/play/info/help/mine/packages/edit)
 - [Imagens do pacote](/play/info/help/mine/packages/pictures)
-- [Informação](/play/info/help/mine/info)
-- [Escrever informação](/play/info/help/mine/info/edit)
+- [Artigos do blog](/play/info/help/mine/info)
+- [Escrever um artigo de blog](/play/info/help/mine/info/edit)
 - [Ofertas](/play/info/help/mine/offers)
 - [Escrever uma oferta](/play/info/help/mine/offers/edit)
 

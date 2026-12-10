@@ -11,7 +11,8 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 - [Układanka](/play/info/help/jigsaw)
 - [Filtr](/play/info/help/prefs)
 - [Pakiety](/play/info/help/packages)
-- [Jeden pakiet](/play/info/help/package)
+- [Jeden pakiet](/play/info/help/package)
+- [Jeden wpis](/play/info/help/post)
 
 ## Moje rzeczy
 
@@ -33,8 +34,8 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 - [Publikuj pakiety](/play/info/help/mine/packages)
 - [O pakiecie](/play/info/help/mine/packages/edit)
 - [Obrazki pakietu](/play/info/help/mine/packages/pictures)
-- [Informacje](/play/info/help/mine/info)
-- [Napisz informację](/play/info/help/mine/info/edit)
+- [Wpisy na blogu](/play/info/help/mine/info)
+- [Napisz wpis na blogu](/play/info/help/mine/info/edit)
 - [Oferty](/play/info/help/mine/offers)
 - [Napisz ofertę](/play/info/help/mine/offers/edit)
 

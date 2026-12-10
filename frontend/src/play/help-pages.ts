@@ -15,6 +15,7 @@ export const HELP_PAGES = [
   'jigsaw',
   'packages',
   'package',
+  'post',
   'mine/addpicture',
   'mine/pictures',
   'mine/my-packages',

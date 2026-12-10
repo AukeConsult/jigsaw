@@ -8,12 +8,16 @@ import { LanguageService } from '../../../app/core/language.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawLanguages } from '../../../app/models/shared/language';
 import { CURRENCIES, DEFAULT_CURRENCY } from '../../../app/models/shared/locale';
-import { FeedAdminKind, FeedAdminService, FeedBody, TranslationResult } from '../../../app/jigsaw/feed-admin.service';
-import { FEED_LABEL_MAX, FEED_TEXT_MAX, FEED_TITLE_MAX, FeedItemData, FeedItems, FeedTexts } from '../../../app/models/shared/feed-item';
+import { BodyTranslation, FeedAdminKind, FeedAdminService, FeedBody, SavedTile, TranslationResult } from '../../../app/jigsaw/feed-admin.service';
+import { PostBodies } from '../../../app/models/shared/post-body';
+import { GRADES, Grade, Grades } from '../../../app/models/shared/grade';
+import { PlayPostText } from '../post-text/post-text';
+import { PlayPostTranslations } from '../post-translations/post-translations';
+import { FEED_LABEL_MAX, FEED_TEXT_MAX, FEED_TITLE_MAX, FeedItemData, FeedTexts } from '../../../app/models/shared/feed-item';
 import { dayToMs, msToDay } from '../../pages/feed/feed-dates';
 import { FEED_PATHS } from '../../pages/feed/feed-kind';
 import { tr } from '../../../app/core/i18n';
-import { isBoolean, preferenceSignal, readPreference, writePreference } from '../../../app/core/preferences';
+import { readPreference, writePreference } from '../../../app/core/preferences';
 import { refusalText } from '../../../app/core/reason';
 
 /** what was chosen for the last new tile (rule 12 of `CLAUDE.md`): the language it is written in and, for a package, free or not and the currency; what is typed belongs to that tile */
@@ -30,13 +34,14 @@ const isNewTile = (v: unknown): v is NewTileDefaults => {
 
 /**
  * **The form of one tile of the home page, added or changed** by a publisher or an admin: information, an offer or a package. The words are written in one language, the master language (the one the author chooses),
- * and **the AI makes the other languages when the tile is saved**: under the form the translations say, for each language, whether they were written by the author or made by the AI, and whether they are out of date or
- * missing. A tile is shown from a day until a day (both can be left empty). Only the one who wrote a tile (or an admin) changes it. It is framed by the page of a piece of information or an offer (`PlayFeedEdit`) and
+ * and **the AI makes the other languages when the tile is saved**: A tile is shown from a day until a day (both can be left empty). Only the one who wrote a tile (or an admin) changes it. It is framed by the page of a piece of information or an offer (`PlayFeedEdit`) and
  * by the first tab of the page of a package (`PlayPackageEdit`), which is told what is kept (`kept`).
+ * **An information can also be a post** (`play-post-text`: a text of its own, with preview, images and links, kept apart from the tile and translated by the service; `play-post-translations`: the text in the other languages,
+ * corrected by hand or given back to the AI). It is one when it has a text; the form sends the text only when there is one (or was one, to take it away), so an information that is none is saved as it always was.
  */
 @Component({
   selector: 'play-feed-form',
-  imports: [TranslocoDirective, RouterLink, VisibilityChoice, CategoryPicker, LanguageField],
+  imports: [TranslocoDirective, RouterLink, VisibilityChoice, CategoryPicker, LanguageField, PlayPostText, PlayPostTranslations],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './feed-form.html',
@@ -82,8 +87,26 @@ export class PlayFeedForm implements OnInit {
   protected readonly categories = signal<string[]>([]);
   /** who sees it on the home page: a new tile is private to begin with, so its owner looks at it (it has a banner that says so) and makes it public when it is good */
   protected readonly visibility = signal<'everyone' | 'owner' | 'hidden'>('owner');
+  /** a post: its text in Markdown, in the master language (empty: the information is none) */
+  protected readonly markdown = signal('');
+  /** a blog post: the id of the one of its images that is its icon on the tile ('' for none) */
+  protected readonly icon = signal('');
+  /** a post: the text could not be read, so nothing is saved: a save would take it away */
+  protected readonly bodyFailed = signal(false);
+  /** a post: how the last save translated its text, and a number that changes with every save, for the texts in the other languages to be read again */
+  protected readonly bodyTranslation = signal<BodyTranslation | null>(null);
+  protected readonly stamp = signal(0);
+  /** the tile that is changed is a post: it has a text kept (a save that sends none must not take it away) */
+  private hadBody = false;
+  /** the post the images and the translations belong to: the tile, once it is saved */
+  protected readonly postId = computed(() => {
+    const id = this.id();
+    return id && id !== 'new' ? id : null;
+  });
   protected readonly slot = signal('');
-  protected readonly priority = signal('');
+  /** the class of information or of an offer: where it comes among the others of its place (A first) */
+  protected readonly grade = signal<Grade>('C');
+  protected readonly grades = GRADES;
   /** the tile as it is kept (nothing for a new one): the translations are read from it */
   protected readonly item = signal<FeedItemData | null>(null);
 
@@ -96,19 +119,7 @@ export class PlayFeedForm implements OnInit {
   /** how the last save went: the tile is saved, and what happened to the translation */
   protected readonly saved = signal<TranslationResult | null>(null);
 
-  /** the translations: for each language, who made it and whether it is out of date, from what is kept */
-  protected readonly translations = computed(() => {
-    const data = this.item();
-    if (!data) return [];
-    const waiting = new Set(FeedItems.toTranslate(data));
-    return this.languageService.languages.filter((l) => l.code !== data.masterLanguage).map((l) => {
-      const entry = FeedTexts.entryOf(data.texts, l.code);
-      return { code: l.code, name: l.name, entry, by: entry?.by, waiting: waiting.has(l.code) };
-    });
-  });
-
   /** "Advanced" is open: kept on the device */
-  protected readonly advancedOpen = preferenceSignal('play.feedAdvanced', false, isBoolean);
 
   ngOnInit(): void {
     this.id.set(this.itemId());
@@ -126,6 +137,7 @@ export class PlayFeedForm implements OnInit {
     // a new tile that was just saved opens as the one that is changed (another page: the route has the id), and still says how the translation went
     const saved = (history.state as { saved?: unknown } | null)?.saved;
     if (saved === 'none' || saved === 'done' || saved === 'unavailable' || saved === 'failed') this.saved.set(saved);
+    if ((history.state as { bodyLater?: unknown } | null)?.bodyLater === true) this.bodyTranslation.set('partial');
   }
 
   /** A new tile that has no currency of the last one is priced in the currency of the account's country (once the service has told the countries), as long as the person has not chosen one. */
@@ -142,6 +154,7 @@ export class PlayFeedForm implements OnInit {
     try {
       const found = await this.service.get(this.kind, id);
       this.fill(found.item);
+      if (this.kind === 'info' && found.item.hasBody) await this.readBody(id, found.item.masterLanguage);
     } catch {
       this.missing.set(true);
     } finally {
@@ -149,13 +162,26 @@ export class PlayFeedForm implements OnInit {
     }
   }
 
+  /** The text of a post, in its master language. When it cannot be read nothing is saved, so the text is not taken away by a save that does not know it. */
+  private async readBody(id: string, language: string): Promise<void> {
+    try {
+      this.markdown.set(PostBodies.entryOf(await this.service.bodies(id), language)?.markdown ?? '');
+      this.asSaved = JSON.stringify(this.body());
+    } catch {
+      this.bodyFailed.set(true);
+    }
+  }
+
   /** The form has what the tile has: its master words, where it leads, its dates. */
   private fill(data: FeedItemData): void {
     const master = FeedTexts.entryOf(data.texts, data.masterLanguage);
     this.item.set(data);
+    this.hadBody = !!data.hasBody;
     this.masterLanguage.set(data.masterLanguage);
+    this.icon.set(data.icon ?? '');
     this.title.set(master?.title ?? '');
     this.text.set(master?.text ?? '');
+    if (this.kind === 'info' && !data.hasBody) this.markdown.set(master?.text ?? ''); // an information from before has only a short text: it is the start of the text of the blog post it becomes when it is saved
     this.label.set(master?.label ?? '');
     this.route.set(data.route ?? '');
     this.link.set(data.link ?? '');
@@ -167,7 +193,7 @@ export class PlayFeedForm implements OnInit {
     this.currency.set(data.currency ?? 'EUR');
     this.categories.set(data.categories ?? []);
     this.slot.set(data.slot === undefined ? '' : String(data.slot));
-    this.priority.set(data.priority === undefined ? '' : String(data.priority));
+    this.grade.set(Grades.of({ grade: data.grade }));
     this.asSaved = JSON.stringify(this.body());
   }
 
@@ -180,9 +206,10 @@ export class PlayFeedForm implements OnInit {
       masterLanguage: this.masterLanguage(),
       visibility: this.visibility(),
       title: this.title(),
-      text: this.text(),
+      ...(this.kind === 'info' ? {} : { text: this.text() }), // the words of a blog post's tile are made from its text by the service
       ...(this.kind === 'offer' ? { label: this.label(), link: this.link() } : {}),
-      ...(this.kind === 'package' ? { price: this.cents(), currency: this.currency(), categories: this.categories() } : { route: this.route(), slot: num(this.slot()), priority: num(this.priority()) }),
+      ...(this.kind === 'package' ? { price: this.cents(), currency: this.currency(), categories: this.categories() } : { ...(this.kind === 'offer' ? { route: this.route() } : {}), slot: num(this.slot()), grade: this.grade() }),
+      ...(this.kind === 'info' && (this.markdown().trim() || this.hadBody) ? { markdown: this.markdown(), icon: this.icon() } : {}),
       from: dayToMs(this.from(), false),
       to: dayToMs(this.to(), true),
     };
@@ -205,7 +232,12 @@ export class PlayFeedForm implements OnInit {
     if (!answer || !isNew) return;
     // a new package goes on to its second part, the pictures, unless there is something about the save to read here first
     const onward = this.kind === 'package' && (answer.translation === 'done' || answer.translation === 'none');
-    void this.router.navigate(onward ? [this.path, answer.item.id, 'pictures'] : [this.path, answer.item.id], { replaceUrl: true, state: onward ? { newPackage: true } : { saved: answer.translation } });
+    void this.router.navigate(onward ? [this.path, answer.item.id, 'pictures'] : [this.path, answer.item.id], { replaceUrl: true, state: onward ? { newPackage: true } : { saved: answer.translation, bodyLater: this.bodyLater(answer) } });
+  }
+
+  /** the text of a post was saved, but not every language of it is made yet */
+  private bodyLater(answer: SavedTile): boolean {
+    return answer.bodyTranslation === 'partial' || answer.bodyTranslation === 'unavailable' || answer.bodyTranslation === 'failed';
   }
 
   /**
@@ -226,17 +258,20 @@ export class PlayFeedForm implements OnInit {
   }
 
   /** The tile is made or changed (the AI makes the other languages); null when that did not go through. */
-  private async send(): Promise<{ item: FeedItemData; translation: TranslationResult } | null> {
+  private async send(): Promise<SavedTile | null> {
     if (this.busy()) return null;
     this.busy.set(true);
     this.error.set('');
     this.failed.set(false);
     this.saved.set(null);
+    this.bodyTranslation.set(null);
     try {
       const id = this.id();
       const answer = id && id !== 'new' ? await this.service.update(this.kind, id, this.body()) : await this.service.create(this.kind, this.body());
       this.fill(answer.item);
       this.saved.set(answer.translation);
+      this.bodyTranslation.set(answer.bodyTranslation ?? null);
+      this.stamp.update((n) => n + 1);
       this.kept.emit(answer.item);
       if (!id || id === 'new') this.id.set(answer.item.id);
       return answer;

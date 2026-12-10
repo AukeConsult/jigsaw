@@ -11,7 +11,8 @@
 - [パズル](/play/info/help/jigsaw)
 - [絞り込み](/play/info/help/prefs)
 - [パッケージ](/play/info/help/packages)
-- [1つのパッケージ](/play/info/help/package)
+- [1つのパッケージ](/play/info/help/package)
+- [1つの投稿](/play/info/help/post)
 
 ## マイページ
 
@@ -33,8 +34,8 @@
 - [パッケージをパブリッシュ](/play/info/help/mine/packages)
 - [パッケージについて](/play/info/help/mine/packages/edit)
 - [パッケージの画像](/play/info/help/mine/packages/pictures)
-- [お知らせ](/play/info/help/mine/info)
-- [お知らせを書く](/play/info/help/mine/info/edit)
+- [ブログ記事](/play/info/help/mine/info)
+- [ブログ記事を書く](/play/info/help/mine/info/edit)
 - [オファー](/play/info/help/mine/offers)
 - [オファーを書く](/play/info/help/mine/offers/edit)
 

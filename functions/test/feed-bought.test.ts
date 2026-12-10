@@ -261,7 +261,7 @@ describe("the home page and a package that is got", () => {
 
   it("sends whoever looks what is shown of a package, never how it is published", async () => {
     const { call, pack, picture, get } = setup();
-    const id = await pack({ from: 1 * DAY, to: 200 * DAY, priority: 5 });
+    const id = await pack({ from: 1 * DAY, to: 200 * DAY });
     await picture(id, "Inside");
     await get("plain", id);
     const told = async (path: string, as?: string) => {
@@ -273,10 +273,10 @@ describe("the home page and a package that is got", () => {
       const sent = await told(path, as);
       expect(sent.texts[0].title, path).toBe("Forests");
       expect(sent.ownerUid, path).toBe("pub");
-      for (const hidden of ["from", "to", "priority", "slot", "visibility", "createdAt", "updatedAt", "sourceHash"]) expect(sent, `${path} ${as}: ${hidden}`).not.toHaveProperty(hidden);
+      for (const hidden of ["from", "to", "slot", "visibility", "createdAt", "updatedAt", "sourceHash"]) expect(sent, `${path} ${as}: ${hidden}`).not.toHaveProperty(hidden);
     }
     // the editor's own route, for who may change it, has it all
-    expect((await call("get", `/jigsaw-packages/${id}`, "pub")).body.item).toMatchObject({ from: 1 * DAY, to: 200 * DAY, priority: 5 });
+    expect((await call("get", `/jigsaw-packages/${id}`, "pub")).body.item).toMatchObject({ from: 1 * DAY, to: 200 * DAY });
     expect((await call("get", `/jigsaw-packages/${id}`, "plain")).status).toBe(403);
   });
 

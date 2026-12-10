@@ -1,0 +1,201 @@
+<ng-container *transloco="let t">
+  <!-- how images are chosen, for the bar and for the list of images: a file (several; a phone offers its camera for it) -->
+  <input #file class="d-none" type="file" accept="image/jpeg,image/png,image/webp" multiple (change)="add(file)">
+  <div class="position-relative">
+    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+      <label class="form-label mb-1" for="post-text">{{ t('play.post.textLabel') || 'Text of the post (Markdown)' }}</label>
+      <ul class="nav nav-pills small" role="tablist">
+        <li class="nav-item"><button type="button" class="nav-link py-0" [class.active]="tab() === 'write'" role="tab" [attr.aria-selected]="tab() === 'write'" (click)="tab.set('write')">{{ t('play.post.write') || 'Write' }}</button></li>
+        <li class="nav-item"><button type="button" class="nav-link py-0" [class.active]="tab() === 'preview'" role="tab" [attr.aria-selected]="tab() === 'preview'" (click)="showPreview()">{{ t('play.post.preview') || 'Preview' }}</button></li>
+      </ul>
+    </div>
+    @if (tab() === 'write') {
+      <!-- the marks of Markdown, and an image that is put into the text where the cursor is -->
+      <div class="btn-toolbar gap-1 mb-1" role="toolbar" [attr.aria-label]="t('play.post.fmt.bar') || 'Marks for the text'">
+        @for (group of bar; track $index) {
+          <div class="btn-group btn-group-sm" role="group">
+            @for (m of group; track m.id) {
+              <button type="button" class="btn btn-outline-secondary" [title]="t('play.post.fmt.' + m.id) || m.english" [attr.aria-label]="t('play.post.fmt.' + m.id) || m.english" (click)="format(m.id)">@if (m.text) {<span class="fw-semibold" aria-hidden="true">{{ m.text }}</span>} @else {<i class="bi" [class]="m.icon" aria-hidden="true"></i>}</button>
+            }
+          </div>
+        }
+        <div class="btn-group btn-group-sm" role="group">
+          <button type="button" class="btn btn-outline-secondary" [title]="t('play.post.fmt.link') || 'Link to a page'" [attr.aria-label]="t('play.post.fmt.link') || 'Link to a page'" [class.active]="dialog() === 'link'" [attr.aria-pressed]="dialog() === 'link'" (click)="toggle('link')"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-outline-secondary" [class.active]="dialog() === 'add'" [attr.aria-pressed]="dialog() === 'add'" [title]="t('play.post.fmt.mine') || 'My pictures, packages and posts'" [attr.aria-label]="t('play.post.fmt.mine') || 'My pictures, packages and posts'" (click)="toggle('add')"><i class="bi bi-collection" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-outline-secondary" [class.active]="dialog() === 'images'" [attr.aria-pressed]="dialog() === 'images'" [title]="t('play.post.imagesTitle') || 'Images of this post'" [attr.aria-label]="t('play.post.imagesTitle') || 'Images of this post'" (click)="toggle('images')"><i class="bi bi-image" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-outline-secondary" [class.active]="dialog() === 'look' && !!markAtCursor()" [disabled]="!markAtCursor()" [attr.aria-pressed]="dialog() === 'look'" [title]="t('play.post.fmt.imageLook') || 'Size and position of the image'" [attr.aria-label]="t('play.post.fmt.imageLook') || 'Size and position of the image'" (click)="toggle('look')"><i class="bi bi-aspect-ratio" aria-hidden="true"></i></button>
+        </div>
+        @if (busy()) {
+          <span class="spinner-border spinner-border-sm align-self-center" role="presentation" aria-hidden="true"></span>
+        }
+      </div>
+      @if (dialog() === 'look' && markAtCursor(); as at) {
+        <!-- a popup over the text, under the bar: the image or the card under the cursor (or chosen in the text), its size (and an image's place) are written after its mark -->
+        <div class="post-popup position-absolute end-0 row g-2 align-items-end bg-body border rounded shadow p-2 m-0" role="dialog" [style.transform]="'translate(' + popupAt().x + 'px, ' + popupAt().y + 'px)'" (keydown.escape)="dialog.set('')" [attr.aria-label]="t('play.post.fmt.imageLook') || 'Size and position of the image'">
+          <div class="post-popup-grip col-12 d-flex align-items-center justify-content-between small text-body-secondary" (pointerdown)="dragStart($event)" (pointermove)="dragMove($event)" (pointerup)="dragEnd($event)" (pointercancel)="dragEnd($event)"><span class="text-truncate"><i class="bi bi-grip-horizontal me-1" aria-hidden="true"></i><i class="bi bi-image me-1" aria-hidden="true"></i><code>{{ at.id }}</code></span><button type="button" class="btn-close" [title]="t('play.close') || 'Close'" [attr.aria-label]="t('play.close') || 'Close'" (click)="dialog.set('')"></button></div>
+          <div class="col-6">
+            <label class="form-label small mb-0" for="post-look-size">{{ t('play.post.imageSize') || 'Size' }}</label>
+            <select id="post-look-size" class="form-select form-select-sm" [value]="at.size" (change)="look($any($event.target).value, at.place)">
+              @for (o of sizes; track o.value) {
+                <option [value]="o.value" [selected]="at.size === o.value">{{ t('play.post.' + o.key) || o.english }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-6">
+            <label class="form-label small mb-0" for="post-look-place">{{ t('play.post.imagePlace') || 'Position' }}</label>
+            <select id="post-look-place" class="form-select form-select-sm" [value]="at.place" (change)="look(at.size, $any($event.target).value)">
+              @for (o of places; track o.value) {
+                <option [value]="o.value" [selected]="at.place === o.value">{{ t('play.post.' + o.key) || o.english }}</option>
+              }
+            </select>
+          </div>
+        </div>
+      }
+      @if (dialog() === 'link') {
+        <!-- a popup over the text, under the bar, that is dragged by its top line: a link to another site -->
+        <div class="post-popup position-absolute end-0 bg-body border rounded shadow p-2 m-0" role="dialog" [style.transform]="'translate(' + popupAt().x + 'px, ' + popupAt().y + 'px)'" (keydown.escape)="dialog.set('')">
+          <div class="post-popup-grip d-flex align-items-center justify-content-between mb-2" (pointerdown)="dragStart($event)" (pointermove)="dragMove($event)" (pointerup)="dragEnd($event)" (pointercancel)="dragEnd($event)">
+            <span class="fw-semibold"><i class="bi bi-grip-horizontal me-1" aria-hidden="true"></i>{{ t('play.post.linkTitle') || 'Link' }}</span>
+            <button type="button" class="btn-close" [title]="t('play.close') || 'Close'" [attr.aria-label]="t('play.close') || 'Close'" (click)="dialog.set('')"></button>
+          </div>
+          <label class="form-label small mb-0" for="post-web">{{ t('play.post.webAddress') || 'Address of another site (https://…)' }}</label>
+          <div class="input-group input-group-sm mb-1">
+            <input id="post-web" class="form-control" type="text" inputmode="url" autocapitalize="none" spellcheck="false" [class.is-invalid]="webBad()" [value]="webAddress()" (input)="webAddress.set($any($event.target).value); webBad.set(false)" (keydown.enter)="$event.preventDefault(); insertWeb()">
+            <button type="button" class="btn btn-outline-primary" [disabled]="!webAddress().trim()" (click)="insertWeb()"><i class="bi bi-link-45deg" aria-hidden="true"></i> {{ t('play.post.insertLink') || 'Insert link' }}</button>
+          </div>
+          @if (webBad()) {
+            <div class="text-danger small mb-1" role="alert">{{ t('play.post.webBad') || 'The address must start with https://' }}</div>
+          }
+        </div>
+      }
+      @if (dialog() === 'add') {
+        <!-- a panel under the bar that stays open: how it is added (a card or a link, and the width of a card), then a press on a picture, a package or a post of one's own puts it into the text where the cursor is -->
+        <section class="border rounded p-2 mb-2 bg-body" aria-labelledby="post-add-title">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 id="post-add-title" class="h6 mb-0"><i class="bi bi-collection me-1" aria-hidden="true"></i>{{ t('play.post.fmt.mine') || 'My pictures, packages and posts' }}</h3>
+            <button type="button" class="btn-close" [title]="t('play.close') || 'Close'" [attr.aria-label]="t('play.close') || 'Close'" (click)="dialog.set('')"></button>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <span class="small text-body-secondary">{{ t('play.post.addAs') || 'Add as' }}</span>
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-primary" [class.active]="addAs() === 'card'" [attr.aria-pressed]="addAs() === 'card'" (click)="addAs.set('card')"><i class="bi bi-card-image" aria-hidden="true"></i> {{ t('play.post.asCard') || 'Card' }}</button>
+              <button type="button" class="btn btn-outline-primary" [class.active]="addAs() === 'link'" [attr.aria-pressed]="addAs() === 'link'" (click)="addAs.set('link')"><i class="bi bi-link-45deg" aria-hidden="true"></i> {{ t('play.post.asLink') || 'Link' }}</button>
+            </div>
+            <label class="visually-hidden" for="post-card-size">{{ t('play.post.imageSize') || 'Size' }}</label>
+            <select id="post-card-size" class="form-select form-select-sm w-auto" [disabled]="addAs() !== 'card'" [title]="t('play.post.cardSize') || 'The width of the card'" (change)="cardSize.set($any($event.target).value)">
+              @for (o of sizes; track o.value) {
+                <option [value]="o.value" [selected]="cardSize() === o.value">{{ t('play.post.' + o.key) || o.english }}</option>
+              }
+            </select>
+            <label class="visually-hidden" for="post-card-place">{{ t('play.post.imagePlace') || 'Position' }}</label>
+            <select id="post-card-place" class="form-select form-select-sm w-auto" [disabled]="addAs() !== 'card'" [title]="t('play.post.imagePlace') || 'Position'" (change)="cardPlace.set($any($event.target).value)">
+              @for (o of places; track o.value) {
+                <option [value]="o.value" [selected]="cardPlace() === o.value">{{ t('play.post.' + o.key) || o.english }}</option>
+              }
+            </select>
+          </div>
+          <play-link-chooser class="post-add-chooser" [exclude]="postId() ?? ''" (picked)="addMine($event)" />
+          <div class="form-text">{{ t('play.post.linkHelp') || 'Press a picture, a package or a post to put it into the text where the cursor is. Words chosen in the text become the link; else its name is used.' }}</div>
+        </section>
+      }
+      @if (dialog() === 'images') {
+        <!-- a panel under the bar that stays open, as the one for one's own pictures, packages and posts: the images that belong to the post (they belong to a post that is saved), to add, insert, use as the icon or delete -->
+        <section class="border rounded p-2 mb-2 bg-body" aria-labelledby="post-images-title">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+            <h3 id="post-images-title" class="h6 mb-0"><i class="bi bi-image me-1" aria-hidden="true"></i>{{ t('play.post.imagesTitle') || 'Images of this post' }}@if (images().length) { ({{ images().length }} / {{ imagesMax }}) }</h3>
+            <button type="button" class="btn-close" [title]="t('play.close') || 'Close'" [attr.aria-label]="t('play.close') || 'Close'" (click)="dialog.set('')"></button>
+          </div>
+        @if (!postId()) {
+          <p class="form-text mb-0 mt-1">{{ t('play.post.imagesSaveFirst') || 'Save the post first, then you can add images to it.' }}</p>
+        } @else {
+          <div class="row g-2 mt-1 align-items-end">
+            <div class="col-md-6">
+              <label class="form-label small mb-0" for="post-image-words">{{ t('play.post.imageWords') || 'What the image shows (for those who cannot see it)' }}</label>
+              <input id="post-image-words" class="form-control" type="text" [value]="imageWords()" (input)="imageWords.set($any($event.target).value)" (keydown.enter)="$event.preventDefault()">
+            </div>
+            <div class="col-md-6">
+              <button type="button" class="btn btn-outline-primary btn-sm" [disabled]="busy() || images().length >= imagesMax" (click)="file.click()"><i class="bi bi-image" aria-hidden="true"></i> {{ t('play.post.addImage') || 'Add an image' }}</button>
+              @if (busy()) {
+                <span class="spinner-border spinner-border-sm ms-2" role="presentation" aria-hidden="true"></span>
+              }
+            </div>
+          </div>
+          @if (error()) {
+            <div class="alert alert-danger py-2 small mt-2 mb-0" role="alert">{{ error() }}</div>
+          }
+          @if (images().length) {
+            <ul class="d-flex flex-wrap gap-2 list-unstyled mt-1 mb-0">
+              @for (image of images(); track image.id) {
+                <li>
+                  <div class="border rounded p-2 post-image-card">
+                    <!-- the picture itself (a press opens it full size) and its id, which is what `image:<id>` in the text names -->
+                    @if (broken().has(image.id)) {
+                      <div class="post-image-thumb d-flex flex-column align-items-center justify-content-center text-center text-danger small border rounded mb-1" role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ t('play.post.imageBroken') || 'The picture could not be read.' }}</div>
+                    } @else {
+                      <a [href]="full(image)" target="_blank" rel="noopener" [title]="t('play.post.imageOpen') || 'Open the picture'"><img class="post-image-thumb rounded mb-1" [src]="thumb(image)" [alt]="image.id" (error)="failed(image)"></a>
+                    }
+                    <code class="d-block small text-break mb-1" [title]="t('play.post.imageId') || 'The id of the picture'">{{ image.id }}</code>
+                    <div class="small mb-1 d-flex flex-wrap gap-1">
+                      @if (used().has(image.id)) {
+                        <span class="badge text-bg-success">{{ t('play.post.imageUsed') || 'used' }}</span>
+                      } @else {
+                        <span class="badge text-bg-secondary">{{ t('play.post.imageUnused') || 'not used' }}</span>
+                      }
+                      @if (icon() === image.id) {
+                        <span class="badge text-bg-primary"><i class="bi bi-star-fill" aria-hidden="true"></i> {{ t('play.post.iconBadge') || 'icon' }}</span>
+                      }
+                    </div>
+                    <div class="d-flex gap-1 mb-1">
+                      <!-- the icon of the post: shown on its tile on the home page; a press again takes it away (saved with the post) -->
+                      <button type="button" class="btn btn-sm flex-grow-1" [class.btn-primary]="icon() === image.id" [class.btn-outline-secondary]="icon() !== image.id" [attr.aria-pressed]="icon() === image.id" (click)="icon.set(icon() === image.id ? '' : image.id)"><i class="bi" [class.bi-star-fill]="icon() === image.id" [class.bi-star]="icon() !== image.id" aria-hidden="true"></i> {{ icon() === image.id ? (t('play.post.iconIs') || 'The icon') : (t('play.post.iconUse') || 'Use as icon') }}</button>
+                    </div>
+                    <div class="d-flex gap-1">
+                      <button type="button" class="btn btn-outline-primary btn-sm flex-grow-1" (click)="insertImage(image)">{{ t('play.post.insert') || 'Insert' }}</button>
+                      <button type="button" class="btn btn-outline-danger btn-sm" [disabled]="busy() || used().has(image.id) || icon() === image.id" [title]="used().has(image.id) || icon() === image.id ? (t('play.post.imageInUse') || 'Take it out of the text first') : (t('play.post.imageDelete') || 'Delete the image')" [attr.aria-label]="t('play.post.imageDelete') || 'Delete the image'" (click)="remove(image)"><i class="bi bi-trash" aria-hidden="true"></i></button>
+                    </div>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+          <p class="form-text mb-0 mt-2">{{ t('play.post.iconHelp') || 'The icon is a small picture on the tile of the post on the home page, beside the title. Choose one of the images, then save the post.' }}</p>
+          <p class="form-text mb-0 mt-2">{{ t('play.post.imagesHelp') || 'An image the text does not use is removed when you save, a day after it was added. Images can be seen by anybody who has their address.' }}</p>
+        }
+        </section>
+      }
+      @if (needSave()) {
+        <div class="text-danger small mb-1" role="alert">{{ t('play.post.imagesSaveFirst') || 'Save the post first, then you can add images to it.' }}</div>
+      }
+    }
+    <textarea #area id="post-text" class="form-control font-monospace" rows="14" [class.d-none]="tab() !== 'write'" [maxLength]="textMax" [value]="markdown()" (input)="write($event)" (paste)="paste($event)" (drop)="drop($event)" (dragover)="dragOver($event)" (select)="track()" (click)="track()" (keyup)="track()"></textarea>
+    @if (tab() === 'preview') {
+      @if (postId()) {
+        <!-- the Preview in a language: the main language as it is typed, another as it is kept (made when the post was saved) -->
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <label class="small mb-0" for="post-preview-language">{{ t('play.post.previewIn') || 'Preview in' }}</label>
+          <select id="post-preview-language" class="form-select form-select-sm w-auto" [value]="previewCode()" (change)="chooseLanguage($any($event.target).value)">
+            @for (l of languages; track l.code) {
+              <option [value]="l.code" [selected]="l.code === previewCode()">{{ l.name }}</option>
+            }
+          </select>
+          @if (previewCode() !== masterLanguage()) {
+            <span class="form-text mt-0">{{ t('play.post.previewKept') || 'As it was kept when the post was saved.' }}</span>
+          }
+        </div>
+      }
+      @if (keptLoading()) {
+        <div class="text-center py-3"><span class="spinner-border spinner-border-sm" role="presentation" aria-hidden="true"></span></div>
+      } @else if (shown().trim()) {
+        <article class="markdown border rounded p-3 bg-body" [innerHTML]="preview(t('play.post.play') || 'Play this picture', t('play.post.openPackage') || 'Open the package')"></article>
+      } @else if (previewCode() !== masterLanguage()) {
+        <p class="text-body-secondary border rounded p-3 mb-0">{{ t('play.post.notMadeYet') || 'Not made yet: it is made when you save, or when a reader first opens the post in this language.' }}</p>
+      } @else {
+        <p class="text-body-secondary border rounded p-3 mb-0">{{ t('play.post.previewEmpty') || 'Nothing to show yet.' }}</p>
+      }
+    }
+    <div class="form-text d-flex flex-wrap justify-content-between gap-2">
+      <span>{{ t('play.post.textHelp') || 'The first words of the text are shown on the home page, and a press on the tile opens the whole text on a page of its own. Paste or drop an image into the text to add it.' }}</span>
+      <span>{{ t('play.post.count', { count: markdown().length, max: textMax }) || markdown().length + ' / ' + textMax }}</span>
+    </div>
+  </div>
+</ng-container>

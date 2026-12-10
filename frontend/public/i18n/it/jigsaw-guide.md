@@ -11,7 +11,8 @@ Scegli di cosa vuoi leggere. Il pulsante **Aiuto** di una pagina apre l'aiuto di
 - [Il puzzle](/play/info/help/jigsaw)
 - [Filtro](/play/info/help/prefs)
 - [Pacchetti](/play/info/help/packages)
-- [Un pacchetto](/play/info/help/package)
+- [Un pacchetto](/play/info/help/package)
+- [Un post](/play/info/help/post)
 
 ## Le mie cose
 
@@ -33,8 +34,8 @@ Scegli di cosa vuoi leggere. Il pulsante **Aiuto** di una pagina apre l'aiuto di
 - [Pubblica pacchetti](/play/info/help/mine/packages)
 - [Sul pacchetto](/play/info/help/mine/packages/edit)
 - [Immagini del pacchetto](/play/info/help/mine/packages/pictures)
-- [Informazioni](/play/info/help/mine/info)
-- [Scrivi un'informazione](/play/info/help/mine/info/edit)
+- [Post del blog](/play/info/help/mine/info)
+- [Scrivi un post del blog](/play/info/help/mine/info/edit)
 - [Offerte](/play/info/help/mine/offers)
 - [Scrivi un'offerta](/play/info/help/mine/offers/edit)
 

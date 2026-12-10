@@ -16,10 +16,15 @@
         <input id="feed-title" class="form-control" type="text" [maxLength]="titleMax" [value]="title()" (input)="title.set($any($event.target).value)" required>
       </div>
 
-      <div>
-        <label class="form-label" for="feed-text">{{ t('play.feed.textLabel') || 'Text' }}</label>
-        <textarea id="feed-text" class="form-control" rows="4" [maxLength]="textMax" [value]="text()" (input)="text.set($any($event.target).value)"></textarea>
-      </div>
+      @if (kind === 'info') {
+        <!-- a blog post: its text is all there is to write, and the first words of it are what its tile shows on the home page -->
+        <play-post-text [(markdown)]="markdown" [(icon)]="icon" [postId]="postId()" [masterLanguage]="masterLanguage()" />
+      } @else {
+        <div>
+          <label class="form-label" for="feed-text">{{ t('play.feed.textLabel') || 'Text' }}</label>
+          <textarea id="feed-text" class="form-control" rows="4" [maxLength]="textMax" [value]="text()" (input)="text.set($any($event.target).value)"></textarea>
+        </div>
+      }
 
       @if (kind === 'offer') {
         <div>
@@ -58,7 +63,7 @@
             </div>
           </div>
         }
-      } @else {
+      } @else if (kind === 'offer') {
       <div>
         <label class="form-label" for="feed-route">{{ t('play.feed.routeLabel') || 'Page in the app (optional)' }}</label>
         <input id="feed-route" class="form-control" type="text" autocapitalize="none" spellcheck="false" [value]="route()" (input)="route.set($any($event.target).value)">
@@ -66,41 +71,49 @@
       </div>
       }
 
-      <div class="row g-3">
-        <div class="col-sm-6">
-          <label class="form-label" for="feed-from">{{ t('play.feed.fromLabel') || 'Shown from' }}</label>
-          <input id="feed-from" class="form-control" type="date" [value]="from()" (input)="from.set($any($event.target).value)">
+      <!-- everything that says when, to whom and where it is shown, in one frame -->
+      <section class="border rounded p-3 d-flex flex-column gap-3" aria-labelledby="feed-publish-title">
+        <h2 id="feed-publish-title" class="subsection-title mb-0"><i class="bi bi-megaphone me-2" aria-hidden="true"></i>{{ t('play.feed.publishTitle') || 'Publish' }}</h2>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <label class="form-label" for="feed-from">{{ t('play.feed.fromLabel') || 'Shown from' }}</label>
+            <input id="feed-from" class="form-control" type="date" [value]="from()" (input)="from.set($any($event.target).value)">
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="feed-to">{{ t('play.feed.toLabel') || 'Expires' }}</label>
+            <input id="feed-to" class="form-control" type="date" [value]="to()" (input)="to.set($any($event.target).value)">
+          </div>
+          <div class="col-12 form-text mt-0">{{ t('play.feed.datesHelp') || 'Leave a date empty for no limit.' }}</div>
         </div>
-        <div class="col-sm-6">
-          <label class="form-label" for="feed-to">{{ t('play.feed.toLabel') || 'Expires' }}</label>
-          <input id="feed-to" class="form-control" type="date" [value]="to()" (input)="to.set($any($event.target).value)">
+
+        <!-- who sees it: private is for checking how it looks (it has a banner that says so), and has to be made public to be seen by everybody -->
+        <div>
+          <app-visibility-choice [(visibility)]="visibility" [ownerKnown]="true" />
+          <div class="form-text mt-0">{{ t('play.feed.visibilityHelp') || 'View public: everybody sees it. View private: only you see it, with a banner on it, so you can check how it looks. Hidden: it is not shown on the home page.' }}</div>
         </div>
-        <div class="col-12 form-text mt-0">{{ t('play.feed.datesHelp') || 'Leave a date empty for no limit.' }}</div>
-      </div>
 
-      <!-- who sees it: private is for checking how it looks (it has a banner that says so), and has to be made public to be seen by everybody -->
-      <div>
-        <app-visibility-choice [(visibility)]="visibility" [ownerKnown]="true" />
-        <div class="form-text mt-0">{{ t('play.feed.visibilityHelp') || 'View public: everybody sees it. View private: only you see it, with a banner on it, so you can check how it looks. Hidden: it is not shown on the home page.' }}</div>
-      </div>
-
-      <!-- (a package has no place and no priority: it is in the one order of the pictures, by class and date) -->
-      @if (kind !== 'package') {
-        <details class="more-options" [open]="advancedOpen()">
-          <summary class="link-action" (click)="$event.preventDefault(); advancedOpen.set(!advancedOpen())">{{ t('play.advanced') || 'Advanced' }}</summary>
-          <div class="row g-3 mt-1">
+        <!-- (a package has no place and no class here: it is in the one order of the pictures, by class and date) -->
+        @if (kind !== 'package') {
+          <div class="row g-3">
             <div class="col-sm-6">
               <label class="form-label" for="feed-slot">{{ t('play.feed.slotLabel') || 'Place (after how many pictures)' }}</label>
               <input id="feed-slot" class="form-control" type="number" min="0" step="1" [value]="slot()" (input)="slot.set($any($event.target).value)">
             </div>
             <div class="col-sm-6">
-              <label class="form-label" for="feed-priority">{{ t('play.feed.priorityLabel') || 'Priority' }}</label>
-              <input id="feed-priority" class="form-control" type="number" step="1" [value]="priority()" (input)="priority.set($any($event.target).value)">
+              <label class="form-label" for="feed-grade">{{ t('play.feed.gradeLabel') || 'Class' }}</label>
+              <select id="feed-grade" class="form-select" [value]="grade()" (change)="grade.set($any($event.target).value)">
+                @for (g of grades; track g) {
+                  <option [value]="g" [selected]="grade() === g">{{ g }}</option>
+                }
+              </select>
             </div>
           </div>
-        </details>
-      }
+        }
+      </section>
 
+      @if (bodyFailed()) {
+        <div class="alert alert-danger py-2 small" role="alert">{{ t('play.post.bodyFailed') || 'The text of the post could not be read, so nothing can be saved here now: open the page again.' }}</div>
+      }
       @if (failed()) {
         <div class="alert alert-danger py-2 small" role="alert">{{ t('play.feed.saveFailed') || 'Could not save it.' }} {{ error() }}</div>
       }
@@ -114,33 +127,22 @@
           }
         </div>
       }
+      @if (bodyTranslation() === 'partial' || bodyTranslation() === 'unavailable' || bodyTranslation() === 'failed') {
+        <div class="alert alert-warning py-2 small" role="status">{{ t('play.post.bodyLater') || 'The text is saved, but it is not made in every language yet: a language is made when you save again, or when a reader first opens the post in it.' }}</div>
+      }
       <div class="d-flex flex-wrap justify-content-center gap-2">
         <a class="btn btn-outline-secondary" [routerLink]="path">{{ t('play.feed.back') || 'Back to the list' }}</a>
-        <button type="submit" class="btn btn-primary" [disabled]="busy() || !title().trim() || priceMissing()">{{ busy() ? (t('play.feed.saving') || 'Saving…') : (t('play.feed.save') || 'Save') }}</button>
+        @if (item(); as kept) {
+          @if (kept.hasBody) {
+            <a class="btn btn-outline-primary" [routerLink]="['/play/post', kept.id]"><i class="bi bi-eye" aria-hidden="true"></i> {{ t('play.post.open') || 'Open the post' }}</a>
+          }
+        }
+        <button type="submit" class="btn btn-primary" [disabled]="busy() || !title().trim() || priceMissing() || bodyFailed() || (kind === 'info' && !markdown().trim())">{{ busy() ? (t('play.feed.saving') || 'Saving…') : (t('play.feed.save') || 'Save') }}</button>
       </div>
     </form>
 
-    @if (translations().length) {
-      <!-- the other languages: who made each, and whether it is out of date or missing -->
-      <section class="mt-4">
-        <h2 class="section-title"><i class="bi bi-translate me-2" aria-hidden="true"></i>{{ t('play.feed.translations') || 'Translations' }}</h2>
-        <ul class="list-group">
-          @for (tr of translations(); track tr.code) {
-            <li class="list-group-item d-flex flex-wrap align-items-baseline gap-2">
-              <span class="fw-semibold">{{ tr.name }}</span>
-              @if (tr.entry) {
-                <span class="badge" [class.text-bg-primary]="tr.by === 'author'" [class.text-bg-secondary]="tr.by === 'ai'">{{ tr.by === 'author' ? (t('play.feed.byAuthor') || 'written by hand') : (t('play.feed.byAi') || 'by the AI') }}</span>
-                @if (tr.waiting) {
-                  <span class="badge text-bg-warning">{{ t('play.feed.stale') || 'out of date' }}</span>
-                }
-                <span class="text-body-secondary text-break">{{ tr.entry.title }}</span>
-              } @else {
-                <span class="badge text-bg-warning">{{ t('play.feed.missing') || 'missing' }}</span>
-              }
-            </li>
-          }
-        </ul>
-      </section>
+    @if (kind === 'info' && item()?.hasBody && postId(); as post) {
+      <play-post-translations [postId]="post" [masterLanguage]="item()!.masterLanguage" [stamp]="stamp()" />
     }
   }
 </ng-container>

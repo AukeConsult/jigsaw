@@ -22,6 +22,7 @@ const PAGES: Record<string, readonly string[]> = {
   "package-edit": ["play/pages/package-edit/package-edit.html"],
   packages: ["play/pages/packages/packages.ts"],
   picture: ["play/pages/picture/picture.html"],
+  post: ["play/pages/post/post.html"],
   "picture-view": ["play/pages/picture-view/picture-view.html"], // inside the app (`/play/picture/:id`); the welcome of a posted link has none
   prefs: ["play/pages/prefs/prefs.html"],
   round: ["play/pages/round/round.html"],

@@ -45,9 +45,9 @@ describe("the class of a picture or a package", () => {
     expect(JigsawSearch.mine(all, query).items.map((j) => j.id)).toEqual(["new-c", "private-kept-a", "b", "new-a", "old-c", "old-a"]);
   });
 
-  it("orders the packages by class, then the newest first, and not by priority", () => {
+  it("orders the packages by class, then the newest first", () => {
     const tiles = [
-      new PackageItem(pack("c-old", { createdAt: 1, priority: 9 })),
+      new PackageItem(pack("c-old", { createdAt: 1 })),
       new PackageItem(pack("a", { grade: "A", createdAt: 2 })),
       new PackageItem(pack("b", { grade: "B", createdAt: 5 })),
       new PackageItem(pack("c-new", { createdAt: 3 })),
