@@ -50,6 +50,7 @@
   "challengesMore": "ja {{ count }} muuta",
   "none": "Ei vielä kuvia.",
   "playName": "Näytä {{ name }}",
+  "playMark": "Pelaa",
   "solvedByYou": "Olet ratkaissut tämän",
   "roundsPlayed": "{{ count }} kierrosta pelattu",
   "onlyStarred": "Vain kuvat, joita on pelattu kahdella kierroksella tai useammalla",

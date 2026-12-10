@@ -22,6 +22,8 @@ export interface JigsawSearchRequest {
   favorites?: true | null;
   solved?: true | null;
   text?: string | null;
+  /** the home page only: the seed the order is shaken by (`HomeShake`) */
+  seed?: number | null;
   sort?: SearchSort;
   limit?: number;
   page?: number;

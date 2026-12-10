@@ -11,6 +11,9 @@ import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawSearchRequest } from '../../../app/jigsaw/jigsaw.service';
 import { LoadMore } from '../../../app/load-more/load-more';
 import { PackageItem } from '../../../app/models/shared/feed-item';
+import { readSession, writeSession } from '../../../app/core/session-storage';
+import { HomeFeed } from '../../../app/models/shared/home-feed';
+import { HomeShake } from '../../../app/models/shared/home-shake';
 import { JigsawFilter, JigsawFilters } from '../../../app/models/shared/jigsaw-filter';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../app/models/shared/tile-shape';
@@ -21,6 +24,8 @@ import { PlayCard } from '../play-card/play-card';
 /** how many pages are read on at most to find the tile that was pressed last */
 const FIND_PAGES = 40;
 const LAST_TILE = 'play.lastTile';
+/** the seed of the last opening of the home page, kept for the session (`core/session-storage.ts`) */
+const HOME_SEED = 'play.homeSeed';
 
 /**
  * **The home page: the service decides what is on it** (`FeedEngine`, through `FeedService.home`: found, filtered and ordered there), and this draws the tiles in the order they come. All the jigsaws, the newest first, as cards (no search, no list view and no count), filtered by what the preferences chose: the next page when the end comes into view. **The tiles keep the shapes of their
@@ -59,6 +64,19 @@ export class PlayCards implements OnInit {
   protected readonly firstPicture = computed(() => this.tiles().find((tile) => isPicture(tile.item))?.key);
   /** some of the tiles are pictures or packages (with neither, it is said that there is no picture) */
   protected readonly hasContent = computed(() => this.tiles().some((tile) => isPicture(tile.item) || tile.item instanceof PackageItem));
+  /** the seed of this opening of the home page: the order is shaken a little by it (`HomeShake`), and so are the gaps between the pictures with the word Play. A new one each time the page is opened; going back to the page keeps the one it had (so the tile that was pressed last is where it was) */
+  private readonly seed = this.openSeed();
+  private openSeed(): number {
+    const kept = this.returning ? readSession<number>(HOME_SEED, 0, (v): v is number => HomeShake.isSeed(v)) : 0;
+    const seed = kept || HomeShake.newSeed();
+    writeSession(HOME_SEED, seed);
+    return seed;
+  }
+  /** the keys of the pictures that have the word Play written over them: 2, 3 or 4 pictures apart, by chance, the other tiles not counted (`HomeFeed.playPlaces`) */
+  protected readonly playMarked = computed(() => {
+    const pictures = this.tiles().filter((tile) => isPicture(tile.item));
+    return new Set(HomeFeed.playPlaces(pictures.length, this.seed).map((place) => pictures[place].key));
+  });
   /** the width of a tile for each unit of its height: the picture's own, and the plain one for the other tiles */
   protected shapeOf({ item }: HomeTile): number {
     return isPicture(item) ? TileShapes.of(item.summary.width, item.summary.height) : TileShapes.PLAIN;
@@ -156,7 +174,7 @@ export class PlayCards implements OnInit {
     this.loading.set(true);
     try {
       const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}) }; // only the favorites or the solved ones of the user, when the heart or the check says so (nobody plays: none, so everything)
-      const found = await this.feed.home(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest);
+      const found = await this.feed.home({ ...(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest), seed: this.seed });
       if (ticket !== this.ticket) return;
       this.page = page;
       this.tiles.update((now) => {

@@ -50,6 +50,7 @@
   "challengesMore": "y {{ count }} más",
   "none": "Aún no hay imágenes.",
   "playName": "Mostrar {{ name }}",
+  "playMark": "Jugar",
   "solvedByYou": "Has resuelto esta",
   "roundsPlayed": "{{ count }} partidas jugadas",
   "onlyStarred": "Solo imágenes jugadas en dos partidas o más",

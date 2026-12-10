@@ -4,6 +4,7 @@ import { JigsawMotives, MotiveLevel } from './motive';
 import { pieceGrid } from './jigsaw';
 import { JigsawSettings, JigsawSpec } from './jigsaw-settings';
 import { FILTER_KINDS, FilterKind, JigsawKinds } from './jigsaw-kind';
+import { HomeShake } from './home-shake';
 
 // Looking for jigsaws: the summary a list needs, what is worked out from a jigsaw to match it, and the search itself (what matches, the counts, the order and the pages). The jigsaws
 // are read from Firestore as the newest ones (see `functions/src/jigsaw/jigsaw-search.ts`), and everything here is done on those summaries.
@@ -165,6 +166,8 @@ export interface JigsawQuery {
   solved?: true;
   /** only the jigsaws that have been played in two rounds or more (the star of a tile, `HomeFeed.ROUNDS_MARKED`; the engine finds them) */
   starred?: true;
+  /** the home page only: the order is shaken a little, as this seed says (`HomeShake`); the same seed gives the same order, none gives the newest first */
+  seed?: number;
   sort: SearchSort;
   limit: number;
   /** from 1 */
@@ -180,7 +183,7 @@ export class JigsawSearch {
       if (v === undefined || v === '') return undefined;
       return typeof v === 'string' ? v : { error: `${name} must be text.` };
     };
-    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'sort', 'limit', 'page'] as const;
+    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'seed', 'sort', 'limit', 'page'] as const;
     const fields = Object.fromEntries(names.map((n) => [n, text(n)])) as Record<string, string | undefined | { error: string }>;
     for (const v of Object.values(fields)) if (v && typeof v === 'object') return v;
     const f = fields as Partial<Record<(typeof names)[number], string>>;
@@ -219,6 +222,8 @@ export class JigsawSearch {
     if (typeof limit === 'object') return limit;
     const page = whole(f.page, 'page', 1, 1000);
     if (typeof page === 'object') return page;
+    const seed = whole(f.seed, 'seed', 1, HomeShake.SEED_MAX);
+    if (typeof seed === 'object') return seed;
     return {
       query: {
         ...(kinds.length ? { kinds: kinds as FilterKind[] } : {}),
@@ -231,6 +236,7 @@ export class JigsawSearch {
         ...(f.favorites !== undefined ? { favorites: true as const } : {}),
         ...(f.solved !== undefined ? { solved: true as const } : {}),
         ...(f.starred !== undefined ? { starred: true as const } : {}),
+        ...(seed !== -1 ? { seed } : {}),
         sort: (f.sort as SearchSort | undefined) ?? 'new',
         limit: limit === -1 ? SEARCH_PAGE : limit,
         page: page === -1 ? 1 : page,
@@ -312,14 +318,19 @@ export class JigsawSearch {
     return { ...page, counts };
   }
 
-  /** The jigsaws in the order asked for (the newest first, the oldest first, or by name; the newer first when they are the same), and the page of them. `first` goes before that order: the lower one comes first (the home page: the class). */
-  static page(items: readonly JigsawSummary[], query: JigsawQuery, first: (jigsaw: JigsawSummary) => number = () => 0): { items: JigsawSummary[]; total: number; hasMore: boolean } {
+  /** The jigsaws in the order asked for (the newest first, the oldest first, or by name; the newer first when they are the same), and the page of them. `first` goes before that order: the lower one comes first (the home page: the class). `moment` is the time a jigsaw is ordered by (when it was made; the home page shakes it, `HomeShake`). */
+  static page(
+    items: readonly JigsawSummary[],
+    query: JigsawQuery,
+    first: (jigsaw: JigsawSummary) => number = () => 0,
+    moment: (jigsaw: JigsawSummary) => number = (jigsaw) => jigsaw.createdAt,
+  ): { items: JigsawSummary[]; total: number; hasMore: boolean } {
     const order: Record<SearchSort, (a: JigsawSummary, b: JigsawSummary) => number> = {
-      new: (a, b) => b.createdAt - a.createdAt,
-      old: (a, b) => a.createdAt - b.createdAt,
+      new: (a, b) => moment(b) - moment(a),
+      old: (a, b) => moment(a) - moment(b),
       name: (a, b) => a.name.localeCompare(b.name),
     };
-    const sorted = [...items].sort((a, b) => first(a) - first(b) || order[query.sort](a, b) || b.createdAt - a.createdAt);
+    const sorted = [...items].sort((a, b) => first(a) - first(b) || order[query.sort](a, b) || moment(b) - moment(a));
     const from = (query.page - 1) * query.limit;
     return { items: sorted.slice(from, from + query.limit), total: sorted.length, hasMore: from + query.limit < sorted.length };
   }

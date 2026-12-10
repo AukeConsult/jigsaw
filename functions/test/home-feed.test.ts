@@ -181,3 +181,63 @@ describe("what the filter lets through", () => {
     expect(offer("o").matchesFilter(asked)).toBe(true);
   });
 });
+
+describe("the word Play written over some of the pictures", () => {
+  const gaps = (places: number[]) => places.map((place, i) => place - (i === 0 ? -1 : places[i - 1]));
+
+  it("is every third picture when there is no seed", () => {
+    expect(HomeFeed.playPlaces(10)).toEqual([2, 5, 8]);
+  });
+
+  it("is 2, 3 or 4 pictures apart with a seed, the first too, and all three gaps happen", () => {
+    const seen = new Set<number>();
+    for (let seed = 1; seed <= 200; seed++) {
+      const found = gaps(HomeFeed.playPlaces(60, seed));
+      for (const gap of found) {
+        expect(gap).toBeGreaterThanOrEqual(HomeFeed.PLAY_MIN);
+        expect(gap).toBeLessThanOrEqual(HomeFeed.PLAY_MAX);
+        seen.add(gap);
+      }
+    }
+    expect([...seen].sort()).toEqual([2, 3, 4]);
+  });
+
+  it("is the same for the same seed, and a list that grows only adds marks: a page read later never moves one", () => {
+    for (const seed of [1, 7, 12345, 2147483647]) {
+      const short = HomeFeed.playPlaces(23, seed);
+      expect(HomeFeed.playPlaces(23, seed)).toEqual(short);
+      expect(HomeFeed.playPlaces(80, seed).slice(0, short.length)).toEqual(short);
+    }
+  });
+
+  it("is another for another seed", () => {
+    const some = new Set(numbers(50).map((i) => HomeFeed.playPlaces(40, i + 1).join(",")));
+    expect(some.size).toBeGreaterThan(40);
+  });
+
+  it("counts the pictures only: a package or an offer among them does not move the place", () => {
+    const entries = whole(7, [pack("p", { createdAt: 1000 - 2 * 10 + 5 }), info("i", { createdAt: 1000 - 4 * 10 + 5 })]);
+    const pictures = entries.filter((e): e is { picture: number } => "picture" in e).map((e) => e.picture);
+    expect(HomeFeed.playPlaces(pictures.length).map((place) => pictures[place])).toEqual([2, 5]);
+  });
+});
+
+describe("the packages among the pictures with a seed", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  /** `n` pictures of one class, one made each day, the newest first: all of them within the shake, so they change places */
+  const daily = (n: number) => numbers(n).map((i) => ({ rank: 2, createdAt: 100 * DAY - i * DAY }));
+
+  it("never puts two packages together, and a page read later never moves or repeats anything", () => {
+    for (const seed of [1, 99, 4242]) {
+      const tiles = [at("a", 3, { createdAt: 100 * DAY - 3 * DAY }), at("b", 5, { createdAt: 100 * DAY - 5 * DAY }), at("c", 6, { createdAt: 100 * DAY - 6 * DAY })];
+      const all = daily(12);
+      const whole12 = HomeFeed.page(numbers(12), { from: 0, all, seed }, tiles);
+      expect(together(whole12)).toBe(0);
+      for (const size of [1, 2, 3, 5, 12]) {
+        const out: HomeEntry<number>[] = [];
+        for (let from = 0; from < 12; from += size) out.push(...HomeFeed.page(numbers(12).slice(from, from + size), { from, all, seed }, tiles));
+        expect(line(out)).toBe(line(whole12));
+      }
+    }
+  });
+});

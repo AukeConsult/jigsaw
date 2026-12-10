@@ -2,6 +2,7 @@
 // the places are said here. **The service decides it all** (`FeedEngine`) and sends the page ready to be drawn; the app only draws it.
 
 import type { FeedItem, PackageItem } from './feed-item';
+import { HomeShake } from './home-shake';
 import { JigsawFacets, JigsawIndex, JigsawQuery, NO_OWNER } from './jigsaw-search';
 
 /** What the one order of the home page looks at, of a picture and of a package. */
@@ -19,8 +20,10 @@ export type HomeEntry<P> = { picture: P } | { tile: FeedItem; at: number };
 export interface HomeSlice {
   /** how many pictures come before this page */
   from: number;
-  /** all the pictures that were found, not only those of this page: the places of the packages are counted among them */
+  /** all the pictures that were found, not only those of this page: the places of the packages are counted among them (each with the time it is ordered by, shaken by the seed when there is one) */
   all: readonly Placed[];
+  /** the seed the order is shaken by (`HomeShake`): the packages are shaken by it as the pictures are */
+  seed?: number;
 }
 
 export class HomeFeed {
@@ -30,6 +33,27 @@ export class HomeFeed {
   /** the number of rounds the star of a tile shows, or none when the picture has too few (`rounds` of the summary) */
   static roundsMark(rounds: number): number | undefined {
     return rounds >= HomeFeed.ROUNDS_MARKED ? rounds : undefined;
+  }
+
+  /** the word Play is written over a picture of the home page, and the next one is this many pictures further on at least … */
+  static readonly PLAY_MIN = 2;
+  /** … and this many at most: the gaps are 2, 3 or 4 pictures, one by one by chance (the seed, `HomeShake`) */
+  static readonly PLAY_MAX = 4;
+
+  /**
+   * The places (counted from 0, among the pictures only: the other tiles are not counted) of the first `count` pictures of the list that have the word Play written over them. Each is `PLAY_MIN` to `PLAY_MAX`
+   * pictures after the one before it (the first, that far from the start), and how far is by chance, **always the same for the same seed**: a place never depends on how many pictures have been read, so
+   * a page that is read later adds marks and never moves one. Without a seed it is every third picture.
+   */
+  static playPlaces(count: number, seed?: number): number[] {
+    const places: number[] = [];
+    let at = -1;
+    for (let n = 0; ; n++) {
+      const spread = HomeFeed.PLAY_MAX - HomeFeed.PLAY_MIN + 1;
+      at += seed === undefined ? 3 : HomeFeed.PLAY_MIN + Math.floor(HomeShake.unit(`play:${n}`, seed) * spread);
+      if (at >= count) return places;
+      places.push(at);
+    }
   }
 
   /**
@@ -91,12 +115,17 @@ export class HomeFeed {
    * another comes after one more picture, and those that would be left together after the last picture move up among the last ones. Only where there are too few pictures to part them are packages together
    * (all of them when only packages are asked for).
    */
-  static packages(tiles: readonly FeedItem[], pictures: readonly Placed[]): { tile: FeedItem; at: number }[] {
-    const sorted = tiles.filter((tile): tile is PackageItem => tile.kind === 'package').sort((a, b) => HomeFeed.order(a, b) || (a.id < b.id ? -1 : 1));
+  static packages(tiles: readonly FeedItem[], pictures: readonly Placed[], seed?: number): { tile: FeedItem; at: number }[] {
+    // a package is shaken as a picture is (`HomeShake`), so it stays among the pictures made at about the same time
+    const shaken = (tile: PackageItem): Placed => ({ rank: tile.rank, createdAt: HomeShake.time(tile.createdAt, tile.id, seed) });
+    const sorted = tiles
+      .filter((tile): tile is PackageItem => tile.kind === 'package')
+      .map((tile) => ({ tile, place: shaken(tile) }))
+      .sort((a, b) => HomeFeed.order(a.place, b.place) || (a.tile.id < b.tile.id ? -1 : 1));
     const total = pictures.length;
     let before = -1; // how many pictures come before the package before this one
-    return sorted.map((tile, i) => {
-      const own = pictures.filter((picture) => HomeFeed.order(picture, tile) <= 0).length;
+    return sorted.map(({ tile, place }, i) => {
+      const own = pictures.filter((picture) => HomeFeed.order(picture, place) <= 0).length;
       const parted = Math.max(own, before + 1); // a picture after the package before it
       const roomAfter = total - (sorted.length - 1 - i); // and one before each package that comes after it
       before = Math.max(Math.min(parted, roomAfter), Math.min(i, total));
@@ -114,7 +143,7 @@ export class HomeFeed {
     const end = from + pictures.length;
     const first = from === 0;
     const last = end >= total;
-    const placed = [...HomeFeed.fixed(tiles).map((p) => ({ ...p, at: last ? Math.min(p.at, total) : p.at })), ...HomeFeed.packages(tiles, all)]
+    const placed = [...HomeFeed.fixed(tiles).map((p) => ({ ...p, at: last ? Math.min(p.at, total) : p.at })), ...HomeFeed.packages(tiles, all, slice.seed)]
       .filter(({ at }) => (at > from || (first && at === 0)) && at <= end)
       .sort((a, b) => a.at - b.at); // (the sort keeps the order the two lists have among themselves: information and offers before a package)
     const out: HomeEntry<P>[] = [];

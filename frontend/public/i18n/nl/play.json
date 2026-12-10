@@ -50,6 +50,7 @@
   "challengesMore": "en nog {{ count }}",
   "none": "Nog geen afbeeldingen.",
   "playName": "{{ name }} tonen",
+  "playMark": "Speel",
   "solvedByYou": "Je hebt deze opgelost",
   "roundsPlayed": "{{ count }} rondes gespeeld",
   "onlyStarred": "Alleen afbeeldingen die in twee of meer rondes zijn gespeeld",

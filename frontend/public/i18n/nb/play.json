@@ -50,6 +50,7 @@
   "challengesMore": "og {{ count }} til",
   "none": "Ingen bilder ennå.",
   "playName": "Vis {{ name }}",
+  "playMark": "Spill",
   "solvedByYou": "Du har løst dette",
   "roundsPlayed": "{{ count }} runder spilt",
   "onlyStarred": "Bare bilder spilt i to runder eller flere",

@@ -50,6 +50,7 @@
   "challengesMore": "ほか {{ count }} 件",
   "none": "画像はまだありません。",
   "playName": "{{ name }} を表示",
+  "playMark": "プレイ",
   "solvedByYou": "あなたは完成させました",
   "roundsPlayed": "{{ count }}ラウンドが遊ばれました",
   "onlyStarred": "2ラウンド以上遊ばれた画像だけ",

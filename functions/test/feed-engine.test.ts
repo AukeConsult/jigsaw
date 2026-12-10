@@ -412,9 +412,39 @@ describe("reading the home page", () => {
     expect(pictures).toEqual([...pictures].sort((a, b) => b - a));
   });
 
+  it("with a seed the order is shaken a little: the same pictures, the same order for the same seed, and page by page is still the same as all at once", async () => {
+    const t = await setup();
+    const readSeeded = async (size: number, seed: number, as?: string) => {
+      const entries: Entry[] = [];
+      for (let page = 1; ; page++) {
+        const res = await t.call("get", `/jigsaw-search/home?limit=${size}&page=${page}&seed=${seed}`, as);
+        expect(res.status, res.body.error).toBe(200);
+        entries.push(...(res.body.entries as Entry[]));
+        if (!res.body.hasMore) return entries;
+      }
+    };
+    const pictures = (entries: Entry[]) => entries.flatMap((e) => (e.picture ? [e.picture.id] : []));
+    const plain = await read(t, 100);
+    for (const as of [undefined, "pub"]) {
+      const all = line(await readSeeded(100, 7, as));
+      for (const size of [1, 3, 4, 5]) expect(line(await readSeeded(size, 7, as)), `${as}, pages of ${size}`).toBe(all);
+    }
+    // all the pictures are made at the same time here, so the seed puts them in another order, and another seed in yet another
+    const orders = new Set<string>();
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+      const seeded = await readSeeded(100, seed);
+      expect(pictures(seeded).sort()).toEqual(pictures(plain).sort());
+      orders.add(pictures(seeded).join(" "));
+    }
+    expect(orders.has(pictures(plain).join(" ")) ? orders.size - 1 : orders.size).toBeGreaterThanOrEqual(5);
+    // two packages are still never together
+    const seeded = await readSeeded(5, 3);
+    expect(seeded.some((e, i) => i > 0 && e.tile?.kind === "package" && seeded[i - 1].tile?.kind === "package")).toBe(false);
+  });
+
   it("refuses a question that is not one", async () => {
     const t = await setup();
-    for (const query of ["limit=0", "limit=1000", "page=0", "kinds=hidden"]) {
+    for (const query of ["limit=0", "limit=1000", "page=0", "kinds=hidden", "seed=0", "seed=abc", "seed=2147483648", "seed=1.5"]) {
       expect((await t.call("get", `/jigsaw-search/home?${query}`)).status, query).toBe(400);
     }
     expect((await t.call("get", "/jigsaw-search/home")).status).toBe(200);

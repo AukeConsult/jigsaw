@@ -50,6 +50,7 @@
   "challengesMore": "i jeszcze {{ count }}",
   "none": "Nie ma jeszcze obrazka.",
   "playName": "Pokaż: {{ name }}",
+  "playMark": "Graj",
   "solvedByYou": "Masz to już ułożone",
   "roundsPlayed": "{{ count }} rund rozegranych",
   "onlyStarred": "Tylko obrazki rozegrane w dwóch lub więcej rundach",

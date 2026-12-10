@@ -45,6 +45,8 @@ export class PlayCard {
   readonly locked = input(false);
   /** the picture is among others and comes from a package: the name of the package, for the tooltip of its mark, which leads to the package ('' when the name is not known; null: no mark) */
   readonly packageName = input<string | null>(null);
+  /** the word Play is written over the middle of the picture (2 to 4 pictures apart on the home page, `HomeFeed.playPlaces`); it takes no press, the card opens as it always does */
+  readonly playMark = input(false);
   /** the picture could not be read (a jigsaw can be made without one): the box is empty */
   protected readonly noPicture = signal(false);
 

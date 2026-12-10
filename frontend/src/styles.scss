@@ -941,6 +941,18 @@ h6,
   font-weight: 300;
 }
 
+// the word Play over the middle of a picture (a picture of the home page, 2 to 4 pictures apart, `HomeFeed.playPlaces`): thin outlined letters with a faint dark edge, so they are seen on a light picture too. **Its size follows the width
+// of the picture** (`cqw`: the width of `.tile-marks`, which holds the picture) and not the text size of the card, between a little over the basic size and four times it, so it is neither lost on a small tile nor huge on a large one.
+.play-watermark {
+  font-family: var(--app-font-standard);
+  font-size: clamp(calc(var(--app-font-size) * 0.9), 20cqw, calc(var(--app-font-size) * 4));
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: transparent;
+  -webkit-text-stroke: 0.8px color-mix(in srgb, var(--bs-white) 95%, transparent);
+  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--bs-black) 50%, transparent));
+}
+
 // the small size: notes, small fields, and (about 80 % of the text of the fields) the label of a field, the label of a switch and the help under a field
 small,
 .small,

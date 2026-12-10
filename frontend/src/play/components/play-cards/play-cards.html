@@ -20,7 +20,7 @@
     @for (tile of tiles(); track tile.key) {
       <div [style.--app-tile-shape]="shapeOf(tile)" [attr.data-tile]="tile.key" [attr.data-tip]="tile.key === firstPicture() ? 'card' : null" tabindex="-1">
         @if (isPicture(tile.item)) {
-          <play-card [jigsaw]="tile.item.summary" [packageName]="packageName(tile.item.summary)" [wholeCard]="true" />
+          <play-card [jigsaw]="tile.item.summary" [packageName]="packageName(tile.item.summary)" [wholeCard]="true" [playMark]="playMarked().has(tile.key)" />
         } @else {
           <app-feed-tile [item]="tile.item" />
         }

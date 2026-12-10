@@ -1,4 +1,4 @@
-import { FeedItem, FeedItems, Grades, HomeFeed, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
+import { FeedItem, FeedItems, Grades, HomeFeed, HomeShake, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, BoughtPackages, PackageItem, SEARCH_MAX_READ } from "../models";
 import { PackagePictures, sentTile } from "./jigsaw-feed";
 import type { JigsawSearchStore } from "./jigsaw-search";
 
@@ -114,17 +114,20 @@ export class FeedEngine {
   }
 
   /**
-   * **A page of the home page**: the pictures that match, by class (A first, `Grades.rank`) and the newest first within a class, with the packages in that same order among them and the other tiles at their
-   * places (`HomeFeed.page`). Nothing is chosen by chance, so a page read later agrees with the one read before.
+   * **A page of the home page**: the pictures that match, by class (A first, `Grades.rank`) and the newest first within a class, **shaken a little when the question has a seed** (`HomeShake`: made 3 to 14 days earlier
+   * than they were, so those made close in time change places; a new seed for each opening of the page), with the packages in that same order among them and the other tiles at their places (`HomeFeed.page`).
+   * The same question (the same seed) always gives the same answer, so a page read later agrees with the one read before.
    */
   async home(me: string | undefined, query: JigsawQuery): Promise<HomeAnswer> {
     const admin = await this.sources.isAdmin(me);
     const [found, tiles] = await Promise.all([this.found(me, query), this.tiles(me, (tile) => tile.matchesFilter(query), admin)]);
-    const page = JigsawSearch.page(found, query, (jigsaw) => Grades.rank(jigsaw));
+    // the time a picture is ordered by is shaken by the seed of the question (`HomeShake`; none: when it was made), the same for the order of the pictures and for where the packages go among them
+    const moment = (jigsaw: JigsawSummary) => HomeShake.time(jigsaw.createdAt, jigsaw.id, query.seed);
+    const page = JigsawSearch.page(found, query, (jigsaw) => Grades.rank(jigsaw), moment);
     const sent = new Map(tiles.map((t) => [t.tile.id, t.sent]));
     const shown = await this.withRounds(page.items);
-    const all = found.map((jigsaw) => ({ rank: Grades.rank(jigsaw), createdAt: jigsaw.createdAt }));
-    const entries = HomeFeed.page(admin ? shown : shown.map((summary) => Grades.without(summary)), { from: (query.page - 1) * query.limit, all }, tiles.map((t) => t.tile));
+    const all = found.map((jigsaw) => ({ rank: Grades.rank(jigsaw), createdAt: moment(jigsaw) }));
+    const entries = HomeFeed.page(admin ? shown : shown.map((summary) => Grades.without(summary)), { from: (query.page - 1) * query.limit, all, seed: query.seed }, tiles.map((t) => t.tile));
     return { entries: entries.map((entry) => ("tile" in entry ? { tile: sent.get(entry.tile.id)!, at: entry.at } : entry)), total: page.total, hasMore: page.hasMore };
   }
 }
