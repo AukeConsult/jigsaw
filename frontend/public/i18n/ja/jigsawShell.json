@@ -6,5 +6,8 @@
   "copied": "リンクをコピーしました",
   "shareEmail": "メール",
   "shareNeedsAccount": "共有するにはアカウントを作ってください。画像やチャレンジのリンクを送れるようになります。",
-  "shareMore": "その他…"
+  "shareMore": "その他…",
+  "browserNotice": "別のアプリ（Messenger、Facebook、Instagram）のブラウザで開いています。ここでは Google でのログインができません。",
+  "browserOpen": "自分のブラウザで開く",
+  "browserMenu": "アプリのメニュー（3つの点または共有アイコン）を開き、「Safari で開く」または「ブラウザで開く」を選ぶか、リンクをコピーしてそこに貼り付けてください。"
 }

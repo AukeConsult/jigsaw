@@ -105,6 +105,8 @@ export class PlayFeedForm implements OnInit, OnDestroy {
     const id = this.id();
     return id && id !== 'new' ? id : null;
   });
+  /** what the text of a new post calls to have the post saved when its first image is added (the images belong to a post that is there) */
+  protected readonly keepNew = (): Promise<string | null> => this.keep();
   protected readonly slot = signal('');
   /** the class of information or of an offer: where it comes among the others of its place (A first) */
   protected readonly grade = signal<Grade>('C');
@@ -272,15 +274,15 @@ export class PlayFeedForm implements OnInit, OnDestroy {
   }
 
   /**
-   * **One goes on to the pictures of a package without pressing Save**: what is typed is saved on the way. A new package with no title yet gets a stand-in, which the person changes when they like. Gives the id of
-   * the tile, or null when it could not be saved (the form says why, and one stays here).
+   * **One goes on to the pictures of a package without pressing Save**, and **the first image of a new blog post is added without saving it first**: what is typed is saved on the way. A new package or post with no
+   * title yet gets a stand-in, which the person changes when they like. Gives the id of the tile, or null when it could not be saved (the form says why, and one stays here).
    */
   async keep(): Promise<string | null> {
     const id = this.id();
     const isNew = !id || id === 'new';
     // ("not free" with no price is not seen in what would be sent, but it is not done: one stays and gives the price)
     if (!isNew && (this.loading() || (!this.priceMissing() && !this.changed()))) return id;
-    if (isNew && !this.title().trim()) this.title.set(tr('play.feed.newPackage', 'New package'));
+    if (isNew && !this.title().trim()) this.title.set(this.kind === 'info' ? tr('play.feed.newPost', 'New post') : tr('play.feed.newPackage', 'New package'));
     if (!this.title().trim() || this.priceMissing()) {
       this.failed.set(true);
       return null;

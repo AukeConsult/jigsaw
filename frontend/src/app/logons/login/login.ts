@@ -6,6 +6,7 @@ import { authMessage, wasCancelled, wasRejected } from '../auth-errors';
 import { AuthService } from '../auth.service';
 import { LogonLanding } from '../logon-landing';
 import { BackLink } from '../../back-link/back-link';
+import { BrowserNotice } from '../../jigsaw/browser-notice/browser-notice';
 import { openInBrowser } from '../../core/platform';
 import { LogonReturn } from '../../models/shared/logon';
 import { SheetUnavailable } from '../google-sheet';
@@ -13,7 +14,7 @@ import { SheetUnavailable } from '../google-sheet';
 /** Sign in or create an account: Google, an emailed link, or email and password. */
 @Component({
   selector: 'app-login',
-  imports: [RouterLink, TranslocoDirective, BackLink],
+  imports: [RouterLink, TranslocoDirective, BackLink, BrowserNotice],
   providers: [provideTranslocoScope('logons')],
   templateUrl: './login.html',
 })

@@ -34,6 +34,8 @@ export class PlayPostText {
   readonly icon = model('');
   /** the post, once it is saved (the images belong to it); none before */
   readonly postId = input<string | null>(null);
+  /** saves a post that is new and gives its id (null when it could not be saved): the first image of a new post makes it, so no one has to save first */
+  readonly keepPost = input<(() => Promise<string | null>) | null>(null);
   /** the language the text is written in (the Preview shows it as it is typed; another language shows what is kept for it) */
   readonly masterLanguage = input('en');
 
@@ -50,8 +52,6 @@ export class PlayPostText {
   /** the texts that are kept for the languages (read when the Preview is shown in another language) */
   protected readonly kept = signal<PostBody[]>([]);
   protected readonly keptLoading = signal(false);
-  /** an image was given to the text before the post was saved */
-  protected readonly needSave = signal(false);
   /** the bar of marks: what each one does is in `format` */
   protected readonly bar: { id: string; icon: string; text?: string; english: string }[][] = [
     [
@@ -340,14 +340,16 @@ export class PlayPostText {
     if (event.dataTransfer?.types.includes('Files')) event.preventDefault(); // so a drop is ours and the browser does not open the file
   }
 
-  /** Sends each image (a photo made smaller first) and puts its mark into the text at the cursor, as one block: the post must be saved, since an image belongs to it. */
+  /** Sends each image (a photo made smaller first) and puts its mark into the text at the cursor, as one block: an image belongs to a post, so a new post is saved first (by itself, `keepPost`). */
   private async upload(files: File[]): Promise<void> {
-    const id = this.postId();
     if (!files.length || this.busy()) return;
-    this.needSave.set(!id);
-    if (!id) return;
     this.busy.set(true);
     this.error.set('');
+    const id = this.postId() ?? (await this.keepPost()?.()) ?? null;
+    if (!id) {
+      this.busy.set(false); // the form says why the post could not be saved
+      return;
+    }
     const snippets: string[] = [];
     try {
       for (const file of files) snippets.push(this.imageSnippet(await this.admin.uploadImage(id, await shrinkImage(file))));

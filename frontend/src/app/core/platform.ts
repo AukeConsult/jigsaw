@@ -1,3 +1,5 @@
+import { SocialBrowsers } from '../models/shared/social-browser';
+
 /** The kind of device the web app is open on, as far as installing it goes. */
 export type Platform = 'android' | 'ios' | 'windows' | 'other';
 
@@ -32,14 +34,21 @@ export function isInWrapper(win: Window = window): boolean {
   return isNative(win) || !!host.chrome?.webview || /; wv\)/.test(win.navigator.userAgent);
 }
 
+/** The page is open in the browser of another app (Messenger, Facebook, Instagram, …), where Google does not sign in (`SocialBrowsers`). */
+export function isSocialBrowser(win: Window = window): boolean {
+  return SocialBrowsers.is(win.navigator.userAgent);
+}
+
 /**
- * Opens an address of this site in the browser itself, out of the installed app (a sign-in that the app's window cannot do works there): on Android an intent asks for Chrome, elsewhere it is a new tab. The browser
- * and the installed app share what is kept on the device, so the app is signed in when the person comes back to it.
+ * Opens an address of this site in the browser itself, out of the installed app or the browser of another app (a sign-in that their window cannot do works there): on Android an intent asks for Chrome, or, from
+ * the browser of another app, for the browser the person has chosen on the device (no package: Android picks the default, or asks); elsewhere it is a new tab (an iPhone has no way to be sent: the page says
+ * how, `app-browser-notice`). The browser and the installed app share what is kept on the device, so the app is signed in when the person comes back to it.
  */
 export function openInBrowser(path: string, win: Window = window): void {
   const url = new URL(path, win.location.origin);
   if (isAndroid(win)) {
-    win.location.href = `intent://${url.host}${url.pathname}${url.search}#Intent;scheme=${url.protocol.slice(0, -1)};package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url.href)};end`;
+    const target = isSocialBrowser(win) ? 'action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE' : 'package=com.android.chrome';
+    win.location.href = `intent://${url.host}${url.pathname}${url.search}#Intent;scheme=${url.protocol.slice(0, -1)};${target};S.browser_fallback_url=${encodeURIComponent(url.href)};end`;
   } else win.open(url.href, '_blank');
 }
 

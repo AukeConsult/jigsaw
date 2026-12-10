@@ -6,5 +6,8 @@
   "copied": "Enlace copiado",
   "shareEmail": "Correo electrónico",
   "shareNeedsAccount": "Crea una cuenta para compartir. Así podrás enviar enlaces a imágenes y desafíos.",
-  "shareMore": "Más…"
+  "shareMore": "Más…",
+  "browserNotice": "Abriste esto en el navegador de otra aplicación (Messenger, Facebook, Instagram), donde iniciar sesión con Google no funciona.",
+  "browserOpen": "Abrir en mi navegador",
+  "browserMenu": "Abre el menú de la aplicación (los tres puntos o el icono de compartir) y elige Abrir en Safari o Abrir en el navegador, o copia el enlace y pégalo allí."
 }

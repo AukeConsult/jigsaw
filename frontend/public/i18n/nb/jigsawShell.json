@@ -6,5 +6,8 @@
   "copied": "Lenken er kopiert",
   "shareEmail": "E-post",
   "shareNeedsAccount": "Lag en konto for å dele. Da kan du sende lenker til bilder og utfordringer.",
-  "shareMore": "Mer …"
+  "shareMore": "Mer …",
+  "browserNotice": "Du åpnet dette i nettleseren til en annen app (Messenger, Facebook, Instagram), der innlogging med Google ikke fungerer.",
+  "browserOpen": "Åpne i nettleseren min",
+  "browserMenu": "Åpne menyen i appen (de tre prikkene eller delingsikonet) og velg Åpne i Safari eller Åpne i nettleser, eller kopier lenken og lim den inn der."
 }

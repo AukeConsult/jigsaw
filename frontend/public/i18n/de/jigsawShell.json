@@ -6,5 +6,8 @@
   "copied": "Link kopiert",
   "shareEmail": "E-Mail",
   "shareNeedsAccount": "Lege ein Konto an, um zu teilen. Dann kannst du Links zu Bildern und Herausforderungen senden.",
-  "shareMore": "Mehr …"
+  "shareMore": "Mehr …",
+  "browserNotice": "Du hast dies im Browser einer anderen App geöffnet (Messenger, Facebook, Instagram), wo die Anmeldung mit Google nicht funktioniert.",
+  "browserOpen": "In meinem Browser öffnen",
+  "browserMenu": "Öffne das Menü der App (die drei Punkte oder das Teilen-Symbol) und wähle In Safari öffnen oder Im Browser öffnen, oder kopiere den Link und füge ihn dort ein."
 }

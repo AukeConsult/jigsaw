@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { BrowserNotice } from '../../../app/jigsaw/browser-notice/browser-notice';
 import { ChallengeView } from '../../components/challenge-view/challenge-view';
 
 /**
@@ -9,7 +10,7 @@ import { ChallengeView } from '../../components/challenge-view/challenge-view';
  */
 @Component({
   selector: 'play-challenge',
-  imports: [RouterLink, TranslocoDirective, ChallengeView],
+  imports: [RouterLink, TranslocoDirective, ChallengeView, BrowserNotice],
   providers: [provideTranslocoScope('jigsawList')],
   host: { class: 'd-block' },
   templateUrl: './challenge.html',

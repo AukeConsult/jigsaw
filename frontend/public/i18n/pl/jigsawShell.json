@@ -6,5 +6,8 @@
   "copied": "Skopiowano link",
   "shareEmail": "E-mail",
   "shareNeedsAccount": "Utwórz konto, aby udostępniać. Wtedy możesz wysyłać linki do obrazków i wyzwań.",
-  "shareMore": "Więcej…"
+  "shareMore": "Więcej…",
+  "browserNotice": "Otworzyłeś to w przeglądarce innej aplikacji (Messenger, Facebook, Instagram), w której logowanie przez Google nie działa.",
+  "browserOpen": "Otwórz w mojej przeglądarce",
+  "browserMenu": "Otwórz menu aplikacji (trzy kropki lub ikonę udostępniania) i wybierz Otwórz w Safari albo Otwórz w przeglądarce, lub skopiuj link i wklej go tam."
 }

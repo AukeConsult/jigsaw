@@ -18,7 +18,7 @@
 
       @if (kind === 'info') {
         <!-- a blog post: its text is all there is to write, and the first words of it are what its tile shows on the home page -->
-        <play-post-text [(markdown)]="markdown" [(icon)]="icon" [postId]="postId()" [masterLanguage]="masterLanguage()" />
+        <play-post-text [(markdown)]="markdown" [(icon)]="icon" [postId]="postId()" [keepPost]="keepNew" [masterLanguage]="masterLanguage()" />
       } @else {
         <div>
           <label class="form-label" for="feed-text">{{ t('play.feed.textLabel') || 'Text' }}</label>

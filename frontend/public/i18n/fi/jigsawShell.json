@@ -6,5 +6,8 @@
   "copied": "Linkki kopioitu",
   "shareEmail": "Sähköposti",
   "shareNeedsAccount": "Tee tili jakaaksesi. Sen jälkeen voit lähettää linkkejä kuviin ja haasteisiin.",
-  "shareMore": "Lisää…"
+  "shareMore": "Lisää…",
+  "browserNotice": "Avasit tämän toisen sovelluksen selaimessa (Messenger, Facebook, Instagram), jossa Google-kirjautuminen ei toimi.",
+  "browserOpen": "Avaa omassa selaimessani",
+  "browserMenu": "Avaa sovelluksen valikko (kolme pistettä tai jakokuvake) ja valitse Avaa Safarissa tai Avaa selaimessa, tai kopioi linkki ja liitä se sinne."
 }

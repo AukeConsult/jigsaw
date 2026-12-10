@@ -6,5 +6,8 @@
   "copied": "Lien copié",
   "shareEmail": "E-mail",
   "shareNeedsAccount": "Crée un compte pour partager. Tu pourras alors envoyer des liens vers des images et des défis.",
-  "shareMore": "Plus…"
+  "shareMore": "Plus…",
+  "browserNotice": "Tu as ouvert ceci dans le navigateur d'une autre appli (Messenger, Facebook, Instagram), où la connexion avec Google ne fonctionne pas.",
+  "browserOpen": "Ouvrir dans mon navigateur",
+  "browserMenu": "Ouvre le menu de l'appli (les trois points ou l'icône de partage) et choisis Ouvrir dans Safari ou Ouvrir dans le navigateur, ou copie le lien et colle-le là."
 }

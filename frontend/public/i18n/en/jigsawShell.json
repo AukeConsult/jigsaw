@@ -6,5 +6,8 @@
   "copied": "Link copied",
   "shareEmail": "E-mail",
   "shareNeedsAccount": "Make an account to share. Then you can send links to pictures and challenges.",
-  "shareMore": "More…"
+  "shareMore": "More…",
+  "browserNotice": "You opened this in the browser of another app (Messenger, Facebook, Instagram), where signing in with Google does not work.",
+  "browserOpen": "Open in my browser",
+  "browserMenu": "Open the menu of the app (the three dots or the share icon) and choose Open in Safari or Open in browser, or copy the link and paste it there."
 }

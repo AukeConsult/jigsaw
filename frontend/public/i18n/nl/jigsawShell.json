@@ -6,5 +6,8 @@
   "copied": "Link gekopieerd",
   "shareEmail": "E-mail",
   "shareNeedsAccount": "Maak een account om te delen. Dan kun je links naar afbeeldingen en uitdagingen sturen.",
-  "shareMore": "Meer…"
+  "shareMore": "Meer…",
+  "browserNotice": "Je hebt dit geopend in de browser van een andere app (Messenger, Facebook, Instagram), waar inloggen met Google niet werkt.",
+  "browserOpen": "Openen in mijn browser",
+  "browserMenu": "Open het menu van de app (de drie puntjes of het deelicoon) en kies Openen in Safari of Openen in browser, of kopieer de link en plak hem daar."
 }

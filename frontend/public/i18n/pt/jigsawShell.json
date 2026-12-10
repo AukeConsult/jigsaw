@@ -6,5 +6,8 @@
   "copied": "Ligação copiada",
   "shareEmail": "E-mail",
   "shareNeedsAccount": "Crie uma conta para partilhar. Depois poderá enviar ligações para imagens e desafios.",
-  "shareMore": "Mais…"
+  "shareMore": "Mais…",
+  "browserNotice": "Abriste isto no navegador de outra aplicação (Messenger, Facebook, Instagram), onde o início de sessão com o Google não funciona.",
+  "browserOpen": "Abrir no meu navegador",
+  "browserMenu": "Abre o menu da aplicação (os três pontos ou o ícone de partilha) e escolhe Abrir no Safari ou Abrir no navegador, ou copia a ligação e cola-a lá."
 }
