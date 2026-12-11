@@ -47,11 +47,13 @@
       </div>
     } @else if (info(); as i) {
       @if (i.data.hasBody) {
-        <!-- a post: no title, only the beginning of its text as it is written (Markdown, drawn), in the small size of a tile's words, headings only a little bigger; what does not fit is cut off at a line, and "Read more" leads on. Its icon is above the words -->
-        @if (icon(); as src) {
-          <img class="tile-icon rounded-2 flex-shrink-0 align-self-start" [src]="src" loading="lazy" decoding="async" alt="" (error)="noIcon.set(true)">
-        }
-        <div class="text-body-secondary markdown tile-markdown tile-ingress" [innerHTML]="textHtml()"></div>
+        <!-- a post: no title, only the beginning of its text as it is written (Markdown, drawn), in the small size of a tile's words, headings only a little bigger; what does not fit is cut off at a line, and "Read more" leads on. Its icon is to the left of the words, or above them when the tile is too narrow for both -->
+        <div class="d-flex flex-wrap align-items-start gap-2">
+          @if (icon(); as src) {
+            <img class="tile-icon rounded-2 flex-shrink-0" [src]="src" loading="lazy" decoding="async" alt="" (error)="noIcon.set(true)">
+          }
+          <div class="text-body-secondary markdown tile-markdown tile-ingress" [innerHTML]="textHtml()"></div>
+        </div>
         <div class="tiny text-primary fw-semibold">{{ t('play.feed.readMore') || 'Read more…' }}</div>
       } @else {
         <!-- information with a short text: words to read; a small icon in the upper left corner and the title beside it -->

@@ -129,13 +129,13 @@ export class PostBodies {
 
   /**
    * **The words the tile of a post shows**: the beginning of the text as it is written, still Markdown (the tile draws it, so a list is a list and a heading a heading), cut at a line so no mark is left open, at most `max`
-   * letters and `limit` words (the most a tile carries, that of the large size, when the tile is saved; the tile cuts it again to its own size), the rest is left out. A link to a picture, a package or a post is its words, and there are no images, picture cards or code (they say nothing in a tile). A first heading that is the title says nothing new and is left out. A first
+   * letters and `limit` letters you read (the marks do not count; the most a tile carries, that of the large size, when the tile is saved; the tile cuts it again to its own size), the rest is left out. A link to a picture, a package or a post is its words, and there are no images, picture cards or code (they say nothing in a tile). A first heading that is the title says nothing new and is left out. A first
    * line that is longer than the room is cut at a word and has no marks, so none is left open.
    */
-  static ingressOf(markdown: string, max: number, title = '', limit = PartSizes.ingressWords('large')): string {
+  static ingressOf(markdown: string, max: number, title = '', limit = PartSizes.ingressChars('large')): string {
     const lines: string[] = [];
     let used = 0;
-    let words = 0;
+    let read = 0;
     let fence = false;
     let first = true;
     for (const raw of markdown.replace(/\r\n?/g, '\n').split('\n')) {
@@ -155,18 +155,18 @@ export class PostBodies {
       const heading = /^#{1,6}\s+(.*)$/.exec(line);
       if (first && heading && title && heading[1].trim().toLowerCase() === title.trim().toLowerCase()) continue;
       first = false;
-      const count = PostBodies.plain(line).split(' ').filter(Boolean).length;
-      if (used + line.length + 1 > max || words + count > limit) {
+      const count = PostBodies.plain(line).length;
+      if (used + line.length + 1 > max || read + count > limit) {
         // the line that does not fit: its first words that do, without marks (none is left open), unless it is a heading, which would stand alone
-        const room = limit - words;
-        const part = heading && lines.length ? '' : PostBodies.cutAtWord(PostBodies.plain(line).split(' ').slice(0, Math.max(room, 0)).join(' '), max - used);
-        if (part && (!lines.length || room >= 3)) lines.push(part);
+        const room = limit - read;
+        const part = heading && lines.length ? '' : PostBodies.cutAtWord(PostBodies.plain(line), Math.min(room, max - used));
+        if (part && (!lines.length || room >= 15)) lines.push(part);
         while (lines.length && (!lines[lines.length - 1] || /^#{1,6}\s/.test(lines[lines.length - 1]))) lines.pop(); // (a heading is not left as the last thing)
         break;
       }
       lines.push(line);
       used += line.length + 1;
-      words += count;
+      read += count;
     }
     return lines.join('\n').trim();
   }

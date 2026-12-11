@@ -9,9 +9,9 @@ import { JigsawImageService } from '../jigsaw-image.service';
 import { FEED_TEXT_MAX, FeedAction, FeedItem, InfoItem, KeptItem, OfferItem, PackageItem } from '../../models/shared/feed-item';
 import { ArrivingPicture } from '../../core/arriving-picture';
 import { renderMarkdown } from '../../core/markdown';
-import { PartSizeChoice } from '../part-sizes';
-import { PartSizes } from '../../models/shared/part-size';
 import { PostBodies } from '../../models/shared/post-body';
+import { PartSizes } from '../../models/shared/part-size';
+import { PartSizeChoice } from '../part-sizes';
 
 /**
  * A tile of the home page that is not a picture: information, an offer or a package, each in its own form but in the same frame as a card, so the grid stays in line. It is shared by the list of the home page, My packages
@@ -49,8 +49,8 @@ export class FeedTile {
   protected readonly textHtml = computed(() => {
     const words = this.info() ?? this.offer() ?? this.pack();
     const text = words?.textFor(this.language()) ?? '';
-    // a post's text is kept for the largest tile; a smaller tile carries fewer of its words (`PartSizes.ingressWords`)
-    return renderMarkdown(this.info()?.data.hasBody ? PostBodies.ingressOf(text, FEED_TEXT_MAX, '', PartSizes.ingressWords(this.tileSize.value())) : text);
+    // a post's text is kept for the largest tile; a smaller tile carries fewer of its letters (`PartSizes.ingressChars`)
+    return renderMarkdown(this.info()?.data.hasBody ? PostBodies.ingressOf(text, FEED_TEXT_MAX, '', PartSizes.ingressChars(this.tileSize.value())) : text);
   });
   /** the alias of the account a package is from, or '' */
   protected readonly alias = computed(() => this.aliases.of(this.pack()?.data.ownerUid));

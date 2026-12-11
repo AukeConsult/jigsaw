@@ -27,24 +27,29 @@ describe("the words of the tile of a post (PostBodies.ingressOf)", () => {
     expect(PostBodies.ingressOf("![x](image:i1)\n\n::picture[p1]", 10)).toBe("");
   });
 
-  it("carries at most 55 words: the line that crosses is cut at a word without marks, and no heading is left as the last thing", () => {
-    const sixty = Array.from({ length: 60 }, (_v, i) => `w${i + 1}`).join(" ");
-    const cut = PostBodies.ingressOf(`# Head\n\nShort line.\n\n## Next\n\n**${sixty}**`, 600, "", 55);
+  it("carries at most the letters it is given: the line that crosses is cut at a word without marks, and no heading is left as the last thing", () => {
+    const long = Array.from({ length: 60 }, (_v, i) => `w${i + 1}`).join(" ");
+    const cut = PostBodies.ingressOf(`# Head\n\nShort line.\n\n## Next\n\n**${long}**`, 600, "", 60);
     expect(cut.startsWith("# Head\n\nShort line.\n\n## Next\n\nw1 w2")).toBe(true);
-    expect(cut.split(/\s+/).filter((w) => /^w\d+$/.test(w)).length).toBe(55 - 4); // (Head, Short, line, Next are words too)
     expect(cut).not.toContain("*");
-    expect(PostBodies.ingressOf(`${sixty}\n\n## Last`, 600, "", 55).endsWith("w55")).toBe(true);
-    expect(PostBodies.ingressOf(`${Array.from({ length: 54 }, (_v, i) => `w${i}`).join(" ")}\n\n## Last\n\nbody`, 600, "", 55).endsWith("## Last")).toBe(false); // (a heading with nothing after it is dropped)
+    expect(cut.replace(/^#+ /gm, "").replace(/\s+/g, " ").length).toBeLessThanOrEqual(60); // (the marks are not counted)
+    expect(PostBodies.ingressOf(`${long}\n\n## Last`, 600, "", 60).endsWith("## Last")).toBe(false);
+    expect(PostBodies.ingressOf(`${"abcd ".repeat(10)}\n\n## Last\n\nbody`, 600, "", 50).endsWith("## Last")).toBe(false); // (a heading with nothing after it is dropped)
   });
 
-  it("carries as many words as the size of the tile has room for: 20, 30 or 40, and a tile of a smaller size cuts what was kept for the large one", () => {
-    const sixty = Array.from({ length: 70 }, (_v, i) => `w${i + 1}`).join(" ");
-    const count = (text: string) => text.split(/\s+/).filter(Boolean).length;
-    expect([PartSizes.ingressWords("small"), PartSizes.ingressWords("medium"), PartSizes.ingressWords("large")]).toEqual([20, 30, 40]);
-    const kept = PostBodies.ingressOf(sixty, 600);
-    expect(count(kept)).toBe(40);
-    expect(count(PostBodies.ingressOf(kept, 600, "", PartSizes.ingressWords("medium")))).toBe(30);
-    expect(count(PostBodies.ingressOf(kept, 600, "", PartSizes.ingressWords("small")))).toBe(20);
+  it("carries as many letters as the size of the tile has room for: 55, 65 or 75, and a tile of a smaller size cuts what was kept for the large one", () => {
+    const long = Array.from({ length: 120 }, (_v, i) => `w${i + 1}`).join(" ");
+    expect([PartSizes.ingressChars("small"), PartSizes.ingressChars("medium"), PartSizes.ingressChars("large")]).toEqual([55, 65, 75]);
+    const kept = PostBodies.ingressOf(long, 600);
+    expect(kept.length).toBeLessThanOrEqual(75);
+    expect(kept.length).toBeGreaterThan(65);
+    const medium = PostBodies.ingressOf(kept, 600, "", PartSizes.ingressChars("medium"));
+    const small = PostBodies.ingressOf(kept, 600, "", PartSizes.ingressChars("small"));
+    expect(medium.length).toBeLessThanOrEqual(65);
+    expect(medium.length).toBeGreaterThan(55);
+    expect(small.length).toBeLessThanOrEqual(55);
+    expect(small.length).toBeGreaterThan(45);
+    expect(kept.startsWith(medium) && medium.startsWith(small)).toBe(true);
   });
 
   it("cuts a first line that is longer than the room at a word, without its marks", () => {
