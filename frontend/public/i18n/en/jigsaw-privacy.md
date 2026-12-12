@@ -10,7 +10,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 - Karin's jigsaw does not use cookies.
 - We use no advertising, analytics or tracking tools, and we do not sell your data.
 - **An account is open until you verify it with a sign-in. Do not put anything private in an open account.**
-- **This is not a safe for pictures: any picture you add may be seen by others, private ones too, by whoever has a direct link to it or to a round of it.**
+- **This is not a safe for pictures: any picture you add may be seen by others, private ones too, by whoever has a direct link to it or to a game of it.**
 - Pictures you add are sent to an AI service (OpenAI), **private and hidden pictures too**.
 - Our database is in the United States.
 
@@ -26,11 +26,11 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **Your pictures:** the picture as you cut it, a small copy, **the whole picture you added** (so you can cut it again), the name of the file you chose, its name, description, categories, translations, size, who may see it, your account and dates. What the camera wrote into the file, such as where it was taken, is not kept by the app.
 
-**Your play:** your rounds (where the pieces lie, times, whether solved or private), favorites, the packages you have added or bought (date and price; nothing is charged for packages today), what you publish as a publisher, and a record of how much the AI has been used for your pictures.
+**Your play:** your games (where the pieces lie, times, whether solved or private), favorites, the packages you have added or bought (date and price; nothing is charged for packages today), what you publish as a publisher, and a record of how much the AI has been used for your pictures.
 
 **If you pay for the full license**, you pay in Stripe's form: we never receive or keep your card number. We keep a record of the money: the id of the payment at Stripe, the id of your account, what was bought, the amount and currency, whether it was paid or refunded, and when. Your account keeps that it has the license and since when. It also keeps when you last made a picture public with the license. Only you are told that.
 
-**Technical logs:** when your device talks to the service, we and our provider Google receive your IP address, what was asked for, the time and information about your browser. A link to a private picture contains its key, which therefore appears in the logs. A challenge link contains the id of its round, which appears there too. To stop floods of new guest accounts, we count them by IP address for about an hour without saving it.
+**Technical logs:** when your device talks to the service, we and our provider Google receive your IP address, what was asked for, the time and information about your browser. A link to a private picture contains its key, which therefore appears in the logs. A challenge link contains the id of its game, which appears there too. To stop floods of new guest accounts, we count them by IP address for about an hour without saving it.
 
 **From others:** if you sign in with Google, we get your name, e-mail address and profile picture from your Google account. If somebody adds a picture you appear in, we have that picture; you may ask us to remove it.
 
@@ -43,16 +43,16 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 **Pictures**
 
 - **Public:** everyone, with your name or alias.
-- **Private:** you, people who have a round on it, anyone you send its link to, and administrators.
-- **Hidden:** you, people who have a round on it, and administrators.
+- **Private:** you, people who have a game on it, anyone you send its link to, and administrators.
+- **Hidden:** you, people who have a game on it, and administrators.
 
 Anyone who can see a picture can also receive the name of the file you chose. The whole picture you added is for you and administrators, except that in an open account anyone who uses the account can see it. A picture in a package can also be seen by those who have the package, and its picture file by anyone who has its address.
 
-**Rounds:** a public round shows your name, progress and time to others who can open the picture. A private round is listed only for you and administrators, but whoever gets a challenge link to it can see it and its picture and play it. A round of a private picture is always private. Rounds of an account without a name are always private. With a name, a new round is public unless you choose otherwise. All rounds of a challenge are public or private together: when you take a public challenge your round is public too, and whoever made the challenge can change this for every round in it (rounds of an account without a name stay private).
+**Games:** a public game shows your name, progress and time to others who can open the picture. A private game is listed only for you and administrators, but whoever gets a challenge link to it can see it and its picture and play it. A game of a private picture is always private. Games of an account without a name are always private. With a name, a new game is public unless you choose otherwise. All games of a challenge are public or private together: when you take a public challenge your game is public too, and whoever made the challenge can change this for every game in it (games of an account without a name stay private).
 
-**Links you share:** whoever gets the link to a private picture can look at it and play it. A link contains only what is shared, and for a private picture its key. A challenge link shows the picture, your name and your result and lets whoever has it play, also when the picture or the round is private; it can be passed on, and only deleting the round stops it. A social site that shows a preview keeps its own copy.
+**Links you share:** whoever gets the link to a private picture can look at it and play it. A link contains only what is shared, and for a private picture its key. A challenge link shows the picture, your name and your result and lets whoever has it play, also when the picture or the game is private; it can be passed on, and only deleting the game stops it. A social site that shows a preview keeps its own copy.
 
-**Our administrators** can see, change and delete pictures, rounds and accounts, private and hidden ones too, to run the service and handle complaints. Those who manage our Google project can also reach the stored data.
+**Our administrators** can see, change and delete pictures, games and accounts, private and hidden ones too, to run the service and handle complaints. Those who manage our Google project can also reach the stored data.
 
 ## 4. Who else receives data
 
@@ -77,7 +77,7 @@ The database and files are private: the app reaches them only through our own se
 
 ## 6. Why we may use the data
 
-- **To provide the service you ask for** (contract): accounts, pictures, rounds, sharing and packages.
+- **To provide the service you ask for** (contract): accounts, pictures, games, sharing and packages.
 - **Our legitimate interest:** keeping the service secure and working, stopping abuse, protecting people whose rights a picture may violate, and using AI so that pictures can be found and understood in all the app's languages.
 - **To meet legal duties** when the law requires it.
 
@@ -85,8 +85,8 @@ No law requires you to give us data. Without an account you can only look; to si
 
 ## 7. How long we keep it, and deleting
 
-- Pictures, rounds and accounts are kept until you delete them. Deleting a picture also removes everyone's rounds on it.
-- **Delete my account**, on the account page, removes your pictures (with other people's rounds on them), your rounds, favorites, offers and blog posts, account picture, list of packages and AI records. A publisher deletes their packages first, and other sign-ins on the account are removed first.
+- Pictures, games and accounts are kept until you delete them. Deleting a picture also removes everyone's games on it.
+- **Delete my account**, on the account page, removes your pictures (with other people's games on them), your games, favorites, offers and blog posts, account picture, list of packages and AI records. A publisher deletes their packages first, and other sign-ins on the account are removed first.
 - **Records of payments are kept also after you delete your account**, because the law on bookkeeping requires it.
 - A guest account without a name may be removed once it has not been used for 30 days; it can take longer.
 - **The central sign-in account is not deleted with your jigsaw account**, because it is shared by several of our apps. Write to us if you want it deleted.

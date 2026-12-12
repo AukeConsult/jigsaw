@@ -10,8 +10,8 @@
     @if (round.viewOnly()) {
       <!-- another player's round: it can be looked at, never changed -->
       <div class="alert alert-info py-2 small" role="status">
-        <i class="bi bi-eye me-1" aria-hidden="true"></i>{{ t('jigsawPlay.lookingAt') || 'You are looking at' }} <strong>{{ round.play()?.userName || t('jigsawPlay.anotherPlayer') || 'another player' }}</strong>{{ t('jigsawPlay.roundSuffix') || "'s round. You can look, but not change it." }}
-        <div class="mt-2"><button type="button" class="btn btn-sm btn-primary" (click)="startOwn()"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ t('jigsawPlay.startOwn') || 'Start my own round' }}</button></div>
+        <i class="bi bi-eye me-1" aria-hidden="true"></i>{{ t('jigsawPlay.lookingAt') || 'You are looking at' }} <strong>{{ round.play()?.userName || t('jigsawPlay.anotherPlayer') || 'another player' }}</strong>{{ t('jigsawPlay.roundSuffix') || "'s game. You can look, but not change it." }}
+        <div class="mt-2"><button type="button" class="btn btn-sm btn-primary" (click)="startOwn()"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ t('jigsawPlay.startOwn') || 'Start my own game' }}</button></div>
       </div>
     }
 
@@ -33,12 +33,12 @@
     <!-- who sees the round, for its player: public (others see it among the rounds of the picture) or private (listed for the player only); saved at once. No choice for a private or hidden picture: its rounds are private -->
     @if (!round.viewOnly() && !nameless() && !onlyPrivate() && round.play(); as play) {
       <fieldset class="mb-3">
-        <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the round' }}</legend>
+        <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the game' }}</legend>
         <div class="d-flex flex-wrap gap-2">
           <input id="side-round-public" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!play.private" [disabled]="round.privacyBusy() || !chooses()" (change)="round.setPrivate(false)">
-          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-public"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'View public' }}</label>
+          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-public"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'Public' }}</label>
           <input id="side-round-private" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!!play.private" [disabled]="round.privacyBusy() || !chooses()" (change)="round.setPrivate(true)">
-          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'View private' }}</label>
+          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'Private' }}</label>
         </div>
         @if (play.challengeId) {
           <div class="form-text"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ chooses() ? (t('jigsawPage.challengeAll') || 'For the whole challenge') : (t('jigsawPage.challengeByMaker') || 'The challenge maker chooses') }}</div>
@@ -55,19 +55,19 @@
     @if (!round.viewOnly()) {
       <div class="d-grid gap-2 mb-3">
         @if (confirmingStartOver()) {
-          <div class="small" role="alert">{{ t('jigsawPlay.startNewAsk') || 'Reset this round? The pieces are scattered again and the time starts from zero.' }}</div>
+          <div class="small" role="alert">{{ t('jigsawPlay.startNewAsk') || 'Reset this game? The pieces are scattered again and the time starts from zero.' }}</div>
           <button type="button" class="btn btn-danger" (click)="startOver()">{{ t('jigsawPlay.yesNew') || 'Yes, reset' }}</button>
           <button type="button" class="btn btn-outline-secondary" (click)="confirmingStartOver.set(false)">{{ t('jigsawPlay.cancel') || 'Cancel' }}</button>
         } @else if (confirmingDelete()) {
-          <div class="small" role="alert">{{ t('jigsawPlay.deleteAsk') || 'Delete this round for good? Its pieces and progress are lost. The jigsaw stays.' }}</div>
+          <div class="small" role="alert">{{ t('jigsawPlay.deleteAsk') || 'Delete this game for good? Its pieces and progress are lost. The jigsaw stays.' }}</div>
           <button type="button" class="btn btn-danger" (click)="deleteRound()">{{ t('jigsawPlay.yesDelete') || 'Yes, delete' }}</button>
           <button type="button" class="btn btn-outline-secondary" (click)="confirmingDelete.set(false)">{{ t('jigsawPlay.cancel') || 'Cancel' }}</button>
         } @else {
           @if (!round.solved()) {
             <!-- a solved round is not played over -->
-            <button type="button" class="btn btn-outline-primary text-nowrap" (click)="confirmingStartOver.set(true)"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>{{ t('jigsawPlay.newRound') || 'Reset round' }}</button>
+            <button type="button" class="btn btn-outline-primary text-nowrap" (click)="confirmingStartOver.set(true)"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>{{ t('jigsawPlay.newRound') || 'Reset game' }}</button>
           }
-          <button type="button" class="btn btn-outline-danger text-nowrap" (click)="confirmingDelete.set(true)"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('jigsawPlay.deleteRound') || 'Delete round' }}</button>
+          <button type="button" class="btn btn-outline-danger text-nowrap" (click)="confirmingDelete.set(true)"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('jigsawPlay.deleteRound') || 'Delete game' }}</button>
         }
       </div>
     }

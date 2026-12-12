@@ -95,13 +95,13 @@ describe("the dialogs of play-have-account", () => {
     expect(menus).toContain("(user ? [BRAND, MY_STUFF, PACKAGES, ALL_ROUNDS] : [BRAND, ADD_PICTURE, ALL_ROUNDS])");
     expect(menus).toContain("export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, HOME_INFO, ...mainTail(user)];");
     expect(menus).toContain("export const packagesMenu: PlayMenu = browseMenu(PACKAGES);"); // no Packages (it is that page)
-    expect(menus).toContain("[...mainEntries(user).filter((entry) => entry !== leaving), HELP, ...mainTail(user)];"); // no Preferences on any of the pages that browse
+    expect(menus).toContain("[...TOP, ...mainEntries(user).filter((entry) => entry !== BRAND && entry !== leaving), HELP, ...mainTail(user)];"); // no Preferences on any of the pages that browse
     expect(menus).toContain("export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);");
     // the page of one package: with Packages (the way to the list), without Preferences
     expect(menus).toContain("export const pictureRoundsMenu: PlayMenu = browseMenu();"); // a picture and its rounds: all of it
     expect(menus).toContain("export const packageMenu: PlayMenu = browseMenu();");
     const routes = front("../play/play.routes.ts");
-    expect(routes).toContain("title: 'Rounds', data: { menu: roundsMenu,");
+    expect(routes).toContain("title: 'Games', data: { menu: roundsMenu,");
     expect(routes).toContain("title: 'All packages', data: { menu: packagesMenu,");
     expect(routes).toContain("title: 'Package', data: { menu: packageMenu,");
   });

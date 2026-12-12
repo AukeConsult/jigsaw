@@ -43,6 +43,8 @@ export class ShareButton {
   readonly icon = input('bi-share');
   /** it looks like the actions of a row or card (`link-action`) */
   readonly asLink = input(false);
+  /** the classes of the button where the place gives it its look (empty: as the other inputs say) */
+  readonly look = input('');
   /** only the icon is shown (the words are the tooltip) */
   readonly iconOnly = input(false);
   /** the account has no name, so it shares nothing yet: the press asks to make an account instead */

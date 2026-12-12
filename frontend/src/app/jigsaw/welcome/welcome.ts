@@ -1,7 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { Home } from '../../home/home';
 import { ArrivingPicture } from '../../core/arriving-picture';
 
 /**
@@ -10,7 +9,7 @@ import { ArrivingPicture } from '../../core/arriving-picture';
  */
 @Component({
   selector: 'app-welcome',
-  imports: [RouterLink, TranslocoDirective, Home, ArrivingPicture],
+  imports: [RouterLink, TranslocoDirective, ArrivingPicture],
   providers: [provideTranslocoScope('jigsawHome', 'play')],
   templateUrl: './welcome.html',
 })

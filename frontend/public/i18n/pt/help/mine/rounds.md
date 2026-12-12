@@ -1,12 +1,13 @@
-# As minhas rondas
+# Os meus jogos
 
-Todas as suas rondas, públicas e privadas.
+Todos os seus jogos, públicos e privados.
 
-- **Continuar** uma ronda em curso ou **Ver** uma concluída.
-- Prima uma ronda para ver a sua imagem e as rondas dela; só **Continuar** e **Ver** abrem o puzzle.
-- **Eliminar** remove uma ronda.
+- **Continuar** um jogo em curso ou **Ver** um concluído.
+- Prima um jogo para ver a sua imagem e os jogos dela; só **Continuar** e **Ver** abrem o puzzle.
+- **Eliminar** remove um jogo.
 - Mostre-as como lista ou como cartões.
 - Prima o seu nome no menu para ver a sua conta ou para escolher outra.
-- Numa ronda sua, **Desafio** envia um convite. Quem receber a ligação vê a ronda e a sua imagem e pode jogá-la, mesmo quando são privadas. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só uma ronda com relógio o tem.
-- A página tem dois separadores, **Rondas** e **Desafios**. **Desafios** mostra cada desafio em que participou, também os privados: quem aceitou consigo um desafio privado também o tem na sua lista.
-- Num desafio, todas as rondas são públicas ou privadas em conjunto: quem criou o desafio escolhe **Ver público** ou **Ver privado** para todas.
+- Num jogo seu, **Desafio** envia um convite. Quem receber a ligação vê o jogo e a sua imagem e pode jogá-la, mesmo quando são privados. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só um jogo com relógio o tem.
+- **Mostrar desafios** mostra cada desafio em que participou, também os privados: quem aceitou consigo um desafio privado também o tem na sua lista. **Mostrar jogos** volta atrás.
+- Num desafio, todos os jogos são públicos ou privados em conjunto: quem criou o desafio escolhe **Pública** ou **Privada** para todos.
+- **⋮** num jogo seu tem **Eliminar**, **Desafio** e quem a vê.

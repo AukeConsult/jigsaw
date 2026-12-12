@@ -4,9 +4,9 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 
 ## Graj
 
-- [Rundy](/play/info/help/rounds)
+- [Gry](/play/info/help/rounds)
 - [Wyzwanie](/play/info/help/challenge)
-- [Obrazek i rundy](/play/info/help/picture)
+- [Obrazek i gry](/play/info/help/picture)
 - [Przed układaniem](/play/info/help/round)
 - [Układanka](/play/info/help/jigsaw)
 - [Filtr](/play/info/help/prefs)
@@ -20,7 +20,7 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 - [Moje obrazki](/play/info/help/mine/pictures)
 - [Twój obrazek](/play/info/help/mine/picture)
 - [Moje pakiety](/play/info/help/mine/my-packages)
-- [Moje rundy](/play/info/help/mine/rounds)
+- [Moje gry](/play/info/help/mine/rounds)
 
 ## Konto
 
@@ -41,8 +41,8 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 
 ## Warto wiedzieć
 
-- Z [pełną licencją](/play/info/help/license) możesz sam ustawić jeden obrazek dziennie na **Widok publiczny**, tak by wszyscy mogli go układać. Aby publikować więcej, musisz zostać zatwierdzony jako **Wydawca**: wyślij e-mail na adres [karinauke2@gmail.com](mailto:karinauke2@gmail.com) i poproś o to. Pełna licencja pojawi się wkrótce.
+- Z [pełną licencją](/play/info/help/license) możesz sam ustawić jeden obrazek dziennie na **Publiczne**, tak by wszyscy mogli go układać. Aby publikować więcej, musisz zostać zatwierdzony jako **Wydawca**: wyślij e-mail na adres [karinauke2@gmail.com](mailto:karinauke2@gmail.com) i poproś o to. Pełna licencja pojawi się wkrótce.
 - Możesz też udostępnić prywatny obrazek przyjaciołom: naciśnij pod nim **Udostępnij**. Każdy, kto dostanie link, może go układać. Tam, gdzie wkleisz link, pokaże się obrazek.
-- **Karin's jigsaw nie jest sejfem.** Prywatny obrazek nie jest wymieniany innym na listach, ale każdy, kto ma bezpośredni link do niego albo do jego rundy, może go zobaczyć, a link można przekazać dalej.
+- **Karin's jigsaw nie jest sejfem.** Prywatny obrazek nie jest wymieniany innym na listach, ale każdy, kto ma bezpośredni link do niego albo do gry z nim, może go zobaczyć, a link można przekazać dalej.
 - Możesz grać i dodawać obrazki bez podawania imienia. Są przechowywane dla tej przeglądarki i usuwane po 30 dniach bez używania. Podaj imię, aby je zachować. Konto bez imienia niczego nie udostępnia. Konto z imieniem jest prywatne dopiero wtedy, gdy zweryfikujesz je logowaniem.
 - Na stronie głównej naciśnij obrazek, aby go ułożyć. Aby zmienić własny obrazek, naciśnij **Edytuj lub usuń** na stronie, która się otworzy, albo znajdź go w **Moje obrazki**.

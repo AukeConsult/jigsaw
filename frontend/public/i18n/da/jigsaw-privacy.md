@@ -10,7 +10,7 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 - Karin's jigsaw bruger ikke cookies.
 - Vi bruger ingen værktøjer til reklame, analyse eller sporing, og vi sælger ikke dine oplysninger.
 - **En konto er åben, indtil du bekræfter den med et login. Læg ikke noget privat i en åben konto.**
-- **Dette er ikke et pengeskab til billeder: alle billeder, du tilføjer, kan ses af andre, også private, af den, der har et direkte link til billedet eller til en runde med det.**
+- **Dette er ikke et pengeskab til billeder: alle billeder, du tilføjer, kan ses af andre, også private, af den, der har et direkte link til billedet eller til et spil med det.**
 - Billeder, du tilføjer, sendes til en AI-tjeneste (OpenAI), **også private og skjulte billeder**.
 - Vores database ligger i USA.
 
@@ -26,11 +26,11 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 
 **Dine billeder:** billedet, som du beskar det, en lille kopi, **hele billedet, du tilføjede** (så du kan beskære det igen), navnet på filen, du valgte, billedets navn, beskrivelse, kategorier, oversættelser, størrelse, hvem der må se det, din konto og datoer. Det, kameraet skrev i filen, fx hvor billedet blev taget, gemmer appen ikke.
 
-**Dit spil:** dine runder (hvor brikkerne ligger, tider, om de er løst eller private), favoritter, pakker du har tilføjet eller købt (dato og pris; der tages ikke betaling for pakker i dag), det du udgiver som udgiver, og en opgørelse over, hvor meget AI'en er brugt på dine billeder.
+**Når du spiller:** dine spil (hvor brikkerne ligger, tider, om de er løst eller private), favoritter, pakker du har tilføjet eller købt (dato og pris; der tages ikke betaling for pakker i dag), det du udgiver som udgiver, og en opgørelse over, hvor meget AI'en er brugt på dine billeder.
 
 **Betaler du for fuld licens**, betaler du i formularen fra Stripe: vi modtager og gemmer aldrig dit kortnummer. Vi fører en opgørelse over pengene: betalingens id hos Stripe, din kontos id, hvad der blev købt, beløb og valuta, om det blev betalt eller refunderet, og hvornår. Din konto husker, at den har licensen, og siden hvornår. Den husker også, hvornår du sidst gjorde et billede offentligt med licensen. Det får kun du at vide.
 
-**Tekniske logfiler:** når din enhed taler med tjenesten, modtager vi og vores leverandør Google din IP-adresse, hvad der blev spurgt om, tidspunktet og oplysninger om browseren. Et link til et privat billede indeholder en nøgle, som derfor ses i logfilerne. Et udfordringslink indeholder rundens id, som også ses der. For at stoppe oversvømmelser af nye gæstekonti tæller vi dem pr. IP-adresse i omkring en time uden at gemme det.
+**Tekniske logfiler:** når din enhed taler med tjenesten, modtager vi og vores leverandør Google din IP-adresse, hvad der blev spurgt om, tidspunktet og oplysninger om browseren. Et link til et privat billede indeholder en nøgle, som derfor ses i logfilerne. Et udfordringslink indeholder spillets id, som også ses der. For at stoppe oversvømmelser af nye gæstekonti tæller vi dem pr. IP-adresse i omkring en time uden at gemme det.
 
 **Fra andre:** hvis du logger ind med Google, får vi navn, e-mailadresse og profilbillede fra din Google-konto. Hvis nogen tilføjer et billede, du er med på, har vi det billede; du kan bede os fjerne det.
 
@@ -43,16 +43,16 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 **Billeder**
 
 - **Offentligt:** alle, med dit navn eller alias.
-- **Privat:** du, dem der har en runde på det, alle du sender linket til, og administratorer.
-- **Skjult:** du, dem der har en runde på det, og administratorer.
+- **Privat:** du, dem der har et spil med det, alle du sender linket til, og administratorer.
+- **Skjult:** du, dem der har et spil med det, og administratorer.
 
 Alle, der kan se et billede, kan også få navnet på filen, du valgte. Hele billedet, du tilføjede, er for dig og administratorer, men i en åben konto kan alle, der bruger kontoen, se det. Et billede i en pakke kan også ses af dem, der har pakken, og billedfilen af alle, der har adressen.
 
-**Runder:** en offentlig runde viser dit navn, din fremgang og din tid til andre, der kan åbne billedet. En privat runde står kun på listerne for dig og administratorer, men den, der får et udfordringslink til den, kan se den og billedet og samle det. En runde med et privat billede er altid privat. Runder fra en konto uden navn er altid private. Med navn er en ny runde offentlig, medmindre du vælger andet. Alle runder i en udfordring er offentlige eller private sammen: tager du imod en offentlig udfordring, er din runde også offentlig, og den, der lavede udfordringen, kan ændre det for alle runder i den (runder fra en konto uden navn forbliver private).
+**Spil:** et offentligt spil viser dit navn, din fremgang og din tid til andre, der kan åbne billedet. Et privat spil står kun på listerne for dig og administratorer, men den, der får et udfordringslink til det, kan se det og billedet og samle det. Et spil med et privat billede er altid privat. Spil fra en konto uden navn er altid private. Med navn er et nyt spil offentligt, medmindre du vælger andet. Alle spil i en udfordring er offentlige eller private sammen: tager du imod en offentlig udfordring, er dit spil også offentligt, og den, der lavede udfordringen, kan ændre det for alle spil i den (spil fra en konto uden navn forbliver private).
 
-**Links, du deler:** den, der får linket til et privat billede, kan se og samle det. Et link indeholder kun det, der deles, og for et privat billede nøglen. Et udfordringslink viser billedet, dit navn og dit resultat og lader den, der har det, spille, også når billedet eller runden er privat; det kan sendes videre, og kun det at slette runden stopper det. Et socialt websted, der viser en forhåndsvisning, beholder sin egen kopi.
+**Links, du deler:** den, der får linket til et privat billede, kan se og samle det. Et link indeholder kun det, der deles, og for et privat billede nøglen. Et udfordringslink viser billedet, dit navn og dit resultat og lader den, der har det, spille, også når billedet eller spillet er privat; det kan sendes videre, og kun det at slette spillet stopper det. Et socialt websted, der viser en forhåndsvisning, beholder sin egen kopi.
 
-**Vores administratorer** kan se, ændre og slette billeder, runder og konti, også private og skjulte, for at drive tjenesten og behandle klager. De, der forvalter vores Google-projekt, har også adgang til de gemte oplysninger.
+**Vores administratorer** kan se, ændre og slette billeder, spil og konti, også private og skjulte, for at drive tjenesten og behandle klager. De, der forvalter vores Google-projekt, har også adgang til de gemte oplysninger.
 
 ## 4. Hvem andre der modtager oplysninger
 
@@ -77,7 +77,7 @@ Databasen og filerne er private: appen når dem kun gennem vores egen tjeneste. 
 
 ## 6. Hvorfor vi må bruge oplysningerne
 
-- **For at levere den tjeneste, du beder om** (aftale): konti, billeder, runder, deling og pakker.
+- **For at levere den tjeneste, du beder om** (aftale): konti, billeder, spil, deling og pakker.
 - **Vores legitime interesse:** at holde tjenesten sikker og kørende, stoppe misbrug, beskytte dem, hvis rettigheder et billede kan krænke, og bruge AI, så billeder kan findes og forstås på alle appens sprog.
 - **For at opfylde retlige forpligtelser**, når loven kræver det.
 
@@ -85,8 +85,8 @@ Ingen lov kræver, at du giver os oplysninger. Uden konto kan du kun kigge; for 
 
 ## 7. Hvor længe vi gemmer, og sletning
 
-- Billeder, runder og konti gemmes, indtil du sletter dem. Sletter du et billede, fjernes også alles runder på det.
-- **Slet min konto** på kontosiden fjerner dine billeder (med andres runder på dem), dine runder, favoritter, tilbud og blogindlæg, kontobilledet, listen over pakker og AI-opgørelsen. En udgiver sletter først sine pakker, og andre logins på kontoen fjernes først.
+- Billeder, spil og konti gemmes, indtil du sletter dem. Sletter du et billede, fjernes også alles spil med det.
+- **Slet min konto** på kontosiden fjerner dine billeder (og andres spil med dem), dine spil, favoritter, tilbud og blogindlæg, kontobilledet, listen over pakker og AI-opgørelsen. En udgiver sletter først sine pakker, og andre logins på kontoen fjernes først.
 - **Oplysninger om betalinger gemmes også, efter at du har slettet din konto**, fordi bogføringsloven kræver det.
 - En gæstekonto uden navn kan fjernes, når den ikke har været brugt i 30 dage; det kan tage længere.
 - **Den centrale loginkonto slettes ikke sammen med puslespilskontoen**, fordi den deles af flere af vores apps. Skriv til os, hvis du vil have den slettet.

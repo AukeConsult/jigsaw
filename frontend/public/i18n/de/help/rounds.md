@@ -1,14 +1,15 @@
-# Runden
+# Spiele
 
 Die Puzzles, an denen andere arbeiten und die sie gelöst haben, die zuletzt bearbeiteten zuerst.
 
-- Die Seite hat oben zwei Tabs, **Runden** und **Herausforderungen**: der zuletzt benutzte ist geöffnet.
-- **Herausforderungen** zeigt für jede Herausforderung eine Karte: das Bild und die drei Schnellsten mit ihren Zeiten. Tippe auf eine Karte, um die ganze Herausforderung auf dieser Seite zu öffnen: das Bild und die Zeiten aller, die beste zuerst, und **Herausforderung annehmen**. Schließe sie mit dem kleinen Kreuz oben rechts oder tippe auf einen Tab. Eine Herausforderung entsteht, wenn jemand sie annimmt: Alle darin spielen dieselben Teile, und eine öffentliche Herausforderung wird ab zwei beendeten Runden aufgelistet.
-- Tippe auf eine Runde, um das Bild und seine Runden zu sehen. **Ansehen** öffnet das Puzzle einer fremden Runde: die Teile kannst du nicht bewegen.
-- Eine Runde mit **Deine** ist deine eigene: **Fortsetzen** oder **Löschen**.
-- Scrolle nach unten für ältere Runden.
+- Die Seite zeigt jeweils eine Liste, die zuletzt benutzte: **Herausforderungen zeigen** oben führt zu den Herausforderungen, **Spiele zeigen** wieder zurück.
+- **Herausforderungen** zeigt für jede Herausforderung eine Karte: das Bild und die drei Schnellsten mit ihren Zeiten. Tippe auf eine Karte, um die ganze Herausforderung auf dieser Seite zu öffnen: das Bild und die Zeiten aller, die beste zuerst, und **Herausforderung annehmen**. Schließe sie mit dem kleinen Kreuz oben rechts oder tippe auf **Spiele zeigen**. Eine Herausforderung entsteht, wenn jemand sie annimmt: Alle darin spielen dieselben Teile, und eine öffentliche Herausforderung wird ab zwei beendeten Spielen aufgelistet.
+- Tippe auf ein Spiel, um das Bild und seine Spiele zu sehen. **Ansehen** öffnet das Puzzle eines fremden Spiels: die Teile kannst du nicht bewegen.
+- Ein Spiel mit **Deins** ist dein eigenes: **Fortsetzen** oder **Löschen**.
+- Scrolle nach unten für ältere Spiele.
 - Zeige sie als Liste oder als Karten.
-- Deine eigenen öffentlichen Runden stehen hier unter den anderen. Wähle bei jeder **Öffentlich zeigen** oder **Privat zeigen**; eine Runde eines privaten Bildes ist immer privat, und eine private Runde steht hier nicht: du findest sie unter **Meine Runden**.
-- In einer Herausforderung sind alle Runden gemeinsam öffentlich oder privat: Wer die Herausforderung gestellt hat, wählt **Öffentlich zeigen** oder **Privat zeigen** für alle.
-- Runden anderer stehen nur hier, wenn sie auf **Öffentlich zeigen** gestellt sind und alle das Bild sehen.
-- Bei einer eigenen Runde verschickt **Herausfordern** eine Einladung. Wer den Link bekommt, sieht die Runde und das Bild und kann es puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts. Nur eine Runde auf Zeit hat sie.
+- Deine eigenen öffentlichen Spiele stehen hier unter den anderen. Wähle bei jedem **Öffentlich** oder **Privat**; ein Spiel mit einem privaten Bild ist immer privat, und ein privates Spiel steht hier nicht: du findest es unter **Meine Spiele**.
+- In einer Herausforderung sind alle Spiele gemeinsam öffentlich oder privat: Wer die Herausforderung gestellt hat, wählt **Öffentlich** oder **Privat** für alle.
+- Spiele anderer stehen nur hier, wenn sie auf **Öffentlich** gestellt sind und alle das Bild sehen.
+- Bei einem eigenen Spiel verschickt **Herausfordern** eine Einladung. Wer den Link bekommt, sieht das Spiel und das Bild und kann das Bild puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts. Nur ein Spiel auf Zeit hat sie.
+- Unter **⋮** findest du bei einem eigenen Spiel **Löschen**, **Herausfordern** und wer es sieht.

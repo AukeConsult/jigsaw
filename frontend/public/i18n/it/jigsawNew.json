@@ -50,8 +50,8 @@
     "large": "Grande 4:3 (1200 × 900)"
   },
   "visibility": "Chi la vede",
-  "visibilityEveryone": "Vista pubblica",
-  "visibilityOwner": "Vista privata",
+  "visibilityEveryone": "Pubblica",
+  "visibilityOwner": "Privata",
   "timed": "A tempo",
   "timedHelp": "Un cronometro conta quanto dura ogni partita.",
   "description": "Descrizione",

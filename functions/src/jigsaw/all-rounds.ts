@@ -69,7 +69,7 @@ function scopeOf(req: express.Request, res: express.Response): Scope | false {
 /** The asker of the scope `mine`: it is their own rounds, so there must be one (401 otherwise). */
 function askerOfMine(req: express.Request, res: express.Response): string | false {
   const me = askerOf(req);
-  return me ?? (bad(res, "Say who you are to see your own rounds.", 401), false);
+  return me ?? (bad(res, "Say who you are to see your own games.", 401), false);
 }
 
 /**

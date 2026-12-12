@@ -4,9 +4,9 @@
 
 ## 1. Korzystanie na własne ryzyko
 
-Karin's jigsaw jest udostępniane w stanie, w jakim jest. Korzystasz z niego na własne ryzyko. Nie obiecujemy, że jest zawsze dostępne ani wolne od błędów, ani że obrazki, rundy lub ustawienia nigdy nie przepadną. Zachowaj własną kopię każdego obrazka, na którym ci zależy. W granicach prawa nie ponosimy odpowiedzialności za utratę ani szkodę wynikłą z korzystania z aplikacji.
+Karin's jigsaw jest udostępniane w stanie, w jakim jest. Korzystasz z niego na własne ryzyko. Nie obiecujemy, że jest zawsze dostępne ani wolne od błędów, ani że obrazki, gry lub ustawienia nigdy nie przepadną. Zachowaj własną kopię każdego obrazka, na którym ci zależy. W granicach prawa nie ponosimy odpowiedzialności za utratę ani szkodę wynikłą z korzystania z aplikacji.
 
-**Karin's jigsaw nie jest sejfem na obrazki.** Każdy dodany przez ciebie obrazek może zostać zobaczony przez innych, także prywatny: kto ma bezpośredni link do niego albo do jego rundy, może go zobaczyć, a link można przekazać dalej. Nie dodawaj obrazka, którego inni nigdy nie mogą zobaczyć.
+**Karin's jigsaw nie jest sejfem na obrazki.** Każdy dodany przez ciebie obrazek może zostać zobaczony przez innych, także prywatny: kto ma bezpośredni link do niego albo do gry z nim, może go zobaczyć, a link można przekazać dalej. Nie dodawaj obrazka, którego inni nigdy nie mogą zobaczyć.
 
 ## 2. Twoje obrazki są twoje
 
@@ -32,10 +32,10 @@ Nigdy sami nie sprzedajemy twoich obrazków i używamy ich tylko do działania a
 - oprócz wyciętej części przechowujemy cały dodany przez ciebie obrazek, aby można było wyciąć go ponownie; cały obrazek widzisz tylko ty i nasi administratorzy (na koncie bez logowania może go zobaczyć każdy, kto z tego konta korzysta), to, co aparat zapisał w pliku (na przykład miejsce wykonania zdjęcia), nie jest przechowywane, a obrazek jest usuwany, gdy go usuniesz,
 - dodany przez ciebie obrazek, także prywatny i ukryty, jest wysyłany do usługi AI (OpenAI), aby zaproponować nazwę i kategorie, a jego nazwa i opis, aby przetłumaczyć je na pozostałe języki aplikacji,
 - obrazek, który upubliczniasz, udostępniasz lub umieszczasz w pakiecie, mogą zobaczyć i układać inni,
-- gdy grasz lub dodajesz obrazki bez podawania imienia, tworzymy dla twojej przeglądarki otwarte konto gościa; nic z niego nie można udostępnić, a konto może zostać usunięte razem z rundami i obrazkami, gdy nie będzie używane przez 30 dni,
+- gdy grasz lub dodajesz obrazki bez podawania imienia, tworzymy dla twojej przeglądarki otwarte konto gościa; nic z niego nie można udostępnić, a konto może zostać usunięte razem z grami i obrazkami, gdy nie będzie używane przez 30 dni,
 - link utworzony przez Udostępnij pokazuje obrazek tam, gdzie go wkleisz, a ta witryna przechowuje własną kopię,
 - konto jest otwarte, dopóki nie zweryfikujesz go logowaniem: każdy może wybrać otwarte konto z imieniem, zobaczyć wszystko, co w nim jest, zmienić je i usunąć,
-- nasi administratorzy mogą oglądać, zmieniać lub usuwać obrazki, rundy i konta, także prywatne i ukryte, aby prowadzić usługę lub rozpatrywać skargi.
+- nasi administratorzy mogą oglądać, zmieniać lub usuwać obrazki, gry i konta, także prywatne i ukryte, aby prowadzić usługę lub rozpatrywać skargi.
 
 Jak postępujemy z danymi osobowymi, wyjaśnia [oświadczenie o prywatności](/play/info/privacy).
 
@@ -65,7 +65,7 @@ Możemy usunąć obrazek lub pakiet albo zamknąć konto, które łamie te warun
 
 Swoje obrazki możesz usunąć w dowolnej chwili.
 
-Swoje konto możesz usunąć w dowolnej chwili, na stronie konta. Razem z nim usuwane są jego obrazki, wstępnie pocięte układanki i rundy, także to, co inni rozegrali na jego obrazkach, a pakiety dodane lub kupione przez ciebie też znikają. Tego nie można cofnąć. Wydawca najpierw usuwa własne pakiety. Centralne konto logowania, wspólne dla kilku naszych aplikacji, nie jest z nim usuwane; napisz do nas, jeśli chcesz je usunąć.
+Swoje konto możesz usunąć w dowolnej chwili, na stronie konta. Razem z nim usuwane są jego obrazki, wstępnie pocięte układanki i gry, także to, co inni rozegrali na jego obrazkach, a pakiety dodane lub kupione przez ciebie też znikają. Tego nie można cofnąć. Wydawca najpierw usuwa własne pakiety. Centralne konto logowania, wspólne dla kilku naszych aplikacji, nie jest z nim usuwane; napisz do nas, jeśli chcesz je usunąć.
 
 **Jeśli kupiony przez ciebie pakiet lub obrazek w nim zostanie usunięty, dostajesz zwrot pieniędzy.** Dotyczy to zarówno usunięcia przez nas, jak i przez wydawcę. Dostajesz z powrotem pełną cenę pakietu. Zwrot pokrywa wydawca.
 

@@ -1,7 +1,7 @@
-# Bilden och rundorna
+# Bilden och spelen
 
-Bilden och rundorna som spelats av den.
+Bilden och spelen med den.
 
 - **Börja spela** öppnar sidan före pusslet.
-- **Fortsätt** går vidare med en runda av dig; **Titta** visar en runda, och någon annans kan du inte ändra.
-- Visa rundorna som lista eller som kort.
+- **Fortsätt** går vidare med ett av dina spel; **Titta** visar ett spel, och någon annans spel kan du inte ändra.
+- Visa spelen som lista eller som kort.

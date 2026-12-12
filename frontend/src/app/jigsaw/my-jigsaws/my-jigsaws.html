@@ -40,10 +40,10 @@
             <label class="btn" for="vis-all">{{ t('jigsawUser.filterAll') || 'All' }} ({{ visibilityCounts().all }})</label>
             @if (publicApplies()) {
               <input id="vis-public" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'everyone'" (change)="chooseVisibility('everyone')">
-              <label class="btn" for="vis-public"><i class="bi bi-globe2" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'View public' }} ({{ visibilityCounts().everyone }})</label>
+              <label class="btn" for="vis-public"><i class="bi bi-globe2" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'Public' }} ({{ visibilityCounts().everyone }})</label>
             }
             <input id="vis-private" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'owner'" (change)="chooseVisibility('owner')">
-            <label class="btn" for="vis-private"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'View private' }} ({{ visibilityCounts().owner }})</label>
+            <label class="btn" for="vis-private"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'Private' }} ({{ visibilityCounts().owner }})</label>
             <input id="vis-hidden" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'hidden'" (change)="chooseVisibility('hidden')">
             <label class="btn" for="vis-hidden"><i class="bi bi-eye-slash" aria-hidden="true"></i>{{ t('jigsawUser.visibilityHidden') || 'Hidden' }} ({{ visibilityCounts().hidden }})</label>
             <input id="vis-recommended" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'recommended'" (change)="chooseVisibility('recommended')">
@@ -128,7 +128,7 @@
                       @if (item.visibility === 'owner') {
                         <!-- a private picture: the tiny lock in the lower left corner, as on a card -->
                         <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 pe-none">
-                          <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+                          <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'Private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
                         </div>
                       }
                       <a class="stretched-link" [routerLink]="link(item)" [title]="texts.of(item).name" [attr.aria-label]="texts.of(item).name"></a>
@@ -171,7 +171,7 @@
                       <!-- the lower left corner: the lock of a private picture, and, in a package, its name on the picture, a way to the package (over the link that covers the card) -->
                       <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 z-2 d-flex align-items-end gap-1 pe-none">
                         @if (item.visibility === 'owner') {
-                          <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'View private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+                          <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'Private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
                         }
                         @if (item.packageId) {
                           <app-package-mark class="package-mark pe-auto" [packageId]="item.packageId" />
@@ -275,7 +275,7 @@
   </ng-template>
   <!-- "are you sure": the question and the two answers -->
   <ng-template #confirm let-item>
-    <div class="w-100 small" role="alert">{{ t('jigsawUser.deleteJigsawAsk') || 'Delete this jigsaw for good? Its picture and all its rounds, also those of other players, go too.' }}</div>
+    <div class="w-100 small" role="alert">{{ t('jigsawUser.deleteJigsawAsk') || 'Delete this jigsaw for good? Its picture and all its games, also those of other players, go too.' }}</div>
     <button type="button" class="link-action danger" (click)="removeJigsaw(item)">{{ t('jigsawUser.yesDelete') || 'Yes, delete' }}</button>
     <button type="button" class="link-action" (click)="confirmingJigsawId.set(null)">{{ t('jigsawUser.cancel') || 'Cancel' }}</button>
   </ng-template>

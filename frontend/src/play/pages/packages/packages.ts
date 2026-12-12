@@ -4,7 +4,6 @@ import { FeedTile } from '../../../app/jigsaw/feed-tile/feed-tile';
 import { FeedService } from '../../../app/jigsaw/feed.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { FeedItem, PackageItem } from '../../../app/models/shared/feed-item';
-import { BackLink } from '../../../app/back-link/back-link';
 import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
 import { LoadMore } from '../../../app/load-more/load-more';
 import { Revealed } from '../../../app/load-more/revealed';
@@ -15,12 +14,11 @@ import { Revealed } from '../../../app/load-more/revealed';
  */
 @Component({
   selector: 'play-packages',
-  imports: [TranslocoDirective, FeedTile, BackLink, LoadMore, TileSizeSwitch],
+  imports: [TranslocoDirective, FeedTile, LoadMore, TileSizeSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
     <main class="container-fluid page-margin" *transloco="let t">
-      <app-back-link class="mb-2" />
       <h1 class="page-title mb-3"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ t('play.allPackages') || 'Packages' }}</h1>
       @if (loading()) {
         <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>

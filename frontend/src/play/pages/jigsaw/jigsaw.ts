@@ -1,4 +1,4 @@
-import { ROUND_ICON } from '../../../app/jigsaw/round-icon';
+import { STATUS_ICON } from '../../../app/jigsaw/round-icon';
 import { Component, HostListener, OnDestroy, OnInit, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -14,10 +14,11 @@ import { isWideScreen } from '../../../app/core/theme';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { PlaySpec } from '../../../app/models/shared/play';
 import { PuzzelView } from '../../puzzel-view';
+import { FullScreen } from '../../full-screen';
 
 /**
  * The page of the route `/play/jigsaw/:id`, where a card of the list (or of the rounds) leads: **the puzzle of one jigsaw**, the round of the account that plays (the one going, else a new one): the board (`app-puzzel-board`) and the details (`app-puzzel-details`), both of the round (`PuzzelRound`, provided here). There is no menu of its own on the page: the menu of the helper (`jigsawMenu`) has the
- * switches for the help picture, the border pieces and the two panels over the puzzle, Details and Table and sound (`PuzzelView`). A picture with no round yet, and a visitor who is not logged on, go to the page before the puzzle (`/play/round/:id`): one may look there without logging on, and a round is started there.
+ * switches for the two panels over the puzzle, Details and Look and sound (`PuzzelView`); the help picture and the border pieces are switched on the board. A picture with no round yet, and a visitor who is not logged on, go to the page before the puzzle (`/play/round/:id`): one may look there without logging on, and a round is started there.
  */
 @Component({
   selector: 'play-jigsaw',
@@ -28,9 +29,10 @@ import { PuzzelView } from '../../puzzel-view';
 })
 export class PlayJigsaw implements OnInit, OnDestroy {
   /** the icon of a round, as everywhere */
-  protected readonly roundIcon = ROUND_ICON;
+  protected readonly statusIcon = STATUS_ICON;
   protected readonly round = inject(PuzzelRound);
   protected readonly view = inject(PuzzelView);
+  protected readonly screen = inject(FullScreen);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly id = this.route.snapshot.paramMap.get('id') ?? '';

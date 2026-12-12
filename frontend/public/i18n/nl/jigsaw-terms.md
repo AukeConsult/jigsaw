@@ -4,9 +4,9 @@
 
 ## 1. Gebruik op eigen risico
 
-Karin's jigsaw wordt aangeboden zoals het is. Je gebruikt het op eigen risico. Wij beloven niet dat het altijd beschikbaar of foutloos is, of dat foto's, rondes of instellingen nooit verloren gaan. Bewaar een eigen kopie van foto's die je dierbaar zijn. Voor zover de wet het toestaat, zijn wij niet aansprakelijk voor verlies of schade door het gebruik van de app.
+Karin's jigsaw wordt aangeboden zoals het is. Je gebruikt het op eigen risico. Wij beloven niet dat het altijd beschikbaar of foutloos is, of dat foto's, spellen of instellingen nooit verloren gaan. Bewaar een eigen kopie van foto's die je dierbaar zijn. Voor zover de wet het toestaat, zijn wij niet aansprakelijk voor verlies of schade door het gebruik van de app.
 
-**Karin's jigsaw is geen kluis voor afbeeldingen.** Elke afbeelding die je toevoegt, kan door anderen worden gezien, ook een privé-afbeelding: wie een directe link naar de afbeelding of naar een ronde ervan heeft, kan haar zien, en een link kan worden doorgestuurd. Voeg geen afbeelding toe die anderen nooit mogen zien.
+**Karin's jigsaw is geen kluis voor afbeeldingen.** Elke afbeelding die je toevoegt, kan door anderen worden gezien, ook een privé-afbeelding: wie een directe link naar de afbeelding of naar een spel ermee heeft, kan haar zien, en een link kan worden doorgestuurd. Voeg geen afbeelding toe die anderen nooit mogen zien.
 
 ## 2. Je foto's zijn van jou
 
@@ -32,10 +32,10 @@ Wij verkopen je foto's nooit zelf en gebruiken ze alleen om de app te laten werk
 - bewaren we naast de uitsnede ook de hele foto die je toevoegde, zodat je haar opnieuw kunt bijsnijden; alleen jij en onze beheerders kunnen de hele foto zien (in een account zonder login iedereen die het account gebruikt), wat de camera in het bestand schreef (zoals waar de foto is genomen) wordt niet bewaard, en ze wordt verwijderd als je de foto verwijdert,
 - wordt een foto die je toevoegt, ook een privé- of verborgen foto, naar een AI-dienst (OpenAI) gestuurd die een naam en categorieën voorstelt, en de naam en beschrijving om ze naar de andere talen van de app te vertalen,
 - kan een foto die je openbaar maakt, deelt of in een pakket zet door anderen worden bekeken en gespeeld,
-- als je speelt of afbeeldingen toevoegt zonder een naam op te geven, maken we een open gastaccount voor je browser; niets daarin kan worden gedeeld, en het kan met zijn rondes en afbeeldingen worden verwijderd als het 30 dagen niet is gebruikt,
+- als je speelt of afbeeldingen toevoegt zonder een naam op te geven, maken we een open gastaccount voor je browser; niets daarin kan worden gedeeld, en het kan met zijn spellen en afbeeldingen worden verwijderd als het 30 dagen niet is gebruikt,
 - een link die je met Delen maakt, toont de foto waar je hem plaatst, en die site bewaart een eigen kopie,
 - is een account open totdat je het met een login bevestigt: iedereen kan een open account met naam kiezen, alles erin zien, het wijzigen en verwijderen,
-- kunnen onze beheerders foto's, rondes en accounts bekijken, wijzigen of verwijderen, ook privé en verborgen, om de dienst te draaien of klachten te behandelen.
+- kunnen onze beheerders foto's, spellen en accounts bekijken, wijzigen of verwijderen, ook privé en verborgen, om de dienst te draaien of klachten te behandelen.
 
 Hoe we met persoonsgegevens omgaan, staat in de [privacyverklaring](/play/info/privacy).
 
@@ -65,7 +65,7 @@ Wij mogen een foto of een pakket verwijderen, of een account sluiten, dat deze v
 
 Je kunt je eigen foto's altijd verwijderen.
 
-Je kunt je account altijd verwijderen, op de accountpagina. De afbeeldingen, voorgesneden puzzels en rondes worden mee verwijderd, ook wat anderen op de afbeeldingen hebben gespeeld, en de pakketten die je hebt toegevoegd of gekocht zijn dan ook weg. Dit kan niet ongedaan worden gemaakt. Een uitgever verwijdert eerst zijn eigen pakketten. Het centrale inlogaccount, dat meerdere van onze apps delen, wordt niet mee verwijderd; schrijf ons als je het verwijderd wilt hebben.
+Je kunt je account altijd verwijderen, op de accountpagina. De afbeeldingen, voorgesneden puzzels en spellen worden mee verwijderd, ook wat anderen op de afbeeldingen hebben gespeeld, en de pakketten die je hebt toegevoegd of gekocht zijn dan ook weg. Dit kan niet ongedaan worden gemaakt. Een uitgever verwijdert eerst zijn eigen pakketten. Het centrale inlogaccount, dat meerdere van onze apps delen, wordt niet mee verwijderd; schrijf ons als je het verwijderd wilt hebben.
 
 **Als een pakket dat je hebt gekocht, of een foto daarin, wordt verwijderd, krijg je je geld terug.** Dat geldt zowel wanneer wij het verwijderen als wanneer de uitgever dat doet. Je krijgt de volledige prijs van het pakket terug. De uitgever draagt de terugbetaling.
 

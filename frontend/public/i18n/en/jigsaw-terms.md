@@ -4,9 +4,9 @@
 
 ## 1. Use at your own risk
 
-Karin's jigsaw is provided as it is. You use it at your own risk. We do not promise that it is always available or free of errors, or that pictures, rounds or settings are never lost. Keep your own copy of any picture you care about. As far as the law allows, we are not liable for loss or damage from using the app.
+Karin's jigsaw is provided as it is. You use it at your own risk. We do not promise that it is always available or free of errors, or that pictures, games or settings are never lost. Keep your own copy of any picture you care about. As far as the law allows, we are not liable for loss or damage from using the app.
 
-**Karin's jigsaw is not a safe for pictures.** Any picture you add may be seen by others, also a private one: whoever has a direct link to it, or to a round of it, can see it, and a link can be passed on. Do not add a picture that others must never see.
+**Karin's jigsaw is not a safe for pictures.** Any picture you add may be seen by others, also a private one: whoever has a direct link to it, or to a game of it, can see it, and a link can be passed on. Do not add a picture that others must never see.
 
 ## 2. Your pictures are yours
 
@@ -32,10 +32,10 @@ We never sell your pictures ourselves, and we use them only to run the app. If y
 - besides the part you cut out, we keep the whole picture you added, so you can cut it again; only you and our administrators can see the whole picture (in an account without a sign-in, anyone who uses the account can see it), what the camera wrote into the file (such as where it was taken) is not kept, and it is removed when you delete the picture,
 - a picture you add, private and hidden ones too, is sent to an AI service (OpenAI) to suggest a name and categories, and its name and description to translate them into the other languages of the app,
 - a picture you make public, share or put in a package can be seen and played by others,
-- when you play or add pictures without giving a name, we make an open guest account for your browser; nothing in it can be shared, and it may be removed with its rounds and pictures once it has not been used for 30 days,
+- when you play or add pictures without giving a name, we make an open guest account for your browser; nothing in it can be shared, and it may be removed with its games and pictures once it has not been used for 30 days,
 - a link made with Share shows the picture where you post it, and that site keeps its own copy,
 - an account is open until you verify it with a sign-in: anyone can pick an open account with a name, see everything in it, change it and delete it,
-- our administrators can view, change or remove pictures, rounds and accounts, private and hidden ones too, to run the service or handle complaints.
+- our administrators can view, change or remove pictures, games and accounts, private and hidden ones too, to run the service or handle complaints.
 
 How we handle personal data is explained in the [privacy statement](/play/info/privacy).
 
@@ -65,7 +65,7 @@ We may remove a picture or a package, or close an account, that breaks these ter
 
 You can delete your own pictures at any time.
 
-You can delete your account at any time, on the account page. Its pictures, ready-cut jigsaws and rounds are removed with it, also what others have played on its pictures, and the packages you have added or bought are gone too. This cannot be undone. A publisher deletes their own packages first. The central sign-in account, which several of our apps share, is not deleted with it; write to us if you want it deleted.
+You can delete your account at any time, on the account page. Its pictures, ready-cut jigsaws and games are removed with it, also what others have played on its pictures, and the packages you have added or bought are gone too. This cannot be undone. A publisher deletes their own packages first. The central sign-in account, which several of our apps share, is not deleted with it; write to us if you want it deleted.
 
 **If a package you have bought, or a picture in it, is removed, you get your money back.** This applies whether we remove it or the publisher does. You get back the full price of the package. The publisher covers the refund.
 

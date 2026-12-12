@@ -1,5 +1,5 @@
 import { PICTURES_ICON, PICTURE_ICON } from '../../app/jigsaw/picture-icon';
-import { ROUND_ICON } from '../../app/jigsaw/round-icon';
+import { ROUND_ICON, STATUS_ICON } from '../../app/jigsaw/round-icon';
 import { ListToggle } from '../list-view';
 import { PuzzelToggle } from '../puzzel-view';
 import { cameraWay, isInApp } from '../../app/core/platform';
@@ -17,7 +17,7 @@ export interface PlayMenuItem {
   /** the press takes the place of the page that is open in the history of the browser, instead of coming after it */
   readonly replace?: boolean;
   /** the entry is a switch of the page that is open (the puzzle, or the home page), not a link */
-  readonly toggle?: PuzzelToggle | ListToggle | 'fullscreen';
+  readonly toggle?: PuzzelToggle | ListToggle;
   /** the entry is there only when the puzzle was opened from everybody's rounds (`PuzzelView.fromRounds`) */
   readonly fromRounds?: boolean;
   /** the entry is not there on another player's round, which can only be looked at (`PuzzelView.viewOnly`) */
@@ -37,6 +37,8 @@ export interface PlayMenuItem {
   readonly brand?: boolean;
   /** the entry is the help of the page that is open: it leads to that page's own help (`withHelp`) */
   readonly help?: boolean;
+  /** the entry is Back, a button: to the page the person came from (`backFromPage`) */
+  readonly back?: boolean;
   /** the entry is a button that takes a photo: it opens the camera at once (`PhotoShot`) */
   readonly photo?: boolean;
   /** the entry is a button that turns the tips on again and begins their tour (`Tips.review`) */
@@ -66,6 +68,12 @@ export interface MenuMay {
 /** The first entry of every menu: the name of the app, "Karin's jigsaw" with the logo, and it goes home (`/`). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
 
+/** **Back**, right under the name of the app: to the page the person came from, the home page when the visit began on this one. **It is in every menu but the home page's (where one starts) and the puzzle's** (that has Back to rounds, when opened from there); no page with a menu has a Back of its own. */
+const BACK: PlayMenuItem = { icon: 'bi-arrow-left', back: true, key: 'play.infoBack', english: 'Back' };
+
+/** The start of every menu but the home page's and the puzzle's: the name of the app and Back. */
+const TOP: readonly PlayMenuItem[] = [BRAND, BACK];
+
 /** The entry "Logon", to the account page: for a visitor whose account has no name yet. (Somebody with no account at all has Add picture in its place.) */
 const LOGON: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.logon', english: 'Logon', comeBack: true, tip: 'logon' };
 
@@ -94,10 +102,10 @@ const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 const PACKAGES: PlayMenuItem = { icon: 'bi-box-seam', route: '/play/packages', key: 'play.allPackages', english: 'Packages', tip: 'packages' };
 
 /** The entry to everybody's public rounds, on the home page only. */
-const ALL_ROUNDS: PlayMenuItem = { icon: ROUND_ICON, route: '/play/rounds', key: 'play.allRounds', english: 'Rounds', tip: 'rounds' };
+const ALL_ROUNDS: PlayMenuItem = { icon: ROUND_ICON, route: '/play/rounds', key: 'play.allRounds', english: 'Games', tip: 'rounds' };
 
 /** In the menu of a puzzle opened from everybody's rounds: the way back to them. */
-const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/rounds', fromRounds: true, key: 'play.backToRounds', english: 'Back to rounds' };
+const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/rounds', fromRounds: true, key: 'play.backToRounds', english: 'Back to games' };
 
 /** The entry to the help and the other info pages (the welcome, the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help opens the help of the page that is open** (`help-pages.ts`), or the whole guide where a page has none of its own. */
 const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help', key: 'play.infoHelp', english: 'Help', help: true };
@@ -108,20 +116,20 @@ const HOME_INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/wel
 /** The entry to the admin (`/jigsaw`, a part of the site of its own), in the account menu. */
 const ADMIN: PlayMenuItem = { icon: 'bi-shield-lock', route: '/jigsaw', key: 'play.admin', english: 'Admin' };
 
-/** The entry for the preferences, worded short ("Adjust", "Tilpass") so its button in a bar is small (the theme, the text, the sizes, the language, what the home page shows), for everybody: they are kept on the device, and with the account that plays. */
-const PREFERENCES: PlayMenuItem = { icon: 'bi-palette', route: '/play/account/preferences', key: 'play.preferences', english: 'Adjust', tip: 'adjust' };
+/** The entry for the preferences, worded "Look" ("Utseende"), the same word and icon as the puzzle's own Look (the theme, the text, the sizes, the language, what the home page shows), for everybody: they are kept on the device, and with the account that plays. */
+const PREFERENCES: PlayMenuItem = { icon: 'bi-palette', route: '/play/account/preferences', key: 'play.preferences', english: 'Look', tip: 'adjust' };
 
 /** On the home page Preferences opens a panel over the page with the choices of that page (`play-home-panel`), which leads on to all of them. */
-const HOME_PREFERENCES: PlayMenuItem = { icon: 'bi-palette', toggle: 'homePrefs', key: 'play.preferences', english: 'Adjust', tip: 'adjust' };
+const HOME_PREFERENCES: PlayMenuItem = { icon: 'bi-palette', toggle: 'homePrefs', key: 'play.preferences', english: 'Look', tip: 'adjust' };
 
 /** The entry to the account page, by the alias of the account that plays (several accounts can have the same name): **in the user's own menu only** (`mineMenu`), where it is the very last. */
 const accountEntry = (user: { readonly username: string }): PlayMenuItem => ({ icon: 'bi-person-circle', route: '/play/account', text: user.username });
 
 /** The entries of the page menu for a user who is logged on, at its start: the brand (home), the packages, the user's own pages and the filter of the list. */
-const pageEntries: readonly PlayMenuItem[] = [BRAND, PACKAGES, MY_STUFF, FILTER];
+const pageEntries: readonly PlayMenuItem[] = [...TOP, PACKAGES, MY_STUFF, FILTER];
 
 /** The entries of the pages outside `/play/mine` at the start of their menu: the page entries, or for nobody the brand, the packages and "Logon". */
-const pageStart = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (!user ? [BRAND, ADD_PICTURE, FILTER] : user.anonymous ? [...pageEntries, LOGON] : pageEntries); // (a visitor without a name has pages of their own, and may log on)
+const pageStart = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (!user ? [...TOP, ADD_PICTURE, FILTER] : user.anonymous ? [...pageEntries, LOGON] : pageEntries); // (a visitor without a name has pages of their own, and may log on)
 
 /** The menu of the page of the filter (`/play/prefs`, the only page that has it): its start and Help, **without Preferences** (the filter is a choice of its own, and a menu is kept small). (The account and the ways to a new picture are not here: they are among the user's own pages, My stuff.) */
 export const pageMenu: PlayMenu = (user) => [...pageStart(user), HELP];
@@ -137,7 +145,7 @@ const mainTail = (user: { readonly username: string; readonly anonymous?: boolea
  * page that is open** (`leaving`: on the list of the packages it is Packages, on the rounds it is Rounds), **and without Preferences** (nothing on these pages is to adjust, and a menu is kept small: the panel of the home page is its only Adjust). Its last entry is the Help of
  * the page (the home page has Info).
  */
-const browseMenu = (leaving?: PlayMenuItem): PlayMenu => (user) => [...mainEntries(user).filter((entry) => entry !== leaving), HELP, ...mainTail(user)];
+const browseMenu = (leaving?: PlayMenuItem): PlayMenu => (user) => [...TOP, ...mainEntries(user).filter((entry) => entry !== BRAND && entry !== leaving), HELP, ...mainTail(user)];
 
 /** The menu of the page of all the packages (`/play/packages`): the main menu without Packages (it is that page). */
 export const packagesMenu: PlayMenu = browseMenu(PACKAGES);
@@ -163,7 +171,7 @@ export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFEREN
  * info in one press, to where the person came from, however many of its pages were opened. (A link from one info page to another does the same.)
  */
 export const infoMenu: PlayMenu = () => [
-  BRAND,
+  ...TOP,
   { icon: 'bi-stars', route: '/play/info/welcome', replace: true, key: 'play.infoWelcome', english: 'Welcome' },
   { icon: 'bi-book', route: '/play/info/help', replace: true, key: 'play.infoHelp', english: 'Help' },
   { icon: 'bi-info-circle', route: '/play/info/about', replace: true, key: 'play.infoAbout', english: 'About' },
@@ -177,50 +185,47 @@ export const infoMenu: PlayMenu = () => [
  * The menu of the account page, its sub page (the preferences) and the page of the levels: the way home (the brand), the account itself, **for an admin, Admin** (the levels of the accounts; also for every
  * account while there is no admin, so the first one can be made: `may.levels`), the preferences, Help, the way to the user's own pages and, last, the language; for nobody only the way home, Help and the language, since the page is the way in.
  */
-export const accountMenu: PlayMenu = (user, may) => (user ? [BRAND, { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Account' }, ...(may.levels ? [ADMIN] : []), PREFERENCES, HELP, MY_STUFF, LANGUAGE] : [BRAND, HELP, LANGUAGE]);
+export const accountMenu: PlayMenu = (user, may) => (user ? [...TOP, { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Account' }, ...(may.levels ? [ADMIN] : []), PREFERENCES, HELP, MY_STUFF, LANGUAGE] : [...TOP, HELP, LANGUAGE]);
 
-/** The menu of the puzzle: the way home (the brand), for one opened from everybody's rounds the way back to them, for a user, next to it, the way to their own pages, five switches, each on or off (the help picture, the details of the round, the border pieces: only the corner and edge pieces in the store, the table, and Full screen where the browser can: `FullScreen`), and Help. **On another player's round, which can only be looked at, the help picture, the border pieces, the table, Full screen and Help are not there** (`ownRound`). */
+/** The menu of the puzzle: the way home (the brand), for one opened from everybody's rounds the way back to them, for a user, next to it, the way to their own pages, two switches that open a panel (the details of the round, and Look and sound, which has Full screen too) and Help. **The helpers of playing are not in it: Show picture and Edges only are buttons on the board, where they work** (`jigsaw-board.html`). **On another player's round, which can only be looked at, Look and Help are not there** (`ownRound`). */
 export const jigsawMenu: PlayMenu = (user) => [
   BRAND,
   BACK_TO_ROUNDS,
   ...(user ? [MY_STUFF] : []),
-  { icon: PICTURE_ICON, toggle: 'help', ownRound: true, key: 'play.puzzelHelp', english: 'Show picture' },
-  { icon: ROUND_ICON, toggle: 'details', key: 'play.puzzelDetails', english: 'Round' },
-  { icon: 'bi-bounding-box', toggle: 'edges', ownRound: true, key: 'play.puzzelEdges', english: 'Edges only' },
+  { icon: STATUS_ICON, toggle: 'details', key: 'play.puzzelDetails', english: 'Status' },
   { icon: 'bi-palette', toggle: 'look', ownRound: true, key: 'play.puzzelTable', english: 'Look' },
-  { icon: 'bi-arrows-fullscreen', toggle: 'fullscreen', ownRound: true, key: 'play.fullScreen', english: 'Full screen' },
   { ...HELP, ownRound: true },
 ];
 
-/** The menu of the page of a picture (where it is changed, and its rounds are): the way home and the way back to the list of the user's pictures. */
-export const pictureMenu: PlayMenu = () => [BRAND, { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.pictures', english: 'Pictures' }, HELP];
+/** The menu of the page of a picture (where it is changed, and its rounds are): the way home, Back and the list of the user's pictures. */
+export const pictureMenu: PlayMenu = () => [...TOP, { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.pictures', english: 'Pictures' }, HELP];
 
 /** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a visit begins on, which have their own buttons (the challenge page, the welcome page of a picture and the welcome splash). */
 export const nullMenu: PlayMenu = () => null;
 
-/** The menu of the page where a round of a picture is started: only the way home (the brand) and Help; the page is the choice of the pieces and the difficulty. */
-export const roundMenu: PlayMenu = () => [BRAND, HELP];
+/** The menu of the page where a round of a picture is started: only the way home (the brand), Back and Help; the page is the choice of the pieces and the difficulty. */
+export const roundMenu: PlayMenu = () => [...TOP, HELP];
 
 /** The user menu, shown under the route `/play/mine` (its entries say only what they are, Packages, Pictures and Rounds: the menu already is the user's own): the brand, for a verified account its packages, the pictures the user made, the rounds the user played, for a publisher or an admin Publish, the ways to a new picture, Help and, last, the account (for nobody the user pages need an account). */
 export const mineMenu: PlayMenu = (user, may) =>
   user
     ? [
-        BRAND,
+        ...TOP,
         ...(may.packages ? [{ icon: 'bi-box-seam', route: '/play/mine/my-packages', hideWhenOpen: true, key: 'play.allPackages', english: 'Packages' }] : []),
         { icon: PICTURES_ICON, route: '/play/mine/pictures', hideWhenOpen: true, key: 'play.pictures', english: 'Pictures' },
-        { icon: ROUND_ICON, route: '/play/mine/rounds', hideWhenOpen: true, key: 'play.allRounds', english: 'Rounds' },
+        { icon: ROUND_ICON, route: '/play/mine/rounds', hideWhenOpen: true, key: 'play.myRounds', english: 'My games' },
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),
         HELP,
         user.anonymous ? LOGON : accountEntry(user),
       ]
-    : [BRAND, ADD_PICTURE, HELP];
+    : [...TOP, ADD_PICTURE, HELP];
 
 /** The menu of what a publisher or an admin publishes: the brand, back to the user's own pages, their packages, many pictures at once, and the information and the offers of the home page. */
 export const publishMenu: PlayMenu = (user) =>
   user
     ? [
-        BRAND,
+        ...TOP,
         MY_STUFF,
         { icon: 'bi-box-seam', route: '/play/mine/packages', key: 'play.makePackages', english: 'Publish packages' },
         { icon: 'bi-collection', route: '/play/mine/many', key: 'play.manyPictures', english: 'Many pictures' },
@@ -228,4 +233,4 @@ export const publishMenu: PlayMenu = (user) =>
         { icon: 'bi-tag', route: '/play/mine/offers', key: 'play.feedOffers', english: 'Offers' },
         HELP,
       ]
-    : [BRAND, LOGON, HELP];
+    : [...TOP, LOGON, HELP];

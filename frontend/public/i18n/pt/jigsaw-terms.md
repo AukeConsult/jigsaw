@@ -4,9 +4,9 @@
 
 ## 1. Utilização por sua conta e risco
 
-Karin's jigsaw é fornecido tal como está. Usa-o por sua conta e risco. Não prometemos que esteja sempre disponível ou livre de erros, nem que imagens, rondas ou definições nunca se percam. Guarde a sua própria cópia de qualquer imagem que lhe seja importante. Na medida em que a lei o permite, não somos responsáveis por perdas ou danos resultantes da utilização da aplicação.
+Karin's jigsaw é fornecido tal como está. Usa-o por sua conta e risco. Não prometemos que esteja sempre disponível ou livre de erros, nem que imagens, jogos ou definições nunca se percam. Guarde a sua própria cópia de qualquer imagem que lhe seja importante. Na medida em que a lei o permite, não somos responsáveis por perdas ou danos resultantes da utilização da aplicação.
 
-**Karin's jigsaw não é um cofre para imagens.** Qualquer imagem que adicione pode ser vista por outros, mesmo uma privada: quem tiver uma ligação direta para ela, ou para uma ronda dela, pode vê-la, e uma ligação pode ser reencaminhada. Não adicione uma imagem que outros nunca devam ver.
+**Karin's jigsaw não é um cofre para imagens.** Qualquer imagem que adicione pode ser vista por outros, mesmo uma privada: quem tiver uma ligação direta para ela, ou para um jogo dela, pode vê-la, e uma ligação pode ser reencaminhada. Não adicione uma imagem que outros nunca devam ver.
 
 ## 2. As suas imagens são suas
 
@@ -32,10 +32,10 @@ Nunca vendemos nós próprios as suas imagens e só as usamos para fazer funcion
 - além da parte que recortou, guardamos a imagem inteira que adicionou, para a poder cortar de novo; só você e os nossos administradores podem ver a imagem inteira (numa conta sem início de sessão, qualquer pessoa que use a conta a pode ver), o que a câmara escreveu no ficheiro (como o local onde foi tirada) não é guardado, e é removida quando elimina a imagem,
 - uma imagem que adicione, também as privadas e as ocultas, é enviada a um serviço de IA (OpenAI) para sugerir um nome e categorias, e o seu nome e descrição para os traduzir para os outros idiomas da aplicação,
 - uma imagem que torne pública, partilhe ou ponha num pacote pode ser vista e jogada por outros,
-- quando joga ou adiciona imagens sem indicar um nome, criamos uma conta de convidado aberta para o seu navegador; nada nela pode ser partilhado e pode ser removida, com as suas rondas e imagens, depois de 30 dias sem ser usada,
+- quando joga ou adiciona imagens sem indicar um nome, criamos uma conta de convidado aberta para o seu navegador; nada nela pode ser partilhado e pode ser removida, com os seus jogos e imagens, depois de 30 dias sem ser usada,
 - uma ligação criada com Partilhar mostra a imagem onde a publicar, e esse site guarda a sua própria cópia,
 - uma conta está aberta até a verificar com um início de sessão: qualquer pessoa pode escolher uma conta aberta com nome, ver tudo o que contém, alterá-la e eliminá-la,
-- os nossos administradores podem ver, alterar ou remover imagens, rondas e contas, também as privadas e as ocultas, para fazer funcionar o serviço ou tratar de reclamações.
+- os nossos administradores podem ver, alterar ou remover imagens, jogos e contas, também o que é privado ou está oculto, para fazer funcionar o serviço ou tratar de reclamações.
 
 A forma como tratamos os dados pessoais está explicada na [declaração de privacidade](/play/info/privacy).
 
@@ -65,7 +65,7 @@ Podemos remover uma imagem ou um pacote, ou encerrar uma conta, que infrinja est
 
 Pode eliminar as suas próprias imagens a qualquer momento.
 
-Pode eliminar a sua conta a qualquer momento, na página da conta. As suas imagens, puzzles pré-cortados e rondas são removidos com ela, também o que outros jogaram nas suas imagens, e os pacotes que adicionou ou comprou também desaparecem. Isto não pode ser desfeito. Um publicador elimina primeiro os seus próprios pacotes. A conta de início de sessão central, que várias das nossas aplicações partilham, não é eliminada com ela; escreva-nos se a quiser eliminada.
+Pode eliminar a sua conta a qualquer momento, na página da conta. As suas imagens, puzzles pré-cortados e jogos são removidos com ela, também o que outros jogaram nas suas imagens, e os pacotes que adicionou ou comprou também desaparecem. Isto não pode ser desfeito. Um publicador elimina primeiro os seus próprios pacotes. A conta de início de sessão central, que várias das nossas aplicações partilham, não é eliminada com ela; escreva-nos se a quiser eliminada.
 
 **Se um pacote que comprou, ou uma imagem nele, for removido, recebe o seu dinheiro de volta.** Isto aplica-se quer sejamos nós a removê-lo, quer seja o publicador. Recebe de volta o preço total do pacote. O publicador suporta o reembolso.
 

@@ -4,9 +4,9 @@
 
 ## 1. Nutzung auf eigene Gefahr
 
-Karin's jigsaw wird so bereitgestellt, wie es ist. Du nutzt es auf eigene Gefahr. Wir versprechen nicht, dass es immer verfügbar oder fehlerfrei ist oder dass Bilder, Runden oder Einstellungen nie verloren gehen. Bewahre von Bildern, die dir wichtig sind, eine eigene Kopie auf. Soweit das Gesetz es zulässt, haften wir nicht für Verluste oder Schäden durch die Nutzung der App.
+Karin's jigsaw wird so bereitgestellt, wie es ist. Du nutzt es auf eigene Gefahr. Wir versprechen nicht, dass es immer verfügbar oder fehlerfrei ist oder dass Bilder, Spiele oder Einstellungen nie verloren gehen. Bewahre von Bildern, die dir wichtig sind, eine eigene Kopie auf. Soweit das Gesetz es zulässt, haften wir nicht für Verluste oder Schäden durch die Nutzung der App.
 
-**Karin's jigsaw ist kein Tresor für Bilder.** Jedes Bild, das du hinzufügst, kann von anderen gesehen werden, auch ein privates: Wer einen direkten Link zu ihm oder zu einer Runde davon hat, kann es sehen, und ein Link kann weitergegeben werden. Füge kein Bild hinzu, das andere niemals sehen dürfen.
+**Karin's jigsaw ist kein Tresor für Bilder.** Jedes Bild, das du hinzufügst, kann von anderen gesehen werden, auch ein privates: Wer einen direkten Link zu ihm oder zu einem Spiel damit hat, kann es sehen, und ein Link kann weitergegeben werden. Füge kein Bild hinzu, das andere niemals sehen dürfen.
 
 ## 2. Deine Bilder gehören dir
 
@@ -32,10 +32,10 @@ Wir selbst verkaufen deine Bilder niemals und verwenden sie nur zum Betrieb der 
 - bewahren wir außer dem Ausschnitt auch das ganze hinzugefügte Bild auf, damit du es neu zuschneiden kannst; nur du und unsere Administratoren können das ganze Bild sehen (in einem Konto ohne Anmeldung alle, die das Konto nutzen), was die Kamera in die Datei geschrieben hat (etwa den Aufnahmeort), wird nicht gespeichert, und es wird entfernt, wenn du das Bild löschst,
 - ein hinzugefügtes Bild, auch ein privates oder verstecktes, wird an einen KI-Dienst (OpenAI) gesendet, der Name und Kategorien vorschlägt, und Name und Beschreibung, um sie in die anderen Sprachen der App zu übersetzen,
 - ein Bild, das du öffentlich machst, teilst oder in ein Paket legst, kann von anderen gesehen und gespielt werden,
-- wenn du ohne Angabe eines Namens spielst oder Bilder hinzufügst, legen wir für deinen Browser ein offenes Gastkonto an; daraus kann nichts geteilt werden, und es kann mit seinen Runden und Bildern entfernt werden, wenn es 30 Tage nicht genutzt wurde,
+- wenn du ohne Angabe eines Namens spielst oder Bilder hinzufügst, legen wir für deinen Browser ein offenes Gastkonto an; daraus kann nichts geteilt werden, und es kann mit seinen Spielen und Bildern entfernt werden, wenn es 30 Tage nicht genutzt wurde,
 - ein mit Teilen erstellter Link zeigt das Bild dort, wo du ihn veröffentlichst, und diese Seite behält eine eigene Kopie,
 - ein Konto ist offen, bis du es mit einer Anmeldung bestätigst: Jeder kann ein offenes Konto mit Namen wählen, alles darin sehen, es ändern und löschen,
-- unsere Administratoren können Bilder, Runden und Konten ansehen, ändern oder entfernen, auch private und versteckte, um den Dienst zu betreiben oder Beschwerden zu bearbeiten.
+- unsere Administratoren können Bilder, Spiele und Konten ansehen, ändern oder entfernen, auch private und versteckte, um den Dienst zu betreiben oder Beschwerden zu bearbeiten.
 
 Wie wir mit personenbezogenen Daten umgehen, steht in der [Datenschutzerklärung](/play/info/privacy).
 
@@ -65,7 +65,7 @@ Wir dürfen ein Bild oder ein Paket entfernen oder ein Konto schließen, das geg
 
 Du kannst deine eigenen Bilder jederzeit löschen.
 
-Du kannst dein Konto jederzeit auf der Kontoseite löschen. Seine Bilder, vorgeschnittenen Puzzles und Runden werden mit ihm entfernt, auch das, was andere auf den Bildern gespielt haben, und die Pakete, die du hinzugefügt oder gekauft hast, sind dann ebenfalls weg. Das lässt sich nicht rückgängig machen. Ein Herausgeber löscht zuerst seine eigenen Pakete. Das zentrale Anmeldekonto, das mehrere unserer Apps gemeinsam nutzen, wird nicht mit ihm gelöscht; schreib uns, wenn du es gelöscht haben möchtest.
+Du kannst dein Konto jederzeit auf der Kontoseite löschen. Seine Bilder, vorgeschnittenen Puzzles und Spiele werden mit ihm entfernt, auch das, was andere auf den Bildern gespielt haben, und die Pakete, die du hinzugefügt oder gekauft hast, sind dann ebenfalls weg. Das lässt sich nicht rückgängig machen. Ein Herausgeber löscht zuerst seine eigenen Pakete. Das zentrale Anmeldekonto, das mehrere unserer Apps gemeinsam nutzen, wird nicht mit ihm gelöscht; schreib uns, wenn du es gelöscht haben möchtest.
 
 **Wird ein von dir gekauftes Paket oder ein Bild darin entfernt, bekommst du dein Geld zurück.** Das gilt unabhängig davon, ob wir oder der Herausgeber es entfernen. Du erhältst den vollen Preis des Pakets zurück. Die Rückerstattung trägt der Herausgeber.
 

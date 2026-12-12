@@ -10,7 +10,7 @@ Esta declaração abrange o site e as aplicações Android, iPhone e Windows, qu
 - Karin's jigsaw não usa cookies.
 - Não usamos ferramentas de publicidade, análise ou rastreio e não vendemos os seus dados.
 - **Uma conta está aberta até a verificar com um início de sessão. Não ponha nada de privado numa conta aberta.**
-- **Isto não é um cofre para imagens: qualquer imagem que adicione pode ser vista por outros, também as privadas, por quem tiver uma ligação direta para ela ou para uma ronda dela.**
+- **Isto não é um cofre para imagens: qualquer imagem que adicione pode ser vista por outros, também as privadas, por quem tiver uma ligação direta para ela ou para um jogo dela.**
 - As imagens que adiciona são enviadas a um serviço de IA (OpenAI), **também as imagens privadas e ocultas**.
 - A nossa base de dados está nos Estados Unidos.
 
@@ -26,11 +26,11 @@ Esta declaração abrange o site e as aplicações Android, iPhone e Windows, qu
 
 **As suas imagens:** a imagem tal como a cortou, uma cópia pequena, **a imagem inteira que adicionou** (para a poder cortar de novo), o nome do ficheiro que escolheu, o seu nome, descrição, categorias, traduções, tamanho, quem a pode ver, a sua conta e datas. O que a câmara escreveu no ficheiro, como o local onde foi tirada, não é guardado pela aplicação.
 
-**O seu jogo:** as suas rondas (onde estão as peças, tempos, se concluídas ou privadas), favoritos, os pacotes que adicionou ou comprou (data e preço; hoje não se cobra nada pelos pacotes), o que publica como publicador e um registo de quanto a IA foi usada para as suas imagens.
+**Quando joga:** os seus jogos (onde estão as peças, tempos, se concluídos ou privados), favoritos, os pacotes que adicionou ou comprou (data e preço; hoje não se cobra nada pelos pacotes), o que publica como publicador e um registo de quanto a IA foi usada para as suas imagens.
 
 **Se pagar a licença completa**, paga no formulário da Stripe: nunca recebemos nem guardamos o número do seu cartão. Mantemos um registo do dinheiro: o id do pagamento na Stripe, o id da sua conta, o que foi comprado, o valor e a moeda, se foi pago ou reembolsado, e quando. A sua conta guarda que tem a licença e desde quando. Também guarda quando tornou pública uma imagem com a licença pela última vez. Só você é informado disso.
 
-**Registos técnicos:** quando o seu dispositivo comunica com o serviço, nós e o nosso fornecedor Google recebemos o seu endereço IP, o que foi pedido, a hora e informações sobre o seu navegador. Uma ligação para uma imagem privada contém a sua chave, que por isso aparece nos registos. Uma ligação de desafio contém o identificador da sua ronda, que também aí aparece. Para travar vagas de novas contas de convidado, contamo-las por endereço IP durante cerca de uma hora, sem o guardar.
+**Registos técnicos:** quando o seu dispositivo comunica com o serviço, nós e o nosso fornecedor Google recebemos o seu endereço IP, o que foi pedido, a hora e informações sobre o seu navegador. Uma ligação para uma imagem privada contém a sua chave, que por isso aparece nos registos. Uma ligação de desafio contém o identificador do seu jogo, que também aí aparece. Para travar vagas de novas contas de convidado, contamo-las por endereço IP durante cerca de uma hora, sem o guardar.
 
 **De terceiros:** se iniciar sessão com o Google, recebemos o seu nome, endereço de e-mail e imagem de perfil da sua conta Google. Se alguém adicionar uma imagem em que apareça, ficamos com essa imagem; pode pedir-nos que a removamos.
 
@@ -43,16 +43,16 @@ Esta declaração abrange o site e as aplicações Android, iPhone e Windows, qu
 **Imagens**
 
 - **Públicas:** todos, com o seu nome ou alcunha.
-- **Privadas:** você, as pessoas que têm uma ronda nelas, quem receber a ligação para elas e os administradores.
-- **Ocultas:** você, as pessoas que têm uma ronda nelas e os administradores.
+- **Privadas:** você, as pessoas que têm um jogo nelas, quem receber a ligação para elas e os administradores.
+- **Ocultas:** você, as pessoas que têm um jogo nelas e os administradores.
 
 Quem pode ver uma imagem também pode receber o nome do ficheiro que escolheu. A imagem inteira que adicionou é para si e para os administradores, exceto que, numa conta aberta, qualquer pessoa que use a conta a pode ver. Uma imagem num pacote também pode ser vista por quem tem o pacote, e o seu ficheiro de imagem por quem tiver o seu endereço.
 
-**Rondas:** uma ronda pública mostra o seu nome, progresso e tempo a outros que possam abrir a imagem. Uma ronda privada só é listada para si e para os administradores, mas quem receber uma ligação de desafio para ela pode vê-la, ver a sua imagem e jogá-la. Uma ronda de uma imagem privada é sempre privada. As rondas de uma conta sem nome são sempre privadas. Com um nome, uma ronda nova é pública, a menos que escolha de outra forma. Todas as rondas de um desafio são públicas ou privadas em conjunto: ao aceitar um desafio público, a sua ronda também é pública, e quem criou o desafio pode mudar isso para todas as rondas dele (as rondas de uma conta sem nome continuam privadas).
+**Jogos:** um jogo público mostra o seu nome, progresso e tempo a outros que possam abrir a imagem. Um jogo privado só é listado para si e para os administradores, mas quem receber uma ligação de desafio para ele pode vê-lo, ver a sua imagem e jogá-la. Um jogo de uma imagem privada é sempre privado. Os jogos de uma conta sem nome são sempre privados. Com um nome, um jogo novo é público, a menos que escolha de outra forma. Todos os jogos de um desafio são públicos ou privados em conjunto: ao aceitar um desafio público, o seu jogo também é público, e quem criou o desafio pode mudar isso para todos os jogos dele (os jogos de uma conta sem nome continuam privados).
 
-**Ligações que partilha:** quem receber a ligação para uma imagem privada pode vê-la e jogá-la. Uma ligação contém apenas o que é partilhado e, no caso de uma imagem privada, a sua chave. Uma ligação de desafio mostra a imagem, o seu nome e o seu resultado e permite que quem a tiver jogue, também quando a imagem ou a ronda é privada; pode ser reencaminhada e só eliminar a ronda lhe põe fim. Um site social que mostre uma pré-visualização guarda a sua própria cópia.
+**Ligações que partilha:** quem receber a ligação para uma imagem privada pode vê-la e jogá-la. Uma ligação contém apenas o que é partilhado e, no caso de uma imagem privada, a sua chave. Uma ligação de desafio mostra a imagem, o seu nome e o seu resultado e permite que quem a tiver jogue, também quando a imagem ou o jogo são privados; pode ser reencaminhada e só eliminar o jogo lhe põe fim. Um site social que mostre uma pré-visualização guarda a sua própria cópia.
 
-**Os nossos administradores** podem ver, alterar e eliminar imagens, rondas e contas, também as privadas e as ocultas, para fazer funcionar o serviço e tratar de reclamações. Quem gere o nosso projeto Google também pode aceder aos dados armazenados.
+**Os nossos administradores** podem ver, alterar e eliminar imagens, jogos e contas, também o que é privado ou está oculto, para fazer funcionar o serviço e tratar de reclamações. Quem gere o nosso projeto Google também pode aceder aos dados armazenados.
 
 ## 4. Quem mais recebe dados
 
@@ -77,7 +77,7 @@ A base de dados e os ficheiros são privados: a aplicação só lhes acede atrav
 
 ## 6. Porque podemos usar os dados
 
-- **Para prestar o serviço que pede** (contrato): contas, imagens, rondas, partilha e pacotes.
+- **Para prestar o serviço que pede** (contrato): contas, imagens, jogos, partilha e pacotes.
 - **O nosso interesse legítimo:** manter o serviço seguro e a funcionar, travar abusos, proteger pessoas cujos direitos uma imagem possa violar e usar a IA para que as imagens possam ser encontradas e compreendidas em todos os idiomas da aplicação.
 - **Para cumprir obrigações legais** quando a lei o exigir.
 
@@ -85,8 +85,8 @@ Nenhuma lei o obriga a dar-nos dados. Sem conta só pode olhar; para iniciar ses
 
 ## 7. Durante quanto tempo os guardamos, e eliminação
 
-- As imagens, rondas e contas são guardadas até as eliminar. Eliminar uma imagem também remove as rondas de todos nela.
-- **Eliminar a minha conta**, na página da conta, remove as suas imagens (com as rondas de outras pessoas nelas), as suas rondas, favoritos, ofertas e artigos do blog, a imagem da conta, a lista de pacotes e os registos da IA. Um publicador elimina primeiro os seus pacotes e os outros inícios de sessão da conta são removidos primeiro.
+- As imagens, os jogos e as contas são guardados até os eliminar. Eliminar uma imagem também remove os jogos de todos nela.
+- **Eliminar a minha conta**, na página da conta, remove as suas imagens (com os jogos de outras pessoas nelas), os seus jogos, favoritos, ofertas e artigos do blog, a imagem da conta, a lista de pacotes e os registos da IA. Um publicador elimina primeiro os seus pacotes e os outros inícios de sessão da conta são removidos primeiro.
 - **Os registos de pagamentos são guardados mesmo depois de eliminar a sua conta**, porque a lei da contabilidade o exige.
 - Uma conta de convidado sem nome pode ser removida quando não for usada durante 30 dias; pode demorar mais tempo.
 - **A conta de início de sessão central não é eliminada com a sua conta de puzzle**, porque é partilhada por várias das nossas aplicações. Escreva-nos se a quiser eliminada.

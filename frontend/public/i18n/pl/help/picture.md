@@ -1,7 +1,7 @@
-# Obrazek i rundy
+# Obrazek i gry
 
-Obrazek i rozegrane z niego rundy.
+Obrazek i gry z nim.
 
 - **Zacznij grać** otwiera stronę przed układanką.
-- **Kontynuuj** to dalsza gra w twojej rundzie; **Zobacz** pokazuje rundę, a rundy innego gracza nie możesz zmieniać.
-- Pokaż rundy jako listę lub jako karty.
+- **Kontynuuj** wraca do twojej gry; **Zobacz** pokazuje grę, a gry innego gracza nie możesz zmieniać.
+- Pokaż gry jako listę lub jako karty.

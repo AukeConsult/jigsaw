@@ -56,7 +56,7 @@ export function takeGuestRouter(guests: GuestStore, plays: PlayStore, userOf: (i
   router.post("/", async (req, res) => {
     const userId = String((req.params as { id?: string }).id);
     const guestId = (req.body as { guestId?: unknown } | undefined)?.guestId;
-    if (askerOf(req) !== userId) return bad(res, "Only the account itself can take the rounds of a guest.", 403);
+    if (askerOf(req) !== userId) return bad(res, "Only the account itself can take the games of a guest.", 403);
     const user = JigsawUsers.idError(userId) ? null : await userOf(userId);
     if (!user) return bad(res, REASONS.noAccount, 404);
     if (!Guests.isId(guestId) || !(await guests.get(guestId))) return bad(res, "No such guest.", 404);

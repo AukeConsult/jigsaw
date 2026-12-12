@@ -1,12 +1,12 @@
 # Vóór de puzzel
 
-Bekijk de afbeelding en maak een ronde klaar.
+Bekijk de afbeelding en maak een spel klaar.
 
 - Bij een afbeelding: Kies het aantal **Stukjes** (van 24 tot 1000), hoe makkelijk een stukje vastklikt (**Klikafstand**: **Makkelijk**, **Middel** of **Moeilijk**) en, als je wilt, **Met tijdmeting**. Ook **Vorm van de stukjes**.
-- **Start de ronde** opent de puzzel. Een lopende ronde kun je voortzetten. Zonder account, of zonder naam, wordt je eerst gevraagd of je een account hebt.
+- **Start het spel** opent de puzzel. Een lopend spel kun je voortzetten. Zonder account, of zonder naam, wordt je eerst gevraagd of je een account hebt.
 - **Delen** stuurt de afbeelding naar anderen. Een account zonder naam deelt niets.
-- Daaronder staan de rondes die met deze afbeelding zijn gespeeld.
-- **Verder** gaat verder met de jouwe; **Kijken** toont de ronde van een andere speler, die je niet kunt veranderen.
-- Toon de rondes als lijst of als kaarten.
+- Daaronder staan de spellen die met deze afbeelding zijn gespeeld.
+- **Verder** gaat verder met het jouwe; **Kijken** toont het spel van een andere speler, dat je niet kunt veranderen.
+- Toon de spellen als lijst of als kaarten.
 - Een admin stelt hier ook de **Klasse** (A, B of C) van wat openbaar is in en wijzigt **Naam en categorieën**.
-- Bij een eigen ronde verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet de ronde en de afbeelding en kan haar leggen, ook als ze privé zijn. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets. Alleen een ronde met klok heeft die.
+- Bij een eigen spel verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet het spel en de afbeelding en kan de afbeelding leggen, ook als ze privé zijn. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets. Alleen een spel met klok heeft die.

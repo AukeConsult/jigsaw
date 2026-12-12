@@ -11,7 +11,6 @@ import { PictureForm } from '../../components/picture-form/picture-form';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { SharePicture } from '../../components/share-picture/share-picture';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
-import { BackLink } from '../../../app/back-link/back-link';
 
 /**
  * The page of the route `/play/mine/picture/:id`, where a picture in the list of the user's pictures leads: **a picture that is there**, also a new one that was just saved on Add picture (the form then says so, and opens Advanced when the AI filled something). It frames the form of a picture (`play-picture-form`, the same form as Add picture) and
@@ -21,7 +20,7 @@ import { BackLink } from '../../../app/back-link/back-link';
  */
 @Component({
   selector: 'play-picture',
-  imports: [TranslocoDirective, RouterLink, PictureForm, OriginalNotice, PictureRounds, SharePicture, PackageMark, AdminClassify, BackLink],
+  imports: [TranslocoDirective, RouterLink, PictureForm, OriginalNotice, PictureRounds, SharePicture, PackageMark, AdminClassify],
   providers: [provideTranslocoScope('jigsawUser', 'play')],
   host: { class: 'd-block' },
   templateUrl: './picture.html',

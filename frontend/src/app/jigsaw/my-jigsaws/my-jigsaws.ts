@@ -189,8 +189,8 @@ export class MyJigsaws {
 
   /** the three choices of who sees a jigsaw, as the radio buttons of a row show them */
   protected readonly visibilityChoices: readonly { value: JigsawVisibility; icon: string; label: string; english: string }[] = [
-    { value: 'everyone', icon: 'bi-globe2', label: 'jigsawUser.visibilityEveryone', english: 'View public' },
-    { value: 'owner', icon: 'bi-lock', label: 'jigsawUser.visibilityOwner', english: 'View private' },
+    { value: 'everyone', icon: 'bi-globe2', label: 'jigsawUser.visibilityEveryone', english: 'Public' },
+    { value: 'owner', icon: 'bi-lock', label: 'jigsawUser.visibilityOwner', english: 'Private' },
     { value: 'hidden', icon: 'bi-eye-slash', label: 'jigsawUser.visibilityHidden', english: 'Hidden' },
   ];
   /** the jigsaw whose visibility is being saved (its radio buttons wait) */

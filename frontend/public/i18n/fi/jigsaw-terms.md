@@ -4,9 +4,9 @@
 
 ## 1. Käyttö omalla vastuulla
 
-Karin's jigsaw tarjotaan sellaisenaan. Käytät sitä omalla vastuullasi. Emme lupaa, että se on aina käytettävissä tai virheetön, tai että kuvat, kierrokset tai asetukset eivät koskaan häviä. Säilytä oma kopio sinulle tärkeistä kuvista. Lain sallimissa rajoissa emme vastaa sovelluksen käytöstä aiheutuvista menetyksistä tai vahingoista.
+Karin's jigsaw tarjotaan sellaisenaan. Käytät sitä omalla vastuullasi. Emme lupaa, että se on aina käytettävissä tai virheetön, tai että kuvat, pelit tai asetukset eivät koskaan häviä. Säilytä oma kopio sinulle tärkeistä kuvista. Lain sallimissa rajoissa emme vastaa sovelluksen käytöstä aiheutuvista menetyksistä tai vahingoista.
 
-**Karin's jigsaw ei ole kuvien kassakaappi.** Muut voivat nähdä minkä tahansa lisäämäsi kuvan, myös yksityisen: se, jolla on suora linkki kuvaan tai sen kierrokseen, voi nähdä sen, ja linkin voi välittää eteenpäin. Älä lisää kuvaa, jota muut eivät saa koskaan nähdä.
+**Karin's jigsaw ei ole kuvien kassakaappi.** Muut voivat nähdä minkä tahansa lisäämäsi kuvan, myös yksityisen: se, jolla on suora linkki kuvaan tai sen peliin, voi nähdä sen, ja linkin voi välittää eteenpäin. Älä lisää kuvaa, jota muut eivät saa koskaan nähdä.
 
 ## 2. Kuvasi ovat sinun
 
@@ -32,10 +32,10 @@ Emme koskaan itse myy kuviasi, ja käytämme niitä vain sovelluksen toimintaan.
 - säilytämme rajatun osan lisäksi koko lisäämäsi kuvan, jotta voit rajata sen uudelleen; vain sinä ja ylläpitäjämme voimme nähdä koko kuvan (tilillä, jolla ei ole kirjautumista, kaikki tiliä käyttävät näkevät sen), kameran tiedostoon kirjoittamia tietoja (kuten kuvauspaikkaa) ei säilytetä, ja koko kuva poistetaan, kun poistat kuvan,
 - lisäämäsi kuva, myös yksityinen ja piilotettu, lähetetään tekoälypalveluun (OpenAI), joka ehdottaa nimeä ja luokkia, ja nimi ja kuvaus käännettäviksi sovelluksen muille kielille,
 - muut voivat nähdä ja pelata kuvaa, jonka teet julkiseksi, jaat tai lisäät pakettiin,
-- kun pelaat tai lisäät kuvia antamatta nimeä, teemme selaimellesi avoimen vierastilin; siltä ei voi jakaa mitään, ja se voidaan poistaa kierroksineen ja kuvineen, kun sitä ei ole käytetty 30 päivään,
+- kun pelaat tai lisäät kuvia antamatta nimeä, teemme selaimellesi avoimen vierastilin; siltä ei voi jakaa mitään, ja se voidaan poistaa peleineen ja kuvineen, kun sitä ei ole käytetty 30 päivään,
 - Jaa-toiminnolla tehty linkki näyttää kuvan siellä, minne julkaiset sen, ja se sivusto säilyttää oman kopionsa,
 - tili on avoin, kunnes vahvistat sen kirjautumisella: kuka tahansa voi valita avoimen nimellisen tilin, nähdä kaiken siinä, muuttaa sitä ja poistaa sen,
-- ylläpitäjämme voivat katsella, muuttaa tai poistaa kuvia, kierroksia ja tilejä, myös yksityisiä ja piilotettuja, palvelun ylläpitämiseksi tai valitusten käsittelemiseksi.
+- ylläpitäjämme voivat katsella, muuttaa tai poistaa kuvia, pelejä ja tilejä, myös yksityisiä ja piilotettuja, palvelun ylläpitämiseksi tai valitusten käsittelemiseksi.
 
 Henkilötietojen käsittelystä kerrotaan [tietosuojaselosteessa](/play/info/privacy).
 
@@ -65,7 +65,7 @@ Voimme poistaa kuvan tai paketin tai sulkea tilin, joka rikkoo näitä ehtoja ta
 
 Voit poistaa omat kuvasi milloin tahansa.
 
-Voit poistaa tilisi milloin tahansa tilisivulla. Sen kuvat, valmiiksi leikatut palapelit ja kierrokset poistetaan tilin mukana, myös se, mitä muut ovat kuvilla pelanneet, ja lisäämäsi tai ostamasi paketit katoavat myös. Tätä ei voi perua. Julkaisija poistaa ensin omat pakettinsa. Keskitettyä kirjautumistiliä, jota useat sovelluksemme käyttävät, ei poisteta sen mukana; kirjoita meille, jos haluat sen poistettavan.
+Voit poistaa tilisi milloin tahansa tilisivulla. Sen kuvat, valmiiksi leikatut palapelit ja pelit poistetaan tilin mukana, myös se, mitä muut ovat kuvilla pelanneet, ja lisäämäsi tai ostamasi paketit katoavat myös. Tätä ei voi perua. Julkaisija poistaa ensin omat pakettinsa. Keskitettyä kirjautumistiliä, jota useat sovelluksemme käyttävät, ei poisteta sen mukana; kirjoita meille, jos haluat sen poistettavan.
 
 **Jos ostamasi paketti tai sen kuva poistetaan, saat rahasi takaisin.** Tämä koskee sekä meidän että julkaisijan tekemää poistoa. Saat takaisin paketin koko hinnan. Julkaisija maksaa hyvityksen.
 

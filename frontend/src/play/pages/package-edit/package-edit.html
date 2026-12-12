@@ -6,8 +6,7 @@
     <!-- nothing of the editor is shown until the package has been read: it may not be theirs to change -->
     <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
   } @else {
-    <a class="link-action" routerLink="/play/mine/packages"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.feed.back') || 'Back to the list' }}</a>
-    <div class="d-flex flex-wrap align-items-center gap-2 my-2">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <h1 class="page-title mb-0 text-break"><i class="bi bi-box-seam me-2" aria-hidden="true"></i>{{ heading() || (id ? '' : (t('play.feed.newPackage') || 'New package')) }}</h1>
       @if (page.item()) {
         <span class="badge text-bg-light border">{{ price() || (t('play.feed.free') || 'Free') }}</span>

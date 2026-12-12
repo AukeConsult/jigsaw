@@ -8,19 +8,19 @@
       <div class="alert alert-info py-2 small" role="status"><i class="bi bi-eye me-1" aria-hidden="true"></i>{{ t('play.notYours') || 'This picture is not yours: you can look at it, but not change it.' }}</div>
     } @else if (n.locked()) {
       <!-- the picture is the user's own, but rounds have been played of it -->
-      <div class="alert alert-info py-2 small" role="status"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('play.hasRounds') || 'Rounds have been played of this picture: its picture, size and cut can not be changed. The rest can.' }}</div>
+      <div class="alert alert-info py-2 small" role="status"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('play.hasRounds') || 'Games have been played of this picture: its picture, size and cut can not be changed. The rest can.' }}</div>
       <!-- the owner can take all the rounds away, also other players', and then change everything (asked first) -->
       @if (n.confirmingReset()) {
         <div class="alert alert-danger py-2 small" role="alert">
-          {{ t('jigsawPage.resetAsk') || 'Delete all the rounds of this jigsaw for good, also other players’? Then the picture, the size and the difficulty can be changed.' }}
+          {{ t('jigsawPage.resetAsk') || 'Delete all the games of this jigsaw for good, also other players’? Then the picture, the size and the difficulty can be changed.' }}
           <div class="d-flex gap-1 mt-2">
-            <button type="button" class="btn btn-sm btn-danger" [disabled]="n.saving()" (click)="resetRounds()">{{ t('jigsawPage.yesReset') || 'Yes, delete the rounds' }}</button>
+            <button type="button" class="btn btn-sm btn-danger" [disabled]="n.saving()" (click)="resetRounds()">{{ t('jigsawPage.yesReset') || 'Yes, delete the games' }}</button>
             <button type="button" class="btn btn-sm btn-outline-secondary" (click)="n.confirmingReset.set(false)">{{ t('jigsawPage.cancel') || 'Cancel' }}</button>
           </div>
         </div>
       } @else {
         <div class="mb-3">
-          <button type="button" class="link-action danger" (click)="n.confirmingReset.set(true)"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>{{ t('jigsawPage.resetRounds') || 'Delete all rounds to change them' }}</button>
+          <button type="button" class="link-action danger" (click)="n.confirmingReset.set(true)"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>{{ t('jigsawPage.resetRounds') || 'Delete all games to change them' }}</button>
         </div>
       }
     }

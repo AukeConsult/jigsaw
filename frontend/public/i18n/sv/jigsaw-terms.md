@@ -4,9 +4,9 @@
 
 ## 1. Användning på egen risk
 
-Karin's jigsaw tillhandahålls i befintligt skick. Du använder den på egen risk. Vi lovar inte att den alltid är tillgänglig eller felfri, eller att bilder, omgångar eller inställningar aldrig går förlorade. Spara en egen kopia av bilder du bryr dig om. Så långt lagen tillåter ansvarar vi inte för förlust eller skada till följd av att appen används.
+Karin's jigsaw tillhandahålls i befintligt skick. Du använder den på egen risk. Vi lovar inte att den alltid är tillgänglig eller felfri, eller att bilder, spel eller inställningar aldrig går förlorade. Spara en egen kopia av bilder du bryr dig om. Så långt lagen tillåter ansvarar vi inte för förlust eller skada till följd av att appen används.
 
-**Karin's jigsaw är inget kassaskåp för bilder.** En bild du lägger till kan ses av andra, även en privat: den som har en direktlänk till den, eller till en omgång av den, kan se den, och en länk kan skickas vidare. Lägg inte till en bild som andra aldrig får se.
+**Karin's jigsaw är inget kassaskåp för bilder.** En bild du lägger till kan ses av andra, även en privat: den som har en direktlänk till den, eller till ett spel med den, kan se den, och en länk kan skickas vidare. Lägg inte till en bild som andra aldrig får se.
 
 ## 2. Dina bilder är dina
 
@@ -32,10 +32,10 @@ Vi säljer aldrig dina bilder själva, och vi använder dem bara för att driva 
 - sparar vi förutom utsnittet hela bilden du lade in, så att du kan beskära den på nytt; bara du och våra administratörer kan se hela bilden (i ett konto utan inloggning kan alla som använder kontot se den), det kameran skrev in i filen (som var den togs) sparas inte, och den tas bort när du tar bort bilden,
 - skickas en bild du lägger in, även privata och dolda, till en AI-tjänst (OpenAI) som föreslår namn och kategorier, och namnet och beskrivningen för att översätta dem till appens andra språk,
 - kan en bild du gör offentlig, delar eller lägger i ett paket ses och spelas av andra,
-- när du spelar eller lägger till bilder utan att ange namn skapar vi ett öppet gästkonto för din webbläsare; inget i det kan delas, och det kan tas bort med sina rundor och bilder när det inte använts på 30 dagar,
+- när du spelar eller lägger till bilder utan att ange namn skapar vi ett öppet gästkonto för din webbläsare; inget i det kan delas, och det kan tas bort med sina spel och bilder när det inte använts på 30 dagar,
 - en länk som görs med Dela visar bilden där du lägger ut den, och den webbplatsen behåller en egen kopia,
 - är ett konto öppet tills du verifierar det med en inloggning: vem som helst kan välja ett öppet konto med namn, se allt i det, ändra det och radera det,
-- kan våra administratörer se, ändra eller ta bort bilder, rundor och konton, även privata och dolda, för att driva tjänsten eller hantera klagomål.
+- kan våra administratörer se, ändra eller ta bort bilder, spel och konton, även privata och dolda, för att driva tjänsten eller hantera klagomål.
 
 Hur vi hanterar personuppgifter står i [integritetspolicyn](/play/info/privacy).
 
@@ -65,7 +65,7 @@ Vi får ta bort en bild eller ett paket, eller stänga ett konto, som bryter mot
 
 Du kan när som helst radera dina egna bilder.
 
-Du kan när som helst radera ditt konto, på kontosidan. Dess bilder, färdigskurna pussel och rundor tas bort med det, även det andra har spelat på bilderna, och de paket du har lagt till eller köpt försvinner också. Det går inte att ångra. En utgivare raderar först sina egna paket. Det centrala inloggningskontot, som flera av våra appar delar, raderas inte med det; skriv till oss om du vill få det raderat.
+Du kan när som helst radera ditt konto, på kontosidan. Dess bilder, färdigskurna pussel och spel tas bort med det, även det andra har spelat på bilderna, och de paket du har lagt till eller köpt försvinner också. Det går inte att ångra. En utgivare raderar först sina egna paket. Det centrala inloggningskontot, som flera av våra appar delar, raderas inte med det; skriv till oss om du vill få det raderat.
 
 **Om ett paket du har köpt, eller en bild i det, tas bort får du pengarna tillbaka.** Det gäller oavsett om det är vi eller utgivaren som tar bort det. Du får tillbaka hela priset för paketet. Utgivaren står för återbetalningen.
 

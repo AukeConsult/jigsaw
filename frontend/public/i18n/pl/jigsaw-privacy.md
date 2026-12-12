@@ -10,7 +10,7 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 - Karin's jigsaw nie używa plików cookie.
 - Nie używamy reklam, analityki ani narzędzi śledzących i nie sprzedajemy twoich danych.
 - **Konto jest otwarte, dopóki nie zweryfikujesz go logowaniem. Nie umieszczaj niczego prywatnego na koncie otwartym.**
-- **To nie jest sejf na obrazki: każdy dodany przez ciebie obrazek mogą zobaczyć inni, także prywatne, ci, którzy mają bezpośredni link do niego albo do jego rundy.**
+- **To nie jest sejf na obrazki: każdy dodany przez ciebie obrazek mogą zobaczyć inni, także prywatne, ci, którzy mają bezpośredni link do niego albo do gry z nim.**
 - Obrazki, które dodajesz, są wysyłane do usługi AI (OpenAI), **także prywatne i ukryte**.
 - Nasza baza danych znajduje się w Stanach Zjednoczonych.
 
@@ -26,11 +26,11 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 
 **Twoje obrazki:** obrazek tak, jak go wyciąłeś, jego małą kopię, **cały dodany przez ciebie obrazek** (abyś mógł wyciąć go ponownie), nazwę wybranego przez ciebie pliku, jego nazwę, opis, kategorie, tłumaczenia, rozmiar, kto może go widzieć, twoje konto i daty. To, co aparat zapisał w pliku, na przykład miejsce wykonania zdjęcia, nie jest przechowywane przez aplikację.
 
-**Twoja gra:** twoje rundy (gdzie leżą elementy, czasy, czy ułożone lub prywatne), ulubione, pakiety, które dodałeś lub kupiłeś (data i cena; obecnie za pakiety nie pobiera się opłat), to, co publikujesz jako wydawca, oraz zapis tego, ile AI zostało użyte dla twoich obrazków.
+**Granie:** twoje gry (gdzie leżą elementy, czasy, czy ułożone lub prywatne), ulubione, pakiety, które dodałeś lub kupiłeś (data i cena; obecnie za pakiety nie pobiera się opłat), to, co publikujesz jako wydawca, oraz zapis tego, ile AI zostało użyte dla twoich obrazków.
 
 **Jeśli płacisz za pełną licencję**, płacisz w formularzu Stripe: nigdy nie otrzymujemy ani nie przechowujemy numeru twojej karty. Prowadzimy zapis pieniędzy: identyfikator płatności w Stripe, identyfikator twojego konta, co kupiono, kwotę i walutę, czy zapłacono, czy zwrócono, i kiedy. Twoje konto zapisuje, że ma licencję i od kiedy. Zapisuje też, kiedy ostatnio upubliczniono obrazek dzięki licencji. Dowiadujesz się o tym tylko ty.
 
-**Logi techniczne:** gdy twoje urządzenie łączy się z usługą, my i nasz dostawca Google otrzymujemy twój adres IP, to, o co poproszono, czas oraz informacje o twojej przeglądarce. Link do prywatnego obrazka zawiera jego klucz, który dlatego pojawia się w logach. Link do wyzwania zawiera identyfikator jego rundy, który też się tam pojawia. Aby powstrzymać zalew nowych kont gości, liczymy je według adresu IP przez około godzinę, nie zapisując go.
+**Logi techniczne:** gdy twoje urządzenie łączy się z usługą, my i nasz dostawca Google otrzymujemy twój adres IP, to, o co poproszono, czas oraz informacje o twojej przeglądarce. Link do prywatnego obrazka zawiera jego klucz, który dlatego pojawia się w logach. Link do wyzwania zawiera identyfikator jego gry, który też się tam pojawia. Aby powstrzymać zalew nowych kont gości, liczymy je według adresu IP przez około godzinę, nie zapisując go.
 
 **Od innych:** jeśli logujesz się przez Google, otrzymujemy z twojego konta Google twoje imię, adres e-mail i obrazek profilowy. Jeśli ktoś doda obrazek, na którym się znajdujesz, mamy ten obrazek; możesz poprosić nas o jego usunięcie.
 
@@ -43,16 +43,16 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 **Obrazki**
 
 - **Publiczne:** wszyscy, z twoją nazwą lub aliasem.
-- **Prywatne:** ty, osoby, które mają na nim rundę, każdy, komu wyślesz jego link, oraz administratorzy.
-- **Ukryte:** ty, osoby, które mają na nim rundę, oraz administratorzy.
+- **Prywatne:** ty, osoby, które mają grę z nim, każdy, komu wyślesz jego link, oraz administratorzy.
+- **Ukryte:** ty, osoby, które mają grę z nim, oraz administratorzy.
 
 Każdy, kto może zobaczyć obrazek, może też otrzymać nazwę wybranego przez ciebie pliku. Cały dodany przez ciebie obrazek jest dla ciebie i administratorów, z tym że na koncie otwartym może go zobaczyć każdy, kto z tego konta korzysta. Obrazek w pakiecie mogą też zobaczyć ci, którzy mają pakiet, a jego plik obrazka każdy, kto zna jego adres.
 
-**Rundy:** runda publiczna pokazuje twoją nazwę, postęp i czas innym osobom, które mogą otworzyć obrazek. Runda prywatna jest widoczna na liście tylko dla ciebie i administratorów, ale kto dostanie link do wyzwania dla niej, może zobaczyć ją i jej obrazek oraz w nią grać. Runda prywatnego obrazka jest zawsze prywatna. Rundy konta bez imienia są zawsze prywatne. Z imieniem nowa runda jest publiczna, chyba że wybierzesz inaczej. Wszystkie rundy wyzwania są razem publiczne albo prywatne: gdy podejmujesz publiczne wyzwanie, twoja runda też jest publiczna, a autor wyzwania może to zmienić dla wszystkich jego rund (rundy konta bez imienia pozostają prywatne).
+**Gry:** gra publiczna pokazuje twoją nazwę, postęp i czas innym osobom, które mogą otworzyć obrazek. Gra prywatna jest widoczna na liście tylko dla ciebie i administratorów, ale kto dostanie link do wyzwania dla niej, może zobaczyć ją i jej obrazek oraz w nią grać. Gra z prywatnym obrazkiem jest zawsze prywatna. Gry konta bez imienia są zawsze prywatne. Z imieniem nowa gra jest publiczna, chyba że wybierzesz inaczej. Wszystkie gry wyzwania są razem publiczne albo prywatne: gdy podejmujesz publiczne wyzwanie, twoja gra też jest publiczna, a autor wyzwania może to zmienić dla wszystkich jego gier (gry konta bez imienia pozostają prywatne).
 
-**Linki, które udostępniasz:** kto dostanie link do prywatnego obrazka, może go oglądać i w niego grać. Link zawiera tylko to, co jest udostępniane, a dla prywatnego obrazka jego klucz. Link do wyzwania pokazuje obrazek, twoją nazwę i twój wynik i pozwala grać każdemu, kto go ma, także gdy obrazek lub runda są prywatne; można go przekazać dalej, a zatrzymać go może tylko usunięcie rundy. Serwis społecznościowy, który pokazuje podgląd, przechowuje własną kopię.
+**Linki, które udostępniasz:** kto dostanie link do prywatnego obrazka, może go oglądać i w niego grać. Link zawiera tylko to, co jest udostępniane, a dla prywatnego obrazka jego klucz. Link do wyzwania pokazuje obrazek, twoją nazwę i twój wynik i pozwala grać każdemu, kto go ma, także gdy obrazek lub gra są prywatne; można go przekazać dalej, a zatrzymać go może tylko usunięcie gry. Serwis społecznościowy, który pokazuje podgląd, przechowuje własną kopię.
 
-**Nasi administratorzy** mogą oglądać, zmieniać i usuwać obrazki, rundy i konta, także prywatne i ukryte, aby prowadzić usługę i rozpatrywać skargi. Osoby zarządzające naszym projektem Google mają też dostęp do przechowywanych danych.
+**Nasi administratorzy** mogą oglądać, zmieniać i usuwać obrazki, gry i konta, także prywatne i ukryte, aby prowadzić usługę i rozpatrywać skargi. Osoby zarządzające naszym projektem Google mają też dostęp do przechowywanych danych.
 
 ## 4. Kto jeszcze otrzymuje dane
 
@@ -77,7 +77,7 @@ Baza danych i pliki są prywatne: aplikacja dociera do nich tylko przez naszą w
 
 ## 6. Dlaczego możemy używać danych
 
-- **Aby świadczyć usługę, o którą prosisz** (umowa): konta, obrazki, rundy, udostępnianie i pakiety.
+- **Aby świadczyć usługę, o którą prosisz** (umowa): konta, obrazki, gry, udostępnianie i pakiety.
 - **Nasz prawnie uzasadniony interes:** utrzymanie bezpieczeństwa i działania usługi, powstrzymywanie nadużyć, ochrona osób, których prawa może naruszać obrazek, oraz używanie AI, aby obrazki można było znajdować i rozumieć we wszystkich językach aplikacji.
 - **Aby spełnić obowiązki prawne**, gdy wymaga tego prawo.
 
@@ -85,8 +85,8 @@ Baza danych i pliki są prywatne: aplikacja dociera do nich tylko przez naszą w
 
 ## 7. Jak długo je przechowujemy i usuwanie
 
-- Obrazki, rundy i konta są przechowywane, dopóki ich nie usuniesz. Usunięcie obrazka usuwa też rundy wszystkich osób na nim.
-- **Usuń moje konto**, na stronie konta, usuwa twoje obrazki (razem z rundami innych osób na nich), twoje rundy, ulubione, oferty i wpisy na blogu, obrazek konta, listę pakietów i zapisy AI. Wydawca najpierw usuwa swoje pakiety, a inne logowania na koncie są usuwane najpierw.
+- Obrazki, gry i konta są przechowywane, dopóki ich nie usuniesz. Usunięcie obrazka usuwa też gry wszystkich osób z tym obrazkiem.
+- **Usuń moje konto**, na stronie konta, usuwa twoje obrazki (razem z grami innych osób z tymi obrazkami), twoje gry, ulubione, oferty i wpisy na blogu, obrazek konta, listę pakietów i zapisy AI. Wydawca najpierw usuwa swoje pakiety, a inne logowania na koncie są usuwane najpierw.
 - **Zapisy płatności są przechowywane także po usunięciu konta**, ponieważ wymagają tego przepisy o rachunkowości.
 - Konto gościa bez imienia może zostać usunięte, gdy nie było używane przez 30 dni; może to potrwać dłużej.
 - **Konto centralnego logowania nie jest usuwane razem z twoim kontem układanki**, ponieważ jest wspólne dla kilku naszych aplikacji. Napisz do nas, jeśli chcesz je usunąć.

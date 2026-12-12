@@ -14,7 +14,6 @@ import { MyLogonUsers } from '../../../app/logons/my-logon-users/my-logon-users'
 import { UserLogins } from '../../../app/logons/user-logins/user-logins';
 import { JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, USER_NAME_MAX } from '../../../app/models/shared/jigsaw-user';
 import { AccountEdit } from '../../../app/jigsaw/account-edit';
-import { BackLink } from '../../../app/back-link/back-link';
 import { LicenseCard } from '../../../app/payments/license-card/license-card';
 import { LogonReturn } from '../../../app/models/shared/logon';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -27,7 +26,7 @@ import { map } from 'rxjs';
  */
 @Component({
   selector: 'play-account',
-  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, BackLink, LicenseCard],
+  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, LicenseCard],
   providers: [provideTranslocoScope('play', 'userLevels'), AccountEdit],
   host: { class: 'd-block' },
   templateUrl: './account.html',

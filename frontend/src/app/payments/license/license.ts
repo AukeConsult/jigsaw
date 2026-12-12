@@ -1,7 +1,6 @@
 import { Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { BackLink } from '../../back-link/back-link';
 import { AppUpdate } from '../../core/app-update';
 import { LanguageService } from '../../core/language.service';
 import { preferenceSignal } from '../../core/preferences';
@@ -24,7 +23,7 @@ const ASK_TIMES = 15;
  */
 @Component({
   selector: 'app-license',
-  imports: [TranslocoDirective, RouterLink, BackLink, StripeElement],
+  imports: [TranslocoDirective, RouterLink, StripeElement],
   providers: [provideTranslocoScope('payments')],
   host: { class: 'd-block' },
   templateUrl: './license.html',

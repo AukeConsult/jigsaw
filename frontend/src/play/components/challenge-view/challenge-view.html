@@ -1,10 +1,10 @@
 <ng-container *transloco="let t">
   @switch (state()) {
     @case ('failed') {
-      <div class="alert alert-warning py-2 small" role="alert">{{ t('play.roundsFailed') || 'Could not read the rounds: try again.' }}</div>
+      <div class="alert alert-warning py-2 small" role="alert">{{ t('play.roundsFailed') || 'Could not read the games: try again.' }}</div>
     }
     @case ('gone') {
-      <div class="alert alert-warning" role="alert">{{ t('play.challengeGone') || 'This round can not be shown: it may be deleted or hidden.' }}</div>
+      <div class="alert alert-warning" role="alert">{{ t('play.challengeGone') || 'This game can not be shown: it may be deleted or hidden.' }}</div>
     }
     @case ('shown') {
       @if (jigsaw(); as j) {
@@ -44,7 +44,7 @@
               <button type="button" class="btn btn-main btn-primary" disabled><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
               <p class="small mt-2 mb-0" role="status">
                 @switch (why) {
-                  @case ('untimed') { {{ t('play.challengeNoClock') || 'This round was played without a clock, so it can not be taken as a challenge.' }} }
+                  @case ('untimed') { {{ t('play.challengeNoClock') || 'This game was played without a clock, so it can not be taken as a challenge.' }} }
                   @case ('own') { {{ t('play.challengeOwn') || 'This is your own challenge: others take it with this button.' }} }
                   @case ('solved') { {{ t('play.challengeSolvedAlready') || 'You have solved this already, so you can not take this challenge.' }} }
                 }

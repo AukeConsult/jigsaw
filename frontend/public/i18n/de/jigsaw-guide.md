@@ -4,9 +4,9 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 
 ## Spielen
 
-- [Runden](/play/info/help/rounds)
+- [Spiele](/play/info/help/rounds)
 - [Herausforderung](/play/info/help/challenge)
-- [Bild und Runden](/play/info/help/picture)
+- [Bild und Spiele](/play/info/help/picture)
 - [Vor dem Puzzle](/play/info/help/round)
 - [Das Puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
@@ -20,7 +20,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - [Meine Bilder](/play/info/help/mine/pictures)
 - [Dein Bild](/play/info/help/mine/picture)
 - [Meine Pakete](/play/info/help/mine/my-packages)
-- [Meine Runden](/play/info/help/mine/rounds)
+- [Meine Spiele](/play/info/help/mine/rounds)
 
 ## Konto
 
@@ -41,8 +41,8 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 
 ## Gut zu wissen
 
-- Mit der [Volllizenz](/play/info/help/license) kannst du selbst ein Bild pro Tag auf **Öffentlich zeigen** stellen, damit alle es spielen können. Um mehr zu veröffentlichen, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum. Die Volllizenz kommt bald.
+- Mit der [Volllizenz](/play/info/help/license) kannst du selbst ein Bild pro Tag auf **Öffentlich** stellen, damit alle es spielen können. Um mehr zu veröffentlichen, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum. Die Volllizenz kommt bald.
 - Du kannst ein privates Bild auch mit Freunden teilen: Tippe darunter auf **Teilen**. Jeder, der den Link bekommt, kann es spielen. Dort, wo du den Link veröffentlichst, wird das Bild gezeigt.
-- **Karin's jigsaw ist kein Tresor.** Ein privates Bild steht nicht in den Listen anderer, aber wer einen direkten Link zu ihm oder zu einer Runde davon hat, kann es sehen, und ein Link kann weitergegeben werden.
+- **Karin's jigsaw ist kein Tresor.** Ein privates Bild steht nicht in den Listen anderer, aber wer einen direkten Link zu ihm oder zu einem Spiel damit hat, kann es sehen, und ein Link kann weitergegeben werden.
 - Du kannst ohne Angabe eines Namens spielen und Bilder hinzufügen. Sie werden für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung entfernt. Gib deinen Namen an, um sie zu behalten. Ein Konto ohne Namen teilt nichts. Ein Konto mit Namen ist erst privat, wenn du es mit einer Anmeldung bestätigt hast.
 - Tippe auf der Startseite auf ein Bild, um es zu spielen. Um ein eigenes Bild zu ändern, tippe auf der Seite, die sich öffnet, auf **Bearbeiten oder löschen** oder suche es unter **Meine Bilder**.

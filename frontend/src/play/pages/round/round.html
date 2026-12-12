@@ -1,7 +1,6 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
-  <!-- on top, where it is seen at once: Back to where one came from, and for the owner and an admin the way to the page where it is changed or deleted -->
-  <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-    <app-back-link />
+  <!-- on top, where it is seen at once: for the owner and an admin the way to the page where it is changed or deleted -->
+  <div class="d-flex justify-content-end align-items-center gap-2 mb-2">
     @if (mayChange() && state() !== 'opening' && state() !== 'missing') {
       <a class="btn btn-sm btn-outline-primary" [routerLink]="['/play/mine/picture', id]" [queryParams]="{ from: 'round' }"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{{ t('play.editOrDelete') || 'Edit or delete' }}</a>
     }
@@ -43,7 +42,7 @@
               @switch (played()) {
                 @case ('going') { {{ t('jigsawPage.continue') || 'Continue' }} }
                 @case ('solved') { {{ t('jigsawPage.look') || 'Look' }} }
-                @default { {{ t('jigsawPage.startGo') || 'Start the round' }} }
+                @default { {{ t('jigsawPage.startGo') || 'Start the game' }} }
               }
             </button>
             <button type="button" class="btn btn-outline-secondary" (click)="back()">{{ t('jigsawPage.cancel') || 'Cancel' }}</button>
@@ -96,7 +95,7 @@
       <p class="tiny text-body-secondary text-center mt-2 mb-0">
         <i class="bi bi-people me-1" aria-hidden="true"></i>
         @if (c.rounds) {
-          {{ t('play.playedBy', { rounds: c.rounds, players: c.players }) || 'Rounds played: ' + c.rounds + ', by ' + c.players }}
+          {{ t('play.playedBy', { rounds: c.rounds, players: c.players }) || 'Games played: ' + c.rounds + ', by ' + c.players }}
         } @else {
           {{ t('play.notPlayed') || 'Nobody has played it yet.' }}
         }

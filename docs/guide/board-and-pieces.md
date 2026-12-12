@@ -48,7 +48,7 @@ Everything goes through `Puzzle` (`functions/src/models/shared/puzzle.ts`), and 
 - **a bond is never broken** (`Plays.bondsError`): pieces that are neighbours in the picture and lie exactly right to each other cannot be pulled apart (409);
 - `matched`, the count and `solved` are worked out from the places.
 
-**Reset round** (`POST .../plays/:playId/restart`, `Plays.restart`): the same round and player, the pieces scattered anew, no time played. This is the only thing that ends a group.
+**Reset game** (`POST .../plays/:playId/restart`, `Plays.restart`): the same round and player, the pieces scattered anew, no time played. This is the only thing that ends a group.
 
 ## 5. Why a piece cannot be lost
 

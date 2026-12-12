@@ -395,7 +395,7 @@ export class NewPicture {
       this.played.set(false);
       return true;
     } catch {
-      this.error.set(tr('jigsawPage.couldNotResetRounds', 'Could not take away the rounds: only its owner can.'));
+      this.error.set(tr('jigsawPage.couldNotResetRounds', 'Could not take away the games: only its owner can.'));
       return false;
     } finally {
       this.saving.set(false);
@@ -617,7 +617,7 @@ export class NewPicture {
       this.savedId.set(id);
       return true;
     } catch (err) {
-      this.error.set(refusalText(err, tr('play.picture.couldNotChange', 'Could not save the changes: only the owner can change a picture, and not its picture once rounds have been played.')));
+      this.error.set(refusalText(err, tr('play.picture.couldNotChange', 'Could not save the changes: only the owner can change a picture, and not its picture once games have been played.')));
       return false;
     } finally {
       this.saving.set(false);

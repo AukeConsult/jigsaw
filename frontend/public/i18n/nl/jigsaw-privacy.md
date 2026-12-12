@@ -10,7 +10,7 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 - Karin's jigsaw gebruikt geen cookies.
 - We gebruiken geen reclame-, analyse- of volgsystemen en we verkopen je gegevens niet.
 - **Een account is open totdat je het met een login bevestigt. Zet niets privé in een open account.**
-- **Dit is geen kluis voor afbeeldingen: elke afbeelding die je toevoegt, ook een privé-afbeelding, kan worden gezien door wie een directe link naar de afbeelding of naar een ronde ervan heeft.**
+- **Dit is geen kluis voor afbeeldingen: elke afbeelding die je toevoegt, ook een privé-afbeelding, kan worden gezien door wie een directe link naar de afbeelding of naar een spel ermee heeft.**
 - Afbeeldingen die je toevoegt, worden naar een AI-dienst (OpenAI) gestuurd, **ook privé- en verborgen afbeeldingen**.
 - Onze database staat in de Verenigde Staten.
 
@@ -26,11 +26,11 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 **Je afbeeldingen:** de afbeelding zoals je die hebt uitgesneden, een kleine kopie, **de hele afbeelding die je toevoegde** (zodat je opnieuw kunt uitsnijden), de naam van het gekozen bestand, naam, beschrijving, categorieën, vertalingen, formaat, wie haar mag zien, je account en datums. Wat de camera in het bestand schreef, zoals waar de foto is gemaakt, bewaart de app niet.
 
-**Je spel:** je rondes (waar de stukjes liggen, tijden, of ze opgelost of privé zijn), favorieten, pakketten die je hebt toegevoegd of gekocht (datum en prijs; voor pakketten wordt nu niets in rekening gebracht), wat je als uitgever publiceert, en een overzicht van hoeveel de AI voor je afbeeldingen is gebruikt.
+**Wat je speelt:** je spellen (waar de stukjes liggen, tijden, of ze opgelost of privé zijn), favorieten, pakketten die je hebt toegevoegd of gekocht (datum en prijs; voor pakketten wordt nu niets in rekening gebracht), wat je als uitgever publiceert, en een overzicht van hoeveel de AI voor je afbeeldingen is gebruikt.
 
 **Betaal je voor de volledige licentie**, dan doe je dat in het formulier van Stripe: wij ontvangen en bewaren je kaartnummer nooit. We houden bij wat er met het geld is gebeurd: de id van de betaling bij Stripe, de id van je account, wat er is gekocht, bedrag en valuta, of het is betaald of terugbetaald, en wanneer. Je account onthoudt dat het de licentie heeft en sinds wanneer. Het onthoudt ook wanneer je voor het laatst met de licentie een afbeelding openbaar maakte. Dat krijg alleen jij te horen.
 
-**Technische logboeken:** als je apparaat met de dienst praat, ontvangen wij en onze leverancier Google je IP-adres, wat werd gevraagd, de tijd en informatie over de browser. Een link naar een privé-afbeelding bevat een sleutel, die daarom in de logboeken staat. Een uitdagingslink bevat de id van de ronde, die daar ook in staat. Om stortvloeden van nieuwe gastaccounts te stoppen, tellen we ze ongeveer een uur per IP-adres zonder dit op te slaan.
+**Technische logboeken:** als je apparaat met de dienst praat, ontvangen wij en onze leverancier Google je IP-adres, wat werd gevraagd, de tijd en informatie over de browser. Een link naar een privé-afbeelding bevat een sleutel, die daarom in de logboeken staat. Een uitdagingslink bevat de id van het spel, die daar ook in staat. Om stortvloeden van nieuwe gastaccounts te stoppen, tellen we ze ongeveer een uur per IP-adres zonder dit op te slaan.
 
 **Van anderen:** log je in met Google, dan krijgen we naam, e-mailadres en profielfoto uit je Google-account. Voegt iemand een afbeelding toe waarop jij staat, dan hebben wij die afbeelding; je kunt ons vragen haar te verwijderen.
 
@@ -43,16 +43,16 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 **Afbeeldingen**
 
 - **Openbaar:** iedereen, met je naam of alias.
-- **Privé:** jij, wie er een ronde op heeft, iedereen aan wie je de link stuurt, en beheerders.
-- **Verborgen:** jij, wie er een ronde op heeft, en beheerders.
+- **Privé:** jij, wie er een spel mee heeft, iedereen aan wie je de link stuurt, en beheerders.
+- **Verborgen:** jij, wie er een spel mee heeft, en beheerders.
 
 Wie een afbeelding kan zien, kan ook de naam van het gekozen bestand krijgen. De hele toegevoegde afbeelding is voor jou en beheerders, maar in een open account kan iedereen die het account gebruikt haar zien. Een afbeelding in een pakket is ook zichtbaar voor wie het pakket heeft, en het bestand voor iedereen die het adres heeft.
 
-**Rondes:** een openbare ronde toont je naam, voortgang en tijd aan anderen die de afbeelding kunnen openen. Een privéronde staat alleen in de lijsten van jou en beheerders, maar wie er een uitdagingslink naar krijgt, kan haar en de afbeelding zien en leggen. Een ronde van een privéafbeelding is altijd privé. Rondes van een account zonder naam zijn altijd privé. Met naam is een nieuwe ronde openbaar, tenzij je anders kiest. Alle rondes van een uitdaging zijn samen openbaar of privé: ga je een openbare uitdaging aan, dan is jouw ronde ook openbaar, en de maker van de uitdaging kan dit voor alle rondes erin wijzigen (rondes van een account zonder naam blijven privé).
+**Spellen:** een openbaar spel toont je naam, voortgang en tijd aan anderen die de afbeelding kunnen openen. Een privéspel staat alleen in de lijsten van jou en beheerders, maar wie er een uitdagingslink naar krijgt, kan het spel en de afbeelding zien en leggen. Een spel met een privéafbeelding is altijd privé. Spellen van een account zonder naam zijn altijd privé. Met naam is een nieuw spel openbaar, tenzij je anders kiest. Alle spellen van een uitdaging zijn samen openbaar of privé: ga je een openbare uitdaging aan, dan is jouw spel ook openbaar, en de maker van de uitdaging kan dit voor alle spellen erin wijzigen (spellen van een account zonder naam blijven privé).
 
-**Links die je deelt:** wie de link naar een privé-afbeelding krijgt, kan haar bekijken en leggen. Een link bevat alleen wat gedeeld wordt en bij een privé-afbeelding de sleutel. Een uitdagingslink toont de afbeelding, je naam en je resultaat en laat wie de link heeft spelen, ook als de afbeelding of de ronde privé is; hij kan worden doorgestuurd, en alleen de ronde verwijderen stopt hem. Een sociale site die een voorbeeld toont, houdt een eigen kopie.
+**Links die je deelt:** wie de link naar een privé-afbeelding krijgt, kan haar bekijken en leggen. Een link bevat alleen wat gedeeld wordt en bij een privé-afbeelding de sleutel. Een uitdagingslink toont de afbeelding, je naam en je resultaat en laat wie de link heeft spelen, ook als de afbeelding of het spel privé is; hij kan worden doorgestuurd, en alleen het spel verwijderen stopt hem. Een sociale site die een voorbeeld toont, houdt een eigen kopie.
 
-**Onze beheerders** kunnen afbeeldingen, rondes en accounts zien, wijzigen en verwijderen, ook privé en verborgen, om de dienst te laten werken en klachten te behandelen. Wie ons Google-project beheert, kan ook bij de bewaarde gegevens.
+**Onze beheerders** kunnen afbeeldingen, spellen en accounts zien, wijzigen en verwijderen, ook privé en verborgen, om de dienst te laten werken en klachten te behandelen. Wie ons Google-project beheert, kan ook bij de bewaarde gegevens.
 
 ## 4. Wie verder gegevens ontvangt
 
@@ -77,7 +77,7 @@ De database en de bestanden zijn privé: de app bereikt ze alleen via onze eigen
 
 ## 6. Waarom we de gegevens mogen gebruiken
 
-- **Om de dienst te leveren waar je om vraagt** (overeenkomst): accounts, afbeeldingen, rondes, delen en pakketten.
+- **Om de dienst te leveren waar je om vraagt** (overeenkomst): accounts, afbeeldingen, spellen, delen en pakketten.
 - **Ons gerechtvaardigd belang:** de dienst veilig en draaiend houden, misbruik stoppen, mensen beschermen wier rechten een afbeelding kan schenden, en AI gebruiken zodat afbeeldingen in alle talen van de app gevonden en begrepen kunnen worden.
 - **Om wettelijke plichten na te komen** als de wet dat eist.
 
@@ -85,8 +85,8 @@ Geen wet verplicht je ons gegevens te geven. Zonder account kun je alleen kijken
 
 ## 7. Hoe lang we bewaren, en verwijderen
 
-- Afbeeldingen, rondes en accounts blijven tot je ze verwijdert. Verwijder je een afbeelding, dan verdwijnen ook ieders rondes erop.
-- **Mijn account verwijderen**, op de accountpagina, verwijdert je afbeeldingen (met de rondes van anderen erop), je rondes, favorieten, aanbiedingen en blogberichten, de accountafbeelding, de pakkettenlijst en de AI-overzichten. Een uitgever verwijdert eerst zijn pakketten, en andere logins op het account worden eerst verwijderd.
+- Afbeeldingen, spellen en accounts blijven tot je ze verwijdert. Verwijder je een afbeelding, dan verdwijnen ook ieders spellen ermee.
+- **Mijn account verwijderen**, op de accountpagina, verwijdert je afbeeldingen (met de spellen die anderen ermee hebben), je spellen, favorieten, aanbiedingen en blogberichten, de accountafbeelding, de pakkettenlijst en de AI-overzichten. Een uitgever verwijdert eerst zijn pakketten, en andere logins op het account worden eerst verwijderd.
 - **Gegevens over betalingen worden ook bewaard nadat je je account hebt verwijderd**, omdat de boekhoudwet dat eist.
 - Een gastaccount zonder naam kan worden verwijderd als het 30 dagen niet is gebruikt; het kan langer duren.
 - **Het centrale inlogaccount wordt niet met het puzzelaccount verwijderd**, omdat meerdere van onze apps het gebruiken. Schrijf ons als je het verwijderd wilt hebben.

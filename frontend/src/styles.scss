@@ -64,7 +64,6 @@ $fs-stamp: 0.5;
   color-scheme: light;
 
   // a solved round (a light green, the green of the "Solved" badge)
-  --app-solved-bg: #e3f4e8;
   // everything private: one yellow border (the colour of the "private" banner), the same width on every tile, card and row
   --app-private-border: var(--bs-warning);
   --app-private-border-width: 0.1875rem;
@@ -807,7 +806,7 @@ play-main[data-tiles='large'] {
   }
 }
 
-// the tabs of a page (the two parts of a package, numbered; the two lists of everybody's rounds): each is framed in the colour of the app, and the one that is not open has a solid ground, so it is seen as a button on any theme (the open one is filled)
+// the tabs of a page (the two parts of a package, numbered): each is framed in the colour of the app, and the one that is not open has a solid ground, so it is seen as a button on any theme (the open one is filled)
 .step-tabs .nav-link {
   border: 2px solid var(--app-primary);
 
@@ -816,6 +815,21 @@ play-main[data-tiles='large'] {
     box-shadow: var(--bs-box-shadow-sm);
     font-weight: 600;
   }
+}
+
+// a button that lies straight on the page and must be seen on any table (the one that goes to the other list of the rounds): framed in the colour of the app on a solid ground, filled when pointed at or pressed
+// (the quiet tint of the outline buttons lets the pattern of the table through)
+.btn-framed {
+  --bs-btn-color: var(--app-primary);
+  --bs-btn-bg: var(--bs-body-bg);
+  --bs-btn-border-color: var(--app-primary);
+  --bs-btn-border-width: 2px;
+  --bs-btn-hover-color: var(--bs-white);
+  --bs-btn-hover-bg: var(--app-primary);
+  --bs-btn-hover-border-color: var(--app-primary);
+  --bs-btn-active-color: var(--bs-white);
+  --bs-btn-active-bg: var(--app-primary);
+  --bs-btn-active-border-color: var(--app-primary);
 }
 
 // ---- text: Bootstrap's headings, text and buttons are set to the scale above, so the whole app grows and shrinks the same way ------------------------------
@@ -2711,7 +2725,7 @@ play-main .list-group {
   }
 }
 
-// the mark that follows the screen (`scaled`, from the heading size, in `em`), so the logo and the house on its corner keep their shape at every size: in the helper of the app, and the same in a line of text that shows it (the welcome)
+// the mark that follows the screen (`scaled`, from the heading size, in `em`), so the logo and the house on its corner keep their shape at every size: in the helper of the app
 .brand-lockup.scaled {
   .brand-mark {
     font-size: calc(var(--app-fs-heading) * 1.4);
@@ -2823,11 +2837,6 @@ play-main .list-group {
   &:not(.admin-row) {
     --bs-list-group-item-padding-y: 0.375rem;
   }
-
-  // a solved round is painted a light green
-  &.round-solved {
-    background-color: var(--app-solved-bg);
-  }
 }
 
 .round-body {
@@ -2847,23 +2856,6 @@ play-main .list-group {
   min-width: 2.75rem;
   margin: -0.5rem 0 -0.5rem -0.5rem;
   cursor: pointer;
-}
-
-// a round's row or card tells by its border whether the round is solved (green) or still open (amber)
-.round-row,
-.own-card {
-  &.round-solved {
-    border: 0.125rem solid var(--bs-success);
-  }
-
-  &.round-going {
-    border: 0.125rem solid var(--bs-warning);
-  }
-
-  // one's own private round: the yellow border of everything private (after the two above, so it wins; a solved one keeps its green fill)
-  &.round-private {
-    border: var(--app-private-border-width) solid var(--app-private-border);
-  }
 }
 
 // who sees a jigsaw of the user's own is told by the colour of its row, or of its card (`.own-card`, below), and by a border: **private yellow** (the one border of everything private, `--app-private-border`, as a private picture is on the home page, `.card-private`), with no fill, **hidden dashed grey**.
@@ -2889,12 +2881,8 @@ play-main .list-group {
   box-shadow: inset 0.1875rem 0 0 var(--app-primary); // a ticked row keeps the colour of who sees it, and gets a tiny bar at its left edge (3 px)
 }
 
-// the card of one of the user's own, a jigsaw or a round (My pictures and My rounds as cards)
+// the card of one of the user's own jigsaws (My pictures as cards), and of a round or a challenge in their lists
 .own-card {
-  &.round-solved {
-    --bs-card-bg: var(--app-solved-bg); // a solved round is painted a light green, as its row is
-  }
-
   &.vis-hidden {
     --bs-card-bg: var(--app-vis-hidden-bg);
     --bs-card-border-color: var(--bs-secondary);
@@ -2957,13 +2945,12 @@ play-main .list-group {
   }
 }
 
-// a row of a round that is narrower than 36rem: the row is a small grid: the picture and the name on the top, what is told under them over the whole width (not in a narrow column beside the picture, with the actions squeezing it), then the choice of who
-// sees the round with the actions at its right, only icons (the words are the tooltips). What asks "are you sure" keeps its words and its own line.
+// a row of a challenge that is narrower than 36rem: the row is a small grid: the picture and the name on the top, what is told under them over the whole width (not in a narrow column beside the picture)
 @container (max-width: 35.99rem) {
-  .round-row:not(.admin-row) {
+  .round-row:not(.admin-row, .round-play) {
     .round-body {
       display: grid;
-      grid-template-columns: 4rem minmax(0, 1fr) auto;
+      grid-template-columns: 4rem minmax(0, 1fr);
       align-items: center;
       gap: 0.25rem 0.625rem;
     }
@@ -2985,35 +2972,39 @@ play-main .list-group {
       grid-column: 1;
       width: auto;
     }
+  }
+}
 
-    // a row with no choice of who sees it (another player's round): the actions stand at the right end of the last line of what is told, not on a line of their own
-    .round-body:not(:has(.round-visibility)) .round-info > :last-child {
-      grid-column: 1 / span 2;
-    }
+// the one button of a row of a round and its three dots: one width for the buttons, so they stand under each other; what the dots open has a line of its own
+.round-go-main {
+  min-width: 7.5rem;
+}
 
-    // (the order of the wide row, last, is taken away: the choice and the actions are one line, the choice first, as they are in the document)
-    .round-visibility {
-      grid-column: 1 / span 2;
-      order: 0;
-    }
+.round-more-toggle {
+  justify-content: center;
+  width: 2rem;
+  min-height: 2rem;
+}
 
-    .round-actions {
-      grid-column: 3;
-      justify-self: end;
-    }
+.round-more {
+  flex: 1 1 100%;
+}
 
-    .round-actions:not(.confirming) {
-      flex: 0 0 auto;
+// how much of a round is in place; on a card it is as wide as the card
+.round-progress {
+  width: 8rem;
+  --bs-progress-height: 0.375rem;
+  --bs-progress-bar-bg: var(--app-primary);
 
-      .round-action-text {
-        display: none;
-      }
-    }
+  .card & {
+    width: 100%;
+  }
+}
 
-    .round-actions.confirming {
-      grid-column: 1 / -1;
-      justify-self: start;
-    }
+// a row too narrow for the button beside the text: the button and the dots are on a line of their own, at the right
+@container (max-width: 29.99rem) {
+  .round-play .round-go {
+    flex: 1 1 100%;
   }
 }
 
@@ -3031,26 +3022,42 @@ play-main .list-group {
   }
 }
 
-// the actions of a card of a round: on a narrow card (two in a line on a phone) they are only icons, the words are the tooltips, so they stay on one line
+// the button of a card of a round takes the width the dots leave it; on a very narrow card it is only its icon (the words are the tooltip), so both stay on one line
 .round-card-actions {
   container-type: inline-size;
-}
 
-@container (max-width: 17.5rem) {
-  .round-card-actions .round-action-text {
-    display: none;
+  // (Challenge lies inside two elements of its own: they give it the width as well)
+  .round-go-main,
+  .round-go app-challenge-button,
+  .round-go app-share-button {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
   }
 }
 
-// a very narrow row: the choice of who sees the round is only its two icons (the words are the tooltips and what a screen reader says), so the icons of the actions fit on the same line
-@container (max-width: 19.99rem) {
-  .round-row:not(.admin-row) .round-who-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+@container (max-width: 10rem) {
+  .round-card-actions .round-go-main {
+    --bs-btn-padding-x: 0.25em;
+    overflow: hidden; // a long word of another language is cut, never over the dots (it is the tooltip too)
+
+    > .bi {
+      display: none; // the word says more than the icon where there is not room for both
+    }
+  }
+}
+
+@container (max-width: 5.99rem) {
+  .round-card-actions .round-go-main {
+    > .bi {
+      display: inline-block;
+    }
+
+    > span {
+      display: none;
+    }
   }
 }
 
@@ -3821,6 +3828,13 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   transform: translateX(-50%);
   z-index: var(--app-z-clock);
   pointer-events: none;
+
+  // on a narrow screen the middle of the margin is taken by the button Show picture: the time stands at the right end
+  @include below($bp-md) {
+    left: auto;
+    right: 1rem;
+    transform: none;
+  }
 }
 
 // rule 4 and 13: the working area of a round is over what is round it (the bars, the sticky bands), so the pieces always show on top; menus, popups, the panels over the board, the helper picture and the dialogs are over it
@@ -3916,6 +3930,38 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 // the first-move hint: the small size, not the tiny one (it is shown until a piece has been moved once)
 .store-hint-first {
   font-size: calc(var(--app-fs-small) / var(--app-scale, 1));
+}
+
+// the two buttons of the helpers on the board (Show picture over the picture, Edges only over the scroller): their words are as big on the screen at every scale of the board. Each lies in the margin above what it works on; where the margin
+// is too low for it, it reaches a little into what is under it
+.board-helper {
+  @extend %board-control;
+  --bs-btn-font-size: calc(var(--app-fs-small) / var(--app-scale, 1));
+  --bs-btn-padding-x: 0.75em;
+  --bs-btn-padding-y: 0.1em;
+  --bs-btn-border-width: calc(1px / var(--app-scale, 1));
+  --bs-btn-border-radius: 2em;
+  white-space: nowrap;
+
+  // the switch at the end says on or off by its shape, not only by the fill of the button: a button alone has nothing to be compared with
+  > .bi:last-child {
+    font-size: 1.5em;
+  }
+}
+
+.board-helper-picture {
+  top: max(0px, var(--app-margin) - 2rem / var(--app-scale, 1));
+  left: var(--app-margin);
+}
+
+.board-helper-edges {
+  top: max(-1 * var(--app-margin), -2rem / var(--app-scale, 1));
+  right: 0;
+
+  // below the picture there is free room over the strip: the whole button lies in it, clear of the words in the scroller
+  &.is-below {
+    top: calc(-2rem / var(--app-scale, 1));
+  }
 }
 
 // each along the whole of its end: a strip below the picture has them at its left and right ends (as high as the strip, above its scroll bar), the store beside the picture at its top and bottom (as wide as it)

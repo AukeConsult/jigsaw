@@ -28,9 +28,9 @@
           <app-puzzel-clock class="puzzle-clock" />
           <div class="puzzle-panels">
             @if (view.details()) {
-              <section class="card shadow" [attr.aria-label]="t('play.puzzelDetails') || 'Round'">
+              <section class="card shadow" [attr.aria-label]="t('play.puzzelDetails') || 'Status'">
                 <div class="card-header d-flex align-items-center gap-2 py-2">
-                  <h2 class="subsection-title m-0"><i class="bi me-2" [class]="roundIcon" aria-hidden="true"></i>{{ t('play.puzzelDetails') || 'Round' }}</h2>
+                  <h2 class="subsection-title m-0"><i class="bi me-2" [class]="statusIcon" aria-hidden="true"></i>{{ t('play.puzzelDetails') || 'Status' }}</h2>
                   <button type="button" class="btn-close ms-auto" [attr.aria-label]="t('play.puzzelClose') || 'Close'" (click)="view.details.set(false)"></button>
                 </div>
                 <div class="card-body">
@@ -48,6 +48,13 @@
                   <button type="button" class="btn-close ms-auto" [attr.aria-label]="t('play.puzzelClose') || 'Close'" (click)="view.look.set(false)"></button>
                 </div>
                 <div class="card-body pb-0">
+                  <!-- not on an iPhone, nor in the native apps (`FullScreen`); a browser fills the screen only on a press, which this is -->
+                  @if (screen.available) {
+                    <div class="form-check form-switch mb-3">
+                      <input class="form-check-input" type="checkbox" role="switch" id="puzzle-full-screen" [checked]="screen.on()" (change)="screen.flip()">
+                      <label class="form-check-label" for="puzzle-full-screen">{{ t('play.fullScreen') || 'Full screen' }}</label>
+                    </div>
+                  }
                   <app-round-look />
                 </div>
               </section>

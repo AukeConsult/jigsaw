@@ -1,17 +1,9 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
-  <!-- the way back is at the top: to the package one came from, else to where one was -->
-  <div class="toolbar mb-2">
-    @if (packagePage) {
-      <a class="link-action" [routerLink]="packagePage"><i class="bi bi-arrow-left" aria-hidden="true"></i>{{ t('play.feed.backToPackage') || 'Back to the package' }}</a>
-    } @else {
-      <app-back-link />
-    }
-  </div>
   <!-- on top, where they are seen: to the left the way to play the picture, Share (a private picture too: whoever gets the link can look at it and play it) and to the right Delete (asked first). The form of the user's own picture is open for changes at once (Save and Cancel are in it) -->
   @if (picture() || mayChange()) {
     <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 mb-2">
       @if (confirmingDelete()) {
-        <span class="small me-auto" role="alert">{{ t('jigsawUser.deleteJigsawAsk') || 'Delete this jigsaw for good? Its picture and all its rounds, also those of other players, go too.' }}</span>
+        <span class="small me-auto" role="alert">{{ t('jigsawUser.deleteJigsawAsk') || 'Delete this jigsaw for good? Its picture and all its games, also those of other players, go too.' }}</span>
         <button type="button" class="btn btn-danger" [disabled]="busy()" (click)="remove()"><i class="bi bi-trash" aria-hidden="true"></i> {{ t('jigsawUser.yesDelete') || 'Yes, delete' }}</button>
         <button type="button" class="btn btn-outline-secondary" (click)="confirmingDelete.set(false)">{{ t('jigsawUser.cancel') || 'Cancel' }}</button>
       } @else {

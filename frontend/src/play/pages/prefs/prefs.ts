@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { BackLink } from '../../../app/back-link/back-link';
 import { PlayFilterChoices } from '../../components/filter-choices/filter-choices';
 
 /**
@@ -10,7 +9,7 @@ import { PlayFilterChoices } from '../../components/filter-choices/filter-choice
  */
 @Component({
   selector: 'play-prefs',
-  imports: [TranslocoDirective, RouterLink, PlayFilterChoices, BackLink],
+  imports: [TranslocoDirective, RouterLink, PlayFilterChoices],
   providers: [provideTranslocoScope('jigsawList')],
   host: { class: 'd-block' },
   templateUrl: './prefs.html',

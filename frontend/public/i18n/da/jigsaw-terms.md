@@ -4,9 +4,9 @@
 
 ## 1. Brug på eget ansvar
 
-Karin's jigsaw leveres, som den er. Du bruger den på egen risiko. Vi lover ikke, at den altid er tilgængelig eller uden fejl, eller at billeder, runder eller indstillinger aldrig går tabt. Gem din egen kopi af billeder, du holder af. I det omfang loven tillader det, er vi ikke ansvarlige for tab eller skade ved brug af appen.
+Karin's jigsaw leveres, som den er. Du bruger den på egen risiko. Vi lover ikke, at den altid er tilgængelig eller uden fejl, eller at billeder, spil eller indstillinger aldrig går tabt. Gem din egen kopi af billeder, du holder af. I det omfang loven tillader det, er vi ikke ansvarlige for tab eller skade ved brug af appen.
 
-**Karin's jigsaw er ikke et pengeskab til billeder.** Et billede, du tilføjer, kan ses af andre, også et privat: den, der har et direkte link til det eller til en runde med det, kan se det, og et link kan sendes videre. Tilføj ikke et billede, som andre aldrig må se.
+**Karin's jigsaw er ikke et pengeskab til billeder.** Et billede, du tilføjer, kan ses af andre, også et privat: den, der har et direkte link til det eller til et spil med det, kan se det, og et link kan sendes videre. Tilføj ikke et billede, som andre aldrig må se.
 
 ## 2. Dine billeder er dine
 
@@ -32,10 +32,10 @@ Vi sælger aldrig selv dine billeder, og vi bruger dem kun til at drive appen. H
 - gemmer vi ud over udsnittet hele billedet, du lagde ind, så du kan beskære det igen; kun du og vores administratorer kan se hele billedet (i en konto uden login kan alle, der bruger kontoen, se det), det, kameraet skrev ind i filen (som hvor det blev taget), gemmes ikke, og det fjernes, når du sletter billedet,
 - sendes et billede, du lægger ind, også private og skjulte, til en AI-tjeneste (OpenAI), der foreslår navn og kategorier, og navnet og beskrivelsen for at oversætte dem til appens andre sprog,
 - kan et billede, du gør offentligt, deler eller lægger i en pakke, ses og spilles af andre,
-- når du spiller eller tilføjer billeder uden at angive navn, opretter vi en åben gæstekonto til din browser; intet i den kan deles, og den kan fjernes med sine runder og billeder, når den ikke har været brugt i 30 dage,
+- når du spiller eller tilføjer billeder uden at angive navn, opretter vi en åben gæstekonto til din browser; intet i den kan deles, og den kan fjernes med sine spil og billeder, når den ikke har været brugt i 30 dage,
 - et link lavet med Del viser billedet der, hvor du slår det op, og det websted beholder sin egen kopi,
 - er en konto åben, indtil du bekræfter den med et login: enhver kan vælge en åben konto med navn, se alt i den, ændre den og slette den,
-- kan vores administratorer se, ændre eller fjerne billeder, runder og konti, også private og skjulte, for at drive tjenesten eller behandle klager.
+- kan vores administratorer se, ændre eller fjerne billeder, spil og konti, også private og skjulte, for at drive tjenesten eller behandle klager.
 
 Hvordan vi behandler personoplysninger, står i [privatlivspolitikken](/play/info/privacy).
 
@@ -65,7 +65,7 @@ Vi kan fjerne et billede eller en pakke eller lukke en konto, der bryder disse v
 
 Du kan altid slette dine egne billeder.
 
-Du kan altid slette din konto, på kontosiden. Dens billeder, færdigskårede puslespil og runder fjernes med den, også det, andre har spillet på billederne, og de pakker, du har føjet til eller købt, forsvinder også. Det kan ikke fortrydes. En udgiver sletter først sine egne pakker. Den centrale loginkonto, som flere af vores apps deler, slettes ikke sammen med den; skriv til os, hvis du vil have den slettet.
+Du kan altid slette din konto, på kontosiden. Dens billeder, færdigskårede puslespil og spil fjernes med den, også det, andre har spillet på billederne, og de pakker, du har føjet til eller købt, forsvinder også. Det kan ikke fortrydes. En udgiver sletter først sine egne pakker. Den centrale loginkonto, som flere af vores apps deler, slettes ikke sammen med den; skriv til os, hvis du vil have den slettet.
 
 **Hvis en pakke, du har købt, eller et billede i den, bliver fjernet, får du pengene tilbage.** Det gælder, uanset om det er os eller udgiveren, der fjerner det. Du får hele prisen for pakken tilbage. Udgiveren dækker tilbagebetalingen.
 

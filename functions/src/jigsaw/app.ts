@@ -535,7 +535,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // a picture is not cut: its pieces are cut in each round, so none is put in for the picture itself
   const notPicture: express.RequestHandler = async (req, res, next) => {
     const now = await jigsawOfCall(req, res);
-    if (now && JigsawKinds.isPicture(now)) return bad(res, "A picture is not cut: its rounds are.", 409);
+    if (now && JigsawKinds.isPicture(now)) return bad(res, "A picture is not cut: its games are.", 409);
     next();
   };
   // the files and the pieces of a jigsaw are its owner's to write, as the jigsaw itself is

@@ -20,7 +20,7 @@
      (pointerup)="pointerEnded($event)" (pointercancel)="pointerEnded($event)" (dragstart)="$event.preventDefault()">
 <!-- (dragstart: the browser's own drag never starts here, it would take the pointer from the piece that is held) -->
 <div class="scale-sizer" [style.width.px]="overlay().width * scale()" [style.height.px]="overlay().height * scale()">
-<div class="scale-content position-relative d-flex align-items-start" [style.padding-top.px]="margin()" [style.padding-left.px]="margin()" [style.padding-right.px]="store() && !stacked() ? 0 : margin()" [style.padding-bottom.px]="store() && stacked() ? 0 : margin()" [class.flex-column]="stacked()" [style.gap.px]="stacked() ? gridSize() : gutter()" [style.width.px]="overlay().width" [style.height.px]="overlay().height" [style.--app-scale]="scale()" [style.transform]="'scale(' + scale() + ')'">
+<div class="scale-content position-relative d-flex align-items-start" [style.padding-top.px]="margin()" [style.padding-left.px]="margin()" [style.padding-right.px]="store() && !stacked() ? 0 : margin()" [style.padding-bottom.px]="store() && stacked() ? 0 : margin()" [class.flex-column]="stacked()" [style.gap.px]="stacked() ? gridSize() : gutter()" [style.width.px]="overlay().width" [style.height.px]="overlay().height" [style.--app-scale]="scale()" [style.--app-margin.px]="margin()" [style.transform]="'scale(' + scale() + ')'">
   <div class="picture-surface position-relative shadow-sm flex-shrink-0" [class.bg-white]="!ownColor() && look().table === 'plain'" [class.picture-mat]="!ownColor() && look().table !== 'plain'" [style.background-color]="ownColor()" [class.picture-frame]="(lineWidth() ?? 0) > 0" [style.width.px]="width()" [style.height.px]="height()" [style.outline-width.px]="lineWidth() === null ? null : lineWidth()! / scale()" [style.outline-color]="lineColor()"
        [style.background-image]="backdrop() ? 'url(' + backdrop() + ')' : null"
        (pointerdown)="picked.set(null)">
@@ -35,13 +35,13 @@
     <!-- what the one who shows the board lays over the picture (the note of a finished round) -->
     <ng-content />
     @if (emptyPicture() && !viewOnly() && !hintHidden()) {
-      <!-- an empty picture area says where the pieces go, and where help is (the two switches by the names the menu has for them); a press on it hides it for good -->
+      <!-- an empty picture area says where the pieces go, and where help is (the two buttons of the board, by their names); a press on it hides it for good -->
       <div class="picture-watermark is-pressable" appFitText (click)="hintHidden.set(true)">
         <div>
         <span>{{ t('jigsawBoard.addHere') || 'Add pieces here' }}</span>
         <p class="watermark-hint">{{ t('jigsawBoard.hintSnap') || 'Drop a piece close to its place and it clicks in.' }}</p>
         <p class="watermark-hint">
-          {{ t('jigsawBoard.hintHelp') || 'Need help? Choose in the menu:' }}<br>
+          {{ t('jigsawBoard.hintHelp') || 'Need help? Press:' }}<br>
           <strong>{{ t('play.puzzelHelp') || 'Show picture' }}</strong> · <strong>{{ t('play.puzzelEdges') || 'Edges only' }}</strong>
         </p>
         </div>
@@ -53,6 +53,11 @@
       }
     }
   </div>
+  <!-- the helpers of playing are buttons where they work: Show picture over the picture, Edges only over the scroller (neither on a finished round nor on another player's) -->
+  @if (helpersOffered() && picture()) {
+    <button type="button" class="board-helper board-helper-picture btn" [class.btn-primary]="helper()" [class.btn-framed]="!helper()" data-tip="toggle-help" [attr.aria-pressed]="helper()"
+            (pointerdown)="$event.stopPropagation()" (click)="helper.set(!helper())"><i class="bi bi-image me-1" aria-hidden="true"></i>{{ t('play.puzzelHelp') || 'Show picture' }}<i class="bi" [class.bi-toggle-on]="helper()" [class.bi-toggle-off]="!helper()" aria-hidden="true"></i></button>
+  }
   <!-- the store frame of a jigsaw, beside the picture area (below it on a narrow screen, see `stacked`): the pieces wait here, spread out; it scrolls up and down -->
   @if (store()) {
     <div class="position-relative flex-shrink-0" [style.margin-left.px]="frameExtra()" [style.margin-top.px]="stripExtra()">
@@ -60,6 +65,10 @@
          [style.width.px]="storeFrameWidth()" [style.height.px]="storeViewHeight()" (scroll)="onStoreScroll($event)">
       <div #storeInner class="position-relative" [style.width.px]="storeInnerSize().width" [style.height.px]="storeInnerSize().height" (pointerdown)="pressStore($event)" (click)="clickStore($event)"></div>
     </div>
+    @if (helpersOffered()) {
+      <button type="button" class="board-helper board-helper-edges btn" [class.is-below]="stacked()" [class.btn-primary]="edgesOnly()" [class.btn-framed]="!edgesOnly()" data-tip="toggle-edges" [attr.aria-pressed]="edgesOnly()"
+              (pointerdown)="$event.stopPropagation()" (click)="edgesOnly.set(!edgesOnly())"><i class="bi bi-bounding-box me-1" aria-hidden="true"></i>{{ t('play.puzzelEdges') || 'Edges only' }}<i class="bi" [class.bi-toggle-on]="edgesOnly()" [class.bi-toggle-off]="!edgesOnly()" aria-hidden="true"></i></button>
+    }
     <!-- what the store says: a click on an empty place of it collects the pieces -->
     @if (storePieceIds().length) {
       @if (!hasMoved() && !viewOnly()) {

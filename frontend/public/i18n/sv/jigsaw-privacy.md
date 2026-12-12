@@ -10,7 +10,7 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 - Karin's jigsaw använder inga kakor.
 - Vi använder inga verktyg för reklam, analys eller spårning, och vi säljer inte dina uppgifter.
 - **Ett konto är öppet tills du verifierar det med en inloggning. Lägg inget privat i ett öppet konto.**
-- **Det här är inget kassaskåp för bilder: alla bilder du lägger till kan ses av andra, även privata, av den som har en direktlänk till bilden eller till en omgång av den.**
+- **Det här är inget kassaskåp för bilder: alla bilder du lägger till kan ses av andra, även privata, av den som har en direktlänk till bilden eller till ett spel med den.**
 - Bilder som du lägger till skickas till en AI-tjänst (OpenAI), **även privata och dolda bilder**.
 - Vår databas finns i USA.
 
@@ -26,11 +26,11 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 **Dina bilder:** bilden så som du beskar den, en liten kopia, **hela bilden du lade till** (så att du kan beskära den igen), namnet på filen du valde, bildens namn, beskrivning, kategorier, översättningar, storlek, vem som får se den, ditt konto och datum. Det kameran skrev in i filen, till exempel var bilden togs, sparar appen inte.
 
-**Ditt spelande:** dina omgångar (var bitarna ligger, tider, om de är lösta eller privata), favoriter, paket du lagt till eller köpt (datum och pris; ingen betalning tas för paket i dag), det du publicerar som utgivare och en uppgift om hur mycket AI:n använts för dina bilder.
+**Ditt spelande:** dina spel (var bitarna ligger, tider, om de är lösta eller privata), favoriter, paket du lagt till eller köpt (datum och pris; ingen betalning tas för paket i dag), det du publicerar som utgivare och en uppgift om hur mycket AI:n använts för dina bilder.
 
 **Betalar du för full licens** gör du det i formuläret från Stripe: vi får och sparar aldrig ditt kortnummer. Vi för en uppgift om pengarna: betalningens id hos Stripe, ditt kontos id, vad som köptes, belopp och valuta, om det betalades eller återbetalades, och när. Ditt konto sparar att det har licensen och sedan när. Det sparar också när du senast gjorde en bild offentlig med licensen. Det får bara du veta.
 
-**Tekniska loggar:** när din enhet pratar med tjänsten tar vi och vår leverantör Google emot din IP-adress, vad som efterfrågades, tiden och uppgifter om webbläsaren. En länk till en privat bild innehåller en nyckel, som därför syns i loggarna. En utmaningslänk innehåller omgångens id, som också syns där. För att stoppa översvämningar av nya gästkonton räknar vi dem per IP-adress i ungefär en timme utan att spara det.
+**Tekniska loggar:** när din enhet pratar med tjänsten tar vi och vår leverantör Google emot din IP-adress, vad som efterfrågades, tiden och uppgifter om webbläsaren. En länk till en privat bild innehåller en nyckel, som därför syns i loggarna. En utmaningslänk innehåller spelets id, som också syns där. För att stoppa översvämningar av nya gästkonton räknar vi dem per IP-adress i ungefär en timme utan att spara det.
 
 **Från andra:** om du loggar in med Google får vi namn, e-postadress och profilbild från ditt Google-konto. Om någon lägger till en bild där du syns har vi den bilden; du kan be oss ta bort den.
 
@@ -43,16 +43,16 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 **Bilder**
 
 - **Offentlig:** alla, med ditt namn eller alias.
-- **Privat:** du, de som har en omgång på den, alla du skickar länken till och administratörer.
-- **Dold:** du, de som har en omgång på den och administratörer.
+- **Privat:** du, de som har ett spel med den, alla du skickar länken till och administratörer.
+- **Dold:** du, de som har ett spel med den och administratörer.
 
 Alla som kan se en bild kan också få namnet på filen du valde. Hela bilden du lade till är för dig och administratörer, men i ett öppet konto kan alla som använder kontot se den. En bild i ett paket kan också ses av dem som har paketet, och bildfilen av alla som har adressen.
 
-**Omgångar:** en offentlig omgång visar ditt namn, dina framsteg och din tid för andra som kan öppna bilden. En privat omgång står bara i listorna för dig och administratörer, men den som får en utmaningslänk till den kan se den och bilden och lägga den. En omgång av en privat bild är alltid privat. Omgångar från ett konto utan namn är alltid privata. Med namn är en ny omgång offentlig om du inte väljer annat. Alla omgångar i en utmaning är offentliga eller privata tillsammans: antar du en offentlig utmaning är din omgång också offentlig, och den som skapade utmaningen kan ändra det för alla omgångar i den (omgångar från ett konto utan namn förblir privata).
+**Spel:** ett offentligt spel visar ditt namn, dina framsteg och din tid för andra som kan öppna bilden. Ett privat spel står bara i listorna för dig och administratörer, men den som får en utmaningslänk till det kan se det och bilden och lägga den. Ett spel med en privat bild är alltid privat. Spel från ett konto utan namn är alltid privata. Med namn är ett nytt spel offentligt om du inte väljer annat. Alla spel i en utmaning är offentliga eller privata tillsammans: antar du en offentlig utmaning är ditt spel också offentligt, och den som skapade utmaningen kan ändra det för alla spel i den (spel från ett konto utan namn förblir privata).
 
-**Länkar du delar:** den som får länken till en privat bild kan se och lägga den. En länk innehåller bara det som delas och, för en privat bild, nyckeln. En utmaningslänk visar bilden, ditt namn och ditt resultat och låter den som har den lägga pusslet, även när bilden eller omgången är privat; den kan skickas vidare, och bara att ta bort omgången stoppar den. En social webbplats som visar en förhandsvisning behåller sin egen kopia.
+**Länkar du delar:** den som får länken till en privat bild kan se och lägga den. En länk innehåller bara det som delas och, för en privat bild, nyckeln. En utmaningslänk visar bilden, ditt namn och ditt resultat och låter den som har den lägga pusslet, även när bilden eller spelet är privat; den kan skickas vidare, och bara att ta bort spelet stoppar den. En social webbplats som visar en förhandsvisning behåller sin egen kopia.
 
-**Våra administratörer** kan se, ändra och radera bilder, omgångar och konton, även privata och dolda, för att driva tjänsten och hantera klagomål. De som förvaltar vårt Google-projekt kan också nå de sparade uppgifterna.
+**Våra administratörer** kan se, ändra och radera bilder, spel och konton, även privata och dolda, för att driva tjänsten och hantera klagomål. De som förvaltar vårt Google-projekt kan också nå de sparade uppgifterna.
 
 ## 4. Vilka andra som får uppgifter
 
@@ -77,7 +77,7 @@ Databasen och filerna är privata: appen når dem bara genom vår egen tjänst. 
 
 ## 6. Varför vi får använda uppgifterna
 
-- **För att leverera tjänsten du ber om** (avtal): konton, bilder, omgångar, delning och paket.
+- **För att leverera tjänsten du ber om** (avtal): konton, bilder, spel, delning och paket.
 - **Vårt berättigade intresse:** hålla tjänsten säker och i drift, stoppa missbruk, skydda dem vars rättigheter en bild kan kränka och använda AI så att bilder kan hittas och förstås på appens alla språk.
 - **För att uppfylla rättsliga skyldigheter** när lagen kräver det.
 
@@ -85,8 +85,8 @@ Ingen lag kräver att du lämnar uppgifter till oss. Utan konto kan du bara titt
 
 ## 7. Hur länge vi sparar, och radering
 
-- Bilder, omgångar och konton sparas tills du raderar dem. Raderar du en bild tas också allas omgångar på den bort.
-- **Ta bort mitt konto**, på kontosidan, tar bort dina bilder (med andras omgångar på dem), dina omgångar, favoriter, erbjudanden och blogginlägg, kontobilden, listan över paket och AI-uppgifterna. En utgivare tar bort sina paket först, och andra inloggningar på kontot tas bort först.
+- Bilder, spel och konton sparas tills du raderar dem. Raderar du en bild tas också allas spel med den bort.
+- **Ta bort mitt konto**, på kontosidan, tar bort dina bilder (och andras spel med dem), dina spel, favoriter, erbjudanden och blogginlägg, kontobilden, listan över paket och AI-uppgifterna. En utgivare tar bort sina paket först, och andra inloggningar på kontot tas bort först.
 - **Uppgifter om betalningar sparas även efter att du raderat ditt konto**, eftersom bokföringslagen kräver det.
 - Ett gästkonto utan namn kan tas bort när det inte använts på 30 dagar; det kan dröja längre.
 - **Det centrala inloggningskontot raderas inte med pusselkontot**, eftersom det delas av flera av våra appar. Skriv till oss om du vill få det raderat.

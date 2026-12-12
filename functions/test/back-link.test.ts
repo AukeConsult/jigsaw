@@ -2,45 +2,62 @@ import { readFileSync, readdirSync } from "fs";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
 
-/** Every page of the app, but the few named below, has a way back on it: the shared link, or one that names the fixed place it goes to. (The frontend has no tests of its own: the sources are read.) */
+/**
+ * **Back is in the menu**, right under the name of the app, on every page that has a menu but the home page (where one starts) and the puzzle; no such page has a Back of its own. The sign-in page has no menu and keeps a link.
+ * (The frontend has no tests of its own: the sources are read.)
+ */
 const app = join(__dirname, "..", "..", "frontend", "src");
-const source = (file: string) => readFileSync(join(app, file), "utf8");
-const BACK = /<app-back-link\b|'play\.feed\.back'/;
+const source = (file: string) => readFileSync(join(app, file), "utf8").replace(/\r\n/g, "\n");
+const menus = source("play/helper/menus.ts");
 
-/** for each folder of `play/pages`, the templates that are pages of their own */
-const PAGES: Record<string, readonly string[]> = {
-  account: ["play/pages/account/account.html"],
-  "account-prefs": ["play/pages/account-prefs/account-prefs.ts"],
-  "add-picture": ["play/pages/add-picture/add-picture.ts"],
-  feed: ["play/pages/feed/feed-list.html", "play/pages/feed/feed-edit.html"],
-  info: ["play/pages/info/info.ts"],
-  many: ["app/jigsaw/jigsaw-batch/jigsaw-batch.html"],
-  "my-packages": ["play/pages/my-packages/my-packages.ts"],
-  "my-pictures": ["play/pages/my-pictures/my-pictures.ts"],
-  "my-rounds": ["play/pages/my-rounds/my-rounds.ts"],
-  package: ["play/pages/package/package.html"],
-  "package-edit": ["play/pages/package-edit/package-edit.html"],
-  packages: ["play/pages/packages/packages.ts"],
-  picture: ["play/pages/picture/picture.html"],
-  post: ["play/pages/post/post.html"],
-  "picture-view": ["play/pages/picture-view/picture-view.html"], // inside the app (`/play/picture/:id`); the welcome of a posted link has none
-  prefs: ["play/pages/prefs/prefs.html"],
-  round: ["play/pages/round/round.html"],
-  rounds: ["play/pages/rounds/rounds.ts"],
+/** the statement that declares a name, up to the next empty line (or the end of the file) */
+const statement = (name: string): string => {
+  const found = new RegExp(`^(?:export )?const ${name}\\b[\\s\\S]*?(?=\\n\\n|(?![\\s\\S]))`, "m").exec(menus);
+  if (!found) throw new Error(`no ${name} in menus.ts`);
+  return found[0];
 };
 
+/** the menus with Back (those made by `browseMenu` have it from there) */
+const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "accountMenu", "pictureMenu", "roundMenu", "mineMenu", "publishMenu"];
+const BROWSING = ["packagesMenu", "packageMenu", "postMenu", "roundsMenu", "pictureRoundsMenu"];
+/** the home page (and what its menu is made of), the puzzle, and the pages with no menu */
+const WITHOUT = ["mainEntries", "listMenu", "jigsawMenu", "nullMenu"];
+
+/** every template and component of the app */
+const files = (dir: string): string[] => readdirSync(join(app, dir), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? files(`${dir}/${entry.name}`) : /\.(html|ts)$/.test(entry.name) ? [`${dir}/${entry.name}`] : []));
+
 describe("the way back", () => {
-  it("is on every page: a new page is added here with it (not on the home page, the welcome splash, the welcome page of a posted link and the challenge page, where one starts, nor on the puzzle, which fills the screen)", () => {
-    const folders = readdirSync(join(app, "play", "pages")).sort();
-    expect(folders).toEqual([...Object.keys(PAGES), "challenge", "jigsaw", "list", "splash"].sort());
+  it("is right under the name of the app", () => {
+    expect(statement("TOP")).toContain("[BRAND, BACK]");
+    expect(statement("BACK")).toContain("back: true");
   });
 
-  it.each(Object.values(PAGES).flat().concat("app/logons/login/login.html", "app/payments/license/license.html"))("is on %s", (file) => {
-    expect(source(file)).toMatch(BACK);
+  it.each(WITH_BACK)("is in %s", (name) => {
+    expect(statement(name)).toMatch(/\.\.\.TOP\b|pageEntries/);
   });
 
-  it("is on the info pages, so their menu has none", () => {
-    const menus = source("play/helper/menus.ts");
-    expect(menus.slice(menus.indexOf("export const infoMenu"), menus.indexOf("export const accountMenu"))).not.toContain("play.infoBack");
+  it.each(BROWSING)("is in %s, a menu of the pages that browse", (name) => {
+    expect(statement(name)).toContain("browseMenu(");
+  });
+
+  it.each(WITHOUT)("is not in %s", (name) => {
+    expect(statement(name)).not.toMatch(/\bTOP\b|\bBACK\b|pageEntries/);
+  });
+
+  it("is decided for every menu: a new one is added here with or without it", () => {
+    const declared = [...menus.matchAll(/^export const (\w+Menu)\b/gm)].map((match) => match[1]);
+    const known = [...WITH_BACK, ...BROWSING, ...WITHOUT, "pageMenu"]; // (pageMenu takes pageStart)
+    expect(declared.filter((name) => !known.includes(name))).toEqual([]);
+    expect(statement("pageMenu")).toContain("pageStart(");
+  });
+
+  it("is drawn by the menu, floating and as a bar, and leaves the info pages in one press", () => {
+    expect(source("play/helper/helper.html").match(/@else if \(item\.back\)/g)).toHaveLength(2);
+    expect(source("play/helper/helper.ts")).toContain("backFromPage(this.location, this.router)");
+    expect(source("play/go-back.ts")).toContain("pageBeforeInfo()");
+  });
+
+  it("is on no page itself, only on the sign-in page, which has no menu", () => {
+    expect(files("play").concat(files("app")).filter((file) => source(file).includes("<app-back-link"))).toEqual(["app/logons/login/login.html"]);
   });
 });

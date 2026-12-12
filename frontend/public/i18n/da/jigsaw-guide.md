@@ -4,9 +4,9 @@ Vælg, hvad du vil læse om. Knappen **Hjælp** på en side åbner hjælpen til 
 
 ## Spil
 
-- [Runder](/play/info/help/rounds)
+- [Alle spil](/play/info/help/rounds)
 - [Udfordring](/play/info/help/challenge)
-- [Billedet og runderne](/play/info/help/picture)
+- [Billedet og spillene](/play/info/help/picture)
 - [Før puslespillet](/play/info/help/round)
 - [Puslespillet](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
@@ -20,7 +20,7 @@ Vælg, hvad du vil læse om. Knappen **Hjælp** på en side åbner hjælpen til 
 - [Mine billeder](/play/info/help/mine/pictures)
 - [Dit billede](/play/info/help/mine/picture)
 - [Mine pakker](/play/info/help/mine/my-packages)
-- [Mine runder](/play/info/help/mine/rounds)
+- [Mine spil](/play/info/help/mine/rounds)
 
 ## Konto
 
@@ -41,8 +41,8 @@ Vælg, hvad du vil læse om. Knappen **Hjælp** på en side åbner hjælpen til 
 
 ## Godt at vide
 
-- Med [fuld licens](/play/info/help/license) kan du selv sætte ét billede om dagen til **Vis offentligt**, så alle kan spille det. Vil du udgive flere, skal du godkendes som **Udgiver**: send en e-mail til [karinauke2@gmail.com](mailto:karinauke2@gmail.com) og bed om det. Den fulde licens kommer snart.
+- Med [fuld licens](/play/info/help/license) kan du selv sætte ét billede om dagen til **Offentlig**, så alle kan spille det. Vil du udgive flere, skal du godkendes som **Udgiver**: send en e-mail til [karinauke2@gmail.com](mailto:karinauke2@gmail.com) og bed om det. Den fulde licens kommer snart.
 - Du kan også dele et privat billede med venner: tryk på **Del** under det. Alle, der får linket, kan spille det. Der, hvor du slår linket op, vises billedet.
-- **Karin's jigsaw er ikke et pengeskab.** Et privat billede står ikke på andres lister, men den, der har et direkte link til det eller til en runde med det, kan se det, og et link kan sendes videre.
+- **Karin's jigsaw er ikke et pengeskab.** Et privat billede står ikke på andres lister, men den, der har et direkte link til det eller til et spil med det, kan se det, og et link kan sendes videre.
 - Du kan spille og tilføje billeder uden at angive navn. De gemmes til denne browser og fjernes efter 30 dage uden brug. Angiv dit navn for at beholde dem. En konto uden navn deler ingenting. En konto med navn er først privat, når du har bekræftet den med et login.
 - Tryk på et billede på forsiden for at spille det. Vil du ændre et eget billede, trykker du på **Rediger eller slet** på siden, der åbnes, eller finder det under **Mine billeder**.

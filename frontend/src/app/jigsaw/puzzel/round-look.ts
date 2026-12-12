@@ -19,10 +19,10 @@ import { PuzzelRound } from './puzzel-round';
       @if (round.play() && !round.viewOnly()) {
         <app-play-look-choice idPrefix="round" [value]="shown()" (changed)="choose($event)" />
         @if (round.ownLook()) {
-          <p class="form-text mt-0 mb-2">{{ t('jigsawPlay.lookOwn') || 'The theme is your account’s. Pieces, effects and sound: only for this round.' }}</p>
+          <p class="form-text mt-0 mb-2">{{ t('jigsawPlay.lookOwn') || 'The theme is your account’s. Pieces, effects and sound: only for this game.' }}</p>
           <button type="button" class="btn btn-sm btn-outline-secondary mb-3" (click)="round.setLook(null)"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>{{ t('jigsawPlay.lookReset') || 'Use my preferences' }}</button>
         } @else {
-          <p class="form-text mt-0 mb-3">{{ t('jigsawPlay.lookFollows') || 'The theme is your account’s, for the whole app. The rest follows your preferences: what you change here is for this round only.' }}</p>
+          <p class="form-text mt-0 mb-3">{{ t('jigsawPlay.lookFollows') || 'The theme is your account’s, for the whole app. The rest follows your preferences: what you change here is for this game only.' }}</p>
         }
       }
     </ng-container>

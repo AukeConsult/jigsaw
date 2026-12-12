@@ -10,7 +10,6 @@ import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { FeedItemData, FeedItems, FeedStatus, PackageItem } from '../../../app/models/shared/feed-item';
 import { priceText } from '../../../app/payments/price-text';
 import { FEED_ICONS, FEED_PATHS } from './feed-kind';
-import { BackLink } from '../../../app/back-link/back-link';
 import { LoadMore } from '../../../app/load-more/load-more';
 import { Revealed } from '../../../app/load-more/revealed';
 
@@ -24,7 +23,7 @@ const STATUSES = ['', 'upcoming', 'active', 'expired'] as const;
  */
 @Component({
   selector: 'play-feed-list',
-  imports: [TranslocoDirective, RouterLink, BackLink, LoadMore],
+  imports: [TranslocoDirective, RouterLink, LoadMore],
   providers: [provideTranslocoScope('play', 'jigsawUser', 'jigsawNew')],
   host: { class: 'd-block' },
   templateUrl: './feed-list.html',

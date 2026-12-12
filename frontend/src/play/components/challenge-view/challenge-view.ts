@@ -149,7 +149,7 @@ export class ChallengeView implements OnInit {
       const round = await this.plays.startLike(jigsaw.id, me, play.id);
       await this.openRound(jigsaw.id, round.id);
     } catch (err) {
-      this.error.set(refusalText(err, tr('jigsawPage.couldNotStart', 'Could not start a round: try again.')));
+      this.error.set(refusalText(err, tr('jigsawPage.couldNotStart', 'Could not start a game: try again.')));
       this.busy.set(false);
     }
   }

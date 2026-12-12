@@ -282,7 +282,7 @@ export class PuzzelRound {
       await this.plays.setLook(this.jigsawId, round.id, look);
     } catch {
       if (this.play()?.id === round.id) this.play.set({ ...round });
-      this.tell(tr('jigsawPlay.lookNotSaved', 'Could not save the settings of this round.'));
+      this.tell(tr('jigsawPlay.lookNotSaved', 'Could not save the settings of this game.'));
     }
   }
 
@@ -300,7 +300,7 @@ export class PuzzelRound {
     try {
       await this.plays.remove(this.jigsawId, this.playId);
     } catch {
-      this.tell(tr('jigsawPlay.couldNotDelete', 'Could not delete the round: try again.'));
+      this.tell(tr('jigsawPlay.couldNotDelete', 'Could not delete the game: try again.'));
       return false;
     }
     // nothing of this round is saved any more: what waited to be saved has nowhere to go
@@ -317,7 +317,7 @@ export class PuzzelRound {
       if (!me) return null;
       return await this.plays.start(this.jigsawId, me);
     } catch {
-      this.tell(tr('jigsawPage.couldNotStart', 'Could not start a round: try again.'));
+      this.tell(tr('jigsawPage.couldNotStart', 'Could not start a game: try again.'));
       return null;
     }
   }
@@ -331,7 +331,7 @@ export class PuzzelRound {
     try {
       await this.plays.restart(this.jigsawId, this.playId);
     } catch {
-      return this.tell(tr('jigsawPlay.couldNotStart', 'Could not reset the round: try again.'));
+      return this.tell(tr('jigsawPlay.couldNotStart', 'Could not reset the game: try again.'));
     }
     await this.load();
   }

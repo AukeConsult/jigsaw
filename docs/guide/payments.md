@@ -40,7 +40,7 @@ The **full license** of an account: paid once, product id `jigsaw-license`. It g
 - **A license gives no packages**: it makes no picture of a package public.
 - Refunded: the license goes. The pictures stay as they are; only new ones are stopped.
 - Nothing looks at a license holder's picture before it is on the home page; an admin can hide or delete it.
-- **The pages**: the choice of who sees a picture offers View public while the turn is free (also the row in My pictures, not the change of many at once), and says from when the next one is; **where a limit stops somebody there is a way to the license** (`app-license-hint`: under that choice, and when the private pictures are full), only while it can be bought (`mayOffer`). The pages read the license with `AccountLicense`.
+- **The pages**: the choice of who sees a picture offers Public while the turn is free (also the row in My pictures, not the change of many at once), and says from when the next one is; **where a limit stops somebody there is a way to the license** (`app-license-hint`: under that choice, and when the private pictures are full), only while it can be bought (`mayOffer`). The pages read the license with `AccountLicense`.
 
 ## Money is transactions
 

@@ -3,11 +3,9 @@ import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { goBack } from '../../play/go-back';
-import { pageBeforeInfo } from '../../play/last-page';
 
 /**
- * **Back**: the quiet link on top of every page but the home page (where one starts), to the page the person came from; the home page when the visit began on this page. From the info pages it leaves the info in one press, however
- * many of them were opened. A page that goes back to one fixed place has a link that names it instead (**Back to the list**, **Back to the package**). The puzzle has none: it fills the screen, and its menu has the way home.
+ * **Back** as a quiet link on a page that has no menu, the sign-in page: to the page the person came from; the home page when the visit began on it. Every other page has Back in the menu (`play/helper/menus.ts`).
  */
 @Component({
   selector: 'app-back-link',
@@ -21,7 +19,6 @@ export class BackLink {
   private readonly location = inject(Location);
 
   protected back(): void {
-    if (/^\/play\/info(\/|$)/.test(this.router.url)) void this.router.navigateByUrl(pageBeforeInfo(), { replaceUrl: true });
-    else goBack(this.location, this.router);
+    goBack(this.location, this.router);
   }
 }

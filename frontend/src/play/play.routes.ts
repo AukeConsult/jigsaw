@@ -58,7 +58,7 @@ export const PLAY_ROUTES: Routes = [
       { path: 'license', loadComponent: () => import('../app/payments/license/license').then((m) => m.LicensePage), title: 'Full license', data: { menu: accountMenu, help: helpPage('license') } }, // the full license of the account: paying for it
       { path: 'pictureview/:id', component: PlayPictureView, title: 'Picture', data: { menu: nullMenu, tips: 'pictureview' } }, // where a posted link to a picture leads: a welcome with the picture, with no menu
       { path: 'picture/:id', component: PlayPictureView, title: 'Picture', data: { menu: pictureRoundsMenu, help: helpPage('picture'), rounds: true } }, // where a press on a round leads: the picture and its rounds, with a menu
-      { path: 'round/:id', component: PlayRound, title: 'Start a round', data: { menu: roundMenu, help: helpPage('round') } }, // where a picture leads: the choice of the pieces and the difficulty
+      { path: 'round/:id', component: PlayRound, title: 'Start a game', data: { menu: roundMenu, help: helpPage('round') } }, // where a picture leads: the choice of the pieces and the difficulty
       { path: 'jigsaw/:id', component: PlayJigsaw, title: 'Jigsaw', data: { menu: jigsawMenu, help: helpPage('jigsaw') } },
       {
         path: 'info', // the info about the app: the master page of its pages (the fine print under each), and its menu (every page in it) is the menu of each
@@ -76,7 +76,7 @@ export const PLAY_ROUTES: Routes = [
           { path: 'install', component: PlayInfo, title: 'Install', data: { doc: 'install' } },
         ],
       },
-      { path: 'rounds', component: PlayRounds, title: 'Rounds', data: { menu: roundsMenu, help: helpPage('rounds') } }, // everybody's public rounds
+      { path: 'rounds', component: PlayRounds, title: 'Games', data: { menu: roundsMenu, help: helpPage('rounds') } }, // everybody's public rounds
       { path: 'challenge/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: nullMenu, help: helpPage('challenge') } }, // where an invitation to a challenge leads: it shows the round, with no menu
       { path: 'packages', component: PlayPackages, title: 'All packages', data: { menu: packagesMenu, help: helpPage('packages') } }, // every package there is to get, as tiles
       { path: 'package/:id', component: PlayPackage, title: 'Package', data: { menu: packageMenu, help: helpPage('package') } }, // where a package tile of the home page leads: the package and its pictures
@@ -111,7 +111,7 @@ export const PLAY_ROUTES: Routes = [
           { path: 'picture/:id', component: PlayPicture, title: 'Picture', data: { menu: pictureMenu, help: helpPage('mine/picture') } }, // a picture that is there: the same form as Add picture, and its rounds
           { path: 'pictures', component: PlayMyPictures, title: 'My pictures', data: { help: helpPage('mine/pictures') } },
           { path: 'my-packages', component: PlayMyPackages, title: 'My packages', canActivate: [verifiedGuard], data: { help: helpPage('mine/my-packages') } }, // the packages the user has, and the ones a publisher has made, as tiles
-          { path: 'rounds', component: PlayMyRounds, title: 'My rounds', data: { help: helpPage('mine/rounds') } },
+          { path: 'rounds', component: PlayMyRounds, title: 'My games', data: { help: helpPage('mine/rounds') } },
         ],
       },
     ],

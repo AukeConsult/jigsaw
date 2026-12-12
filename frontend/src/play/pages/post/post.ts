@@ -1,7 +1,6 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { BackLink } from '../../../app/back-link/back-link';
 import { renderMarkdown } from '../../../app/core/markdown';
 import { LanguageService } from '../../../app/core/language.service';
 import { AccountAliases } from '../../../app/jigsaw/account-aliases';
@@ -21,7 +20,7 @@ import { FEED_PATHS } from '../feed/feed-kind';
  */
 @Component({
   selector: 'play-post',
-  imports: [TranslocoDirective, RouterLink, BackLink],
+  imports: [TranslocoDirective, RouterLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './post.html',

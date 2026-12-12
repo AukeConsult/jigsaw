@@ -1,7 +1,7 @@
-# Afbeelding en rondes
+# Afbeelding en spellen
 
-De afbeelding en de rondes die ermee zijn gespeeld.
+De afbeelding en de spellen die ermee zijn gespeeld.
 
 - **Begin met spelen** opent de pagina vóór de puzzel.
-- **Verder** gaat door met een ronde van jou; **Kijken** toont een ronde, en die van een ander kun je niet wijzigen.
-- Toon de rondes als lijst of als kaarten.
+- **Verder** gaat door met een spel van jou; **Kijken** toont een spel, en dat van een ander kun je niet wijzigen.
+- Toon de spellen als lijst of als kaarten.

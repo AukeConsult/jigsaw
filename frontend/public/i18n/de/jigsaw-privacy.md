@@ -10,7 +10,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 - Karin's jigsaw verwendet keine Cookies.
 - Wir verwenden keine Werbe-, Analyse- oder Tracking-Werkzeuge und verkaufen deine Daten nicht.
 - **Ein Konto ist offen, bis du es mit einer Anmeldung bestätigst. Lege nichts Privates in ein offenes Konto.**
-- **Dies ist kein Tresor für Bilder: Jedes Bild, das du hinzufügst, auch ein privates, kann von allen gesehen werden, die einen direkten Link zum Bild oder zu einer Runde davon haben.**
+- **Dies ist kein Tresor für Bilder: Jedes Bild, das du hinzufügst, auch ein privates, kann von allen gesehen werden, die einen direkten Link zum Bild oder zu einem Spiel damit haben.**
 - Bilder, die du hinzufügst, werden an einen KI-Dienst (OpenAI) gesendet, **auch private und versteckte Bilder**.
 - Unsere Datenbank steht in den USA.
 
@@ -26,11 +26,11 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Deine Bilder:** das Bild, wie du es zugeschnitten hast, eine kleine Kopie, **das ganze hinzugefügte Bild** (damit du es neu zuschneiden kannst), den Namen der gewählten Datei, Name, Beschreibung, Kategorien, Übersetzungen, Größe, wer es sehen darf, dein Konto und Daten. Was die Kamera in die Datei geschrieben hat, etwa den Aufnahmeort, speichert die App nicht.
 
-**Dein Spiel:** deine Runden (wo die Teile liegen, Zeiten, ob gelöst oder privat), Favoriten, hinzugefügte oder gekaufte Pakete (Datum und Preis; für Pakete wird derzeit nichts berechnet), was du als Herausgeber veröffentlichst, und eine Aufzeichnung, wie viel die KI für deine Bilder genutzt wurde.
+**Was du spielst:** deine Spiele (wo die Teile liegen, Zeiten, ob gelöst oder privat), Favoriten, hinzugefügte oder gekaufte Pakete (Datum und Preis; für Pakete wird derzeit nichts berechnet), was du als Herausgeber veröffentlichst, und eine Aufzeichnung, wie viel die KI für deine Bilder genutzt wurde.
 
 **Wenn du für die Volllizenz bezahlst**, gibst du die Zahlung im Formular von Stripe ein: Wir erhalten und speichern deine Kartennummer nie. Wir führen einen Nachweis über das Geld: die Kennung der Zahlung bei Stripe, die Kennung deines Kontos, was gekauft wurde, Betrag und Währung, ob bezahlt oder erstattet wurde, und wann. Dein Konto speichert, dass es die Lizenz hat und seit wann. Es speichert auch, wann du zuletzt mit der Lizenz ein Bild öffentlich gemacht hast. Das erfährst nur du.
 
-**Technische Protokolle:** Wenn dein Gerät mit dem Dienst spricht, erhalten wir und unser Anbieter Google deine IP-Adresse, die Anfrage, die Zeit und Angaben zum Browser. Ein Link zu einem privaten Bild enthält einen Schlüssel, der deshalb in den Protokollen erscheint. Ein Herausforderungslink enthält die ID seiner Runde, die dort ebenfalls erscheint. Um Fluten neuer Gastkonten zu stoppen, zählen wir sie etwa eine Stunde lang je IP-Adresse, ohne dies zu speichern.
+**Technische Protokolle:** Wenn dein Gerät mit dem Dienst spricht, erhalten wir und unser Anbieter Google deine IP-Adresse, die Anfrage, die Zeit und Angaben zum Browser. Ein Link zu einem privaten Bild enthält einen Schlüssel, der deshalb in den Protokollen erscheint. Ein Herausforderungslink enthält die ID seines Spiels, die dort ebenfalls erscheint. Um Fluten neuer Gastkonten zu stoppen, zählen wir sie etwa eine Stunde lang je IP-Adresse, ohne dies zu speichern.
 
 **Von anderen:** Meldest du dich mit Google an, erhalten wir Name, E-Mail-Adresse und Profilbild aus deinem Google-Konto. Fügt jemand ein Bild hinzu, auf dem du zu sehen bist, haben wir dieses Bild; du kannst verlangen, dass wir es entfernen.
 
@@ -43,16 +43,16 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 **Bilder**
 
 - **Öffentlich:** alle, mit deinem Namen oder Alias.
-- **Privat:** du, wer eine Runde darauf hat, wem du den Link schickst, und Administratoren.
-- **Versteckt:** du, wer eine Runde darauf hat, und Administratoren.
+- **Privat:** du, wer ein Spiel damit hat, wem du den Link schickst, und Administratoren.
+- **Versteckt:** du, wer ein Spiel damit hat, und Administratoren.
 
 Wer ein Bild sehen kann, kann auch den Namen der gewählten Datei erhalten. Das ganze hinzugefügte Bild ist für dich und Administratoren, in einem offenen Konto aber für alle, die das Konto nutzen. Ein Bild in einem Paket kann auch sehen, wer das Paket hat, und die Bilddatei jeder, der ihre Adresse hat.
 
-**Runden:** Eine öffentliche Runde zeigt deinen Namen, deinen Fortschritt und deine Zeit allen, die das Bild öffnen können. Eine private Runde steht nur in den Listen von dir und Administratoren, aber wer einen Herausforderungslink dazu bekommt, kann sie und das Bild sehen und puzzeln. Eine Runde eines privaten Bildes ist immer privat. Runden eines Kontos ohne Namen sind immer privat. Mit Namen ist eine neue Runde öffentlich, wenn du nichts anderes wählst. Alle Runden einer Herausforderung sind gemeinsam öffentlich oder privat: Wenn du eine öffentliche Herausforderung annimmst, ist auch deine Runde öffentlich, und wer die Herausforderung gestellt hat, kann das für alle Runden darin ändern (Runden eines Kontos ohne Namen bleiben privat).
+**Spiele:** Ein öffentliches Spiel zeigt deinen Namen, deinen Fortschritt und deine Zeit allen, die das Bild öffnen können. Ein privates Spiel steht nur in den Listen von dir und Administratoren, aber wer einen Herausforderungslink dazu bekommt, kann das Spiel und das Bild sehen und puzzeln. Ein Spiel mit einem privaten Bild ist immer privat. Spiele eines Kontos ohne Namen sind immer privat. Mit Namen ist ein neues Spiel öffentlich, wenn du nichts anderes wählst. Alle Spiele einer Herausforderung sind gemeinsam öffentlich oder privat: Wenn du eine öffentliche Herausforderung annimmst, ist auch dein Spiel öffentlich, und wer die Herausforderung gestellt hat, kann das für alle Spiele darin ändern (Spiele eines Kontos ohne Namen bleiben privat).
 
-**Geteilte Links:** Wer den Link zu einem privaten Bild erhält, kann es ansehen und puzzeln. Ein Link enthält nur das Geteilte und bei einem privaten Bild den Schlüssel. Ein Herausforderungslink zeigt das Bild, deinen Namen und dein Ergebnis und lässt jeden mit dem Link puzzeln, auch wenn das Bild oder die Runde privat ist; er kann weitergegeben werden, und nur das Löschen der Runde sperrt ihn. Eine soziale Website, die eine Vorschau zeigt, behält ihre eigene Kopie.
+**Geteilte Links:** Wer den Link zu einem privaten Bild erhält, kann es ansehen und puzzeln. Ein Link enthält nur das Geteilte und bei einem privaten Bild den Schlüssel. Ein Herausforderungslink zeigt das Bild, deinen Namen und dein Ergebnis und lässt jeden mit dem Link puzzeln, auch wenn das Bild oder das Spiel privat ist; er kann weitergegeben werden, und nur das Löschen des Spiels sperrt ihn. Eine soziale Website, die eine Vorschau zeigt, behält ihre eigene Kopie.
 
-**Unsere Administratoren** können Bilder, Runden und Konten sehen, ändern und löschen, auch private und versteckte, um den Dienst zu betreiben und Beschwerden zu bearbeiten. Wer unser Google-Projekt verwaltet, kann ebenfalls auf die gespeicherten Daten zugreifen.
+**Unsere Administratoren** können Bilder, Spiele und Konten sehen, ändern und löschen, auch private und versteckte, um den Dienst zu betreiben und Beschwerden zu bearbeiten. Wer unser Google-Projekt verwaltet, kann ebenfalls auf die gespeicherten Daten zugreifen.
 
 ## 4. Wer sonst Daten erhält
 
@@ -77,7 +77,7 @@ Datenbank und Dateien sind privat: Die App erreicht sie nur über unseren eigene
 
 ## 6. Warum wir die Daten verwenden dürfen
 
-- **Um den von dir gewünschten Dienst zu erbringen** (Vertrag): Konten, Bilder, Runden, Teilen und Pakete.
+- **Um den von dir gewünschten Dienst zu erbringen** (Vertrag): Konten, Bilder, Spiele, Teilen und Pakete.
 - **Unser berechtigtes Interesse:** den Dienst sicher und am Laufen zu halten, Missbrauch zu stoppen, Menschen zu schützen, deren Rechte ein Bild verletzen kann, und KI einzusetzen, damit Bilder in allen Sprachen der App gefunden und verstanden werden.
 - **Um rechtliche Pflichten zu erfüllen**, wenn das Gesetz es verlangt.
 
@@ -85,8 +85,8 @@ Kein Gesetz verpflichtet dich, uns Daten zu geben. Ohne Konto kannst du nur scha
 
 ## 7. Wie lange wir speichern, und Löschen
 
-- Bilder, Runden und Konten bleiben, bis du sie löschst. Löschst du ein Bild, werden auch die Runden aller darauf entfernt.
-- **Mein Konto löschen** auf der Kontoseite entfernt deine Bilder (mit den Runden anderer darauf), deine Runden, Favoriten, Angebote und Blogbeiträge, das Kontobild, die Paketliste und die KI-Aufzeichnungen. Ein Herausgeber löscht zuerst seine Pakete, und andere Anmeldungen am Konto werden zuerst entfernt.
+- Bilder, Spiele und Konten bleiben, bis du sie löschst. Löschst du ein Bild, werden auch alle Spiele damit entfernt, auch die anderer.
+- **Mein Konto löschen** auf der Kontoseite entfernt deine Bilder (samt den Spielen, die andere damit haben), deine Spiele, Favoriten, Angebote und Blogbeiträge, das Kontobild, die Paketliste und die KI-Aufzeichnungen. Ein Herausgeber löscht zuerst seine Pakete, und andere Anmeldungen am Konto werden zuerst entfernt.
 - **Nachweise über Zahlungen bleiben auch nach dem Löschen deines Kontos erhalten**, weil das Buchführungsrecht es verlangt.
 - Ein Gastkonto ohne Namen kann entfernt werden, wenn es 30 Tage nicht genutzt wurde; es kann länger dauern.
 - **Das zentrale Anmeldekonto wird nicht mit dem Puzzlekonto gelöscht**, weil mehrere unserer Apps es nutzen. Schreib uns, wenn du es gelöscht haben möchtest.

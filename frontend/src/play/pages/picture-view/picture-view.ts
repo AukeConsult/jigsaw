@@ -2,7 +2,6 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { BrowserNotice } from '../../../app/jigsaw/browser-notice/browser-notice';
-import { BackLink } from '../../../app/back-link/back-link';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
 import { LanguageService } from '../../../app/core/language.service';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
@@ -26,7 +25,7 @@ import { RoundsStar } from '../../components/rounds-star/rounds-star';
  */
 @Component({
   selector: 'play-picture-view',
-  imports: [RouterLink, TranslocoDirective, ArrivingPicture, BackLink, PictureRounds, RoundsStar, BrowserNotice],
+  imports: [RouterLink, TranslocoDirective, ArrivingPicture, PictureRounds, RoundsStar, BrowserNotice],
   providers: [provideTranslocoScope('jigsawPlay', 'jigsawUser', 'jigsawList')],
   host: { class: 'd-block' },
   templateUrl: './picture-view.html',

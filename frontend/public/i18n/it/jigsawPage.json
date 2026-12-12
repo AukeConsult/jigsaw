@@ -1,4 +1,5 @@
 {
+  "moreChoices": "Altre opzioni",
   "pictureAlt": "L'immagine del puzzle",
   "delete": "Elimina",
   "challenge": "Sfida",
@@ -15,7 +16,7 @@
   "timePlayed": "Tempo di gioco",
   "timed": "A tempo",
   "piecesShort": "{{ count }} pezzi",
-  "privateForPlayers": "Vista privata: solo il suo proprietario e i suoi giocatori la vedono",
+  "privateForPlayers": "Privata: solo il suo proprietario e i suoi giocatori la vedono",
   "hiddenNote": "Nascosto: solo nel tuo elenco di puzzle",
   "resetRounds": "Elimina tutte le partite per cambiarle",
   "resetAsk": "Eliminare per sempre tutte le partite di questo puzzle, anche quelle di altri giocatori? Poi l'immagine, le dimensioni e la difficoltà potranno essere cambiate.",
@@ -30,7 +31,7 @@
   "snapTitle": "Aggancio",
   "snapHelp": "Quanto vicino al suo posto deve essere un pezzo perché si agganci. Facile: anche da lontano. Difficile: solo proprio accanto.",
   "roundWho": "Chi vede la partita",
-  "roundWhoHelp": "Vista pubblica: la partita compare negli elenchi per tutti. Vista privata: solo nei tuoi elenchi; una sfida può comunque mostrarla.",
+  "roundWhoHelp": "Pubblica: la partita compare negli elenchi per tutti. Privata: solo nei tuoi elenchi; una sfida può comunque mostrarla.",
   "challengeAll": "Per tutta la sfida",
   "challengeByMaker": "Sceglie chi ha creato la sfida"
 }

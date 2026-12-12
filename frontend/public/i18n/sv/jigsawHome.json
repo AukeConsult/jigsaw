@@ -1,7 +1,7 @@
 {
   "welcome": "Välkommen",
   "note": "Jag älskar att göra pussel, och jag hoppas att du kommer att tycka om mina bilder.",
-  "yourRounds": "Dina omgångar",
+  "yourRounds": "Dina spel",
   "scrollBack": "Bläddra tillbaka",
   "scrollForward": "Bläddra framåt",
   "started": "Startad",
@@ -9,7 +9,7 @@
   "imageAlt": "En kvinna med ett färgglatt parasoll på en fästningsterrass, med gröna kullar och en stad bakom sig",
   "welcomeIntro": "Njut av mina pussel, spela dem och ha kul, eller använd din egen bild och gör ditt eget.",
   "welcomeBack": "Välkommen tillbaka!",
-  "welcomeBackIntro": "Kul att se dig igen. Fortsätt en omgång du håller på med, eller välj en ny bild.",
+  "welcomeBackIntro": "Kul att se dig igen. Fortsätt ett spel du håller på med, eller välj en ny bild.",
   "step1": "Tryck på en bild på startsidan.",
   "stepPieces": "Välj antal bitar.",
   "step2": "Dra bitarna dit de hör hemma.",

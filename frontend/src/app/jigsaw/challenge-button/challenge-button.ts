@@ -16,7 +16,7 @@ import { ShareButton } from '../share-button/share-button';
   imports: [TranslocoDirective, ShareButton],
   providers: [provideTranslocoScope('jigsawPage')],
   template: `<app-share-button *transloco="let t" [url]="url()" [name]="title()" [words]="words()" [label]="t('jigsawPage.challenge') || 'Challenge'" icon="bi-trophy"
-                    [asLink]="asLink()" [onPicture]="onPicture()" [iconOnly]="onPicture()" [needsAccount]="users.anonymous()" />`,
+                    [asLink]="asLink()" [look]="look()" [onPicture]="onPicture()" [iconOnly]="onPicture()" [needsAccount]="users.anonymous()" />`,
 })
 export class ChallengeButton {
   private readonly language = inject(LanguageService).lang;
@@ -25,6 +25,8 @@ export class ChallengeButton {
   readonly jigsawId = input.required<string>();
   readonly playId = input.required<string>();
   readonly asLink = input(false);
+  /** the classes of the button where it has a look of its own (the one button of a row) */
+  readonly look = input('');
   /** it lies on a picture: only the icon */
   readonly onPicture = input(false);
 

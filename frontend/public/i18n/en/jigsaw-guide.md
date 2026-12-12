@@ -4,9 +4,9 @@ Choose what you want to read about. The **Help** button on a page opens the help
 
 ## Play
 
-- [Rounds](/play/info/help/rounds)
+- [Games](/play/info/help/rounds)
 - [Challenge](/play/info/help/challenge)
-- [Picture and rounds](/play/info/help/picture)
+- [Picture and games](/play/info/help/picture)
 - [Before the puzzle](/play/info/help/round)
 - [The puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
@@ -20,7 +20,7 @@ Choose what you want to read about. The **Help** button on a page opens the help
 - [My pictures](/play/info/help/mine/pictures)
 - [Your picture](/play/info/help/mine/picture)
 - [My packages](/play/info/help/mine/my-packages)
-- [My rounds](/play/info/help/mine/rounds)
+- [My games](/play/info/help/mine/rounds)
 
 ## Account
 
@@ -41,8 +41,8 @@ Choose what you want to read about. The **Help** button on a page opens the help
 
 ## Good to know
 
-- With the [full license](/play/info/help/license) you can set one picture a day to **View public** yourself, so that everybody can play it. To publish more, you must be approved as **Publisher**: send an e-mail to [karinauke2@gmail.com](mailto:karinauke2@gmail.com) and ask. The full license is coming soon.
+- With the [full license](/play/info/help/license) you can set one picture a day to **Public** yourself, so that everybody can play it. To publish more, you must be approved as **Publisher**: send an e-mail to [karinauke2@gmail.com](mailto:karinauke2@gmail.com) and ask. The full license is coming soon.
 - You can also share a private picture with friends: press **Share** under it. Anybody who gets the link can play it. Where you post the link, the picture is shown.
-- **Karin's jigsaw is not a safe.** A private picture is not listed for others, but whoever has a direct link to it, or to a round of it, can see it, and a link can be passed on.
+- **Karin's jigsaw is not a safe.** A private picture is not listed for others, but whoever has a direct link to it, or to a game of it, can see it, and a link can be passed on.
 - You can play and add pictures without giving a name. They are kept for this browser, and removed after 30 days without use. Give your name to keep them. An account without a name shares nothing. An account with a name is private only after you verify it with a sign-in.
 - On the home page, press a picture to play it. To change a picture of your own, press **Edit or delete** on the page that opens, or find it under **My pictures**.

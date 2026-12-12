@@ -1,7 +1,6 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
-  <!-- an account or a sign-in is a page in a white card; the question of somebody who is not signed in stands on the page itself, with no frame round it, in a column as wide as the question (Back above it, Delete under it) -->
+  <!-- an account or a sign-in is a page in a white card; the question of somebody who is not signed in stands on the page itself, with no frame round it, in a column as wide as the question (Delete under it) -->
   <div class="form-card mx-auto vstack gap-2" [class.full]="framed()" [class.account-question]="!framed()" [class.card]="framed()" [class.card-body]="framed()" [class.p-3]="!framed()">
-    <app-back-link />
     @if (named(); as me) {
       <!-- an account plays: it is the title, with the badge that says it is the active one, and the way to choose another and to sign out -->
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">

@@ -332,7 +332,7 @@ export class JigsawSettings {
     if (back !== undefined && (typeof back !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(back))) return 'The background colour must be written as #rrggbb.';
     if (JigsawKinds.isPicture(input)) {
       if (Math.max(input.width as number, input.height as number) > PICTURE_MAX_SIDE) return `The picture can be at most ${PICTURE_MAX_SIDE} pixels on its longest side.`;
-      if (grid !== 0 || store !== undefined || range !== undefined) return 'A picture has no grid, store or difficulty: the pieces and the difficulty are chosen in each round.';
+      if (grid !== 0 || store !== undefined || range !== undefined) return 'A picture has no grid, store or difficulty: the pieces and the difficulty are chosen in each game.';
       if (Array.isArray(input.placed) && input.placed.length > 0) return 'A picture has no pieces or objects of its own.';
     }
     const extent = JigsawSettings.extent(input.width as number, input.height as number, store);

@@ -10,7 +10,7 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 - Karin's jigsaw ei käytä evästeitä.
 - Emme käytä mainonta-, analytiikka- tai seurantatyökaluja emmekä myy tietojasi.
 - **Tili on avoin, kunnes vahvistat sen kirjautumisella. Älä laita avoimelle tilille mitään yksityistä.**
-- **Tämä ei ole kuvien kassakaappi: kaikki lisäämäsi kuvat, myös yksityiset, voi nähdä se, jolla on suora linkki kuvaan tai sen kierrokseen.**
+- **Tämä ei ole kuvien kassakaappi: kaikki lisäämäsi kuvat, myös yksityiset, voi nähdä se, jolla on suora linkki kuvaan tai sen peliin.**
 - Lisäämäsi kuvat lähetetään tekoälypalveluun (OpenAI), **myös yksityiset ja piilotetut kuvat**.
 - Tietokantamme on Yhdysvalloissa.
 
@@ -26,11 +26,11 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 **Kuvasi:** rajaamasi kuva, pieni kopio, **koko lisäämäsi kuva** (jotta voit rajata sen uudelleen), valitsemasi tiedoston nimi, kuvan nimi, kuvaus, luokat, käännökset, koko, kuka saa nähdä sen, tilisi ja päivämäärät. Sitä, mitä kamera kirjoitti tiedostoon, esimerkiksi kuvauspaikkaa, sovellus ei tallenna.
 
-**Pelaamisesi:** kierroksesi (missä palat ovat, ajat, onko ratkaistu tai yksityinen), suosikit, lisäämäsi tai ostamasi paketit (päivämäärä ja hinta; paketeista ei nyt veloiteta mitään), mitä julkaiset julkaisijana sekä tieto siitä, kuinka paljon tekoälyä on käytetty kuviisi.
+**Pelaamisesi:** pelisi (missä palat ovat, ajat, onko ratkaistu tai yksityinen), suosikit, lisäämäsi tai ostamasi paketit (päivämäärä ja hinta; paketeista ei nyt veloiteta mitään), mitä julkaiset julkaisijana sekä tieto siitä, kuinka paljon tekoälyä on käytetty kuviisi.
 
 **Jos maksat täydestä lisenssistä**, maksat Stripen lomakkeella: emme koskaan saa emmekä säilytä kortin numeroa. Pidämme kirjaa rahasta: maksun tunnus Stripessä, tilisi tunnus, mitä ostettiin, summa ja valuutta, maksettiinko vai hyvitettiinkö, ja milloin. Tilisi muistaa, että sillä on lisenssi ja mistä lähtien. Se muistaa myös, milloin viimeksi teit kuvan julkiseksi lisenssillä. Se kerrotaan vain sinulle.
 
-**Tekniset lokit:** kun laitteesi on yhteydessä palveluun, me ja palveluntarjoajamme Google saamme IP-osoitteesi, mitä pyydettiin, ajan ja tietoja selaimesta. Linkki yksityiseen kuvaan sisältää avaimen, joka näkyy siksi lokeissa. Haastelinkki sisältää kierroksen tunnisteen, joka näkyy niissä myös. Uusien vierastilien tulvan estämiseksi laskemme niitä IP-osoitteittain noin tunnin ajan tallentamatta tietoa.
+**Tekniset lokit:** kun laitteesi on yhteydessä palveluun, me ja palveluntarjoajamme Google saamme IP-osoitteesi, mitä pyydettiin, ajan ja tietoja selaimesta. Linkki yksityiseen kuvaan sisältää avaimen, joka näkyy siksi lokeissa. Haastelinkki sisältää pelin tunnisteen, joka näkyy niissä myös. Uusien vierastilien tulvan estämiseksi laskemme niitä IP-osoitteittain noin tunnin ajan tallentamatta tietoa.
 
 **Muilta:** jos kirjaudut Googlella, saamme nimen, sähköpostiosoitteen ja profiilikuvan Google-tililtäsi. Jos joku lisää kuvan, jossa näyt, meillä on se kuva; voit pyytää meitä poistamaan sen.
 
@@ -43,16 +43,16 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 **Kuvat**
 
 - **Julkinen:** kaikki, nimesi tai aliaksesi kanssa.
-- **Yksityinen:** sinä, ne joilla on siitä kierros, kaikki joille lähetät linkin, ja ylläpitäjät.
-- **Piilotettu:** sinä, ne joilla on siitä kierros, ja ylläpitäjät.
+- **Yksityinen:** sinä, ne joilla on siitä peli, kaikki joille lähetät linkin, ja ylläpitäjät.
+- **Piilotettu:** sinä, ne joilla on siitä peli, ja ylläpitäjät.
 
 Jokainen, joka näkee kuvan, voi saada myös valitsemasi tiedoston nimen. Koko lisäämäsi kuva on sinulle ja ylläpitäjille, mutta avoimella tilillä kaikki tiliä käyttävät näkevät sen. Paketissa olevan kuvan näkevät myös ne, joilla on paketti, ja kuvatiedoston jokainen, jolla on sen osoite.
 
-**Kierrokset:** julkinen kierros näyttää nimesi, edistymisesi ja aikasi muille, jotka voivat avata kuvan. Yksityinen kierros näkyy vain sinun ja ylläpitäjien listoilla, mutta sen haastelinkin saaja voi nähdä kierroksen ja kuvan ja koota sen. Yksityisen kuvan kierros on aina yksityinen. Nimettömän tilin kierrokset ovat aina yksityisiä. Nimellisellä tilillä uusi kierros on julkinen, ellet valitse toisin. Haasteen kaikki kierrokset ovat yhdessä julkisia tai yksityisiä: kun otat vastaan julkisen haasteen, myös sinun kierroksesi on julkinen, ja haasteen tekijä voi muuttaa tämän kaikille sen kierroksille (nimettömän tilin kierrokset pysyvät yksityisinä).
+**Pelit:** julkinen peli näyttää nimesi, edistymisesi ja aikasi muille, jotka voivat avata kuvan. Yksityinen peli näkyy vain sinun ja ylläpitäjien listoilla, mutta sen haastelinkin saaja voi nähdä pelin ja kuvan ja koota sen. Yksityisen kuvan peli on aina yksityinen. Nimettömän tilin pelit ovat aina yksityisiä. Nimellisellä tilillä uusi peli on julkinen, ellet valitse toisin. Haasteen kaikki pelit ovat yhdessä julkisia tai yksityisiä: kun otat vastaan julkisen haasteen, myös sinun pelisi on julkinen, ja haasteen tekijä voi muuttaa tämän kaikille sen peleille (nimettömän tilin pelit pysyvät yksityisinä).
 
-**Jakamasi linkit:** yksityisen kuvan linkin saaja voi katsoa ja koota sen. Linkissä on vain jaettava kohde ja yksityisellä kuvalla avain. Haastelinkki näyttää kuvan, nimesi ja tuloksesi ja antaa linkin haltijan pelata, vaikka kuva tai kierros olisi yksityinen; sen voi välittää eteenpäin, ja vain kierroksen poistaminen pysäyttää sen. Esikatselun näyttävä sosiaalisen median sivusto säilyttää oman kopionsa.
+**Jakamasi linkit:** yksityisen kuvan linkin saaja voi katsoa ja koota sen. Linkissä on vain jaettava kohde ja yksityisellä kuvalla avain. Haastelinkki näyttää kuvan, nimesi ja tuloksesi ja antaa linkin haltijan pelata, vaikka kuva tai peli olisi yksityinen; sen voi välittää eteenpäin, ja vain pelin poistaminen pysäyttää sen. Esikatselun näyttävä sosiaalisen median sivusto säilyttää oman kopionsa.
 
-**Ylläpitäjämme** voivat nähdä, muuttaa ja poistaa kuvia, kierroksia ja tilejä, myös yksityisiä ja piilotettuja, palvelun ylläpitämiseksi ja valitusten käsittelemiseksi. Google-projektiamme hallinnoivat pääsevät myös tallennettuihin tietoihin.
+**Ylläpitäjämme** voivat nähdä, muuttaa ja poistaa kuvia, pelejä ja tilejä, myös yksityisiä ja piilotettuja, palvelun ylläpitämiseksi ja valitusten käsittelemiseksi. Google-projektiamme hallinnoivat pääsevät myös tallennettuihin tietoihin.
 
 ## 4. Ketkä muut saavat tietoja
 
@@ -77,7 +77,7 @@ Tietokanta ja tiedostot ovat yksityisiä: sovellus pääsee niihin vain oman pal
 
 ## 6. Miksi saamme käyttää tietoja
 
-- **Pyytämäsi palvelun tarjoamiseksi** (sopimus): tilit, kuvat, kierrokset, jakaminen ja paketit.
+- **Pyytämäsi palvelun tarjoamiseksi** (sopimus): tilit, kuvat, pelit, jakaminen ja paketit.
 - **Oikeutettu etumme:** palvelun pitäminen turvallisena ja toiminnassa, väärinkäytösten estäminen, niiden suojaaminen, joiden oikeuksia kuva voi loukata, ja tekoälyn käyttäminen, jotta kuvat löytyvät ja ymmärretään kaikilla sovelluksen kielillä.
 - **Lakisääteisten velvoitteiden täyttämiseksi**, kun laki vaatii.
 
@@ -85,8 +85,8 @@ Mikään laki ei vaadi sinua antamaan meille tietoja. Ilman tiliä voit vain kat
 
 ## 7. Kuinka kauan säilytämme, ja poistaminen
 
-- Kuvat, kierrokset ja tilit säilytetään, kunnes poistat ne. Kun poistat kuvan, myös kaikkien kierrokset siitä poistuvat.
-- **Poista tilini** tilisivulla poistaa kuvasi (ja muiden kierrokset niistä), kierroksesi, suosikit, tarjoukset ja blogikirjoitukset, tilikuvan, pakettiluettelon ja tekoälyn käyttötiedot. Julkaisija poistaa ensin pakettinsa, ja tilin muut kirjautumiset poistetaan ensin.
+- Kuvat, pelit ja tilit säilytetään, kunnes poistat ne. Kun poistat kuvan, myös kaikkien pelit siitä poistuvat.
+- **Poista tilini** tilisivulla poistaa kuvasi (ja muiden pelit niistä), pelisi, suosikit, tarjoukset ja blogikirjoitukset, tilikuvan, pakettiluettelon ja tekoälyn käyttötiedot. Julkaisija poistaa ensin pakettinsa, ja tilin muut kirjautumiset poistetaan ensin.
 - **Tiedot maksuista säilytetään myös tilin poistamisen jälkeen**, koska kirjanpitolaki vaatii sitä.
 - Nimetön vierastili voidaan poistaa, kun sitä ei ole käytetty 30 päivään; poisto voi kestää pidempään.
 - **Keskitettyä kirjautumistiliä ei poisteta palapelitilin mukana**, koska useat sovelluksemme käyttävät sitä. Kirjoita meille, jos haluat sen poistettavan.

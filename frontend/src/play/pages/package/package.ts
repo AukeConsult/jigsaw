@@ -21,7 +21,6 @@ import { Revealed } from '../../../app/load-more/revealed';
 import { PlayCard } from '../../components/play-card/play-card';
 import { priceText } from '../../../app/payments/price-text';
 import { FEED_PATHS } from '../feed/feed-kind';
-import { BackLink } from '../../../app/back-link/back-link';
 
 /**
  * The page of the route `/play/package/:id`, where a package tile leads: **a package**, with its words in the language that is chosen, whether it is free or what it costs, who published it, and its pictures as cards. **Its owner has a button on top to edit it** (an admin too, unless they have added it: then they look as a buyer does). On top is also the
@@ -31,7 +30,7 @@ import { BackLink } from '../../../app/back-link/back-link';
  */
 @Component({
   selector: 'play-package',
-  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, BackLink, LoadMore, TileSizeSwitch, TileDetailsSwitch],
+  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, LoadMore, TileSizeSwitch, TileDetailsSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './package.html',

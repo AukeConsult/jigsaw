@@ -168,15 +168,17 @@ export class JigsawBoard {
   readonly snapReach = input<SnapReachSetting | null>(null);
   /** the snap range a drop uses, in stored pixels: a fixed distance outside the grid square, adjusted to the screen and to the size of a piece (`SnapReach.rangePx`) */
   protected readonly dropRange = computed(() => SnapReach.rangePx(this.snapPercent(), this.gridSize(), this.scale(), this.snapReach()));
-  /** the board offers the helper picture (the whole picture, small, in a frame that floats over the page); the switch that shows or hides it is not the board's (`JigsawHelper`) */
+  /** the board offers the helpers: the helper picture (the whole picture, small, in a frame that floats over the page) and Edges only, each with its button on the board; what is switched on is kept in `JigsawHelper` */
   readonly helperBanner = input(false);
   /** whether the helper picture is shown (on to begin with) */
   private readonly jigsawHelper = inject(JigsawHelper);
-  readonly helper = this.jigsawHelper.helper; // the switch is in the menu of the app (see `JigsawHelper`)
+  protected readonly helper = this.jigsawHelper.helper;
+  /** the two buttons of the helpers are there: on a round of one's own that is not completed */
+  protected readonly helpersOffered = computed(() => this.helperBanner() && !this.jigsawHelper.solved() && !this.viewOnly());
   /** the helper picture is shown: the switch is on, and the round is not completed (a completed round has no helper) */
   readonly helperShown = computed(() => this.helper() && !this.jigsawHelper.solved() && !this.viewOnly());
   /** where the floating frame of the helper picture is on the window (its top left corner, in pixels): it can be moved by its title */
-  readonly helperFrame = preferenceSignal('jigsaw.helperFrame', { x: Math.max(8, window.innerWidth - 260), y: 70 }, isPlace);
+  readonly helperFrame = preferenceSignal('jigsaw.helperFrame', { x: Math.max(8, window.innerWidth - 260), y: 140 }, isPlace);
   /** the hint on the empty picture area is pressed away: it stays away on this device (the person knows how to play) */
   readonly hintHidden = preferenceSignal('jigsaw.hintHidden', false, isBoolean);
   /** how big the window is now (it can change after the page was opened: a phone turned, a window made smaller) */
@@ -241,7 +243,7 @@ export class JigsawBoard {
   }
 
   /** helper: show only the corner and edge pieces (the pieces from the inside of the picture are hidden); off to begin with, not saved */
-  readonly edgesOnly = this.jigsawHelper.edgesOnly; // the switch is in the menu of the app
+  readonly edgesOnly = this.jigsawHelper.edgesOnly; // its button is on the board, over the scroller
   /** the board has jigsaw pieces */
   readonly hasPieces = computed(() => this.placed().some((p) => p.piece));
   /** the pieces that are hidden because only corner and edge pieces are shown: the ones from the inside of the picture */

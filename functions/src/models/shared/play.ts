@@ -168,7 +168,7 @@ export class Plays {
     const c = choice as Partial<PlayChoice>;
     if (!JigsawCut.pieceChoices(jigsaw.width, jigsaw.height).some((o) => o.columns === c.columns && o.rows === c.rows)) return 'Choose one of the numbers of pieces that are offered for this picture.';
     if (!DIFFICULTIES.some((d) => d.percent === c.snapPercent)) return 'Choose the difficulty: hard, medium or easy.';
-    if (c.timed !== undefined && typeof c.timed !== 'boolean') return 'Say whether the round is timed: yes or no.';
+    if (c.timed !== undefined && typeof c.timed !== 'boolean') return 'Say whether the game is timed: yes or no.';
     if (c.cutShape !== undefined && !CutShapes.is(c.cutShape)) return 'Choose one of the shapes of the pieces.';
     return Plays.privateError(c.private);
   }
@@ -204,7 +204,7 @@ export class Plays {
 
   /** The reason a choice of a private or public round is not allowed, or '': true (private), false or nothing (public). */
   static privateError(value: unknown): string {
-    return value === undefined || typeof value === 'boolean' ? '' : 'Say whether the round is private: yes or no.';
+    return value === undefined || typeof value === 'boolean' ? '' : 'Say whether the game is private: yes or no.';
   }
 
   /** The round with its privacy: private when `isPrivate` is true, public when it is false (the mark is taken away), else as it was. */
@@ -298,7 +298,7 @@ export class Plays {
     random: () => number = Math.random,
   ): { play: Omit<PlaySpec, 'id'>; positions: PlayPositions; pieces: JigsawPiece[] } | { error: string } {
     const { cut, snapPercent } = original;
-    if (!cut || snapPercent === undefined || !pieces.length) return { error: 'That round has no cut of its own to start from.' };
+    if (!cut || snapPercent === undefined || !pieces.length) return { error: 'That game has no cut of its own to start from.' };
     const started = Plays.start({ id: original.jigsawId, width: cut.columns * cut.grid, height: cut.rows * cut.grid, gridSize: cut.grid }, user, pieces, now, random);
     if ('error' in started) return started;
     return { play: { ...started.play, cut: { ...cut }, ...Plays.challengeOf(original), snapPercent, ...(original.timed === false ? { timed: false as const } : {}) }, positions: started.positions, pieces: [...pieces] };

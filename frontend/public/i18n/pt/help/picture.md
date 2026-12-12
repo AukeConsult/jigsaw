@@ -1,7 +1,7 @@
-# Imagem e rondas
+# Imagem e jogos
 
-A imagem e as rondas jogadas com ela.
+A imagem e os jogos feitos com ela.
 
 - **Começar a jogar** abre a página antes do puzzle.
-- **Continuar** prossegue com uma ronda sua; **Ver** mostra uma ronda, e a de outro jogador não a pode alterar.
-- Mostre as rondas como lista ou como cartões.
+- **Continuar** prossegue com um jogo seu; **Ver** mostra um jogo, e o de outro jogador não o pode alterar.
+- Mostre os jogos como lista ou como cartões.

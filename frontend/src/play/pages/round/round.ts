@@ -23,7 +23,6 @@ import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { HaveAccount } from '../../components/have-account/have-account';
 import { goBack } from '../../go-back';
 import { tr } from '../../../app/core/i18n';
-import { BackLink } from '../../../app/back-link/back-link';
 import { ViewPicture } from '../../components/view-picture/view-picture';
 import { refusalText } from '../../../app/core/reason';
 
@@ -40,7 +39,7 @@ import { refusalText } from '../../../app/core/reason';
  */
 @Component({
   selector: 'play-round',
-  imports: [TranslocoDirective, RouterLink, RoundChoice, NgTemplateOutlet, PictureRounds, HaveAccount, AdminClassify, BackLink, ViewPicture],
+  imports: [TranslocoDirective, RouterLink, RoundChoice, NgTemplateOutlet, PictureRounds, HaveAccount, AdminClassify, ViewPicture],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawPlay'), provideTranslocoScope('jigsawPage')],
   host: { class: 'd-block' },
   templateUrl: './round.html',
@@ -188,7 +187,7 @@ export class PlayRound implements OnInit {
       const round = await this.plays.start(this.id, me, choice);
       await this.router.navigate(['/play/jigsaw', this.id], { queryParams: { round: round.id }, replaceUrl: true }); // a round with no piece moved is not in the lists: the puzzle is told which one to open
     } catch (err) {
-      this.error.set(refusalText(err, tr('jigsawPage.couldNotStart', 'Could not start a round: try again.')));
+      this.error.set(refusalText(err, tr('jigsawPage.couldNotStart', 'Could not start a game: try again.')));
       this.busy.set(false);
     }
   }

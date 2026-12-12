@@ -30,7 +30,7 @@
   "details": "Tiedot",
   "motive": "Kuvan vaikeus",
   "choosePieces": "Valitse palat",
-  "choosePiecesTitle": "Palojen määrä ja vaikeustaso valitaan kierrosta aloitettaessa",
+  "choosePiecesTitle": "Palojen määrä ja vaikeustaso valitaan peliä aloitettaessa",
   "noneMatchTitle": "Yksikään kuva ei täsmää",
   "noneMatchHelp": "Kokeile muita valintoja."
 }

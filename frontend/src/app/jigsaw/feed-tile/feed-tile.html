@@ -68,7 +68,7 @@
   @if (private()) {
     <!-- a private tile is shown to its owner only, to check how it looks: a clear banner at its foot, so it is not forgotten and left private -->
     <!-- (on a narrow tile only the lock is seen; its words are then its tooltip, and what a screen reader says) -->
-    @let warning = t('play.feed.privateBanner') || 'View private: only you see this. Make it public when it is ready.';
+    @let warning = t('play.feed.privateBanner') || 'Private: only you see this. Make it public when it is ready.';
     <div class="card-footer private-banner text-bg-warning text-center fw-semibold tiny lh-sm px-1 py-0" role="status" [title]="warning"><i class="bi bi-lock-fill" role="img" [attr.aria-label]="warning"></i> <span class="private-banner-text" aria-hidden="true">{{ warning }}</span></div>
   }
 </div>

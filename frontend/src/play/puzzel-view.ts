@@ -1,14 +1,13 @@
 import { Injectable, WritableSignal, inject, signal } from '@angular/core';
 import { JigsawHelper } from '../app/jigsaw/jigsaw-helper';
 
-/** The switches of the puzzle page, which the menu of the helper has: the help picture, the details, and the border pieces. */
-export const PUZZEL_TOGGLES = ['help', 'details', 'edges', 'look'] as const;
+/** The switches of the puzzle page that the menu of the helper has: the two panels. */
+export const PUZZEL_TOGGLES = ['details', 'look'] as const;
 export type PuzzelToggle = (typeof PUZZEL_TOGGLES)[number];
 
 /**
- * **What the puzzle page shows**, as the player has switched it in the menu of the helper (`jigsawMenu`): the help picture (the one the board shows beside the pieces: the switch is the jigsaw's own, `JigsawHelper.helper`), the border
- * pieces (only the corner and edge pieces are shown in the store: `JigsawHelper.edgesOnly`), and two panels that lie over the puzzle: the details of the round (`app-puzzel-details`) and its table and sound (`app-round-look`). The page and
- * the menu share them through this. A panel covers the puzzle, so whether it is open is not kept (rule 12 of `CLAUDE.md`): both begin closed.
+ * **What the puzzle page shows**, as the player has switched it in the menu of the helper (`jigsawMenu`): two panels that lie over the puzzle, the details of the round (`app-puzzel-details`) and Look and sound (`app-round-look`, with Full
+ * screen). The page and the menu share them through this. A panel covers the puzzle, so whether it is open is not kept (rule 12 of `CLAUDE.md`): both begin closed. (The help picture and the border pieces are switched on the board, `JigsawHelper`.)
  */
 @Injectable({ providedIn: 'root' })
 export class PuzzelView {
@@ -24,7 +23,7 @@ export class PuzzelView {
   /** the puzzle was opened from everybody's rounds (told by the page): the menu has the way back to them */
   readonly fromRounds = signal(false);
 
-  /** the puzzle that is open is finished (told by the page): the menu has no help picture and no border pieces then, and the board shows neither */
+  /** the puzzle that is open is finished (told by the page): the board has no help picture and no border pieces then */
   readonly solved = this.helper.solved;
 
   /** a challenge has just been taken: the puzzle that opens next welcomes it with a jingle and a note */
@@ -43,6 +42,6 @@ export class PuzzelView {
 
   /** The switch, as a signal: on or off. */
   state(toggle: PuzzelToggle): WritableSignal<boolean> {
-    return toggle === 'help' ? this.helper.helper : toggle === 'details' ? this.details : toggle === 'look' ? this.look : this.helper.edgesOnly;
+    return toggle === 'details' ? this.details : this.look;
   }
 }

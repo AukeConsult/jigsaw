@@ -12,9 +12,9 @@ import { PlaysService } from '../plays.service';
 import { CardInfo, ViewShape } from '../view-switch/view-switch';
 
 /**
- * **One round of a jigsaw, as a row or a card of a list**: the one way a round is shown, with the same rules wherever it is (under a picture, in My rounds, in everybody's rounds). It says who plays it (**Yours**, or their
- * name; left out where all are the user's own), going or solved, how many pieces are in place, the time played and when it was started. A round of the user's own (`mine`) has Continue (or Look, for a solved one), Challenge, Delete
- * (asked first) and who sees it, View public or View private (both saved here, at once; not for a round of a private or hidden picture, which is private; **in a challenge only who made it chooses, for every round of it**), and a private one has the yellow border of everything private; another's is only looked at. **Only Continue and Look open the puzzle**, of that very round.
+ * **One round of a jigsaw, as a row or a card of a list**: the one way a round is shown, with the same rules wherever it is (under a picture, in My rounds, in everybody's rounds). It says who plays it (**Yours**, a blue badge beside the name, or their
+ * name; left out where all are the user's own), going or solved, how many pieces are in place (a row shows it as a bar, and a solved one a check with its time), the time played and when it was started. **A row and a card have one button** (a card with only the picture has Challenge and Delete on it instead): Continue for one's own that is going, Challenge for one's own solved one that may be challenged, else Look; one's own has three dots that open the rest under it. A round of the user's own (`mine`) has Continue (or Look, for a solved one), Challenge, Delete
+ * (asked first) and who sees it, Public or Private (both saved here, at once; not for a round of a private or hidden picture, which is private; **in a challenge only who made it chooses, for every round of it**), it says Public or Private in words; neither a row nor a card has a frame or a fill; another's is only looked at. **Only Continue and Look open the puzzle**, of that very round.
  * In a list of rounds of many jigsaws it also has the picture and the name of its jigsaw, and a press on the row or card shows the picture with its rounds (`/play/picture/:id`); under a picture, where both are
  * there already, a press does nothing. A card can show only the picture (`cardInfo`).
  */
@@ -27,9 +27,7 @@ import { CardInfo, ViewShape } from '../view-switch/view-switch';
     '[class.list-group-item]': "shape() === 'list'",
     '[class.round-row]': "shape() === 'list'",
     '[class.col]': "shape() === 'cards'",
-    '[class.round-solved]': "shape() === 'list' && game().status === 'solved'",
-    '[class.round-going]': "shape() === 'list' && game().status !== 'solved'",
-    '[class.round-private]': "shape() === 'list' && mine() && game().private",
+    '[class.round-play]': "shape() === 'list'",
   },
 })
 export class RoundItem {
@@ -71,10 +69,24 @@ export class RoundItem {
   protected readonly noPicture = signal(false);
   /** Delete was pressed and waits for "Yes" */
   protected readonly confirming = signal(false);
+  /** what else can be done with a row of one's own is shown under it (the three dots) */
+  protected readonly more = signal(false);
   /** the choice of who sees it is being saved */
   protected readonly saving = signal(false);
   /** something was not saved or deleted */
   protected readonly error = signal('');
+
+  /** how much of the picture is in place, in per cent */
+  protected done(): number {
+    const { matched, total } = this.game();
+    return total ? (100 * matched) / total : 0;
+  }
+
+  /** The rest of a row is opened or closed; a Delete that was not answered is forgotten. */
+  protected toggleMore(): void {
+    this.confirming.set(false);
+    this.more.update((now) => !now);
+  }
 
   /** the round has Challenge when it is the user's own: it is against the clock and may be shared */
   protected challengeable(): boolean {
@@ -110,7 +122,7 @@ export class RoundItem {
       await this.plays.remove(this.jigsawId(), this.game().id);
       this.removed.emit();
     } catch {
-      this.error.set(tr('jigsawUser.couldNotDelete', 'Could not delete the round: try again.'));
+      this.error.set(tr('jigsawUser.couldNotDelete', 'Could not delete the game: try again.'));
     }
   }
 
@@ -123,7 +135,7 @@ export class RoundItem {
       this.changed.emit(await this.plays.setPrivate(this.jigsawId(), round.id, isPrivate));
     } catch {
       this.changed.emit({ ...round }); // the choice goes back to what is saved
-      this.error.set(tr('jigsawUser.couldNotSetPrivacy', 'Could not change who sees the round: try again.'));
+      this.error.set(tr('jigsawUser.couldNotSetPrivacy', 'Could not change who sees the game: try again.'));
     } finally {
       this.saving.set(false);
     }

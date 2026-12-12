@@ -1,7 +1,7 @@
-# Kuva ja kierrokset
+# Kuva ja pelit
 
-Kuva ja siitä pelatut kierrokset.
+Kuva ja sen pelit.
 
 - **Aloita pelaaminen** avaa sivun ennen palapeliä.
-- **Jatka** jatkaa omaa kierrostasi; **Katso** näyttää kierroksen, etkä voi muuttaa toisen kierrosta.
-- Näytä kierrokset luettelona tai kortteina.
+- **Jatka** jatkaa omaa peliäsi; **Katso** näyttää pelin, etkä voi muuttaa toisen peliä.
+- Näytä pelit luettelona tai kortteina.

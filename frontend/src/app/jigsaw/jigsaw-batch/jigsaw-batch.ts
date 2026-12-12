@@ -16,7 +16,6 @@ import { JigsawWords } from '../jigsaw-words.service';
 import { SNAP_LEVELS, SnapLevelKey } from '../snap-level';
 import { CategoryTags } from '../category-tags/category-tags';
 import { apiError } from '../../core/api-error';
-import { BackLink } from '../../back-link/back-link';
 import { reasonText } from '../../core/reason';
 import { REASONS } from '../../models/shared/reasons';
 
@@ -69,7 +68,7 @@ export interface BatchItem {
  */
 @Component({
   selector: 'app-jigsaw-batch',
-  imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags, BackLink, LanguageField],
+  imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags, LanguageField],
   providers: [provideTranslocoScope('jigsawBatch', 'jigsawLevels')],
   templateUrl: './jigsaw-batch.html',
 })

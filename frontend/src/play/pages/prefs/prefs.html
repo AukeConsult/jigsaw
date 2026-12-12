@@ -1,5 +1,4 @@
 <main class="container-fluid page-margin find-page" *transloco="let t">
-  <app-back-link class="mb-2" />
   <!-- the title is only for a screen reader. The title and Show home page are the page's, not the component's; the button is under the choices -->
   <h1 class="visually-hidden">{{ t('jigsawList.findTitle') || 'Filter pictures' }}</h1>
   <play-filter-choices #choices idPrefix="prefs" />

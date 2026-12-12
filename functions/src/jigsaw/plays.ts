@@ -349,7 +349,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     if (error) return bad(res, error);
     // a round is started by its player: the account named has to be the one that asks (the gate checks the login of the one that asks, so a locked account is covered), or an admin asks
     const me = askerOf(req);
-    if (me !== userId && !(await deps.mayManage?.(me))) return bad(res, "A round is started by its own player: you can not start one for another account.", 403);
+    if (me !== userId && !(await deps.mayManage?.(me))) return bad(res, "A game is started by its own player: you can not start one for another account.", 403);
     const user = await deps.userOf(userId as string);
     if (!user) return bad(res, "No such account: choose an account first.", 404);
     // a picture is cut in the round: the person chooses the number of pieces and the difficulty (a ready jigsaw has its own and refuses a choice)
@@ -534,7 +534,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     const jigsaw = await jigsawOf(req, res);
     if (!jigsaw) return;
     const flag = (req.body as { private?: unknown } | undefined)?.private;
-    if (typeof flag !== "boolean") return bad(res, "Say whether the round is private: yes or no.");
+    if (typeof flag !== "boolean") return bad(res, "Say whether the game is private: yes or no.");
     if (flag === false && (res.locals.round as PlaySpec | undefined)?.userName === "") return bad(res, REASONS.noNameShare, 409);
     if (flag === false && Plays.onlyPrivate(jigsaw)) return bad(res, REASONS.privateRound, 409);
     const round = res.locals.round as PlaySpec | undefined;

@@ -1,14 +1,15 @@
-# Rounds
+# Games
 
 The puzzles others are doing and have solved, the last one worked on first.
 
-- The page has two tabs at the top, **Rounds** and **Challenges**: the one you used last is open. Each says how many pieces and which difficulty. Only finished rounds count.
-- **Challenges** shows one card for each challenge: the picture and the three fastest people with their times. Press a card to open the whole challenge in this page: the picture and everybody’s times, the best first, and **Take the challenge**. Close it with the small cross in the upper right corner, or press a tab. A challenge is made when somebody takes one: everybody in it plays the same pieces, and a public challenge is listed from two finished rounds up.
-- Press a round to see its picture and the rounds of it. **Look** opens the puzzle of another's round: you can not move its pieces.
-- A round marked **Yours** is your own: **Continue** it, or **Delete** it.
-- Scroll down for older rounds.
+- The page shows one list at a time, the one you used last: **Show challenges** at the top goes to the challenges, and **Show games** goes back. Each says how many pieces and which difficulty. Only finished games count.
+- **Challenges** shows one card for each challenge: the picture and the three fastest people with their times. Press a card to open the whole challenge in this page: the picture and everybody’s times, the best first, and **Take the challenge**. Close it with the small cross in the upper right corner, or press **Show games**. A challenge is made when somebody takes one: everybody in it plays the same pieces, and a public challenge is listed from two finished games up.
+- Press a game to see its picture and the games of it. **Look** opens the puzzle of another's game: you can not move its pieces.
+- A game marked **Yours** is your own: **Continue** it, or **Delete** it.
+- Scroll down for older games.
 - Show them as a list or as cards.
-- Your own public rounds are listed here among the others. Choose **View public** or **View private** on each; a round of a private picture is always private, and a private round is not listed here: you find it in **My rounds**.
-- In a challenge all rounds are public or private together: who made the challenge chooses **View public** or **View private** for all of them.
-- Only rounds set to **View public** of pictures that everybody sees are listed.
-- On a round of your own, **Challenge** sends an invitation. Whoever gets the link sees the round and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing. Only a timed round has it.
+- Your own public games are listed here among the others. Choose **Public** or **Private** on each; a game of a private picture is always private, and a private game is not listed here: you find it in **My games**.
+- In a challenge all games are public or private together: who made the challenge chooses **Public** or **Private** for all of them.
+- Only games set to **Public** of pictures that everybody sees are listed.
+- On a game of your own, **Challenge** sends an invitation. Whoever gets the link sees the game and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing. Only a timed game has it.
+- **⋮** on a game of your own has **Delete**, **Challenge** and who sees it.
