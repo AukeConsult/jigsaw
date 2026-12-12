@@ -12,8 +12,7 @@
     "public": "「パッケージについて」タブで、「公開」に設定します。新しいパッケージは非公開なので、自分だけに見えます。",
     "others": "ほかの人は「パッケージ」からそれを見つけて、「マイ画像に追加」または「購入」を押します。すると、そのパッケージの画像のパズルを遊べるようになります。",
     "rights": "共有や販売する権利のある画像だけを使ってください。",
-    "note": "画像をパッケージにまとめて、ほかの人が無料で入手したり購入したりできるようにできます。",
-    "toMine": "マイパッケージへ"
+    "note": "画像をパッケージにまとめて、ほかの人が無料で入手したり購入したりできるようにできます。"
   },
   "logon": "ログイン",
   "pictures": "画像",
@@ -69,9 +68,7 @@
     "easy": "かんたん"
   },
   "account": {
-    "activeBadge": "使用中",
-    "openBadge": "誰でも使える",
-    "chooseAnother": "別のアカウントを選ぶ",
+    "chooseAnother": "アカウントを切り替える",
     "logout": "サインアウト",
     "deleteMine": "自分のアカウントを削除",
     "title": "遊ぶのは誰？",
@@ -88,25 +85,33 @@
     "needsLogin": "ロック中",
     "nobodyFits": "該当する人はいません。",
     "showOthers": "ほかのアカウントを表示",
-    "noGuests": "ゲストアカウントはまだありません。"
+    "noGuests": "ゲストアカウントはまだありません。",
+    "playingAs": "現在のアカウント",
+    "openNote": "このアカウントは誰でも開けます。",
+    "lockIt": "ロックする",
+    "signIn": "サインイン",
+    "showGuests": "ゲストアカウントを表示"
   },
   "edit": {
-    "sectionWho": "あなたについて",
-    "usernameLabel": "アカウントのエイリアス",
+    "usernameLabel": "エイリアス",
     "usernameFree": "使えます：ほかの人はこのエイリアスを使っていません。",
     "usernameTaken": "使用済み：ほかの人がこのエイリアスを使っています。",
-    "usernameHelpEdit": "{{ min }}〜{{ max }} 文字。ほかの人と同じものは使えません。変更しても、あなたのゲームはあなたのままです。",
-    "accountName": "アカウント名",
+    "usernameHelpEdit": "あなたの画像に表示されます。{{ min }}〜{{ max }} 文字で、ほかの人は使えません。",
+    "accountName": "名前",
     "pictureLabel": "画像",
     "optional": "（任意）",
-    "pictureRemove": "削除",
+    "pictureRemove": "画像を削除",
     "pictureFailed": "そのファイルは画像として使えませんでした。",
     "bio": "自己紹介",
     "language": "言語",
-    "languageHelp": "あなたに表示されるアプリの言語であり、あなたのジグソーパズルの名前と説明の標準の言語です。",
     "country": "国",
-    "countryHelp": "何も選んでいない場合に、アプリの言語とパッケージの通貨が決まります。あなただけに表示されます。",
-    "countryNone": "選択なし"
+    "countryHelp": "あなただけに表示されます。",
+    "countryNone": "選択なし",
+    "sectionProfile": "プロフィール",
+    "sectionPlace": "言語と国",
+    "nameHelp": "あなたのゲームに表示されます。",
+    "pictureUpload": "画像をアップロード",
+    "pictureChange": "画像を変更"
   },
   "advanced": "詳細設定",
   "hiddenHelp": "非表示：画像はホームページから外されます。",

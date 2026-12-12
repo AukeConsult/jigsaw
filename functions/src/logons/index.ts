@@ -4,7 +4,7 @@ import { LogonAccounts, LogonSession } from "../models";
 import { AccountDirectory, firebaseDirectory } from "./account-directory";
 import { AccountStore, firestoreAccountStore } from "./account-store";
 import { createGate } from "./gate";
-import { linkRouter } from "./link";
+import { linkRouter, redeemRouter } from "./link";
 import { LinkCodeStore, firestoreLinkCodes } from "./link-codes";
 import { TokenVerifier, firebaseVerifier, requireAuth, tokenOf, verifiedToken } from "./require-auth";
 import { apiRouter, bad } from "../common/http";
@@ -37,6 +37,10 @@ export interface Logons {
   attachLogon: RequestHandler;
   /** `/jigsaw-users/:id/logons` */
   link: express.Router;
+  /** `POST /logon-codes/redeem`: a link code used, which says for which user */
+  redeem: express.Router;
+  /** takes the link code of a user that is deleted */
+  forgetCodes: (userId: string) => Promise<void>;
   /** an account was changed (its logins, or its level): the gate reads it again at the next call, not after the 10 seconds it keeps it */
   forget(userId: string): void;
 }
@@ -83,7 +87,8 @@ export function createLogons(users: UserStore, deps: LogonDeps = {}): Logons {
   };
 
   const codes = deps.codes ?? firestoreLinkCodes();
-  return { session, gate: gate.gate, sweepList: gate.sweepList, forget: gate.forget, attachLogon, identify, link: linkRouter({ verifier, users, accounts, codes, changed: gate.forget, now }) };
+  const linking = { verifier, users, accounts, codes, changed: gate.forget, now };
+  return { session, gate: gate.gate, sweepList: gate.sweepList, forget: gate.forget, attachLogon, identify, link: linkRouter(linking), redeem: redeemRouter(linking), forgetCodes: (userId: string) => codes.removeOf(userId) };
 }
 
 export type { AccountStore, TokenVerifier };

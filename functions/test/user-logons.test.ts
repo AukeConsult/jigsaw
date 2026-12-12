@@ -3,10 +3,9 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { AccountDirectory, AccountStore, TokenVerifier } from "../src/logons";
-import type { LinkCodeStore } from "../src/logons/link-codes";
 import { LOGONS_MAX, JigsawUsers, LinkCodes, LogonAccounts } from "../src/models";
 import type { JigsawUserSpec, LogonToken } from "../src/models";
-import { TEST_KEY_SECRET, memoryPlays, memoryUsers } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryCodes, memoryPlays, memoryUsers } from "./memory-plays";
 
 // A jigsaw user is verified by a list of Firebase accounts (at most 7). Any one of them is enough to act as the user; a user with none is used as before, with no login. The token comes with every call
 // and the user the call acts as decides whether it is needed. No test calls Firebase: tokens, the directory of logins and the link codes are fakes.
@@ -32,21 +31,6 @@ function fakeDirectory() {
     },
   };
   return { state, directory };
-}
-
-function memoryCodes(): LinkCodeStore {
-  const codes = new Map<string, { hash: string; expiresAt: number }>();
-  return {
-    async create(userId, hash, expiresAt) {
-      codes.set(userId, { hash, expiresAt }); // one code at a time
-    },
-    async consume(userId, hash, now) {
-      const code = codes.get(userId);
-      if (!code || code.hash !== hash) return false;
-      codes.delete(userId);
-      return code.expiresAt > now;
-    },
-  };
 }
 
 /** what the accounts say about themselves (the account ids do not appear in it, so a test can see that they never reach the page) */
@@ -312,7 +296,7 @@ describe("the accounts that are gone", () => {
 describe("verifying an account for a user (/jigsaw-users/:id/logons)", () => {
   it("needs a login signed in for every route", async () => {
     const { call } = setup();
-    for (const [method, path] of [["get", "/jigsaw-users/u1/logons"], ["put", "/jigsaw-users/u1/logons"], ["post", "/jigsaw-users/u1/logons/codes"], ["post", "/jigsaw-users/u1/logons/redeem"], ["delete", "/jigsaw-users/u1/logons/abc"]] as const) expect((await call(method, path)).status).toBe(401);
+    for (const [method, path] of [["get", "/jigsaw-users/u1/logons"], ["put", "/jigsaw-users/u1/logons"], ["post", "/jigsaw-users/u1/logons/codes"], ["post", "/logon-codes/redeem"], ["delete", "/jigsaw-users/u1/logons/abc"]] as const) expect((await call(method, path)).status).toBe(401);
   });
 
   it("verifies the account that is signed in for a user that has none, and then the user needs a login", async () => {
@@ -362,25 +346,39 @@ describe("verifying an account for a user (/jigsaw-users/:id/logons)", () => {
     await protect("u1", "fb-a");
     const { code } = (await call("post", "/jigsaw-users/u1/logons/codes", "a")).body;
     expect((await call("get", "/jigsaw-users/u1/plays", "b", "u1")).status).toBe(403); // not yet
-    const res = await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code: code.toLowerCase().replace("-", " ") });
+    const res = await call("post", "/logon-codes/redeem", "b").send({ code: code.toLowerCase().replace("-", " ") });
     expect(res.status).toBe(200);
     expect(res.body.count).toBe(2);
     expect(await logonsOf("u1")).toEqual(["fb-a", "fb-b"]);
     expect((await call("get", "/jigsaw-users/u1/plays", "b", "u1")).status).toBe(200);
-    expect((await call("post", "/jigsaw-users/u1/logons/redeem", "c").send({ code })).status).toBe(400); // used
+    expect((await call("post", "/logon-codes/redeem", "c").send({ code })).status).toBe(400); // used
   });
 
-  it("refuses a code that is wrong, not a code, for another user or has run out", async () => {
+  it("finds the user from the code alone, and says which it was", async () => {
+    const { call, protect, logonsOf } = setup();
+    await protect("u1", "fb-a");
+    await protect("u2", "fb-c");
+    const ofU1 = (await call("post", "/jigsaw-users/u1/logons/codes", "a")).body.code;
+    const ofU2 = (await call("post", "/jigsaw-users/u2/logons/codes", "c")).body.code; // two users have a code at the same time
+    expect((await call("post", "/logon-codes/redeem", "b").send({ code: ofU2 })).body).toMatchObject({ userId: "u2", count: 2 });
+    expect(await logonsOf("u2")).toEqual(["fb-c", "fb-b"]);
+    expect(await logonsOf("u1")).toEqual(["fb-a"]);
+    expect((await call("post", "/logon-codes/redeem", "b").send({ code: ofU1 })).body).toMatchObject({ userId: "u1" });
+  });
+
+  it("refuses a code that is wrong, not a code or has run out", async () => {
     const { call, protect, clock, logonsOf } = setup();
     await protect("u1", "fb-a");
-    await protect("u2", "fb-a");
     const { code } = (await call("post", "/jigsaw-users/u1/logons/codes", "a")).body;
-    expect((await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code: "AAAAA-AAAAA" })).status).toBe(400);
-    expect((await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code: "short" })).status).toBe(400);
-    expect((await call("post", "/jigsaw-users/u2/logons/redeem", "b").send({ code })).status).toBe(400); // the code of u1 is not u2's
+    expect((await call("post", "/logon-codes/redeem", "b").send({ code: "AAAAA-AAAAA" })).status).toBe(400);
+    expect((await call("post", "/logon-codes/redeem", "b").send({ code: "short" })).status).toBe(400);
     clock.now += (LinkCodes.MINUTES + 1) * 60_000;
-    expect((await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code })).status).toBe(400);
+    expect((await call("post", "/logon-codes/redeem", "b").send({ code })).status).toBe(400);
     expect(await logonsOf("u1")).toEqual(["fb-a"]);
+  });
+
+  it("leads a link of a code to the account page", () => {
+    expect(LinkCodes.path("ABCDE-FGHJK")).toBe("/play/account?code=ABCDE-FGHJK");
   });
 
   it("lets a new code take the old one away", async () => {
@@ -388,15 +386,15 @@ describe("verifying an account for a user (/jigsaw-users/:id/logons)", () => {
     await protect("u1", "fb-a");
     const first = (await call("post", "/jigsaw-users/u1/logons/codes", "a")).body.code;
     const second = (await call("post", "/jigsaw-users/u1/logons/codes", "a")).body.code;
-    expect((await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code: first })).status).toBe(400);
-    expect((await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code: second })).status).toBe(200);
+    expect((await call("post", "/logon-codes/redeem", "b").send({ code: first })).status).toBe(400);
+    expect((await call("post", "/logon-codes/redeem", "b").send({ code: second })).status).toBe(200);
   });
 
   it("waits after ten wrong codes", async () => {
     const { call, protect } = setup();
     await protect("u1", "fb-a");
-    for (let i = 0; i < 10; i++) expect((await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code: "AAAAA-AAAAA" })).status).toBe(400);
-    expect((await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code: "AAAAA-AAAAA" })).status).toBe(429);
+    for (let i = 0; i < 10; i++) expect((await call("post", "/logon-codes/redeem", "b").send({ code: "AAAAA-AAAAA" })).status).toBe(400);
+    expect((await call("post", "/logon-codes/redeem", "b").send({ code: "AAAAA-AAAAA" })).status).toBe(429);
   });
 
   it("holds seven accounts and refuses the eighth, with the same message for a code and for a link", async () => {
@@ -404,7 +402,7 @@ describe("verifying an account for a user (/jigsaw-users/:id/logons)", () => {
     await protect("u1", "fb-a", "x1", "x2", "x3", "x4", "x5", "x6");
     expect(await logonsOf("u1")).toHaveLength(7);
     const { code } = (await call("post", "/jigsaw-users/u1/logons/codes", "a")).body;
-    const res = await call("post", "/jigsaw-users/u1/logons/redeem", "b").send({ code });
+    const res = await call("post", "/logon-codes/redeem", "b").send({ code });
     expect(res.status).toBe(409);
     expect(res.body.error).toMatch(/at most 7/);
     expect(await logonsOf("u1")).toHaveLength(7);

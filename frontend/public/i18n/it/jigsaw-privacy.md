@@ -97,7 +97,7 @@ Una copia di un'immagine può restare fino a un giorno in un browser che l'ha mo
 
 ## 8. Cookie e ciò che viene conservato sul tuo dispositivo
 
-**Karin's jigsaw non usa cookie.** Usa la memoria propria del tuo browser per ricordare quale account sta giocando, l'id del tuo account ospite, le tue scelte in ogni pagina (compreso ciò che hai digitato nei campi di ricerca), le chiavi dei link privati e gli id dei link di sfida che hai aperto, il tuo accesso e alcune cose per la visita. Uscire rimuove il tuo accesso e l'account che sta giocando, ma il tuo account ospite e le chiavi dei link privati restano sul dispositivo, quindi pensaci su un computer condiviso. Cancellare i dati del sito nel tuo browser rimuove tutto; un account ospite non potrà poi più essere ritrovato.
+**Karin's jigsaw non usa cookie.** Usa la memoria propria del tuo browser per ricordare quale account sta giocando, l'id del tuo account ospite, le tue scelte in ogni pagina (compreso ciò che hai digitato nei campi di ricerca), le chiavi dei link privati e gli id dei link di sfida che hai aperto, il tuo accesso e alcune cose per la visita. Uscire rimuove il tuo accesso e l'account che sta giocando, ma il tuo account ospite e le chiavi dei link privati restano sul dispositivo, quindi pensaci su un computer condiviso. Cancellare i dati del sito nel tuo browser rimuove tutto; un account ospite non potrà poi più essere ritrovato. Un codice di collegamento che apri o scrivi viene conservato lì finché non è usato, al massimo 10 minuti.
 
 L'accesso è un servizio di Google. Se accedi con Google, Google usa i propri cookie e le proprie regole. Su telefoni, tablet e in Safari, la parte di accesso può contattare Google quando l'app si apre, anche se non effettui l'accesso. Quando paghi, il modulo di Stripe usa i propri cookie e le proprie regole.
 
@@ -119,4 +119,4 @@ Devi avere almeno **13** anni per avere un account e accedere. Un bambino più p
 
 Possiamo modificare questa informativa. La versione più recente è sempre nell'app.
 
-*Ultimo aggiornamento: 8 dicembre 2026*
+*Ultimo aggiornamento: 12 dicembre 2026*

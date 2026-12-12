@@ -817,7 +817,7 @@ play-main[data-tiles='large'] {
   }
 }
 
-// a button that lies straight on the page and must be seen on any table (the one that goes to the other list of the rounds): framed in the colour of the app on a solid ground, filled when pointed at or pressed
+// a button that must be seen also when it is not pointed at, on any table or card (the one that goes to the other list of the rounds; the buttons of the account page): framed in the colour of the app on a solid ground, filled when pointed at or pressed
 // (the quiet tint of the outline buttons lets the pattern of the table through)
 .btn-framed {
   --bs-btn-color: var(--app-primary);

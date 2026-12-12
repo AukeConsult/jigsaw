@@ -1,113 +1,138 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
-  <!-- an account or a sign-in is a page in a white card; the question of somebody who is not signed in stands on the page itself, with no frame round it, in a column as wide as the question (Delete under it) -->
-  <div class="form-card mx-auto vstack gap-2" [class.full]="framed()" [class.account-question]="!framed()" [class.card]="framed()" [class.card-body]="framed()" [class.p-3]="!framed()">
+  <!-- an account that plays is a column of cards, one for each question: who plays, who you are, language and country, the sign-in, and what more there is. A sign-in with no account playing is one white card; the question of somebody who is not signed in stands on the page itself, with no frame round it, in a column as wide as the question -->
+  <div class="form-card mx-auto vstack" [class.gap-3]="named()" [class.gap-2]="!named()" [class.full]="framed()" [class.account-question]="!framed()" [class.card]="framed() && !named()" [class.card-body]="framed() && !named()" [class.p-3]="!framed()">
+    <!-- a code from a link, where the box of the sign-in (which has the field) is not on the page: for the account that plays, and for somebody not signed in -->
+    @if ((landing.held() || landing.codeError()) && (named() || !auth.user())) {
+      <div class="card card-body"><app-use-code /></div>
+    }
     @if (named(); as me) {
-      <!-- an account plays: it is the title, with the badge that says it is the active one, and the way to choose another and to sign out -->
-      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-        <h1 class="page-title mb-0 d-flex flex-wrap align-items-baseline gap-2">
-          <app-account-avatar [id]="me.id" [at]="me.pictureAt" size="lg" />
-          <!-- the name, and under it the alias in small letters: several accounts can have the same name, and the alias tells which of them plays -->
-          <span class="d-flex flex-column align-self-center">
-            <span class="text-break">{{ me.name }}</span>
-            <span class="small fw-normal text-body-secondary text-break">{{ me.username }}</span>
-          </span>
-          <span class="badge text-bg-success fw-normal align-self-center">{{ t('play.account.activeBadge') || 'Active' }}</span>
-          @if (!me.protected) {
-            <!-- no sign-in is verified for it: said on top, where it is seen at once (the Sign-ins below say what it means and have the way to lock it) -->
-            <span class="badge text-bg-warning fw-normal align-self-center"><i class="bi bi-unlock me-1" aria-hidden="true"></i>{{ t('play.account.openBadge') || 'Open to anyone' }}</span>
+      <!-- who plays: the picture (pressed to change it), the name and the alias (several accounts can have the same name), and right beside them the way to play as another -->
+      <div class="card card-body">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <!-- the picture the account will have (it is chosen under Profile) -->
+          @if (edit.picture(); as chosen) {
+            <img class="rounded-circle object-fit-cover" [src]="chosen" width="48" height="48" alt="">
+          } @else if (edit.picture() === undefined) {
+            <app-account-avatar [id]="me.id" [at]="me.pictureAt" size="lg" />
+          } @else {
+            <app-account-avatar [id]="me.id" size="lg" />
           }
-          <!-- the level of the account: user, publisher or admin (what it may do beyond playing) -->
-          <span class="badge text-bg-secondary fw-normal align-self-center" [title]="t('userLevels.help.' + users.level()) || ''">{{ t('userLevels.level.' + users.level()) || users.level() }}</span>
-        </h1>
-        <span class="toolbar">
-          <button type="button" class="btn btn-sm btn-outline-primary" (click)="leave()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ t('play.account.chooseAnother') || 'Choose another account' }}</button>
-          <button type="button" class="link-action" (click)="logout()"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>{{ t('play.account.logout') || 'Sign out' }}</button>
-        </span>
+          <div class="flex-grow-1 min-w-0">
+            <div class="small text-body-secondary">{{ t('play.account.playingAs') || 'You are playing as' }}</div>
+            <h1 class="page-title mb-0 d-flex flex-wrap align-items-center gap-2">
+              <span class="text-break">{{ me.name }}</span>
+              <!-- the level, only when it gives more than playing -->
+              @if (users.level() !== 'user') {
+                <span class="badge text-bg-secondary fw-normal" [title]="t('userLevels.help.' + users.level()) || ''">{{ t('userLevels.level.' + users.level()) || users.level() }}</span>
+              }
+            </h1>
+            <div class="small text-body-secondary text-break">{{ me.username }}</div>
+          </div>
+          <button type="button" class="btn btn-framed" (click)="leave()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ t('play.account.chooseAnother') || 'Switch account' }}</button>
+        </div>
+        @if (!me.protected) {
+          <!-- no sign-in is verified for it: said on top, where it is seen at once, with the way down to the Sign-in, which says what it means and locks it -->
+          <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 py-2 mt-3 mb-0" role="alert">
+            <span><i class="bi bi-unlock me-1" aria-hidden="true"></i>{{ t('play.account.openNote') || 'Anyone can open this account.' }}</span>
+            @if (!users.steppedIn()) {
+              <button type="button" class="link-action" (click)="signIn.scrollIntoView({ behavior: 'smooth' })">{{ t('play.account.lockIt') || 'Lock it' }}</button>
+            }
+          </div>
+        }
       </div>
       @if (edit.editing()) {
-        <form class="vstack gap-2" (submit)="$event.preventDefault()">
-          <h2 class="d-flex align-items-center gap-2 mb-0"><i class="bi bi-person" aria-hidden="true"></i>{{ t('play.edit.sectionWho') || 'Who you are' }}</h2>
-          <!-- the alias and the name: on one line on a wide screen, one under the other on a narrow one -->
-          <div class="row g-3">
-          <div class="col-12 col-md-6">
-            <label class="form-label" for="play-edit-username">{{ t('play.edit.usernameLabel') || 'Account alias' }}</label>
-            <input id="play-edit-username" name="username" class="form-control text-input" type="text" autocapitalize="none" spellcheck="false" [attr.minlength]="usernameMin" [attr.maxlength]="usernameMax" required
-                   [value]="edit.username()" (input)="edit.onUsernameTyped($any($event.target).value)">
-            @if (edit.usernameCheck() === 'free') {
-              <div class="form-text text-success"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ t('play.edit.usernameFree') || 'Free: nobody else has this alias.' }}</div>
-            } @else if (edit.usernameCheck() === 'taken') {
-              <div class="form-text text-danger"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>{{ t('play.edit.usernameTaken') || 'Taken: somebody else has this alias.' }}</div>
-            }
-            <div class="form-text">{{ t('play.edit.usernameHelpEdit', { min: usernameMin, max: usernameMax }) || usernameMin + ' to ' + usernameMax + ' characters. Nobody else can have the same. Your rounds stay yours when you change it.' }}</div>
-          </div>
-          <div class="col-12 col-md-6">
-            <label class="form-label" for="play-edit-name">{{ t('play.edit.accountName') || 'Account name' }}</label>
-            <input id="play-edit-name" name="name" class="form-control text-input-name" type="text" [attr.maxlength]="nameMax" required [value]="edit.name()" (input)="edit.name.set($any($event.target).value)">
-          </div>
-          </div>
-          <!-- the picture, who the person is, and the language: side by side on a wide screen, one under the other on a narrow one -->
-          <div class="row g-3">
-            <div class="col-12 col-lg-auto">
-              <label class="form-label" for="play-edit-picture">{{ t('play.edit.pictureLabel') || 'Picture' }} <span class="text-body-secondary">{{ t('play.edit.optional') || '(optional)' }}</span></label>
-              <div class="d-flex align-items-center gap-3">
-                <!-- what the account will have: the new picture, none, or the one it has; pressing it chooses a file (the file field itself is never shown); the plus on it says so, and it is not there once there is a picture -->
-                <button type="button" class="avatar-upload" [title]="t('play.edit.pictureLabel') || 'Picture'" [attr.aria-label]="t('play.edit.pictureLabel') || 'Picture'" (click)="pictureFile.click()">
-                  @if (edit.picture(); as chosen) {
-                    <img class="rounded-circle object-fit-cover" [src]="chosen" width="48" height="48" alt="">
-                  } @else if (edit.picture() === undefined) {
-                    <app-account-avatar [id]="me.id" [at]="me.pictureAt" size="lg" />
-                  } @else {
-                    <app-account-avatar [id]="me.id" size="lg" />
+        <!-- there is no Save and nothing to press: every change is saved by itself a moment after the last one, and what is waiting is saved when the page is left -->
+        <form class="vstack gap-3" (submit)="$event.preventDefault()">
+          <div class="card card-body">
+            <h2 class="form-section first"><i class="bi bi-person" aria-hidden="true"></i>{{ t('play.edit.sectionProfile') || 'Profile' }}</h2>
+            <!-- the name and the alias: on one line on a wide screen, one under the other on a narrow one; each says where it is seen -->
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="play-edit-picture">{{ t('play.edit.pictureLabel') || 'Picture' }} <span class="text-body-secondary">{{ t('play.edit.optional') || '(optional)' }}</span></label>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                  <!-- the file field itself is never shown: the button opens it -->
+                  <input #pictureFile id="play-edit-picture" name="picture" class="d-none" type="file" accept="image/*" (change)="edit.onPicture($event)">
+                  <button type="button" class="btn btn-framed" (click)="pictureFile.click()"><i class="bi bi-upload" aria-hidden="true"></i> {{ hasPicture(me) ? (t('play.edit.pictureChange') || 'Change picture') : (t('play.edit.pictureUpload') || 'Upload picture') }}</button>
+                  @if (hasPicture(me)) {
+                    <button type="button" class="link-action" (click)="edit.picture.set(null)"><i class="bi bi-x-lg" aria-hidden="true"></i>{{ t('play.edit.pictureRemove') || 'Remove picture' }}</button>
                   }
-                  @if (!edit.picture() && !(edit.picture() === undefined && me.pictureAt)) {
-                    <span class="avatar-plus" aria-hidden="true"><i class="bi bi-plus-lg"></i></span>
-                  }
-                </button>
-                <input #pictureFile id="play-edit-picture" name="picture" class="d-none" type="file" accept="image/*" (change)="edit.onPicture($event)">
-                @if (edit.picture() || (edit.picture() === undefined && me.pictureAt)) {
-                  <button type="button" class="link-action text-nowrap" (click)="edit.picture.set(null)"><i class="bi bi-x-lg" aria-hidden="true"></i>{{ t('play.edit.pictureRemove') || 'Remove' }}</button>
+                </div>
+                @if (edit.pictureFailed()) {
+                  <div class="form-text text-danger">{{ t('play.edit.pictureFailed') || 'That file could not be used as a picture.' }}</div>
                 }
               </div>
-              @if (edit.pictureFailed()) {
-                <div class="form-text text-danger">{{ t('play.edit.pictureFailed') || 'That file could not be used as a picture.' }}</div>
-              }
-            </div>
-            <div class="col-12 col-lg">
-              <label class="form-label" for="play-edit-bio">{{ t('play.edit.bio') || 'Who am I' }} <span class="text-body-secondary">{{ t('play.edit.optional') || '(optional)' }}</span></label>
-              <textarea id="play-edit-bio" name="bio" class="form-control" rows="3" [attr.maxlength]="bioMax" [value]="edit.bio()" (input)="edit.bio.set($any($event.target).value)"></textarea>
-            </div>
-            <div class="col-12 col-lg-3">
-              <label class="form-label" for="play-edit-language">{{ t('play.edit.language') || 'Language' }}</label>
-              <app-language-field fieldId="play-edit-language" [value]="language.lang()" (chosen)="users.changeLanguage($event)" />
-              <div class="form-text">{{ t('play.edit.languageHelp') || 'The language the app is shown in for you, and the default language for the names and descriptions of your jigsaws.' }}</div>
-              <label class="form-label mt-3" for="play-edit-country">{{ t('play.edit.country') || 'Country' }}</label>
-              <select id="play-edit-country" name="country" class="form-select" (change)="edit.country.set($any($event.target).value)">
-                <option value="" [selected]="!edit.country()">{{ t('play.edit.countryNone') || 'Not chosen' }}</option>
-                @for (c of countries(); track c.code) {
-                  <option [value]="c.code" [selected]="c.code === edit.country()">{{ c.name }}</option>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="play-edit-name">{{ t('play.edit.accountName') || 'Name' }}</label>
+                <input id="play-edit-name" name="name" class="form-control text-input-name" type="text" [attr.maxlength]="nameMax" required [value]="edit.name()" (input)="edit.name.set($any($event.target).value)">
+                <div class="form-text">{{ t('play.edit.nameHelp') || 'Shown on your games.' }}</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="play-edit-username">{{ t('play.edit.usernameLabel') || 'Alias' }}</label>
+                <input id="play-edit-username" name="username" class="form-control text-input" type="text" autocapitalize="none" spellcheck="false" [attr.minlength]="usernameMin" [attr.maxlength]="usernameMax" required
+                       [value]="edit.username()" (input)="edit.onUsernameTyped($any($event.target).value)">
+                @if (edit.usernameCheck() === 'free') {
+                  <div class="form-text text-success"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ t('play.edit.usernameFree') || 'Free: nobody else has this alias.' }}</div>
+                } @else if (edit.usernameCheck() === 'taken') {
+                  <div class="form-text text-danger"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>{{ t('play.edit.usernameTaken') || 'Taken: somebody else has this alias.' }}</div>
                 }
-              </select>
-              <div class="form-text">{{ t('play.edit.countryHelp') || 'Gives the app its language, and your packages their currency, when you have chosen none. Only you can see it.' }}</div>
+                <div class="form-text">{{ t('play.edit.usernameHelpEdit', { min: usernameMin, max: usernameMax }) || 'Stamped on your pictures. ' + usernameMin + ' to ' + usernameMax + ' characters, and only you can have it.' }}</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="play-edit-bio">{{ t('play.edit.bio') || 'About me' }} <span class="text-body-secondary">{{ t('play.edit.optional') || '(optional)' }}</span></label>
+                <textarea id="play-edit-bio" name="bio" class="form-control" rows="3" [attr.maxlength]="bioMax" [value]="edit.bio()" (input)="edit.bio.set($any($event.target).value)"></textarea>
+              </div>
             </div>
           </div>
-          <!-- the Firebase logins that verify this account: the real component, with the list of them and what can be done with it. Not for an admin who has stepped into the account: they are the account's own -->
-          @if (!users.steppedIn()) {
-            <app-user-logins />
-          }
+          <div class="card card-body">
+            <h2 class="form-section first"><i class="bi bi-globe" aria-hidden="true"></i>{{ t('play.edit.sectionPlace') || 'Language and country' }}</h2>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="play-edit-language">{{ t('play.edit.language') || 'Language' }}</label>
+                <app-language-field fieldId="play-edit-language" [value]="language.lang()" (chosen)="users.changeLanguage($event)" />
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="play-edit-country">{{ t('play.edit.country') || 'Country' }}</label>
+                <select id="play-edit-country" name="country" class="form-select" (change)="edit.country.set($any($event.target).value)">
+                  <option value="" [selected]="!edit.country()">{{ t('play.edit.countryNone') || 'Not chosen' }}</option>
+                  @for (c of countries(); track c.code) {
+                    <option [value]="c.code" [selected]="c.code === edit.country()">{{ c.name }}</option>
+                  }
+                </select>
+                <div class="form-text">{{ t('play.edit.countryHelp') || 'Only you can see it.' }}</div>
+              </div>
+            </div>
+          </div>
           @if (edit.error()) {
             <div class="alert alert-warning py-2 small mb-0" role="alert">{{ edit.error() }}</div>
           }
-          <!-- there is no Save and nothing to press: every change is saved by itself a moment after the last one, and what is waiting is saved when the page is left -->
         </form>
       }
+      <!-- the sign-in: who is signed in and Sign out, and the logins that lock this account -->
+      <div class="card card-body" #signIn>
+        <h2 class="form-section first"><i class="bi bi-shield-lock" aria-hidden="true"></i>{{ t('play.account.signIn') || 'Sign-in' }}</h2>
+        @if (auth.user(); as login) {
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <span><i class="bi bi-person-check me-1" aria-hidden="true"></i>{{ t('logons.myUsers.signedInAs') || 'Signed in as' }} <strong class="text-break">{{ login.displayName || login.email }}</strong></span>
+            <button type="button" class="btn btn-framed" (click)="logout()"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {{ t('play.account.logout') || 'Sign out' }}</button>
+          </div>
+        }
+        <!-- the Firebase logins that verify this account: the real component, with the list of them and what can be done with it. Not for an admin who has stepped into the account: they are the account's own -->
+        @if (!users.steppedIn()) {
+          <app-user-logins />
+        }
+      </div>
+      <!-- what more there is, one row each -->
       <app-license-card [account]="me.id" [locked]="!!me.protected" />
       @if (users.mayPublish()) {
         <!-- a publisher or an admin: that they can make packages for others, and the way there -->
-        <div class="card card-body mt-2">
-          <h2 class="h6 d-flex align-items-center gap-2 mb-1"><i class="bi bi-box-seam" aria-hidden="true"></i>{{ t('play.makePackages') || 'Publish packages' }}</h2>
-          <p class="text-body-secondary mb-2">{{ t('play.packagesHelp.note') || 'You can put pictures together in packages that others get for free or buy.' }}</p>
-          <a class="btn btn-sm btn-outline-primary align-self-start" routerLink="/play/mine/packages">{{ t('play.packagesHelp.toMine') || 'To my packages' }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-        </div>
+        <a class="card card-body flex-row align-items-center gap-3 text-decoration-none" routerLink="/play/mine/packages">
+          <i class="bi bi-box-seam icon-md text-primary" aria-hidden="true"></i>
+          <span class="flex-grow-1 min-w-0">
+            <strong class="d-block text-body">{{ t('play.makePackages') || 'Publish packages' }}</strong>
+            <span class="d-block small text-body-secondary">{{ t('play.packagesHelp.note') || 'You can put pictures together in packages that others get for free or buy.' }}</span>
+          </span>
+          <i class="bi bi-chevron-right text-body-secondary" aria-hidden="true"></i>
+        </a>
       }
     } @else if (!ready()) {
       <!-- the accounts are being read: nothing to choose from yet (the form of a new account must not show for a moment first) -->
@@ -138,13 +163,16 @@
       <!-- signed in: the accounts the login is verified for (play as one, make a new one, delete one, add the login to one with a code); signed out: only what was said on the way here (why a login is needed) -->
       <app-my-logon-users />
 
-      @if (!auth.user()) {
+      @if (!auth.user() && !landing.held()) {
         <!-- nobody is signed in and no account with a name plays: the whole of the page is the question every page asks (the dialogs, rule V2) -->
         <play-have-account [bringIntoView]="false" (continued)="continued()" (account)="toLogin($event)" />
-      } @else if (mode() === 'choose') {
+      } @else if (auth.user() && mode() === 'choose' && guestsShown()) {
         <!-- signed in: choosing is done from the list: press a name -->
         <p class="text-body-secondary mb-0">{{ t('play.account.pressName') || 'Press your name to play as you.' }}</p>
         <play-open-accounts [exclude]="mineIds()" (picked)="pick($event)" />
+      } @else if (auth.user() && mode() === 'choose') {
+        <!-- the guest accounts of others are not the first thing somebody signed in is after -->
+        <button type="button" class="link-action align-self-start" (click)="guestsShown.set(true)"><i class="bi bi-people" aria-hidden="true"></i>{{ t('play.account.showGuests') || 'Show guest accounts' }}</button>
       }
     }
 
@@ -153,7 +181,7 @@
       <app-delete-account [account]="account" [before]="saveWaiting" (deleted)="deleted()" (cancelled)="deleting.set(null)" />
     } @else if (framed() && users.user(); as mine) {
       <!-- (not under the question of somebody who is not signed in: an account without a name is not deleted from there, it goes by itself after 30 days) -->
-      <div class="border-top pt-2">
+      <div [class.card]="named()" [class.card-body]="named()" [class.py-2]="named()" [class.border-top]="!named()" [class.pt-2]="!named()">
         <button type="button" class="link-action danger" (click)="deleting.set(mine)"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('play.account.deleteMine') || 'Delete my account' }}</button>
       </div>
     }

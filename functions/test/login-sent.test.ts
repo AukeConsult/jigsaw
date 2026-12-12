@@ -28,7 +28,7 @@ describe("whether the sign-in goes with a call", () => {
   });
 
   it("always does for the calls about whose accounts these are: reading or removing one, its sign-ins, making one", () => {
-    for (const path of ["/jigsaw-users", "/jigsaw-users?ids=a,b", "/jigsaw-users/abc", "/jigsaw-users/abc/logons", "/jigsaw-users/abc/logons/redeem", "/jigsaw-users/abc/logons/ref1"]) {
+    for (const path of ["/jigsaw-users", "/jigsaw-users?ids=a,b", "/jigsaw-users/abc", "/jigsaw-users/abc/logons", "/logon-codes/redeem", "/jigsaw-users/abc/logons/ref1"]) {
       expect(LoginSent.goesWith(path, none), path).toBe(true);
       expect(LoginSent.goesWith(path, open), path).toBe(true);
     }

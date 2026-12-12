@@ -29,7 +29,6 @@
   "formFailed": "Nie udało się wczytać formularza płatności. Spróbuj za chwilę.",
   "cancel": "Anuluj",
   "cardNote": "Więcej prywatnych obrazków i obrazek dziennie na stronie głównej. Płacisz raz.",
-  "toLicense": "Zobacz pełną licencję",
   "hintPrivate": "Z pełną licencją masz miejsce na prywatne obrazki: {{ count }}",
   "hintPublish": "Z pełną licencją możesz upublicznić jeden obrazek dziennie",
   "publishOne": "Dzięki licencji możesz upublicznić jeden obrazek dziennie.",

@@ -109,6 +109,11 @@ export class LinkCodes {
     return code.length === LinkCodes.LENGTH && [...code].every((c) => LinkCodes.ALPHABET.includes(c)) ? '' : REASONS.notCode;
   }
 
+  /** The page a link with a code leads to (`/play/account?code=…`). */
+  static path(code: string): string {
+    return `/play/account?code=${encodeURIComponent(code)}`;
+  }
+
   /** The code for showing: two groups of five. */
   static shown(code: string): string {
     return `${code.slice(0, 5)}-${code.slice(5)}`;
@@ -257,13 +262,13 @@ export interface ActiveAccount {
 
 /**
  * **Whether the sign-in goes with a call to the API.** A sign-in may be an admin's, and **admin follows the active account strictly**: while the active account needs no sign-in, or none is chosen, none is sent,
- * unless an admin chose to go into the account. The calls about whose accounts these are (reading or removing an account, its sign-ins, making one) always carry it: that is what a sign-in is for.
+ * unless an admin chose to go into the account. The calls about whose accounts these are (reading or removing an account, its sign-ins, using a link code, making one) always carry it: that is what a sign-in is for.
  */
 export class LoginSent {
   /** `path`: the address of the call after the base of the API, as `/jigsaw-users/abc` */
   static goesWith(path: string, active: ActiveAccount): boolean {
     const needsNone = !active.id || (active.open && !active.entered);
-    return !needsNone || /^\/jigsaw-users(\/[^/?]+(\/logons(\/[^?]*)?)?)?\/?(\?|$)/.test(path);
+    return !needsNone || /^\/(jigsaw-users(\/[^/?]+(\/logons(\/[^?]*)?)?)?|logon-codes\/redeem)\/?(\?|$)/.test(path);
   }
 }
 

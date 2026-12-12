@@ -97,7 +97,7 @@ A copy of a picture can stay for up to a day in a browser that has shown it, and
 
 ## 8. Cookies and what is kept on your device
 
-**Karin's jigsaw does not use cookies.** It uses your browser's own storage to remember which account is playing, the id of your guest account, your choices on each page (including what you typed in search fields), keys of private links and ids of challenge links you have opened, your sign-in, and a few things for the visit. Signing out removes your sign-in and which account is playing, but your guest account and the keys of private links stay on the device, so think of that on a shared computer. Clearing the site's data in your browser removes all of it; a guest account can then not be found again.
+**Karin's jigsaw does not use cookies.** It uses your browser's own storage to remember which account is playing, the id of your guest account, your choices on each page (including what you typed in search fields), keys of private links and ids of challenge links you have opened, your sign-in, and a few things for the visit. Signing out removes your sign-in and which account is playing, but your guest account and the keys of private links stay on the device, so think of that on a shared computer. Clearing the site's data in your browser removes all of it; a guest account can then not be found again. A link code that you open or type is kept there until it is used, at most 10 minutes.
 
 Sign-in is Google's service. If you sign in with Google, Google uses its own cookies and rules. On phones, tablets and in Safari, the sign-in part may contact Google when the app opens, even if you do not sign in. When you pay, Stripe's form uses its own cookies and rules.
 
@@ -119,4 +119,4 @@ You must be at least **13** to have an account and sign in. A younger child need
 
 We may change this statement. The newest version is always in the app.
 
-*Last updated: 8 December 2026*
+*Last updated: 12 December 2026*

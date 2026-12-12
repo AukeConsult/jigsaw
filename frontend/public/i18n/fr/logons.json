@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "Nous ne pouvons pas envoyer de lien de connexion depuis cette adresse. Essaie une autre façon de te connecter."
   },
   "userLogins": {
-    "title": "Sécuriser le compte avec un identifiant et un mot de passe",
     "openNoLogin": "Ce compte est ouvert à tous : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer. Vérifie-le par une connexion pour le rendre privé.",
     "signIn": "Verrouiller ce compte avec un identifiant et un mot de passe",
     "openSignedIn": "Ce compte est ouvert à tous : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer. Verrouille-le avec ta connexion pour le rendre privé.",
@@ -82,14 +81,15 @@
     "lastWarning": "C'est la dernière connexion. Le compte sera de nouveau ouvert à tous.",
     "addAnother": "Ajouter une autre connexion",
     "atMost": "{{ max }} connexions au plus.",
-    "codeIntro": "Avec l'autre connexion : ouvre cette page et saisis l'alias {{ username }} et ce code :",
+    "codeIntro": "Ouvre le lien sur l’autre appareil et connecte-toi. Ou saisis le code là-bas.",
     "codeValid": "Il fonctionne une fois, pendant {{ minutes }} minutes.",
-    "copy": "Copier",
     "copied": "Copié",
     "failed": "Cela n'a pas marché : réessaie.",
     "unknown": "Connexion inconnue",
     "otherLogin": "Utiliser une autre connexion",
-    "lockoutHint": "Ajoute une deuxième connexion, pour ne pas perdre ce compte."
+    "lockoutHint": "Ajoute une deuxième connexion, pour ne pas perdre ce compte.",
+    "copyLink": "Copier le lien",
+    "copyCode": "Copier le code"
   },
   "myUsers": {
     "wrong": "Ce compte est verrouillé pour d'autres connexions. Connecte-toi avec l'une d'elles, ou utilise un code de liaison.",
@@ -97,20 +97,17 @@
     "yourUsers": "Comptes de cette connexion",
     "playAs": "Jouer",
     "none": "Aucun compte n'a encore cette connexion.",
-    "makeNew": "Créer un nouveau compte avec ma connexion",
-    "haveCode": "J'ai un code de liaison",
-    "codeHelp": "Une personne qui peut utiliser le compte crée le code : elle ouvre le compte, puis appuie sur Ajouter une autre connexion. Saisis ici l'alias du compte et le code.",
-    "username": "Alias du compte",
-    "code": "Code de liaison",
-    "use": "Utiliser le code",
-    "done": "Terminé : cette connexion peut maintenant utiliser {{ name }}.",
-    "noSuchUser": "Aucun compte n'a cet alias.",
-    "badCode": "Ce n'est pas un code de liaison : il comporte dix lettres et chiffres.",
+    "makeNew": "Créer un nouveau compte",
     "delete": "Supprimer ce compte",
     "deleted": "{{ name }} est supprimé.",
-    "confirmNew": "Créer un nouveau compte nommé {{ name }} avec l'alias {{ username }}, pour votre connexion ?",
-    "confirmNewTaken": "Cet alias est pris, un nombre est donc ajouté.",
-    "confirmNewYes": "Oui, le créer",
-    "more": "Plus"
+    "confirmNew": "Créer un nouveau compte nommé {{ name }} pour ta connexion ?",
+    "confirmNewYes": "Oui, le créer"
+  },
+  "code": {
+    "have": "Tu as un code d’un autre compte ?",
+    "add": "Ajouter ce compte",
+    "signInFirst": "Connecte-toi, et le compte de ton code sera ajouté.",
+    "label": "Code de liaison",
+    "haveOne": "J’ai un code"
   }
 }

@@ -2,9 +2,10 @@
 
 Kuka pelaa nyt, ja mitä siihen tiliin kuuluu.
 
-- Vaihda **Tilin tunnus**, **Tilin nimi**, kuvasi, **Kieli** ja **Maa**. Maan näet vain sinä: se antaa sovellukselle sen kielen ja paketeillesi niiden valuutan, kun et ole valinnut mitään.
-- **Valitse toinen tili**: kun samalla laitteella pelaa useampi.
+- Ylimpänä näkyy, kuka pelaa; tilille lisätään kuva painikkeella **Lataa kuva** kohdassa **Profiili**. **Profiili**-kohdassa ovat **Nimi** (näkyy peleissäsi), **Tunnus** (leimataan kuviisi) ja **Minusta**, ja **Kieli ja maa** -kohdassa **Kieli** (myös kieli, jolla kuviesi nimet ja kuvaukset kirjoitetaan) ja **Maa**. Maan näet vain sinä: se antaa sovellukselle sen kielen ja paketeillesi niiden valuutan, kun et ole valinnut mitään.
+- **Vaihda tiliä**, ylhäällä: kun samalla laitteella pelaa useampi.
 - **Lukitse tämä tili käyttäjätunnuksella ja salasanalla**, jotta vain sinä voit käyttää sitä. Siihen asti tili on avoin: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen.
-- **Kirjaudu ulos**: palaat tiliin, joka sinulla oli ennen kirjautumista, nimettömään tiliin, ja siihen, mitä siellä teit.
+- **Lisää toinen kirjautuminen**, lukitun tilin kohdassa **Kirjautuminen**: saat koodin. **Kopioi linkki** ja avaa se toisella laitteella, tai kirjoita koodi siellä (**Minulla on koodi** kirjautumissivulla). Pelkkä koodi riittää.
+- **Kirjaudu ulos**, kohdassa **Kirjautuminen**: palaat tiliin, joka sinulla oli ennen kirjautumista, nimettömään tiliin, ja siihen, mitä siellä teit.
 - **Poista tilini**, alimpana: poistaa tilin kuvineen ja peleineen lopullisesti. Saat ensin tietää, mitä katoaa, ja sinulta kysytään.
 - Ilman tiliä sinulta kysytään yksi kysymys kerrallaan. **Onko sinulla tili?** **Minulla on tili**: **Kirjaudu sähköpostilla tai Googlella**, tai **Käytä vierastiliäni** ja paina nimeäsi. **Minulla ei ole tiliä**: **Luo vierastili** (kerrot nimesi, ja jos jollakin avoimella tilillä on jo se, sinulta kysytään, oletko se sinä) tai **Luo tili kirjautumisella**. Tai **Jatka nimettömänä**. Vierastili on avoin: kuka tahansa, joka tietää nimesi, voi käyttää sitä. **Takaisin** palaa edelliseen kysymykseen.

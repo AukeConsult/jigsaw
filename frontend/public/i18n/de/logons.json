@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "Von dieser Adresse können wir keinen Anmeldelink senden. Versuche eine andere Art der Anmeldung."
   },
   "userLogins": {
-    "title": "Konto mit Benutzername und Passwort sichern",
     "openNoLogin": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Bestätige es mit einer Anmeldung, um es privat zu machen.",
     "signIn": "Dieses Konto mit Benutzername und Passwort sperren",
     "openSignedIn": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Sperre es mit deiner Anmeldung, um es privat zu machen.",
@@ -82,14 +81,15 @@
     "lastWarning": "Das ist die letzte Anmeldung. Das Konto ist dann wieder für alle offen.",
     "addAnother": "Weitere Anmeldung hinzufügen",
     "atMost": "Höchstens {{ max }} Anmeldungen.",
-    "codeIntro": "Mit der anderen Anmeldung: öffne diese Seite und gib den Konto-Alias {{ username }} und diesen Code ein:",
+    "codeIntro": "Öffne den Link auf dem anderen Gerät und melde dich an. Oder gib den Code dort ein.",
     "codeValid": "Er gilt einmal, {{ minutes }} Minuten lang.",
-    "copy": "Kopieren",
     "copied": "Kopiert",
     "failed": "Das hat nicht geklappt: versuche es erneut.",
     "unknown": "Unbekannte Anmeldung",
     "otherLogin": "Andere Anmeldung benutzen",
-    "lockoutHint": "Füge eine zweite Anmeldung hinzu, damit du das Konto nicht verlierst."
+    "lockoutHint": "Füge eine zweite Anmeldung hinzu, damit du das Konto nicht verlierst.",
+    "copyLink": "Link kopieren",
+    "copyCode": "Code kopieren"
   },
   "myUsers": {
     "wrong": "Dieses Konto ist für andere Anmeldungen gesperrt. Melde dich mit einer davon an oder benutze einen Verknüpfungscode.",
@@ -97,20 +97,17 @@
     "yourUsers": "Konten dieser Anmeldung",
     "playAs": "Spielen",
     "none": "Noch kein Konto hat diese Anmeldung.",
-    "makeNew": "Neues Konto mit meiner Anmeldung erstellen",
-    "haveCode": "Ich habe einen Verknüpfungscode",
-    "codeHelp": "Wer das Konto benutzen kann, erstellt den Code: Konto öffnen, dann Weitere Anmeldung hinzufügen drücken. Gib hier den Konto-Alias und den Code ein.",
-    "username": "Konto-Alias",
-    "code": "Verknüpfungscode",
-    "use": "Code benutzen",
-    "done": "Fertig: diese Anmeldung kann jetzt {{ name }} benutzen.",
-    "noSuchUser": "Kein Konto hat diesen Konto-Alias.",
-    "badCode": "Das ist kein Verknüpfungscode: er besteht aus zehn Buchstaben und Ziffern.",
+    "makeNew": "Neues Konto erstellen",
     "delete": "Dieses Konto löschen",
     "deleted": "{{ name }} ist gelöscht.",
-    "confirmNew": "Ein neues Konto namens {{ name }} mit dem Konto-Alias {{ username }} für Ihre Anmeldung anlegen?",
-    "confirmNewTaken": "Der Konto-Alias ist vergeben, deshalb wird eine Zahl angehängt.",
-    "confirmNewYes": "Ja, anlegen",
-    "more": "Mehr"
+    "confirmNew": "Ein neues Konto namens {{ name }} für deine Anmeldung erstellen?",
+    "confirmNewYes": "Ja, anlegen"
+  },
+  "code": {
+    "have": "Hast du einen Code von einem anderen Konto?",
+    "add": "Dieses Konto hinzufügen",
+    "signInFirst": "Melde dich an, dann wird das Konto zu deinem Code hinzugefügt.",
+    "label": "Verknüpfungscode",
+    "haveOne": "Ich habe einen Code"
   }
 }

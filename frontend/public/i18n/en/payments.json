@@ -29,7 +29,6 @@
   "formFailed": "The payment form could not be loaded. Try again in a while.",
   "cancel": "Cancel",
   "cardNote": "More private pictures, and a picture a day on the home page. You pay once.",
-  "toLicense": "See the full license",
   "hintPrivate": "With the full license you have room for {{ count }} private pictures",
   "hintPublish": "With the full license you can make one picture a day public",
   "publishOne": "With your license you can make one picture public a day.",

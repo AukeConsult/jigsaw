@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "Não podemos enviar uma ligação de início de sessão a partir deste endereço. Tente outra forma de iniciar sessão."
   },
   "userLogins": {
-    "title": "Proteger a conta com nome de utilizador e palavra-passe",
     "openNoLogin": "Esta conta está aberta a qualquer pessoa: qualquer um a pode escolher, ver tudo o que contém e eliminá-la. Verifique-a com um início de sessão para a tornar privada.",
     "signIn": "Bloquear esta conta com nome de utilizador e palavra-passe",
     "openSignedIn": "Esta conta está aberta a qualquer pessoa: qualquer um a pode escolher, ver tudo o que contém e eliminá-la. Bloqueie-a com o seu início de sessão para a tornar privada.",
@@ -82,14 +81,15 @@
     "lastWarning": "Este é o último início de sessão. A conta voltará a estar aberta a qualquer pessoa.",
     "addAnother": "Adicionar outro início de sessão",
     "atMost": "No máximo {{ max }} inícios de sessão.",
-    "codeIntro": "Com o outro início de sessão, abra esta página e escreva a alcunha {{ username }} e este código:",
+    "codeIntro": "Abra a ligação no outro dispositivo e inicie sessão. Ou escreva lá o código.",
     "codeValid": "Funciona uma vez, durante {{ minutes }} minutos.",
-    "copy": "Copiar",
     "copied": "Copiado",
     "failed": "Isso não funcionou: tente de novo.",
     "unknown": "Início de sessão desconhecido",
     "otherLogin": "Usar outro início de sessão",
-    "lockoutHint": "Adicione um segundo início de sessão, para não poder perder esta conta."
+    "lockoutHint": "Adicione um segundo início de sessão, para não poder perder esta conta.",
+    "copyLink": "Copiar ligação",
+    "copyCode": "Copiar código"
   },
   "myUsers": {
     "wrong": "Esta conta está bloqueada para outros inícios de sessão. Inicie sessão com um deles ou use um código de ligação.",
@@ -97,20 +97,17 @@
     "yourUsers": "Contas deste início de sessão",
     "playAs": "Jogar",
     "none": "Nenhuma conta tem ainda este início de sessão.",
-    "makeNew": "Criar uma conta nova com o meu início de sessão",
-    "haveCode": "Tenho um código de ligação",
-    "codeHelp": "Alguém que possa usar a conta cria o código: abre a página da conta e prime Adicionar outro início de sessão. Escreva aqui a alcunha e o código.",
-    "username": "Alcunha da conta",
-    "code": "Código de ligação",
-    "use": "Usar o código",
-    "done": "Feito: este início de sessão pode agora usar {{ name }}.",
-    "noSuchUser": "Nenhuma conta tem essa alcunha.",
-    "badCode": "Isso não é um código de ligação: tem dez letras e algarismos.",
+    "makeNew": "Criar uma conta nova",
     "delete": "Eliminar esta conta",
     "deleted": "{{ name }} foi eliminada.",
-    "confirmNew": "Criar uma conta nova chamada {{ name }} com a alcunha {{ username }}, para o seu início de sessão?",
-    "confirmNewTaken": "Essa alcunha já está em uso, por isso é-lhe acrescentado um número.",
-    "confirmNewYes": "Sim, criar",
-    "more": "Mais"
+    "confirmNew": "Criar uma conta nova chamada {{ name }} para o seu início de sessão?",
+    "confirmNewYes": "Sim, criar"
+  },
+  "code": {
+    "have": "Tem um código de outra conta?",
+    "add": "Adicionar essa conta",
+    "signInFirst": "Inicie sessão e a conta do seu código será adicionada.",
+    "label": "Código de ligação",
+    "haveOne": "Tenho um código"
   }
 }

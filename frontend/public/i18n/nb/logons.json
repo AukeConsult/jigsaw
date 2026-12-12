@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "Vi kan ikke sende en innloggingslenke fra denne adressen. Prøv en annen måte å logge inn på."
   },
   "userLogins": {
-    "title": "Sikre kontoen med brukernavn og passord",
     "openNoLogin": "Denne kontoen er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Bekreft den med en innlogging for å gjøre den privat.",
     "signIn": "Lås denne kontoen med brukernavn og passord",
     "openSignedIn": "Denne kontoen er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Lås den med innloggingen din for å gjøre den privat.",
@@ -82,14 +81,15 @@
     "lastWarning": "Dette er den siste innloggingen. Kontoen blir åpen for alle igjen.",
     "addAnother": "Legg til en annen innlogging",
     "atMost": "Høyst {{ max }} innlogginger.",
-    "codeIntro": "Med den andre innloggingen: åpne denne siden, og skriv kontoaliaset {{ username }} og denne koden:",
+    "codeIntro": "Åpne lenken på den andre enheten og logg inn. Eller skriv koden der.",
     "codeValid": "Den virker én gang, i {{ minutes }} minutter.",
-    "copy": "Kopier",
     "copied": "Kopiert",
     "failed": "Det gikk ikke: prøv igjen.",
     "unknown": "Ukjent innlogging",
     "otherLogin": "Bruk en annen innlogging",
-    "lockoutHint": "Legg til en innlogging til, så du ikke mister kontoen."
+    "lockoutHint": "Legg til en innlogging til, så du ikke mister kontoen.",
+    "copyLink": "Kopier lenke",
+    "copyCode": "Kopier koden"
   },
   "myUsers": {
     "wrong": "Denne kontoen er låst til andre innlogginger. Logg inn med en av dem, eller bruk en koblingskode.",
@@ -97,20 +97,17 @@
     "yourUsers": "Kontoer med denne innloggingen",
     "playAs": "Spill",
     "none": "Ingen konto har denne innloggingen ennå.",
-    "makeNew": "Lag en ny konto med innloggingen min",
-    "haveCode": "Jeg har en koblingskode",
-    "codeHelp": "Den som kan bruke kontoen lager koden: åpne kontoen og trykk Legg til en annen innlogging. Skriv kontoaliaset og koden her.",
-    "username": "Kontoalias",
-    "code": "Koblingskode",
-    "use": "Bruk koden",
-    "done": "Ferdig: denne innloggingen kan nå bruke {{ name }}.",
-    "noSuchUser": "Ingen konto har det kontoaliaset.",
-    "badCode": "Det er ikke en koblingskode: den har ti bokstaver og tall.",
+    "makeNew": "Lag en ny konto",
     "delete": "Slett denne kontoen",
     "deleted": "{{ name }} er slettet.",
-    "confirmNew": "Lage en ny konto som heter {{ name }} med kontoaliaset {{ username }}, for innloggingen din?",
-    "confirmNewTaken": "Kontoaliaset er tatt, så det legges til et tall.",
-    "confirmNewYes": "Ja, lag den",
-    "more": "Mer"
+    "confirmNew": "Lage en ny konto med navnet {{ name }}, for innloggingen din?",
+    "confirmNewYes": "Ja, lag den"
+  },
+  "code": {
+    "have": "Har du en kode fra en annen konto?",
+    "add": "Legg til den kontoen",
+    "signInFirst": "Logg inn, så blir kontoen til koden din lagt til.",
+    "label": "Koblingskode",
+    "haveOne": "Jeg har en kode"
   }
 }

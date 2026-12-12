@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { packageEditorGuard, publisherGuard } from '../app/jigsaw/publisher.guard';
 import { verifiedGuard } from '../app/jigsaw/verified.guard';
-import { accountMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, pictureMenu, roundMenu, mineMenu, packageMenu, packagesMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu } from './helper/menus';
+import { accountMenu, accountSubMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, pictureMenu, roundMenu, mineMenu, packageMenu, packagesMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu } from './helper/menus';
 import { PlayAccount } from './pages/account/account';
 import { PlayAddPicture } from './pages/add-picture/add-picture';
 import { PlayMany } from './pages/many/many';
@@ -48,14 +48,14 @@ export const PLAY_ROUTES: Routes = [
       { path: 'list', component: PlayList, title: 'Pictures', canActivate: [welcomeGuard], data: { menu: listMenu, tips: 'list' } }, // the welcome splash first, when it has not been shown for a day
       { path: 'splash', component: PlaySplash, title: 'Welcome', data: { menu: nullMenu, tips: 'splash' } }, // the welcome splash: nothing but the welcome, no menu
       {
-        path: 'account', // the account and its preferences: both show the account menu
+        path: 'account', // the account and its preferences: the preferences' menu has the way back to the account
         data: { menu: accountMenu },
         children: [
           { path: '', pathMatch: 'full', component: PlayAccount, title: 'Account', data: { help: helpPage('account') } },
-          { path: 'preferences', component: PlayAccountPrefs, title: 'Preferences', data: { help: helpPage('account/preferences') } },
+          { path: 'preferences', component: PlayAccountPrefs, title: 'Preferences', data: { menu: accountSubMenu, help: helpPage('account/preferences') } },
         ],
       },
-      { path: 'license', loadComponent: () => import('../app/payments/license/license').then((m) => m.LicensePage), title: 'Full license', data: { menu: accountMenu, help: helpPage('license') } }, // the full license of the account: paying for it
+      { path: 'license', loadComponent: () => import('../app/payments/license/license').then((m) => m.LicensePage), title: 'Full license', data: { menu: accountSubMenu, help: helpPage('license') } }, // the full license of the account: paying for it
       { path: 'pictureview/:id', component: PlayPictureView, title: 'Picture', data: { menu: nullMenu, tips: 'pictureview' } }, // where a posted link to a picture leads: a welcome with the picture, with no menu
       { path: 'picture/:id', component: PlayPictureView, title: 'Picture', data: { menu: pictureRoundsMenu, help: helpPage('picture'), rounds: true } }, // where a press on a round leads: the picture and its rounds, with a menu
       { path: 'round/:id', component: PlayRound, title: 'Start a game', data: { menu: roundMenu, help: helpPage('round') } }, // where a picture leads: the choice of the pieces and the difficulty

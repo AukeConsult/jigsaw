@@ -9,6 +9,7 @@ import { firestorePieceStore } from "../src/jigsaw/jigsaw-pieces";
 import { firestorePlayStore } from "../src/jigsaw/plays";
 import { firestoreChallengeStore } from "../src/jigsaw/challenge-store";
 import { firestoreUserStore } from "../src/jigsaw/jigsaw-users";
+import { firestoreLinkCodes } from "../src/logons/link-codes";
 import { firestoreJigsawSearch } from "../src/jigsaw/jigsaw-search";
 import { ChallengeSpec, DEFAULT_OBJECT, JIGSAW, JIGSAW_PIECES, JigsawCut, JigsawPieces, JigsawFilters, DEFAULT_PREFERENCES } from "../src/models";
 
@@ -453,5 +454,20 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     expect(taken.status, taken.body.error).toBe(201);
     expect((await request(app).get(`/jigsaw/api/jigsaw/${id}`).set("X-Jigsaw-User", friend)).status).toBe(200); // a player of it from now on
     expect((await mine.delete(`/jigsaw/api/jigsaw/${id}`)).status).toBe(204);
+  });
+
+  it("keeps a link code by its hash, one for each account, used once", async () => {
+    const codes = firestoreLinkCodes();
+    const soon = Date.now() + 60_000;
+    await codes.create("emu-link-a", "hash-1", soon);
+    await codes.create("emu-link-a", "hash-2", soon); // takes the first one away
+    await codes.create("emu-link-b", "hash-3", soon);
+    expect(await codes.consume("hash-1", Date.now())).toBe(null);
+    expect(await codes.consume("hash-2", Date.now())).toBe("emu-link-a");
+    expect(await codes.consume("hash-2", Date.now())).toBe(null);
+    await codes.removeOf("emu-link-b");
+    expect(await codes.consume("hash-3", Date.now())).toBe(null);
+    await codes.create("emu-link-b", "hash-4", Date.now() - 1);
+    expect(await codes.consume("hash-4", Date.now())).toBe(null); // run out
   });
 });

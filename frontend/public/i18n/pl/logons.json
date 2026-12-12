@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "Nie możemy wysłać linku do logowania z tego adresu. Spróbuj innego sposobu logowania."
   },
   "userLogins": {
-    "title": "Zabezpiecz konto nazwą użytkownika i hasłem",
     "openNoLogin": "To konto jest otwarte dla każdego: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć. Zweryfikuj je logowaniem, aby było prywatne.",
     "signIn": "Zablokuj to konto nazwą użytkownika i hasłem",
     "openSignedIn": "To konto jest otwarte dla każdego: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć. Zablokuj je swoim logowaniem, aby było prywatne.",
@@ -82,14 +81,15 @@
     "lastWarning": "To ostatnie logowanie. Konto znowu będzie otwarte dla każdego.",
     "addAnother": "Dodaj kolejne logowanie",
     "atMost": "Najwyżej logowań: {{ max }}.",
-    "codeIntro": "Na drugim logowaniu otwórz tę stronę i wpisz alias {{ username }} oraz ten kod:",
+    "codeIntro": "Otwórz link na drugim urządzeniu i zaloguj się. Albo wpisz tam kod.",
     "codeValid": "Działa jeden raz, przez {{ minutes }} min.",
-    "copy": "Kopiuj",
     "copied": "Skopiowano",
     "failed": "To nie zadziałało: spróbuj ponownie.",
     "unknown": "Nieznane logowanie",
     "otherLogin": "Użyj innego logowania",
-    "lockoutHint": "Dodaj drugie logowanie, aby nie można było stracić tego konta."
+    "lockoutHint": "Dodaj drugie logowanie, aby nie można było stracić tego konta.",
+    "copyLink": "Kopiuj link",
+    "copyCode": "Kopiuj kod"
   },
   "myUsers": {
     "wrong": "To konto jest zablokowane dla innych logowań. Zaloguj się jednym z nich albo użyj kodu połączenia.",
@@ -97,20 +97,17 @@
     "yourUsers": "Konta tego logowania",
     "playAs": "Graj",
     "none": "To logowanie nie ma jeszcze żadnego konta.",
-    "makeNew": "Utwórz nowe konto z moim logowaniem",
-    "haveCode": "Mam kod połączenia",
-    "codeHelp": "Kod tworzy ktoś, kto może używać konta: otwiera stronę konta, a potem naciska Dodaj kolejne logowanie. Wpisz tutaj alias i kod.",
-    "username": "Alias konta",
-    "code": "Kod połączenia",
-    "use": "Użyj kodu",
-    "done": "Gotowe: to logowanie może teraz używać konta {{ name }}.",
-    "noSuchUser": "Żadne konto nie ma takiego aliasu.",
-    "badCode": "To nie jest kod połączenia: składa się z dziesięciu liter i cyfr.",
+    "makeNew": "Utwórz nowe konto",
     "delete": "Usuń to konto",
     "deleted": "Konto {{ name }} zostało usunięte.",
-    "confirmNew": "Utworzyć nowe konto o nazwie {{ name }} z aliasem {{ username }} dla twojego logowania?",
-    "confirmNewTaken": "Ten alias jest zajęty, więc dodano do niego liczbę.",
-    "confirmNewYes": "Tak, utwórz",
-    "more": "Więcej"
+    "confirmNew": "Utworzyć nowe konto o nazwie {{ name }} dla twojego logowania?",
+    "confirmNewYes": "Tak, utwórz"
+  },
+  "code": {
+    "have": "Masz kod z innego konta?",
+    "add": "Dodaj to konto",
+    "signInFirst": "Zaloguj się, a konto z twojego kodu zostanie dodane.",
+    "label": "Kod łączący",
+    "haveOne": "Mam kod"
   }
 }

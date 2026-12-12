@@ -97,7 +97,7 @@ Eine Kopie eines Bildes kann bis zu einen Tag in einem Browser bleiben, der es g
 
 ## 8. Cookies und was auf deinem Gerät gespeichert wird
 
-**Karin's jigsaw verwendet keine Cookies.** Die App nutzt den eigenen Speicher des Browsers, um zu behalten, welches Konto spielt, die ID deines Gastkontos, deine Auswahl auf jeder Seite (auch Eingaben in Suchfeldern), Schlüssel geöffneter privater Links und IDs geöffneter Herausforderungslinks, deine Anmeldung und einiges für den Besuch. Beim Abmelden werden die Anmeldung und das spielende Konto entfernt, das Gastkonto und die Schlüssel privater Links bleiben aber auf dem Gerät – denk daran bei einem geteilten Computer. Das Löschen der Website-Daten im Browser entfernt alles; ein Gastkonto lässt sich dann nicht wiederfinden.
+**Karin's jigsaw verwendet keine Cookies.** Die App nutzt den eigenen Speicher des Browsers, um zu behalten, welches Konto spielt, die ID deines Gastkontos, deine Auswahl auf jeder Seite (auch Eingaben in Suchfeldern), Schlüssel geöffneter privater Links und IDs geöffneter Herausforderungslinks, deine Anmeldung und einiges für den Besuch. Beim Abmelden werden die Anmeldung und das spielende Konto entfernt, das Gastkonto und die Schlüssel privater Links bleiben aber auf dem Gerät – denk daran bei einem geteilten Computer. Das Löschen der Website-Daten im Browser entfernt alles; ein Gastkonto lässt sich dann nicht wiederfinden. Ein Verknüpfungscode, den du öffnest oder eingibst, wird dort gespeichert, bis er benutzt ist, höchstens 10 Minuten.
 
 Die Anmeldung ist ein Dienst von Google. Meldest du dich mit Google an, nutzt Google eigene Cookies und Regeln. Auf Telefonen, Tablets und in Safari kann der Anmeldeteil beim Öffnen der App Google kontaktieren, auch wenn du dich nicht anmeldest. Wenn du bezahlst, verwendet das Formular von Stripe eigene Cookies und Regeln.
 
@@ -119,4 +119,4 @@ Für ein Konto und die Anmeldung musst du mindestens **13 Jahre** alt sein. Jün
 
 Wir können diese Erklärung ändern. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 8. Dezember 2026*
+*Zuletzt aktualisiert: 12. Dezember 2026*

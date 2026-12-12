@@ -29,7 +29,6 @@
   "formFailed": "Het betaalformulier kon niet worden geladen. Probeer het straks nog eens.",
   "cancel": "Annuleren",
   "cardNote": "Meer privé-afbeeldingen, en een afbeelding per dag op de startpagina. Je betaalt één keer.",
-  "toLicense": "Volledige licentie bekijken",
   "hintPrivate": "Met de volledige licentie heb je plaats voor {{ count }} privéafbeeldingen",
   "hintPublish": "Met de volledige licentie kun je één afbeelding per dag openbaar maken",
   "publishOne": "Met je licentie kun je één afbeelding per dag openbaar maken.",

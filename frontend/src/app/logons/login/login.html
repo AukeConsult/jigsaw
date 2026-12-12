@@ -9,6 +9,14 @@
     @if (needsLogin) {
       <div class="alert alert-info py-2 small" role="status">{{ t('logons.login.needLogin') || 'This account is locked. Sign in first.' }}</div>
     }
+    @if (landing.held()) {
+      <div class="alert alert-info py-2 small" role="status">{{ t('logons.code.signInFirst') || 'Sign in, and the account of your code is added.' }}</div>
+    }
+    @if (codeOpen()) {
+      <!-- a code from another account: kept until the person is signed in, so no account of its own is made for the login -->
+      <label class="form-label" for="login-code">{{ t('logons.code.label') || 'Link code' }}</label>
+      <input id="login-code" name="code" class="form-control font-monospace mb-3" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="ABCDE-FGHJK" [value]="typed()" [class.is-valid]="landing.held()" (input)="type($any($event.target).value)">
+    }
     <app-browser-notice />
     <div class="vstack gap-2">
       <button type="button" class="btn btn-outline-secondary w-100" (click)="google()" [disabled]="busy()"><i class="bi bi-google" aria-hidden="true"></i>{{ t('logons.login.google') || 'Continue with Google' }}</button>
@@ -61,6 +69,7 @@
       @if (mode() === 'signin' && !rejected()) {
         <button type="button" class="link-action" (click)="forgot()">{{ t('logons.login.forgot') || 'Forgot password?' }}</button>
       }
+      <button type="button" class="link-action" [attr.aria-expanded]="codeOpen()" (click)="codeOpen.set(!codeOpen())"><i class="bi bi-key" aria-hidden="true"></i>{{ t('logons.code.haveOne') || 'I have a code' }}</button>
       <button type="button" class="link-action" (click)="toggleMode()">{{ mode() === 'signin' ? (t('logons.login.noAccount') || 'New here? Create a sign-in') : (t('logons.login.haveAccount') || 'Already signed up? Sign in') }}</button>
     </div>
   </div>

@@ -97,7 +97,7 @@ Kopia obrazka może pozostać do jednego dnia w przeglądarce, która go pokaza�
 
 ## 8. Pliki cookie i to, co jest przechowywane na twoim urządzeniu
 
-**Karin's jigsaw nie używa plików cookie.** Używa własnej pamięci twojej przeglądarki, aby zapamiętać, które konto gra, identyfikator twojego konta gościa, twoje wybory na każdej stronie (w tym to, co wpisałeś w polach wyszukiwania), klucze linków prywatnych i identyfikatory linków do wyzwań, które otworzyłeś, twoje logowanie oraz kilka rzeczy na czas wizyty. Wylogowanie usuwa twoje logowanie i informację, które konto gra, ale twoje konto gościa i klucze linków prywatnych zostają na urządzeniu, więc pamiętaj o tym na wspólnym komputerze. Wyczyszczenie danych witryny w przeglądarce usuwa wszystko to; konta gościa nie da się wtedy odnaleźć.
+**Karin's jigsaw nie używa plików cookie.** Używa własnej pamięci twojej przeglądarki, aby zapamiętać, które konto gra, identyfikator twojego konta gościa, twoje wybory na każdej stronie (w tym to, co wpisałeś w polach wyszukiwania), klucze linków prywatnych i identyfikatory linków do wyzwań, które otworzyłeś, twoje logowanie oraz kilka rzeczy na czas wizyty. Wylogowanie usuwa twoje logowanie i informację, które konto gra, ale twoje konto gościa i klucze linków prywatnych zostają na urządzeniu, więc pamiętaj o tym na wspólnym komputerze. Wyczyszczenie danych witryny w przeglądarce usuwa wszystko to; konta gościa nie da się wtedy odnaleźć. Kod łączący, który otwierasz lub wpisujesz, jest tam przechowywany do chwili użycia, najwyżej 10 minut.
 
 Logowanie jest usługą Google. Jeśli logujesz się przez Google, Google używa własnych plików cookie i zasad. Na telefonach, tabletach i w Safari część odpowiedzialna za logowanie może łączyć się z Google po otwarciu aplikacji, nawet jeśli się nie logujesz. Gdy płacisz, formularz Stripe używa własnych plików cookie i zasad.
 
@@ -119,4 +119,4 @@ Aby mieć konto i się logować, musisz mieć co najmniej **13** lat. Młodsze d
 
 Możemy zmieniać to oświadczenie. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 8 grudnia 2026*
+*Ostatnia aktualizacja: 12 grudnia 2026*

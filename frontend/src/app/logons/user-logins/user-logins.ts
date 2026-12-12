@@ -7,11 +7,10 @@ import { LinkCodes, UserLogon } from '../../models/shared/logon';
 import { AuthService } from '../auth.service';
 import { LogonLanding } from '../logon-landing';
 import { LogonsService } from '../logons.service';
-import { AccountEdit } from '../../jigsaw/account-edit';
 import { refusalText } from '../../core/reason';
 
 /**
- * The logins of the user who plays, in the edit form on the page of the account (`/play/account`): the list of the Firebase accounts that are verified for it (any one of them is enough to use it; the person is signed in with one at a time). A user with no login is open to
+ * The logins of the user who plays, in the card Sign-in on the page of the account (`/play/account`): the list of the Firebase accounts that are verified for it (any one of them is enough to use it; the person is signed in with one at a time). A user with no login is open to
  * anybody who picks it; the person who is signed in can verify their login for it, and then only the logins in the list can use it. A second login is added with a link code: made here, typed on the
  * other login (`app-my-logon-users`). Any login of the user may take any of them away; the last one makes the user open again.
  */
@@ -19,7 +18,7 @@ import { refusalText } from '../../core/reason';
   selector: 'app-user-logins',
   imports: [RouterLink, TranslocoDirective],
   providers: [provideTranslocoScope('logons')],
-  host: { class: 'd-block mb-3' }, // it sits in the edit form of the account, the last part of it
+  host: { class: 'd-block' }, // it sits in the card Sign-in of the account page
   templateUrl: './user-logins.html',
 })
 export class UserLogins {
@@ -28,8 +27,6 @@ export class UserLogins {
   private readonly logons = inject(LogonsService);
   /** the sign-in from here is to have the login verified for the user: the landing does it once the person is signed in */
   protected readonly landing = inject(LogonLanding);
-  /** the edit form this is part of, when it is */
-  private readonly form = inject(AccountEdit, { optional: true });
 
   /** the verified logins of the user, as the page may know them (null: not read yet) */
   protected readonly items = signal<UserLogon[] | null>(null);
@@ -38,7 +35,8 @@ export class UserLogins {
   protected readonly error = signal('');
   /** the link code that was made, and when it runs out */
   protected readonly code = signal<{ code: string; expiresAt: number } | null>(null);
-  protected readonly copied = signal(false);
+  /** what was copied last */
+  protected readonly copied = signal<'link' | 'code' | null>(null);
   /** the ref of the login whose removal waits for "Yes" */
   protected readonly confirming = signal<string | null>(null);
   protected readonly minutes = LinkCodes.MINUTES;
@@ -83,17 +81,6 @@ export class UserLogins {
     return refusalText(err, tr('logons.userLogins.failed', 'That did not work: try again.'));
   }
 
-  /** The name that shows which login is signed in: the name of the account, else its address. */
-  protected who(): string {
-    return this.auth.user()?.displayName || this.auth.user()?.email || '';
-  }
-
-  /** Signs out (`LogonLanding.signOut`); what is waiting in the edit form around this is saved first. */
-  protected async signOut(): Promise<void> {
-    await this.form?.flush();
-    await this.landing.signOut();
-  }
-
   /** Signs out and goes to sign in with another login; that login is verified for this user when the person is back. */
   protected async otherLogin(): Promise<void> {
     const me = this.users.user();
@@ -116,17 +103,17 @@ export class UserLogins {
     const me = this.users.user();
     if (!me) return;
     await this.run(async () => {
-      this.copied.set(false);
+      this.copied.set(null);
       this.code.set(await this.logons.makeCode(me.id));
     });
   }
 
-  protected async copy(): Promise<void> {
+  protected async copy(what: 'link' | 'code'): Promise<void> {
     const code = this.code()?.code;
     if (!code) return;
     try {
-      await navigator.clipboard.writeText(code);
-      this.copied.set(true);
+      await navigator.clipboard.writeText(what === 'link' ? `${location.origin}${LinkCodes.path(code)}` : code);
+      this.copied.set(what);
     } catch {
       /* the person types it by hand */
     }

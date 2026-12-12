@@ -97,7 +97,7 @@ En kopi av et bilde kan bli liggende i inntil et døgn i en nettleser som har vi
 
 ## 8. Informasjonskapsler og det som lagres på enheten din
 
-**Karin's jigsaw bruker ikke informasjonskapsler.** Appen bruker nettleserens egen lagring til å huske hvilken konto som spiller, id-en til gjestekontoen, valgene dine på hver side (også det du har skrevet i søkefelt), nøkler til private lenker og id-er fra utfordringslenker du har åpnet, innloggingen din og noe for besøket. Logger du ut, fjernes innloggingen og hvilken konto som spiller, men gjestekontoen og nøklene til private lenker blir liggende på enheten, så tenk på det på en delt datamaskin. Sletter du nettstedets data i nettleseren, fjernes alt; en gjestekonto kan da ikke finnes igjen.
+**Karin's jigsaw bruker ikke informasjonskapsler.** Appen bruker nettleserens egen lagring til å huske hvilken konto som spiller, id-en til gjestekontoen, valgene dine på hver side (også det du har skrevet i søkefelt), nøkler til private lenker og id-er fra utfordringslenker du har åpnet, innloggingen din og noe for besøket. Logger du ut, fjernes innloggingen og hvilken konto som spiller, men gjestekontoen og nøklene til private lenker blir liggende på enheten, så tenk på det på en delt datamaskin. Sletter du nettstedets data i nettleseren, fjernes alt; en gjestekonto kan da ikke finnes igjen. En koblingskode du åpner eller skriver inn, lagres der til den er brukt, i høyst 10 minutter.
 
 Innloggingen er Googles tjeneste. Logger du inn med Google, bruker Google sine egne informasjonskapsler og regler. På telefoner, nettbrett og i Safari kan innloggingsdelen kontakte Google når appen åpnes, selv om du ikke logger inn. Når du betaler, bruker skjemaet fra Stripe egne informasjonskapsler og regler.
 
@@ -119,4 +119,4 @@ Du må være minst **13 år** for å ha en konto og logge inn. Yngre barn trenge
 
 Vi kan endre erklæringen. Den nyeste versjonen står alltid i appen.
 
-*Sist oppdatert: 8. desember 2026*
+*Sist oppdatert: 12. desember 2026*

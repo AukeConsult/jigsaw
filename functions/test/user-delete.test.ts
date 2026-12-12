@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import type { FeedItemData, JigsawSpec, LogonToken, PlaySpec } from "../src/models";
 import { JigsawUsers } from "../src/models";
-import { TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryPlays, memoryThumbs, memoryUsers } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryCodes, memoryPlays, memoryThumbs, memoryUsers } from "./memory-plays";
 import type { AccountDirectory, AccountStore, TokenVerifier } from "../src/logons";
 
 // An account is deleted with all it has: its pictures (with what others have on them), its own rounds and hearts, its account picture and the information and offers it wrote. Not while it has packages, nor
@@ -42,11 +42,12 @@ function setup({ packages = [] as string[] } = {}) {
   const accountPictures = memoryImages();
   const feedInfo = tiles("u1", "u2");
   const feedOffers = tiles("u2", "u1");
+  const codes = memoryCodes();
   const app = createJigsawApp({ challenges: memoryChallenges(),
     users, plays, favorites, feedInfo, feedOffers, feedPackages: tiles(...packages), accountPictures, shareSecret: TEST_KEY_SECRET,
     jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawImages: images, jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(),
     jigsawSearch: { load: async () => [], ofOwner: async (owner) => (await jigsaws.list()).filter((j) => j.ownerUid === owner).slice(0, AT_ONCE) as never, forget() {} },
-    logons: { verifier, accounts, directory, codes: { async create() {}, async consume() { return false; } } },
+    logons: { verifier, accounts, directory, codes },
   });
   /** deletes `u1`, as this account (the header) and with this login */
   const del = ({ as, auth }: { as?: string; auth?: string } = {}) => {
@@ -61,7 +62,7 @@ function setup({ packages = [] as string[] } = {}) {
     return made;
   };
   const play = (jigsawId: string, userId: string, fresh = false) => plays.create(jigsawId, { jigsawId, userId, userName: userId, status: "ongoing", startedAt: 1, matched: 0, total: 4, storeWidth: 100, ...(fresh ? { fresh: true } : {}) } as Omit<PlaySpec, "id">, {} as never);
-  return { users, plays, jigsaws, favorites, images, accountPictures, feedInfo, feedOffers, del, picture, play };
+  return { codes, users, plays, jigsaws, favorites, images, accountPictures, feedInfo, feedOffers, del, picture, play };
 }
 
 describe("deleting an account", () => {
@@ -84,8 +85,12 @@ describe("deleting an account", () => {
     await t.favorites.add("u2", mine.id, 1);
     await t.favorites.add("u2", theirs.id, 1);
     await t.accountPictures.put("u1", Buffer.from("me"), "image/jpeg");
+    await t.codes.create("u1", "h1", Date.now() + 60_000); // a link code that was not used
+    await t.codes.create("u2", "h2", Date.now() + 60_000);
 
     expect((await t.del({ as: "u1" })).status).toBe(204);
+    expect(await t.codes.consume("h1", Date.now())).toBe(null);
+    expect(await t.codes.consume("h2", Date.now())).toBe("u2");
 
     expect(await t.users.get("u1")).toBeNull();
     expect((await t.jigsaws.list()).map((j) => j.id)).toEqual([theirs.id]);

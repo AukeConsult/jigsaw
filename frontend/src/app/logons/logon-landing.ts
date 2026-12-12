@@ -1,15 +1,29 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { tr } from '../core/i18n';
+import { refusalText } from '../core/reason';
 import { clearSession } from '../core/session-storage';
 import { JigsawUserService } from '../jigsaw/jigsaw-user.service';
 import { forgetPlayList } from '../../play/play-list-filter';
-import { LogonErrand, LogonReturn } from '../models/shared/logon';
+import { LinkCodes, LogonErrand, LogonReturn } from '../models/shared/logon';
 import { AuthService } from './auth.service';
 import { LogonsService } from './logons.service';
 
 /** Where the wish to verify the login for the user is kept between pressing "Sign in to protect this user" and being signed in (an e-mail link opens in another tab, so it is on the device, not in the tab), it runs out. */
 const INTENT_KEY = 'jigsaw.protectAfterLogin';
 const INTENT_MS = 30 * 60_000;
+/** Where a link code is kept until the person is signed in (from a link, or typed on the sign-in page; on the device, as the wish above), as long as a code works. */
+const CODE_KEY = 'jigsaw.linkCode';
+
+function readHeld(): string | null {
+  try {
+    const kept = JSON.parse(localStorage.getItem(CODE_KEY) ?? 'null') as { code?: unknown; at?: unknown } | null;
+    return kept && typeof kept.code === 'string' && typeof kept.at === 'number' && Date.now() - kept.at < LinkCodes.MINUTES * 60_000 ? kept.code : null;
+  } catch {
+    return null;
+  }
+}
+
 /** The page of the account, where the logins of the user are: where a login that was started to verify one ends. */
 const ACCOUNT_PAGE = '/play/account';
 /**
@@ -27,6 +41,45 @@ export class LogonLanding {
   private readonly users = inject(JigsawUserService);
   private readonly router = inject(Router);
   private readonly logons = inject(LogonsService);
+
+  /** the link code that waits to be used */
+  readonly held = signal(readHeld());
+  /** why the last code that was used was not taken ('' when it was) */
+  readonly codeError = signal('');
+
+  /** A code to use once the person is signed in (nothing is kept of a text that is no code). */
+  holdCode(code: string): void {
+    if (LinkCodes.error(code)) return this.takeCode();
+    this.held.set(code);
+    try {
+      localStorage.setItem(CODE_KEY, JSON.stringify({ code, at: Date.now() }));
+    } catch {
+      /* no storage: the person types it after signing in */
+    }
+  }
+
+  /** The code is used or given up. */
+  takeCode(): void {
+    this.held.set(null);
+    try {
+      localStorage.removeItem(CODE_KEY);
+    } catch {
+      /* nothing was kept */
+    }
+  }
+
+  /** The login that is signed in is added to the account of the code, which then plays. Why not, when it is not taken ('' when it is). */
+  async useCode(code: string): Promise<string> {
+    this.codeError.set('');
+    try {
+      const { userId } = await this.logons.redeem(code);
+      await this.auth.loadLinked();
+      await this.users.selectById(userId);
+    } catch (err) {
+      this.codeError.set(refusalText(err, tr('logons.userLogins.failed', 'That did not work: try again.')));
+    }
+    return this.codeError();
+  }
 
   /** What the account page that is open was asked for (`LogonReturn`); nothing on another page. */
   private errand(): LogonErrand {
@@ -57,13 +110,12 @@ export class LogonLanding {
   }
 
   /**
-   * "Sign in with another login": the login that is signed in is signed out and the person goes to the login page. With a user id (a user that has no login yet) the next login is verified for that user, as
-   * when the person signs in from "Sign in to protect this user"; without one, the account of the login that goes is let go with it.
+   * "Use another sign-in" on an account that no login locks yet: the login that is signed in is signed out and the person goes to the login page; the next login is verified for that account, as when the
+   * person signs in from "Lock this account".
    */
-  async switchLogin(verifyForUserId?: string): Promise<void> {
+  async switchLogin(verifyForUserId: string): Promise<void> {
     const queryParams = this.errandQuery();
-    if (verifyForUserId) this.intend(verifyForUserId);
-    else this.users.leave();
+    this.intend(verifyForUserId);
     await this.auth.logout();
     await this.router.navigate(['/login'], { queryParams });
   }
@@ -77,6 +129,7 @@ export class LogonLanding {
     this.users.leave();
     await this.users.resumeAnonymous(); // by definition a person who signs out falls back to the account without a name this browser has (none is made for it: that is when one is needed)
     this.takeIntent();
+    this.takeCode();
     this.auth.forgetEmail();
     forgetPlayList();
     clearSession();
@@ -107,6 +160,14 @@ export class LogonLanding {
     if (active && wish === active.id) {
       const locked = active.protected || (await this.verify(active.id));
       if (locked && errand.next) return void (await this.router.navigateByUrl(errand.next, { replaceUrl: true }));
+      return account(LogonReturn.query(errand));
+    }
+    // a code that waits is used first, so no account is made for a login that is to be added to one: the account of the code plays. A code that is not taken is said on the account page, and no account is made
+    const code = this.held();
+    if (code) {
+      this.takeCode();
+      this.users.leave();
+      if (!(await this.useCode(code)) && errand.next) return void (await this.router.navigateByUrl(errand.next, { replaceUrl: true }));
       return account(LogonReturn.query(errand));
     }
     // what played before is let go (the account without a name stays on this device); then the login gives the account, or the person chooses when there are several

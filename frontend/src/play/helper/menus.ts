@@ -95,7 +95,7 @@ const MY_STUFF: PlayMenuItem = { icon: 'bi-person-lines-fill', route: '/play/min
 /** The entry that chooses which pictures are listed; it has a dot while any choice is made. */
 const FILTER: PlayMenuItem = { icon: 'bi-funnel', route: '/play/prefs', key: 'play.picturePreferences', english: 'Filter', mark: 'filter', tip: 'filter-menu' };
 
-/** The language, for nobody and an account without a name on the home page and in the account menu for everybody (a user also has it in the preferences): the flag is seen by somebody who can not read the words. */
+/** The language, for nobody (on the home page and on the account page) and, on the home page, for an account without a name (a user has it on the account page and in the preferences): the flag is seen by somebody who can not read the words. */
 const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 
 /** The entry for all the packages there are to get. For everybody. */
@@ -181,11 +181,21 @@ export const infoMenu: PlayMenu = () => [
   { icon: 'bi-lightbulb', showTips: true, key: 'play.tips.switch', english: 'Show tips' }, // the tips are turned on again and begin at the first
 ];
 
+/** The entry to the account page, on the pages under it. */
+const ACCOUNT: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Account' };
+
 /**
- * The menu of the account page, its sub page (the preferences) and the page of the levels: the way home (the brand), the account itself, **for an admin, Admin** (the levels of the accounts; also for every
- * account while there is no admin, so the first one can be made: `may.levels`), the preferences, Help, the way to the user's own pages and, last, the language; for nobody only the way home, Help and the language, since the page is the way in.
+ * The menu of the account page and of the pages under it: the way home (the brand) and Back, the way to the user's own pages, **for an admin, Admin** (the levels of the accounts; also for every account while
+ * there is no admin, so the first one can be made: `may.levels`), the preferences and Help. For nobody only the way home, Back, Help and the language, since the account page is the way in.
+ * A user chooses the language on the account page or in the preferences, so it is not in their menu.
  */
-export const accountMenu: PlayMenu = (user, may) => (user ? [...TOP, { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Account' }, ...(may.levels ? [ADMIN] : []), PREFERENCES, HELP, MY_STUFF, LANGUAGE] : [...TOP, HELP, LANGUAGE]);
+const aroundAccount = (...own: readonly PlayMenuItem[]): PlayMenu => (user, may) => (user ? [...TOP, ...own, MY_STUFF, ...(may.levels ? [ADMIN] : []), PREFERENCES, HELP] : [...TOP, HELP, LANGUAGE]);
+
+/** The menu of the account page: without the entry to itself. */
+export const accountMenu: PlayMenu = aroundAccount();
+
+/** The menu of the preferences and of the full license: with the way to the account page. */
+export const accountSubMenu: PlayMenu = aroundAccount(ACCOUNT);
 
 /** The menu of the puzzle: the way home (the brand), for one opened from everybody's rounds the way back to them, for a user, next to it, the way to their own pages, two switches that open a panel (the details of the round, and Look and sound, which has Full screen too) and Help. **The helpers of playing are not in it: Show picture and Edges only are buttons on the board, where they work** (`jigsaw-board.html`). **On another player's round, which can only be looked at, Look and Help are not there** (`ownRound`). */
 export const jigsawMenu: PlayMenu = (user) => [

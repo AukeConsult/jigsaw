@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "We cannot send a sign-in link from this address. Try another way to sign in."
   },
   "userLogins": {
-    "title": "Secure account with user name and password",
     "openNoLogin": "This account is open to anyone: anybody can pick it, see everything in it and delete it. Verify it with a sign-in to make it private.",
     "signIn": "Lock this account with user name and password",
     "openSignedIn": "This account is open to anyone: anybody can pick it, see everything in it and delete it. Lock it with your sign-in to make it private.",
@@ -82,14 +81,15 @@
     "lastWarning": "This is the last sign-in. The account will be open to anyone again.",
     "addAnother": "Add another sign-in",
     "atMost": "At most {{ max }} sign-ins.",
-    "codeIntro": "With the other sign-in, open this page and type the alias {{ username }} and this code:",
+    "codeIntro": "Open the link on the other device and sign in. Or type the code there.",
     "codeValid": "It works once, for {{ minutes }} minutes.",
-    "copy": "Copy",
     "copied": "Copied",
     "failed": "That did not work: try again.",
     "unknown": "Unknown sign-in",
     "otherLogin": "Use another sign-in",
-    "lockoutHint": "Add a second sign-in, so you cannot lose this account."
+    "lockoutHint": "Add a second sign-in, so you cannot lose this account.",
+    "copyLink": "Copy link",
+    "copyCode": "Copy code"
   },
   "myUsers": {
     "wrong": "This account is locked to other sign-ins. Sign in with one of them, or use a link code.",
@@ -97,20 +97,17 @@
     "yourUsers": "Accounts of this sign-in",
     "playAs": "Play",
     "none": "No account has this sign-in yet.",
-    "makeNew": "Make a new account with my sign-in",
-    "haveCode": "I have a link code",
-    "codeHelp": "Someone who can use the account makes the code: they open the account page, then press Add another sign-in. Type the alias and the code here.",
-    "username": "Account alias",
-    "code": "Link code",
-    "use": "Use the code",
-    "done": "Done: this sign-in can use {{ name }} now.",
-    "noSuchUser": "No account has that alias.",
-    "badCode": "That is not a link code: it is ten letters and digits.",
+    "makeNew": "Make a new account",
     "delete": "Delete this account",
     "deleted": "{{ name }} is deleted.",
-    "confirmNew": "Make a new account called {{ name }} with the alias {{ username }}, for your sign-in?",
-    "confirmNewTaken": "That alias is taken, so a number is added to it.",
-    "confirmNewYes": "Yes, make it",
-    "more": "More"
+    "confirmNew": "Make a new account called {{ name }}, for your sign-in?",
+    "confirmNewYes": "Yes, make it"
+  },
+  "code": {
+    "have": "Have a code from another account?",
+    "add": "Add that account",
+    "signInFirst": "Sign in, and the account of your code is added.",
+    "label": "Link code",
+    "haveOne": "I have a code"
   }
 }

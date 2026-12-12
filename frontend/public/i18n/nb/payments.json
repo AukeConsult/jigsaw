@@ -29,7 +29,6 @@
   "formFailed": "Betalingsskjemaet kunne ikke lastes. Prøv igjen om en stund.",
   "cancel": "Avbryt",
   "cardNote": "Flere private bilder, og ett bilde om dagen på hjemmesiden. Du betaler én gang.",
-  "toLicense": "Se full lisens",
   "hintPrivate": "Med full lisens har du plass til {{ count }} private bilder",
   "hintPublish": "Med full lisens kan du gjøre ett bilde om dagen offentlig",
   "publishOne": "Med lisensen din kan du gjøre ett bilde offentlig om dagen.",

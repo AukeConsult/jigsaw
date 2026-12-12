@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "Vi kan inte skicka en inloggningslänk från den här adressen. Prova ett annat sätt att logga in."
   },
   "userLogins": {
-    "title": "Skydda kontot med användarnamn och lösenord",
     "openNoLogin": "Det här kontot är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Verifiera det med en inloggning för att göra det privat.",
     "signIn": "Lås det här kontot med användarnamn och lösenord",
     "openSignedIn": "Det här kontot är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Lås det med din inloggning för att göra det privat.",
@@ -82,14 +81,15 @@
     "lastWarning": "Det här är den sista inloggningen. Kontot blir öppet för alla igen.",
     "addAnother": "Lägg till en annan inloggning",
     "atMost": "Högst {{ max }} inloggningar.",
-    "codeIntro": "Med den andra inloggningen: öppna den här sidan och skriv kontoaliaset {{ username }} och den här koden:",
+    "codeIntro": "Öppna länken på den andra enheten och logga in. Eller skriv koden där.",
     "codeValid": "Den fungerar en gång, i {{ minutes }} minuter.",
-    "copy": "Kopiera",
     "copied": "Kopierad",
     "failed": "Det gick inte: försök igen.",
     "unknown": "Okänd inloggning",
     "otherLogin": "Använd en annan inloggning",
-    "lockoutHint": "Lägg till en inloggning till, så att du inte förlorar kontot."
+    "lockoutHint": "Lägg till en inloggning till, så att du inte förlorar kontot.",
+    "copyLink": "Kopiera länk",
+    "copyCode": "Kopiera koden"
   },
   "myUsers": {
     "wrong": "Det här kontot är låst till andra inloggningar. Logga in med en av dem, eller använd en länkkod.",
@@ -97,20 +97,17 @@
     "yourUsers": "Konton med den här inloggningen",
     "playAs": "Spela",
     "none": "Inget konto har den här inloggningen än.",
-    "makeNew": "Skapa ett nytt konto med min inloggning",
-    "haveCode": "Jag har en länkkod",
-    "codeHelp": "Den som kan använda kontot gör koden: öppna kontot och tryck på Lägg till en annan inloggning. Skriv kontoaliaset och koden här.",
-    "username": "Kontoalias",
-    "code": "Länkkod",
-    "use": "Använd koden",
-    "done": "Klart: den här inloggningen kan nu använda {{ name }}.",
-    "noSuchUser": "Inget konto har det kontoaliaset.",
-    "badCode": "Det är ingen länkkod: den har tio bokstäver och siffror.",
+    "makeNew": "Skapa ett nytt konto",
     "delete": "Ta bort det här kontot",
     "deleted": "{{ name }} är borttagen.",
-    "confirmNew": "Skapa ett nytt konto som heter {{ name }} med kontoaliaset {{ username }}, för din inloggning?",
-    "confirmNewTaken": "Kontoaliaset är upptaget, så ett tal läggs till.",
-    "confirmNewYes": "Ja, skapa den",
-    "more": "Mer"
+    "confirmNew": "Skapa ett nytt konto med namnet {{ name }} för din inloggning?",
+    "confirmNewYes": "Ja, skapa den"
+  },
+  "code": {
+    "have": "Har du en kod från ett annat konto?",
+    "add": "Lägg till det kontot",
+    "signInFirst": "Logga in, så läggs kontot för din kod till.",
+    "label": "Länkkod",
+    "haveOne": "Jag har en kod"
   }
 }

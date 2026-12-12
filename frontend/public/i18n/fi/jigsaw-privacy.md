@@ -97,7 +97,7 @@ Kuvan kopio voi säilyä enintään vuorokauden selaimessa, joka on näyttänyt 
 
 ## 8. Evästeet ja laitteellesi tallennettavat tiedot
 
-**Karin's jigsaw ei käytä evästeitä.** Sovellus käyttää selaimen omaa tallennustilaa muistaakseen, mikä tili pelaa, vierastilin tunnisteen, valintasi kullakin sivulla (myös hakukenttiin kirjoittamasi), avaamiesi yksityisten linkkien avaimet ja haastelinkkien tunnisteet, kirjautumisesi ja joitakin käyntiä koskevia tietoja. Uloskirjautuminen poistaa kirjautumisen ja tiedon pelaavasta tilistä, mutta vierastili ja yksityisten linkkien avaimet jäävät laitteelle, joten muista tämä jaetulla tietokoneella. Sivuston tietojen tyhjentäminen selaimessa poistaa kaiken; vierastiliä ei sen jälkeen voi löytää uudelleen.
+**Karin's jigsaw ei käytä evästeitä.** Sovellus käyttää selaimen omaa tallennustilaa muistaakseen, mikä tili pelaa, vierastilin tunnisteen, valintasi kullakin sivulla (myös hakukenttiin kirjoittamasi), avaamiesi yksityisten linkkien avaimet ja haastelinkkien tunnisteet, kirjautumisesi ja joitakin käyntiä koskevia tietoja. Uloskirjautuminen poistaa kirjautumisen ja tiedon pelaavasta tilistä, mutta vierastili ja yksityisten linkkien avaimet jäävät laitteelle, joten muista tämä jaetulla tietokoneella. Sivuston tietojen tyhjentäminen selaimessa poistaa kaiken; vierastiliä ei sen jälkeen voi löytää uudelleen. Avaamasi tai kirjoittamasi linkityskoodi säilytetään siellä, kunnes se on käytetty, enintään 10 minuuttia.
 
 Kirjautuminen on Googlen palvelu. Jos kirjaudut Googlella, Google käyttää omia evästeitään ja sääntöjään. Puhelimilla, tableteilla ja Safarissa kirjautumisosa voi ottaa yhteyttä Googleen, kun sovellus avataan, vaikka et kirjautuisi. Kun maksat, Stripen lomake käyttää omia evästeitään ja sääntöjään.
 
@@ -119,4 +119,4 @@ Sinun on oltava vähintään **13-vuotias**, jotta voit pitää tiliä ja kirjau
 
 Voimme muuttaa selostetta. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 8. joulukuuta 2026*
+*Päivitetty viimeksi: 12. joulukuuta 2026*

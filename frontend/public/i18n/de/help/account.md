@@ -2,9 +2,10 @@
 
 Wer gerade spielt und was zu diesem Konto gehört.
 
-- Ändere **Konto-Alias**, **Kontoname**, dein Bild, **Sprache** und **Land**. Das Land kannst nur du sehen: Es gibt der App ihre Sprache und deinen Paketen ihre Währung, wenn du nichts gewählt hast.
-- **Anderes Konto wählen**: wenn mehrere an einem Gerät spielen.
+- Oben steht, wer spielt; ein Bild bekommt das Konto mit **Bild hochladen** unter **Profil**. Unter **Profil** findest du **Name** (bei deinen Spielen angezeigt), **Alias** (als Stempel auf deinen Bildern) und **Über mich**, und unter **Sprache und Land** die **Sprache** (auch die, in der Namen und Beschreibungen deiner Bilder geschrieben werden) und das **Land**. Das Land kannst nur du sehen: Es gibt der App ihre Sprache und deinen Paketen ihre Währung, wenn du nichts gewählt hast.
+- **Konto wechseln**, oben: wenn mehrere an einem Gerät spielen.
 - **Dieses Konto mit Benutzername und Passwort sperren**, damit nur du es benutzen kannst. Bis dahin ist das Konto offen: Jeder kann es wählen, alles darin sehen und es löschen.
-- **Abmelden**: du kommst zurück zu dem Konto, das du vor der Anmeldung hattest, dem ohne Namen, mit dem, was du dort getan hast.
+- **Weitere Anmeldung hinzufügen**, unter **Anmeldung** bei einem gesperrten Konto: du bekommst einen Code. **Link kopieren** und auf dem anderen Gerät öffnen, oder den Code dort eingeben (**Ich habe einen Code** auf der Anmeldeseite). Mehr als der Code ist nicht nötig.
+- **Abmelden**, unter **Anmeldung**: du kommst zurück zu dem Konto, das du vor der Anmeldung hattest, dem ohne Namen, mit dem, was du dort getan hast.
 - **Mein Konto löschen**, ganz unten: entfernt das Konto mit seinen Bildern und Spielen endgültig. Du erfährst, was verschwindet, und wirst vorher gefragt.
 - Ohne Konto wirst du eine Frage nach der anderen gefragt. **Hast du ein Konto?** **Ich habe ein Konto**: **Mit E-Mail oder Google anmelden**, oder **Mein Gastkonto verwenden** und auf deinen Namen tippen. **Ich habe kein Konto**: **Gastkonto erstellen** (du sagst deinen Namen, und wenn ein offenes Konto ihn schon hat, wirst du gefragt, ob du das bist) oder **Konto mit Anmeldung erstellen**. Oder **Anonym weitermachen**. Ein Gastkonto ist offen: Jeder, der deinen Namen kennt, kann es benutzen. **Zurück** geht zur Frage davor.

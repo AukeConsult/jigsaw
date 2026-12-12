@@ -1,3 +1,4 @@
+import type { LinkCodeStore } from "../src/logons/link-codes";
 import type { Levels } from "../src/jigsaw/user-levels";
 import type { UserStore } from "../src/jigsaw/jigsaw-users";
 import { etagOf } from "../src/jigsaw/jigsaw-image";
@@ -300,5 +301,26 @@ export function memoryFavorites(): FavoriteStore {
     async removeAllOf(jigsawId) {
       for (const key of all) if (key.endsWith(` ${jigsawId}`)) all.delete(key);
     },
+  };
+}
+
+/** The link codes by their hash, one for each account, as the Firestore store keeps them. */
+export function memoryCodes(): LinkCodeStore {
+  const codes = new Map<string, { userId: string; expiresAt: number }>(); // by hash
+  const removeOf = async (userId: string) => {
+    for (const [hash, code] of codes) if (code.userId === userId) codes.delete(hash);
+  };
+  return {
+    async create(userId, hash, expiresAt) {
+      await removeOf(userId); // one code at a time
+      codes.set(hash, { userId, expiresAt });
+    },
+    async consume(hash, now) {
+      const code = codes.get(hash);
+      if (!code) return null;
+      codes.delete(hash);
+      return code.expiresAt > now ? code.userId : null;
+    },
+    removeOf,
   };
 }

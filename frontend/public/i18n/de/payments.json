@@ -29,7 +29,6 @@
   "formFailed": "Das Zahlungsformular konnte nicht geladen werden. Versuche es in einer Weile noch einmal.",
   "cancel": "Abbrechen",
   "cardNote": "Mehr private Bilder und ein Bild pro Tag auf der Startseite. Du bezahlst einmal.",
-  "toLicense": "Volllizenz ansehen",
   "hintPrivate": "Mit der Volllizenz hast du Platz für {{ count }} private Bilder",
   "hintPublish": "Mit der Volllizenz kannst du ein Bild pro Tag öffentlich machen",
   "publishOne": "Mit deiner Lizenz kannst du ein Bild pro Tag öffentlich machen.",

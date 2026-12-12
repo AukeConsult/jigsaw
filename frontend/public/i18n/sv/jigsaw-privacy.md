@@ -97,7 +97,7 @@ En kopia av en bild kan finnas kvar i upp till ett dygn i en webbläsare som vis
 
 ## 8. Kakor och det som sparas på din enhet
 
-**Karin's jigsaw använder inga kakor.** Appen använder webbläsarens egen lagring för att minnas vilket konto som spelar, gästkontots id, dina val på varje sida (även det du skrivit i sökfält), nycklar till privata länkar och id:n från utmaningslänkar du öppnat, din inloggning och något för besöket. Loggar du ut tas inloggningen och vilket konto som spelar bort, men gästkontot och nycklarna till privata länkar finns kvar på enheten, så tänk på det på en delad dator. Rensar du webbplatsens data i webbläsaren tas allt bort; ett gästkonto kan då inte hittas igen.
+**Karin's jigsaw använder inga kakor.** Appen använder webbläsarens egen lagring för att minnas vilket konto som spelar, gästkontots id, dina val på varje sida (även det du skrivit i sökfält), nycklar till privata länkar och id:n från utmaningslänkar du öppnat, din inloggning och något för besöket. Loggar du ut tas inloggningen och vilket konto som spelar bort, men gästkontot och nycklarna till privata länkar finns kvar på enheten, så tänk på det på en delad dator. Rensar du webbplatsens data i webbläsaren tas allt bort; ett gästkonto kan då inte hittas igen. En länkkod som du öppnar eller skriver in sparas där tills den har använts, i högst 10 minuter.
 
 Inloggningen är Googles tjänst. Loggar du in med Google använder Google sina egna kakor och regler. På telefoner, surfplattor och i Safari kan inloggningsdelen kontakta Google när appen öppnas, även om du inte loggar in. När du betalar använder formuläret från Stripe egna kakor och regler.
 
@@ -119,4 +119,4 @@ Du måste vara minst **13 år** för att ha ett konto och logga in. Yngre barn b
 
 Vi kan ändra policyn. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 8 december 2026*
+*Senast uppdaterad: 12 december 2026*

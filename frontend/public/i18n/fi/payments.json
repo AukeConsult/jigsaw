@@ -29,7 +29,6 @@
   "formFailed": "Maksulomaketta ei voitu ladata. Yritä hetken päästä uudelleen.",
   "cancel": "Peruuta",
   "cardNote": "Enemmän yksityisiä kuvia ja kuva päivässä etusivulle. Maksat kerran.",
-  "toLicense": "Katso täysi lisenssi",
   "hintPrivate": "Täydellä lisenssillä sinulla on tilaa {{ count }} yksityiselle kuvalle",
   "hintPublish": "Täydellä lisenssillä voit tehdä yhden kuvan päivässä julkiseksi",
   "publishOne": "Lisenssilläsi voit tehdä yhden kuvan päivässä julkiseksi.",

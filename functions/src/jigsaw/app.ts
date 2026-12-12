@@ -113,6 +113,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   router.use("/jigsaw-users/:id/token-usage", tokenUsageRouter(tokenUsage));
   router.use("/jigsaw-users/:id/bought-packages", (req, res, next) => packagesOfAccount(req, res, next));
   router.use("/jigsaw-users/:id/logons", logons.link); // the logins of one user: add, take away, link codes
+  router.use("/logon-codes", logons.redeem); // a link code used: the code says which user
   router.get("/jigsaw-users", logons.sweepList);
   router.post("/jigsaw-users", logons.attachLogon);
   router.use("/jigsaw-users", jigsawUsersRouter(users, stores.accountPictures ?? storageImageStore(`${JIGSAW_ROOT}/accounts`), {
@@ -252,6 +253,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
         await Promise.all(next.map(removeJigsaw));
       }
     }
+    await logons.forgetCodes(userId); // a link code of it that was not used
     await challenges.removeOwnedBy(userId); // the challenges it made (before its rounds, which would work them out again)
     await Promise.all((await plays.listOfUser(userId)).map((r) => plays.remove(r.jigsawId, r.play.id)));
     await Promise.all((await favorites.list(userId)).map((jigsawId) => favorites.remove(userId, jigsawId)));

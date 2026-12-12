@@ -15,7 +15,7 @@ const method = (file: string, start: string) => {
 
 describe("signing out", () => {
   it("is done the same way by every Sign out", () => {
-    for (const file of ["play/pages/account/account.ts", "app/logons/my-logon-users/my-logon-users.ts", "app/logons/user-logins/user-logins.ts"]) {
+    for (const file of ["play/pages/account/account.ts", "app/logons/my-logon-users/my-logon-users.ts"]) {
       expect(front(file), file).toContain("this.landing.signOut()");
       expect(front(file), file).not.toContain("auth.logout()");
     }

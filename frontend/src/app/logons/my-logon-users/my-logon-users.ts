@@ -9,20 +9,20 @@ import { AccountAvatar } from '../../jigsaw/account-avatar/account-avatar';
 import { DeleteAccount } from '../../jigsaw/delete-account/delete-account';
 import { JigsawUserService } from '../../jigsaw/jigsaw-user.service';
 import { JigsawUsers } from '../../models/shared/jigsaw-user';
-import { LinkCodes, LinkedUser } from '../../models/shared/logon';
+import { LinkedUser } from '../../models/shared/logon';
 import { AuthService } from '../auth.service';
 import { LogonLanding } from '../logon-landing';
-import { LogonsService } from '../logons.service';
+import { UseCode } from '../use-code/use-code';
 import { refusalText } from '../../core/reason';
 
 /**
  * What the login that is signed in can do about the users, for a person who has chosen no user yet (or wants another): play as one of the users that the login is verified for, make a new user
- * with the login (its name is the name of the login, to begin with), or add the login to a user with a link code that another login of that user made. Without a login signed in it shows only the
+ * with the login (its name is the name of the login, to begin with), or add the login to a user with a link code that another login of that user made (`app-use-code`). Without a login signed in it shows only the
  * notice of why the person was sent here (the way to sign in is the question of the account page, `play-have-account`).
  */
 @Component({
   selector: 'app-my-logon-users',
-  imports: [TranslocoDirective, AccountAvatar, DeleteAccount],
+  imports: [TranslocoDirective, AccountAvatar, DeleteAccount, UseCode],
   providers: [provideTranslocoScope('logons')],
   host: { class: 'd-block' },
   templateUrl: './my-logon-users.html',
@@ -30,7 +30,6 @@ import { refusalText } from '../../core/reason';
 export class MyLogonUsers {
   protected readonly auth = inject(AuthService);
   private readonly users = inject(JigsawUserService);
-  private readonly logons = inject(LogonsService);
   private readonly landing = inject(LogonLanding);
   /** why the person was sent here, when they were (`?logon=`): the user they had belongs to other logins (`wrong`) or needs a login (`needlogin`); it is read as the address changes, since the page may already be open */
   protected readonly notice = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('logon'))), { initialValue: null });
@@ -39,23 +38,12 @@ export class MyLogonUsers {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly message = signal('');
-  protected readonly codeOpen = signal(false);
-  /** the less used choices (a link code, another sign-in) are shown when the person asks for More */
-  protected readonly moreOpen = signal(false);
-  protected readonly username = signal('');
-  protected readonly code = signal('');
-
   /** the name that shows who is signed in: the name of the login, else its address */
   protected readonly who = computed(() => this.auth.user()?.displayName || this.auth.user()?.email || '');
 
   /** Signs out (`LogonLanding.signOut`): the page is then that of somebody who is signed out. */
   protected async signOut(): Promise<void> {
     await this.landing.signOut();
-  }
-
-  /** Signs out and goes to sign in with another login. */
-  protected async otherLogin(): Promise<void> {
-    await this.landing.switchLogin();
   }
 
   protected async play(id: string): Promise<void> {
@@ -65,18 +53,15 @@ export class MyLogonUsers {
     });
   }
 
-  /** the new user that is asked about before it is made: its name and user name, and whether that user name is taken (a number is added then) */
-  protected readonly newUser = signal<{ name: string; username: string; taken: boolean } | null>(null);
+  /** the name of the new account that is asked about before it is made */
+  protected readonly newUser = signal<string | null>(null);
   /** the user that is asked about before it is deleted */
   protected readonly deleting = signal<LinkedUser | null>(null);
 
-  /** Shows what would be made (the name and the user name, and whether the user name is taken), so the person says yes before anything is. */
-  protected async askNew(): Promise<void> {
+  /** Asks, with the name it would get, so the person says yes before anything is made. */
+  protected askNew(): void {
     this.deleting.set(null);
-    const name = JigsawUsers.nameFromLogin(this.auth.user());
-    const username = JigsawUsers.usernameFrom(name, '');
-    this.newUser.set({ name, username, taken: false });
-    this.newUser.set({ name, username, taken: !!(await this.users.lookup(username)) });
+    this.newUser.set(JigsawUsers.nameFromLogin(this.auth.user()));
   }
 
   /** The person said yes: a new account, verified for the login from the start (`JigsawUserService.createForLogin`: the name of the login, the alias made from it, the language of the browser). */
@@ -94,22 +79,6 @@ export class MyLogonUsers {
     this.deleting.set(null);
     this.error.set('');
     this.message.set(tr('logons.myUsers.deleted', '{{ name }} is deleted.', { name: user.name }));
-  }
-
-  /** The login is added to a user with a code: the user is found by its user name, and the code is the one a login of that user made. */
-  protected async useCode(): Promise<void> {
-    const error = LinkCodes.error(this.code());
-    if (error) return void this.error.set(tr('logons.myUsers.badCode', 'That is not a link code: it is ten letters and digits.'));
-    await this.run(async () => {
-      const user = await this.users.lookup(this.username());
-      if (!user) throw new Error(tr('logons.myUsers.noSuchUser', 'No user has that alias.'));
-      await this.logons.redeem(user.id, this.code());
-      await this.auth.loadLinked();
-      this.code.set('');
-      this.username.set('');
-      this.codeOpen.set(false);
-      this.message.set(tr('logons.myUsers.done', 'Done: this login can use {{ name }} now.', { name: user.name }));
-    });
   }
 
   private async run(action: () => Promise<void>): Promise<void> {

@@ -20,7 +20,11 @@ import { SheetUnavailable } from '../google-sheet';
 })
 export class Login {
   private readonly auth = inject(AuthService);
-  private readonly landing = inject(LogonLanding);
+  protected readonly landing = inject(LogonLanding);
+  /** the field of a link code is shown */
+  protected readonly codeOpen = signal(false);
+  /** what stands in it: the field's own text, so a code that is not complete yet is not wiped */
+  protected readonly typed = signal(this.landing.held() ?? '');
   private readonly query = inject(ActivatedRoute).snapshot.queryParamMap;
   /** what the person was doing when they came to log on */
   private readonly errand = LogonReturn.read(inject(ActivatedRoute).snapshot.queryParams);
@@ -45,6 +49,11 @@ export class Login {
   protected openInBrowser(): void {
     const query = new URLSearchParams(LogonReturn.query(this.errand)).toString();
     openInBrowser(`/login${query ? `?${query}` : ''}`);
+  }
+
+  protected type(code: string): void {
+    this.typed.set(code);
+    this.landing.holdCode(code);
   }
 
   protected toggleMode(): void {

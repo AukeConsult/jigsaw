@@ -28,9 +28,9 @@ export class LogonsService {
     return firstValueFrom(this.http.post<{ code: string; expiresAt: number }>(`${this.base(userId)}/codes`, {}));
   }
 
-  /** verifies the account that is signed in for the user, with a code that a login of the user made */
-  redeem(userId: string, code: string): Promise<unknown> {
-    return firstValueFrom(this.http.post(`${this.base(userId)}/redeem`, { code }));
+  /** verifies the account that is signed in with a code that a login of a user made: the code says which user, and the answer too */
+  redeem(code: string): Promise<{ userId: string; name: string }> {
+    return firstValueFrom(this.http.post<{ userId: string; name: string }>(`${environment.jigsawApi}/logon-codes/redeem`, { code }));
   }
 
   /** takes one login away (by the `ref` the list gave) */

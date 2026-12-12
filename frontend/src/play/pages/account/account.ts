@@ -16,24 +16,25 @@ import { JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, USER_NAME_MAX
 import { AccountEdit } from '../../../app/jigsaw/account-edit';
 import { LicenseCard } from '../../../app/payments/license-card/license-card';
 import { LogonReturn } from '../../../app/models/shared/logon';
+import { UseCode } from '../../../app/logons/use-code/use-code';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
- * login to one with a link code; `app-user-logins`, the logins verified for the account that plays; and `app-account-avatar`) An account that plays is shown
- * at the top, with the way to choose another and to sign out, and under it its edit page (its alias, name, picture, "Who am I" and language, which save by themselves, and its sign-ins), which is just there: nothing is pressed to open it. The full license is there too (`app-license-card`: that the account has it, or the way to buying it). A publisher or an admin also has a note there on making packages for the public, with the way to them. At the bottom, the account that plays (with a name) can be deleted (`app-delete-account`); not an account without a name, which has only the question and goes by itself after 30 days. **Somebody who is not signed in, and has no account with a name, has nothing on the page but the question every page asks, `play-have-account`** (the dialogs D1 to D4: do you have an account, log in, press your name, make a guest account or one with a login, or continue anonymously); a signed-in person has the box of their accounts and the list of the open ones to press a name in (`play-open-accounts`; for a locked one a person logs on first).
+ * login to one with a link code; `app-user-logins`, the logins verified for the account that plays; and `app-account-avatar`) An account that plays is a column of
+ * cards: who plays (with Switch account beside it), the profile and the language and country (which save by themselves: nothing is pressed to open them), the sign-in (with Sign out) and what more there is.
  */
 @Component({
   selector: 'play-account',
-  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, LicenseCard],
+  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, LicenseCard, UseCode],
   providers: [provideTranslocoScope('play', 'userLevels'), AccountEdit],
   host: { class: 'd-block' },
   templateUrl: './account.html',
 })
 export class PlayAccount implements OnInit, OnDestroy {
   protected readonly auth = inject(AuthService);
-  private readonly landing = inject(LogonLanding);
+  protected readonly landing = inject(LogonLanding);
   protected readonly users = inject(JigsawUserService);
   /** the account that plays when it has a name (a visitor without one sees the page of choosing and making an account) */
   protected readonly named = computed(() => (this.users.anonymous() ? null : this.users.user()));
@@ -46,6 +47,9 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly countries = computed(() => this.language.namedCountries());
   protected readonly usernameMin = USERNAME_MIN;
   protected readonly usernameMax = USERNAME_MAX;
+
+  /** the list of the guest accounts is shown, for somebody signed in who has asked for it */
+  protected readonly guestsShown = signal(false);
 
   /** the accounts to choose from (null: not read yet) */
   protected readonly list = signal<JigsawUserSpec[] | null>(null);
@@ -66,6 +70,13 @@ export class PlayAccount implements OnInit, OnDestroy {
   private readonly errand = toSignal(inject(ActivatedRoute).queryParams.pipe(map((query) => LogonReturn.read(query))), { initialValue: LogonReturn.read({}) });
 
   constructor() {
+    // a link with a code (`LinkCodes.path`): the code is kept until it is used, also over a sign-in
+    const code = inject(ActivatedRoute).snapshot.queryParamMap.get('code');
+    if (code) {
+      this.landing.holdCode(code);
+      // it is kept now, so it goes out of the address: a reload or Back does not bring a used code back
+      void this.router.navigate([], { queryParams: { code: null }, queryParamsHandling: 'merge', replaceUrl: true });
+    }
     // sent here from a page, to log on or to lock the account (`LogonReturn`): back there as soon as that is done, which takes a choice here. In place of this page, so Back there does not come here to be sent on
     effect(() => {
       const back = LogonReturn.back(this.errand(), this.users.acting());
@@ -155,6 +166,12 @@ export class PlayAccount implements OnInit, OnDestroy {
   /** The way that needs a sign-in (`play-have-account`): the sign-in page, on creating one or to log in, and back here with what the page was asked for. */
   protected toLogin(how: 'login' | 'signup'): Promise<void> {
     return this.landing.toLogin(how);
+  }
+
+  /** Whether the account will have a picture: a new one chosen, or the one it has and that is not taken away. */
+  protected hasPicture(me: JigsawUserSpec): boolean {
+    const chosen = this.edit.picture();
+    return chosen === undefined ? !!me.pictureAt : !!chosen;
   }
 
   /** Sign out (`LogonLanding.signOut`): what is waiting in the edit page is saved first, as the account it belongs to. */

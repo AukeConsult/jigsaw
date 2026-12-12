@@ -97,7 +97,7 @@ Une copie d'une image peut rester jusqu'à un jour dans un navigateur qui l'a af
 
 ## 8. Cookies et ce qui est conservé sur ton appareil
 
-**Karin's jigsaw n'utilise pas de cookies.** L'application utilise le stockage propre du navigateur pour se souvenir du compte qui joue, de l'identifiant de ton compte invité, de tes choix sur chaque page (y compris ce que tu as saisi dans les champs de recherche), des clés des liens privés et des identifiants des liens de défi ouverts, de ta connexion et de quelques éléments de la visite. La déconnexion retire ta connexion et le compte qui joue, mais le compte invité et les clés des liens privés restent sur l'appareil : penses-y sur un ordinateur partagé. Effacer les données du site dans le navigateur retire tout ; un compte invité ne peut alors plus être retrouvé.
+**Karin's jigsaw n'utilise pas de cookies.** L'application utilise le stockage propre du navigateur pour se souvenir du compte qui joue, de l'identifiant de ton compte invité, de tes choix sur chaque page (y compris ce que tu as saisi dans les champs de recherche), des clés des liens privés et des identifiants des liens de défi ouverts, de ta connexion et de quelques éléments de la visite. La déconnexion retire ta connexion et le compte qui joue, mais le compte invité et les clés des liens privés restent sur l'appareil : penses-y sur un ordinateur partagé. Effacer les données du site dans le navigateur retire tout ; un compte invité ne peut alors plus être retrouvé. Un code de liaison que tu ouvres ou saisis y est gardé jusqu’à son utilisation, 10 minutes au plus.
 
 La connexion est un service de Google. Si tu te connectes avec Google, Google utilise ses propres cookies et règles. Sur téléphone, tablette et dans Safari, le module de connexion peut contacter Google à l'ouverture de l'application, même si tu ne te connectes pas. Quand tu paies, le formulaire de Stripe utilise ses propres cookies et règles.
 
@@ -119,4 +119,4 @@ Il faut avoir au moins **13 ans** pour avoir un compte et se connecter. Un enfan
 
 Nous pouvons modifier cette déclaration. La version la plus récente est toujours dans l'application.
 
-*Dernière mise à jour : 8 décembre 2026*
+*Dernière mise à jour : 12 décembre 2026*

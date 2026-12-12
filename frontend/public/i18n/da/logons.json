@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "Vi kan ikke sende et login-link fra denne adresse. Prøv en anden måde at logge ind på."
   },
   "userLogins": {
-    "title": "Beskyt kontoen med brugernavn og adgangskode",
     "openNoLogin": "Denne konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Bekræft den med et login for at gøre den privat.",
     "signIn": "Lås denne konto med brugernavn og adgangskode",
     "openSignedIn": "Denne konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Lås den med dit login for at gøre den privat.",
@@ -82,14 +81,15 @@
     "lastWarning": "Dette er det sidste login. Kontoen bliver åben for alle igen.",
     "addAnother": "Tilføj et andet login",
     "atMost": "Højst {{ max }} logins.",
-    "codeIntro": "Med det andet login: åbn denne side og skriv kontoaliaset {{ username }} og denne kode:",
+    "codeIntro": "Åbn linket på den anden enhed og log ind. Eller skriv koden der.",
     "codeValid": "Den virker én gang, i {{ minutes }} minutter.",
-    "copy": "Kopiér",
     "copied": "Kopieret",
     "failed": "Det lykkedes ikke: prøv igen.",
     "unknown": "Ukendt login",
     "otherLogin": "Brug et andet login",
-    "lockoutHint": "Tilføj endnu et login, så du ikke mister kontoen."
+    "lockoutHint": "Tilføj endnu et login, så du ikke mister kontoen.",
+    "copyLink": "Kopiér link",
+    "copyCode": "Kopiér koden"
   },
   "myUsers": {
     "wrong": "Denne konto er låst til andre logins. Log ind med et af dem, eller brug en linkkode.",
@@ -97,20 +97,17 @@
     "yourUsers": "Konti med dette login",
     "playAs": "Spil",
     "none": "Ingen konto har dette login endnu.",
-    "makeNew": "Lav en ny konto med mit login",
-    "haveCode": "Jeg har en linkkode",
-    "codeHelp": "Den, der kan bruge kontoen, laver koden: åbn kontoen og tryk på Tilføj et andet login. Skriv kontoaliaset og koden her.",
-    "username": "Kontoalias",
-    "code": "Linkkode",
-    "use": "Brug koden",
-    "done": "Færdig: dette login kan nu bruge {{ name }}.",
-    "noSuchUser": "Ingen konto har det kontoalias.",
-    "badCode": "Det er ikke en linkkode: den har ti bogstaver og tal.",
+    "makeNew": "Opret en ny konto",
     "delete": "Slet denne konto",
     "deleted": "{{ name }} er slettet.",
-    "confirmNew": "Oprette en ny konto, der hedder {{ name }}, med kontoaliaset {{ username }}, til dit login?",
-    "confirmNewTaken": "Kontoaliaset er optaget, så der tilføjes et tal.",
-    "confirmNewYes": "Ja, opret den",
-    "more": "Mere"
+    "confirmNew": "Opret en ny konto med navnet {{ name }} til dit login?",
+    "confirmNewYes": "Ja, opret den"
+  },
+  "code": {
+    "have": "Har du en kode fra en anden konto?",
+    "add": "Tilføj den konto",
+    "signInFirst": "Log ind, så tilføjes kontoen til din kode.",
+    "label": "Linkkode",
+    "haveOne": "Jeg har en kode"
   }
 }

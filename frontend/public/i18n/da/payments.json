@@ -29,7 +29,6 @@
   "formFailed": "Betalingsformularen kunne ikke indlæses. Prøv igen om lidt.",
   "cancel": "Annuller",
   "cardNote": "Flere private billeder og ét billede om dagen på forsiden. Du betaler én gang.",
-  "toLicense": "Se fuld licens",
   "hintPrivate": "Med fuld licens har du plads til {{ count }} private billeder",
   "hintPublish": "Med fuld licens kan du gøre ét billede om dagen offentligt",
   "publishOne": "Med din licens kan du gøre ét billede offentligt om dagen.",

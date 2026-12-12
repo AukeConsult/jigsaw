@@ -29,7 +29,6 @@
   "formFailed": "No se pudo cargar el formulario de pago. Inténtalo dentro de un rato.",
   "cancel": "Cancelar",
   "cardNote": "Más imágenes privadas y una imagen al día en la página de inicio. Pagas una sola vez.",
-  "toLicense": "Ver la licencia completa",
   "hintPrivate": "Con la licencia completa tienes sitio para {{ count }} imágenes privadas",
   "hintPublish": "Con la licencia completa puedes hacer pública una imagen al día",
   "publishOne": "Con tu licencia puedes hacer pública una imagen al día.",

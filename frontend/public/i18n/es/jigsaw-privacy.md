@@ -97,7 +97,7 @@ Una copia de una imagen puede quedar hasta un día en un navegador que la haya m
 
 ## 8. Cookies y lo que se guarda en tu dispositivo
 
-**Karin's jigsaw no usa cookies.** La aplicación usa el almacenamiento propio del navegador para recordar qué cuenta juega, el identificador de tu cuenta de invitado, tus elecciones en cada página (también lo que escribiste en los buscadores), las claves de los enlaces privados y los identificadores de los enlaces de reto que abriste, tu inicio de sesión y algunas cosas de la visita. Al cerrar sesión se quitan el inicio de sesión y la cuenta que juega, pero la cuenta de invitado y las claves de enlaces privados siguen en el dispositivo: tenlo en cuenta en un ordenador compartido. Borrar los datos del sitio en el navegador lo elimina todo; entonces una cuenta de invitado no se puede recuperar.
+**Karin's jigsaw no usa cookies.** La aplicación usa el almacenamiento propio del navegador para recordar qué cuenta juega, el identificador de tu cuenta de invitado, tus elecciones en cada página (también lo que escribiste en los buscadores), las claves de los enlaces privados y los identificadores de los enlaces de reto que abriste, tu inicio de sesión y algunas cosas de la visita. Al cerrar sesión se quitan el inicio de sesión y la cuenta que juega, pero la cuenta de invitado y las claves de enlaces privados siguen en el dispositivo: tenlo en cuenta en un ordenador compartido. Borrar los datos del sitio en el navegador lo elimina todo; entonces una cuenta de invitado no se puede recuperar. Un código de vinculación que abras o escribas se guarda allí hasta que se usa, 10 minutos como máximo.
 
 El inicio de sesión es un servicio de Google. Si inicias sesión con Google, Google usa sus propias cookies y normas. En teléfonos, tabletas y en Safari, el módulo de inicio de sesión puede contactar con Google al abrir la aplicación, aunque no inicies sesión. Cuando pagas, el formulario de Stripe usa sus propias cookies y reglas.
 
@@ -119,4 +119,4 @@ Debes tener al menos **13 años** para tener una cuenta e iniciar sesión. Un me
 
 Podemos cambiar esta declaración. La versión más reciente está siempre en la aplicación.
 
-*Última actualización: 8 de diciembre de 2026*
+*Última actualización: 12 de diciembre de 2026*

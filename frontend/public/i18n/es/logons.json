@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "No podemos enviar un enlace de inicio de sesión desde esta dirección. Prueba otra forma de iniciar sesión."
   },
   "userLogins": {
-    "title": "Proteger la cuenta con usuario y contraseña",
     "openNoLogin": "Esta cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Verifícala con un inicio de sesión para hacerla privada.",
     "signIn": "Bloquear esta cuenta con usuario y contraseña",
     "openSignedIn": "Esta cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Bloquéala con tu inicio de sesión para hacerla privada.",
@@ -82,14 +81,15 @@
     "lastWarning": "Es el último inicio de sesión. La cuenta volverá a estar abierta a todos.",
     "addAnother": "Añadir otro inicio de sesión",
     "atMost": "Como máximo {{ max }} inicios de sesión.",
-    "codeIntro": "Con el otro inicio de sesión: abre esta página y escribe el alias de la cuenta {{ username }} y este código:",
+    "codeIntro": "Abre el enlace en el otro dispositivo e inicia sesión. O escribe allí el código.",
     "codeValid": "Funciona una vez, durante {{ minutes }} minutos.",
-    "copy": "Copiar",
     "copied": "Copiado",
     "failed": "No funcionó: inténtalo de nuevo.",
     "unknown": "Inicio de sesión desconocido",
     "otherLogin": "Usar otro inicio de sesión",
-    "lockoutHint": "Añade un segundo inicio de sesión para no perder esta cuenta."
+    "lockoutHint": "Añade un segundo inicio de sesión para no perder esta cuenta.",
+    "copyLink": "Copiar enlace",
+    "copyCode": "Copiar código"
   },
   "myUsers": {
     "wrong": "Esta cuenta está bloqueada para otros inicios de sesión. Inicia sesión con uno de ellos, o usa un código de enlace.",
@@ -97,20 +97,17 @@
     "yourUsers": "Cuentas de este inicio de sesión",
     "playAs": "Jugar",
     "none": "Ninguna cuenta tiene todavía este inicio de sesión.",
-    "makeNew": "Crear una cuenta nueva con mi inicio de sesión",
-    "haveCode": "Tengo un código de enlace",
-    "codeHelp": "Quien pueda usar la cuenta crea el código: abre la cuenta y pulsa Añadir otro inicio de sesión. Escribe aquí el alias de la cuenta y el código.",
-    "username": "Alias de la cuenta",
-    "code": "Código de enlace",
-    "use": "Usar el código",
-    "done": "Listo: este inicio de sesión ya puede usar {{ name }}.",
-    "noSuchUser": "Ninguna cuenta tiene ese alias de la cuenta.",
-    "badCode": "Eso no es un código de enlace: tiene diez letras y dígitos.",
+    "makeNew": "Crear una cuenta nueva",
     "delete": "Eliminar esta cuenta",
     "deleted": "{{ name }} se ha eliminado.",
-    "confirmNew": "¿Crear una cuenta nueva llamada {{ name }} con el alias de la cuenta {{ username }}, para tu inicio de sesión?",
-    "confirmNewTaken": "Ese alias de la cuenta está ocupado, así que se añade un número.",
-    "confirmNewYes": "Sí, crearlo",
-    "more": "Más"
+    "confirmNew": "¿Crear una cuenta nueva llamada {{ name }} para tu inicio de sesión?",
+    "confirmNewYes": "Sí, crearlo"
+  },
+  "code": {
+    "have": "¿Tienes un código de otra cuenta?",
+    "add": "Añadir esa cuenta",
+    "signInFirst": "Inicia sesión y se añadirá la cuenta de tu código.",
+    "label": "Código de vinculación",
+    "haveOne": "Tengo un código"
   }
 }

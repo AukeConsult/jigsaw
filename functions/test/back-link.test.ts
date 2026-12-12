@@ -18,7 +18,9 @@ const statement = (name: string): string => {
 };
 
 /** the menus with Back (those made by `browseMenu` have it from there) */
-const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "accountMenu", "pictureMenu", "roundMenu", "mineMenu", "publishMenu"];
+const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "aroundAccount", "pictureMenu", "roundMenu", "mineMenu", "publishMenu"];
+/** the menus of the account page and of the pages under it, made by `aroundAccount`, which has Back */
+const ACCOUNT = ["accountMenu", "accountSubMenu"];
 const BROWSING = ["packagesMenu", "packageMenu", "postMenu", "roundsMenu", "pictureRoundsMenu"];
 /** the home page (and what its menu is made of), the puzzle, and the pages with no menu */
 const WITHOUT = ["mainEntries", "listMenu", "jigsawMenu", "nullMenu"];
@@ -40,13 +42,17 @@ describe("the way back", () => {
     expect(statement(name)).toContain("browseMenu(");
   });
 
+  it.each(ACCOUNT)("is in %s", (name) => {
+    expect(statement(name)).toContain("aroundAccount(");
+  });
+
   it.each(WITHOUT)("is not in %s", (name) => {
     expect(statement(name)).not.toMatch(/\bTOP\b|\bBACK\b|pageEntries/);
   });
 
   it("is decided for every menu: a new one is added here with or without it", () => {
     const declared = [...menus.matchAll(/^export const (\w+Menu)\b/gm)].map((match) => match[1]);
-    const known = [...WITH_BACK, ...BROWSING, ...WITHOUT, "pageMenu"]; // (pageMenu takes pageStart)
+    const known = [...WITH_BACK, ...ACCOUNT, ...BROWSING, ...WITHOUT, "pageMenu"]; // (pageMenu takes pageStart)
     expect(declared.filter((name) => !known.includes(name))).toEqual([]);
     expect(statement("pageMenu")).toContain("pageStart(");
   });

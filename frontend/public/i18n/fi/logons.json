@@ -68,7 +68,6 @@
     "unauthorized-continue-uri": "Emme voi lähettää kirjautumislinkkiä tästä osoitteesta. Kokeile toista tapaa kirjautua."
   },
   "userLogins": {
-    "title": "Suojaa tili käyttäjätunnuksella ja salasanalla",
     "openNoLogin": "Tämä tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Tee siitä yksityinen vahvistamalla se kirjautumisella.",
     "signIn": "Lukitse tämä tili käyttäjätunnuksella ja salasanalla",
     "openSignedIn": "Tämä tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Tee siitä yksityinen lukitsemalla se kirjautumisellasi.",
@@ -82,14 +81,15 @@
     "lastWarning": "Tämä on viimeinen kirjautuminen. Tili on taas kaikkien käytettävissä.",
     "addAnother": "Lisää toinen kirjautuminen",
     "atMost": "Enintään {{ max }} kirjautumista.",
-    "codeIntro": "Toisella kirjautumisella: avaa tämä sivu ja kirjoita tilin alias {{ username }} ja tämä koodi:",
+    "codeIntro": "Avaa linkki toisella laitteella ja kirjaudu sisään. Tai kirjoita koodi siellä.",
     "codeValid": "Se toimii kerran, {{ minutes }} minuuttia.",
-    "copy": "Kopioi",
     "copied": "Kopioitu",
     "failed": "Se ei onnistunut: yritä uudelleen.",
     "unknown": "Tuntematon kirjautuminen",
     "otherLogin": "Käytä toista kirjautumista",
-    "lockoutHint": "Lisää toinen kirjautuminen, ettet menetä tiliä."
+    "lockoutHint": "Lisää toinen kirjautuminen, ettet menetä tiliä.",
+    "copyLink": "Kopioi linkki",
+    "copyCode": "Kopioi koodi"
   },
   "myUsers": {
     "wrong": "Tämä tili on lukittu muille kirjautumisille. Kirjaudu sisään jollakin niistä tai käytä linkkikoodia.",
@@ -97,20 +97,17 @@
     "yourUsers": "Tämän kirjautumisen tilit",
     "playAs": "Pelaa",
     "none": "Millään tilillä ei ole vielä tätä kirjautumista.",
-    "makeNew": "Tee uusi tili kirjautumiselleni",
-    "haveCode": "Minulla on linkkikoodi",
-    "codeHelp": "Joku, joka voi käyttää tiliä, tekee koodin: hän avaa tilin ja painaa Lisää toinen kirjautuminen. Kirjoita tilin alias ja koodi tähän.",
-    "username": "Tilin alias",
-    "code": "Linkkikoodi",
-    "use": "Käytä koodia",
-    "done": "Valmis: tämä kirjautuminen voi nyt käyttää tiliä {{ name }}.",
-    "noSuchUser": "Millään tilillä ei ole tuota tilin aliasta.",
-    "badCode": "Tämä ei ole linkkikoodi: siinä on kymmenen kirjainta ja numeroa.",
+    "makeNew": "Luo uusi tili",
     "delete": "Poista tämä tili",
     "deleted": "{{ name }} on poistettu.",
-    "confirmNew": "Luodaanko uusi tili nimeltä {{ name }} tilin aliaksella {{ username }} kirjautumisellesi?",
-    "confirmNewTaken": "Tilin alias on varattu, joten siihen lisätään numero.",
-    "confirmNewYes": "Kyllä, luo",
-    "more": "Lisää"
+    "confirmNew": "Luodaanko kirjautumisellesi uusi tili nimellä {{ name }}?",
+    "confirmNewYes": "Kyllä, luo"
+  },
+  "code": {
+    "have": "Onko sinulla koodi toiselta tililtä?",
+    "add": "Lisää se tili",
+    "signInFirst": "Kirjaudu sisään, niin koodisi tili lisätään.",
+    "label": "Linkityskoodi",
+    "haveOne": "Minulla on koodi"
   }
 }

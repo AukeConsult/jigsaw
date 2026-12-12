@@ -97,7 +97,7 @@ Een kopie van een afbeelding kan tot een dag in een browser blijven die haar hee
 
 ## 8. Cookies en wat op je apparaat wordt bewaard
 
-**Karin's jigsaw gebruikt geen cookies.** De app gebruikt de eigen opslag van de browser om te onthouden welk account speelt, de id van je gastaccount, je keuzes op elke pagina (ook wat je in zoekvelden typte), sleutels van geopende privélinks en id's van geopende uitdagingslinks, je login en iets voor het bezoek. Uitloggen verwijdert je login en welk account speelt, maar het gastaccount en de sleutels van privélinks blijven op het apparaat; denk daaraan op een gedeelde computer. De sitegegevens in de browser wissen verwijdert alles; een gastaccount is dan niet meer terug te vinden.
+**Karin's jigsaw gebruikt geen cookies.** De app gebruikt de eigen opslag van de browser om te onthouden welk account speelt, de id van je gastaccount, je keuzes op elke pagina (ook wat je in zoekvelden typte), sleutels van geopende privélinks en id's van geopende uitdagingslinks, je login en iets voor het bezoek. Uitloggen verwijdert je login en welk account speelt, maar het gastaccount en de sleutels van privélinks blijven op het apparaat; denk daaraan op een gedeelde computer. De sitegegevens in de browser wissen verwijdert alles; een gastaccount is dan niet meer terug te vinden. Een koppelcode die je opent of typt, wordt daar bewaard tot hij is gebruikt, hoogstens 10 minuten.
 
 Inloggen is een dienst van Google. Log je in met Google, dan gebruikt Google eigen cookies en regels. Op telefoons, tablets en in Safari kan het inlogdeel contact maken met Google als de app opent, ook als je niet inlogt. Als je betaalt, gebruikt het formulier van Stripe eigen cookies en regels.
 
@@ -119,4 +119,4 @@ Je moet minstens **13 jaar** zijn om een account te hebben en in te loggen. Een 
 
 We kunnen deze verklaring wijzigen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 8 december 2026*
+*Laatst bijgewerkt: 12 december 2026*

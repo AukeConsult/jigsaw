@@ -12,11 +12,10 @@ import { REASONS } from "../models/shared/reasons";
 //   GET /                the verified logins, each as {ref, you, provider, name, email, phone, photoURL}, and how many there can be;
 //   PUT /                verifies the account that is signed in for the user (a user with no verified account: whoever acts as it may; 409 when there are `LOGONS_MAX`);
 //   POST /codes          makes a link code (only for a user that has verified accounts: a second login is added with it);
-//   POST /redeem {code}  the account that is signed in is verified for the user, with the code that a login of the user made;
 //   DELETE /:ref         takes one login away (the last one makes the user free, as before there was a login).
 // What is kept for a login is the UID of its Firebase account, in the list of the user; what says which login it is (the kind, the name, the address, the picture) is read from the account when it is shown.
 
-/** How many wrong codes a user's redeem takes before it waits, and for how long (milliseconds): a code is long, but it is asked for by anybody who is signed in. */
+/** How many wrong codes a login's redeem takes before it waits, and for how long (milliseconds): a code is long, but it is asked for by anybody who is signed in, and it may be any user's. */
 const WRONG_CODES = 10;
 const WRONG_FOR_MS = 10 * 60_000;
 
@@ -33,9 +32,51 @@ export interface LinkDeps {
   now: () => number;
 }
 
+/** Verifies a login for a user: how many logins the user then has, or why it was not done. */
+async function addLogon(deps: LinkDeps, userId: string, uid: string): Promise<{ count: number } | { error: string; status: number }> {
+  const done = await deps.users.changeLogons(userId, (now) => {
+    const next = JigsawUsers.withLogon(now, uid);
+    return "error" in next ? next : next.list;
+  });
+  deps.changed(userId);
+  if (!done) return { error: REASONS.noAccount, status: 404 };
+  return Array.isArray(done) ? { count: done.length } : { error: done.error, status: 409 };
+}
+
+/**
+ * `POST /logon-codes/redeem {code}`: the login that is signed in is verified for the user whose code it is (a code that a login of that user made): the code is all that is needed. The login is not one of
+ * the user's yet, so this is not a route of the user; it answers which user it was.
+ */
+export function redeemRouter(deps: LinkDeps): express.Router {
+  const router = apiRouter();
+  const wrong = new Map<string, { count: number; since: number }>();
+  router.use(requireAuth(deps.verifier));
+
+  router.post("/redeem", async (req, res) => {
+    const uid = tokenOf(res).uid;
+    const body = (req.body ?? {}) as { code?: unknown };
+    const error = LinkCodes.error(body.code);
+    if (error) return bad(res, error);
+    const tries = wrong.get(uid);
+    if (tries && deps.now() - tries.since < WRONG_FOR_MS && tries.count >= WRONG_CODES) return bad(res, REASONS.manyCodes, 429);
+    const userId = await deps.codes.consume(hashOf(body.code as string), deps.now());
+    if (!userId) {
+      const fresh = !tries || deps.now() - tries.since >= WRONG_FOR_MS;
+      if (wrong.size > 5000) wrong.clear();
+      wrong.set(uid, { count: fresh ? 1 : tries.count + 1, since: fresh ? deps.now() : tries.since });
+      return bad(res, REASONS.wrongCode, 400);
+    }
+    wrong.delete(uid);
+    const added = await addLogon(deps, userId, uid);
+    if ("error" in added) return bad(res, added.error, added.status);
+    res.json({ userId, name: (await deps.users.get(userId))?.name ?? "", count: added.count });
+  });
+
+  return router;
+}
+
 export function linkRouter(deps: LinkDeps): express.Router {
   const router = apiRouter({ mergeParams: true });
-  const wrong = new Map<string, { count: number; since: number }>();
   const idOf = (req: express.Request) => String((req.params as { id?: string }).id);
 
   router.use((req, res, next) => {
@@ -53,21 +94,11 @@ export function linkRouter(deps: LinkDeps): express.Router {
     res.json({ items, max: LOGONS_MAX });
   });
 
-  /** Verifies the account that is signed in for the account of the address, and answers how it went. */
-  const addLogon = async (req: express.Request, res: express.Response): Promise<void> => {
-    const id = idOf(req);
-    const uid = tokenOf(res).uid;
-    const done = await deps.users.changeLogons(id, (now) => {
-      const next = JigsawUsers.withLogon(now, uid);
-      return "error" in next ? next : next.list;
-    });
-    deps.changed(id);
-    if (!done) return bad(res, REASONS.noAccount, 404);
-    if (!Array.isArray(done)) return bad(res, done.error, 409);
-    res.json({ linked: true, count: done.length });
-  };
-
-  router.put("/", addLogon);
+  router.put("/", async (req, res) => {
+    const added = await addLogon(deps, idOf(req), tokenOf(res).uid);
+    if ("error" in added) return bad(res, added.error, added.status);
+    res.json({ linked: true, count: added.count });
+  });
 
   router.post("/codes", async (req, res) => {
     const user = await deps.users.get(idOf(req));
@@ -77,23 +108,6 @@ export function linkRouter(deps: LinkDeps): express.Router {
     const expiresAt = deps.now() + LinkCodes.MINUTES * 60_000;
     await deps.codes.create(user.id, hashOf(code), expiresAt);
     res.status(201).json({ code: LinkCodes.shown(code), expiresAt });
-  });
-
-  router.post("/redeem", async (req, res) => {
-    const id = idOf(req);
-    const body = (req.body ?? {}) as { code?: unknown };
-    const error = LinkCodes.error(body.code);
-    if (error) return bad(res, error);
-    const tries = wrong.get(id);
-    if (tries && deps.now() - tries.since < WRONG_FOR_MS && tries.count >= WRONG_CODES) return bad(res, REASONS.manyCodes, 429);
-    if (!(await deps.codes.consume(id, hashOf(body.code as string), deps.now()))) {
-      const fresh = !tries || deps.now() - tries.since >= WRONG_FOR_MS;
-      if (wrong.size > 5000) wrong.clear();
-      wrong.set(id, { count: fresh ? 1 : tries.count + 1, since: fresh ? deps.now() : tries.since });
-      return bad(res, REASONS.wrongCode, 400);
-    }
-    wrong.delete(id);
-    await addLogon(req, res);
   });
 
   router.delete("/:ref", async (req, res) => {

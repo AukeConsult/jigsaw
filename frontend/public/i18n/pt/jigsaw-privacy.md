@@ -97,7 +97,7 @@ Uma cópia de uma imagem pode permanecer até um dia num navegador que a tenha m
 
 ## 8. Cookies e o que fica guardado no seu dispositivo
 
-**Karin's jigsaw não usa cookies.** Usa o armazenamento do próprio navegador para se lembrar de que conta está a jogar, do identificador da sua conta de convidado, das suas escolhas em cada página (incluindo o que escreveu nos campos de pesquisa), das chaves das ligações privadas e dos identificadores das ligações de desafio que abriu, do seu início de sessão e de algumas coisas para a visita. Terminar sessão remove o seu início de sessão e a conta que está a jogar, mas a sua conta de convidado e as chaves das ligações privadas permanecem no dispositivo, por isso tenha isso em conta num computador partilhado. Limpar os dados do site no navegador remove tudo isto; uma conta de convidado deixa então de poder ser encontrada.
+**Karin's jigsaw não usa cookies.** Usa o armazenamento do próprio navegador para se lembrar de que conta está a jogar, do identificador da sua conta de convidado, das suas escolhas em cada página (incluindo o que escreveu nos campos de pesquisa), das chaves das ligações privadas e dos identificadores das ligações de desafio que abriu, do seu início de sessão e de algumas coisas para a visita. Terminar sessão remove o seu início de sessão e a conta que está a jogar, mas a sua conta de convidado e as chaves das ligações privadas permanecem no dispositivo, por isso tenha isso em conta num computador partilhado. Limpar os dados do site no navegador remove tudo isto; uma conta de convidado deixa então de poder ser encontrada. Um código de ligação que abra ou escreva fica aí guardado até ser usado, no máximo 10 minutos.
 
 O início de sessão é um serviço da Google. Se iniciar sessão com o Google, a Google usa os seus próprios cookies e regras. Em telemóveis, tablets e no Safari, a parte do início de sessão pode contactar a Google quando a aplicação abre, mesmo que não inicie sessão. Quando paga, o formulário da Stripe usa os seus próprios cookies e regras.
 
@@ -119,4 +119,4 @@ Tem de ter pelo menos **13** anos para ter uma conta e iniciar sessão. Uma cria
 
 Podemos alterar esta declaração. A versão mais recente está sempre na aplicação.
 
-*Última atualização: 8 de dezembro de 2026*
+*Última atualização: 12 de dezembro de 2026*

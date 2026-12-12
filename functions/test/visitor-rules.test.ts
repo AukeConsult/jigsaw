@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { Classifier } from "../src/jigsaw/classifier";
 import type { GuestStore } from "../src/jigsaw/guests";
 import { ANONYMOUS_KEEP_MS, AccountLimits, Anonymous, GUEST_KEEP_MS, Guests, GuestSpec, JigsawSpec, PlaySpec, UNVERIFIED_PICTURES_MAX, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryCodes, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
 
 // THE RULES FOR A VISITOR, as far as the server and the model keep them. Each test begins with the number of its rule (V1 to V14, `docs/guide/users-and-logon.md`, "The rules for a visitor"); the rules the page keeps
 // are walked in a browser by `scripts/visitor-routes.py`. And the guests of an earlier version, which are only moved into an account without a name.
@@ -32,7 +32,7 @@ function setup() {
     users,
     guests,
     // sign-ins without Firebase: no token is good, and every sign-in an account has is still there
-    logons: { verifier: { verify: async () => { throw new Error("no sign-in"); } }, directory: { gone: async () => [] } },
+    logons: { codes: memoryCodes(), verifier: { verify: async () => { throw new Error("no sign-in"); } }, directory: { gone: async () => [] } },
     classifier,
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
     jigsaw: jigsaws,

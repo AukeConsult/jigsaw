@@ -5,7 +5,7 @@ import { LanguageService } from '../../core/language.service';
 import { LicenseOffer } from '../../models/shared/payment';
 import { PaymentsService, mayOffer } from '../payments.service';
 
-/** The full license on the account page: that the account has it, or the way to it. Nothing while it cannot be bought, or for an account that needs none. */
+/** The full license on the account page, one row that leads to it: that the account has it, or what it gives. Nothing while it cannot be bought, or for an account that needs none. */
 @Component({
   selector: 'app-license-card',
   imports: [TranslocoDirective, RouterLink],
@@ -13,17 +13,20 @@ import { PaymentsService, mayOffer } from '../payments.service';
   host: { class: 'd-block' },
   template: `
     @if (shown(); as o) {
-      <div class="card card-body mt-2" *transloco="let t">
-        <h2 class="h6 d-flex align-items-center gap-2 mb-1"><i class="bi bi-patch-check" aria-hidden="true"></i>{{ t('payments.title') || 'Full license' }}</h2>
-        <p class="text-body-secondary mb-2">
-          @if (o.state === 'licensed') {
-            {{ o.boughtAt ? (t('payments.licensedSince', { date: day(o.boughtAt) }) || 'This account has the full license, since ' + day(o.boughtAt) + '.') : (t('payments.licensed') || 'This account has the full license.') }}
-          } @else {
-            {{ t('payments.cardNote') || 'More private pictures, and a picture a day on the home page. You pay once.' }}
-          }
-        </p>
-        <a class="btn btn-sm btn-outline-primary align-self-start" routerLink="/play/license">{{ t('payments.toLicense') || 'See the full license' }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
-      </div>
+      <a class="card card-body flex-row align-items-center gap-3 text-decoration-none" routerLink="/play/license" *transloco="let t">
+        <i class="bi bi-patch-check icon-md text-primary" aria-hidden="true"></i>
+        <span class="flex-grow-1 min-w-0">
+          <strong class="d-block text-body">{{ t('payments.title') || 'Full license' }}</strong>
+          <span class="d-block small text-body-secondary">
+            @if (o.state === 'licensed') {
+              {{ o.boughtAt ? (t('payments.licensedSince', { date: day(o.boughtAt) }) || 'This account has the full license, since ' + day(o.boughtAt) + '.') : (t('payments.licensed') || 'This account has the full license.') }}
+            } @else {
+              {{ t('payments.cardNote') || 'More private pictures, and a picture a day on the home page. You pay once.' }}
+            }
+          </span>
+        </span>
+        <i class="bi bi-chevron-right text-body-secondary" aria-hidden="true"></i>
+      </a>
     }
   `,
 })
