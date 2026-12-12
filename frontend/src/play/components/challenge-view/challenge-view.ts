@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, output, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LogonLanding } from '../../../app/logons/logon-landing';
@@ -62,6 +62,9 @@ export class ChallengeView implements OnInit {
   readonly playId = input.required<string>();
   /** framed by the page a shared link leads to (`/play/challengeview`), so that is where one comes back to from an account page */
   readonly outside = input(false);
+  /** there is Cancel under the button (inside the app), and the frame says where it goes back to (`cancelled`) */
+  readonly canCancel = input(false);
+  readonly cancelled = output<void>();
 
   protected readonly state = signal<'reading' | 'shown' | 'gone' | 'failed'>('reading');
   protected readonly jigsaw = signal<JigsawSpec | null>(null);

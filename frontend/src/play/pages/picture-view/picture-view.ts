@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -14,19 +15,20 @@ import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { SharePage } from '../../../app/models/shared/share-page';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { RoundsStar } from '../../components/rounds-star/rounds-star';
+import { goBack } from '../../go-back';
 
 /**
  * The page of the route `/play/pictureview/:id`, **where a posted link to a picture leads**: a welcome for somebody who may never have seen the app. It shows the picture, its name and description and the invitation of the
  * link, with **one button, to the page before the puzzle** (`/play/round/:id`), and a small one at the bottom, Show home page. It has **no menu** (`nullMenu`), no Back and nothing else on purpose. The key of a private picture comes
  * after `#`, is kept on the device and taken out of the address. A picture the person may not see, and one that is never shared (`noShare`), is not shown.
  *
- * **The same page shows a picture inside the app, `/play/picture/:id`** (the route says `rounds`): where a press on a round in a list of rounds leads. It has a menu and Back, the rounds played of the picture
+ * **The same page shows a picture inside the app, `/play/picture/:id`** (the route says `rounds`): where a press on a round in a list of rounds leads. It has a menu and Back, Cancel beside the button (back to where one came from), the rounds played of the picture
  * (`play-picture-rounds`) under the button, and neither the invitation nor the way home of the welcome. There also one's own hidden picture is shown.
  */
 @Component({
   selector: 'play-picture-view',
   imports: [RouterLink, TranslocoDirective, ArrivingPicture, PictureRounds, RoundsStar, BrowserNotice],
-  providers: [provideTranslocoScope('jigsawPlay', 'jigsawUser', 'jigsawList')],
+  providers: [provideTranslocoScope('jigsawPlay', 'jigsawUser', 'jigsawList', 'jigsawPage')],
   host: { class: 'd-block' },
   templateUrl: './picture-view.html',
 })
@@ -51,6 +53,12 @@ export class PlayPictureView implements OnInit {
   /** the picture could not be read (a jigsaw can be made without one) */
   protected readonly noPicture = signal(false);
   protected readonly invite = computed(() => SharePage.words(this.language()).invite);
+
+  private readonly location = inject(Location);
+
+  protected back(): void {
+    goBack(this.location, this.router);
+  }
 
   async ngOnInit(): Promise<void> {
     if (this.welcome && keepShareKey(this.id, this.address.fragment)) await this.router.navigate(['/play/pictureview', this.id], { replaceUrl: true });

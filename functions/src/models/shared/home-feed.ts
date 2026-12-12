@@ -35,7 +35,7 @@ export class HomeFeed {
     return rounds >= HomeFeed.ROUNDS_MARKED ? rounds : undefined;
   }
 
-  /** the word Play is written over a picture of the home page, and the next one is this many pictures further on at least … */
+  /** the word Play is written over a picture of the home page (and Take challenge on a game's picture in a list of games, `RoundList`), and the next one is this many pictures further on at least … */
   static readonly PLAY_MIN = 2;
   /** … and this many at most: the gaps are 2, 3 or 4 pictures, one by one by chance (the seed, `HomeShake`) */
   static readonly PLAY_MAX = 4;

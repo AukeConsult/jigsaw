@@ -61,6 +61,8 @@ export class RoundItem {
   readonly opensPicture = input(false);
   /** the puzzle is told it was opened from everybody's rounds, so its menu has the way back to them */
   readonly from = input<'rounds'>();
+  /** a card with only the picture has Take challenge on it (the list puts it on about one in three, `RoundList`); rows and cards with info always have it */
+  readonly offersTake = input(true);
 
   /** who sees the round was changed: the round as it is saved now */
   readonly changed = output<PlaySpec>();

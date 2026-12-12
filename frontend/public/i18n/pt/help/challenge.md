@@ -6,3 +6,4 @@ Alguém lança-lhe um desafio: a imagem e até onde chegou.
 - O seu jogo é público ou privado como o desafio: não é você que escolhe.
 - Quem tiver a ligação vê o jogo e a imagem e pode jogá-la, mesmo quando são privados. Prima **Ver o jogo** para ver o jogo dessa pessoa.
 - Por baixo estão os resultados de todo o desafio, o melhor tempo primeiro.
+- **Cancelar** leva-o de volta aonde estava.

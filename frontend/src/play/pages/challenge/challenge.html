@@ -1,6 +1,6 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
   <app-browser-notice />
-  <play-challenge-view [jigsawId]="jigsawId" [playId]="playId" [outside]="outside" />
+  <play-challenge-view [jigsawId]="jigsawId" [playId]="playId" [outside]="outside" [canCancel]="!outside" (cancelled)="back()" />
   @if (outside) {
     <div class="text-center mt-3"><a class="btn btn-outline-secondary" routerLink="/play/list">{{ t('jigsawList.go') || 'Show home page' }}</a></div>
   }

@@ -60,7 +60,7 @@
         @if (!confirming() && others() === 'play') {
           <a class="btn btn-overlay btn-worded worded-on-picture position-absolute bottom-0 mb-1 z-2" [routerLink]="['/play/round', jigsawId()]" (click)="toTop()" [title]="t('jigsawPage.playThis') || 'Play this'" [attr.aria-label]="t('jigsawPage.playThis') || 'Play this'"><i class="bi bi-play-fill" aria-hidden="true"></i><span>{{ t('jigsawPage.playThis') || 'Play this' }}</span></a>
         }
-        @if (!confirming() && others() === 'take') {
+        @if (!confirming() && offersTake() && others() === 'take') {
           <a class="btn btn-overlay btn-worded worded-on-picture position-absolute bottom-0 mb-1 z-2" [routerLink]="challengeLink()" [queryParams]="challengeQuery()" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy challenge-take" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
         }
         @if (mine()) {

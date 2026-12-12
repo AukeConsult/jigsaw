@@ -6,3 +6,4 @@ Qualcuno ti sfida: l'immagine e fin dove è arrivato.
 - La tua partita è pubblica o privata come la sfida: non sei tu a sceglierlo.
 - Chi ha il link vede la partita e l'immagine e può giocarla, anche quando sono private. Premi **Vedi la partita** per guardare la sua.
 - Sotto ci sono i risultati di tutta la sfida, il tempo migliore per primo.
+- **Annulla** ti riporta dove eri.

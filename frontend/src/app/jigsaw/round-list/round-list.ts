@@ -1,10 +1,13 @@
-import { Component, inject, input, model } from '@angular/core';
+import { Component, computed, inject, input, model } from '@angular/core';
 import { ImageOf, JigsawImageService } from '../jigsaw-image.service';
 import { JigsawWords } from '../jigsaw-words.service';
 import { UserGame } from '../plays.service';
 import { RoundItem } from '../round-item/round-item';
 import { TileSizeSwitch } from '../tile-size-switch/tile-size-switch';
 import { CardInfo, ViewShape, ViewSwitch } from '../view-switch/view-switch';
+import { Challenges } from '../../models/shared/challenge';
+import { HomeFeed } from '../../models/shared/home-feed';
+import { HomeShake } from '../../models/shared/home-shake';
 import { PlaySpec } from '../../models/shared/play';
 
 /**
@@ -35,6 +38,19 @@ export class RoundList {
   readonly view = model.required<ViewShape>();
   /** what a card shows (left out where it is not chosen: `onePicture`) */
   readonly cardInfo = model<CardInfo>('info');
+
+  /** the game is shown with its time: the jigsaw has a clock and the game used it */
+  protected timedOf({ play, jigsaw }: UserGame): boolean {
+    return this.timed() && !jigsaw.untimed && play.timed !== false;
+  }
+
+  /** one seed for each opening of the list */
+  private readonly seed = HomeShake.newSeed();
+  /** **Take challenge is not on every tile**: of the cards with only the picture that could have it, about one in three do, by chance, the same way the home page puts Play on its pictures (`HomeFeed.playPlaces`: a list that is read further adds some and never moves one) */
+  protected readonly takeOffered = computed(() => {
+    const takeable = this.games().filter((g) => g.play.userId !== this.me() && Challenges.othersButton(g.play, { noShare: g.jigsaw.noShare, untimed: !this.timedOf(g), packaged: g.jigsaw.packaged }) === 'take');
+    return new Set(HomeFeed.playPlaces(takeable.length, this.seed).map((place) => takeable[place].play.id));
+  });
 
   protected pictureUrl(jigsaw: ImageOf): string {
     return this.images.thumbUrl(jigsaw);
