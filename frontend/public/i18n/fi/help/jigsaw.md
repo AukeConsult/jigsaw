@@ -11,5 +11,5 @@ Kokoa kuva. Kaikki tallentuu itsestään.
 - Ylläpitäjä asettaa täällä myös julkisen sisällön **Luokan** (A, B tai C) ja muuttaa kohtaa **Nimi ja kategoriat**.
 - Kohdasta **Pelit** avattuna valikossa on **Takaisin peleihin**.
 - Toisen pelaajan peliä voi vain katsoa: hänen nimensä on leimattu kuvaan. Valikossa ei silloin ole pelaamisen työkaluja.
-- Omassa pelissäsi **Haasta** lähettää kutsun. Linkin saaja näkee pelin ja kuvan ja voi koota sen, vaikka ne olisivat yksityisiä. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja. Nimetön tili ei jaa mitään. Se on vain pelissä, jossa on kello.
-- Kun kellolla pelattu pelisi on valmis, kuvan päällä olevalla kortilla on **Haasta** ja **Näytä tulokset**, jos peli kuuluu haasteeseen. Sulje kortti nähdäksesi koko kuvan.
+- Omassa pelissäsi **Lähetä haaste** lähettää kutsun. Linkin saaja näkee pelin ja kuvan ja voi koota sen, vaikka ne olisivat yksityisiä. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja. Nimetön tili ei jaa mitään. Se on vain pelissä, jossa on kello.
+- Kun kellolla pelattu pelisi on valmis, kuvan päällä olevalla kortilla on **Lähetä haaste** ja **Näytä tulokset**, jos peli kuuluu haasteeseen. Sulje kortti nähdäksesi koko kuvan.

@@ -6,3 +6,4 @@ Alguien te reta: la imagen y hasta dónde llegó.
 - Tu partida es pública o privada como el reto: no lo eliges tú.
 - Quien tiene el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Pulsa **Ver la partida** para mirar la suya.
 - Debajo están los resultados de todo el reto, el mejor tiempo primero.
+- **Cancelar**, que aparece cuando vienes de una página de la app, te devuelve a ella.

@@ -431,7 +431,7 @@
     "lockAccount": "Un account ospite è aperto a tutti. Premi Blocca questo account per accedere con nome utente e password, così solo tu puoi usarlo.",
     "anonymous": "Puoi giocare senza account. Ciò che crei senza account viene rimosso dopo 30 giorni: crea un account per conservarlo e condividerlo.",
     "rounds": "Partite mostra le partite pubbliche di tutti. Apri una partita per guardarla, o accetta una sfida.",
-    "challenge": "Premi Sfida su una partita per inviare un link: il tuo amico gioca gli stessi pezzi e confrontate i tempi.",
+    "challenge": "Premi Invia sfida su una partita: il tuo amico riceve un link, gioca gli stessi pezzi e confrontate i tempi.",
     "pictureVisibility": "Un’immagine nuova è privata all’inizio: solo tu la trovi negli elenchi. Condividila con un link, o scegli Pubblica per mostrarla a tutti.",
     "roundVisibility": "Ogni partita è pubblica o privata. Chi ha il link di una sfida può comunque vederla.",
     "card": "Tocca un’immagine per giocarla come puzzle.",

@@ -11,5 +11,5 @@ Setze das Bild zusammen. Alles wird von selbst gespeichert.
 - Ein Admin setzt hier außerdem die **Klasse** (A, B oder C) von Öffentlichem und ändert **Name und Kategorien**.
 - Aus **Spiele** geöffnet, hat das Menü **Zurück zu den Spielen**.
 - Das Spiel einer anderen Person kann nur angesehen werden: ihr Name ist auf das Bild gestempelt. Das Menü hat dann keine Werkzeuge zum Spielen.
-- Bei einem eigenen Spiel verschickt **Herausfordern** eine Einladung. Wer den Link bekommt, sieht das Spiel und das Bild und kann das Bild puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts. Nur ein Spiel auf Zeit hat sie.
-- Wenn eines deiner Spiele auf Zeit beendet ist, hat eine Karte auf dem Bild **Herausfordern**, und **Ergebnisse ansehen**, wenn das Spiel zu einer Herausforderung gehört. Schließe die Karte, um das ganze Bild zu sehen.
+- Bei einem eigenen Spiel verschickt **Herausforderung senden** eine Einladung. Wer den Link bekommt, sieht das Spiel und das Bild und kann das Bild puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts. Nur ein Spiel auf Zeit hat sie.
+- Wenn eines deiner Spiele auf Zeit beendet ist, hat eine Karte auf dem Bild **Herausforderung senden**, und **Ergebnisse ansehen**, wenn das Spiel zu einer Herausforderung gehört. Schließe die Karte, um das ganze Bild zu sehen.

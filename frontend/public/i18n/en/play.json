@@ -431,7 +431,7 @@
     "lockAccount": "A guest account is open to anyone. Press Lock this account to sign in with a user name and password, so that only you can use it.",
     "anonymous": "You can play without an account. What you make without one is removed after 30 days, so make an account to keep it and to share.",
     "rounds": "Games shows the public games of everybody. Open a game to look at it, or take a challenge.",
-    "challenge": "Press Challenge on a game to send a link: your friend plays the same pieces and you compare times.",
+    "challenge": "Press Send challenge on a game: your friend gets a link, plays the same pieces and you compare times.",
     "pictureVisibility": "A new picture is private to begin with: only you find it in the lists. Share it with a link, or choose Public to list it for everyone.",
     "roundVisibility": "Each game is public or private. Anyone who has the link of a challenge can still see it.",
     "card": "Press a picture to play it as a puzzle.",

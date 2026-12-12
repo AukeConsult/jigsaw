@@ -11,5 +11,5 @@ Ułóż obrazek. Wszystko zapisuje się samo.
 - Administrator ustawia też **Klasę** (A, B lub C) tego, co jest tu publiczne, i zmienia jego **Nazwę i kategorie**.
 - Po otwarciu ze strony **Gry** menu ma **Wróć do gier**.
 - Grę innego gracza można tylko oglądać: jego nazwa jest odciśnięta na obrazku. Menu nie ma wtedy narzędzi do układania.
-- Przy własnej grze **Wyzwanie** wysyła zaproszenie. Kto dostanie link, widzi grę i jej obrazek i może w nią grać, także gdy są prywatne. Nic ukrytego nie można udostępnić: ani ukrytego obrazka, ani ukrytego pakietu. Konto bez imienia niczego nie udostępnia. Ma go tylko gra z zegarem.
-- Gdy twoja gra z zegarem jest ukończona, karta na obrazku ma **Wyzwanie**, a także **Zobacz wyniki**, jeśli gra należy do wyzwania. Zamknij kartę, aby zobaczyć cały obrazek.
+- Przy własnej grze **Wyślij wyzwanie** wysyła zaproszenie. Kto dostanie link, widzi grę i jej obrazek i może w nią grać, także gdy są prywatne. Nic ukrytego nie można udostępnić: ani ukrytego obrazka, ani ukrytego pakietu. Konto bez imienia niczego nie udostępnia. Ma go tylko gra z zegarem.
+- Gdy twoja gra z zegarem jest ukończona, karta na obrazku ma **Wyślij wyzwanie**, a także **Zobacz wyniki**, jeśli gra należy do wyzwania. Zamknij kartę, aby zobaczyć cały obrazek.

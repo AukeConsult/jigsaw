@@ -6,3 +6,4 @@ Ktoś rzuca ci wyzwanie: obrazek i to, jak daleko doszedł.
 - Twoja gra jest publiczna albo prywatna tak jak wyzwanie: sam tego nie wybierasz.
 - Kto ma link, widzi grę i obrazek i może w nią grać, także gdy są prywatne. Naciśnij **Zobacz grę**, aby obejrzeć grę tej osoby.
 - Pod spodem są wyniki całego wyzwania, od najlepszego czasu.
+- **Anuluj**, widoczne po przejściu ze strony aplikacji, wraca na nią.

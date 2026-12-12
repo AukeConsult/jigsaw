@@ -11,5 +11,5 @@ Leg de afbeelding. Alles wordt vanzelf bewaard.
 - Een admin stelt hier ook de **Klasse** (A, B of C) van wat openbaar is in en wijzigt **Naam en categorieën**.
 - Geopend vanuit **Spellen** heeft het menu **Terug naar spellen**.
 - Het spel van een ander kun je alleen bekijken: de naam staat op de afbeelding gestempeld. Het menu heeft dan geen hulpmiddelen om te spelen.
-- Bij een eigen spel verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet het spel en de afbeelding en kan de afbeelding leggen, ook als ze privé zijn. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets. Alleen een spel met klok heeft die.
-- Als een spel van jou met klok af is, staat op een kaart op de afbeelding **Uitdagen**, en **Resultaten bekijken** als het spel in een uitdaging zit. Sluit de kaart om de hele afbeelding te zien.
+- Bij een eigen spel verstuurt **Uitdaging sturen** een uitnodiging. Wie de link krijgt, ziet het spel en de afbeelding en kan de afbeelding leggen, ook als ze privé zijn. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets. Alleen een spel met klok heeft die.
+- Als een spel van jou met klok af is, staat op een kaart op de afbeelding **Uitdaging sturen**, en **Resultaten bekijken** als het spel in een uitdaging zit. Sluit de kaart om de hele afbeelding te zien.

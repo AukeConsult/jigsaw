@@ -431,7 +431,7 @@
     "lockAccount": "Uma conta de convidado está aberta a todos. Prima Bloquear esta conta para iniciar sessão com nome de utilizador e palavra-passe, para que só você a possa usar.",
     "anonymous": "Pode jogar sem conta. O que fizer sem conta é removido após 30 dias, por isso crie uma conta para o guardar e partilhar.",
     "rounds": "Jogos mostra os jogos públicos de todos. Abra um jogo para o ver, ou aceite um desafio.",
-    "challenge": "Prima Desafio num jogo para enviar uma ligação: o seu amigo joga as mesmas peças e comparam os tempos.",
+    "challenge": "Prima Enviar desafio num jogo: o seu amigo recebe uma ligação, joga as mesmas peças e comparam os tempos.",
     "pictureVisibility": "Uma imagem nova é privada ao início: só você a encontra nas listas. Partilhe-a com uma ligação, ou escolha Pública para a mostrar a todos.",
     "roundVisibility": "Cada jogo é público ou privado. Quem tiver a ligação de um desafio pode vê-lo na mesma.",
     "card": "Toque numa imagem para a jogar como puzzle.",

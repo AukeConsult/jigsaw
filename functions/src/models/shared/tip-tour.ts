@@ -15,7 +15,7 @@ export const TIP_STEPS = {
   menu: { icon: 'bi-list', target: 'menu', english: 'This is the menu. Drag it to any edge of the window to dock it there.' },
   adjust: { icon: 'bi-palette', target: 'adjust', english: 'Look has the theme, the size of the text, the language and what the home page shows.' },
   rounds: { icon: 'bi-clock-history', target: 'rounds', english: 'Games shows the public games of everybody. Open a game to look at it, or take a challenge.' },
-  challenge: { icon: 'bi-trophy', english: 'Press Challenge on a game to send a link: your friend plays the same pieces and you compare times.' },
+  challenge: { icon: 'bi-trophy', english: 'Press Send challenge on a game: your friend gets a link, plays the same pieces and you compare times.' },
   pictureVisibility: { icon: 'bi-eye', english: 'A new picture is private to begin with: only you find it in the lists. Share it with a link, or choose Public to list it for everyone.' },
   roundVisibility: { icon: 'bi-eye', english: 'Each game is public or private. Anyone who has the link of a challenge can still see it.' },
   anonymous: { icon: 'bi-person-badge', english: 'You can play without an account. What you make without one is removed after 30 days, so make an account to keep it and to share.' },

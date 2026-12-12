@@ -690,3 +690,18 @@ describe("what takes a challenge away", () => {
     expect(Plays.stored(saved!.play).challengeOwner).toBe("anna");
   });
 });
+
+describe("the button of a round of somebody else in a list", () => {
+  const solved = { status: "solved" as const, updatedAt: 1 };
+  it("is Take challenge for a finished round against the clock", () => {
+    expect(Challenges.othersButton(solved, {})).toBe("take");
+  });
+  it("is Play this for a finished round with no clock, or of a picture that may not be shared or is in a package", () => {
+    expect(Challenges.othersButton({ ...solved, timed: false }, {})).toBe("play");
+    for (const picture of [{ untimed: true }, { noShare: true }, { packaged: true }]) expect(Challenges.othersButton(solved, picture)).toBe("play");
+  });
+  it("is Look for a round going or only opened", () => {
+    expect(Challenges.othersButton({ status: "ongoing", updatedAt: 1 }, {})).toBe("look");
+    expect(Challenges.othersButton({ ...solved, fresh: true }, { untimed: true })).toBe("look");
+  });
+});

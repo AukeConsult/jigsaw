@@ -11,5 +11,5 @@ Legg bildet sammen. Alt lagres av seg selv.
 - En admin setter også **Klasse** (A, B eller C) på det som er offentlig her, og endrer **Navn og kategorier**.
 - Åpnet fra **Alle spill** har menyen **Tilbake til spill**.
 - En annen spillers spill kan bare ses på: navnet deres er stemplet på bildet. Menyen har da ingen verktøy for å spille.
-- På et av dine egne spill sender **Utfordre** en invitasjon. Den som får lenken, ser spillet og bildet og kan pusle det, også når de er private. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting. Bare et spill på tid har den.
-- Når et spill på tid er ferdig, har et kort på bildet **Utfordre**, og **Se resultater** hvis spillet er med i en utfordring. Lukk kortet for å se hele bildet.
+- På et av dine egne spill sender **Send utfordring** en invitasjon. Den som får lenken, ser spillet og bildet og kan pusle det, også når de er private. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting. Bare et spill på tid har den.
+- Når et spill på tid er ferdig, har et kort på bildet **Send utfordring**, og **Se resultater** hvis spillet er med i en utfordring. Lukk kortet for å se hele bildet.

@@ -6,7 +6,7 @@ Se på bildet og gjør et spill klart.
 - **Start spillet** åpner puslespillet. Et spill som pågår kan du fortsette. Uten konto, eller uten navn, blir du først spurt om du har en konto.
 - **Del** sender bildet til andre. En konto uten navn deler ingenting.
 - Under ligger spillene med bildet.
-- **Fortsett** fortsetter på ditt eget; **Se** viser spillet til en annen spiller, som du ikke kan endre.
+- **Fortsett** fortsetter på ditt eget; **Se** viser spillet til en annen spiller, som du ikke kan endre. Er en annen spillers spill ferdig og ble spilt på tid, er knappen **Ta utfordringen** i stedet: utfordringen åpnes, og der trykker du **Ta utfordringen** for å starte ditt eget spill med de samme brikkene og samme vanskelighetsgrad. Uten klokke er den **Spill dette**: du velger brikker og vanskelighetsgrad som vanlig.
 - Vis spillene som liste eller som kort.
 - En admin setter også **Klasse** (A, B eller C) på det som er offentlig her, og endrer **Navn og kategorier**.
-- På et av dine egne spill sender **Utfordre** en invitasjon. Den som får lenken, ser spillet og bildet og kan pusle det, også når de er private. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting. Bare et spill på tid har den.
+- På et av dine egne spill sender **Send utfordring** en invitasjon. Den som får lenken, ser spillet og bildet og kan pusle det, også når de er private. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting. Bare et spill på tid har den.

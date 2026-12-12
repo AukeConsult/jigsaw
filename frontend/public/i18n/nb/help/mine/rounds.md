@@ -7,7 +7,7 @@ Alle spillene dine, offentlige og private.
 - **Slett** fjerner et spill.
 - Vis dem som liste eller som kort.
 - Trykk på navnet ditt i menyen for å se kontoen din eller velge en annen.
-- På et av dine egne spill sender **Utfordre** en invitasjon. Den som får lenken, ser spillet og bildet og kan pusle det, også når de er private. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting. Bare et spill på tid har den.
-- **Vis utfordringer** viser hver utfordring du har vært med i, også private: den du tok en privat utfordring sammen med, har den i sin liste også. **Vis spill** går tilbake.
+- På et av dine egne spill sender **Send utfordring** en invitasjon. Den som får lenken, ser spillet og bildet og kan pusle det, også når de er private. Ingenting skjult kan deles: ingen skjulte bilder og ingen skjulte pakker. En konto uten navn deler ingenting. Bare et spill på tid har den.
+- **Vis utfordringer** viser hver utfordring du har vært med i, også private: den du tok en privat utfordring sammen med, har den i sin liste også. **Vis spill** går tilbake. Hvert kort der har **Send utfordring**.
 - I en utfordring er alle spillene offentlige eller private sammen: den som laget utfordringen, velger **Offentlig** eller **Privat** for alle.
-- **⋮** på et av dine egne spill **Slett**, **Utfordre** og hvem som ser den.
+- **⋮** på et av dine egne spill **Slett**, **Send utfordring** og hvem som ser den.

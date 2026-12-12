@@ -431,7 +431,7 @@
     "lockAccount": "Vierastili on kaikkien käytettävissä. Paina Lukitse tämä tili kirjautuaksesi käyttäjätunnuksella ja salasanalla, niin vain sinä voit käyttää sitä.",
     "anonymous": "Voit pelata ilman tiliä. Ilman tiliä tekemäsi poistetaan 30 päivän kuluttua, joten luo tili säilyttääksesi sen ja jakaaksesi.",
     "rounds": "Pelit näyttää kaikkien julkiset pelit. Avaa peli katsoaksesi sitä tai ota haaste vastaan.",
-    "challenge": "Paina pelin kohdalla Haasta lähettääksesi linkin: ystäväsi pelaa samat palat ja vertaatte aikoja.",
+    "challenge": "Paina pelin kohdalla Lähetä haaste: ystäväsi saa linkin, pelaa samat palat ja vertaatte aikoja.",
     "pictureVisibility": "Uusi kuva on aluksi yksityinen: vain sinä löydät sen luetteloista. Jaa se linkillä tai valitse Julkinen, niin kaikki näkevät sen.",
     "roundVisibility": "Jokainen peli on julkinen tai yksityinen. Jokainen, jolla on haasteen linkki, voi silti nähdä sen.",
     "card": "Paina kuvaa pelataksesi sen palapelinä.",

@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -19,6 +20,7 @@ import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
 import { JigsawIndex } from '../../../app/models/shared/jigsaw-search';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { PlaySpec, Plays } from '../../../app/models/shared/play';
+import { goBack } from '../../go-back';
 import { HaveAccount } from '../../components/have-account/have-account';
 import { PuzzelView } from '../../puzzel-view';
 import { refusalText } from '../../../app/core/reason';
@@ -48,6 +50,7 @@ export class ChallengeView implements OnInit {
   protected readonly texts = inject(JigsawWords);
   private readonly address = inject(ActivatedRoute).snapshot;
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly landing = inject(LogonLanding);
   /**
    * where logging in, or choosing an account, comes back to: this page with `take=1`, which **takes the challenge at once** once an account plays (the person pressed Take the challenge before they were sent
@@ -60,6 +63,8 @@ export class ChallengeView implements OnInit {
   /** the picture and the round the challenge is of */
   readonly jigsawId = input.required<string>();
   readonly playId = input.required<string>();
+  /** there is Cancel under the button, back to where one came from (the page of the route, when a page of the app led there) */
+  readonly canCancel = input(false);
 
   protected readonly state = signal<'reading' | 'shown' | 'gone' | 'failed'>('reading');
   protected readonly jigsaw = signal<JigsawSpec | null>(null);
@@ -131,6 +136,10 @@ export class ChallengeView implements OnInit {
     return this.users.acting() || this.users.mayBecomeAnonymous() ? null : 'logon';
   }
 
+  protected cancel(): void {
+    goBack(this.location, this.router);
+  }
+
   /** Take the challenge: the round is started with the cut of theirs, and the puzzle opens. A round of the picture that is going is opened instead. */
   protected async take(answered = false): Promise<void> {
     const [jigsaw, play] = [this.jigsaw(), this.play()];
@@ -157,7 +166,8 @@ export class ChallengeView implements OnInit {
   /** the puzzle of the round, welcomed as a challenge taken. The puzzle is told which round: one with no piece moved is not in the lists. */
   private async openRound(jigsawId: string, roundId: string): Promise<void> {
     this.view.takeChallenge();
-    await this.router.navigate(['/play/jigsaw', jigsawId], { queryParams: { round: roundId }, replaceUrl: true });
+    const from = this.address.queryParamMap.get('from') === 'rounds' ? { from: 'rounds' } : {}; // the puzzle then has the way back to everybody's rounds
+    await this.router.navigate(['/play/jigsaw', jigsawId], { queryParams: { round: roundId, ...from }, replaceUrl: true });
   }
 
   /** To the sign-in page, to log in or on creating a sign-in (`signup`, `LogonLanding.toLogin`): and back here when an account with a name plays. */

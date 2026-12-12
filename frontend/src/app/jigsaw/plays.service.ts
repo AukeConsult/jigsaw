@@ -22,8 +22,8 @@ export interface PlayDetail {
 /** A game of a user with the jigsaw it is a game of. */
 export interface UserGame {
   play: PlaySpec;
-  /** `noShare`: nothing of it may be shared (hidden, or of a hidden package), so no Challenge. `onlyPrivate`: its rounds are private, so there is no choice of who sees them */
-  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true; untimed?: true };
+  /** `noShare`: nothing of it may be shared (hidden, or of a hidden package), so no Challenge. `onlyPrivate`: its rounds are private, so there is no choice of who sees them. `packaged`: it is in a package (no Challenge on its rounds in a list) */
+  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true; untimed?: true; packaged?: true };
 }
 
 /** One challenge of the list of challenges (the finished rounds of one picture with the same number of pieces and difficulty): the rounds the asker may see, the shortest time first, and the round the card leads to (`/play/challenge/:jigsawId/:leadId`). `more`: how many rounds there are besides those shown. */

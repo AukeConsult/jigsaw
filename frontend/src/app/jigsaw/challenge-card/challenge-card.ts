@@ -15,8 +15,8 @@ import { CardInfo, ViewShape } from '../view-switch/view-switch';
  * **One challenge, as a row or a card of a list** (the second tab of everybody's rounds, `app-challenge-list`; the same two shapes as `app-round-item`): the picture with its name, **the number of pieces and the difficulty** (what makes the rounds
  * one challenge) and the people who finished it with the time of their round, **the shortest time first** (the server gives them in that order, `Challenges.ranked`; only finished rounds are in a challenge), in the tiny size. A card can show only
  * the picture (`cardInfo`). **A press anywhere on the row or card leads to the challenge page of the round the others were taken from, or of the first round started** (`/play/challenge/:jigsawId/:leadId`, where it is taken; **a plain press does not leave the page: it says `opened`, and the page that frames the list shows the challenge in place** (`play-challenge-view`), while the address stays a real link, for a new tab or a copy); of a picture nothing of which may
- * be shared (`noShare`: the challenge page shows nothing of it) to the picture and its rounds, as a round does. **Whoever took part has Challenge on it** (the round of theirs the server names, `mine`: on the row beside the name, on a card in the upper right corner
- * of the picture), to share the challenge by their own round.
+ * be shared (`noShare`: the challenge page shows nothing of it) to the picture and its rounds, as a round does. **It has one button, as a game has**: for whoever took part (the round of theirs the server names, `mine`) Send challenge, to share the challenge by their own round, else
+ * Take challenge, which opens the challenge as a press on the card does, where it is taken by a press of its own (at the end of a row, under a card, and on a card with only the picture as an icon in the upper left corner).
  */
 @Component({
   selector: 'app-challenge-card',

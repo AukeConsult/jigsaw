@@ -54,6 +54,12 @@
             <span class="badge text-bg-primary">{{ t('jigsawUser.playing') || 'Playing' }}</span>
           }
         </div>
+        @if (others() === 'play') {
+          <a class="btn btn-overlay position-absolute top-0 start-0 m-1 z-2" [routerLink]="['/play/round', jigsawId()]" (click)="toTop()" [title]="t('jigsawPage.playThis') || 'Play this'" [attr.aria-label]="t('jigsawPage.playThis') || 'Play this'"><i class="bi bi-play-fill" aria-hidden="true"></i></a>
+        }
+        @if (others() === 'take') {
+          <a class="btn btn-overlay position-absolute top-0 start-0 m-1 z-2" [routerLink]="challengeLink()" [queryParams]="challengeQuery()" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy" aria-hidden="true"></i></a>
+        }
         @if (mine()) {
           @if (challengeable()) {
             <app-challenge-button class="position-absolute top-0 start-0 m-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
@@ -135,12 +141,16 @@
   <ng-template #time>
     <span class="text-nowrap" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(g.elapsedMs ?? 0) }}</span>
   </ng-template>
-  <!-- the one button (Continue one's own that is going; Challenge for one's own solved one that may be; else Look) and, on one's own, the three dots -->
+  <!-- the one button (Continue one's own that is going; one's own solved one that may be challenged sends a link; another's solved one is taken as a challenge, which starts a game at once, or played as usual; else Look) and, on one's own, the three dots -->
   <ng-template #go>
     @let goesOn = mine() && g.status !== 'solved';
     <div class="round-go d-flex align-items-center justify-content-end gap-1 position-relative z-2">
       @if (mine() && g.status === 'solved' && challengeable()) {
         <app-challenge-button [jigsawId]="jigsawId()" [playId]="g.id" look="btn btn-sm btn-outline-primary round-go-main" />
+      } @else if (others() === 'play') {
+        <a class="btn btn-sm btn-outline-primary round-go-main" [routerLink]="['/play/round', jigsawId()]" (click)="toTop()"><i class="bi bi-play-fill me-1" aria-hidden="true"></i><span>{{ t('jigsawPage.playThis') || 'Play this' }}</span></a>
+      } @else if (others() === 'take') {
+        <a class="btn btn-sm btn-outline-primary round-go-main" [routerLink]="challengeLink()" [queryParams]="challengeQuery()"><i class="bi bi-trophy me-1" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
       } @else {
         <a class="btn btn-sm round-go-main" [class.btn-primary]="goesOn" [class.btn-outline-primary]="!goesOn" [routerLink]="link()" [queryParams]="query()" [title]="goesOn ? (t('jigsawPage.continue') || 'Continue') : (t('jigsawPage.look') || 'Look')">
           <i class="bi me-1" [class.bi-play-fill]="goesOn" [class.bi-eye]="!goesOn" aria-hidden="true"></i><span>{{ goesOn ? (t('jigsawPage.continue') || 'Continue') : (t('jigsawPage.look') || 'Look') }}</span>

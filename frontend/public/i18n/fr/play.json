@@ -431,7 +431,7 @@
     "lockAccount": "Un compte invité est ouvert à tous. Appuyez sur Verrouiller ce compte pour vous connecter avec un identifiant et un mot de passe, afin que vous seul puissiez l’utiliser.",
     "anonymous": "Vous pouvez jouer sans compte. Ce que vous faites sans compte est supprimé après 30 jours : créez un compte pour le garder et le partager.",
     "rounds": "Parties montre les parties publiques de tout le monde. Ouvrez une partie pour la regarder, ou relevez un défi.",
-    "challenge": "Appuyez sur Défier sur une partie pour envoyer un lien : votre ami joue les mêmes pièces et vous comparez vos temps.",
+    "challenge": "Appuyez sur Envoyer un défi sur une partie : votre ami reçoit un lien, joue les mêmes pièces et vous comparez vos temps.",
     "pictureVisibility": "Une nouvelle image est privée au départ : vous seul la trouvez dans les listes. Partagez-la avec un lien, ou choisissez Publique pour la lister pour tout le monde.",
     "roundVisibility": "Chaque partie est publique ou privée. Quiconque a le lien d’un défi peut quand même la voir.",
     "card": "Appuie sur une image pour la jouer comme puzzle.",

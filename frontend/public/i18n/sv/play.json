@@ -431,7 +431,7 @@
     "lockAccount": "Ett gästkonto är öppet för alla. Tryck på Lås det här kontot för att logga in med användarnamn och lösenord, så att bara du kan använda det.",
     "anonymous": "Du kan spela utan konto. Det du gör utan konto tas bort efter 30 dagar, så skapa ett konto för att behålla det och för att dela.",
     "rounds": "Spel visar allas offentliga spel. Öppna ett spel för att titta på det, eller ta en utmaning.",
-    "challenge": "Tryck på Utmana vid ett spel för att skicka en länk: din vän spelar samma bitar och ni jämför tider.",
+    "challenge": "Tryck på Skicka utmaning vid ett spel: din vän får en länk, spelar samma bitar och ni jämför tider.",
     "pictureVisibility": "En ny bild är privat från början: bara du hittar den i listorna. Dela den med en länk, eller välj Offentlig för att visa den för alla.",
     "roundVisibility": "Varje spel är offentligt eller privat. Alla som har länken till en utmaning kan ändå se det.",
     "card": "Tryck på en bild för att spela den som pussel.",

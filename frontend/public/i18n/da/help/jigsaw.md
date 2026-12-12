@@ -11,5 +11,5 @@ Saml billedet. Alt gemmes af sig selv.
 - En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.
 - Åbnet fra **Alle spil** har menuen **Tilbage til spil**.
 - En anden spillers spil kan kun ses på: navnet er stemplet på billedet. Menuen har så ingen værktøjer til at spille.
-- På et af dine egne spil sender **Udfordr** en invitation. Den, der får linket, ser spillet og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun et spil på tid har den.
-- Når et spil på tid er færdigt, har et kort på billedet **Udfordr**, og **Se resultater** hvis spillet er med i en udfordring. Luk kortet for at se hele billedet.
+- På et af dine egne spil sender **Send udfordring** en invitation. Den, der får linket, ser spillet og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun et spil på tid har den.
+- Når et spil på tid er færdigt, har et kort på billedet **Send udfordring**, og **Se resultater** hvis spillet er med i en udfordring. Luk kortet for at se hele billedet.

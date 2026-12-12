@@ -6,7 +6,7 @@ Mira la imagen y prepara una partida.
 - **Empezar la partida** abre el puzle. Una partida en curso se puede continuar. Sin cuenta, o sin nombre, primero se te pregunta si tienes una cuenta.
 - **Compartir** envía la imagen a otros. Una cuenta sin nombre no comparte nada.
 - Debajo están las partidas jugadas con la imagen.
-- **Continuar** sigue con la tuya; **Ver** muestra la partida de otro jugador, que no puedes cambiar.
+- **Continuar** sigue con la tuya; **Ver** muestra la partida de otro jugador, que no puedes cambiar. Si la partida de otro jugador está terminada y fue contrarreloj, el botón es **Aceptar reto**: se abre el reto, y allí pulsas **Aceptar el reto** para empezar una partida tuya con las mismas piezas y la misma dificultad. Sin reloj es **Jugar este**: eliges piezas y dificultad como siempre.
 - Muestra las partidas en lista o en tarjetas.
 - Un admin también pone aquí la **Clase** (A, B o C) de lo que es público y cambia **Nombre y categorías**.
-- En una partida tuya, **Retar** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada. Solo lo tiene una partida con reloj.
+- En una partida tuya, **Enviar reto** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada. Solo lo tiene una partida con reloj.

@@ -1,9 +1,10 @@
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, ElementRef, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { ArrivingPicture } from '../../core/arriving-picture';
 import { tr } from '../../core/i18n';
+import { Challenges } from '../../models/shared/challenge';
 import { PlaySpec, Plays } from '../../models/shared/play';
 import { ChallengeButton } from '../challenge-button/challenge-button';
 import { clockOf } from '../duration';
@@ -13,8 +14,8 @@ import { CardInfo, ViewShape } from '../view-switch/view-switch';
 
 /**
  * **One round of a jigsaw, as a row or a card of a list**: the one way a round is shown, with the same rules wherever it is (under a picture, in My rounds, in everybody's rounds). It says who plays it (**Yours**, a blue badge beside the name, or their
- * name; left out where all are the user's own), going or solved, how many pieces are in place (a row shows it as a bar, and a solved one a check with its time), the time played and when it was started. **A row and a card have one button** (a card with only the picture has Challenge and Delete on it instead): Continue for one's own that is going, Challenge for one's own solved one that may be challenged, else Look; one's own has three dots that open the rest under it. A round of the user's own (`mine`) has Continue (or Look, for a solved one), Challenge, Delete
- * (asked first) and who sees it, Public or Private (both saved here, at once; not for a round of a private or hidden picture, which is private; **in a challenge only who made it chooses, for every round of it**), it says Public or Private in words; neither a row nor a card has a frame or a fill; another's is only looked at. **Only Continue and Look open the puzzle**, of that very round.
+ * name; left out where all are the user's own), going or solved, how many pieces are in place (a row shows it as a bar, and a solved one a check with its time), the time played and when it was started. **A row and a card have one button** (a card with only the picture has Challenge and Delete on it instead): Continue for one's own that is going; Send challenge for one's own solved one that may be challenged; for another's solved one Take challenge (a game with the same settings starts at once) or, with no challenge to take, Play this (`others`); else Look; one's own has three dots that open the rest under it. A round of the user's own (`mine`) has Continue (or Look, for a solved one), Challenge, Delete
+ * (asked first) and who sees it, Public or Private (both saved here, at once; not for a round of a private or hidden picture, which is private; **in a challenge only who made it chooses, for every round of it**), it says Public or Private in words; neither a row nor a card has a frame or a fill; another's is challenged or looked at. **Only Continue and Look open the puzzle of that very round.**
  * In a list of rounds of many jigsaws it also has the picture and the name of its jigsaw, and a press on the row or card shows the picture with its rounds (`/play/picture/:id`); under a picture, where both are
  * there already, a press does nothing. A card can show only the picture (`cardInfo`).
  */
@@ -32,6 +33,7 @@ import { CardInfo, ViewShape } from '../view-switch/view-switch';
 })
 export class RoundItem {
   private readonly plays = inject(PlaysService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   /** an account without a name shares nothing: its rounds are its own, and there is no choice of who sees them */
   protected readonly nameless = inject(JigsawUserService).anonymous;
 
@@ -45,6 +47,8 @@ export class RoundItem {
   readonly timed = input(true);
   /** nothing of the jigsaw may be shared (hidden, or of a hidden package): no Challenge */
   readonly noShare = input<boolean>();
+  /** the jigsaw is in a package */
+  readonly packaged = input<boolean>();
   /** the rounds of the jigsaw are private (it is private or hidden): there is no choice of who sees this one */
   readonly onlyPrivate = input<boolean>();
   /** the address of the picture of the jigsaw, and its name: for a list of rounds of many jigsaws */
@@ -91,6 +95,26 @@ export class RoundItem {
   /** the round has Challenge when it is the user's own: it is against the clock and may be shared */
   protected challengeable(): boolean {
     return !this.noShare() && this.timed();
+  }
+
+  /** the one button of another's round (`Challenges.othersButton`); nothing for one's own, which has its own buttons */
+  protected others(): 'take' | 'play' | 'look' | null {
+    return this.mine() ? null : Challenges.othersButton(this.game(), { noShare: this.noShare(), untimed: !this.timed(), packaged: this.packaged() });
+  }
+
+  /** Play this leads to the page before the puzzle; a list under a picture may be on that very page, where the choosing is at the top: it is brought into sight */
+  protected toTop(): void {
+    this.host.nativeElement.closest('.play-scroll')?.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /** where it leads: the challenge page of the round, where the person presses to take it */
+  protected challengeLink(): string[] {
+    return ['/play/challenge', this.jigsawId(), this.game().id];
+  }
+
+  protected challengeQuery(): { from?: 'rounds' } {
+    const from = this.from();
+    return from ? { from } : {};
   }
 
   /** the user says who sees this round: not when it is in a challenge somebody else made */

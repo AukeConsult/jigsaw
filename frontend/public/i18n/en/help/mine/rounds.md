@@ -7,7 +7,7 @@ Every game of yours, public and private.
 - **Delete** removes a game.
 - Show them as a list or as cards.
 - Press your name in the menu to see your account or to choose another.
-- On a game of your own, **Challenge** sends an invitation. Whoever gets the link sees the game and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing. Only a timed game has it.
-- **Show challenges** lists every challenge you have taken part in, private ones too: whoever took a private challenge with you has it on their list as well. **Show games** goes back.
+- On a game of your own, **Send challenge** sends an invitation. Whoever gets the link sees the game and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing. Only a timed game has it.
+- **Show challenges** lists every challenge you have taken part in, private ones too: whoever took a private challenge with you has it on their list as well. **Show games** goes back. Each card there has **Send challenge**.
 - In a challenge all games are public or private together: who made the challenge chooses **Public** or **Private** for all of them.
-- **⋮** on a game of your own has **Delete**, **Challenge** and who sees it.
+- **⋮** on a game of your own has **Delete**, **Send challenge** and who sees it.

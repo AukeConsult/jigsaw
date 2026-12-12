@@ -431,7 +431,7 @@
     "lockAccount": "Konto gościa jest otwarte dla wszystkich. Naciśnij przycisk blokowania konta, aby zalogować się nazwą użytkownika i hasłem, tak aby tylko Ty mógł z niego korzystać.",
     "anonymous": "Możesz grać bez konta. To, co zrobisz bez konta, zostanie usunięte po 30 dniach, więc załóż konto, aby to zachować i udostępniać.",
     "rounds": "Gry pokazuje publiczne gry wszystkich. Otwórz grę, aby ją obejrzeć, lub przyjmij wyzwanie.",
-    "challenge": "Naciśnij Wyzwanie przy grze, aby wysłać link: znajomy gra tymi samymi elementami i porównujecie czasy.",
+    "challenge": "Naciśnij Wyślij wyzwanie przy grze: znajomy dostaje link, gra tymi samymi elementami i porównujecie czasy.",
     "pictureVisibility": "Nowy obraz jest na początku prywatny: tylko Ty znajdziesz go na listach. Udostępnij go linkiem lub wybierz Publiczne, aby pokazać go wszystkim.",
     "roundVisibility": "Każda gra jest publiczna lub prywatna. Każdy, kto ma link do wyzwania, i tak może ją zobaczyć.",
     "card": "Dotknij obrazka, aby zagrać w niego jako w puzzle.",

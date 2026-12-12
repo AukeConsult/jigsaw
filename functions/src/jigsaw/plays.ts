@@ -198,8 +198,9 @@ export interface UserGame {
   play: PlaySpec;
   /** `noShare`: nothing of it may be shared (`JigsawVisibilities.noSharing`) */
   /** `onlyPrivate`: its rounds are private, whatever their player would like (`Plays.onlyPrivate`) */
+  /** `packaged`: it is in a package, so its rounds have no Challenge in a list (`Challenges.offered`) */
   /** `untimed`: the jigsaw has no clock, so its rounds can not be challenged (`Challenges.timed`; a round of a picture says its own) */
-  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true; untimed?: true };
+  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true; untimed?: true; packaged?: true };
 }
 
 /** A round and the jigsaw it is a round of, as a list of rounds is answered: the round as everybody is told it, and of the jigsaw its name (in its languages). */
@@ -211,7 +212,7 @@ export function gameOf(play: PlaySpec, jigsaw: JigsawSpec, noShare: boolean): Us
 export function namedJigsaw(jigsaw: JigsawSpec, noShare: boolean): UserGame["jigsaw"] {
   const { id, name, language, translations, pictureAt } = jigsaw;
   const words = { name, ...(language ? { language } : {}), ...(translations ? { translations: JigsawTexts.namesOnly(translations) } : {}) };
-  return { id, ...words, ...(pictureAt ? { pictureAt } : {}), ...(noShare ? { noShare: true as const } : {}), ...(Plays.onlyPrivate(jigsaw) ? { onlyPrivate: true as const } : {}), ...(jigsaw.timed === false ? { untimed: true as const } : {}) };
+  return { id, ...words, ...(pictureAt ? { pictureAt } : {}), ...(noShare ? { noShare: true as const } : {}), ...(Plays.onlyPrivate(jigsaw) ? { onlyPrivate: true as const } : {}), ...(jigsaw.timed === false ? { untimed: true as const } : {}), ...(jigsaw.packageId ? { packaged: true as const } : {}) };
 }
 
 /**

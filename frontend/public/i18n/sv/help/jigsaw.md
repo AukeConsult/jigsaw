@@ -11,5 +11,5 @@ Lägg ihop bilden. Allt sparas av sig självt.
 - En admin anger också **Klass** (A, B eller C) för det som är offentligt här och ändrar **Namn och kategorier**.
 - Öppnat från **Spel** har menyn **Tillbaka till spel**.
 - En annan spelares spel kan bara tittas på: namnet är stämplat på bilden. Menyn har då inga verktyg för att spela.
-- På ett eget spel skickar **Utmana** en inbjudan. Den som får länken ser spelet och bilden och kan lägga den, även när de är privata. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting. Bara ett spel på tid har den.
-- När ett spel på tid är klart har ett kort på bilden **Utmana**, och **Se resultat** om spelet är med i en utmaning. Stäng kortet för att se hela bilden.
+- På ett eget spel skickar **Skicka utmaning** en inbjudan. Den som får länken ser spelet och bilden och kan lägga den, även när de är privata. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting. Bara ett spel på tid har den.
+- När ett spel på tid är klart har ett kort på bilden **Skicka utmaning**, och **Se resultat** om spelet är med i en utmaning. Stäng kortet för att se hela bilden.

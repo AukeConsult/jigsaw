@@ -431,7 +431,7 @@
     "lockAccount": "Una cuenta de invitado está abierta a todos. Pulsa Bloquear esta cuenta para entrar con usuario y contraseña, y que solo tú puedas usarla.",
     "anonymous": "Puedes jugar sin cuenta. Lo que hagas sin cuenta se elimina a los 30 días, así que crea una cuenta para conservarlo y compartirlo.",
     "rounds": "Partidas muestra las partidas públicas de todos. Abre una partida para verla, o acepta un reto.",
-    "challenge": "Pulsa Retar en una partida para enviar un enlace: tu amigo juega las mismas piezas y comparáis tiempos.",
+    "challenge": "Pulsa Enviar reto en una partida: tu amigo recibe un enlace, juega las mismas piezas y comparáis tiempos.",
     "pictureVisibility": "Una imagen nueva es privada al principio: solo tú la encuentras en las listas. Compártela con un enlace, o elige Pública para listarla para todos.",
     "roundVisibility": "Cada partida es pública o privada. Quien tenga el enlace de un reto puede verla igualmente.",
     "card": "Pulsa una imagen para jugarla como rompecabezas.",

@@ -431,7 +431,7 @@
     "lockAccount": "En gjestekonto er åpen for alle. Trykk Lås denne kontoen for å logge inn med brukernavn og passord, så bare du kan bruke den.",
     "anonymous": "Du kan spille uten konto. Det du lager uten, fjernes etter 30 dager, så lag en konto for å beholde det og for å dele.",
     "rounds": "Alle spill viser alles offentlige spill. Åpne et spill for å se på det, eller ta en utfordring.",
-    "challenge": "Trykk Utfordre på et spill for å sende en lenke: vennen din spiller de samme brikkene, og dere sammenligner tider.",
+    "challenge": "Trykk Send utfordring på et spill: vennen din får en lenke, spiller de samme brikkene, og dere sammenligner tider.",
     "pictureVisibility": "Et nytt bilde er privat til å begynne med: bare du finner det i listene. Del det med en lenke, eller velg Offentlig for å vise det for alle.",
     "roundVisibility": "Hvert spill er offentlig eller privat. Alle som har lenken til en utfordring kan likevel se det.",
     "card": "Trykk på et bilde for å spille det som puslespill.",
