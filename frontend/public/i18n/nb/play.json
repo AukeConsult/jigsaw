@@ -321,7 +321,7 @@
   "close": "Lukk",
   "infoBack": "Tilbake",
   "editOrDelete": "Rediger eller slett",
-  "showPictures": "Vis bilder",
+  "welcomePlay": "Spill",
   "piecesAndEffects": "Brikker og effekter",
   "post": {
     "notFound": "Dette innlegget ble ikke funnet.",
@@ -463,7 +463,7 @@
     "publishForm": "Fyll ut skjemaet og lagre. Ordene blir oversatt til alle språk.",
     "packagePictures": "Last opp bilder til pakken, eller flytt dine egne bilder inn i den.",
     "infoMenu": "Menyen viser alle infosidene: velkommen, hjelp, om, vilkår og personvern.",
-    "welcome": "Velkommen! Trykk Vis bilder for å se bildene og velge ett å spille.",
+    "welcome": "Velkommen! Trykk Spill for å se bildene og velge ett.",
     "of": "{{ n }} av {{ total }}",
     "next": "Neste",
     "back": "Tilbake",

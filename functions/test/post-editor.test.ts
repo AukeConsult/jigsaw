@@ -37,18 +37,18 @@ describe("the words of the tile of a post (PostBodies.ingressOf)", () => {
     expect(PostBodies.ingressOf(`${"abcd ".repeat(10)}\n\n## Last\n\nbody`, 600, "", 50).endsWith("## Last")).toBe(false); // (a heading with nothing after it is dropped)
   });
 
-  it("carries as many letters as the size of the tile has room for: 55, 65 or 75, and a tile of a smaller size cuts what was kept for the large one", () => {
+  it("carries as many letters as the size of the tile has room for: 60, 85 or 100, and a tile of a smaller size cuts what was kept for the large one", () => {
     const long = Array.from({ length: 120 }, (_v, i) => `w${i + 1}`).join(" ");
-    expect([PartSizes.ingressChars("small"), PartSizes.ingressChars("medium"), PartSizes.ingressChars("large")]).toEqual([55, 65, 75]);
+    expect([PartSizes.ingressChars("small"), PartSizes.ingressChars("medium"), PartSizes.ingressChars("large")]).toEqual([60, 85, 100]);
     const kept = PostBodies.ingressOf(long, 600);
-    expect(kept.length).toBeLessThanOrEqual(75);
-    expect(kept.length).toBeGreaterThan(65);
+    expect(kept.length).toBeLessThanOrEqual(100);
+    expect(kept.length).toBeGreaterThan(90);
     const medium = PostBodies.ingressOf(kept, 600, "", PartSizes.ingressChars("medium"));
     const small = PostBodies.ingressOf(kept, 600, "", PartSizes.ingressChars("small"));
-    expect(medium.length).toBeLessThanOrEqual(65);
-    expect(medium.length).toBeGreaterThan(55);
-    expect(small.length).toBeLessThanOrEqual(55);
-    expect(small.length).toBeGreaterThan(45);
+    expect(medium.length).toBeLessThanOrEqual(85);
+    expect(medium.length).toBeGreaterThan(75);
+    expect(small.length).toBeLessThanOrEqual(60);
+    expect(small.length).toBeGreaterThan(50);
     expect(kept.startsWith(medium) && medium.startsWith(small)).toBe(true);
   });
 

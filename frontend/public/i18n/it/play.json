@@ -321,7 +321,7 @@
   "close": "Chiudi",
   "infoBack": "Indietro",
   "editOrDelete": "Modifica o elimina",
-  "showPictures": "Mostra immagini",
+  "welcomePlay": "Gioca",
   "piecesAndEffects": "Pezzi ed effetti",
   "post": {
     "notFound": "Questo post non è stato trovato.",
@@ -463,7 +463,7 @@
     "publishForm": "Compila il modulo e salva. Le parole vengono tradotte in tutte le lingue.",
     "packagePictures": "Carica immagini nel pacchetto, o spostaci dentro le tue immagini.",
     "infoMenu": "Il menu elenca tutte le pagine info: benvenuto, aiuto, informazioni, condizioni e privacy.",
-    "welcome": "Benvenuto! Premi Mostra immagini per vedere le immagini e sceglierne una da giocare.",
+    "welcome": "Benvenuto! Premi Gioca per vedere le immagini e sceglierne una.",
     "of": "{{ n }} di {{ total }}",
     "next": "Avanti",
     "back": "Indietro",

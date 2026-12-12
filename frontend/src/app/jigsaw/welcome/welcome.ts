@@ -6,7 +6,7 @@ import { ArrivingPicture } from '../../core/arriving-picture';
 
 /**
  * **Karin's welcome**, the first document of the app's info page: the welcome and the first steps (the last leads to the app's Add picture), under them a short description of how to play
- * and Karin's picture with her note, all on a white frame, with one button in the middle, **Show pictures**, to the home page (the other info pages are in the menu).
+ * and Karin's picture with her note, all on a white frame, with one button in the middle, **Play**, to the home page (the other info pages are in the menu).
  */
 @Component({
   selector: 'app-welcome',

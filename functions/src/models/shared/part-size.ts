@@ -3,7 +3,7 @@
 export const PART_SIZES = ['small', 'medium', 'large'] as const;
 export type PartSize = (typeof PART_SIZES)[number];
 
-const INGRESS_CHARS: Record<PartSize, number> = { small: 55, medium: 65, large: 75 };
+const INGRESS_CHARS: Record<PartSize, number> = { small: 60, medium: 85, large: 100 };
 
 export class PartSizes {
   static is(value: unknown): value is PartSize {

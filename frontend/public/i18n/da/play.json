@@ -321,7 +321,7 @@
   "close": "Luk",
   "infoBack": "Tilbage",
   "editOrDelete": "Rediger eller slet",
-  "showPictures": "Vis billeder",
+  "welcomePlay": "Spil",
   "piecesAndEffects": "Brikker og effekter",
   "post": {
     "notFound": "Dette opslag kunne ikke findes.",
@@ -463,7 +463,7 @@
     "publishForm": "Udfyld formularen og gem. Ordene oversættes til alle sprog.",
     "packagePictures": "Upload billeder til pakken, eller flyt dine egne billeder ind i den.",
     "infoMenu": "Menuen viser alle infosider: velkommen, hjælp, om, vilkår og privatliv.",
-    "welcome": "Velkommen! Tryk på Vis billeder for at se billederne og vælge et at spille.",
+    "welcome": "Velkommen! Tryk på Spil for at se billederne og vælge et.",
     "of": "{{ n }} af {{ total }}",
     "next": "Næste",
     "back": "Tilbage",

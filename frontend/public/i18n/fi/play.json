@@ -321,7 +321,7 @@
   "close": "Sulje",
   "infoBack": "Takaisin",
   "editOrDelete": "Muokkaa tai poista",
-  "showPictures": "Näytä kuvat",
+  "welcomePlay": "Pelaa",
   "piecesAndEffects": "Palat ja tehosteet",
   "post": {
     "notFound": "Julkaisua ei löytynyt.",
@@ -463,7 +463,7 @@
     "publishForm": "Täytä lomake ja tallenna. Sanat käännetään kaikille kielille.",
     "packagePictures": "Lataa kuvia pakettiin tai siirrä omia kuviasi siihen.",
     "infoMenu": "Valikko luettelee kaikki tietosivut: tervetuloa, ohje, tietoa, ehdot ja tietosuoja.",
-    "welcome": "Tervetuloa! Paina Näytä kuvat nähdäksesi kuvat ja valitaksesi yhden pelattavaksi.",
+    "welcome": "Tervetuloa! Paina Pelaa nähdäksesi kuvat ja valitaksesi yhden.",
     "of": "{{ n }} / {{ total }}",
     "next": "Seuraava",
     "back": "Takaisin",

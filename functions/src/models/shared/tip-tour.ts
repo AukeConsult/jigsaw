@@ -59,7 +59,7 @@ export const TIP_STEPS = {
   packagePictures: { icon: 'bi-images', english: 'Upload pictures to the package, or move your own pictures into it.' },
   infoMenu: { icon: 'bi-info-circle', english: 'The menu lists every info page: welcome, help, about, terms and privacy.' },
   license: { icon: 'bi-patch-check', english: 'The full license is paid once and stays with your account.' },
-  welcome: { icon: 'bi-hand-thumbs-up', english: 'Welcome! Press Show pictures to see the pictures and choose one to play.' },
+  welcome: { icon: 'bi-hand-thumbs-up', english: 'Welcome! Press Play to see the pictures and choose one.' },
 } as const satisfies Record<string, TipStep>;
 
 export type TipId = keyof typeof TIP_STEPS;

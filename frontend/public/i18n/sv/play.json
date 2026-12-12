@@ -321,7 +321,7 @@
   "close": "Stäng",
   "infoBack": "Tillbaka",
   "editOrDelete": "Redigera eller ta bort",
-  "showPictures": "Visa bilder",
+  "welcomePlay": "Spela",
   "piecesAndEffects": "Bitar och effekter",
   "post": {
     "notFound": "Det här inlägget hittades inte.",
@@ -463,7 +463,7 @@
     "publishForm": "Fyll i formuläret och spara. Orden översätts till alla språk.",
     "packagePictures": "Ladda upp bilder till paketet, eller flytta dina egna bilder in i det.",
     "infoMenu": "Menyn visar alla infosidor: välkommen, hjälp, om, villkor och integritet.",
-    "welcome": "Välkommen! Tryck på Visa bilder för att se bilderna och välja en att spela.",
+    "welcome": "Välkommen! Tryck på Spela för att se bilderna och välja en.",
     "of": "{{ n }} av {{ total }}",
     "next": "Nästa",
     "back": "Tillbaka",

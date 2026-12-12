@@ -321,7 +321,7 @@
   "close": "Close",
   "infoBack": "Back",
   "editOrDelete": "Edit or delete",
-  "showPictures": "Show pictures",
+  "welcomePlay": "Play",
   "piecesAndEffects": "Pieces and effects",
   "post": {
     "notFound": "This post could not be found.",
@@ -463,7 +463,7 @@
     "publishForm": "Fill in the form and save. The words are translated to every language.",
     "packagePictures": "Upload pictures to the package, or move your own pictures into it.",
     "infoMenu": "The menu lists every info page: welcome, help, about, terms and privacy.",
-    "welcome": "Welcome! Press Show pictures to see the pictures and choose one to play.",
+    "welcome": "Welcome! Press Play to see the pictures and choose one.",
     "of": "{{ n }} of {{ total }}",
     "next": "Next",
     "back": "Back",

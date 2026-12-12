@@ -321,7 +321,7 @@
   "close": "Zamknij",
   "infoBack": "Wstecz",
   "editOrDelete": "Edytuj lub usuń",
-  "showPictures": "Pokaż obrazki",
+  "welcomePlay": "Graj",
   "piecesAndEffects": "Elementy i efekty",
   "post": {
     "notFound": "Nie znaleziono tego wpisu.",
@@ -463,7 +463,7 @@
     "publishForm": "Wypełnij formularz i zapisz. Słowa zostaną przetłumaczone na wszystkie języki.",
     "packagePictures": "Wgraj obrazki do pakietu lub przenieś do niego własne obrazki.",
     "infoMenu": "Menu wymienia wszystkie strony informacyjne: powitanie, pomoc, o aplikacji, warunki i prywatność.",
-    "welcome": "Witaj! Naciśnij Pokaż obrazy, aby zobaczyć obrazy i wybrać jeden do gry.",
+    "welcome": "Witaj! Naciśnij Graj, aby zobaczyć obrazy i wybrać jeden.",
     "of": "{{ n }} z {{ total }}",
     "next": "Dalej",
     "back": "Wstecz",

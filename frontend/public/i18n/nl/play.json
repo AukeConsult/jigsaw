@@ -321,7 +321,7 @@
   "close": "Sluiten",
   "infoBack": "Terug",
   "editOrDelete": "Bewerken of verwijderen",
-  "showPictures": "Toon afbeeldingen",
+  "welcomePlay": "Speel",
   "piecesAndEffects": "Stukjes en effecten",
   "post": {
     "notFound": "Dit bericht is niet gevonden.",
@@ -463,7 +463,7 @@
     "publishForm": "Vul het formulier in en sla op. De woorden worden naar alle talen vertaald.",
     "packagePictures": "Upload afbeeldingen naar het pakket, of verplaats je eigen afbeeldingen erin.",
     "infoMenu": "Het menu toont alle infopagina’s: welkom, help, over, voorwaarden en privacy.",
-    "welcome": "Welkom! Druk op Toon afbeeldingen om de afbeeldingen te zien en er een te kiezen om te spelen.",
+    "welcome": "Welkom! Druk op Speel om de afbeeldingen te zien en er een te kiezen.",
     "of": "{{ n }} van {{ total }}",
     "next": "Volgende",
     "back": "Terug",

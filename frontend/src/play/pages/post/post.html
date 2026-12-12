@@ -13,7 +13,7 @@
     } @else if (read()?.status === 'expired') {
       <div class="alert alert-warning fw-semibold" role="status"><i class="bi bi-calendar-x" aria-hidden="true"></i> {{ t('play.post.expired') || 'Expired: only its owner and an admin see this post.' }}</div>
     }
-    <h1 class="page-title mb-1"><i class="bi bi-card-text me-2" aria-hidden="true"></i>{{ words.of(post).titleFor(language()) }}</h1>
+    <h1 class="page-title mb-1">{{ words.of(post).titleFor(language()) }}</h1>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       @if (publisher()) {
         <span class="small text-body-secondary text-break" [title]="t('play.feed.publisher') || 'Publisher'"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ publisher() }}</span>
