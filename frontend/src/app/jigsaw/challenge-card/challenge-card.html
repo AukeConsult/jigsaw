@@ -33,9 +33,9 @@
         <!-- only the picture: the button is its icon, in the upper left corner, and the number of pieces is said on it -->
         @if (!c.jigsaw.noShare) {
           @if (c.mine) {
-            <app-challenge-button class="position-absolute top-0 start-0 m-1 z-2" [jigsawId]="c.jigsaw.id" [playId]="c.mine" [onPicture]="true" />
+            <app-challenge-button class="worded-on-picture position-absolute top-0 start-0 m-1 z-2" [jigsawId]="c.jigsaw.id" [playId]="c.mine" [onPicture]="true" />
           } @else {
-            <a class="btn btn-overlay position-absolute top-0 start-0 m-1 z-2" [href]="href()" (click)="press($event)" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy" aria-hidden="true"></i></a>
+            <a class="btn btn-overlay btn-worded worded-on-picture position-absolute top-0 start-0 m-1 z-2" [href]="href()" (click)="press($event)" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy challenge-take" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
           }
         }
         <div class="position-absolute bottom-0 start-0 m-1 pe-none">
@@ -53,7 +53,7 @@
         @if (c.mine) {
           <app-challenge-button [jigsawId]="c.jigsaw.id" [playId]="c.mine" look="btn btn-sm btn-outline-primary round-go-main" />
         } @else {
-          <a class="btn btn-sm btn-outline-primary round-go-main" [href]="href()" (click)="press($event)"><i class="bi bi-trophy me-1" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
+          <a class="btn btn-sm btn-outline-primary round-go-main" [href]="href()" (click)="press($event)"><i class="bi bi-trophy challenge-take me-1" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
         }
       </div>
     }

@@ -9,7 +9,7 @@
     @if (games()?.length === 0) {
       <div class="text-center py-4 px-3 rounded-3 border bg-body bg-opacity-75" role="status">
         <i class="bi bi-play-circle icon-xl d-block mb-1 text-primary" aria-hidden="true"></i>
-        <div class="fw-semibold">{{ t('play.noPictureRounds') || 'No games have been played of this picture yet.' }}</div>
+        <div class="fw-semibold">{{ t('play.noPictureRounds') || 'No games of this picture have been finished yet.' }}</div>
       </div>
     } @else if (games()) {
       <app-round-list [games]="revealed.shown()" (gamesChange)="updated($event)" [me]="users.player()" [players]="true" [onePicture]="true" [timed]="timed()" [(view)]="view" />

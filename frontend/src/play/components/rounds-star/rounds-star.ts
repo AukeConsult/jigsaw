@@ -4,7 +4,7 @@ import { PlaysService } from '../../../app/jigsaw/plays.service';
 import { HomeFeed } from '../../../app/models/shared/home-feed';
 
 /**
- * **The star of a picture that has been played in two rounds or more, with their number in the middle** (`HomeFeed.roundsMark`), in the upper left corner of the picture it lies on (the frame round the picture
+ * **The star of a picture with two finished games or more, with their number in the middle** (`HomeFeed.roundsMark`), in the upper left corner of the picture it lies on (the frame round the picture
  * is `position: relative`). It is on the tiles of the home page, which are told the number (`rounds`), and on the picture looked at (the page before the puzzle and the page of a picture), which ask for it
  * (`jigsawId`: `PlaysService.summary`, the same count). `afterStar`: the picture is recommended and has its own star in that corner, so this one comes after it.
  */
@@ -15,7 +15,7 @@ import { HomeFeed } from '../../../app/models/shared/home-feed';
   template: `
     <ng-container *transloco="let t">
       @if (shown(); as count) {
-        <span class="rounds-mark btn btn-overlay position-absolute top-0 start-0 m-1 pe-none" [class.after-star]="afterStar()" role="img" [title]="t('play.roundsPlayed', { count }) || count + ' rounds played'" [attr.aria-label]="t('play.roundsPlayed', { count }) || count + ' rounds played'"><i class="bi bi-star-fill" aria-hidden="true"></i><span class="rounds-count" aria-hidden="true">{{ count }}</span></span>
+        <span class="rounds-mark btn btn-overlay position-absolute top-0 start-0 m-1 pe-none" [class.after-star]="afterStar()" role="img" [title]="t('play.roundsPlayed', { count }) || count + ' games finished'" [attr.aria-label]="t('play.roundsPlayed', { count }) || count + ' games finished'"><i class="bi bi-star-fill" aria-hidden="true"></i><span class="rounds-count" aria-hidden="true">{{ count }}</span></span>
       }
     </ng-container>
   `,

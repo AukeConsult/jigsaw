@@ -170,12 +170,12 @@ export function firestorePlayStore(): PlayStore {
       return true;
     },
     async playedCounts() {
-      // only a round in which a piece has been moved has `updatedAt` (so it is the played ones that are met), and the index of `latest` serves this too; of each only what says whether it is public is read
-      const snap = await db().collectionGroup(PLAYS).orderBy("updatedAt", "desc").select("private", "userName", "fresh").get();
+      // only a round in which a piece has been moved has `updatedAt` (so it is the played ones that are met), and the index of `latest` serves this too; of each only what says whether it is counted is read
+      const snap = await db().collectionGroup(PLAYS).orderBy("updatedAt", "desc").select("private", "userName", "fresh", "status").get();
       const counts = new Map<string, number>();
       for (const d of snap.docs) {
         const jigsaw = d.ref.parent.parent;
-        if (jigsaw?.parent.id === JIGSAW && Plays.listedPublic(d.data() as PlaySpec)) counts.set(jigsaw.id, (counts.get(jigsaw.id) ?? 0) + 1);
+        if (jigsaw?.parent.id === JIGSAW && Plays.countsPublicly(d.data() as PlaySpec)) counts.set(jigsaw.id, (counts.get(jigsaw.id) ?? 0) + 1);
       }
       return counts;
     },
@@ -288,7 +288,7 @@ const PIECES_KEPT = 100;
 
 /**
  * The plays of a jigsaw, `/jigsaw/:id/plays`:
- *  GET /summary: {played, rounds, players}: whether anyone has started a game of it, how many rounds and by how many accounts. GET ?userId=: its plays (of that user), newest first. POST {userId}: starts a play for the user with that UID, who has to be the one who asks (`X-Jigsaw-User`; an admin may start for another; 403) (the play keeps the UID and the name of the user) (the pieces are scattered); with {challengeOf: playId} it gets the exact cut, difficulty and clock of that round (one whoever asks may open: `Plays.mayOpen`); 403 when it is a picture of a package that player does not have.
+ *  GET /summary: {played, rounds, players}: whether anyone has started a game of it, how many finished public rounds and by how many accounts. GET ?userId=: its plays (of that user), newest first. POST {userId}: starts a play for the user with that UID, who has to be the one who asks (`X-Jigsaw-User`; an admin may start for another; 403) (the play keeps the UID and the name of the user) (the pieces are scattered); with {challengeOf: playId} it gets the exact cut, difficulty and clock of that round (one whoever asks may open: `Plays.mayOpen`); 403 when it is a picture of a package that player does not have.
  *  GET: the plays of all the users can be read (a round of another player can be looked at). Starting, changing or deleting a round needs the header `X-Jigsaw-User` to be its player (403 otherwise).
  *  GET /:playId: the play, the settings it is played with, and the pieces as it has them. **Whoever holds its id may read it**, also a private one (`Plays.mayOpen`); **the rounds of a private or hidden jigsaw are all private** (`Plays.onlyPrivate`).
  *  PATCH /:playId/positions {moves, storeWidth?, elapsedMs?}: where pieces are now (how wide the store of this game has grown to, and how long it has been played: that only grows); how many are in place and whether the game is solved follows from that. DELETE /:playId.
@@ -339,7 +339,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     }
     const me = askerOf(req);
     const admin = !!(await deps.mayManage?.(me));
-    res.json((await plays.list(idOf(req), userId)).filter((p) => !p.fresh && Plays.mayList(p, me, admin, jigsaw)).map((p) => Plays.publicOf(p, jigsaw))); // a round nobody has moved a piece in is not listed; a private one is its player's
+    res.json((await plays.list(idOf(req), userId)).filter((p) => !p.fresh && Plays.mayList(p, me, admin, jigsaw) && Plays.worthListing(p, me)).map((p) => Plays.publicOf(p, jigsaw))); // a round nobody has moved a piece in is not listed; a private one, and an unfinished one, is its player's
   });
 
   router.post("/", async (req, res) => {
@@ -449,10 +449,10 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
   router.get("/summary", async (req, res) => {
     const jigsaw = await jigsawOf(req, res);
     if (!jigsaw) return;
-    // `played`: whether anyone has started a game of it, private too (if not, the whole jigsaw can still be edited). `rounds` and `players` are the numbers people read (the star of a picture, "Rounds played"): **public rounds only**, so they
+    // `played`: whether anyone has started a game of it, private too (if not, the whole jigsaw can still be edited). `rounds` and `players` are the numbers people read (the star of a picture, "Games finished"): **public games that are finished only** (`Plays.countsPublicly`), so they
     // are not more than the list shows everybody (all rounds of a private or hidden picture are private). A round nobody has moved a piece in is none.
     const all = (await plays.list(idOf(req))).filter((p) => !p.fresh);
-    const open = Plays.onlyPrivate(jigsaw) ? [] : all.filter((p) => Plays.listedPublic(p));
+    const open = Plays.onlyPrivate(jigsaw) ? [] : all.filter((p) => Plays.countsPublicly(p));
     res.json({ played: all.length > 0, rounds: open.length, players: new Set(open.map((p) => p.userId)).size });
   });
 

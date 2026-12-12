@@ -6,7 +6,7 @@ Veja a imagem e prepare um jogo.
 - **Iniciar o jogo** abre o puzzle. Um jogo em curso pode ser continuado. Sem conta, ou sem nome, é-lhe primeiro perguntado se tem uma conta.
 - **Partilhar** envia a imagem a outras pessoas. Uma conta sem nome não partilha nada.
 - Por baixo estão os jogos feitos com esta imagem.
-- **Continuar** prossegue com o seu; **Ver** mostra o jogo de outro jogador, que não pode alterar. Se o jogo de outra pessoa estiver terminado e tiver sido contra o relógio, o botão é **Aceitar desafio**: abre-se o desafio, e aí prima **Aceitar o desafio** para começar um jogo seu com as mesmas peças e a mesma dificuldade. Sem relógio é **Jogar este**: escolhe peças e dificuldade como de costume.
+- **Continuar** prossegue com um jogo seu. O jogo de outra pessoa aparece quando está terminado; os únicos jogos por terminar que vê são os seus. Se foi contra o relógio, o botão é **Aceitar desafio**: abre-se o desafio, e aí prima **Aceitar o desafio** para começar um jogo seu com as mesmas peças e a mesma dificuldade. Sem relógio é **Jogar este**: escolhe peças e dificuldade como de costume.
 - Mostre os jogos como lista ou como cartões.
 - Um administrador também define a **Classe** (A, B ou C) do que aqui é público e altera o seu **Nome e categorias**.
 - Num jogo seu, **Enviar desafio** envia um convite. Quem receber a ligação vê o jogo e a sua imagem e pode jogá-la, mesmo quando são privados. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só um jogo com relógio o tem.

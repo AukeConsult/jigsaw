@@ -12,8 +12,8 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
   providers: [provideTranslocoScope('play')],
   template: `<ng-container *transloco="let t">
     <div class="segmented" role="group">
-      <input id="quick-starred" type="checkbox" class="btn-check" autocomplete="off" [checked]="only()" [attr.aria-label]="t('play.onlyStarred') || 'Only pictures played in two rounds or more'" (change)="only.set($any($event.target).checked)">
-      <label class="btn" for="quick-starred" [title]="t('play.onlyStarred') || 'Only pictures played in two rounds or more'"><i class="bi icon-md" [class]="only() ? 'bi-star-fill text-warning' : 'bi-star'" aria-hidden="true"></i></label>
+      <input id="quick-starred" type="checkbox" class="btn-check" autocomplete="off" [checked]="only()" [attr.aria-label]="t('play.onlyStarred') || 'Only pictures with two finished games or more'" (change)="only.set($any($event.target).checked)">
+      <label class="btn" for="quick-starred" [title]="t('play.onlyStarred') || 'Only pictures with two finished games or more'"><i class="bi icon-md" [class]="only() ? 'bi-star-fill text-warning' : 'bi-star'" aria-hidden="true"></i></label>
     </div>
   </ng-container>`,
 })

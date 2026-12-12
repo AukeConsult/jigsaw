@@ -37,7 +37,7 @@ async function setup() {
     return play;
   };
   const get = (path: string, as?: string) => request(app).get(path).set(as ? { "X-Jigsaw-User": as } : {});
-  return { app, picture, ready, base, started, get, clock };
+  return { app, picture, ready, base, started, get, clock, plays };
 }
 
 describe("Plays (the model)", () => {
@@ -77,9 +77,10 @@ describe("a private round", () => {
   });
 
   it("is seen among the rounds of its jigsaw by its player only", async () => {
-    const { started, picture, base, get } = await setup();
+    const { started, picture, base, get, plays } = await setup();
     const mine = await started(picture.id, "anna", choiceOf(small, { private: true }));
-    await started(picture.id, "bo", choiceOf(other));
+    const theirs = await started(picture.id, "bo", choiceOf(other));
+    await plays.update(picture.id, theirs.id, (cur) => ({ ...cur, play: { ...cur.play, status: "solved" } })); // another's game is listed when it is finished
     expect(((await get(base(picture.id), "anna")).body as PlaySpec[]).map((p) => p.userId).sort()).toEqual(["anna", "bo"]);
     expect(((await get(base(picture.id), "bo")).body as PlaySpec[]).map((p) => p.userId)).toEqual(["bo"]);
     expect(((await get(base(picture.id))).body as PlaySpec[]).map((p) => p.userId)).toEqual(["bo"]);

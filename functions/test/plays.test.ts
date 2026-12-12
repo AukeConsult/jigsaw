@@ -152,9 +152,9 @@ describe("the plays of a jigsaw", () => {
     const a2 = await start("anna");
     const b1 = await start("bo");
     expect(new Set([a1.id, a2.id, b1.id]).size).toBe(3);
-    expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays?userId=anna`)).body).toHaveLength(2);
-    expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays?userId=bo`)).body).toHaveLength(1);
-    expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays`)).body).toHaveLength(3);
+    expect((await anna(app).get(`/jigsaw/api/jigsaw/${made.id}/plays?userId=anna`)).body).toHaveLength(2);
+    expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays?userId=bo`).set("X-Jigsaw-User", "bo")).body).toHaveLength(1);
+    expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays`)).body).toHaveLength(0); // unfinished: listed to nobody but its own player
     await anna(app).patch(`/jigsaw/api/jigsaw/${made.id}/plays/${a1.id}/positions`).send({ moves: [{ id: "piece-0-0", centerX: 25, centerY: 25, layer: 5 }] });
     const mine = (await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays/${a1.id}`)).body.pieces.find((p: JigsawPiece) => p.id === "piece-0-0");
     const theirs = (await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays/${b1.id}`)).body.pieces.find((p: JigsawPiece) => p.id === "piece-0-0");
@@ -204,7 +204,8 @@ describe("the plays of a jigsaw", () => {
     await started(app, owned.id, { userId: "bo" });
     expect((await anna(app).put(`/jigsaw/api/jigsaw/${owned.id}`).set("X-Jigsaw-User", "anna").send({ ...settings, ownerUid: "anna", snapPercent: 40 })).status).toBe(409);
     expect((await anna(app).delete(`/jigsaw/api/jigsaw/${owned.id}/plays`).set("X-Jigsaw-User", "bo")).status).toBe(403); // not the owner
-    expect((await request(app).get(`/jigsaw/api/jigsaw/${owned.id}/plays`)).body).toHaveLength(2);
+    expect((await anna(app).get(`/jigsaw/api/jigsaw/${owned.id}/plays?userId=anna`)).body).toHaveLength(1); // still there, each in their own list
+    expect((await request(app).get(`/jigsaw/api/jigsaw/${owned.id}/plays?userId=bo`).set("X-Jigsaw-User", "bo")).body).toHaveLength(1);
     expect((await anna(app).delete(`/jigsaw/api/jigsaw/${owned.id}/plays`).set("X-Jigsaw-User", "anna")).status).toBe(204);
     expect((await request(app).get(`/jigsaw/api/jigsaw/${owned.id}/plays`)).body).toEqual([]);
     expect((await request(app).get(`/jigsaw/api/jigsaw/${owned.id}/plays/summary`)).body).toEqual({ played: false, rounds: 0, players: 0 });
@@ -242,13 +243,15 @@ describe("the plays of a jigsaw", () => {
   });
 
   it("tells whether anyone has played the jigsaw: only once a piece has been moved", async () => {
-    const { app, made } = await setup();
+    const { app, made, plays } = await setup();
     const url = `/jigsaw/api/jigsaw/${made.id}/plays`;
     expect((await request(app).get(`${url}/summary`)).body).toEqual({ played: false, rounds: 0, players: 0 });
     const opened = (await request(app).post(url).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).body as PlaySpec;
     expect((await request(app).get(`${url}/summary`)).body).toEqual({ played: false, rounds: 0, players: 0 }); // only opened: not played
     const play = await started(app, made.id, { userId: "anna" });
     expect(play.id).toBe(opened.id); // the round that was only opened is the one that is played
+    expect((await request(app).get(`${url}/summary`)).body).toEqual({ played: true, rounds: 0, players: 0 }); // going: played, not yet counted
+    await plays.update(made.id, play.id, (cur) => ({ ...cur, play: { ...cur.play, status: "solved" } }));
     expect((await request(app).get(`${url}/summary`)).body).toEqual({ played: true, rounds: 1, players: 1 });
     await anna(app).delete(`${url}/${play.id}`);
     expect((await request(app).get(`${url}/summary`)).body).toEqual({ played: false, rounds: 0, players: 0 });
@@ -269,9 +272,9 @@ describe("the plays of a jigsaw", () => {
     expect((await request(app).get(url)).body).toEqual([]);
     const played = await started(app, made.id, { userId: "anna" });
     expect(played.fresh).toBeUndefined();
-    expect((await request(app).get(url)).body).toHaveLength(1);
+    expect((await anna(app).get(url)).body).toHaveLength(1);
     expect((await request(app).post(url).set("X-Jigsaw-User", "anna").send({ userId: "anna" })).status).toBe(201); // a new round after one that is played
-    expect((await request(app).get(url)).body).toHaveLength(1); // that one is only opened
+    expect((await anna(app).get(url)).body).toHaveLength(1); // that one is only opened
   });
 
   it("takes the rounds that are only opened away when the size of a jigsaw that has not been played is changed", async () => {
@@ -287,7 +290,7 @@ describe("the plays of a jigsaw", () => {
     await started(app, made.id, { userId: "anna" });
     expect((await anna(app).delete(`/jigsaw/api/jigsaw/${made.id}/plays/${a.id}`)).status).toBe(204);
     expect((await anna(app).delete(`/jigsaw/api/jigsaw/${made.id}/plays/${a.id}`)).status).toBe(404);
-    expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays`)).body).toHaveLength(1);
+    expect((await anna(app).get(`/jigsaw/api/jigsaw/${made.id}/plays`)).body).toHaveLength(1);
   });
 
   it("takes the rounds of everybody away with their jigsaw", async () => {
@@ -336,7 +339,7 @@ describe("the time a round has been played", () => {
     expect((await send(5_000)).status).toBe(200); // a late request does not take time away
     expect(((await request(app).get(`${url}/${play.id}`)).body.play as PlaySpec).elapsedMs).toBe(12_000);
     expect((await send(30_500)).status).toBe(200);
-    expect(((await request(app).get(url)).body as PlaySpec[])[0].elapsedMs).toBe(30_500); // it is in the list of rounds
+    expect(((await anna(app).get(url)).body as PlaySpec[])[0].elapsedMs).toBe(30_500); // it is in the list of rounds
   });
 
   it("is a whole number of milliseconds, not more than a month, and only its player sets it", async () => {
@@ -470,11 +473,15 @@ describe("the games of a user", () => {
 });
 
 describe("rounds of other players", () => {
-  it("can be looked at by anyone, and listed with the others, but never changed or deleted by another user", async () => {
-    const { app, made } = await setup();
+  it("can be looked at by anyone, and listed with the others once finished, but never changed or deleted by another user", async () => {
+    const { app, made, plays } = await setup();
     const hers = (await started(app, made.id, { userId: "anna" }));
     const url = `/jigsaw/api/jigsaw/${made.id}/plays/${hers.id}`;
-    expect((await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays`)).body).toHaveLength(1); // everyone's rounds are listed
+    const listed = async (as: string) => (await request(app).get(`/jigsaw/api/jigsaw/${made.id}/plays`).set("X-Jigsaw-User", as)).body as PlaySpec[];
+    expect(await listed("bo")).toHaveLength(0); // an unfinished game is listed for its own player alone
+    expect(await listed("anna")).toHaveLength(1);
+    await plays.update(made.id, hers.id, (cur) => ({ ...cur, play: { ...cur.play, status: "solved" } }));
+    expect(await listed("bo")).toHaveLength(1); // finished: listed for everyone
     const look = await request(app).get(url); // and can be looked at, with the pieces where she put them
     expect(look.status).toBe(200);
     expect(look.body.play.userName).toBe("Anna");

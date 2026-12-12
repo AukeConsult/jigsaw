@@ -248,12 +248,13 @@ describe("a round of a private or hidden picture", () => {
   }
 
   it("is private also when it was public before its picture was made private: listed to its player only", async () => {
-    const { call, picture, start, move, rounds, jigsaws } = setup();
+    const { call, picture, start, move, rounds, jigsaws, plays } = setup();
     const p = await picture("everyone");
     const theirs = await start(p, "anna");
     const friend = await start(p, "bo");
     await move(p.id, theirs.id, "anna");
     await move(p.id, friend.id, "bo");
+    for (const id of [theirs.id, friend.id]) await plays.update(p.id, id, (cur) => ({ ...cur, play: { ...cur.play, status: "solved" } })); // another's game is listed when it is finished
     expect((await rounds(p.id, "bo")).body).toHaveLength(2);
     await jigsaws.update(p.id, { ...p, visibility: "owner" });
     // each is listed their own; an admin, as before, all

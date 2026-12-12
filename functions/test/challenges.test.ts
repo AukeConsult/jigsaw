@@ -700,8 +700,8 @@ describe("the button of a round of somebody else in a list", () => {
     expect(Challenges.othersButton({ ...solved, timed: false }, {})).toBe("play");
     for (const picture of [{ untimed: true }, { noShare: true }, { packaged: true }]) expect(Challenges.othersButton(solved, picture)).toBe("play");
   });
-  it("is Look for a round going or only opened", () => {
-    expect(Challenges.othersButton({ status: "ongoing", updatedAt: 1 }, {})).toBe("look");
-    expect(Challenges.othersButton({ ...solved, fresh: true }, { untimed: true })).toBe("look");
+  it("is never Take challenge for a round going or only opened", () => {
+    expect(Challenges.othersButton({ status: "active", updatedAt: 1 }, {})).toBe("play");
+    expect(Challenges.othersButton({ ...solved, fresh: true }, {})).toBe("play");
   });
 });

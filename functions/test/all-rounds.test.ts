@@ -17,13 +17,13 @@ async function setup(packages: { id: string; visibility: string }[] = []) {
   const app = createJigsawApp({ now: () => clock.t, shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), plays, users: memoryUsers("anna", "bo"), feedPackages: { list: async () => packages } as never, bought: { list: async () => [] } as never });
   const picture = async (name: string, visibility = "everyone") =>
     (await request(app).post("/jigsaw/api/jigsaw").set("X-Jigsaw-User", "anna").send({ name, kind: "picture", width: 1200, height: 800, gridSize: 0, gridVisible: false, placed: [], visibility })).body as JigsawSpec;
-  /** a round with a piece moved in it, so it is worked on at `at` */
+  /** a finished round (another's is listed only then), worked on at `at` */
   const played = async (jigsawId: string, userId: string, at: number, extra: Record<string, unknown> = {}): Promise<PlaySpec> => {
     const base = `/jigsaw/api/jigsaw/${jigsawId}/plays`;
     const play = (await request(app).post(base).set("X-Jigsaw-User", userId).send({ userId, columns: choice.columns, rows: choice.rows, snapPercent: 25, ...extra })).body as PlaySpec;
     const [first] = ((await request(app).get(`${base}/${play.id}`).set("X-Jigsaw-User", userId)).body as { pieces: JigsawPiece[] }).pieces;
     await request(app).patch(`${base}/${play.id}/positions`).set("X-Jigsaw-User", userId).send({ moves: [{ id: first.id, centerX: first.centerX, centerY: first.centerY, layer: first.layer }] });
-    await plays.update(jigsawId, play.id, (cur) => ({ ...cur, play: { ...cur.play, updatedAt: at } }));
+    await plays.update(jigsawId, play.id, (cur) => ({ ...cur, play: { ...cur.play, status: "solved", updatedAt: at } }));
     return play;
   };
   const rounds = async (query = "", as?: string) => request(app).get(`/jigsaw/api/jigsaw-rounds${query}`).set(as ? { "X-Jigsaw-User": as } : {});
@@ -98,6 +98,18 @@ describe("everybody's rounds", () => {
     } while (next !== undefined && asks < 10);
     expect(asks).toBe(3);
     expect(seen).toEqual(Array.from({ length: 45 }, (_, i) => 45 - i));
+  });
+
+  it("lists another's game only when it is finished: an unfinished one is its own player's alone", async () => {
+    const t = await setup();
+    const harbour = await t.picture("Harbour");
+    const going = await t.played(harbour.id, "anna", 100);
+    await t.plays.update(harbour.id, going.id, (cur) => ({ ...cur, play: { ...cur.play, status: "active" } }));
+    await t.played(harbour.id, "bo", 200);
+    const shown = async (as?: string) => ((await t.rounds("", as)).body as Answer).games.map((g) => g.play.userId);
+    expect(await shown("anna")).toEqual(["bo", "anna"]);
+    expect(await shown("bo")).toEqual(["bo"]);
+    expect(await shown()).toEqual(["bo"]);
   });
 
   it("leaves out a round nobody has moved a piece in", async () => {

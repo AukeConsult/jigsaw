@@ -166,7 +166,7 @@ describe("a visitor without a name", () => {
     const p = await picture();
     const round = (await start(p.id, id)).body as PlaySpec;
     await move(p.id, round.id, id);
-    await plays.update(p.id, round.id, (cur) => ({ ...cur, play: { ...cur.play, private: undefined } }));
+    await plays.update(p.id, round.id, (cur) => ({ ...cur, play: { ...cur.play, private: undefined, status: "solved" } })); // finished, so only privacy can keep it from the others
     expect((await call("get", `/jigsaw/${p.id}/plays`, "bo")).body).toEqual([]);
     expect((await call("put", `/jigsaw-users/${id}`, id).send({ name: "Kari", username: "kari" })).status).toBe(200);
     expect((await call("get", `/jigsaw/${p.id}/plays`, "bo")).body).toEqual([]); // still its player's alone

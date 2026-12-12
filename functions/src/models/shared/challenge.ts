@@ -112,13 +112,12 @@ export class Challenges {
   }
 
   /**
-   * **The one button of a round of somebody else, where it is listed**. A round that is not finished is looked at (`look`). A finished one that was against the clock has Take challenge (`take`: it leads to the challenge page,
+   * **The one button of a round of somebody else, where it is listed**. No list holds another's unfinished round (`Plays.worthListing`). A finished one that was against the clock has Take challenge (`take`: it leads to the challenge page,
    * `/play/challenge/…`, where the person presses to take it: **no card starts a game by itself**); else Play this (`play`: the usual page before the puzzle, where pieces and difficulty are chosen). A picture that may not be shared, or is in a package, is never taken from a list
    * (taking a challenge needs no package, so the button would give the picture away); Play this asks for the package as always.
    */
-  static othersButton(play: Pick<PlaySpec, 'status' | 'updatedAt' | 'fresh' | 'timed'>, picture: { noShare?: boolean; untimed?: boolean; packaged?: boolean }): 'take' | 'play' | 'look' {
-    if (!Challenges.counts(play)) return 'look';
-    return play.timed !== false && !picture.noShare && !picture.untimed && !picture.packaged ? 'take' : 'play';
+  static othersButton(play: Pick<PlaySpec, 'status' | 'updatedAt' | 'fresh' | 'timed'>, picture: { noShare?: boolean; untimed?: boolean; packaged?: boolean }): 'take' | 'play' {
+    return Challenges.counts(play) && play.timed !== false && !picture.noShare && !picture.untimed && !picture.packaged ? 'take' : 'play';
   }
 
   /** **The whole challenge, for its page**: the finished rounds that carry its id, the shortest time first, all of them (a card shows only the top `SHOWN`). */

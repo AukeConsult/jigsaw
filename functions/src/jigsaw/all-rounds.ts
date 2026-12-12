@@ -22,7 +22,7 @@ export interface RoundListDeps {
 }
 
 /**
- * **The public rounds** (scope `public`): reads the rounds with a piece moved, the last worked on first, until about `ALL_PAGE` answers are made (or the reads are used up), and gives each round that is public (`Plays.listedPublic`) of a jigsaw that is
+ * **The public rounds** (scope `public`): reads the rounds with a piece moved, the last worked on first, until about `ALL_PAGE` answers are made (or the reads are used up), and gives each round that is public (`Plays.listedPublic`), **another's only when finished** (`Plays.worthListing`), of a jigsaw that is
  * listed for the asker to `answer`. **Never a private round, the asker's own not either**: those are in the scope `mine`. An admin is shown no more than others. `next` is what to ask `before` for
  * more (left out: there is no more); an answer can hold fewer (also none) and still have one, when much of what was read is not for the list.
  */
@@ -33,7 +33,7 @@ async function readListed(plays: PlayStore, deps: RoundListDeps, me: string | un
   let next = before;
   for (let asked = 0; asked < ALL_READS; asked++) {
     const read = await plays.latest(ALL_READ, next);
-    const open = read.rounds.filter((r) => Plays.listedPublic(r.play));
+    const open = read.rounds.filter((r) => Plays.listedPublic(r.play) && Plays.worthListing(r.play, me));
     const unknown = [...new Set(open.map((r) => r.jigsawId))].filter((id) => !known.has(id));
     for (const id of unknown) known.set(id, undefined);
     if (unknown.length) {

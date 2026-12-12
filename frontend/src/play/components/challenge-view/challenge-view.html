@@ -41,7 +41,7 @@
           </div>
           <div class="text-center mt-3">
             @if (stopped(); as why) {
-              <button type="button" class="btn btn-main btn-primary" disabled><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
+              <button type="button" class="btn btn-main btn-primary" disabled><i class="bi bi-trophy challenge-take me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
               <p class="small mt-2 mb-0" role="status">
                 @switch (why) {
                   @case ('untimed') { {{ t('play.challengeNoClock') || 'This game was played without a clock, so it can not be taken as a challenge.' }} }
@@ -55,7 +55,7 @@
             } @else if (asking()) {
               <play-have-account [busy]="busy()" (continued)="take(true)" (account)="toAccount($event)" />
             } @else {
-              <button type="button" class="btn btn-main btn-primary" data-tip="take-challenge" [disabled]="busy()" (click)="take()"><i class="bi bi-trophy me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
+              <button type="button" class="btn btn-main btn-primary" data-tip="take-challenge" [disabled]="busy()" (click)="take()"><i class="bi bi-trophy challenge-take me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
               @if (saysListed()) {
                 <p class="small text-body-secondary mt-2 mb-0"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('play.challengeListed') || 'This challenge is public: your name and time will be listed.' }}</p>
               }

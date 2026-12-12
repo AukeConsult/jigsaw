@@ -13,7 +13,7 @@ import { Revealed } from '../../../app/load-more/revealed';
 /**
  * **The rounds that have been played of one picture**, framed into the page before the puzzle (`/play/round/:id`, everybody's picture) and into the page of a picture (`/play/mine/picture/:id`): the user's own first, as rows or cards (`app-round-list`,
  * the same list as My rounds and everybody's rounds, so a round has the same rules).
- * Which rounds are listed is the server's to say (a private round only to its player and an admin; every round of a private or hidden picture is private).
+ * Which rounds are listed is the server's to say (another's only when finished, `Plays.worthListing`; a private round only to its player and an admin; every round of a private or hidden picture is private).
  */
 @Component({
   selector: 'play-picture-rounds',

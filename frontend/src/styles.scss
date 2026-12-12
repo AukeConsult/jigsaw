@@ -1171,6 +1171,43 @@ small,
   }
 }
 
+// **a button on a picture with words on it** (Send challenge, Take challenge: they always say what they do): as wide as its words, which wrap, and leaving the other corner of the picture free
+.btn-overlay.btn-worded {
+  width: auto;
+  height: auto;
+  min-height: var(--app-mark-size);
+  flex-wrap: wrap; // on a narrow tile the words go under the icon
+  justify-content: flex-start;
+  column-gap: 0.25em;
+  font-size: var(--app-fs-tiny);
+  --bs-btn-padding-x: 0.4em;
+  --bs-btn-padding-y: 0.15em;
+}
+
+.worded-on-picture {
+  max-width: calc(100% - 2.25rem); // the other corner has the delete button
+  text-align: start;
+}
+
+// **the two challenge icons** (`bi bi-trophy challenge-send` or `challenge-take`): the trophy of a challenge with an arrow, leaving it to send one, coming into it to take one
+.bi.challenge-send,
+.bi.challenge-take {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.05em;
+
+  &::after {
+    content: '\f138'; // the arrow to the right, `bi-arrow-right`
+    font-family: bootstrap-icons;
+    font-size: 0.8em;
+    -webkit-text-stroke: 0.8px currentColor;
+  }
+}
+
+.bi.challenge-take::after {
+  order: -1;
+}
+
 .btn-overlay.is-recommended .bi {
   color: var(--bs-warning); // the star of a recommended picture, on the shade of the button
 }
@@ -3026,7 +3063,7 @@ play-main .list-group {
   }
 }
 
-// the button of a card of a round takes the width the dots leave it; on a very narrow card it is only its icon (the words are the tooltip), so both stay on one line
+// the button of a card of a round takes the width the dots leave it; on a narrow card its icon stands over its words, which break onto more lines (a button always says what it does)
 .round-card-actions {
   container-type: inline-size;
 
@@ -3045,25 +3082,18 @@ play-main .list-group {
 @container (max-width: 10rem) {
   .round-card-actions .round-go-main {
     --bs-btn-padding-x: 0.25em;
-    overflow: hidden; // a long word of another language is cut, never over the dots (it is the tooltip too)
+    overflow: hidden; // never over the dots
+    overflow-wrap: anywhere; // **the words are always there**, however narrow the card: they break onto more lines
+    hyphens: auto;
+
+    flex-direction: column; // and the icon stands over them
 
     > .bi {
-      display: none; // the word says more than the icon where there is not room for both
+      margin-inline-end: 0 !important;
     }
   }
 }
 
-@container (max-width: 5.99rem) {
-  .round-card-actions .round-go-main {
-    > .bi {
-      display: inline-block;
-    }
-
-    > span {
-      display: none;
-    }
-  }
-}
 
 // a row of the user's own jigsaws, at every width: the tick box in the upper left corner (a small area, not a strip), then the picture, and the name beside it, all from the same top edge
 .admin-row .round-body {

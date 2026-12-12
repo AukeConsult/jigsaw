@@ -98,7 +98,7 @@ export class RoundItem {
   }
 
   /** the one button of another's round (`Challenges.othersButton`); nothing for one's own, which has its own buttons */
-  protected others(): 'take' | 'play' | 'look' | null {
+  protected others(): 'take' | 'play' | null {
     return this.mine() ? null : Challenges.othersButton(this.game(), { noShare: this.noShare(), untimed: !this.timed(), packaged: this.packaged() });
   }
 

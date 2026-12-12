@@ -138,13 +138,14 @@ describe("what a person finds on the home page", () => {
     expect((await t.call("get", "/jigsaw-search/home?language=xx")).status).toBe(400);
   });
 
-  it("marks a picture that has been played in two rounds or more with their number (a round only opened does not count), and no other", async () => {
+  it("marks a picture with two finished games or more with their number (one going or only opened does not count), and no other", async () => {
     const t = await setup();
-    const round = (fresh?: true) => ({ userId: "plain", userName: "Plain", status: "active", total: 20, startedAt: 1, ...(fresh ? { fresh } : { updatedAt: 2 }) }) as never;
+    const round = (fresh?: true) => ({ userId: "plain", userName: "Plain", status: "solved", total: 20, startedAt: 1, ...(fresh ? { fresh } : { updatedAt: 2 }) }) as never;
     const [one, two, three, opened] = t.pictures.open;
     for (const [picture, played] of [[one, 1], [two, 2], [three, 3]] as const) for (let i = 0; i < played; i++) await t.plays.create(picture.id, round(), {} as never);
     await t.plays.create(opened.id, round(true), {} as never);
     await t.plays.create(opened.id, round(true), {} as never);
+    for (let i = 0; i < 2; i++) await t.plays.create(opened.id, { userId: "plain", userName: "Plain", status: "active", total: 20, startedAt: 1, updatedAt: 2 } as never, {} as never); // going: not counted
     const answer = await t.home();
     const rounds = (name: string) => answer.entries.find((e) => e.picture?.name === name)?.picture as (JigsawSpec & { rounds?: number }) | undefined;
     expect(rounds(one.name)?.rounds).toBeUndefined();
@@ -159,11 +160,11 @@ describe("what a person finds on the home page", () => {
     expect((await t.call("get", "/jigsaw-search/home?starred=maybe")).status).toBe(400);
   });
 
-  it("counts only public rounds for the star: a private one, or one of an account without a name, is not counted, though the picture still counts as played", async () => {
+  it("counts only public finished games for the star: a private one, one going, or one of an account without a name, is not counted, though the picture still counts as played", async () => {
     const t = await setup();
-    const round = (userId: string, extra: Record<string, unknown> = {}) => ({ userId, userName: userId, status: "active", total: 20, startedAt: 1, updatedAt: 2, ...extra }) as never;
+    const round = (userId: string, extra: Record<string, unknown> = {}) => ({ userId, userName: userId, status: "solved", total: 20, startedAt: 1, updatedAt: 2, ...extra }) as never;
     const [two, one] = t.pictures.open;
-    for (const extra of [{}, {}, { private: true }]) await t.plays.create(two.id, round("plain", extra), {} as never);
+    for (const extra of [{}, {}, { private: true }, { status: "active" }]) await t.plays.create(two.id, round("plain", extra), {} as never);
     for (const extra of [{}, { private: true }, { userName: "" }]) await t.plays.create(one.id, round("plain", extra), {} as never);
     const answer = await t.home();
     const rounds = (name: string) => (answer.entries.find((e) => e.picture?.name === name)?.picture as (JigsawSpec & { rounds?: number }) | undefined)?.rounds;
@@ -207,7 +208,7 @@ describe("what a person finds on the home page", () => {
 
   it("the basic rule holds under Favorites, Solved and Starred: a private picture is not listed there either, for its owner", async () => {
     const t = await setup();
-    const round = (userId: string) => ({ userId, userName: userId, status: "active", total: 20, startedAt: 1, updatedAt: 2 }) as never;
+    const round = (userId: string) => ({ userId, userName: userId, status: "solved", total: 20, startedAt: 1, updatedAt: 2 }) as never;
     for (const picture of [t.pictures.secret, t.pictures.open[3]]) for (const who of ["pub", "plain"]) await t.plays.create(picture.id, round(who), {} as never); // (the counts of rounds are kept for a while: made before the first question)
     t.favorites.set("pub", [t.pictures.secret.id, t.pictures.open[2].id]);
     expect(t.names(await t.home("pub", "&favorites=true"))).toEqual(["Open 2"]);

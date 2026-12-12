@@ -89,15 +89,15 @@
   <ng-template #roundList>
     <play-picture-rounds class="mt-4" [jigsawId]="id" [quiet]="true" (removed)="read()" />
   </ng-template>
-  <!-- how many have played it: only information -->
+  <!-- how many have finished it: only information -->
   <ng-template #howMany>
     @if (crowd(); as c) {
       <p class="tiny text-body-secondary text-center mt-2 mb-0">
         <i class="bi bi-people me-1" aria-hidden="true"></i>
         @if (c.rounds) {
-          {{ t('play.playedBy', { rounds: c.rounds, players: c.players }) || 'Games played: ' + c.rounds + ', by ' + c.players }}
+          {{ t('play.playedBy', { rounds: c.rounds, players: c.players }) || 'Games finished: ' + c.rounds + ', players: ' + c.players }}
         } @else {
-          {{ t('play.notPlayed') || 'Nobody has played it yet.' }}
+          {{ t('play.notPlayed') || 'Nobody has finished it yet.' }}
         }
       </p>
     }

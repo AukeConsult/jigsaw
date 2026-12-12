@@ -6,7 +6,7 @@ Se på billedet og gør et spil klar.
 - **Start spillet** åbner puslespillet. Et igangværende spil kan du fortsætte. Uden konto, eller uden navn, bliver du først spurgt, om du har en konto.
 - **Del** sender billedet til andre. En konto uden navn deler ingenting.
 - Nedenunder står spillene med billedet.
-- **Fortsæt** fortsætter dit eget; **Se** viser en anden spillers spil, som du ikke kan ændre. Er en anden spillers spil færdigt og blev spillet på tid, er knappen **Tag udfordringen** i stedet: udfordringen åbnes, og dér trykker du på **Tag udfordringen** for at starte dit eget spil med de samme brikker og samme sværhedsgrad. Uden ur er den **Spil dette**: du vælger brikker og sværhedsgrad som sædvanligt.
+- **Fortsæt** går videre med et af dine spil. En anden spillers spil vises, når det er færdigt; de eneste ufærdige spil, du ser, er dine egne. Blev det spillet på tid, er knappen **Tag udfordringen**: udfordringen åbnes, og dér trykker du på **Tag udfordringen** for at starte dit eget spil med de samme brikker og samme sværhedsgrad. Uden ur er den **Spil dette**: du vælger brikker og sværhedsgrad som sædvanligt.
 - Vis spillene som liste eller som kort.
 - En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.
 - På et af dine egne spil sender **Send udfordring** en invitation. Den, der får linket, ser spillet og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun et spil på tid har den.

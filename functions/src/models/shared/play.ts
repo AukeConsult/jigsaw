@@ -264,6 +264,19 @@ export class Plays {
   }
 
   /**
+   * **A list of games shows another's only when it is finished**: looking at somebody else's unfinished game is of no interest, so that one is in the lists of its own player alone. Asked besides who may list it
+   * (`listedPublic`, `mayList`). The numbers people read count finished games only too (`countsPublicly`).
+   */
+  static worthListing(play: Pick<PlaySpec, 'userId' | 'status'>, me: string | undefined): boolean {
+    return play.status === 'solved' || (!!me && play.userId === me);
+  }
+
+  /** **What the numbers people read count** (the star of a picture, "Games finished" and its players): a game that is finished and listed to everybody. */
+  static countsPublicly(play: Pick<PlaySpec, 'private' | 'userName' | 'fresh' | 'status'>): boolean {
+    return play.status === 'solved' && Plays.listedPublic(play);
+  }
+
+  /**
    * Starts a round of a picture with the cut and the difficulty the person chose: the picture area is made `columns * grid` wide and `rows * grid` high (`JigsawCut.layoutOf`), the picture is cut into
    * pieces, and the round is started with them (see `start`). The round keeps its cut and difficulty, and its pieces are given back to be kept under it. `error` when the choice is not allowed.
    */

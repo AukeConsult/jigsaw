@@ -64,7 +64,7 @@ export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRe
       return of(jigsawId).delete(playId);
     },
     async playedCounts() {
-      return new Map([...all.entries()].map(([jigsawId, rounds]) => [jigsawId, [...rounds.values()].filter((r) => Plays.listedPublic(r.play)).length] as const).filter(([, n]) => n > 0)); // public rounds only, as the real store counts
+      return new Map([...all.entries()].map(([jigsawId, rounds]) => [jigsawId, [...rounds.values()].filter((r) => Plays.countsPublicly(r.play)).length] as const).filter(([, n]) => n > 0)); // finished public rounds only, as the real store counts
     },
     async has(jigsawId) {
       return [...of(jigsawId).values()].some((r) => !r.play.fresh);

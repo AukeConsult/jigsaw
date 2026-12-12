@@ -118,11 +118,13 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     expect(found.map((r) => r.jigsawId).sort()).toEqual([one.id, two.id, two.id].sort());
     expect(await plays.listOfUser("nobody-at-all")).toEqual([]);
     expect([await plays.has(one.id), await plays.has("none")]).toEqual([true, false]);
-    // the numbers of the star count public rounds only: of each, only what says whether it is public is read
-    await plays.create(one.id, { ...round("zed"), updatedAt: 2 }, {});
-    await plays.create(one.id, { ...round("other"), updatedAt: 3 }, {});
-    await plays.create(one.id, { ...round("other"), private: true, updatedAt: 4 }, {});
-    await plays.create(one.id, { ...round("guest"), userName: "", updatedAt: 5 }, {});
+    // the numbers of the star count finished public games only: of each, only what says whether it is counted is read
+    const done = (userId: string) => ({ ...round(userId), status: "solved" as const });
+    await plays.create(one.id, { ...done("zed"), updatedAt: 2 }, {});
+    await plays.create(one.id, { ...done("other"), updatedAt: 3 }, {});
+    await plays.create(one.id, { ...done("other"), private: true, updatedAt: 4 }, {});
+    await plays.create(one.id, { ...done("guest"), userName: "", updatedAt: 5 }, {});
+    await plays.create(one.id, { ...round("other"), updatedAt: 6 }, {});
     expect((await plays.playedCounts()).get(one.id)).toBe(2);
     for (const id of [one.id, two.id]) {
       await plays.removeAll(id);

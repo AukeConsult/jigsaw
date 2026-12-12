@@ -58,11 +58,11 @@
           <a class="btn btn-overlay position-absolute top-0 start-0 m-1 z-2" [routerLink]="['/play/round', jigsawId()]" (click)="toTop()" [title]="t('jigsawPage.playThis') || 'Play this'" [attr.aria-label]="t('jigsawPage.playThis') || 'Play this'"><i class="bi bi-play-fill" aria-hidden="true"></i></a>
         }
         @if (others() === 'take') {
-          <a class="btn btn-overlay position-absolute top-0 start-0 m-1 z-2" [routerLink]="challengeLink()" [queryParams]="challengeQuery()" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy" aria-hidden="true"></i></a>
+          <a class="btn btn-overlay btn-worded worded-on-picture position-absolute top-0 start-0 m-1 z-2" [routerLink]="challengeLink()" [queryParams]="challengeQuery()" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy challenge-take" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
         }
         @if (mine()) {
           @if (challengeable()) {
-            <app-challenge-button class="position-absolute top-0 start-0 m-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
+            <app-challenge-button class="worded-on-picture position-absolute top-0 start-0 m-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
           }
           <button type="button" class="btn btn-overlay position-absolute top-0 end-0 m-1 z-2" [title]="t('jigsawPage.delete') || 'Delete'" [attr.aria-label]="t('jigsawPage.delete') || 'Delete'" (click)="confirming.set(true)"><i class="bi bi-trash" aria-hidden="true"></i></button>
         }
@@ -150,7 +150,7 @@
       } @else if (others() === 'play') {
         <a class="btn btn-sm btn-outline-primary round-go-main" [routerLink]="['/play/round', jigsawId()]" (click)="toTop()"><i class="bi bi-play-fill me-1" aria-hidden="true"></i><span>{{ t('jigsawPage.playThis') || 'Play this' }}</span></a>
       } @else if (others() === 'take') {
-        <a class="btn btn-sm btn-outline-primary round-go-main" [routerLink]="challengeLink()" [queryParams]="challengeQuery()"><i class="bi bi-trophy me-1" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
+        <a class="btn btn-sm btn-outline-primary round-go-main" [routerLink]="challengeLink()" [queryParams]="challengeQuery()"><i class="bi bi-trophy challenge-take me-1" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
       } @else {
         <a class="btn btn-sm round-go-main" [class.btn-primary]="goesOn" [class.btn-outline-primary]="!goesOn" [routerLink]="link()" [queryParams]="query()" [title]="goesOn ? (t('jigsawPage.continue') || 'Continue') : (t('jigsawPage.look') || 'Look')">
           <i class="bi me-1" [class.bi-play-fill]="goesOn" [class.bi-eye]="!goesOn" aria-hidden="true"></i><span>{{ goesOn ? (t('jigsawPage.continue') || 'Continue') : (t('jigsawPage.look') || 'Look') }}</span>
