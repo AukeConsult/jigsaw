@@ -80,7 +80,7 @@ describe("the page of a posted link", () => {
     expect(meta(got.text, "og:description")).toBe(SharePage.words("en").challenge);
     expect(meta(got.text, "og:image")).toBe(image(p.id));
     expect(meta(got.text, "og:url")).toBe(SharePage.challengeLink(SITE, p.id, "play1"));
-    expect(got.text).toContain(`href="/play/challenge/${p.id}/play1"`);
+    expect(got.text).toContain(`href="/play/challengeview/${p.id}/play1"`);
   });
 
   it("shows a private picture in an invitation to a challenge: the picture is shown where it is posted, without a key or a round to match", async () => {
@@ -90,7 +90,7 @@ describe("the page of a posted link", () => {
     const got = await page(`/s/${p.id}/challenge/${play}`);
     expect(meta(got.text, "og:title")).toBe("Puzzle challenge – Our cat");
     expect(meta(got.text, "og:image")).toBe(image(p.id)); // the address of the card says nothing of the round
-    expect(got.text).toContain(`href="/play/challenge/${p.id}/${play}"`);
+    expect(got.text).toContain(`href="/play/challengeview/${p.id}/${play}"`);
     expect(got.headers["cache-control"]).toBe("private, no-store");
     expect((await page(`/s/${p.id}/image.jpg`)).status).toBe(200);
   });
@@ -105,7 +105,7 @@ describe("the page of a posted link", () => {
       const got = await page(`/s/${p.id}/challenge/${play}`);
       expect(meta(got.text, "og:title"), play).toBe("Puzzle challenge – Our cat");
       expect(meta(got.text, "og:image"), play).toBe(image(p.id));
-      expect(got.text).toContain(`href="/play/challenge/${p.id}/${play}"`);
+      expect(got.text).toContain(`href="/play/challengeview/${p.id}/${play}"`);
     }
   });
 

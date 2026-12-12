@@ -61,6 +61,7 @@
   "hiddenNote": "Versteckt: nur in deiner Bilderliste",
   "onlyYou": "Nur du siehst es",
   "piecesShort": "{{ count }} Teile",
+  "gamesShort": "{{ count }} Spiele",
   "difficulty": "Schwierigkeit",
   "snap": {
     "hard": "Schwer",

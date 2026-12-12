@@ -61,6 +61,7 @@
   "hiddenNote": "Dold: bara i din lista över bilder",
   "onlyYou": "Bara du ser den",
   "piecesShort": "{{ count }} bitar",
+  "gamesShort": "{{ count }} spel",
   "difficulty": "Svårighetsgrad",
   "snap": {
     "hard": "Svår",

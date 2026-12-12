@@ -68,14 +68,14 @@ const MENU: readonly TipId[] = ['home', 'adjust', 'help'];
 
 /**
  * The tour of each page, by the name of the page: the names of its help page (`help-pages.ts`), `list` for the home page, `info` for the info pages (they have a menu of their own) and `pictureview` for the welcome of
- * a posted link. **A page with a menu starts with the home button and the menu; a page with none (the welcome of a picture, the challenge page) has only what is on it.** **Every page has a tour** (the welcome splash too, with words only).
+ * a posted link. **A page with a menu starts with the home button and the menu; a page with none (the welcome of a picture, the welcome splash) has only what is on it; a challenge has two addresses, with and without a menu, and what is not on the screen is left out.** **Every page has a tour** (the welcome splash too, with words only).
  */
 const TOURS: Readonly<Record<string, readonly TipId[]>> = {
   splash: ['welcome'],
   list: ['home', 'menu', 'adjust', 'help', 'card', 'quick', 'packagesMenu', 'mine', 'add', 'rounds', 'logonIcon'],
   info: [...MENU, 'infoMenu'],
   pictureview: ['startPlaying'],
-  challenge: ['takeChallenge'],
+  challenge: [...MENU, 'takeChallenge'],
   account: [...MENU, 'anonymous', 'signIn', 'lockAccount'],
   'account/preferences': [...MENU, 'theme', 'tipsSwitch'],
   license: [...MENU, 'license'],

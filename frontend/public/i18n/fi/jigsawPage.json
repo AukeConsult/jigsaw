@@ -10,7 +10,6 @@
   "difficulty": "Vaikeustaso",
   "yours": "Omasi",
   "someone": "Joku",
-  "solved": "Ratkaistu",
   "inPlace": "{{ matched }} / {{ total }} paikallaan",
   "continue": "Jatka",
   "look": "Katso",

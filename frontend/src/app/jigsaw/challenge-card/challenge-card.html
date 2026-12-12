@@ -30,16 +30,17 @@
         </div>
       } @else {
         <a class="stretched-link" [href]="href()" (click)="press($event)" [title]="texts.of(c.jigsaw).name" [attr.aria-label]="texts.of(c.jigsaw).name"></a>
-        <!-- only the picture: the button is its icon, in the upper left corner, and the number of pieces is said on it -->
+        <!-- only the picture: on top the number of pieces and of games played; in the middle of the bottom edge the one button -->
         @if (!c.jigsaw.noShare) {
           @if (c.mine) {
-            <app-challenge-button class="worded-on-picture position-absolute top-0 start-0 m-1 z-2" [jigsawId]="c.jigsaw.id" [playId]="c.mine" [onPicture]="true" />
+            <app-challenge-button class="worded-on-picture position-absolute bottom-0 mb-1 z-2" [jigsawId]="c.jigsaw.id" [playId]="c.mine" [onPicture]="true" />
           } @else {
-            <a class="btn btn-overlay btn-worded worded-on-picture position-absolute top-0 start-0 m-1 z-2" [href]="href()" (click)="press($event)" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy challenge-take" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
+            <a class="btn btn-overlay btn-worded worded-on-picture position-absolute bottom-0 mb-1 z-2" [href]="href()" (click)="press($event)" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy challenge-take" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
           }
         }
-        <div class="position-absolute bottom-0 start-0 m-1 pe-none">
+        <div class="position-absolute top-0 start-0 m-1 d-flex flex-wrap gap-1 pe-none">
           <span class="badge text-bg-primary"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.piecesShort', { count: c.pieces }) || c.pieces + ' pieces' }}</span>
+          <span class="badge text-bg-primary"><i class="bi bi-people me-1" aria-hidden="true"></i>{{ t('play.gamesShort', { count: games() }) || games() + ' games' }}</span>
         </div>
       }
     </div>

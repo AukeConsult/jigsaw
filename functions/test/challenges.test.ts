@@ -96,6 +96,7 @@ describe("a challenge (the model)", () => {
     const rounds = [...["a", "b", "c", "d", "e"].map((id, i) => solved(id, 10_000 + i, { updatedAt: 300 + i }))];
     const made = Challenges.refreshed(spec({ id: "made-from-another" }), { visibility: "everyone" }, rounds);
     const card = Challenges.card(made, made.all!, "e");
+    expect(Challenges.gamesOf(card)).toBe(made.all!.count); // the ones shown and the ones left out
     expect(card).toMatchObject({ jigsawId: "j", pieces: 20, snapPercent: 25, leadId: "a", more: 2, mine: "e" });
     expect(card.rounds.map((p) => [p.id, p.userId, p.status, p.elapsedMs])).toEqual([["a", "a", "solved", 10_000], ["b", "b", "solved", 10_001], ["c", "c", "solved", 10_002]]);
     expect(Challenges.card(made, made.all!)).not.toHaveProperty("mine");

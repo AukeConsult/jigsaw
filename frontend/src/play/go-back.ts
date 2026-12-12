@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { pageBeforeInfo } from './last-page';
 
 /** whether a page of the app led here: false when the visit began on this page */
-export function cameFromApp(location: Location): boolean {
+function cameFromApp(location: Location): boolean {
   return ((location.getState() as { navigationId?: number } | null)?.navigationId ?? 1) > 1;
 }
 

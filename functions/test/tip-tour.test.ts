@@ -12,7 +12,7 @@ describe('the tour of a page', () => {
     expect(TipTours.steps('list', everywhere).slice(0, 4)).toEqual(['home', 'menu', 'adjust', 'help']);
     expect(TipTours.steps('round', everywhere).slice(0, 3)).toEqual(['home', 'adjust', 'help']); // the tip about the menu is on the home page only
     expect(TipTours.steps('pictureview', everywhere)).toEqual(['startPlaying']);
-    expect(TipTours.steps('challenge', everywhere)).toEqual(['takeChallenge']);
+    expect(TipTours.steps('challenge', everywhere)).toEqual(['home', 'adjust', 'help', 'takeChallenge']); // with a menu inside the app; on `challengeview` the menu's are not on the screen
   });
 
   it('leaves out a tip whose element is not on the screen, and keeps one that is only words', () => {

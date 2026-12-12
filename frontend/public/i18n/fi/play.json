@@ -61,6 +61,7 @@
   "hiddenNote": "Piilotettu: vain omassa kuvaluettelossasi",
   "onlyYou": "Vain sinä näet sen",
   "piecesShort": "{{ count }} palaa",
+  "gamesShort": "{{ count }} peliä",
   "difficulty": "Vaikeustaso",
   "snap": {
     "hard": "Vaikea",

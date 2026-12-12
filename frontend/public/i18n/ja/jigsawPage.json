@@ -10,7 +10,6 @@
   "difficulty": "難易度",
   "yours": "あなたの",
   "someone": "だれか",
-  "solved": "完成",
   "inPlace": "{{ total }} 個中 {{ matched }} 個が正しい位置",
   "continue": "続ける",
   "look": "見る",

@@ -10,8 +10,6 @@
         }
         @if (r.elapsedMs && r.timed !== false) {
           <span class="challenge-time" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(r.elapsedMs) }}</span>
-        } @else {
-          <span class="challenge-time"><span class="badge text-bg-success"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawPage.solved') || 'Solved' }}</span></span>
         }
       </li>
     }

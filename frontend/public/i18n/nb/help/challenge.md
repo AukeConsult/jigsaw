@@ -6,4 +6,3 @@ Noen utfordrer deg: bildet og hvor langt de kom.
 - Spillet ditt er offentlig eller privat slik utfordringen er: det velger du ikke selv.
 - Den som har lenken, ser spillet og bildet og kan pusle det, også når de er private. Trykk **Se spillet** for å se på deres.
 - Under står resultatene i hele utfordringen, den beste tiden først.
-- **Avbryt**, som vises når du kom fra en side i appen, går tilbake dit.

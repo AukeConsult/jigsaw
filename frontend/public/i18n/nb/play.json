@@ -61,6 +61,7 @@
   "hiddenNote": "Skjult: bare i listen over dine bilder",
   "onlyYou": "Bare du ser det",
   "piecesShort": "{{ count }} brikker",
+  "gamesShort": "{{ count }} spill",
   "difficulty": "Vanskelighetsgrad",
   "snap": {
     "hard": "Vanskelig",

@@ -61,6 +61,7 @@
   "hiddenNote": "Skjult: kun på din liste over billeder",
   "onlyYou": "Kun du kan se det",
   "piecesShort": "{{ count }} brikker",
+  "gamesShort": "{{ count }} spil",
   "difficulty": "Sværhedsgrad",
   "snap": {
     "hard": "Svær",

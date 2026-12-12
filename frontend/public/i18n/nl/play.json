@@ -61,6 +61,7 @@
   "hiddenNote": "Verborgen: alleen in je lijst met afbeeldingen",
   "onlyYou": "Alleen jij ziet het",
   "piecesShort": "{{ count }} stukjes",
+  "gamesShort": "{{ count }} spellen",
   "difficulty": "Moeilijkheid",
   "snap": {
     "hard": "Moeilijk",

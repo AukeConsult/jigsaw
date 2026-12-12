@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { packageEditorGuard, publisherGuard } from '../app/jigsaw/publisher.guard';
 import { verifiedGuard } from '../app/jigsaw/verified.guard';
-import { accountMenu, accountSubMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, pictureMenu, roundMenu, mineMenu, packageMenu, packagesMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu } from './helper/menus';
+import { accountMenu, accountSubMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, challengeMenu, pictureMenu, roundMenu, mineMenu, packageMenu, packagesMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu } from './helper/menus';
 import { PlayAccount } from './pages/account/account';
 import { PlayAddPicture } from './pages/add-picture/add-picture';
 import { PlayMany } from './pages/many/many';
@@ -77,7 +77,8 @@ export const PLAY_ROUTES: Routes = [
         ],
       },
       { path: 'rounds', component: PlayRounds, title: 'Games', data: { menu: roundsMenu, help: helpPage('rounds') } }, // everybody's public rounds
-      { path: 'challenge/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: nullMenu, help: helpPage('challenge') } }, // where an invitation to a challenge leads: it shows the round, with no menu
+      { path: 'challengeview/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: nullMenu, help: helpPage('challenge'), outside: true } }, // where a shared challenge link leads: the challenge, with no menu
+      { path: 'challenge/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: challengeMenu, help: helpPage('challenge') } }, // the same page inside the app (Take challenge on a game), with a menu
       { path: 'packages', component: PlayPackages, title: 'All packages', data: { menu: packagesMenu, help: helpPage('packages') } }, // every package there is to get, as tiles
       { path: 'package/:id', component: PlayPackage, title: 'Package', data: { menu: packageMenu, help: helpPage('package') } }, // where a package tile of the home page leads: the package and its pictures
       { path: 'post/:id', component: PlayPost, title: 'Post', data: { menu: postMenu, help: helpPage('post') } }, // where the tile of a post leads: the whole post

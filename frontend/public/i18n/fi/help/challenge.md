@@ -6,4 +6,3 @@ Joku haastaa sinut: kuva ja kuinka pitkälle hän pääsi.
 - Pelisi on julkinen tai yksityinen kuten haaste: et valitse sitä itse.
 - Linkin haltija näkee pelin ja kuvan ja voi koota sen, vaikka ne olisivat yksityisiä. Paina **Katso peli** katsoaksesi hänen peliään.
 - Alla näkyvät koko haasteen tulokset, paras aika ensin.
-- **Peruuta** näkyy, kun tulit sovelluksen sivulta, ja vie takaisin sinne.

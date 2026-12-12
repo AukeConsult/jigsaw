@@ -162,6 +162,9 @@ export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);
 /** The menu of the page of a picture and its rounds: the whole main menu. */
 export const pictureRoundsMenu: PlayMenu = browseMenu();
 
+/** The menu of the challenge page inside the app (`/play/challenge`): the whole main menu, as the page of a picture has. (A shared link leads to `/play/challengeview`, with none.) */
+export const challengeMenu: PlayMenu = browseMenu();
+
 /** The menu of the home page (the list), **the main menu**: the brand, the packages, the user's own pages and everybody's rounds (but its Preferences is the panel of the page, and its Help is Info, to the welcome); for nobody the brand, Add picture and Rounds. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
 export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, HOME_INFO, ...mainTail(user)];
 
@@ -210,7 +213,7 @@ export const jigsawMenu: PlayMenu = (user) => [
 /** The menu of the page of a picture (where it is changed, and its rounds are): the way home, Back and the list of the user's pictures. */
 export const pictureMenu: PlayMenu = () => [...TOP, { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.pictures', english: 'Pictures' }, HELP];
 
-/** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a visit begins on, which have their own buttons (the challenge page, the welcome page of a picture and the welcome splash). */
+/** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a visit begins on, which have their own buttons (the pages a shared link leads to, of a challenge and of a picture, and the welcome splash). */
 export const nullMenu: PlayMenu = () => null;
 
 /** The menu of the page where a round of a picture is started: only the way home (the brand), Back and Help; the page is the choice of the pieces and the difficulty. */

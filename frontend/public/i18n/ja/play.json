@@ -61,6 +61,7 @@
   "hiddenNote": "非表示：あなたの画像の一覧にだけ表示されます",
   "onlyYou": "あなただけに表示されます",
   "piecesShort": "{{ count }} ピース",
+  "gamesShort": "{{ count }}ゲーム",
   "difficulty": "難易度",
   "snap": {
     "hard": "むずかしい",

@@ -161,7 +161,7 @@ The steps are numbered so they can be discussed and changed one by one (A.2.3 an
 - **B.4 The language.** Every account is made with the language of the browser (`JigsawLanguages.fromBrowser`, else English), kept on the account, and changed in its edit form (V17). A language chosen in a menu before is replaced by the browser's when an account is made.
 
 **C. Back on the challenge page**
-- **C.1** `next` leads back (`LogonReturn`); the account page and the sign-in pages are never the place to go back to. The challenge page sends the person away with `next=/play/challenge/…?take=1`.
+- **C.1** `next` leads back (`LogonReturn`); the account page and the sign-in pages are never the place to go back to. The challenge page sends the person away with `next=…?take=1` of the address they were on (`/play/challengeview/…` from a shared link, else `/play/challenge/…`).
 - **C.2** **Back with `take=1`, the challenge is taken at once: the round starts and the puzzle opens, with no second press** (`PlayChallenge.ngOnInit`, `take(true)`). It starts nothing when it can not be taken, and the page then says why: a size solved already, or the person's own challenge. A round going is opened, as the button does. Nobody who is not playing as an account is started (the page stays).
 - **C.3** *Not built:* a line on the account page and the sign-in pages, when `next` is a challenge, that says why the person is there ("Log in to take …'s challenge").
 - **C.4** *Not built:* the link of the verification email (`registerWithEmail`) keeps `next`; it goes to `/play/account` without it now.

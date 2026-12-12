@@ -1171,22 +1171,49 @@ small,
   }
 }
 
-// **a button on a picture with words on it** (Send challenge, Take challenge: they always say what they do): as wide as its words, which wrap, and leaving the other corner of the picture free
+// **a button on a picture with words on it** (Send challenge, Take challenge, Play this: they always say what they do): a pill of the page's colour in the middle of the bottom edge, so it reads on any picture and leaves the picture free
 .btn-overlay.btn-worded {
+  --bs-btn-color: var(--bs-primary);
+  --bs-btn-bg: var(--bs-body-bg);
+  --bs-btn-hover-color: var(--bs-body-bg);
+  --bs-btn-hover-bg: var(--bs-primary);
+  --bs-btn-active-color: var(--bs-body-bg);
+  --bs-btn-active-bg: var(--bs-primary);
+  --bs-btn-border-radius: var(--bs-border-radius-pill);
+  --bs-btn-padding-x: 0.7em;
+  --bs-btn-padding-y: 0.15em;
   width: auto;
   height: auto;
   min-height: var(--app-mark-size);
   flex-wrap: wrap; // on a narrow tile the words go under the icon
-  justify-content: flex-start;
+  justify-content: center;
+  align-content: center;
+  align-items: center;
   column-gap: 0.25em;
   font-size: var(--app-fs-tiny);
-  --bs-btn-padding-x: 0.4em;
-  --bs-btn-padding-y: 0.15em;
+  font-weight: 600;
+  box-shadow: var(--bs-box-shadow-sm);
 }
 
 .worded-on-picture {
-  max-width: calc(100% - 2.25rem); // the other corner has the delete button
-  text-align: start;
+  display: flex;
+  left: 0;
+  right: 0;
+  width: fit-content;
+  max-width: calc(100% - 0.5rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+// the play mark in the middle of a game's picture: a small see-through ring, only to show that a press on the picture opens it to be played
+.btn-overlay.play-mark {
+  --bs-btn-padding-x: 0;
+  --bs-btn-padding-y: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4em;
+  height: 2.4em;
 }
 
 // **the two challenge icons** (`bi bi-trophy challenge-send` or `challenge-take`): the trophy of a challenge with an arrow, leaving it to send one, coming into it to take one

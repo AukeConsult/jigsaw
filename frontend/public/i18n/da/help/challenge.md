@@ -6,4 +6,3 @@ Nogen udfordrer dig: billedet og hvor langt de nåede.
 - Spillet er offentligt eller privat som udfordringen: det vælger du ikke selv.
 - Den, der har linket, ser spillet og billedet og kan lægge det, også når de er private. Tryk på **Se spillet** for at se deres.
 - Nedenunder står resultaterne i hele udfordringen, den bedste tid først.
-- **Annuller**, som vises, når du kom fra en side i appen, går tilbage dertil.

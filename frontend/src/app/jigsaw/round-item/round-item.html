@@ -40,29 +40,32 @@
         </div>
       } @else {
         <a class="stretched-link" [routerLink]="pictureLink()" [title]="name()" [attr.aria-label]="name()"></a>
-        <!-- only the picture: going or solved is said on it, a private round of one's own is marked, and Delete lies on it -->
-        <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 d-flex align-items-end gap-1 pe-none">
+        <!-- a quiet play mark in the middle: it only shows what a press on the picture does (the press goes through it). Not beside Play this, which is a play button of its own -->
+        @if (!confirming() && others() !== 'play') {
+          <span class="play-mark btn btn-overlay rounded-circle position-absolute top-50 start-50 translate-middle pe-none" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+        }
+        <!-- only the picture: on top the marks (one's own, private, still going: a finished one needs no mark) and Delete; in the middle a play mark; in the middle of the bottom edge the one button, with its words -->
+        <div class="picture-corner-start position-absolute top-0 start-0 m-1 d-flex align-items-start gap-1 pe-none">
           @if (mine() && player()) {
             <span class="badge text-bg-primary" role="img" [attr.aria-label]="t('jigsawPage.yours') || 'Yours'" [title]="t('jigsawPage.yours') || 'Yours'"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
           }
           @if (mine() && g.private) {
             <span class="badge text-bg-warning" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'Private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
           }
-          @if (g.status === 'solved') {
-            <span class="badge text-bg-success"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('jigsawPage.solved') || 'Solved' }}</span>
-          } @else {
+          @if (g.status !== 'solved') {
             <span class="badge text-bg-primary">{{ t('jigsawUser.playing') || 'Playing' }}</span>
           }
         </div>
-        @if (others() === 'play') {
-          <a class="btn btn-overlay position-absolute top-0 start-0 m-1 z-2" [routerLink]="['/play/round', jigsawId()]" (click)="toTop()" [title]="t('jigsawPage.playThis') || 'Play this'" [attr.aria-label]="t('jigsawPage.playThis') || 'Play this'"><i class="bi bi-play-fill" aria-hidden="true"></i></a>
+        <!-- not while Delete is asked about: the question comes under the picture, where the button would lie -->
+        @if (!confirming() && others() === 'play') {
+          <a class="btn btn-overlay btn-worded worded-on-picture position-absolute bottom-0 mb-1 z-2" [routerLink]="['/play/round', jigsawId()]" (click)="toTop()" [title]="t('jigsawPage.playThis') || 'Play this'" [attr.aria-label]="t('jigsawPage.playThis') || 'Play this'"><i class="bi bi-play-fill" aria-hidden="true"></i><span>{{ t('jigsawPage.playThis') || 'Play this' }}</span></a>
         }
-        @if (others() === 'take') {
-          <a class="btn btn-overlay btn-worded worded-on-picture position-absolute top-0 start-0 m-1 z-2" [routerLink]="challengeLink()" [queryParams]="challengeQuery()" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy challenge-take" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
+        @if (!confirming() && others() === 'take') {
+          <a class="btn btn-overlay btn-worded worded-on-picture position-absolute bottom-0 mb-1 z-2" [routerLink]="challengeLink()" [queryParams]="challengeQuery()" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy challenge-take" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
         }
         @if (mine()) {
-          @if (challengeable()) {
-            <app-challenge-button class="worded-on-picture position-absolute top-0 start-0 m-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
+          @if (!confirming() && challengeable()) {
+            <app-challenge-button class="worded-on-picture position-absolute bottom-0 mb-1 z-2" [jigsawId]="jigsawId()" [playId]="g.id" [onPicture]="true" />
           }
           <button type="button" class="btn btn-overlay position-absolute top-0 end-0 m-1 z-2" [title]="t('jigsawPage.delete') || 'Delete'" [attr.aria-label]="t('jigsawPage.delete') || 'Delete'" (click)="confirming.set(true)"><i class="bi bi-trash" aria-hidden="true"></i></button>
         }
@@ -98,11 +101,10 @@
       }
     </div>
   </ng-template>
-  <!-- how far it is (a bar for one that is going, a check, the time and the pieces for a solved one), who plays it, when it was started and, for one's own, who sees it -->
+  <!-- how far it is (a bar for one that is going; for a finished one, which needs no word or mark for it, the time and the pieces), who plays it, when it was started and, for one's own, who sees it -->
   <ng-template #about>
     @if (g.status === 'solved') {
-      <div class="small text-success fw-semibold d-flex flex-wrap column-gap-2">
-        <span class="text-nowrap"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>{{ t('jigsawPage.solved') || 'Solved' }}</span>
+      <div class="small d-flex flex-wrap column-gap-2">
         @if (g.elapsedMs && timed()) {
           <ng-container *ngTemplateOutlet="time" />
         }

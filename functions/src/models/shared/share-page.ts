@@ -68,9 +68,9 @@ export class SharePage {
     return `${origin}${SHARE_PATH}/${encodeURIComponent(jigsawId)}/challenge/${encodeURIComponent(playId)}`;
   }
 
-  /** Where a person who presses it goes: the page that shows the round. */
+  /** Where a person who presses it goes: the page that shows the round to somebody from outside, with no menu (`challengeview`, as `pictureview` for a picture; inside the app the page is `/play/challenge`, with a menu). */
   static challengePath(jigsawId: string, playId: string): string {
-    return `/play/challenge/${encodeURIComponent(jigsawId)}/${encodeURIComponent(playId)}`;
+    return `/play/challengeview/${encodeURIComponent(jigsawId)}/${encodeURIComponent(playId)}`;
   }
 
   /** The title of the preview of a challenge: that it is one, which a post with only the card must say by itself, and the name of the picture when the link may show it. */

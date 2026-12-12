@@ -238,6 +238,11 @@ export class Challenges {
     };
   }
 
+  /** How many finished games a card stands for, as the person may see them: the ones it shows and the ones it leaves out. */
+  static gamesOf(card: Pick<ChallengeListing, 'rounds' | 'more'>): number {
+    return card.rounds.length + card.more;
+  }
+
   /** The document as it is stored: only the known fields (a document read from the database is made whole by `fromStored`). */
   static stored(challenge: ChallengeSpec): Omit<ChallengeSpec, 'id'> {
     const summary = (s: ChallengeSummary | undefined): ChallengeSummary | undefined => (s ? { count: s.count, leadId: s.leadId, lastAt: s.lastAt, top: s.top.map((r) => ({ ...r })) } : undefined);

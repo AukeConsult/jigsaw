@@ -140,7 +140,7 @@ describe("the link of a challenge, on a private picture", () => {
     const site = await asSocialSite(SharePage.challengeLink(SITE, p.id, mine.id));
     expect(site.title).toBe("Puzzle challenge – Ours");
     await showsOurPicture(site.card);
-    expect(site.go).toBe(`/play/challenge/${p.id}/${mine.id}`);
+    expect(site.go).toBe(`/play/challengeview/${p.id}/${mine.id}`);
     // the account without a name is made as Take the challenge is pressed
     const unknown = await stranger();
     const theirs = await call("post", `/jigsaw/${p.id}/plays`, unknown, mine.id).send({ userId: unknown, challengeOf: mine.id });

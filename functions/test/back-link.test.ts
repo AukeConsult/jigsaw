@@ -21,7 +21,7 @@ const statement = (name: string): string => {
 const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "aroundAccount", "pictureMenu", "roundMenu", "mineMenu", "publishMenu"];
 /** the menus of the account page and of the pages under it, made by `aroundAccount`, which has Back */
 const ACCOUNT = ["accountMenu", "accountSubMenu"];
-const BROWSING = ["packagesMenu", "packageMenu", "postMenu", "roundsMenu", "pictureRoundsMenu"];
+const BROWSING = ["packagesMenu", "packageMenu", "postMenu", "roundsMenu", "pictureRoundsMenu", "challengeMenu"];
 /** the home page (and what its menu is made of), the puzzle, and the pages with no menu */
 const WITHOUT = ["mainEntries", "listMenu", "jigsawMenu", "nullMenu"];
 
@@ -61,6 +61,14 @@ describe("the way back", () => {
     expect(source("play/helper/helper.html").match(/@else if \(item\.back\)/g)).toHaveLength(2);
     expect(source("play/helper/helper.ts")).toContain("backFromPage(this.location, this.router)");
     expect(source("play/go-back.ts")).toContain("pageBeforeInfo()");
+  });
+
+  it("a shared link leads to a page with no menu, and the same page inside the app has one: of a challenge as of a picture (the address alone says which)", () => {
+    const routes = source("play/play.routes.ts");
+    for (const [outside, inside] of [["pictureview/:id", "picture/:id"], ["challengeview/:jigsawId/:playId", "challenge/:jigsawId/:playId"]]) {
+      expect(routes.split("\n").find((line) => line.includes(`path: '${outside}'`))).toContain("menu: nullMenu");
+      expect(routes.split("\n").find((line) => line.includes(`path: '${inside}'`))).not.toContain("nullMenu");
+    }
   });
 
   it("is on no page itself, only on the sign-in page, which has no menu", () => {

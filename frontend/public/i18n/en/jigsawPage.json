@@ -10,7 +10,6 @@
   "difficulty": "Difficulty",
   "yours": "Yours",
   "someone": "Someone",
-  "solved": "Solved",
   "inPlace": "{{ matched }} of {{ total }} in place",
   "continue": "Continue",
   "look": "Look",
