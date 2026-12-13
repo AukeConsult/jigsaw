@@ -24,7 +24,7 @@ export const cardInfoPreference = (key: string) => preferenceSignal<CardInfo>(ke
   providers: [provideTranslocoScope('jigsawUser')],
   host: { class: 'd-flex gap-4' },
   template: `<ng-container *transloco="let t">
-    @if (view() === 'cards' && cardChoice() && show() !== 'view') {
+    @if (view() === 'cards' && cardChoice() && show() === 'cardInfo') {
       <div class="segmented" role="group" [attr.aria-label]="t('jigsawUser.cardShows') || 'What a card shows'">
         <input id="card-shows-picture" type="radio" class="btn-check" name="card-shows" autocomplete="off" [checked]="cardInfo() === 'picture'" [attr.aria-label]="t('jigsawUser.onlyPicture') || 'Only the picture'" (change)="cardInfo.set('picture')">
         <label class="btn" for="card-shows-picture" [title]="t('jigsawUser.onlyPicture') || 'Only the picture'"><i class="bi bi-image icon-md" aria-hidden="true"></i></label>
@@ -32,7 +32,7 @@ export const cardInfoPreference = (key: string) => preferenceSignal<CardInfo>(ke
         <label class="btn" for="card-shows-info" [title]="t('jigsawUser.withInfo') || 'With info'"><i class="bi bi-card-text icon-md" aria-hidden="true"></i></label>
       </div>
     }
-    @if (show() !== 'cardInfo') {
+    @if (show() === 'view') {
     <div class="segmented" role="group" [attr.aria-label]="t('jigsawUser.view') || 'View'">
       <input id="view-list" type="radio" class="btn-check" name="view" autocomplete="off" [checked]="view() === 'list'" [attr.aria-label]="t('jigsawUser.viewList') || 'List'" (change)="view.set('list')">
       <label class="btn" for="view-list" [title]="t('jigsawUser.viewList') || 'List'"><i class="bi bi-list-ul icon-md" aria-hidden="true"></i></label>
@@ -51,6 +51,6 @@ export class ViewSwitch {
   readonly cardChoice = input(true);
   /** the icon for cards is there (not where the tile size icons beside it mean cards already: My pictures) */
   readonly cardsButton = input(true);
-  /** which part of the switch is drawn: both (to begin with), only what a card shows, or only rows or cards; a page that wants the two apart (My pictures) draws it twice, one of each */
-  readonly show = input<'both' | 'cardInfo' | 'view'>('both');
+  /** which part of the switch is drawn: what a card shows, or rows or cards; a page draws it once for each */
+  readonly show = input.required<'cardInfo' | 'view'>();
 }

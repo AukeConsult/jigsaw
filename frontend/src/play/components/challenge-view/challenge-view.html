@@ -53,7 +53,7 @@
               <p class="mb-2" role="status">{{ t('play.puzzelLogon') || 'Log on to put the puzzle together.' }}</p>
               <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: comeBack }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.logon') || 'Logon' }}</a>
             } @else if (asking()) {
-              <play-have-account [busy]="busy()" (continued)="take(true)" (account)="toAccount($event)" />
+              <play-have-account [busy]="busy()" (continued)="answered()" (account)="toAccount($event)" />
             } @else {
               <button type="button" class="btn btn-main btn-primary" data-tip="take-challenge" [disabled]="busy()" (click)="take()"><i class="bi bi-trophy challenge-take me-1" aria-hidden="true"></i>{{ t('play.challengeTake') || 'Take the challenge' }}</button>
               @if (saysListed()) {

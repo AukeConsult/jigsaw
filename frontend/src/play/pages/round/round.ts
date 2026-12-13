@@ -109,8 +109,12 @@ export class PlayRound implements OnInit {
   private async startIfSent(): Promise<void> {
     const jigsaw = this.jigsaw();
     if (!this.address.queryParamMap.get('take') || !jigsaw || !this.users.acting()) return;
+    await this.goOn(this.state() === 'choose' ? Plays.choiceFromQuery(jigsaw, Object.fromEntries(this.address.queryParamMap.keys.map((key) => [key, this.address.queryParamMap.get(key)]))) ?? undefined : undefined);
+  }
+
+  /** A ready jigsaw that is not solved is opened; a picture starts with the choice that waits, when there is one. */
+  private async goOn(choice?: PlayChoice): Promise<void> {
     if (this.state() === 'choose') {
-      const choice = Plays.choiceFromQuery(jigsaw, Object.fromEntries(this.address.queryParamMap.keys.map((key) => [key, this.address.queryParamMap.get(key)])));
       if (choice) await this.start(choice, true);
     } else if (this.state() === 'view' && this.played() !== 'solved') {
       await this.openPuzzle(true);
@@ -153,10 +157,19 @@ export class PlayRound implements OnInit {
   /** a puzzle is about to be started by somebody with no account here, or one without a name, and they are asked whether they have an account (the choice made waits; null: not asked now) */
   protected readonly asking = signal<{ choice?: PlayChoice } | null>(null);
 
-  /** No, continue: the account without a name is made and the round started. */
+  /** The question is answered and somebody plays: the page is read for that account first (they may have a round going already), then what was pressed is done. */
   protected async asVisitor(): Promise<void> {
     const waiting = this.asking();
-    if (waiting) await this.start(waiting.choice, true);
+    if (!waiting) return;
+    this.asking.set(null);
+    try {
+      if (!(await this.users.ensure())) return;
+    } catch (err) {
+      return this.error.set(refusalText(err, tr('jigsawPage.couldNotStart', 'Could not start a game: try again.')));
+    }
+    this.state.set('opening'); // (a round that is going is gone to by the reading itself)
+    await this.read();
+    await this.goOn(waiting.choice);
   }
 
   /** To the sign-in page, to log in or on creating a sign-in (`signup`, `LogonLanding.toLogin`): and back here when an account with a name plays. */
@@ -170,7 +183,7 @@ export class PlayRound implements OnInit {
   /** the ready jigsaw is opened: the puzzle starts a round, goes on with the one going, or shows the solved one. A visitor's first round is started here, so that the account is made only when it is asked for. */
   protected async openPuzzle(answered = false): Promise<void> {
     if (this.visitor() && this.played() === 'new') return this.start(undefined, answered);
-    await this.followFromFeed();
+    if (this.played() !== 'solved') await this.followFromFeed(); // (looking at a solved one is not starting to play it)
     await this.router.navigate(['/play/jigsaw', this.id], { replaceUrl: true });
   }
 

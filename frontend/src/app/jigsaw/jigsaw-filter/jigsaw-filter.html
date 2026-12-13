@@ -1,6 +1,6 @@
 <ng-container *transloco="let t">
   <!-- every choice is a row of small buttons (`choice-group` in styles.scss, the same format as the forms), the chosen ones filled, with how many jigsaws each has -->
-  @if (shows('kinds') && showKinds()) {
+  @if (showKinds()) {
     <!-- what the tile is: a picture (cut in each round), a ready cut (a jigsaw cut already), a package, or From my packages (the pictures of the packages the person has added). Only the ones there are, and only while there are two to choose between: any of them; none or all is everything -->
     <fieldset class="mb-2">
       <legend class="form-label">{{ t('jigsawList.kind') || 'Type' }}</legend>
@@ -11,7 +11,7 @@
       </div>
     </fieldset>
   }
-  @if (shows('categories') && shownCategories().length) {
+  @if (shownCategories().length) {
     <fieldset class="mb-2">
       <legend class="form-label">{{ t('jigsawList.category') || 'Category' }}</legend>
       <div class="choice-group">
@@ -32,27 +32,7 @@
       </fieldset>
     }
   }
-  @if (shows('sizes') && shownSizes().length) {
-    <fieldset class="mb-2">
-      <legend class="form-label">{{ t('jigsawList.size') || 'Size' }}</legend>
-      <div class="choice-group">
-        @for (s of shownSizes(); track s.key) {
-          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('sizes', s.key)" [class.btn-outline-secondary]="!chosen('sizes', s.key)" [attr.aria-pressed]="chosen('sizes', s.key)" (click)="toggle('sizes', s.key)">{{ t('jigsawList.sizes.' + s.key) || s.key }}@if (chosen('sizes', s.key)) {<span class="choice-count">{{ count('sizes', s.key) }}</span>}</button>
-        }
-      </div>
-    </fieldset>
-  }
-  @if (shows('difficulties') && shownDifficulties().length) {
-    <fieldset class="mb-2">
-      <legend class="form-label">{{ t('jigsawList.difficulty') || 'Difficulty' }}</legend>
-      <div class="choice-group">
-        @for (d of shownDifficulties(); track d.key) {
-          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('difficulties', d.key)" [class.btn-outline-secondary]="!chosen('difficulties', d.key)" [attr.aria-pressed]="chosen('difficulties', d.key)" (click)="toggle('difficulties', d.key)">{{ t('jigsawLevels.snap.' + d.key) || d.key }}@if (chosen('difficulties', d.key)) {<span class="choice-count">{{ count('difficulties', d.key) }}</span>}</button>
-        }
-      </div>
-    </fieldset>
-  }
-  @if (shows('motives') && shownMotives().length) {
+  @if (shownMotives().length) {
     <!-- the motive difficulty: how hard the picture itself is, a property of the jigsaw like its difficulty -->
     <fieldset class="mb-2">
       <legend class="form-label">{{ t('jigsawList.motive') || 'Motive difficulty' }}</legend>
@@ -63,7 +43,7 @@
       </div>
     </fieldset>
   }
-  @if (shows('owners') && shownOwners().length) {
+  @if (shownOwners().length) {
     <fieldset class="mb-2">
       <legend class="form-label">{{ t('jigsawList.owner') || 'Publisher' }} <span class="text-body-secondary">{{ t('jigsawList.ownersHelp', { max: maxOwners }) || '(choose one or more)' }}</span></legend>
       <div class="choice-group">

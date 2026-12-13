@@ -29,10 +29,6 @@
         <button type="button" class="nav-link d-flex align-items-center gap-1" [title]="label" (click)="showTips()">
           <span class="menu-icon"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span><span class="fit-label" [class.menu-label]="!upright()">{{ label }}</span>
         </button>
-      } @else if (item.showTips) {
-        <button type="button" class="list-group-item list-group-item-action" (click)="showTips()">
-          <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span>{{ item.key ? (t(item.key) || item.english) : '' }}
-        </button>
       } @else if (item.language) {
         <app-language-select [inBar]="docked()" [wordUnder]="!upright()" />
       } @else if (item.route) {
@@ -66,6 +62,10 @@
         </button>
       } @else if (item.photo) {
         <button type="button" class="list-group-item list-group-item-action" [attr.data-tip]="tipOf(item)" (click)="takePhoto()">
+          <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span>{{ item.key ? (t(item.key) || item.english) : '' }}
+        </button>
+      } @else if (item.showTips) {
+        <button type="button" class="list-group-item list-group-item-action" (click)="showTips()">
           <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span>{{ item.key ? (t(item.key) || item.english) : '' }}
         </button>
       } @else if (item.language) {

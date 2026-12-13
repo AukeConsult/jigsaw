@@ -110,6 +110,8 @@ export class JigsawBatch implements OnDestroy {
   readonly made = computed(() => this.items().filter((i) => i.jigsaw).length);
   readonly classified = computed(() => this.items().filter((i) => i.classified).length);
   readonly failed = computed(() => this.items().filter((i) => i.state === 'failed').length);
+  /** what a press makes: those that wait, and those that failed and are tried again */
+  readonly toMake = computed(() => this.waiting() + this.failed());
   /** something was done: the summary is shown */
   readonly finished = computed(() => !this.running() && this.items().length > 0 && this.waiting() === 0);
 

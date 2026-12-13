@@ -27,21 +27,12 @@ export class FavoritesService extends ActingIds {
   async toggle(jigsawId: string): Promise<void> {
     if (!this.available()) return;
     const on = !this.ids().has(jigsawId);
-    this.set(jigsawId, on);
+    this.hold(jigsawId, on);
     try {
       const url = `${environment.jigsawApi}/jigsaw-favorites/${encodeURIComponent(jigsawId)}`;
       await firstValueFrom(on ? this.http.put(url, null) : this.http.delete(url));
     } catch {
-      this.set(jigsawId, !on); // it was not kept: the heart is as it was
+      this.hold(jigsawId, !on); // it was not kept: the heart is as it was
     }
-  }
-
-  private set(jigsawId: string, on: boolean): void {
-    this.ids.update((now) => {
-      const next = new Set(now);
-      if (on) next.add(jigsawId);
-      else next.delete(jigsawId);
-      return next;
-    });
   }
 }

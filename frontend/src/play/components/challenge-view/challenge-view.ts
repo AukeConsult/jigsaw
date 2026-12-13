@@ -64,6 +64,8 @@ export class ChallengeView implements OnInit {
   readonly outside = input(false);
   /** there is Cancel under the button (inside the app), and the frame says where it goes back to (`cancelled`) */
   readonly canCancel = input(false);
+  /** shown in place of everybody's rounds (the address does not say so then) */
+  readonly fromRounds = input(false);
   readonly cancelled = output<void>();
 
   protected readonly state = signal<'reading' | 'shown' | 'gone' | 'failed'>('reading');
@@ -104,8 +106,25 @@ export class ChallengeView implements OnInit {
   async ngOnInit(): Promise<void> {
     keepChallengeRound(this.jigsawId(), this.playId()); // before anything of the picture is asked for
     await this.read();
-    // back from logging in or choosing an account for this: the round starts now (nothing starts when it can not be taken: the page says why)
-    if (this.address.queryParamMap.get('take') && this.state() === 'shown' && this.needs() === null && this.users.acting() && !this.stopped()) await this.take(true);
+    // back from logging in or choosing an account for this: the round starts now
+    if (this.address.queryParamMap.get('take')) await this.takeAtOnce();
+  }
+
+  /** The round starts without a press: only for an account that plays and can take it (else the page says why). */
+  private async takeAtOnce(): Promise<void> {
+    if (this.state() === 'shown' && this.needs() === null && this.users.acting() && !this.stopped()) await this.take(true);
+  }
+
+  /** The question is answered and somebody plays: the page is read for that account first (they may have a round of the picture going), then it is taken. */
+  protected async answered(): Promise<void> {
+    this.asking.set(false);
+    try {
+      if (!(await this.users.ensure())) return;
+    } catch (err) {
+      return this.error.set(refusalText(err, tr('jigsawPage.couldNotStart', 'Could not start a game: try again.')));
+    }
+    await this.read();
+    await this.takeAtOnce();
   }
 
   /** Reads the round and what the person has of the picture (again when a round of theirs was deleted in the list: it may be the challenge itself, or the one the button opened). */
@@ -162,8 +181,8 @@ export class ChallengeView implements OnInit {
   /** the puzzle of the round, welcomed as a challenge taken. The puzzle is told which round: one with no piece moved is not in the lists. */
   private async openRound(jigsawId: string, roundId: string): Promise<void> {
     this.view.takeChallenge();
-    const from = this.address.queryParamMap.get('from') === 'rounds' ? { from: 'rounds' } : {}; // the puzzle then has the way back to everybody's rounds
-    await this.router.navigate(['/play/jigsaw', jigsawId], { queryParams: { round: roundId, ...from }, replaceUrl: true });
+    const from = this.fromRounds() || this.address.queryParamMap.get('from') === 'rounds' ? { from: 'rounds' } : {}; // the puzzle then has the way back to everybody's rounds
+    await this.router.navigate(['/play/jigsaw', jigsawId], { queryParams: { round: roundId, ...from }, replaceUrl: !this.fromRounds() }); // (shown in place of the list: the list stays in the history)
   }
 
   /** To the sign-in page, to log in or on creating a sign-in (`signup`, `LogonLanding.toLogin`): and back here when an account with a name plays. */

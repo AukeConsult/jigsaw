@@ -60,9 +60,10 @@ export class LicensePage {
     // back from the page of a bank (Stripe says in the address how it went): taken out of the address, so it is not read again
     const back = inject(ActivatedRoute).snapshot.queryParamMap.get('redirect_status');
     if (back) void this.router.navigate([], { queryParams: {}, replaceUrl: true });
-    // read again when another account plays
+    // read again when another account plays (the id: a save of the account must not close Stripe's form)
+    const accountId = computed(() => this.users.acting()?.id ?? null);
     effect(() => {
-      const account = this.users.acting()?.id ?? null;
+      const account = accountId();
       if (this.ready()) untracked(() => void this.read(account));
     });
     void this.start(back);
@@ -126,6 +127,7 @@ export class LicensePage {
       this.checkout.set(checkout);
     } catch {
       this.note.set('notStarted');
+      void this.read(this.users.acting()?.id ?? null); // refused, maybe for a payment that is being processed: the page shows that
     } finally {
       this.starting.set(false);
     }

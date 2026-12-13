@@ -47,13 +47,4 @@ export class FollowsService extends ActingIds {
   shown(): Promise<FollowedShown> {
     return firstValueFrom(this.http.get<FollowedShown>(`${this.url}/shown`));
   }
-
-  private hold(key: string, on: boolean): void {
-    this.ids.update((now) => {
-      const next = new Set(now);
-      if (on) next.add(key);
-      else next.delete(key);
-      return next;
-    });
-  }
 }

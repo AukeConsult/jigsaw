@@ -193,7 +193,7 @@ export class JigsawUsers {
   }
 
   /**
-   * What a change of a user is, from a request: only the fields that are there are changed; an empty e-mail address (or null) takes the address away. The change as it is
+   * What a change of a user is, from a request: only the fields that are there are changed. The change as it is
    * to be made, or the reason it is not allowed.
    */
   static change(input: { [field in keyof UserEdit]?: unknown } | null | undefined): { change: UserEdit } | { error: string } {
@@ -256,7 +256,7 @@ export class JigsawUsers {
       if (typeof body.pictureEffects !== 'boolean') return { error: 'The effects on pictures are on or off.' };
       change.pictureEffects = body.pictureEffects;
     }
-    return Object.keys(change).length ? { change } : { error: 'Say what to change: the account name, the alias, the language, the picture, the filter of the list, the play area, the text, the size of the tiles, their effects, the menu or the home page.' };
+    return Object.keys(change).length ? { change } : { error: 'Say what to change: the account name, the alias, the language, the country, the picture, the filter of the list, the play area, the text, the size of the tiles, their effects, the menu or the home page.' };
   }
 
   /** The order of the accounts in a list: the one used last first; those never used after those that were, newest made first; then by name. */
@@ -291,16 +291,10 @@ export class JigsawUsers {
     return { username: JigsawUsers.normalised(input.username), name: input.name.trim(), language: JigsawLanguages.is(input.language) ? input.language : '', createdAt };
   }
 
-  /** The user as the API tells it to anyone: without the e-mail address, which is private, without the verified accounts (`protected` says there are some), and without the country unless the one who asks is the account itself. */
+  /** The user as the API tells it to anyone: without the verified accounts (`protected` says there are some), and without the country unless the one who asks is the account itself. */
   static publicOf(user: JigsawUserSpec, asker?: string): Omit<JigsawUserSpec, 'firebaseUids' | 'license'> {
     const { firebaseUids: _accounts, license: _license, country, ...open } = user;
     return { ...open, ...(country && asker === user.id ? { country } : {}), ...(JigsawUsers.requiresLogon(user) ? { protected: true } : {}) };
-  }
-
-  /** The user as the person who made it gets it back: the e-mail address too, but never the verified accounts. */
-  static ownerView(user: JigsawUserSpec): Omit<JigsawUserSpec, 'firebaseUids' | 'license'> {
-    const { firebaseUids: _accounts, license: _license, ...rest } = user;
-    return { ...rest, ...(JigsawUsers.requiresLogon(user) ? { protected: true } : {}) };
   }
 
   /**

@@ -1,14 +1,19 @@
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 import { JigsawFilter, JigsawFilters } from '../app/models/shared/jigsaw-filter';
 import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
-import { readFinderPreferences, writeFinderPreferences } from '../app/jigsaw/jigsaw-finder/finder-preferences';
-import { forgetPreference } from '../app/core/preferences';
+import { forgetPreference, readPreference, writePreference } from '../app/core/preferences';
 
 /** Where the app keeps what the picture list is filtered by, on the device (rule 12 of `CLAUDE.md`): a fast start, and it works when nobody plays. */
 const PLAY_LIST_KEY = 'play.list';
 
 /** The filter kept on this device is forgotten (a sign-out): it was the choice of the one who left. */
 export const forgetPlayList = (): void => forgetPreference(PLAY_LIST_KEY);
+
+const isKept = (value: unknown): value is { filter: JigsawFilter } => JigsawFilters.is((value as { filter?: unknown } | null)?.filter);
+
+/** The filter kept on the device (everything, when nothing was kept or it is not a filter). What was kept before a choice was there gets it empty. */
+const readKept = (): JigsawFilter => ({ ...JigsawFilters.empty(), ...readPreference(PLAY_LIST_KEY, { filter: JigsawFilters.empty() }, isKept).filter });
+const writeKept = (filter: JigsawFilter): void => writePreference(PLAY_LIST_KEY, { filter });
 
 /** how long after the last choice it is kept with the user (one choice after another is one save) */
 const SAVE_PAUSE_MS = 800;
@@ -26,7 +31,7 @@ export class PlayListFilter {
   private readonly users = inject(JigsawUserService);
 
   /** what the list is filtered by now (everything, when nothing was chosen) */
-  readonly filter = signal<JigsawFilter>(readFinderPreferences(PLAY_LIST_KEY).filter);
+  readonly filter = signal<JigsawFilter>(readKept());
 
   /** the user has been read, and what belongs to the user is taken: ask this before reading the filter for the list */
   readonly ready: Promise<void>;
@@ -50,7 +55,7 @@ export class PlayListFilter {
   set(filter: JigsawFilter): void {
     if (filter === this.filter()) return;
     this.filter.set(filter);
-    writeFinderPreferences(PLAY_LIST_KEY, { view: 'cards', filter });
+    writeKept(filter);
     clearTimeout(this.timer);
     this.timer = setTimeout(() => void this.users.keep({ listFilter: this.filter() }), SAVE_PAUSE_MS);
   }
@@ -78,6 +83,6 @@ export class PlayListFilter {
   /** the filter is taken from somewhere else (the user): kept on the device, and not saved again */
   private keep(filter: JigsawFilter): void {
     this.filter.set(filter);
-    writeFinderPreferences(PLAY_LIST_KEY, { view: 'cards', filter });
+    writeKept(filter);
   }
 }

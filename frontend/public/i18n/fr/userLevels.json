@@ -15,7 +15,6 @@
   },
   "needsLogin": "Le compte est ouvert à tous : il ne peut être qu’utilisateur.",
   "you": "Vous",
-  "couldNotSave": "Impossible d'enregistrer le niveau : réessayez.",
   "couldNotRead": "Impossible de lire les comptes.",
   "loading": "Lecture des comptes…",
   "account": {

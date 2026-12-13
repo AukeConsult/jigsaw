@@ -60,11 +60,11 @@ export class FeedEngine {
    * package the person has added (whatever its time: what a person has got stays theirs), and none of a package they made: its tile stands for them (`HomeFeed.lists`; with `favorites` or `solved` those are among them too). With `favorites`, those the person
    * has ticked, **what a follow of theirs reaches, also when it is owner public** (`followed`, which also places it as class A), with `solved`, those the person has solved (none for nobody). With them come **the packages the person has added** (`added`), which make a picture match From my packages (`JigsawSearch.matches`).
    */
-  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred">, account?: string): Promise<{ listed: JigsawSummary[]; added: ReadonlySet<string>; followed: Followed }> {
+  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred">, following: Promise<Followed>, account?: string): Promise<{ listed: JigsawSummary[]; added: ReadonlySet<string>; followed: Followed }> {
     const { search, owners, favorites, roundsOf, packagesOf, playedCounts } = this.sources;
     // the page of one account: its front page and public pictures, those of its packages behind their tiles; the same for everybody, the owner too
-    if (account) return { listed: (await search.ofOwner(account, SEARCH_MAX_READ)).filter((j) => !JigsawVisibilities.restricted(j.visibility) && !j.packageId), added: new Set(), followed: Follows.NOTHING };
-    const [all, mine, followed] = await Promise.all([search.load(owners, SEARCH_MAX_READ), only.favorites && me ? favorites(me) : Promise.resolve([] as string[]), this.followed(me)]);
+    if (account) return { listed: (await search.ofOwner(account, SEARCH_MAX_READ)).filter((j) => JigsawVisibilities.listedAlone(j)), added: new Set(), followed: Follows.NOTHING };
+    const [all, mine, followed] = await Promise.all([search.load(owners, SEARCH_MAX_READ), only.favorites && me ? favorites(me) : Promise.resolve([] as string[]), following]);
     const candidates = all.filter((j) => Grades.isPublic(j));
     // the person's packages are asked only when there is a picture of a package to ask about
     const { got, made } = candidates.some((j) => j.packageId) ? await packagesOf(me) : { got: new Set<string>(), made: new Set<string>() };
@@ -96,14 +96,15 @@ export class FeedEngine {
   }
 
   /** Fetch, allow and filter the pictures: all that match, the newest first. */
-  private async found(me: string | undefined, query: JigsawQuery, account?: string): Promise<{ items: JigsawSummary[]; followed: Followed }> {
-    const { listed, added, followed } = await this.pictures(me, query, account);
+  private async found(me: string | undefined, query: JigsawQuery, following: Promise<Followed>, account?: string): Promise<{ items: JigsawSummary[]; followed: Followed }> {
+    const { listed, added, followed } = await this.pictures(me, query, following, account);
     return { items: listed.filter((j) => JigsawSearch.matches(j, query, added, followed)), followed };
   }
 
   /** The counts of a filter, over what the home page shows: the pictures and the packages. */
   async facets(me: string | undefined, query: JigsawQuery): Promise<JigsawFacets> {
-    const [{ listed, added, followed }, packages] = await Promise.all([this.pictures(me, query), this.tiles(me, (tile) => tile.kind === "package")]);
+    const following = this.followed(me);
+    const [{ listed, added, followed }, packages] = await Promise.all([this.pictures(me, query, following), this.tiles(me, (tile) => tile.kind === "package", following)]);
     const found = packages.map((p) => p.tile as PackageItem);
     return HomeFeed.counted(JigsawSearch.facets(listed, query, added, followed), found, query, this.followedTiles(found, followed));
   }
@@ -117,12 +118,12 @@ export class FeedEngine {
    * The other tiles this person may see, those `wanted`: the ones that are right and on show now (`FeedItems.shown`), without the packages they have added (their pictures are in the list) and without a
    * package that has no picture to show. A package they made is there, added or not: it stands for its pictures. Each with what is sent of it.
    */
-  private async tiles(me: string | undefined, wanted: (tile: FeedItem, followed: boolean) => boolean, admin = false, account?: string): Promise<{ tile: FeedItem; sent: object }[]> {
+  private async tiles(me: string | undefined, wanted: (tile: FeedItem, followed: boolean) => boolean, following: Promise<Followed>, admin = false, account?: string): Promise<{ tile: FeedItem; sent: object }[]> {
     const sources = this.tileSources;
     if (!sources) return [];
     // only a publisher or an admin makes packages: the page of any other account has none (those of one that was a publisher once stay where they were)
     if (account && !(await sources.publishes(account))) return [];
-    const [read, followed] = await Promise.all([Promise.all(sources.documents.map((source) => source())), account ? Promise.resolve(Follows.NOTHING) : this.followed(me)]);
+    const [read, followed] = await Promise.all([Promise.all(sources.documents.map((source) => source())), following]);
     const documents = read.flat() as Record<string, unknown>[];
     const theirs = (tile: FeedItem) => tile.kind === "package" && Follows.reaches(followed, (tile as PackageItem).data);
     // only public tiles are on the home page: an owner public one is found elsewhere (the list of packages), a private one is its owner's, in their own lists, and a hidden one nobody's
@@ -144,7 +145,8 @@ export class FeedEngine {
    */
   async home(me: string | undefined, query: JigsawQuery, account?: string): Promise<HomeAnswer> {
     const admin = await this.sources.isAdmin(me);
-    const [{ items: found, followed }, tiles] = await Promise.all([this.found(me, query, account), this.tiles(me, (tile, followed) => tile.matchesFilter(query, followed), admin, account)]);
+    const following = account ? Promise.resolve(Follows.NOTHING) : this.followed(me); // (the page of one account is the same for everybody)
+    const [{ items: found, followed }, tiles] = await Promise.all([this.found(me, query, following, account), this.tiles(me, (tile, followed) => tile.matchesFilter(query, followed), following, admin, account)]);
     const rank = (jigsaw: JigsawSummary) => (Follows.reaches(followed, jigsaw) ? 0 : Grades.rank(jigsaw)); // what is followed comes with class A
     // the time a picture is ordered by is shaken by the seed of the question (`HomeShake`; none: when it was made), the same for the order of the pictures and for where the packages go among them
     const moment = (jigsaw: JigsawSummary) => HomeShake.time(jigsaw.createdAt, jigsaw.id, query.seed);

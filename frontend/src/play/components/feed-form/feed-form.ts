@@ -126,8 +126,6 @@ export class PlayFeedForm implements OnInit, OnDestroy {
   /** how the last save went: the tile is saved, and what happened to the translation */
   protected readonly saved = signal<TranslationResult | null>(null);
 
-  /** "Advanced" is open: kept on the device */
-
   ngOnInit(): void {
     this.id.set(this.itemId());
     const id = this.id();

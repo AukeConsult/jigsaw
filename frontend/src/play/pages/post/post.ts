@@ -1,5 +1,7 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { map } from 'rxjs';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { renderMarkdown } from '../../../app/core/markdown';
 import { LanguageService } from '../../../app/core/language.service';
@@ -26,7 +28,9 @@ import { FEED_PATHS } from '../feed/feed-kind';
   templateUrl: './post.html',
 })
 export class PlayPost {
-  private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id') ?? '';
+  private readonly address = inject(ActivatedRoute);
+  /** the post of the address (a link in a post may lead to another one: the page is then reused) */
+  private readonly id = toSignal(this.address.paramMap.pipe(map((params) => params.get('id') ?? '')), { initialValue: this.address.snapshot.paramMap.get('id') ?? '' });
   private readonly feed = inject(FeedService);
   private readonly pictures = inject(JigsawImageService);
   private readonly covers = new PackageCovers(this.feed);
@@ -59,21 +63,27 @@ export class PlayPost {
   constructor() {
     const ready = this.users.load(); // who asks is known before the post is asked for (a private post is read by its owner)
     effect(() => {
-      const language = this.language();
-      untracked(() => void ready.then(() => this.open(language)));
+      const [id, language] = [this.id(), this.language()];
+      untracked(() => void ready.then(() => this.open(id, language)));
     });
   }
 
-  private async open(language: string): Promise<void> {
+  private async open(id: string, language: string): Promise<void> {
     const turn = ++this.asked;
-    const found = await this.feed.post(this.id, language);
+    if (this.read() && this.read()!.item.id !== id) {
+      this.read.set(null);
+      this.loading.set(true);
+      this.translating.set(false);
+      this.drawn = undefined;
+    }
+    const found = await this.feed.post(id, language);
     if (turn !== this.asked) return;
     this.read.set(found);
     this.loading.set(false);
     if (!found || found.body.language === language) return;
     // the language has no text yet (it was added after the post was saved): the master's is shown, and the service makes the one asked
     this.translating.set(true);
-    const made = await this.feed.translatePost(this.id, language);
+    const made = await this.feed.translatePost(id, language);
     if (turn !== this.asked) return;
     this.translating.set(false);
     if (made) this.read.update((now) => (now ? { ...now, body: { language: made.language, markdown: made.markdown, by: made.by } } : now));
@@ -83,7 +93,7 @@ export class PlayPost {
   protected html(markdown: string, label: string, packageLabel: string): string {
     if (this.drawn?.markdown === markdown && this.drawn.label === label + packageLabel + this.covers.size()) return this.drawn.html;
     this.covers.want(markdown);
-    const html = renderMarkdown(markdown, postContext(this.feed, this.pictures, this.id, label, packageLabel, this.covers));
+    const html = renderMarkdown(markdown, postContext(this.feed, this.pictures, this.id(), label, packageLabel, this.covers));
     this.drawn = { markdown, label: label + packageLabel + this.covers.size(), html };
     return html;
   }

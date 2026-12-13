@@ -50,7 +50,7 @@
         </div>
       </fieldset>
       <!-- the name, in the card: the text with a small pencil; a press on the text or the pencil makes it a field to type in -->
-      <div draft-title [attr.inert]="n.inert() ? '' : null">
+      <div draft-title [attr.inert]="n.readOnly() ? '' : null">
         @if (editingName()) {
           <input id="play-picture-name" name="name" class="form-control form-control-lg text-input-name" type="text" [attr.maxlength]="maxName" required [attr.aria-label]="t('jigsawNew.name') || 'Name'"
                  [attr.placeholder]="t('play.picture.namePlaceholder') || 'Name of the picture'" [value]="n.name()" (input)="n.name.set($any($event.target).value)" (blur)="doneName()" (keydown.enter)="$any($event.target).blur()">
@@ -59,7 +59,7 @@
         }
       </div>
       <!-- the description, in the card, the same way -->
-      <div draft-description [attr.inert]="n.inert() ? '' : null">
+      <div draft-description [attr.inert]="n.readOnly() ? '' : null">
         @if (editingDescription()) {
           <textarea id="play-picture-description" name="description" class="form-control text-input" rows="3" [attr.maxlength]="maxDescription" [attr.aria-label]="t('jigsawNew.description') || 'Description'"
                     [attr.placeholder]="t('jigsawNew.descriptionPlaceholder') || 'A place, a day, a memory…'" [value]="n.description()" (input)="n.description.set($any($event.target).value)" (blur)="editingDescription.set(false)"></textarea>
@@ -69,7 +69,7 @@
         <!-- the base language of the picture: the words are written in it, whatever language the app is shown in -->
         <p class="form-text mt-1 mb-0"><img class="flag me-1" [src]="'flags/' + n.language() + '.svg'" alt="" width="24" height="16">{{ t('jigsawNew.writtenIn', { language: n.languageName() }) || 'Write the name and description in ' + n.languageName() + '. They are translated when saved.' }}</p>
       </div>
-      <div draft-under-picture [attr.inert]="n.inert() ? '' : null">
+      <div draft-under-picture [attr.inert]="n.readOnly() ? '' : null">
         <!-- the size of the picture, under the picture it is about: one choice, the same for a picture and for a ready jigsaw -->
         <select id="play-size" name="size" class="form-select form-select-sm mb-1" [disabled]="!n.canChangePicture()" [attr.aria-label]="t('jigsawNew.size') || 'Size'" (change)="n.chooseSize($any($event.target).value)">
           <option value="whole" [selected]="n.sizeKey() === 'whole'">{{ t('jigsawNew.sizes.whole') || 'The whole picture' }}</option>
@@ -82,7 +82,7 @@
       <div draft class="mb-3">
         <details class="more-options" [open]="advancedOpen() || showFound()">
           <summary class="link-action" (click)="$event.preventDefault(); toggleAdvanced()"><i class="bi bi-chevron-right more-options-icon" aria-hidden="true"></i>{{ t('play.advanced') || 'Advanced' }}</summary>
-          <div class="pt-2" [attr.inert]="n.inert() ? '' : null">
+          <div class="pt-2" [attr.inert]="n.readOnly() ? '' : null">
             <!-- the categories are chosen in the card itself: the chosen ones are the lit ones -->
             <div class="mb-3"><app-category-picker class="choice-block" [(selected)]="n.categories" /></div>
             <!-- the motive difficulty, in the same form as the categories: a row of small buttons, the chosen one lit (pressed again, it is not said) -->
@@ -187,7 +187,7 @@
         }
         }
       </div>
-      <app-visibility-choice draft [attr.inert]="n.inert() ? '' : null" [(visibility)]="n.visibility" [inPackage]="n.inPackage()" [ownerKnown]="!!n.ownerUid() || mayBecomeAnonymous()" [newTab]="!n.editId()" />
+      <app-visibility-choice draft [attr.inert]="n.readOnly() ? '' : null" [(visibility)]="n.visibility" [inPackage]="n.inPackage()" [ownerKnown]="!!n.ownerUid() || mayBecomeAnonymous()" [newTab]="!n.editId()" />
       <!-- the one thing worth saying about who sees it: what Hidden does -->
       <div draft class="form-text mb-3">{{ t('play.hiddenHelp') || 'Hidden: the picture is removed from the home page.' }}</div>
     </app-jigsaw-header>

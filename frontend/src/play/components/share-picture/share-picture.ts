@@ -23,7 +23,7 @@ import { SharePage } from '../../../app/models/shared/share-page';
       @if (asks() || link()) {
         <!-- on a picture: in its upper right corner (of the frame round it, which the page positions) -->
         <div [class]="onPicture() && !iconOnly() ? 'position-absolute top-0 end-0 m-2' : ''">
-          <app-share-button [url]="link() ?? ''" [name]="sent().title" [words]="sent().text" [onPicture]="onPicture()" [iconOnly]="iconOnly()" [needsAccount]="asks()" />
+          <app-share-button [url]="link() ?? ''" [subject]="id()" [name]="sent().title" [words]="sent().text" [onPicture]="onPicture()" [iconOnly]="iconOnly()" [needsAccount]="asks()" />
         </div>
       }
     </ng-container>
@@ -65,7 +65,7 @@ export class SharePicture {
   });
 
   /** the picture and whether it is a private picture of one's own: these two only (a save that changes the name makes a new `jigsaw`, which must not make the Share button go away and fetch the key again) */
-  private readonly id = computed(() => this.jigsaw().id);
+  protected readonly id = computed(() => this.jigsaw().id);
   private readonly ownPrivate = computed(() => {
     const jigsaw = this.jigsaw();
     const me = this.users.acting()?.id;

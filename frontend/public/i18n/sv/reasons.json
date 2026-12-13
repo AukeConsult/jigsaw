@@ -63,6 +63,7 @@
   "hasLicense": "Kontot har redan licensen.",
   "noLimits": "Kontot har inga gränser: det behöver ingen licens.",
   "payingOff": "Det går inte att betala just nu.",
+  "paymentProcessing": "En betalning behandlas: vänta tills den har gått igenom.",
   "expiresFirst": "Den går ut innan den ska börja visas.",
   "titleLength": "En titel på 1 till {{max}} tecken.",
   "infoWords": "Texten i ett blogginlägg: 1 till {{max}} tecken.",

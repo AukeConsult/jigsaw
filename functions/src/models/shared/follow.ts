@@ -1,3 +1,4 @@
+import { JigsawVisibilities } from './jigsaw-settings';
 // Following: an account follows another account, or one picture of another account, to have it on its own home page. Kept in the collection `jigsaw-follows`, one document for each follower and what is followed,
 // so pressing Follow twice is the same as pressing it once, and Unfollow is deleting the document. **Who follows whom is told to nobody but the follower**, and the followed are not notified. A follow goes when
 // what it names is deleted (the picture, or the account), and when the follower is. A follower's follows are asked for by the follower, and the follows of something by what is followed (one equality each, so no composite index).
@@ -61,16 +62,12 @@ export class Follows {
     return { accounts: named('account'), pictures: named('picture') };
   }
 
-  static any(followed: Followed): boolean {
-    return followed.accounts.size > 0 || followed.pictures.size > 0;
-  }
-
   /**
    * **Whether a picture or a package is on the follower's home page because of a follow**: the account it is from is followed, or (a picture) the picture itself. **Never a private or hidden one**: following gives
    * what is public and owner public, no more. A picture of a package is not reached this way: it is the package that is had or not.
    */
   static reaches(followed: Followed, item: { id?: string; ownerUid?: string; visibility?: string; packageId?: string }): boolean {
-    if (item.visibility === 'owner' || item.visibility === 'hidden' || item.packageId) return false;
+    if (!JigsawVisibilities.listedAlone(item)) return false;
     return followed.accounts.has(item.ownerUid ?? '') || followed.pictures.has(item.id ?? '');
   }
 }

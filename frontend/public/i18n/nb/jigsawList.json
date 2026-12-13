@@ -11,15 +11,7 @@
     "followed": "Fra dem jeg følger"
   },
   "category": "Kategori",
-  "size": "Størrelse",
-  "sizes": {
-    "small": "Liten (opptil 48 brikker)",
-    "medium": "Middels (49-150)",
-    "large": "Stor (151-352)",
-    "huge": "Veldig stor (353 eller flere)"
-  },
   "owner": "Utgiver",
-  "more": "Vis flere",
   "go": "Vis forsiden",
   "findTitle": "Filtrer bilder",
   "matchOne": "{{ count }} bilde passer",
@@ -28,7 +20,6 @@
   "packageMatchMany": "{{ count }} pakker passer",
   "ownersHelp": "(velg en eller flere, opptil {{ max }})",
   "noOwner": "Ingen eier",
-  "details": "Detaljer",
   "motive": "Motivets vanskelighet",
   "choosePieces": "Velg brikker",
   "choosePiecesTitle": "Antall brikker og vanskelighetsgrad velges når du starter et spill",

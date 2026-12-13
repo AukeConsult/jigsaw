@@ -101,7 +101,7 @@ describe("JigsawUsers (the verified accounts of a user)", () => {
     const open = JigsawUsers.publicOf(user);
     expect(open).toMatchObject({ protected: true });
     expect(JSON.stringify(open)).not.toMatch(/secret-uid|firebaseUids/);
-    const own = JigsawUsers.ownerView(user);
+    const own = JigsawUsers.publicOf(user, user.id);
     expect(own).toMatchObject({ protected: true });
     expect(JSON.stringify(own)).not.toMatch(/secret-uid|firebaseUids/);
     expect(JigsawUsers.publicOf({ ...user, firebaseUids: undefined })).not.toHaveProperty("protected");

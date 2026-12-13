@@ -11,15 +11,7 @@
     "followed": "From those I follow"
   },
   "category": "Category",
-  "size": "Size",
-  "sizes": {
-    "small": "Small (up to 48 pieces)",
-    "medium": "Medium (49-150)",
-    "large": "Large (151-352)",
-    "huge": "Huge (353 or more)"
-  },
   "owner": "Publisher",
-  "more": "Show more",
   "go": "Show home page",
   "findTitle": "Filter pictures",
   "matchOne": "{{ count }} picture matches",
@@ -28,7 +20,6 @@
   "packageMatchMany": "{{ count }} packages match",
   "ownersHelp": "(choose one or more, up to {{ max }})",
   "noOwner": "No owner",
-  "details": "Details",
   "motive": "Motive difficulty",
   "choosePieces": "Choose pieces",
   "choosePiecesTitle": "The number of pieces and the difficulty are chosen when you start a game",

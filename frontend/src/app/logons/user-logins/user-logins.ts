@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal, untracked } from '@angular/core';
+import { Component, effect, inject, signal, untracked, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
@@ -45,10 +45,14 @@ export class UserLogins {
 
   constructor() {
     // the logins are read when there is a user that has some and somebody is signed in (without a login nobody may ask: the server would turn it down)
+    // (only another account, or one that is locked or opened, reads again: a save of the account must not take away a link code that was made)
+    const who = computed(() => `${this.users.user()?.id} ${!!this.users.user()?.protected}`);
+    const signedInNow = computed(() => !!this.auth.user());
     effect(() => {
-      const me = this.users.user();
-      const signedIn = !!this.auth.user();
+      who();
+      const signedIn = signedInNow();
       untracked(() => {
+        const me = this.users.user();
         this.code.set(null);
         this.confirming.set(null);
         if (me?.protected && signedIn) void this.read(me.id);

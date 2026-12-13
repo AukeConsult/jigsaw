@@ -25,12 +25,6 @@ export interface JigsawFilter {
   starred?: true;
 }
 
-/** How the jigsaws are shown, and what is looked for: what the Find page keeps on the device and, when Go is pressed, with the user. */
-export interface JigsawSetup {
-  view: 'list' | 'cards';
-  filter: JigsawFilter;
-}
-
 /** The parts of a filter, in the order a page shows them. */
 export type JigsawFilterField = keyof JigsawFilter;
 export const JIGSAW_FILTER_FIELDS: readonly JigsawFilterField[] = ['text', 'kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'favorites', 'solved', 'starred'];
@@ -111,12 +105,6 @@ export class JigsawFilters {
   /** The filter with this publisher added, so what they just made is not left out of it (nothing chosen shows everybody's already; one there is no room for is left out). */
   static withOwner(filter: JigsawFilter, owner: string): JigsawFilter {
     return !filter.owners.length || filter.owners.includes(owner) || !JigsawFilters.canChoose(filter, 'owners', owner) ? filter : { ...filter, owners: [...filter.owners, owner] };
-  }
-
-  /** Whether this is a setup as the model has it (checked when it is kept with a user, and when it is read from a device). */
-  static isSetup(value: unknown): value is JigsawSetup {
-    const s = value as Partial<JigsawSetup> | null;
-    return !!s && typeof s === 'object' && (s.view === 'list' || s.view === 'cards') && JigsawFilters.is(s.filter);
   }
 
   /** What the search is asked for this filter: a list that is empty, and a text with no words, are left out. */

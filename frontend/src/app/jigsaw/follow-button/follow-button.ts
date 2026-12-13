@@ -11,7 +11,7 @@ import { JigsawUserService } from '../jigsaw-user.service';
 /**
  * **Follow**: an account (a bookmark of a person) or one picture, to have it on one's own home page (`models/shared/follow.ts`). Pressed again it stops. **Not shown for what is one's own.**
  * **A picture from an account that is followed has a mark instead of the button** (the person with a check): it is on the home page already. A picture that is also followed by itself keeps its button, so that can be stopped.
- * Somebody with no account that plays is asked to make one, right by the button (`play-have-account` without Continue anonymously: there has to be an account to keep it with), and follows as soon as there is.
+ * Somebody with no account that plays is asked to make one, right by the button (`play-have-account` without Continue anonymously: there has to be an account to keep it with), and one made right there follows at once (one who goes to the sign-in page presses Follow again after it).
  */
 @Component({
   selector: 'app-follow-button',

@@ -32,7 +32,7 @@
           @if (confirming() === a.id) {
             <app-delete-account class="w-100 order-last" [account]="a" (deleted)="dropped(a)" (cancelled)="confirming.set(null)" />
           } @else if (users.isAdmin()) {
-            @if (a.id !== users.user()?.id && users.isAdmin()) {
+            @if (a.id !== users.user()?.id) {
               <button type="button" class="btn btn-sm btn-outline-primary" [attr.aria-label]="t('userLevels.into.open') || 'Go into this account'" [title]="t('userLevels.into.open') || 'Go into this account'" (click)="open(a)"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i></button>
             }
             <button type="button" class="btn btn-sm btn-outline-secondary" [attr.aria-label]="t('userLevels.account.edit') || 'Edit'" [title]="t('userLevels.account.edit') || 'Edit'" (click)="startEdit(a)"><i class="bi bi-pencil" aria-hidden="true"></i></button>

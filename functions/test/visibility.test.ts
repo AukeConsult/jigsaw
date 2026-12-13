@@ -4,9 +4,8 @@ import { JigsawSettings, JigsawVisibilities } from "../src/models";
 describe("visibility of a jigsaw", () => {
   const base = { name: "n", width: 400, height: 300, gridSize: 50, gridVisible: false, placed: [] };
 
-  it("says which kinds are restricted (private and hidden) and which are listed (not hidden)", () => {
+  it("says which kinds are restricted (private and hidden)", () => {
     expect([undefined, "everyone", "owner", "hidden"].map((v) => JigsawVisibilities.restricted(v))).toEqual([false, false, true, true]);
-    expect([undefined, "everyone", "owner", "hidden"].map((v) => JigsawVisibilities.listed(v))).toEqual([true, true, true, false]);
   });
 
   it("keeps hidden when it is stored, and reads it back", () => {

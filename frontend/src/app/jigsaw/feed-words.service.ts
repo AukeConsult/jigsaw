@@ -2,9 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { LanguageService } from '../core/language.service';
 import { FeedItems, FeedText, FeedTexts, KeptItem } from '../models/shared/feed-item';
 import { FeedService } from './feed.service';
-
-/** how many tiles are translated at once: the rest wait */
-const AT_ONCE = 3;
+import { AskQueue } from './ask-queue';
 
 /**
  * **The words of a tile (information, offer, package) in the reader's language.** Every place that shows a tile's title, text or mark to a reader asks here: a tile whose words lack the language (it came after the
@@ -17,9 +15,7 @@ export class FeedWords {
   private readonly feed = inject(FeedService);
   /** the words that came since the tiles were read, by tile, with the master words they were made from */
   private readonly made = signal<ReadonlyMap<string, { hash: string; texts: FeedText[] }>>(new Map());
-  private readonly asked = new Set<string>();
-  private readonly waiting: (() => Promise<void>)[] = [];
-  private running = 0;
+  private readonly queue = new AskQueue();
 
   /** The tile with the words that were made since it was read (the same tile when nothing was made); a tile that is a picture is as it is. */
   of<T extends { id: string }>(item: T): T {
@@ -33,28 +29,11 @@ export class FeedWords {
     return shown;
   }
 
-  /** Asked once for each tile and words; later, not while the page is being drawn. */
+  /** Asked once for each tile and words. */
   private ask(id: string, hash: string): void {
-    const key = JSON.stringify([id, hash]);
-    if (this.asked.has(key)) return;
-    this.asked.add(key);
-    this.waiting.push(async () => {
+    this.queue.ask(JSON.stringify([id, hash]), async () => {
       const texts = await this.feed.translate(id);
       this.made.update((now) => new Map(now).set(id, { hash, texts }));
     });
-    setTimeout(() => this.next());
-  }
-
-  private next(): void {
-    if (this.running >= AT_ONCE) return;
-    const job = this.waiting.shift();
-    if (!job) return;
-    this.running++;
-    void job()
-      .catch(() => undefined)
-      .finally(() => {
-        this.running--;
-        this.next();
-      });
   }
 }

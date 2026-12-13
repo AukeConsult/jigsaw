@@ -54,7 +54,6 @@ export interface FeedBody {
 /** One image that belongs to a post, and when it was stored. */
 export interface PostImage {
   id: string;
-  storedAt: number;
 }
 
 /**

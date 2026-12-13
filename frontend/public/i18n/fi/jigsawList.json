@@ -11,15 +11,7 @@
     "followed": "Seuraamiltani"
   },
   "category": "Luokka",
-  "size": "Koko",
-  "sizes": {
-    "small": "Pieni (enintään 48 palaa)",
-    "medium": "Keskikokoinen (49-150)",
-    "large": "Suuri (151-352)",
-    "huge": "Erittäin suuri (353 tai enemmän)"
-  },
   "owner": "Julkaisija",
-  "more": "Näytä lisää",
   "go": "Näytä etusivu",
   "findTitle": "Suodata kuvia",
   "matchOne": "{{ count }} kuva vastaa",
@@ -28,7 +20,6 @@
   "packageMatchMany": "{{ count }} pakettia vastaa",
   "ownersHelp": "(valitse yksi tai useampi, enintään {{ max }})",
   "noOwner": "Ei omistajaa",
-  "details": "Tiedot",
   "motive": "Kuvan vaikeus",
   "choosePieces": "Valitse palat",
   "choosePiecesTitle": "Palojen määrä ja vaikeustaso valitaan peliä aloitettaessa",

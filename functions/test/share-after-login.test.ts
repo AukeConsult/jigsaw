@@ -27,8 +27,8 @@ describe("a share goes on after the sign-in page", () => {
 
   it("the button notes the wish when it leaves for the sign-in page and takes it back when it is there again", () => {
     const share = front("app/jigsaw/share-button/share-button.ts");
-    expect(share).toMatch(/toLogin\([^)]*\)[^{]*\{\s*writePreference\(WISH_KEY, ShareAfterLogin\.wish\(this\.router\.url, this\.label\(\)\)\)/);
-    expect(share).toContain("ShareAfterLogin.isFor(this.wish, this.router.url, this.label())");
+    expect(share).toMatch(/toLogin\([^)]*\)[^{]*\{\s*writePreference\(WISH_KEY, ShareAfterLogin\.wish\(this\.router\.url, this\.button\(\)\)\)/);
+    expect(share).toContain("ShareAfterLogin.isFor(this.wish, this.router.url, this.button())");
     expect(share).toContain("forgetPreference(WISH_KEY)");
   });
 });

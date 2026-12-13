@@ -62,6 +62,8 @@ export interface LicenseOffer {
   prices: Price[];
   state: LicenseState;
   boughtAt?: number;
+  /** a payment of the account is being processed: no other is started meanwhile */
+  processing?: boolean;
 }
 
 /** What the page needs to show Stripe's form for one payment. */

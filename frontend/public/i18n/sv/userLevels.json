@@ -15,7 +15,6 @@
   },
   "needsLogin": "Kontot är öppet för alla: det kan bara vara användare.",
   "you": "Du",
-  "couldNotSave": "Kunde inte spara nivån: försök igen.",
   "couldNotRead": "Kunde inte läsa kontona.",
   "loading": "Läser kontona …",
   "account": {

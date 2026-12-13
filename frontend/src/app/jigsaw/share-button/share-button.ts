@@ -39,6 +39,8 @@ export class ShareButton {
   readonly words = input('');
   /** the button lies on a picture: it is the small see-through one (`btn-overlay`) */
   readonly onPicture = input(false);
+  /** the id of what is shared, where a page has several of these buttons: the one that asked for a sign-in is then the one that goes on */
+  readonly subject = input('');
   /** what the button says and its icon, where it is not Share (empty: Share) */
   readonly label = input('');
   readonly icon = input('bi-share');
@@ -67,7 +69,7 @@ export class ShareButton {
   constructor() {
     // an account was made or chosen in the question, here or on the sign-in page: as soon as it has a name and there is something to send, the share opens, so the button is not pressed twice
     effect(() => {
-      const back = ShareAfterLogin.isFor(this.wish, this.router.url, this.label());
+      const back = ShareAfterLogin.isFor(this.wish, this.router.url, this.button());
       if (!(this.afterAccount() || back) || this.needsAccount() || !this.url()) return;
       untracked(() => {
         this.afterAccount.set(false);
@@ -92,13 +94,18 @@ export class ShareButton {
     this.afterAccount.set(true);
   }
 
+  /** this button, as a wish names it */
+  private button(): string {
+    return `${this.label()} ${this.subject()}`.trim();
+  }
+
   private page(): { url: string; title: string } {
     return { url: this.url() || window.location.origin + this.router.url.split(/[?#]/)[0], title: this.name() || document.title || "Karin's jigsaw" };
   }
 
   /** The way of the question that needs a sign-in: to the sign-in page, and back to this page when it is done, where the share goes on (`ShareAfterLogin`). */
   protected toLogin(how: 'login' | 'signup'): Promise<void> {
-    writePreference(WISH_KEY, ShareAfterLogin.wish(this.router.url, this.label()));
+    writePreference(WISH_KEY, ShareAfterLogin.wish(this.router.url, this.button()));
     return this.landing.toLogin(how, { next: this.router.url });
   }
 

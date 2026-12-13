@@ -71,6 +71,7 @@ async function setup(settings: PaymentSettings = SETTINGS) {
   const transactions = memoryTransactions(users);
   const stripe = fakeStripe(() => settings);
   let now = 1_000;
+  const later = (ms: number) => void (now += ms);
   const app = createJigsawApp({
     users,
     now: () => ++now,
@@ -93,7 +94,7 @@ async function setup(settings: PaymentSettings = SETTINGS) {
   const refund = (id: string) => tell("charge.refunded", { payment_intent: id, refunded: true });
   const account = async (id: string) => (await users.get(id)) as JigsawUserSpec & { balance?: Record<string, number> };
   const rows = () => [...transactions.all.values()].map((t) => [t.type, t.amount, t.status]);
-  return { app, users, transactions, stripe, as, offer, start, tell, succeed, refund, account, rows };
+  return { app, users, transactions, stripe, as, offer, start, tell, succeed, refund, account, rows, later };
 }
 
 const bought = async () => {
@@ -217,7 +218,6 @@ describe("paying for the license", () => {
     expect((await offer("karin")).body).toMatchObject({ state: "licensed", boughtAt: expect.any(Number) });
     expect((await start("karin", "EUR")).status).toBe(403); // once
     expect(JigsawUsers.publicOf(await account("karin"), "karin")).not.toHaveProperty("license");
-    expect(JigsawUsers.ownerView(await account("karin"))).not.toHaveProperty("license");
   });
 
   it("asks Stripe about a pending payment when the webhook has not arrived", async () => {
@@ -226,6 +226,26 @@ describe("paying for the license", () => {
     expect((await offer("karin")).body.state).toBe("buy");
     stripe.intents.get("pi_1")!.status = "succeeded";
     expect((await offer("karin")).body.state).toBe("licensed");
+  });
+
+  it("starts no second payment while one is being processed, also days later", async () => {
+    const { offer, start, stripe, rows, later } = await setup();
+    await start("karin", "EUR");
+    stripe.intents.get("pi_1")!.status = "processing";
+    later(5 * 24 * 60 * 60 * 1000);
+    expect((await offer("karin")).body).toMatchObject({ state: "buy", processing: true });
+    expect((await start("karin", "EUR").expect(409)).body.error).toBe("A payment is being processed: wait until it is through.");
+    expect(rows()).toHaveLength(1);
+    stripe.intents.get("pi_1")!.status = "requires_payment_method"; // it did not go through
+    expect((await offer("karin")).body).not.toHaveProperty("processing");
+    await start("karin", "EUR").expect(201);
+  });
+
+  it("asks about the newest payments first, however many were started and left", async () => {
+    const { start, stripe } = await setup();
+    for (let i = 0; i < 6; i++) await start("karin", "EUR").expect(201);
+    stripe.intents.get("pi_6")!.status = "processing";
+    await start("karin", "EUR").expect(409);
   });
 
   it("takes the license away when all of it is refunded, and not for a part", async () => {

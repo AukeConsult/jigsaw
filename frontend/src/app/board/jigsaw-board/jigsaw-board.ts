@@ -31,11 +31,10 @@ const STORE_MIN_HEIGHT_PX = 100;
 /** The room the scroll bar of the store frame takes beside its pieces, in pixels. */
 const STORE_SCROLLBAR_PX = 5;
 /** A press on the empty store frame that moves less than this is a click (stored pixels). */
-/** The jigsaw pieces area is never drawn smaller than this share of the stored size (the picture is fitted to the screen down to here), and never bigger than the stored size. */
+/** The jigsaw pieces area is never drawn smaller than this share of the stored size (the picture is fitted to the screen down to here). */
 const SCALE_MIN = 0.1;
 /** A jigsaw is drawn at most this many times bigger than its stored size. */
 const SCALE_MAX = 4;
-/** With the store frame beside the picture, the picture gets this share of the room to begin with and the frame the rest (the frame scrolls sideways when the pieces need more). */
 /** the store frame beside the picture is at most this many pieces wide (and at the right edge of the board, with the picture getting all the room that is left) */
 const STORE_MAX_PIECES_ACROSS = 2.5;
 /** With the store frame below the picture it is at least this many grid steps high (it goes on down to the bottom of the screen) and scrolls sideways only: the store is cut into bands as high as the strip, laid side by side. */
@@ -489,13 +488,12 @@ export class JigsawBoard {
     // as wide as what is drawn: the picture and the store frame, side by side or one above the other
     // beside the picture the store frame is narrow (`storeFrameWidth`) and counted: the picture gets all the room that is left; below it the frame is not counted: it takes the room below, and scrolls sideways
     const wide = store && !this.stacked() ? this.margin() + this.width() + this.gutter() + this.storeFrameWidth() : this.width() + 2 * this.margin();
-    const share = 1;
     const high = this.height() + 2 * this.margin();
     if (!room || !(room.width > 0) || !(wide > 0)) return 1;
     const left = (this.areaHeight() ?? 0) - 2 * ROOT_PADDING_PX; // the height the area has, when it fills the screen
     const below = this.stacked() ? (this.gridSize() || STORE_MIN_HEIGHT_PX) + this.stripHeight() : 0; // the strip of the store below the picture needs room too
-    const fit = Math.min((room.width * share) / wide, left > 0 ? left / (high + below) : Infinity);
-    return Math.min(store ? SCALE_MAX : 1, Math.max(SCALE_MIN, fit)); // a jigsaw is drawn bigger than its stored size when the room is there: the picture gets 2/3 of the width
+    const fit = Math.min(room.width / wide, left > 0 ? left / (high + below) : Infinity);
+    return Math.min(store ? SCALE_MAX : 1, Math.max(SCALE_MIN, fit)); // a jigsaw is drawn bigger than its stored size when the room is there
   });
   /**
    * Whether the store frame is below the picture instead of beside it (`ScreenShape.storeBelow`, found by `measureArea`).

@@ -61,10 +61,10 @@ export class PieceSync {
     this.state.set('idle');
   }
 
-  /** Leaving the page: what is waiting is saved now. */
+  /** Leaving the puzzle: what is not saved (waiting for the pause, or a save that failed) is sent now. */
   destroy(): void {
     clearTimeout(this.timer);
-    if (this.state() === 'waiting' && this.options.jigsawId()) void this.flush();
+    this.leaving();
   }
 
   /**

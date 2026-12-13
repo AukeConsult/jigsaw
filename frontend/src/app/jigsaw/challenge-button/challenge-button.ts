@@ -15,7 +15,7 @@ import { ShareButton } from '../share-button/share-button';
   selector: 'app-challenge-button',
   imports: [TranslocoDirective, ShareButton],
   providers: [provideTranslocoScope('jigsawPage')],
-  template: `<app-share-button *transloco="let t" [url]="url()" [name]="title()" [words]="words()" [label]="t('jigsawPage.challengeSend') || 'Send challenge'" icon="bi-trophy challenge-send"
+  template: `<app-share-button *transloco="let t" [url]="url()" [subject]="playId()" [name]="title()" [words]="words()" [label]="t('jigsawPage.challengeSend') || 'Send challenge'" icon="bi-trophy challenge-send"
                     [asLink]="asLink()" [look]="onPicture() ? 'btn-worded' : look()" [onPicture]="onPicture()" [needsAccount]="users.anonymous()" />`,
 })
 export class ChallengeButton {

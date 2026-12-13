@@ -25,5 +25,5 @@ Not done yet:
 
 ## Offering it for download on the website
 `npm run windows:release` copies `client-wrappers/windows/installer/output/KarinsJigsawSetup.exe` to `frontend/public/installs/KarinsJigsawSetup.exe` (not committed); `windows:release` then runs `npm run deploy:hosting` (skip it with `-- --no-deploy`), which
-publishes it at `https://karins-jigsaw.web.app/installs/KarinsJigsawSetup.exe` (no page links to it yet). A new version is a new
+publishes it at `https://karins-jigsaw.web.app/installs/KarinsJigsawSetup.exe` (the install page, `/play/info/install`, offers it when the file is on the site). A new version is a new
 build, `windows:release` and a deploy: people download the installer again (no automatic updates yet).

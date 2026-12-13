@@ -16,7 +16,7 @@ public partial class MainWindow : Window
     private const string AppUrl = "https://karins-jigsaw.web.app/";
 
     /// <summary>Pages that may open INSIDE the app (the app itself and the pages of the sign-in popup). Every other link opens in the browser.</summary>
-    private static readonly string[] Inside = ["karins-jigsaw.web.app", "sevenfriends.io", "accounts.google.com", "firebaseapp.com"];
+    private static readonly string[] Inside = ["karins-jigsaw.web.app", "accounts.google.com", "firebaseapp.com"];
 
     public MainWindow()
     {

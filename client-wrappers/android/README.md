@@ -11,13 +11,11 @@ stays the one code base: deploy it and the Android app shows the new version.
 - Google sign-in needs `app/google-services.json`: put the service account key in `.env` (see `.env.example`) and run `npm run android:config`.
   It finds (or creates) the Android app in the Firebase project, adds `ANDROID_SHA1` when set, and writes the file. The file is in `.gitignore`.
 
-Not done yet: sign-in inside the app (Google's popup does not work in a WebView).
-
 ## Offering the app for download on the website (no app store)
 Two Gradle tasks (group **karinsjigsaw**, in `app/publish.gradle`), run in Android Studio (Gradle panel > Tasks > karinsjigsaw) or here with `gradlew`:
 - **`publishApk`** builds the app and copies it to `frontend/public/installs/KarinsJigsaw.apk` (git-ignored).
 - **`deployApp`** does `publishApk` and then `npm run deploy:hosting`, which puts the website online with the file (Node and the Firebase login are needed).
 
-The file is then at `https://karins-jigsaw.web.app/installs/KarinsJigsaw.apk` (no page links to it yet). People must allow their
+The file is then at `https://karins-jigsaw.web.app/installs/KarinsJigsaw.apk` (the install page, `/play/info/install`, offers it when the file is on the site). People must allow their
 browser to install apps from this source once. The file is signed with the debug key: fine for this, but Google Play needs a release key.
 If the web config or plugins changed, run `npm run android:sync` first.

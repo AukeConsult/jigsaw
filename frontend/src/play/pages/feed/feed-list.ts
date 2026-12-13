@@ -77,15 +77,19 @@ export class PlayFeedList {
     });
   }
 
+  private ticket = 0;
+
   private async load(search: string, status: string): Promise<void> {
+    const ticket = ++this.ticket; // a slow earlier answer is dropped
     try {
       const found = await this.service.list(this.kind, search, status);
+      if (ticket !== this.ticket) return;
       this.items.set(found.items);
       this.revealed.reset();
       this.now.set(found.now);
       this.failed.set(false);
     } catch {
-      this.failed.set(true);
+      if (ticket === this.ticket) this.failed.set(true);
     }
   }
 

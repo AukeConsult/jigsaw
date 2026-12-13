@@ -79,22 +79,26 @@ export class MyJigsaws {
       const timer = setTimeout(() => this.appliedText.set(text), 300);
       onCleanup(() => clearTimeout(timer));
     });
-    // the jigsaws the user made are read a page at a time, from the first page again when who plays, the words, the order or who sees them changes
+    // the jigsaws the user made are read a page at a time, from the first page again when who plays, the words, the order or who sees them changes (not at every save of the account: its id is what is watched)
+    const myId = computed(() => this.users.user()?.id);
     effect(() => {
-      const me = this.users.user();
+      const id = myId();
       this.appliedText();
       this.orderUsed();
       this.shownFilter();
       this.onlyFavorites();
       this.onlySolved();
       untracked(() => {
-        if (me?.id !== this.mineFor) {
-          this.mineFor = me?.id ?? '';
+        // another list: nothing that is out of sight stays ticked, to be deleted or changed
+        this.selected.set(new Set());
+        this.confirmingSelected.set(false);
+        if (id !== this.mineFor) {
+          this.mineFor = id ?? '';
           this.mine.set(null);
           this.hasJigsaws.set(null);
           this.ownTotal.set(null);
         }
-        if (me) void this.loadMine(me.id, 1);
+        if (id) void this.loadMine(id, 1);
         // nobody (a visitor with no account, or one whose account is gone): there are none to look for
         else
           void this.users.load().then((found) => {
@@ -325,6 +329,7 @@ export class MyJigsaws {
     const gone = new Set(ids.filter((_, i) => results[i].status === 'fulfilled'));
     this.dropLocal(gone, true);
     this.selected.update((now) => new Set([...now].filter((id) => !gone.has(id))));
+    await this.closeGaps(me.id);
     this.deletingSelected.set(false);
     const failed = ids.length - gone.size;
     if (failed) this.error.set(tr('jigsawUser.someNotDeleted', 'Could not delete {{ count }} of the jigsaws: try again.', { count: failed }));
@@ -360,6 +365,11 @@ export class MyJigsaws {
     }
   }
 
+  /** After a delete the pages behind have moved up, so reading on would skip some: where there are more, the list is read from the start. */
+  private async closeGaps(userId: string): Promise<void> {
+    if (this.mineHasMore()) await this.loadMine(userId, 1);
+  }
+
   /** The next page of the jigsaws is added to the list. */
   moreMine(): void {
     const me = this.users.user();
@@ -374,6 +384,7 @@ export class MyJigsaws {
     try {
       await this.jigsaws.removeAs(item.id, me.id);
       this.dropLocal(new Set([item.id]), true);
+      await this.closeGaps(me.id);
     } catch {
       this.error.set(tr('jigsawUser.jigsawNotDeleted', 'Could not delete the jigsaw: try again.'));
     }

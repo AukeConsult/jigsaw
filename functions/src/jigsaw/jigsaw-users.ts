@@ -221,7 +221,7 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const logonUid = res.locals.logonUid as string | undefined; // set by the logons when the body asks for a user linked to the login that is signed in (`linkLogon`); never taken from the body
     const made = await store.create({ ...JigsawUsers.stored(body as { username: string; name: string; language?: string }, now()), ...(logonUid ? { firebaseUids: [logonUid] } : {}) });
     if (!made) return bad(res, REASONS.aliasTaken, 409);
-    res.status(201).json(JigsawUsers.ownerView(made)); // the person who made the user gets it back (never the verified accounts)
+    res.status(201).json(JigsawUsers.publicOf(made, made.id)); // as the account itself sees it (never the verified accounts)
   });
 
   router.get("/by-username/:username", async (req, res) => {

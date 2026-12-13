@@ -33,12 +33,17 @@ export class UserLevels {
     return UserLevels.is(user?.level) ? user.level : DEFAULT_LEVEL;
   }
 
+  /** The account needs a login: it has a verified one (`firebaseUids` on the server, `protected` as the page gets it). */
+  static locked(user: Levelled | null | undefined): boolean {
+    return !!user && (user.protected === true || (Array.isArray(user.firebaseUids) && user.firebaseUids.length > 0));
+  }
+
   /**
    * The level a user really has. A user with no verified login is open to anybody who knows its id (the header `X-Jigsaw-User` is not a lock for it), so its level counts only for one that needs a
    * login: nobody can become an admin by sending the id of one.
    */
   static of(user: Levelled | null | undefined): UserLevel {
-    const needsLogon = !!user && (user.protected === true || (Array.isArray(user.firebaseUids) && user.firebaseUids.length > 0));
+    const needsLogon = UserLevels.locked(user);
     return needsLogon ? UserLevels.stored(user) : DEFAULT_LEVEL;
   }
 
@@ -87,7 +92,7 @@ export class UserLevels {
 
   /** The reason an account may not be given `level`, or '': an account with no verified login can only be a `user` (what it is for anybody who knows its id). */
   static setError(user: Levelled | null | undefined, level: UserLevel): string {
-    const needsLogon = !!user && (user.protected === true || (Array.isArray(user.firebaseUids) && user.firebaseUids.length > 0));
+    const needsLogon = UserLevels.locked(user);
     return level === DEFAULT_LEVEL || needsLogon ? '' : REASONS.unverifiedLevel;
   }
 

@@ -3,8 +3,6 @@
 
 /** The collection of the guests. */
 export const JIGSAW_GUESTS = 'jigsaw-guests';
-/** What the id of a guest begins with: no account has a dot in its id, so the two are never taken for each other. */
-export const GUEST_ID_PREFIX = 'guest.';
 /** A guest that has not been used for this long is removed, with its rounds (milliseconds: 90 days). */
 export const GUEST_KEEP_MS = 90 * 24 * 60 * 60 * 1000;
 

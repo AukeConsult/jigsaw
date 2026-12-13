@@ -11,15 +11,7 @@
     "followed": "Van wie ik volg"
   },
   "category": "Categorie",
-  "size": "Grootte",
-  "sizes": {
-    "small": "Klein (tot 48 stukjes)",
-    "medium": "Gemiddeld (49-150)",
-    "large": "Groot (151-352)",
-    "huge": "Enorm (353 of meer)"
-  },
   "owner": "Uitgever",
-  "more": "Meer tonen",
   "go": "Toon startpagina",
   "findTitle": "Afbeeldingen filteren",
   "matchOne": "{{ count }} afbeelding past",
@@ -28,7 +20,6 @@
   "packageMatchMany": "{{ count }} pakketten passen",
   "ownersHelp": "(kies er een of meer, maximaal {{ max }})",
   "noOwner": "Geen eigenaar",
-  "details": "Details",
   "motive": "Moeilijkheid van het motief",
   "choosePieces": "Kies stukjes",
   "choosePiecesTitle": "Het aantal stukjes en de moeilijkheid kies je als je een spel start",

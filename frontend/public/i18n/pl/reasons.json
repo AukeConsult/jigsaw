@@ -63,6 +63,7 @@
   "hasLicense": "To konto ma już licencję.",
   "noLimits": "To konto nie ma ograniczeń: licencja nie jest potrzebna.",
   "payingOff": "Płatność nie jest teraz dostępna.",
+  "paymentProcessing": "Płatność jest przetwarzana: poczekaj, aż zostanie zakończona.",
   "expiresFirst": "Wygasa, zanim zacznie być pokazywane.",
   "titleLength": "Tytuł od 1 do {{max}} znaków.",
   "infoWords": "Treść wpisu na blogu: od 1 do {{max}} znaków.",

@@ -11,7 +11,6 @@ describe("the motive difficulty is a property of a jigsaw, like its difficulty",
     expect(JigsawMotives.is("hard")).toBe(true);
     expect(JigsawMotives.is("motive/hard")).toBe(false);
     expect(JigsawMotives.is(undefined)).toBe(false);
-    expect(JigsawMotives.nameOf("mediumeasy")).toBe("Medium easy");
     expect(JigsawMotives.error(undefined)).toBe("");
     expect(JigsawMotives.error("hard")).toBe("");
     expect(JigsawMotives.error("impossible")).toMatch(/one of easy/);

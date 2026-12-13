@@ -63,6 +63,7 @@
   "hasLicense": "Dit account heeft de licentie al.",
   "noLimits": "Dit account heeft geen grenzen: het heeft geen licentie nodig.",
   "payingOff": "Betalen kan nu niet.",
+  "paymentProcessing": "Er wordt een betaling verwerkt: wacht tot die is afgerond.",
   "expiresFirst": "Het verloopt voordat het getoond gaat worden.",
   "titleLength": "Een titel van 1 tot {{max}} tekens.",
   "infoWords": "De tekst van een blogbericht: 1 tot {{max}} tekens.",

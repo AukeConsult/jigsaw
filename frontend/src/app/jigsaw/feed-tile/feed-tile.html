@@ -24,7 +24,7 @@
         }
         @if (share()) {
           <div class="picture-corner-start position-absolute bottom-0 start-0 m-1">
-            <app-share-button [url]="shareLink()" [name]="k.titleFor(language())" [onPicture]="true" [iconOnly]="true" [needsAccount]="users.anonymous()" />
+            <app-share-button [url]="shareLink()" [subject]="k.id" [name]="k.titleFor(language())" [onPicture]="true" [iconOnly]="true" [needsAccount]="users.anonymous()" />
           </div>
         }
         @if (private()) {

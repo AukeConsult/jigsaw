@@ -59,7 +59,7 @@ export class PlayCards implements OnInit {
   readonly packagesOnly = input(false);
 
   /** how many jigsaws a page of the answer has */
-  readonly pageSize = input(20);
+  private readonly pageSize = 20;
 
   /** the tiles of the home page, as many pages as have been asked for */
   protected readonly tiles = signal<HomeTile[]>([]);
@@ -187,8 +187,8 @@ export class PlayCards implements OnInit {
       const account = this.account();
       const found = await this.feed.home(
         account
-          ? { account, page, limit: this.pageSize(), ...(this.packagesOnly() ? { kinds: ['package'] } : {}) }
-          : { ...(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest), seed: this.seed },
+          ? { account, page, limit: this.pageSize, ...(this.packagesOnly() ? { kinds: ['package'] } : {}) }
+          : { ...(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize) as JigsawSearchRequest), seed: this.seed },
       );
       if (ticket !== this.ticket) return;
       this.page = page;

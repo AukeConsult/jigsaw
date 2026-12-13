@@ -98,7 +98,7 @@ with sync_playwright() as p:
         picture = page.url.split('/play/mine/picture/')[-1].split('?')[0]
         page.get_by_role('link', name='Start playing').click()
         page.wait_for_timeout(3500)
-        page.get_by_role('button', name='Start the round').click()
+        page.get_by_role('button', name='Start the game').click()
         page.wait_for_timeout(4000)
         check('V14', 'and Start playing there leads into the puzzle, with no second question', '/play/jigsaw/' in page.url and page.locator('app-puzzel-board').count() == 1)
         round_id = page.url.split('round=')[-1]
@@ -114,7 +114,7 @@ with sync_playwright() as p:
         check('V7', 'the notice says that logging on moves nothing', 'does not move them' in page.locator('play-keep-notice').inner_text())
         check('V12', 'an account without a name has Logon in the menu', 'Logon' in menu(page))
         go(page, '/play/mine/rounds')
-        check('V10', 'My rounds shows the round, with the notice', page.locator('app-my-round-list').inner_text().find('front') >= 0 and page.locator('play-keep-notice .alert').count() == 1)
+        check('V10', 'My rounds shows the round, with the notice', page.locator('app-round-list').inner_text().find('front') >= 0 and page.locator('play-keep-notice .alert').count() == 1)
 
         # making the account, right where it is asked for: the same dialogs, with no Continue anonymously
         page.get_by_role('button', name='Make an account').click()
@@ -138,9 +138,9 @@ with sync_playwright() as p:
         go(other, '/play/list')
         other.locator('play-card .card').first.click()
         other.wait_for_timeout(3500)
-        other.get_by_role('button', name='Start the round').click()
+        other.get_by_role('button', name='Start the game').click()
         other.wait_for_timeout(1500)
-        check('V2', 'Start the round asks too, before an account is made', other.locator('play-have-account').count() == 1 and not other.evaluate(HAS_ACCOUNT) and '/play/round/' in other.url)
+        check('V2', 'Start the game asks too, before an account is made', other.locator('play-have-account').count() == 1 and not other.evaluate(HAS_ACCOUNT) and '/play/round/' in other.url)
     finally:
         if uid:
             page.evaluate("""async ([j, u]) => { const h = { 'X-Jigsaw-User': u };

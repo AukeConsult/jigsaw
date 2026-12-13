@@ -1,7 +1,7 @@
 <main class="container-fluid page-margin find-page" *transloco="let t">
   <!-- the title is only for a screen reader. The title and Show home page are the page's, not the component's; the button is under the choices -->
   <h1 class="visually-hidden">{{ t('jigsawList.findTitle') || 'Filter pictures' }}</h1>
-  <play-filter-choices #choices idPrefix="prefs" />
+  <play-filter-choices #choices />
   <!-- Show home page: the choices are kept already, so it only goes back to the home page, where the list is filtered by them (not when nothing matches) -->
   <div class="text-center my-3">
     <a class="btn btn-primary" routerLink="/" [class.disabled]="choices.nothing()" [attr.aria-disabled]="choices.nothing()"><i class="bi bi-house" aria-hidden="true"></i> {{ t('jigsawList.go') || 'Show home page' }}</a>

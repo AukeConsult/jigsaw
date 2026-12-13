@@ -102,7 +102,7 @@ export function boughtRouter(deps: BoughtDeps): express.Router {
 
   router.delete("/:packageId", async (req, res) => {
     const { id, packageId } = req.params as { id: string; packageId: string };
-    if (await deps.bought.has(id, packageId)) await deps.bought.remove(id, packageId);
+    await deps.bought.remove(id, packageId); // (not asked first: what one instance has kept may be older than what is stored)
     res.status(204).end(); // a package that is not had is as it should be
   });
 

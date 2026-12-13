@@ -51,8 +51,6 @@ export class PlayAccount implements OnInit, OnDestroy {
   /** the list of the guest accounts is shown, for somebody signed in who has asked for it */
   protected readonly guestsShown = signal(false);
 
-  /** the accounts to choose from (null: not read yet) */
-  protected readonly list = signal<JigsawUserSpec[] | null>(null);
   protected readonly ready = signal(false);
   /** `start`: a new person says their name (or, signed in, has the box of the accounts of the login); `choose`: the list of the accounts */
   protected readonly mode = signal<'start' | 'choose'>('start');
@@ -90,11 +88,6 @@ export class PlayAccount implements OnInit, OnDestroy {
       editedId = id;
       untracked(() => (id ? this.edit.open() : this.edit.editing.set(false)));
     });
-    // the list shows an account that was just made, or changed
-    effect(() => {
-      this.users.user();
-      untracked(() => void this.refreshList());
-    });
   }
 
   /** What is waiting in the edit page is saved when the page is left (there is no Close to press). */
@@ -103,7 +96,6 @@ export class PlayAccount implements OnInit, OnDestroy {
   }
 
   async ngOnInit(): Promise<void> {
-    // (the page does not wait for the list of the accounts: the dialogs read it where they need it, and `list` is read by the effect above, for Choose another account)
     try {
       await this.auth.ready;
       // a locked account nobody is signed in with is let go: the page is then that of somebody who is signed out
@@ -129,15 +121,6 @@ export class PlayAccount implements OnInit, OnDestroy {
     else if (result === 'blocked') this.blocked.set({ name: user.name });
   }
 
-  /** Reads the list of the accounts again (one was made or changed), so the list to choose from is current. A failure leaves the list as it was. */
-  private async refreshList(): Promise<void> {
-    try {
-      this.list.set(await this.users.list());
-    } catch {
-      /* the list stays as it was */
-    }
-  }
-
   /** The account is deleted: nothing of it is left to show, so home. */
   protected async deleted(): Promise<void> {
     this.deleting.set(null);
@@ -149,7 +132,7 @@ export class PlayAccount implements OnInit, OnDestroy {
     this.deleting.set(null);
     this.users.leave();
     this.edit.editing.set(false);
-    this.mode.set(!this.auth.user() || this.list()?.length ? 'choose' : 'start');
+    this.mode.set('choose');
   }
 
   /**

@@ -55,9 +55,9 @@ export class JigsawVisibilities {
     return visibility === 'owner' || visibility === 'hidden';
   }
 
-  /** it may be found: on the home page and in its filter (a hidden one is only in the list of its owner's own jigsaws) */
-  static listed(visibility: string | undefined): boolean {
-    return visibility !== 'hidden';
+  /** others are shown it as a thing of its own: it is not private or hidden, and not in a package (which stands for it) */
+  static listedAlone(item: { readonly visibility?: string; readonly packageId?: string }): boolean {
+    return !item.packageId && !JigsawVisibilities.restricted(item.visibility);
   }
 
   /** **Nothing hidden is ever shared** (no Share, no Challenge, not by its owner either): not a hidden picture or jigsaw, and not a picture of a hidden package (`pack`: its package, when it is in one). */

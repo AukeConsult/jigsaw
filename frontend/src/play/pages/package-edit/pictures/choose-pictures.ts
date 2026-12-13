@@ -69,7 +69,10 @@ export class PlayChoosePictures {
   }
 
   /** read from the first page, nothing ticked */
+  private ticket = 0;
+
   private start(): void {
+    this.ticket++;
     this.page = 0;
     this.pictures.set(null);
     this.chosen.set(new Set());
@@ -80,17 +83,19 @@ export class PlayChoosePictures {
   protected async more(): Promise<void> {
     const me = this.users.acting();
     if (!me) return;
+    const ticket = this.ticket;
     this.loading.set(true);
     this.loadFailed.set(false);
     try {
       const found = await this.jigsaws.mineSearch(me.id, { sort: 'new', limit: PAGE, page: this.page + 1, movable: 1 });
+      if (ticket !== this.ticket) return;
       this.page++;
       this.pictures.update((now) => [...(now ?? []), ...found.items]);
       this.hasMore.set(found.hasMore);
     } catch {
-      this.loadFailed.set(true);
+      if (ticket === this.ticket) this.loadFailed.set(true);
     } finally {
-      this.loading.set(false);
+      if (ticket === this.ticket) this.loading.set(false);
     }
   }
 

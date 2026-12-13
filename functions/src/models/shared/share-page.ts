@@ -12,6 +12,9 @@ export const SHARE_CARD = { width: 1200, height: 630 } as const;
 /** The longest text under the title of a preview. */
 export const SHARE_TEXT_MAX = 200;
 
+/** The text under a title, no longer than a preview shows. */
+const cut = (text: string): string => (text.length > SHARE_TEXT_MAX ? `${text.slice(0, SHARE_TEXT_MAX - 1).trimEnd()}…` : text);
+
 /** The words of the page of a link, in one language. */
 export interface ShareWords {
   /** the language as the preview names it (`og:locale`) */
@@ -90,7 +93,7 @@ export class SharePage {
   /** The title and the text of the preview of a package: its own words. */
   static package(title: string, text: string | undefined, language: string): { title: string; text: string } {
     const about = (text ?? '').replace(/\s+/g, ' ').trim() || SharePage.words(language).package;
-    return { title: title.trim() || "Karin's jigsaw", text: about.length > SHARE_TEXT_MAX ? `${about.slice(0, SHARE_TEXT_MAX - 1).trimEnd()}…` : about };
+    return { title: title.trim() || "Karin's jigsaw", text: cut(about) };
   }
 
   /** The link of an account's own page: by its id, so a changed alias does not break a link that was sent. */
@@ -106,7 +109,7 @@ export class SharePage {
   /** The title and the text of the preview of an account: its name, and what it has written about itself. */
   static account(user: { username: string; name?: string; bio?: string }, language: string): { title: string; text: string } {
     const about = (user.bio ?? '').replace(/\s+/g, ' ').trim() || SharePage.words(language).account;
-    return { title: `${user.name || user.username} – Karin's jigsaw`, text: about.length > SHARE_TEXT_MAX ? `${about.slice(0, SHARE_TEXT_MAX - 1).trimEnd()}…` : about };
+    return { title: `${user.name || user.username} – Karin's jigsaw`, text: cut(about) };
   }
 
   /** The link of an invitation to a challenge: the page of its preview, which shows the picture and sends a person on to the round (`challengePath`). **The id of the round is all it takes**, also for a private picture. */
@@ -131,6 +134,6 @@ export class SharePage {
     const invite = SharePage.words(language).invite;
     const about = (words.description ?? '').replace(/\s+/g, ' ').trim();
     const all = about ? `${invite} ${about}` : invite;
-    return { title: words.name.trim() || "Karin's jigsaw", text: all.length > SHARE_TEXT_MAX ? `${all.slice(0, SHARE_TEXT_MAX - 1).trimEnd()}…` : all };
+    return { title: words.name.trim() || "Karin's jigsaw", text: cut(all) };
   }
 }

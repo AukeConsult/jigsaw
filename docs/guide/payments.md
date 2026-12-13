@@ -20,7 +20,7 @@ The rest of the app only plugs it in: `createJigsawApp` mounts `createPayments(.
 
 The **full license** of an account: paid once, product id `jigsaw-license`. It gives room for more pictures (below, "What the license gives").
 
-- It is on the account (`jigsaw-users/<id>.license`: `{paymentId, boughtAt}`), written by the service only, and told to nobody else (`JigsawUsers.publicOf`, `ownerView`).
+- It is on the account (`jigsaw-users/<id>.license`: `{paymentId, boughtAt}`), written by the service only, and told to nobody else (`JigsawUsers.publicOf`).
 - It counts only while the account needs a login (`Licenses.has`).
 - Where an account stands (`LicenseState`): `buy`, `licensed`, `unlimited` (publisher, admin: no need), `login` (no account, or an open one).
 - It is not a level.
@@ -57,8 +57,10 @@ The collection `jigsaw-transactions`: **a `payment` is a plus, a `license` is a 
 1. `GET /jigsaw/api/payments/license`: the prices and where the account stands (`LicenseOffer`).
 2. `POST /jigsaw/api/payments/license/intent {currency}`: **the amount is the price, never what the page says.** The PaymentIntent is made and written as `pending`.
 3. The page shows Stripe's Payment Element (`app-stripe-element`).
-4. **Only Stripe says it is paid**: the webhook, or the service asking Stripe about a pending payment (the last 24 hours) when the license is looked at.
+4. **Only Stripe says it is paid**: the webhook, or the service asking Stripe about a pending or declined payment (the last 30 days, the 5 newest) when the license is looked at or one is started.
 5. The page asks until the account has the license.
+
+**No second payment while one is being processed** (a bank payment can take days): the offer says `processing`, the page shows that the payment is being handled instead of Buy, and `license/intent` answers 409. A payment form opened before, in another tab, is not stopped: what it pays stays as balance.
 
 While a payment is under way the app is not loaded again by a new version (`AppUpdate.hold`).
 

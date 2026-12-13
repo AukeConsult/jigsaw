@@ -2,9 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { LanguageService } from '../core/language.service';
 import { JigsawTexts, PictureWords, Translations, Worded } from '../models/shared/jigsaw-texts';
 import { JigsawService } from './jigsaw.service';
-
-/** how many pictures are translated at once: the rest wait */
-const AT_ONCE = 3;
+import { AskQueue } from './ask-queue';
 
 /**
  * **The name and the description of a picture, in the reader's language.** Every place that shows them to a reader asks here (the form that changes a picture shows them as written). A picture that lacks the
@@ -16,9 +14,7 @@ export class JigsawWords {
   private readonly jigsaws = inject(JigsawService);
   /** the translations that came since the pictures were read, by the picture and its words as written */
   private readonly made = signal<ReadonlyMap<string, Translations>>(new Map());
-  private readonly asked = new Set<string>();
-  private readonly waiting: (() => Promise<void>)[] = [];
-  private running = 0;
+  private readonly queue = new AskQueue();
 
   /** The words of this picture for the reader. */
   of(jigsaw: Worded & { id: string }): PictureWords {
@@ -34,27 +30,11 @@ export class JigsawWords {
     await this.jigsaws.translate(id).catch(() => undefined);
   }
 
-  /** Asked once for each picture and words; later, not while the page is being drawn. */
+  /** Asked once for each picture and words. */
   private ask(id: string, key: string): void {
-    if (this.asked.has(key)) return;
-    this.asked.add(key);
-    this.waiting.push(async () => {
+    this.queue.ask(key, async () => {
       const translations = await this.jigsaws.translate(id);
       this.made.update((now) => new Map(now).set(key, translations));
     });
-    setTimeout(() => this.next());
-  }
-
-  private next(): void {
-    if (this.running >= AT_ONCE) return;
-    const job = this.waiting.shift();
-    if (!job) return;
-    this.running++;
-    void job()
-      .catch(() => undefined)
-      .finally(() => {
-        this.running--;
-        this.next();
-      });
   }
 }

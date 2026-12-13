@@ -22,7 +22,7 @@
     <!-- a challenge was pressed in the list of challenges: it is shown here, under the heading, in place of the lists (which are kept, as they were read); a tiny close in its upper right corner shows them again -->
     <div class="position-relative">
       <button type="button" class="btn-close position-absolute top-0 end-0 z-2" [title]="t('play.close') || 'Close'" [attr.aria-label]="t('play.close') || 'Close'" (click)="challenge.set(null)"></button>
-      <play-challenge-view [jigsawId]="c.jigsawId" [playId]="c.playId" [canCancel]="true" (cancelled)="challenge.set(null)" />
+      <play-challenge-view [jigsawId]="c.jigsawId" [playId]="c.playId" [canCancel]="true" [fromRounds]="scope === 'public'" (cancelled)="challenge.set(null)" />
     </div>
   }
   <div [class.d-none]="challenge()">

@@ -1028,9 +1028,7 @@ small,
 .form-select-sm,
 .form-label,
 .form-check-label,
-.form-text,
-.invalid-feedback,
-.valid-feedback {
+.form-text {
   font-size: var(--app-fs-small);
 }
 
@@ -2864,39 +2862,6 @@ play-main .list-group {
 #language .flag {
   width: 1.125rem;
   height: 0.75rem;
-}
-
-// a picture that is chosen by pressing it: the picture (or the avatar) with a round plus on its lower right corner (the file field is never shown)
-.avatar-upload {
-  position: relative;
-  display: inline-flex;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-
-  .avatar-plus {
-    position: absolute;
-    right: -0.2rem;
-    bottom: -0.2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.375rem;
-    height: 1.375rem;
-    border: 2px solid var(--bs-body-bg);
-    border-radius: 50%;
-    background: var(--app-primary);
-    color: #fff;
-    font-size: var(--app-fs-tiny);
-    transition: transform 0.2s;
-  }
-
-  &:hover .avatar-plus,
-  &:focus-visible .avatar-plus {
-    transform: scale(1.15);
-  }
 }
 
 .header-details {

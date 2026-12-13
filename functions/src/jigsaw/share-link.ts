@@ -84,17 +84,12 @@ export class ShareKeys {
 export function shareLinkRouter(keys: ShareKeys, jigsawById: (id: string) => Promise<JigsawSpec | null>, mayShare: (jigsaw: JigsawSpec, me: string) => Promise<boolean>, noShare: (jigsaw: JigsawSpec) => Promise<boolean>): express.Router {
   const router = apiRouter({ mergeParams: true });
   router.get("/", async (req, res) => {
-    try {
-      const id = String((req.params as { id?: string }).id);
-      const me = askerOf(req);
-      const jigsaw = isPictureId(id) ? await jigsawById(id) : null;
-      if (!jigsaw || !me || res.locals.inOthersAccount || !(await mayShare(jigsaw, me))) return bad(res, REASONS.noJigsaw, 404);
-      if (!ShareKeys.shareable(jigsaw) || (await noShare(jigsaw)) || (await keys.keptToItself(jigsaw))) return bad(res, REASONS.noLink, 409);
-      res.json({ key: await keys.keyFor(id) });
-    } catch (err) {
-      console.error("Could not make a link to a picture", err);
-      bad(res, REASONS.tryAgain, 503);
-    }
+    const id = String((req.params as { id?: string }).id);
+    const me = askerOf(req);
+    const jigsaw = isPictureId(id) ? await jigsawById(id) : null;
+    if (!jigsaw || !me || res.locals.inOthersAccount || !(await mayShare(jigsaw, me))) return bad(res, REASONS.noJigsaw, 404);
+    if (!ShareKeys.shareable(jigsaw) || (await noShare(jigsaw)) || (await keys.keptToItself(jigsaw))) return bad(res, REASONS.noLink, 409);
+    res.json({ key: await keys.keyFor(id) });
   });
   return router;
 }

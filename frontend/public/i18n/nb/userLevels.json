@@ -15,7 +15,6 @@
   },
   "needsLogin": "Kontoen er åpen for alle: den kan bare være bruker.",
   "you": "Deg",
-  "couldNotSave": "Kunne ikke lagre nivået: prøv igjen.",
   "couldNotRead": "Kunne ikke lese kontoene.",
   "loading": "Leser kontoene …",
   "account": {

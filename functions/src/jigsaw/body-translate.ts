@@ -4,6 +4,7 @@ import { apiRouter, askerOf, bad } from "../common/http";
 import { FeedItemData, JigsawLanguages, PostBodies, PostBody, TokenUsages } from "../models";
 import type { BodyTranslator } from "./body-translator";
 import type { PostBodyStore } from "./post-bodies";
+import { OnceWithRest, TRY_LATER } from "./once-with-rest";
 
 // Making the bodies of a post in the other languages. It is done in two places by the same code (`translateBodies`): when the post is saved, within a time (what is not made then is left), and when a reader's page
 // asks for a language that has none (`POST /jigsaw-feed/:id/body/translate`), one language, the one asked. The master body is the author's; an entry the AI makes carries the fingerprint of the master text it was
@@ -17,7 +18,6 @@ export const SAVE_BUDGET_MS = 35_000;
 /** How long a reader's page waits for one language. */
 export const READ_BUDGET_MS = 50_000;
 /** how long a language that could not be made is left alone, so a page that is shown again and again does not ask the AI again and again */
-const REST_MS = 10 * 60_000;
 
 export interface BodyTranslateDeps {
   translator: BodyTranslator;
@@ -89,8 +89,7 @@ export interface BodyTranslateRouterDeps extends BodyTranslateDeps {
 export function bodyTranslateRouter(deps: BodyTranslateRouterDeps, budgetMs: number = READ_BUDGET_MS): express.Router {
   const router = apiRouter();
   /** the languages being made now, by post, language and words, so that several readers at once ask the AI once */
-  const running = new Map<string, Promise<PostBody | null>>();
-  const resting = new Map<string, number>();
+  const once = new OnceWithRest<PostBody | null>(deps.now);
 
   router.post("/:id/body/translate", async (req, res) => {
     const id = String(req.params.id);
@@ -106,17 +105,14 @@ export function bodyTranslateRouter(deps: BodyTranslateRouterDeps, budgetMs: num
     if (!PostBodies.outOfDate(bodies, master.language, [language]).length) return void res.json({ body: PostBodies.entryOf(bodies, language) ?? master }); // there already: its own, or the master language
 
     const key = JSON.stringify([id, language, PostBodies.hashOf(master.markdown)]);
-    if ((resting.get(key) ?? 0) > deps.now()) return bad(res, "It could not be translated. Try again later.", 503);
-    let job = running.get(key);
-    if (!job) {
-      job = translateBodies(deps, { id, payer: found.data.ownerUid ?? me }, master, [language], budgetMs)
+    if (once.resting(key)) return bad(res, TRY_LATER, 503);
+    const job = once.run(key, () =>
+      translateBodies(deps, { id, payer: found.data.ownerUid ?? me }, master, [language], budgetMs)
         .then(({ result, made }) => {
-          if (!made.length) resting.set(key, deps.now() + REST_MS);
+          if (!made.length) once.rest(key);
           return result === "unavailable" ? Promise.reject(new AiUnavailable("The translation is not available now.")) : (made[0] ?? null);
-        })
-        .finally(() => running.delete(key));
-      running.set(key, job);
-    }
+        }),
+    );
     try {
       const body = await job;
       if (!body) return bad(res, "The translation failed.", 502);

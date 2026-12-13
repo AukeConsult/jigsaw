@@ -301,7 +301,7 @@ export class JigsawSearch {
       owners.set(id, seen);
     }
     return {
-      total: items.filter((j) => JigsawSearch.matches(j, query, added)).length,
+      total: items.filter((j) => JigsawSearch.matches(j, query, added, followed)).length,
       kinds: count(without('kinds'), (j) => JigsawSearch.kindsOf(j, added, followed)),
       categories: count(without('categories'), (j) => JigsawIndex.tagsOf(j.categories)),
       sizes: count(without('sizes'), (j) => JigsawIndex.sizeClassesOf(j)),

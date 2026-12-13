@@ -11,15 +11,7 @@
     "followed": "De quienes sigo"
   },
   "category": "Categoría",
-  "size": "Tamaño",
-  "sizes": {
-    "small": "Pequeño (hasta 48 piezas)",
-    "medium": "Mediano (49-150)",
-    "large": "Grande (151-352)",
-    "huge": "Enorme (353 o más)"
-  },
   "owner": "Editor",
-  "more": "Mostrar más",
   "go": "Mostrar la página de inicio",
   "findTitle": "Filtrar imágenes",
   "matchOne": "{{ count }} imagen coincide",
@@ -28,7 +20,6 @@
   "packageMatchMany": "{{ count }} paquetes coinciden",
   "ownersHelp": "(elige uno o más, hasta {{ max }})",
   "noOwner": "Sin propietario",
-  "details": "Detalles",
   "motive": "Dificultad del motivo",
   "choosePieces": "Elige piezas",
   "choosePiecesTitle": "El número de piezas y la dificultad se eligen al empezar una partida",

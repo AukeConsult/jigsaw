@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 /**
@@ -11,13 +11,10 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   host: { class: 'brand-lockup d-inline-flex' },
   template: `
-    <a class="d-flex flex-grow-1 align-items-center gap-2 text-reset text-decoration-none" routerLink="/" draggable="false" [attr.aria-label]="label()">
+    <a class="d-flex flex-grow-1 align-items-center gap-2 text-reset text-decoration-none" routerLink="/" draggable="false" aria-label="Karin's jigsaw">
       <span class="brand-mark"><img class="brand-logo" src="logo.svg" alt="" width="32" height="32"><i class="bi bi-house-fill brand-home" aria-hidden="true"></i></span>
       <span class="brand-text"><span class="brand-name">Karin's</span><span class="brand-sub">jigsaw</span></span>
     </a>
   `,
 })
-export class Home {
-  /** what the link is called for who cannot see it */
-  readonly label = input("Karin's jigsaw");
-}
+export class Home {}

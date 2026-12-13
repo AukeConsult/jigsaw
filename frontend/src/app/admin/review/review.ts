@@ -35,6 +35,9 @@ interface Card {
  * **The editors' review, `/jigsaw/review`** (an admin's): what others see, pictures (those in no package) or packages, the newest first, each with its picture, its name, who made it and **Front page**: on,
  * it is public; off, owner public, which the same button does. The pictures are read a page at a time.
  */
+/** how many pictures the server sends at a time (`jigsaw/review.ts`) */
+const REVIEW_PAGE = 48;
+
 @Component({
   selector: 'app-review',
   imports: [TranslocoDirective, RouterLink, LoadMore],
@@ -116,7 +119,9 @@ export class Review {
       let hasMore = false;
       let accounts: { id: string; count: number }[] = [];
       if (this.kind() === 'pictures') {
-        const answer = await this.reviews.pictures(this.page + 1, this.waitingOnly(), this.owner());
+        // of those that wait, one that was put on the front page has left the server's list: the page is counted from those that still wait, so none is skipped
+        const page = this.waitingOnly() ? Math.floor(this.items().filter((card) => !card.front).length / REVIEW_PAGE) + 1 : this.page + 1;
+        const answer = await this.reviews.pictures(page, this.waitingOnly(), this.owner());
         for (const p of answer.items) {
           // the name as it was written: a translation is not asked of the AI for this page
           cards.push({ id: p.id, title: p.name, image: this.images.thumbUrl(p), link: ['/play/picture', p.id], front: JigsawVisibilities.onFrontPage(p.visibility) });

@@ -204,7 +204,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // Who may change a jigsaw, said once and used by every route that changes it (the header `X-Jigsaw-User` is the UID of who asks; there is no sign-in yet, so this keeps the
   // app honest, it is not a lock):
   //  - only its owner (or an admin) changes or deletes a jigsaw; one from before owners has none, and is any account's (`accountOnly`);
-  //  - only a publisher (or an admin) makes a jigsaw public, and an account with the full license one picture a day: others make private or hidden ones (`publishRefusal`);
+  //  - only an admin puts a jigsaw on the front page: the others choose owner public, private or hidden (`publishRefusal`);
   //  - once somebody has started a round of it, nobody (the owner too) changes what every round shares: its size, pieces, picture, difficulty and clock.
   const ownerOnly = (what: string): express.RequestHandler => async (req, res, next) => {
     const now = await jigsawOfCall(req, res);
@@ -245,14 +245,14 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
       mayFollow: async (kind, id, userId) => {
         if (kind === "account") return !!(await users.get(id))?.username; // one with a name: it has a page
         const c = await jigsawById(id);
-        return !!c && c.ownerUid !== userId && !c.packageId && !JigsawVisibilities.restricted(c.visibility);
+        return !!c && c.ownerUid !== userId && JigsawVisibilities.listedAlone(c);
       },
       // what the page Following lists: the accounts that are still there, and the pictures that are still public or owner public
       shown: async ({ accounts, pictures }) => {
         const [found, theirs] = await Promise.all([Promise.all([...accounts].map((id) => users.get(id))), jigsawsByIds([...pictures])]);
         return {
           accounts: found.flatMap((u) => (u?.username ? [{ id: u.id, name: u.name, username: u.username, pictureAt: u.pictureAt }] : [])),
-          pictures: theirs.filter((c) => !c.packageId && !JigsawVisibilities.restricted(c.visibility)).map((c) => JigsawIndex.summaryOf(c.id, c as unknown as Record<string, unknown>)),
+          pictures: theirs.filter((c) => JigsawVisibilities.listedAlone(c)).map((c) => Grades.without(JigsawIndex.summaryOf(c.id, c as unknown as Record<string, unknown>))), // (the class is for admins)
         };
       },
       now: stores.now ?? Date.now,
@@ -532,7 +532,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     const now = await jigsawOfCall(req, res);
     const body = (req.body ?? {}) as { ownerUid?: unknown };
     if (now?.ownerUid && body.ownerUid === undefined) req.body = { ...body, ownerUid: now.ownerUid, author: now.author };
-    if (now?.packageId) req.body = { ...(req.body as object), packageId: now.packageId };
+    if (now) req.body = { ...(req.body as object), packageId: now.packageId };
     next();
   });
   // a jigsaw that has been played keeps what every round shares (see `JigsawSettings.changesWhatPlayersShare`): a change of it is refused

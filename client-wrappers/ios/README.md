@@ -14,6 +14,6 @@ Needs a Mac with Xcode and an Apple Developer account (99 USD a year) to build, 
   as a URL scheme in `Info.plist`.
 
 Still to do by hand:
-- `GoogleService-Info.plist` must be in `client-wrappers/ios/App/App/` and in the App target (a copy now sits in `client-wrappers/ios/App/`: move it).
+- `GoogleService-Info.plist` must be in `client-wrappers/ios/App/App/` and in the App target.
 - The Team in Xcode (Signing & Capabilities).
 

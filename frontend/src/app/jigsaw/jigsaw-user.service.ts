@@ -358,13 +358,8 @@ export class JigsawUserService {
       await this.auth.loadLinked(); // read again, so a login added elsewhere counts
       if (!this.auth.linked().some((u) => u.id === account.id)) return this.adminAccount() && !(await this.openAs(account.id)) ? 'playing' : 'blocked';
     }
-    this.select(account);
+    this.choose(account);
     return 'playing';
-  }
-
-  /** Plays as a user from the list. */
-  select(user: JigsawUserSpec): void {
-    this.choose(user);
   }
 
   /** Plays as the user with this UID (one that a login is verified for): the user is read first, since the list of a login has only the name. The reason when it could not be read, or ''. */
@@ -382,7 +377,8 @@ export class JigsawUserService {
     const me = this.user();
     if (!me) return;
     try {
-      this.show(await this.read(me.id));
+      const found = await this.read(me.id);
+      if (this.user()?.id === me.id) this.show(found); // (not after Switch account)
     } catch {
       /* it is read again at the next visit */
     }
@@ -397,6 +393,7 @@ export class JigsawUserService {
     if (!me) return tr('jigsawUser.chooseFirst', 'Choose an account first.');
     try {
       const saved = await firstValueFrom(this.http.put<JigsawUserSpec>(this.url(me.id), change));
+      if (this.user()?.id !== me.id) return ''; // saved, and another account plays by now
       this.show(saved);
       this.useLanguageOf(saved);
       return '';

@@ -1,6 +1,6 @@
+import { JigsawKinds } from './jigsaw-kind';
 import { Grades, KeptGrade } from './grade';
 import { JigsawCategories } from './category';
-import { JigsawKinds } from './jigsaw-kind';
 import { JIGSAW_VISIBILITIES, JigsawVisibilities } from './jigsaw-settings';
 import { fingerprint } from './fingerprint';
 import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from './language';
@@ -242,18 +242,11 @@ export class PictureItem extends FeedItem {
 
 /** A tile that is kept (a document of its kind's own collection): it has its words in the languages, an owner and the dates it is shown. */
 export abstract class KeptItem extends FeedItem {
+
   abstract override readonly kind: StoredFeedKind;
 
   constructor(readonly data: FeedItemData) {
     super(data);
-  }
-
-  get masterLanguage(): string {
-    return this.data.masterLanguage;
-  }
-
-  get ownerUid(): string | undefined {
-    return this.data.ownerUid;
   }
 
   override get rank(): number {
@@ -284,11 +277,6 @@ export abstract class KeptItem extends FeedItem {
   /** The words the author wrote. */
   get master(): FeedText | undefined {
     return FeedTexts.entryOf(this.data.texts, this.data.masterLanguage);
-  }
-
-  /** The title of the master language: for lists and messages. */
-  get title(): string {
-    return this.master?.title ?? '';
   }
 
   titleFor(language: string): string {
@@ -469,12 +457,6 @@ export class FeedItems {
     }
   }
 
-  /** The reason this is not a tile that may be kept, or ''. */
-  static error(raw: Record<string, unknown>): string {
-    const data = FeedItems.stored(raw);
-    return data ? FeedItems.of(data).error() : 'Not a kind of tile: info, offer or package.';
-  }
-
   /** The tiles to show at this time to this account (nobody: a visitor), as the objects: the ones that are right, whose time it is and that the account may see (a private one only to its owner, a hidden one to nobody). */
   static shown(documents: readonly Record<string, unknown>[], now: number, viewer?: string): KeptItem[] {
     return documents
@@ -573,7 +555,7 @@ export class FeedItems {
     return { ...data, texts: FeedTexts.read([...kept, ...added]), sourceHash: FeedTexts.hashOf(master) };
   }
 
-  /** Whether the tile matches the words that were searched for: any of them, in any language of the tile (not the case of the letters). Nothing searched matches every tile. */
+  /** Whether the tile matches the words that were searched for: all of them, in any language of the tile (not the case of the letters). Nothing searched matches every tile. */
   static matches(data: FeedItemData, search: string): boolean {
     const words = search.toLowerCase().split(/\s+/).filter(Boolean);
     const hay = data.texts.map((t) => [t.title, t.text, t.label].filter(Boolean).join(' ')).join(' ').toLowerCase();

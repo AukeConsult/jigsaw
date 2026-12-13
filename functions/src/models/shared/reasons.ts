@@ -79,6 +79,7 @@ export const REASONS = {
   hasLicense: 'This account has the license already.',
   noLimits: 'This account has no limits: it needs no license.',
   payingOff: 'Paying is not available now.',
+  paymentProcessing: 'A payment is being processed: wait until it is through.',
 
   expiresFirst: 'It expires before it is shown from.',
   titleLength: 'A title of 1 to {{max}} letters.',

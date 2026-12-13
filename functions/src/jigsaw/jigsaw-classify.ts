@@ -58,8 +58,14 @@ export function jigsawClassifyRouter(deps: ClassifyDeps): express.Router {
       await keep(usage, "ok", false);
       return void res.json({ ...answer, applied: false });
     }
+    // the jigsaw as it is now: it may have been changed while the AI worked, and only what the AI says is put on it
+    const current = await deps.jigsawById(id);
+    if (!current) {
+      await keep(usage, "ok", false);
+      return bad(res, REASONS.noJigsaw, 404);
+    }
     const settings = new JigsawSettings({
-      ...jigsaw,
+      ...current,
       ...(answer.categories.length ? { categories: answer.categories } : {}),
       ...(answer.motive ? { motive: answer.motive } : {}),
       ...(answer.name ? { name: answer.name } : {}),

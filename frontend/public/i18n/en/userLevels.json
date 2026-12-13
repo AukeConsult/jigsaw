@@ -15,7 +15,6 @@
   },
   "needsLogin": "The account is open to everyone: it can only be a user.",
   "you": "You",
-  "couldNotSave": "Could not save the level: try again.",
   "couldNotRead": "Could not read the accounts.",
   "loading": "Reading the accounts…",
   "account": {

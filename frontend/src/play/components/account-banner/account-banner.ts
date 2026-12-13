@@ -49,7 +49,7 @@ import { UserLevels } from '../../../app/models/shared/user-level';
         <app-follow-button kind="account" [targetId]="account().id" />
       }
       @if (!feed()) {
-        <app-share-button [url]="link()" [name]="account().name || account().username" />
+        <app-share-button [url]="link()" [subject]="account().id" [name]="account().name || account().username" />
       }
     </header>
   `,

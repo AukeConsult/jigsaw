@@ -63,6 +63,7 @@
   "hasLicense": "Tilillä on jo lisenssi.",
   "noLimits": "Tilillä ei ole rajoja: se ei tarvitse lisenssiä.",
   "payingOff": "Maksaminen ei ole nyt mahdollista.",
+  "paymentProcessing": "Maksua käsitellään: odota, että se menee läpi.",
   "expiresFirst": "Se vanhenee ennen kuin sitä aletaan näyttää.",
   "titleLength": "Otsikossa on 1–{{max}} merkkiä.",
   "infoWords": "Blogikirjoituksen teksti: 1–{{max}} merkkiä.",

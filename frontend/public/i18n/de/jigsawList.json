@@ -11,15 +11,7 @@
     "followed": "Von denen, denen ich folge"
   },
   "category": "Kategorie",
-  "size": "Größe",
-  "sizes": {
-    "small": "Klein (bis 48 Teile)",
-    "medium": "Mittel (49-150)",
-    "large": "Groß (151-352)",
-    "huge": "Sehr groß (353 oder mehr)"
-  },
   "owner": "Herausgeber",
-  "more": "Mehr anzeigen",
   "go": "Startseite anzeigen",
   "findTitle": "Bilder filtern",
   "matchOne": "{{ count }} Bild passt",
@@ -28,7 +20,6 @@
   "packageMatchMany": "{{ count }} Pakete passen",
   "ownersHelp": "(wähle einen oder mehrere, bis zu {{ max }})",
   "noOwner": "Kein Besitzer",
-  "details": "Details",
   "motive": "Motiv-Schwierigkeit",
   "choosePieces": "Teile wählen",
   "choosePiecesTitle": "Anzahl der Teile und Schwierigkeit wählst du beim Start eines Spiels",

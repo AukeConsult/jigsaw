@@ -92,14 +92,6 @@ describe("a filter of jigsaws", () => {
     }
   });
 
-  it("knows a setup: cards or list with a filter that is allowed", () => {
-    expect(JigsawFilters.isSetup({ view: "cards", filter: JigsawFilters.empty() })).toBe(true);
-    expect(JigsawFilters.isSetup({ view: "list", filter: on({ text: "x", owners: ["u1"] }) })).toBe(true);
-    for (const bad of [null, undefined, "list", {}, { view: "grid", filter: JigsawFilters.empty() }, { view: "list" }, { view: "list", filter: { text: "" } }, { view: "list", filter: on({ sizes: ["tiny" as never] }) }]) {
-      expect(JigsawFilters.isSetup(bad)).toBe(false);
-    }
-  });
-
   it("makes the question for the search: only what is chosen, and the page", () => {
     expect(JigsawFilters.query(on({}))).toEqual({ page: 1 });
     expect(JigsawFilters.query(on({ text: " harbour  ", categories: ["nature/forest"], sizes: ["large", "huge"], difficulties: ["easy"], owners: ["u1", "u2"] }), 2, 12)).toEqual({

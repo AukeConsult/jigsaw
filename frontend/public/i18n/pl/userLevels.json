@@ -15,7 +15,6 @@
   },
   "needsLogin": "Konto jest otwarte dla wszystkich: może być tylko graczem.",
   "you": "Ty",
-  "couldNotSave": "Nie udało się zapisać poziomu: spróbuj ponownie.",
   "couldNotRead": "Nie udało się odczytać kont.",
   "loading": "Wczytywanie kont…",
   "account": {

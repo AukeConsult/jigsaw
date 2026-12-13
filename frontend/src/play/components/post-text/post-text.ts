@@ -78,8 +78,6 @@ export class PlayPostText {
   protected readonly images = signal<PostImage[]>([]);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
-  /** what was chosen from the account's own pictures and packages (shown before it is put into the text); none when nothing is chosen */
-  /** how an image is put into the text: its size and its place (`![words](image:ID){small left}`; none is the full width, in the text), kept on the device */
   /** what the image that is inserted says for those who cannot see it */
   protected readonly imageWords = signal('');
   /** the images the text uses */

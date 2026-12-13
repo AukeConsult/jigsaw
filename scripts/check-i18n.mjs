@@ -65,7 +65,7 @@ for (const line of readFileSync(join(root, 'src/play/play.routes.ts'), 'utf8').s
 }
 
 if (process.argv.includes('--unused')) {
-  const code = walk(join(root, 'src/app')).filter((f) => /\.(ts|html)$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
+  const code = [...walk(join(root, 'src/app')), ...walk(join(root, 'src/play'))].filter((f) => /\.(ts|html)$/.test(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
   for (const k of enKeys) if (!used.has(k) && !code.includes(`'${k}`) && !/^(circle\.|errors\.|titles\.)/.test(k)) console.log(`unused: ${k}`);
 }
 console.log(problems ? `\n${problems} problem(s)` : 'Translations are in order.');

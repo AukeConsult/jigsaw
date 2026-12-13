@@ -52,7 +52,7 @@ import { ListView } from '../../list-view';
           </div>
         </div>
         @if (filterOpen()) {
-          <play-filter-choices class="mb-3" idPrefix="home" [closable]="true" (closed)="filterOpen.set(false)" />
+          <play-filter-choices class="mb-3" [closable]="true" (closed)="filterOpen.set(false)" />
         }
         <play-cards />
         <!-- a notice at the foot of the list: what the public pictures must be (original work of the publisher; AI-made only when it is said) -->

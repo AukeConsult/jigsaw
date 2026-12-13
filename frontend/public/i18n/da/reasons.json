@@ -63,6 +63,7 @@
   "hasLicense": "Kontoen har allerede licensen.",
   "noLimits": "Kontoen har ingen grænser: den behøver ingen licens.",
   "payingOff": "Betaling er ikke mulig lige nu.",
+  "paymentProcessing": "En betaling er ved at blive behandlet: vent, til den er gået igennem.",
   "expiresFirst": "Den udløber, før den skal begynde at blive vist.",
   "titleLength": "En titel på 1 til {{max}} tegn.",
   "infoWords": "Teksten i et blogindlæg: 1 til {{max}} tegn.",

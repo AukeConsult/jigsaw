@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, output, linkedSignal } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { JigsawSpec } from '../../models/shared/jigsaw-settings';
 import { pieceGrid } from '../../models/shared/jigsaw';
@@ -40,7 +40,7 @@ export class JigsawHeader {
   readonly adjust = output<void>();
 
   /** the picture could not be read: the empty place is shown */
-  protected readonly hasPicture = signal(true);
+  protected readonly hasPicture = linkedSignal(() => (this.pictureSrc(), true)); // (true again for another picture)
   protected readonly pieces = computed(() => {
     const j = this.jigsaw();
     const grid = pieceGrid(j.width, j.height, j.gridSize);

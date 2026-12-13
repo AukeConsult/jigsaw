@@ -82,7 +82,7 @@ export function anonymousRouter(deps: AnonymousDeps): express.Router {
     }
     const language = (req.body as { language?: unknown } | undefined)?.language;
     const made = await deps.users.createAnonymous({ language: JigsawLanguages.is(language) ? language : "", createdAt: now() });
-    res.status(201).json(JigsawUsers.ownerView(made));
+    res.status(201).json(JigsawUsers.publicOf(made, made.id));
   });
   return router;
 }

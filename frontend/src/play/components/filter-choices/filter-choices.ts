@@ -20,15 +20,13 @@ import { PlayListFilter } from '../../play-list-filter';
   template: `<ng-container *transloco="let t">@if (closable()) {
       <button type="button" class="btn-close position-absolute top-0 end-0 m-2 z-1" [attr.aria-label]="t('play.close') || 'Close'" (click)="closed.emit()"></button>
     }
-    <app-jigsaw-filter [(filter)]="filter" [facets]="facets()" [idPrefix]="idPrefix()" /></ng-container>`,
+    <app-jigsaw-filter [(filter)]="filter" [facets]="facets()" /></ng-container>`,
 })
 export class PlayFilterChoices implements OnInit {
   private readonly service = inject(JigsawService);
   private readonly users = inject(JigsawUserService);
   private readonly list = inject(PlayListFilter);
 
-  /** a prefix that keeps the ids of the fields apart when the choices are on a page with another filter */
-  readonly idPrefix = input('prefs');
   /** a close button in the upper right corner (the dropdown of the home page has one; the Filter page has none) */
   readonly closable = input(false);
   /** the close button was pressed */

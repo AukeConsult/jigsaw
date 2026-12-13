@@ -15,7 +15,6 @@
   },
   "needsLogin": "Kontoen er åben for alle: den kan kun være bruger.",
   "you": "Dig",
-  "couldNotSave": "Kunne ikke gemme niveauet: prøv igen.",
   "couldNotRead": "Kunne ikke læse kontoerne.",
   "loading": "Læser kontoerne …",
   "account": {

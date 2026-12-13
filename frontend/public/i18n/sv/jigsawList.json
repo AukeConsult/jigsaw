@@ -11,15 +11,7 @@
     "followed": "Från dem jag följer"
   },
   "category": "Kategori",
-  "size": "Storlek",
-  "sizes": {
-    "small": "Liten (upp till 48 bitar)",
-    "medium": "Medel (49-150)",
-    "large": "Stor (151-352)",
-    "huge": "Mycket stor (353 eller fler)"
-  },
   "owner": "Utgivare",
-  "more": "Visa fler",
   "go": "Visa startsidan",
   "findTitle": "Filtrera bilder",
   "matchOne": "{{ count }} bild passar",
@@ -28,7 +20,6 @@
   "packageMatchMany": "{{ count }} paket matchar",
   "ownersHelp": "(välj en eller flera, upp till {{ max }})",
   "noOwner": "Ingen ägare",
-  "details": "Detaljer",
   "motive": "Motivets svårighet",
   "choosePieces": "Välj bitar",
   "choosePiecesTitle": "Antal bitar och svårighetsgrad väljs när du startar ett spel",

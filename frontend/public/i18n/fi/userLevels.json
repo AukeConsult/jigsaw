@@ -15,7 +15,6 @@
   },
   "needsLogin": "Tili on avoin kaikille: se voi olla vain käyttäjä.",
   "you": "Sinä",
-  "couldNotSave": "Tason tallennus epäonnistui: yritä uudelleen.",
   "couldNotRead": "Tilejä ei voitu lukea.",
   "loading": "Luetaan tilejä …",
   "account": {

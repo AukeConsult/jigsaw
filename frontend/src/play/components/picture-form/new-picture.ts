@@ -120,7 +120,6 @@ export class NewPicture {
   /** the picture is another player's: nothing can be changed */
   readonly readOnly = computed(() => !!this.editId() && !this.loading() && !this.mayChange());
   /** nothing in the form can be changed: the picture is another player's */
-  readonly inert = this.readOnly;
   /** **rounds have been played of the picture: the picture itself can not be changed** (the name, the description, the categories and who sees it can) */
   readonly locked = computed(() => !!this.editId() && !this.readOnly() && this.played());
   /** the picture file, the size and the cut can be changed: a new picture, or one of the user's own that nobody has played */

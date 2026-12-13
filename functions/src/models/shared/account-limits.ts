@@ -1,6 +1,6 @@
 // What an account is limited to. A **user** (verified, but no publisher) has at most a number of pictures that are not public: private and hidden together, since it can make no other kind. First, an account that is NOT verified: Verified means it has a verified login. An account that is not verified plays the pictures that are publicly available like anybody; it cannot
 // add packages (get or buy them), and it has at most a few uploaded pictures at a time. What it already has stays: only new ones are stopped. An admin is not stopped (the API asks that first).
-// **The full license** (`payment.ts`) gives a verified account room for many more pictures that are not public, and lets it make one picture a day public.
+// **The full license** (`payment.ts`) gives a verified account room for many more pictures that are not on the front page.
 
 import { JigsawVisibilities } from './jigsaw-settings';
 import { UserLevel, UserLevels } from './user-level';
@@ -34,7 +34,7 @@ export class AccountLimits {
 
   /** The account has a verified login. */
   static verified(account: Verifiable | null | undefined): boolean {
-    return !!account && (account.protected === true || (Array.isArray(account.firebaseUids) && account.firebaseUids.length > 0));
+    return UserLevels.locked(account);
   }
 
   /** Whether "public" and "in a package" can apply to what an account has (the filters of My pictures): not for one with no verified login; an admin who is in it has them. */

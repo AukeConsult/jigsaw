@@ -63,6 +63,7 @@
   "hasLicense": "Ce compte a déjà la licence.",
   "noLimits": "Ce compte n’a pas de limites : il n’a pas besoin de licence.",
   "payingOff": "Le paiement n’est pas disponible pour le moment.",
+  "paymentProcessing": "Un paiement est en cours de traitement : attends qu’il soit terminé.",
   "expiresFirst": "Elle expire avant de commencer à être montrée.",
   "titleLength": "Un titre de 1 à {{max}} caractères.",
   "infoWords": "Le texte d’un article de blog : de 1 à {{max}} caractères.",

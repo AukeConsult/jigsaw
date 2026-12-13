@@ -3,8 +3,6 @@
   @if (feedOf(); as account) {
     <play-account-banner class="text-start" [account]="account" feed="picture" />
   }
-  @if (!welcome) {
-  }
   @switch (state()) {
     @case ('missing') {
       <div class="alert alert-warning" role="alert">{{ t('jigsawPlay.noSuch') || 'There is no such jigsaw.' }}</div>

@@ -1,5 +1,5 @@
 import { AiUsage, JigsawLanguages, PostBodies } from "../models";
-import { AiFailed, askOpenAi, settingsNow } from "../common/openai-chat";
+import { AiFailed, AiUnavailable, askOpenAi, settingsNow } from "../common/openai-chat";
 import { OpenAiSettings } from "../common/openai-settings";
 
 // Translating the body of a post (`post-body.ts` of the model): Markdown, long, with links and images that must lead where they led. `BodyTranslator` is the port, as `Translator` is for the short words of a tile:
@@ -9,7 +9,7 @@ import { OpenAiSettings } from "../common/openai-settings";
 export interface BodyTranslator {
   /**
    * The Markdown in the language `to`, made from the text in the language `from`. Throws `AiUnavailable` when it cannot be asked, `AiFailed` when an answer cannot be used (with what the calls used, which
-   * was spent all the same), and whatever stopped it when `signal` is aborted.
+   * was spent all the same, also when `signal` stopped it after a part was made), and whatever stopped it when `signal` is aborted before that.
    */
   translate(markdown: string, from: string, to: string, signal?: AbortSignal): Promise<{ markdown: string; usage?: AiUsage }>;
 }
@@ -99,7 +99,12 @@ export function openAiBodyTranslator(settings: OpenAiSettings, fetchFn: typeof f
         ),
       );
       const failed = made.find((m): m is PromiseRejectedResult => m.status === "rejected");
-      if (failed) throw failed.reason instanceof AiFailed ? new AiFailed(failed.reason.message, total(usages)) : failed.reason;
+      if (failed) {
+        const reason = failed.reason as unknown;
+        // the parts that were made were paid for: the failure carries what they used ("not available" stays what it is)
+        if (reason instanceof AiFailed || (usages.length && !(reason instanceof AiUnavailable))) throw new AiFailed(reason instanceof Error ? reason.message : String(reason), total(usages));
+        throw reason;
+      }
       const out = made.map((m) => (m as PromiseFulfilledResult<string>).value).join("\n\n");
       const error = PostBodies.error(out);
       if (error) throw new AiFailed(error, total(usages));

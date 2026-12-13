@@ -76,7 +76,6 @@ describe("the words in every language", () => {
     expect(tile.textFor("en")).toBe("Tekst"); // the English entry has no words: the master's are shown
     expect(tile.titleFor("fi")).toBe("Hei"); // no Finnish at all: the master's
     expect(tile.labelFor("sv")).toBeUndefined();
-    expect(tile.title).toBe("Hei");
     expect(FeedTexts.pick(tile.data.texts, "de", "nb", "title")).toBe("Hei");
   });
 
@@ -117,9 +116,9 @@ describe("the tiles that are kept", () => {
     expect(FeedItems.of(info().data)).toBeInstanceOf(InfoItem);
     expect(FeedItems.of(offer().data)).toBeInstanceOf(OfferItem);
     expect(FeedItems.of(pack().data)).toBeInstanceOf(PackageItem);
-    expect(FeedItems.error({ ...info().data })).toBe("");
-    expect(FeedItems.error({ ...info({ texts: [en("T")] }).data })).toMatch(/words/);
-    expect(FeedItems.error({ id: "a", kind: "picture" })).toMatch(/Not a kind/);
+    expect(FeedItems.of(info().data).error()).toBe("");
+    expect(FeedItems.of(info({ texts: [en("T")] }).data).error()).toMatch(/words/);
+    expect(FeedItems.stored({ id: "a", kind: "picture" })).toBeNull();
   });
 
   it("are the ones that are right and whose time it is, nothing else", () => {

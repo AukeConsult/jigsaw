@@ -4,6 +4,7 @@ import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { Translator } from "./translator";
 import { REASONS } from "../models/shared/reasons";
+import { OnceWithRest, TRY_LATER } from "./once-with-rest";
 
 // Translating the name and the description of a picture. The page only names the picture: the words are read here, from what is saved, so nobody can have a text of their own translated, and all AI is the
 // service's (rule 15 of CLAUDE.md).
@@ -11,7 +12,6 @@ import { REASONS } from "../models/shared/reasons";
 /** how long the words of a picture are (the translator is the one of the tiles, whose limits differ) */
 const LIMITS = { title: JIGSAW_MAX_NAME, text: JIGSAW_MAX_DESCRIPTION, label: FEED_LABEL_MAX };
 /** how long words that could not be translated are left alone, so that a page that is shown again and again does not ask the AI again and again */
-const REST_MS = 10 * 60_000;
 
 /** What the route needs from the app. */
 export interface TranslateDeps {
@@ -35,8 +35,7 @@ export function jigsawTranslateRouter(deps: TranslateDeps): express.Router {
   const router = apiRouter({ mergeParams: true });
   const now = deps.now ?? Date.now;
   /** the translations being made now, by picture and words, so that several readers at once ask the AI once */
-  const running = new Map<string, Promise<Translations>>();
-  const resting = new Map<string, number>();
+  const once = new OnceWithRest<Translations>(now);
 
   const translate = async (jigsaw: JigsawSpec, to: readonly string[], payer: string | undefined): Promise<Translations> => {
     const spent = async (usage: AiUsage | undefined, status: "ok" | "failed", applied: boolean) => {
@@ -68,16 +67,12 @@ export function jigsawTranslateRouter(deps: TranslateDeps): express.Router {
     if (!to.length) return void res.json({ translations: jigsaw.translations ?? {} });
 
     const words = JSON.stringify([id, jigsaw.name, jigsaw.description ?? ""]);
-    if ((resting.get(words) ?? 0) > now()) return bad(res, "It could not be translated. Try again later.", 503);
-    let job = running.get(words);
-    if (!job) {
-      job = translate(jigsaw, to, jigsaw.ownerUid ?? askerOf(req)).finally(() => running.delete(words));
-      running.set(words, job);
-    }
+    if (once.resting(words)) return bad(res, TRY_LATER, 503);
+    const job = once.run(words, () => translate(jigsaw, to, jigsaw.ownerUid ?? askerOf(req)));
     try {
       res.json({ translations: await job });
     } catch (err) {
-      resting.set(words, now() + REST_MS);
+      once.rest(words);
       if (err instanceof AiUnavailable) return bad(res, err.message, 503);
       bad(res, "The translation failed.", 502);
     }

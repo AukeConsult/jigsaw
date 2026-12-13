@@ -29,6 +29,9 @@
           <span class="spinner-border spinner-border-sm align-self-center" role="presentation" aria-hidden="true"></span>
         }
       </div>
+      @if (error()) {
+        <div class="alert alert-danger py-2 small mt-2 mb-0" role="alert">{{ error() }}</div>
+      }
       @if (dialog() === 'look' && markAtCursor(); as at) {
         <!-- a popup over the text, under the bar: the image or the card under the cursor (or chosen in the text), its size (and an image's place) are written after its mark -->
         <div class="post-popup position-absolute end-0 row g-2 align-items-end bg-body border rounded shadow p-2 m-0" role="dialog" [style.transform]="'translate(' + popupAt().x + 'px, ' + popupAt().y + 'px)'" (keydown.escape)="dialog.set('')" [attr.aria-label]="t('play.post.fmt.imageLook') || 'Size and position of the image'">
@@ -117,9 +120,6 @@
               }
             </div>
           </div>
-          @if (error()) {
-            <div class="alert alert-danger py-2 small mt-2 mb-0" role="alert">{{ error() }}</div>
-          }
           @if (images().length) {
             <ul class="d-flex flex-wrap gap-2 list-unstyled mt-1 mb-0">
               @for (image of images(); track image.id) {

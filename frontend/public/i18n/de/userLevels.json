@@ -15,7 +15,6 @@
   },
   "needsLogin": "Das Konto ist für alle offen: es kann nur Nutzer sein.",
   "you": "Du",
-  "couldNotSave": "Die Stufe konnte nicht gespeichert werden: versuche es noch einmal.",
   "couldNotRead": "Die Konten konnten nicht gelesen werden.",
   "loading": "Konten werden gelesen …",
   "account": {

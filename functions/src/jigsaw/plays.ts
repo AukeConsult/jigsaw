@@ -113,8 +113,7 @@ export function firestorePlayStore(): PlayStore {
       const snap = await (userId ? plays(jigsawId).where("userId", "==", userId) : plays(jigsawId)).get(); // no index needed: one equality, sorted here
       return snap.docs
         .map((d) => readPlay(d.id, d.data()))
-        .sort((a, b) => Plays.lastActive(b) - Plays.lastActive(a))
-        .slice(0, LIST_LIMIT);
+        .sort((a, b) => Plays.lastActive(b) - Plays.lastActive(a));
     },
     async ofChallenge(jigsawId, challengeId) {
       const snap = await plays(jigsawId).where("challengeId", "==", challengeId).get(); // one equality inside one jigsaw: no index needed
@@ -340,7 +339,7 @@ export function playsRouter(plays: PlayStore, deps: PlayDeps): express.Router {
     }
     const me = askerOf(req);
     const admin = !!(await deps.mayManage?.(me));
-    res.json((await plays.list(idOf(req), userId)).filter((p) => !p.fresh && Plays.mayList(p, me, admin, jigsaw) && Plays.worthListing(p, me)).map((p) => Plays.publicOf(p, jigsaw))); // a round nobody has moved a piece in is not listed; a private one, and an unfinished one, is its player's
+    res.json((await plays.list(idOf(req), userId)).filter((p) => !p.fresh && Plays.mayList(p, me, admin, jigsaw) && Plays.worthListing(p, me)).slice(0, LIST_LIMIT).map((p) => Plays.publicOf(p, jigsaw))); // a round nobody has moved a piece in is not listed; a private one, and an unfinished one, is its player's
   });
 
   router.post("/", async (req, res) => {

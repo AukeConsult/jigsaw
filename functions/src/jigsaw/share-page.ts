@@ -5,7 +5,7 @@ import { ImageStore, isPictureId } from "./jigsaw-image";
 import { ShareKeys } from "./share-link";
 import { isPlayId } from "./plays";
 import { shareCard } from "./share-card";
-import { ACCOUNT_CARD_PICTURES, AccountCardContent, accountCard } from "./account-card";
+import { ACCOUNT_CARD_PICTURES, accountCard } from "./account-card";
 import { TtlCache } from "../common/ttl-cache";
 import { apiRouter, bad } from "../common/http";
 
@@ -44,7 +44,6 @@ export interface SharePageDeps {
   picturesOf(userId: string): Promise<readonly { id: string; pictureAt?: number }[]>;
   /** the picture as the card of a preview (the tests give their own) */
   card?: (picture: Buffer) => Promise<Buffer>;
-  accountCard?: (content: AccountCardContent) => Promise<Buffer>;
   packageById(id: string): Promise<FeedItemData | null>;
   /** the pictures of a package that its page shows everybody, the newest first */
   picturesOfPackage(id: string): Promise<readonly { id: string; pictureAt?: number }[]>;
@@ -55,7 +54,6 @@ export interface SharePageDeps {
 export function sharePageRouter(deps: SharePageDeps): express.Router {
   const router = apiRouter();
   const card = deps.card ?? shareCard;
-  const headCard = deps.accountCard ?? accountCard;
   // the same card is asked for by several sites at the same moment when a link is posted: it is made once
   const cards = new TtlCache<Buffer | null>(KEEP_SECONDS * 1000, 40, deps.now);
 
@@ -78,7 +76,7 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
     const made = await cards.get(`${key}:${JSON.stringify([user.pictureAt, name, about, newest])}`, async () => {
       const face = user.pictureAt ? ((await deps.accountPictures.get(user.id))?.data ?? null) : null;
       const found = (await Promise.all(newest.map((p) => deps.pictures.get(p.id)))).flatMap((p) => (p ? [p.data] : []));
-      return headCard({ name, about, face, pictures: found });
+      return accountCard({ name, about, face, pictures: found });
     });
     if (!made) return bad(res, "No picture.", 404);
     res.set({ "Content-Type": "image/jpeg", "Cache-Control": `public, max-age=${KEEP_SECONDS}`, "X-Content-Type-Options": "nosniff" });
@@ -128,7 +126,7 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
   router.get("/:id/image.jpg", async (req, res) => {
     const jigsaw = await shown(req.params.id);
     if (!jigsaw) return bad(res, "No picture.", 404);
-    const made = await cards.get(jigsaw.id, async () => {
+    const made = await cards.get(`${jigsaw.id}:${jigsaw.pictureAt ?? 0}`, async () => {
       const picture = await deps.pictures.get(jigsaw.id);
       return picture ? card(picture.data) : null;
     });

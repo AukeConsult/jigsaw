@@ -461,7 +461,7 @@ export class Plays {
     const { solvedAt: _was, fresh: _fresh, ...rest } = play;
     const touched = moves.some((m) => known.has(m.id)); // the first piece that is moved makes it a round
     return {
-      play: { ...rest, ...(touched ? { updatedAt: now } : play.updatedAt !== undefined ? { updatedAt: play.updatedAt } : {}), ...(play.fresh && !touched ? { fresh: true } : {}), matched, total, status: solved ? 'solved' : 'active', ...(solved ? { solvedAt: play.solvedAt ?? now } : {}) },
+      play: { ...rest, ...(touched ? { updatedAt: now } : {}), ...(play.fresh && !touched ? { fresh: true } : {}), matched, total, status: solved ? 'solved' : 'active', ...(solved ? { solvedAt: play.solvedAt ?? now } : {}) },
       positions: next,
     };
   }

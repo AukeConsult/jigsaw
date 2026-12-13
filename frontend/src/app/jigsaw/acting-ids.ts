@@ -1,4 +1,4 @@
-import { effect, inject, signal, untracked } from '@angular/core';
+import { effect, inject, signal, untracked, computed } from '@angular/core';
 import { JigsawUserService } from './jigsaw-user.service';
 
 /**
@@ -12,9 +12,23 @@ export abstract class ActingIds {
 
   constructor() {
     // (an effect runs after the service is made, so what `fetch` uses is there)
+    const acting = computed(() => this.users.acting()?.id ?? null); // (the id: a save of the account is not another account)
     effect(() => {
-      const id = this.users.acting()?.id ?? null;
-      untracked(() => void this.read(id));
+      const id = acting();
+      untracked(() => {
+        this.ids.set(new Set()); // those of the account that was left are not shown for this one
+        void this.read(id);
+      });
+    });
+  }
+
+  /** puts one in or takes it out, at once (the services that keep them with the server) */
+  protected hold(id: string, on: boolean): void {
+    this.ids.update((now) => {
+      const next = new Set(now);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
     });
   }
 

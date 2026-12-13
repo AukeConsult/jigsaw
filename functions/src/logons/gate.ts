@@ -84,14 +84,6 @@ export function createGate(deps: { verifier: TokenVerifier; users: UserStore; di
     allThere.delete(userId);
   };
 
-  /**
-   * Whether this login is verified for an account that is a real admin (an account that needs a login and has the level, `UserLevels.of`), worked out from the accounts of the login. **Never kept**: it is asked of the database at every call that
-   * carries a login, so a demoted admin, or a login taken off an admin account, is refused at once, also by another instance of the function (a kept answer would be a window in which a login that is
-   * no admin's any more still is). When the database cannot answer, the call fails (503): there is no way through.
-   */
-  /** The accounts this login is verified for (asked of the database each time, never kept). */
-  const accountsOfLogin = (uid: string) => deps.users.linkedTo(uid);
-
   const userOf = (id: string): Promise<JigsawUserSpec | null> => known.get(id, () => deps.users.get(id));
 
   /** Takes the accounts that are gone from the list of the user: the user as it is then (it may be free). */
@@ -120,7 +112,8 @@ export function createGate(deps: { verifier: TokenVerifier; users: UserStore; di
       const chosen = askerOf(req);
       if (req.get("Authorization") && chosen && !JigsawUsers.idError(chosen) && !ownLogins(req)) {
         const who = await token();
-        const own = who ? await accountsOfLogin(who.uid) : [];
+        // asked of the database at every call that carries a login, never kept: a demoted admin, or a login taken off an account, is refused at once
+        const own = who ? await deps.users.linkedTo(who.uid) : [];
         viaAdmin = own.some((u) => UserLevels.isAdmin(UserLevels.of(u)));
         // For the whole call: every level is admin for it. **Not** when the call acts as another account the login is verified for and that is no admin: that is the person's own
         // account, with its own level (choosing it is not going into somebody else's account). The page shows the same (`JigsawUserService.admin`).

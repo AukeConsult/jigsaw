@@ -1,6 +1,8 @@
 // **The class of a picture or a package: A, B or C**, set by an admin only. On the home page A comes first, then B, then C. Nothing kept is C, so only A and B are stored. In the code it is the `grade`:
 // "classification" is what the AI does (categories and name); people read "Class".
 
+import { JigsawVisibilities } from './jigsaw-settings';
+
 export const GRADES = ['A', 'B', 'C'] as const;
 export type Grade = (typeof GRADES)[number];
 /** what is stored: C is what a picture or a package has when nothing is kept */
@@ -28,7 +30,7 @@ export class Grades {
 
   /** Others see it (public or owner public): only such a one is classified. */
   static isPublic(item: Graded): boolean {
-    return item.visibility !== 'owner' && item.visibility !== 'hidden';
+    return !JigsawVisibilities.restricted(item.visibility as string | undefined);
   }
 
   /** The class that counts. **What is private or hidden is C by definition**, whatever is kept: it counts again when it is public again. */

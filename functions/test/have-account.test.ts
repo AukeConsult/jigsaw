@@ -79,7 +79,7 @@ describe("the dialogs of play-have-account", () => {
     expect(front("helper/menus.ts")).toContain("english: 'Logon', comeBack: true");
     expect(front("helper/helper.html")).toContain('[queryParams]="item.comeBack ? { next: here() } : null"');
     // not from the account page itself (nothing to come back to)
-    expect(front("helper/helper.ts")).toContain("url.startsWith('/play/account') ? '' : url");
+    expect(front("helper/helper.ts")).toContain("ACCOUNT_PAGE.test(url) ? '' : url");
   });
 
   it("ends the home page menu of somebody who is logged on with neither the person icon nor Sign out (Sign out is on the account page)", () => {

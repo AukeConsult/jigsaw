@@ -22,6 +22,9 @@ import { Home } from '../../app/home/home';
 /** the person has moved the menu at least once: its grip does not call for attention any more */
 const MOVED_KEY = 'play.helperMoved';
 
+/** the account page and the pages under it, not the pages of an account whose alias begins with the word */
+const ACCOUNT_PAGE = /^\/play\/account([/?#]|$)/;
+
 /**
  * **The helper: it lives always on the main level (in the frame of `PlayMain`), one of it, and what it shows is a menu.** Main gives it the proper menu (`menus.ts`: a list of entries, each an icon, the words and the page a press goes to),
  * different for nobody and for a user, and the helper shows it; a press is plain routing (`routerLink`; an entry can also be a switch of the page, or Take a photo, which opens the camera): there are no helper views and no subclasses. **The helper can be moved**: it is dragged to where the person wants it (by pressing
@@ -61,8 +64,8 @@ export class Helper implements OnInit, OnDestroy {
    * The page that is open, as the place Logon comes back to (`comeBack` entries): the person logs on and is straight back here, with no stop on the account page. Not the account page itself (nothing to come back to).
    */
   protected readonly here = toSignal(
-    this.router.events.pipe(filter((event) => event instanceof NavigationEnd), map(() => this.router.url), map((url) => (url.startsWith('/play/account') ? '' : url))),
-    { initialValue: this.router.url.startsWith('/play/account') ? '' : this.router.url },
+    this.router.events.pipe(filter((event) => event instanceof NavigationEnd), map(() => this.router.url), map((url) => (ACCOUNT_PAGE.test(url) ? '' : url))),
+    { initialValue: ACCOUNT_PAGE.test(this.router.url) ? '' : this.router.url },
   );
   /** the filter of the list has some choice set: its entry has a dot, so a list that is short for that reason is not a riddle */
   protected readonly filterOn = computed(() => JigsawFilters.isOn(this.listFilter.filter()));
@@ -115,7 +118,6 @@ export class Helper implements OnInit, OnDestroy {
 
   /** the menu that main gives it (nothing: the helper is not shown) */
   readonly menu = input<readonly PlayMenuItem[] | null>(null);
-  /** the entries that are shown now */
   /** the name the tips know an entry by (`data-tip`): its own, or the one of its switch, or `help` */
   protected tipOf(item: PlayMenuItem): string | null {
     return item.tip ?? (item.toggle ? `toggle-${item.toggle}` : item.help ? 'help' : null);

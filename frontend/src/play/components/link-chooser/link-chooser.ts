@@ -88,6 +88,7 @@ export class PlayLinkChooser {
   private start(): void {
     this.page = 0;
     this.ticket++;
+    this.loading.set(false); // the answer on its way is dropped
     this.pictures.set(null);
     void this.more();
   }
@@ -106,9 +107,9 @@ export class PlayLinkChooser {
       this.pictures.update((now) => [...(now ?? []), ...found.items]);
       this.hasMore.set(found.hasMore);
     } catch {
-      this.failed.set(true);
+      if (ticket === this.ticket) this.failed.set(true);
     } finally {
-      this.loading.set(false);
+      if (ticket === this.ticket) this.loading.set(false);
     }
   }
 

@@ -21,7 +21,7 @@
         <div class="alert alert-info mb-0" role="status">{{ t('payments.unlimited') || 'Your account has no limits: it needs no license.' }}</div>
       } @else if (waiting() === 'asking') {
         <div class="d-flex align-items-center gap-2" role="status"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>{{ t('payments.confirming') || 'Waiting for the payment to be confirmed…' }}</div>
-      } @else if (waiting() === 'long') {
+      } @else if (waiting() === 'long' || o.processing) {
         <div class="alert alert-info mb-0" role="status">{{ t('payments.slow') || 'Your payment is being handled. The license comes by itself when it is through: look here again in a while.' }}</div>
         <button type="button" class="btn btn-sm btn-outline-primary align-self-start" (click)="again()">{{ t('payments.lookAgain') || 'Look again' }}</button>
       } @else if (!buyHere) {

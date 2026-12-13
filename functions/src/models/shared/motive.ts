@@ -26,11 +26,6 @@ export class JigsawMotives {
     return MOTIVES.some((m) => m.key === value);
   }
 
-  /** The English name of a level (the key itself for what is not one). */
-  static nameOf(value: unknown): string {
-    return MOTIVES.find((m) => m.key === value)?.name ?? String(value);
-  }
-
   /** The level a jigsaw has: the one it says, or else the one an older version kept among its categories (`motive/hard`), or undefined when there is none. */
   static of(doc: { motive?: unknown; categories?: unknown }): MotiveLevel | undefined {
     if (JigsawMotives.is(doc.motive)) return doc.motive;

@@ -1,7 +1,5 @@
 <main class="container-fluid page-margin page-max" [class.p-0]="packageId()" *transloco="let t">
   @if (!packageId()) {
-  }
-  @if (!packageId()) {
   <h1 class="page-title mb-2"><i class="bi bi-images me-2" aria-hidden="true"></i>{{ t('jigsawBatch.title') || 'Make many jigsaws' }}</h1>
   <p class="text-body-secondary">{{ t('jigsawBatch.intro') || 'Choose how big and how hard, then pick pictures from your computer. Each picture becomes a jigsaw, and the AI sets its categories and name.' }}</p>
   }
@@ -150,12 +148,12 @@
       <button type="button" class="btn btn-outline-secondary" (click)="stop()"><i class="bi bi-stop-circle" aria-hidden="true"></i>{{ t('jigsawBatch.stop') || 'Stop after this one' }}</button>
     } @else {
       <!-- (in a package nothing is offered to make when nothing waits: the list is then only what went wrong) -->
-      @if (waiting() || !packageId()) {
-        <button type="button" class="btn btn-primary btn-main" [disabled]="!waiting()" (click)="start()">
+      @if (toMake() || !packageId()) {
+        <button type="button" class="btn btn-primary btn-main" [disabled]="!toMake()" (click)="start()">
           @if (isPicture()) {
-            <i class="bi bi-image" aria-hidden="true"></i>{{ (waiting() === 1 ? t('jigsawBatch.storeOne') : t('jigsawBatch.storeMany', { count: waiting() })) || 'Make ' + waiting() + ' pictures' }}
+            <i class="bi bi-image" aria-hidden="true"></i>{{ (toMake() === 1 ? t('jigsawBatch.storeOne') : t('jigsawBatch.storeMany', { count: toMake() })) || 'Make ' + toMake() + ' pictures' }}
           } @else {
-            <i class="bi bi-magic" aria-hidden="true"></i>{{ (waiting() === 1 ? t('jigsawBatch.makeOne') : t('jigsawBatch.makeMany', { count: waiting() })) || 'Make ' + waiting() + ' jigsaws' }}
+            <i class="bi bi-magic" aria-hidden="true"></i>{{ (toMake() === 1 ? t('jigsawBatch.makeOne') : t('jigsawBatch.makeMany', { count: toMake() })) || 'Make ' + toMake() + ' jigsaws' }}
           }
         </button>
       }

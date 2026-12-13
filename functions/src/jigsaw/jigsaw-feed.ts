@@ -437,16 +437,11 @@ export function jigsawFeedRouter(
   const isAdmin = async (me: string | undefined) => !!access && access.isAdmin(me);
   const sent = async (item: ReturnType<typeof FeedItems.of>, me: string | undefined) => sentTile(item, pictures, random, me, await isAdmin(me));
   router.get("/", async (req, res) => {
-    try {
-      const me = askerOf(req);
-      const items = await read(me);
-      // the packages the person has got say so (asked only when there is a package to ask about)
-      const mine = access && me && items.some((i) => i.kind === "package") ? await access.ids(me) : new Set<string>();
-      res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), ...(item.kind === "package" && mine.has(item.id) ? { had: true } : {}) }))) });
-    } catch (err) {
-      console.error("Could not read the tiles of the home page", err);
-      bad(res, REASONS.tryAgain, 503);
-    }
+    const me = askerOf(req);
+    const items = await read(me);
+    // the packages the person has got say so (asked only when there is a package to ask about)
+    const mine = access && me && items.some((i) => i.kind === "package") ? await access.ids(me) : new Set<string>();
+    res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), ...(item.kind === "package" && mine.has(item.id) ? { had: true } : {}) }))) });
   });
   /** a package a person has got, also when it is not on the home page any more (null: it is deleted) */
   const keptPackage = async (id: string) => {
@@ -456,37 +451,27 @@ export function jigsawFeedRouter(
   };
   // the packages a person has got, as tiles: for the list of them (My pictures)
   router.get("/mine", async (req, res) => {
-    try {
-      const me = askerOf(req);
-      const ids = access && me ? [...(await access.ids(me))] : [];
-      const shown = ids.length ? await read(me) : [];
-      const found = await Promise.all(ids.map(async (id) => shown.find((i) => i.kind === "package" && i.id === id) ?? (await keptPackage(id))));
-      const items = found.filter((item): item is NonNullable<typeof item> => !!item);
-      res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), had: true }))) });
-    } catch (err) {
-      console.error("Could not read the packages of a person", err);
-      bad(res, REASONS.tryAgain, 503);
-    }
+    const me = askerOf(req);
+    const ids = access && me ? [...(await access.ids(me))] : [];
+    const shown = ids.length ? await read(me) : [];
+    const found = await Promise.all(ids.map(async (id) => shown.find((i) => i.kind === "package" && i.id === id) ?? (await keptPackage(id))));
+    const items = found.filter((item): item is NonNullable<typeof item> => !!item);
+    res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), had: true }))) });
   });
   router.get("/package/:id", async (req, res) => {
-    try {
-      const me = askerOf(req);
-      const bought = !!access && (await access.ids(me)).has(req.params.id);
-      let item = (await read(me)).find((i) => i.kind === "package" && i.id === req.params.id);
-      if (!item) {
-        // what a person has got stays theirs to look at, and so does their own package whose time is past or not come (an admin may look at any): not a hidden one, which nobody sees
-        const kept = await keptPackage(req.params.id);
-        const own = !!kept && kept.data.visibility !== "hidden" && ((!!me && kept.data.ownerUid === me) || (await isAdmin(me)));
-        if (kept && (bought || own)) item = kept;
-      }
-      if (!item || !pictures) return bad(res, REASONS.noPackage, 404);
-      const all = shownPictures(await pictures.list(item.id));
-      const found = req.query.pictures === undefined ? all : all.slice(0, Math.max(0, Math.floor(Number(req.query.pictures)) || 0)); // (`?pictures=3`: only the first few, for a card that shows three)
-      res.json({ item: await sent(item, me), pictures: (await isAdmin(me)) ? found : found.map((picture) => Grades.without(picture)), bought, ...(item.status(now()) === "expired" ? { expired: true } : {}) }); // (that its time is past, which its page says on top; never the days)
-    } catch (err) {
-      console.error("Could not read a package", err);
-      bad(res, REASONS.tryAgain, 503);
+    const me = askerOf(req);
+    const bought = !!access && (await access.ids(me)).has(req.params.id);
+    let item = (await read(me)).find((i) => i.kind === "package" && i.id === req.params.id);
+    if (!item) {
+      // what a person has got stays theirs to look at, and so does their own package whose time is past or not come (an admin may look at any): not a hidden one, which nobody sees
+      const kept = await keptPackage(req.params.id);
+      const own = !!kept && kept.data.visibility !== "hidden" && ((!!me && kept.data.ownerUid === me) || (await isAdmin(me)));
+      if (kept && (bought || own)) item = kept;
     }
+    if (!item || !pictures) return bad(res, REASONS.noPackage, 404);
+    const all = shownPictures(await pictures.list(item.id));
+    const found = req.query.pictures === undefined ? all : all.slice(0, Math.max(0, Math.floor(Number(req.query.pictures)) || 0)); // (`?pictures=3`: only the first few, for a card that shows three)
+    res.json({ item: await sent(item, me), pictures: (await isAdmin(me)) ? found : found.map((picture) => Grades.without(picture)), bought, ...(item.status(now()) === "expired" ? { expired: true } : {}) }); // (that its time is past, which its page says on top; never the days)
   });
   return router;
 }

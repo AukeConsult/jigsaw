@@ -3,13 +3,13 @@ import { AiUsage, FeedItemData, FeedItems, FeedTexts, FieldWrite, TokenUsages } 
 import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { Translator } from "./translator";
+import { OnceWithRest, TRY_LATER } from "./once-with-rest";
 
 // Translating the words of a tile of the home page (an information, an offer or a package) **when it is shown** to a reader whose language it lacks: the words are made when the tile is saved, but a language that
 // came later (or a failed translation) leaves a tile that shows in its master language. As for a picture (`jigsaw-translate.ts`), the page only names the tile: the words are read here, from what is saved, so
 // nobody can have a text of their own translated, and all AI is the service's (rule 15 of CLAUDE.md).
 
 /** how long words that could not be translated are left alone, so that a page that is shown again and again does not ask the AI again and again */
-const REST_MS = 10 * 60_000;
 
 /** What the route needs from the app. */
 export interface FeedTranslateDeps {
@@ -29,8 +29,7 @@ export function feedTranslateRouter(deps: FeedTranslateDeps): express.Router {
   const router = apiRouter();
   const now = deps.now ?? Date.now;
   /** the translations being made now, by tile and words, so that several readers at once ask the AI once */
-  const running = new Map<string, Promise<FeedItemData["texts"]>>();
-  const resting = new Map<string, number>();
+  const once = new OnceWithRest<FeedItemData["texts"]>(now);
 
   const translate = async (id: string, me: string | undefined, data: FeedItemData, to: readonly string[]): Promise<FeedItemData["texts"]> => {
     const master = FeedTexts.entryOf(data.texts, data.masterLanguage)!;
@@ -66,16 +65,12 @@ export function feedTranslateRouter(deps: FeedTranslateDeps): express.Router {
 
     const master = FeedTexts.entryOf(found.data.texts, found.data.masterLanguage)!;
     const words = JSON.stringify([id, FeedTexts.hashOf(master)]);
-    if ((resting.get(words) ?? 0) > now()) return bad(res, "It could not be translated. Try again later.", 503);
-    let job = running.get(words);
-    if (!job) {
-      job = translate(id, me, found.data, to).finally(() => running.delete(words));
-      running.set(words, job);
-    }
+    if (once.resting(words)) return bad(res, TRY_LATER, 503);
+    const job = once.run(words, () => translate(id, me, found.data, to));
     try {
       res.json({ texts: await job });
     } catch (err) {
-      resting.set(words, now() + REST_MS);
+      once.rest(words);
       if (err instanceof AiUnavailable) return bad(res, err.message, 503);
       bad(res, "The translation failed.", 502);
     }
