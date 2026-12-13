@@ -1,6 +1,6 @@
 # Käyttöehdot
 
-”Me” tarkoittaa yritystä Blueboot R&D AS, joka mainitaan sivun alareunassa.
+”Me” tarkoittaa yritystä Blueboot R&D AS, joka mainitaan sivulla [Tietoa](/play/info/about).
 
 ## 1. Käyttö omalla vastuulla
 

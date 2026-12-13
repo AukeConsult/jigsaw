@@ -1,6 +1,6 @@
 # Warunki korzystania
 
-„My” oznacza Blueboot R&D AS, firmę wymienioną na dole tej strony.
+„My” oznacza Blueboot R&D AS, firmę wymienioną na stronie [O aplikacji](/play/info/about).
 
 ## 1. Korzystanie na własne ryzyko
 

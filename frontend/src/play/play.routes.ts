@@ -24,7 +24,6 @@ import { PlayMyRounds } from './pages/my-rounds/my-rounds';
 import { PlayRounds } from './pages/rounds/rounds';
 import { PlayChallenge } from './pages/challenge/challenge';
 import { PlayInfo } from './pages/info/info';
-import { PlayInfoFrame } from './pages/info/info-frame';
 import { PlayPrefs } from './pages/prefs/prefs';
 import { PlayRound } from './pages/round/round';
 import { PlayJigsaw } from './pages/jigsaw/jigsaw';
@@ -61,8 +60,7 @@ export const PLAY_ROUTES: Routes = [
       { path: 'round/:id', component: PlayRound, title: 'Start a game', data: { menu: roundMenu, help: helpPage('round') } }, // where a picture leads: the choice of the pieces and the difficulty
       { path: 'jigsaw/:id', component: PlayJigsaw, title: 'Jigsaw', data: { menu: jigsawMenu, help: helpPage('jigsaw') } },
       {
-        path: 'info', // the info about the app: the master page of its pages (the fine print under each), and its menu (every page in it) is the menu of each
-        component: PlayInfoFrame,
+        path: 'info', // the info about the app: the route is only the frame of its pages, so its menu (every page in it) is the menu of each
         data: { menu: infoMenu },
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'help' }, // /play/info has no page of its own: it is the help

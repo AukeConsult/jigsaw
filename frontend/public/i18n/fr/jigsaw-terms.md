@@ -1,6 +1,6 @@
 # Conditions d’utilisation
 
-« Nous » désigne Blueboot R&D AS, la société indiquée au bas de cette page.
+« Nous » désigne Blueboot R&D AS, la société indiquée sur la page [À propos](/play/info/about).
 
 ## 1. Utilisation à vos risques
 

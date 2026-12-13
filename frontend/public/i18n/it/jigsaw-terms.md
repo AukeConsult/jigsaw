@@ -1,6 +1,6 @@
 # Condizioni d'uso
 
-«Noi» indica Blueboot R&D AS, la società indicata in fondo a questa pagina.
+«Noi» indica Blueboot R&D AS, la società indicata nella pagina [Informazioni](/play/info/about).
 
 ## 1. Uso a proprio rischio
 

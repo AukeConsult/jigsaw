@@ -1,6 +1,6 @@
 # Nutzungsbedingungen
 
-„Wir“ bezeichnet die Blueboot R&D AS, die unten auf dieser Seite genannt ist.
+„Wir“ bezeichnet die Blueboot R&D AS, die auf der Seite [Über](/play/info/about) genannt ist.
 
 ## 1. Nutzung auf eigene Gefahr
 

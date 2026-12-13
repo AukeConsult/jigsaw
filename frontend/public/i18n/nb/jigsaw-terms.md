@@ -1,6 +1,6 @@
 # Bruksvilkår
 
-«Vi» betyr Blueboot R&D AS, selskapet som er nevnt nederst på siden.
+«Vi» betyr Blueboot R&D AS, selskapet som er nevnt på siden [Om](/play/info/about).
 
 ## 1. Bruk på eget ansvar
 

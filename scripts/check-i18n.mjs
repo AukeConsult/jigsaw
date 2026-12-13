@@ -56,7 +56,7 @@ for (const lang of readdirSync(i18n).filter((l) => statSync(join(i18n, l)).isDir
   }
 }
 // every route of the app that shows a page says which help is its own. Not: the main page and a frame of tabs (they are no page of their own), the home page (its menu has Info), the welcome page of a posted link and the welcome splash (they have no menu) and the info pages themselves
-const NO_HELP = ['PlayMain', 'PlayList', 'PlaySplash', 'PlayPictureView', 'PlayInfo', 'PlayInfoFrame', 'PlayPackageEdit'];
+const NO_HELP = ['PlayMain', 'PlayList', 'PlaySplash', 'PlayPictureView', 'PlayInfo', 'PlayPackageEdit'];
 for (const line of readFileSync(join(root, 'src/play/play.routes.ts'), 'utf8').split('\n')) {
   for (const part of line.split(/(?=component: )/).filter((p) => p.startsWith('component: '))) {
     const page = /^component: (\w+)/.exec(part)[1];

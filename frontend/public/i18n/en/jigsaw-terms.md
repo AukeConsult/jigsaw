@@ -1,6 +1,6 @@
 # Terms of use
 
-"We" means Blueboot R&D AS, the company named at the bottom of this page.
+"We" means Blueboot R&D AS, the company named on the [About](/play/info/about) page.
 
 ## 1. Use at your own risk
 

@@ -40,11 +40,11 @@
         </div>
       } @else {
         <a class="stretched-link" [routerLink]="pictureLink()" [title]="name()" [attr.aria-label]="name()"></a>
-        <!-- a quiet play mark in the middle: it only shows what a press on the picture does (the press goes through it). Not beside Play this, which is a play button of its own -->
-        @if (!confirming() && others() !== 'play') {
+        <!-- a quiet play mark in the middle: it only shows what a press on the picture does (the press goes through it) -->
+        @if (!confirming()) {
           <span class="play-mark btn btn-overlay rounded-circle position-absolute top-50 start-50 translate-middle pe-none" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
         }
-        <!-- only the picture: on top the marks (one's own, private, still going: a finished one needs no mark) and Delete; in the middle a play mark; in the middle of the bottom edge the one button, with its words -->
+        <!-- only the picture: on top the marks (one's own, private, still going: a finished one needs no mark) and Delete; in the middle a play mark; in the middle of the bottom edge Take challenge or Send challenge, with its words, else nothing (no Play this: a press on the picture leads on) -->
         <div class="picture-corner-start position-absolute top-0 start-0 m-1 d-flex align-items-start gap-1 pe-none">
           @if (mine() && player()) {
             <span class="badge text-bg-primary" role="img" [attr.aria-label]="t('jigsawPage.yours') || 'Yours'" [title]="t('jigsawPage.yours') || 'Yours'"><i class="bi bi-person-fill" aria-hidden="true"></i></span>
@@ -57,9 +57,6 @@
           }
         </div>
         <!-- not while Delete is asked about: the question comes under the picture, where the button would lie -->
-        @if (!confirming() && others() === 'play') {
-          <a class="btn btn-overlay btn-worded worded-on-picture position-absolute bottom-0 mb-1 z-2" [routerLink]="['/play/round', jigsawId()]" (click)="toTop()" [title]="t('jigsawPage.playThis') || 'Play this'" [attr.aria-label]="t('jigsawPage.playThis') || 'Play this'"><i class="bi bi-play-fill" aria-hidden="true"></i><span>{{ t('jigsawPage.playThis') || 'Play this' }}</span></a>
-        }
         @if (!confirming() && offersTake() && others() === 'take') {
           <a class="btn btn-overlay btn-worded worded-on-picture position-absolute bottom-0 mb-1 z-2" [routerLink]="challengeLink()" [queryParams]="challengeQuery()" [title]="t('jigsawPage.challengeTake') || 'Take challenge'" [attr.aria-label]="t('jigsawPage.challengeTake') || 'Take challenge'"><i class="bi bi-trophy challenge-take" aria-hidden="true"></i><span>{{ t('jigsawPage.challengeTake') || 'Take challenge' }}</span></a>
         }

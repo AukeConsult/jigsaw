@@ -18,9 +18,9 @@ describe("signing in with Google", () => {
     expect(front("core/platform.ts")).toContain("return isNative(win) || !!host.chrome?.webview");
     // a tablet that asks for the desktop version of sites does not say it is Android: the browser's own hint is read
     expect(front("core/platform.ts")).toContain("userAgentData");
-    // installed is whatever is not a browser tab, and the Info page says how it is shown
+    // installed is whatever is not a browser tab, and the About page says how it is shown
     expect(front("core/platform.ts")).toContain("(mode !== 'browser' && mode !== 'unknown')");
-    expect(readFileSync(join(__dirname, "../../frontend/src/play/pages/info/info-frame.ts"), "utf8")).toContain("displayMode()");
+    expect(readFileSync(join(__dirname, "../../frontend/src/play/pages/info/info.ts"), "utf8")).toContain("displayMode()");
   });
 
   it("has no sign-in through Firebase's own page in an installed app: it ends on a page the app cannot get back from", () => {
