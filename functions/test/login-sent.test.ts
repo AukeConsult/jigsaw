@@ -62,7 +62,7 @@ describe("two tabs of one browser", () => {
   const front = (file: string) => readFileSync(join(__dirname, "../../frontend/src", file), "utf8").replace(/\r\n/g, "\n");
 
   it("show the same account: a tab is loaded again when another changes the account or an admin's step into it", () => {
-    expect(front("app/core/stored-user.ts")).toContain("if (event.key === STORED_KEY || event.key === ADMIN_INTO_KEY) changed();");
+    expect(front("app/core/stored-user.ts")).toContain("if (event.key !== STORED_KEY && event.key !== ADMIN_INTO_KEY) return;");
     expect(front("app/app.ts")).toContain("onAccountChangedElsewhere(() => location.reload());");
   });
 });

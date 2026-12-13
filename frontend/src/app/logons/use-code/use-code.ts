@@ -1,4 +1,4 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, input, signal } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LinkCodes } from '../../models/shared/logon';
 import { AuthService } from '../auth.service';
@@ -17,7 +17,7 @@ import { LogonLanding } from '../logon-landing';
     <ng-container *transloco="let t">
       @if (auth.user()) {
         <form (submit)="$event.preventDefault(); use()">
-          <label class="form-label fw-semibold" for="use-code">{{ t('logons.code.have') || 'Have a code from another account?' }}</label>
+          <label class="form-label fw-semibold" for="use-code" [class.visually-hidden]="!labelled()">{{ t('logons.code.have') || 'Have a code from another account?' }}</label>
           <div class="d-flex flex-wrap gap-2">
             <input id="use-code" name="code" class="form-control font-monospace flex-grow-1 w-auto" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="ABCDE-FGHJK" [value]="code()" (input)="code.set($any($event.target).value)">
             <button type="submit" class="btn btn-framed" [disabled]="busy() || !valid()"><i class="bi bi-check-lg" aria-hidden="true"></i>{{ t('logons.code.add') || 'Add that account' }}</button>
@@ -37,6 +37,8 @@ import { LogonLanding } from '../logon-landing';
   `,
 })
 export class UseCode {
+  /** whether the question is written over the field: not where the button that opened it has said it (it is still read out) */
+  readonly labelled = input(true);
   protected readonly auth = inject(AuthService);
   protected readonly landing = inject(LogonLanding);
   protected readonly code = signal(this.landing.held() ?? '');

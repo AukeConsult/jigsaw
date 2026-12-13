@@ -101,13 +101,16 @@
     "delete": "Ta bort det här kontot",
     "deleted": "{{ name }} är borttagen.",
     "confirmNew": "Skapa ett nytt konto med namnet {{ name }} för din inloggning?",
-    "confirmNewYes": "Ja, skapa den"
+    "confirmNewYes": "Ja, skapa den",
+    "otherOptions": "Fler kontoalternativ",
+    "addFromOther": "Lägg till ett konto från en annan inloggning"
   },
   "code": {
     "have": "Har du en kod från ett annat konto?",
     "add": "Lägg till det kontot",
     "signInFirst": "Logga in, så läggs kontot för din kod till.",
     "label": "Länkkod",
-    "haveOne": "Jag har en kod"
+    "haveOne": "Jag har en kod",
+    "help": "Koden skapas på det kontot, under Inloggning."
   }
 }

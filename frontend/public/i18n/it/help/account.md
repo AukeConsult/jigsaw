@@ -4,6 +4,7 @@ Chi sta giocando adesso e che cosa appartiene a quell'account.
 
 - In alto c’è chi sta giocando; dai un’immagine all’account con **Carica immagine** in **Profilo**. In **Profilo** ci sono **Nome** (appare nelle tue partite), **Alias** (stampato sulle tue immagini) e **Su di me**, e in **Lingua e paese** la **Lingua** (anche quella in cui sono scritti nomi e descrizioni delle tue immagini) e il **Paese**. Il paese lo vedi solo tu: dà all’app la sua lingua e ai tuoi pacchetti la loro valuta quando non hai scelto nulla.
 - **Cambia account**, in alto: quando più persone giocano sullo stesso dispositivo.
+- **Altre opzioni dell’account**, nel riquadro del tuo accesso: **Aggiungi un account da un altro accesso** (scrivi il codice) e **Crea un nuovo account**.
 - **Blocca questo account con nome utente e password**, così solo tu puoi usarlo. Finché non lo fai l'account è aperto: chiunque può sceglierlo, vedere tutto quello che contiene ed eliminarlo.
 - **Aggiungi un altro accesso**, in **Accesso** di un account bloccato: ricevi un codice. **Copia link** e aprilo sull’altro dispositivo, oppure scrivi lì il codice (**Ho un codice** nella pagina di accesso). Basta il codice.
 - **Esci**, in **Accesso**: torni all'account che avevi prima di accedere, quello senza nome, con quello che avevi fatto lì.

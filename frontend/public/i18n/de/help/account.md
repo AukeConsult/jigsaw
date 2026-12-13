@@ -4,6 +4,7 @@ Wer gerade spielt und was zu diesem Konto gehört.
 
 - Oben steht, wer spielt; ein Bild bekommt das Konto mit **Bild hochladen** unter **Profil**. Unter **Profil** findest du **Name** (bei deinen Spielen angezeigt), **Alias** (als Stempel auf deinen Bildern) und **Über mich**, und unter **Sprache und Land** die **Sprache** (auch die, in der Namen und Beschreibungen deiner Bilder geschrieben werden) und das **Land**. Das Land kannst nur du sehen: Es gibt der App ihre Sprache und deinen Paketen ihre Währung, wenn du nichts gewählt hast.
 - **Konto wechseln**, oben: wenn mehrere an einem Gerät spielen.
+- **Weitere Kontooptionen**, im Kasten deiner Anmeldung: **Ein Konto aus einer anderen Anmeldung hinzufügen** (du gibst den Code ein) und **Neues Konto erstellen**.
 - **Dieses Konto mit Benutzername und Passwort sperren**, damit nur du es benutzen kannst. Bis dahin ist das Konto offen: Jeder kann es wählen, alles darin sehen und es löschen.
 - **Weitere Anmeldung hinzufügen**, unter **Anmeldung** bei einem gesperrten Konto: du bekommst einen Code. **Link kopieren** und auf dem anderen Gerät öffnen, oder den Code dort eingeben (**Ich habe einen Code** auf der Anmeldeseite). Mehr als der Code ist nicht nötig.
 - **Abmelden**, unter **Anmeldung**: du kommst zurück zu dem Konto, das du vor der Anmeldung hattest, dem ohne Namen, mit dem, was du dort getan hast.

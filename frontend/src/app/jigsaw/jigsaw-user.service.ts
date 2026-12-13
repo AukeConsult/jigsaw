@@ -10,7 +10,7 @@ import { LogonAccounts } from '../models/shared/logon';
 import { JigsawUserSpec, JigsawUsers, UserEdit, UserSettings } from '../models/shared/jigsaw-user';
 import { UserLevel, UserLevels } from '../models/shared/user-level';
 import { apiError } from '../core/api-error';
-import { forgetGuestId, AdminInto, rememberAdminInto, rememberAnonymousId, rememberOpenId, rememberUserId, storedAdminInto, storedAnonymousId, storedGuestId, storedUserId } from '../core/stored-user';
+import { followsAnotherTab, forgetGuestId, AdminInto, rememberAdminInto, rememberAnonymousId, rememberOpenId, rememberUserId, storedAdminInto, storedAnonymousId, storedGuestId, storedUserId } from '../core/stored-user';
 import { LogonsService } from '../logons/logons.service';
 import { savesArrived } from './saves-in-flight';
 import { reasonText } from '../core/reason';
@@ -168,39 +168,60 @@ export class JigsawUserService {
     return firstValueFrom(this.http.get<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users/by-username/${encodeURIComponent(JigsawUsers.normalised(username))}`));
   }
 
-  /** The user who played here last, read from the database (once); null when none was chosen or the user is gone. */
+  /**
+   * The account that plays on this device (once): the one that played here last, or, for somebody back still signed in with no account with a name, the only one of the sign-in (`takeUpSignInAccount`). Null:
+   * none was chosen, or the user is gone.
+   */
   load(): Promise<JigsawUserSpec | null> {
     this.loaded ??= (async () => {
-      const noAdmin = this.readNoAdmin(); // asked at the same time as the user is read
-      try {
-        // the account chosen here. The one without a name this browser has is not taken up by itself once it has been left (a sign-out, another account chosen): it is when it is needed (`ensure`), or when the
-        // person goes on without logging on (`resumeAnonymous`)
-        const id = storedUserId();
-        if (!id) {
-          const guest = storedGuestId();
-          if (guest && !storedAnonymousId()) await this.takeGuestRounds(guest);
-          return this.user();
-        }
-        try {
-          const user = await this.read(id);
-          rememberUserId(user.id);
-          this.show(user);
-          this.useLanguageOf(user); // the app is shown in the language of the user
-          if (user.anonymous) void firstValueFrom(this.http.post(`${this.url(user.id)}/used`, {})).catch(() => undefined); // it is still used: not to be removed
-          return user;
-        } catch (err) {
-          // the account is gone (deleted, or one without a name that was not used for long): choose again
-          if (err instanceof HttpErrorResponse && err.status === 404) {
-            rememberUserId(null);
-            if (id === storedAnonymousId()) rememberAnonymousId(null);
-          }
-          return null;
-        }
-      } finally {
-        await noAdmin;
-      }
+      const follows = followsAnotherTab();
+      await this.readStored();
+      if (!follows) await this.takeUpSignInAccount();
+      return this.user();
     })();
     return this.loaded;
+  }
+
+  /**
+   * **A sign-in with only one account plays it, also when the person is just back and not logging on** (`LogonAccounts.toTakeUp`; right after a logon it is `LogonLanding.go` that chooses). Nothing is done for
+   * somebody not signed in, while an account with a name is acting, or for an admin inside an account.
+   */
+  async takeUpSignInAccount(): Promise<void> {
+    await this.auth.ready;
+    if (!this.auth.user() || (this.acting() && !this.anonymous())) return;
+    await this.auth.loadLinked();
+    const id = this.steppedIn() ? null : LogonAccounts.toTakeUp(this.auth.linked(), this.acting());
+    if (id) await this.selectById(id);
+  }
+
+  /** The user who played here last, read from the database. */
+  private async readStored(): Promise<void> {
+    const noAdmin = this.readNoAdmin(); // asked at the same time as the user is read
+    try {
+      // the account chosen here. The one without a name this browser has is not taken up by itself once it has been left (a sign-out, another account chosen): it is when it is needed (`ensure`), or when the
+      // person goes on without logging on (`resumeAnonymous`)
+      const id = storedUserId();
+      if (!id) {
+        const guest = storedGuestId();
+        if (guest && !storedAnonymousId()) await this.takeGuestRounds(guest);
+        return;
+      }
+      try {
+        const user = await this.read(id);
+        rememberUserId(user.id);
+        this.show(user);
+        this.useLanguageOf(user); // the app is shown in the language of the user
+        if (user.anonymous) void firstValueFrom(this.http.post(`${this.url(user.id)}/used`, {})).catch(() => undefined); // it is still used: not to be removed
+      } catch (err) {
+        // the account is gone (deleted, or one without a name that was not used for long): choose again
+        if (err instanceof HttpErrorResponse && err.status === 404) {
+          rememberUserId(null);
+          if (id === storedAnonymousId()) rememberAnonymousId(null);
+        }
+      }
+    } finally {
+      await noAdmin;
+    }
   }
 
   /**

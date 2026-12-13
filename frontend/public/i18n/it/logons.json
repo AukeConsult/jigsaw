@@ -101,13 +101,16 @@
     "delete": "Elimina questo account",
     "deleted": "{{ name }} è stato eliminato.",
     "confirmNew": "Creare un nuovo account chiamato {{ name }} per il tuo accesso?",
-    "confirmNewYes": "Sì, crealo"
+    "confirmNewYes": "Sì, crealo",
+    "otherOptions": "Altre opzioni dell’account",
+    "addFromOther": "Aggiungi un account da un altro accesso"
   },
   "code": {
     "have": "Hai un codice di un altro account?",
     "add": "Aggiungi quell’account",
     "signInFirst": "Accedi e l’account del tuo codice verrà aggiunto.",
     "label": "Codice di collegamento",
-    "haveOne": "Ho un codice"
+    "haveOne": "Ho un codice",
+    "help": "Il codice si crea su quell’account, in Accesso."
   }
 }

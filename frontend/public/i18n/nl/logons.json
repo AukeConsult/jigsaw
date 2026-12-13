@@ -101,13 +101,16 @@
     "delete": "Dit account verwijderen",
     "deleted": "{{ name }} is verwijderd.",
     "confirmNew": "Een nieuw account met de naam {{ name }} maken voor je login?",
-    "confirmNewYes": "Ja, maak aan"
+    "confirmNewYes": "Ja, maak aan",
+    "otherOptions": "Andere accountopties",
+    "addFromOther": "Een account van een andere inlog toevoegen"
   },
   "code": {
     "have": "Heb je een code van een ander account?",
     "add": "Dat account toevoegen",
     "signInFirst": "Log in, dan wordt het account van je code toegevoegd.",
     "label": "Koppelcode",
-    "haveOne": "Ik heb een code"
+    "haveOne": "Ik heb een code",
+    "help": "De code maak je op dat account, onder Inloggen."
   }
 }

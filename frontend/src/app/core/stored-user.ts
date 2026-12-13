@@ -1,3 +1,5 @@
+import { isBoolean, readSession, writeSession } from './session-storage';
+
 // Which account is playing is kept in this browser (its id; the account itself is in the database). The service of the account keeps it, and the header every call carries is read from here too.
 
 const STORED_KEY = 'jigsaw.userId';
@@ -11,6 +13,8 @@ const OPEN_KEY = 'jigsaw.openId';
 const GUEST_KEY = 'jigsaw.guestId';
 /** An earlier version kept the user name, which was then the id too. */
 const LEGACY_KEY = 'jigsaw.username';
+/** kept in the tab while it is loaded again because another tab changed the account */
+const FOLLOWS_KEY = 'jigsaw.followsTab';
 
 function readKey(key: string): string | null {
   try {
@@ -74,7 +78,19 @@ export const forgetGuestId = (): void => writeKey(GUEST_KEY, null);
  */
 export function onAccountChangedElsewhere(changed: () => void, win: Window = window): void {
   win.addEventListener('storage', (event) => {
-    if (event.key === STORED_KEY || event.key === ADMIN_INTO_KEY) changed();
+    if (event.key !== STORED_KEY && event.key !== ADMIN_INTO_KEY) return;
+    writeSession(FOLLOWS_KEY, true);
+    changed();
   });
+}
+
+/**
+ * Whether this tab was loaded again to follow another one, told once. Such a tab takes what is kept and no account by itself: else Switch account in one tab would be undone by the next, which would take up the
+ * account of the sign-in again.
+ */
+export function followsAnotherTab(): boolean {
+  const follows = readSession(FOLLOWS_KEY, false, isBoolean);
+  if (follows) writeSession(FOLLOWS_KEY, false);
+  return follows;
 }
 

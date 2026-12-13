@@ -101,13 +101,16 @@
     "delete": "Usuń to konto",
     "deleted": "Konto {{ name }} zostało usunięte.",
     "confirmNew": "Utworzyć nowe konto o nazwie {{ name }} dla twojego logowania?",
-    "confirmNewYes": "Tak, utwórz"
+    "confirmNewYes": "Tak, utwórz",
+    "otherOptions": "Inne opcje konta",
+    "addFromOther": "Dodaj konto z innego logowania"
   },
   "code": {
     "have": "Masz kod z innego konta?",
     "add": "Dodaj to konto",
     "signInFirst": "Zaloguj się, a konto z twojego kodu zostanie dodane.",
     "label": "Kod łączący",
-    "haveOne": "Mam kod"
+    "haveOne": "Mam kod",
+    "help": "Kod tworzy się na tamtym koncie, w sekcji Logowanie."
   }
 }

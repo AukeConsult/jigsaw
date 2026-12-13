@@ -101,13 +101,16 @@
     "delete": "Poista tämä tili",
     "deleted": "{{ name }} on poistettu.",
     "confirmNew": "Luodaanko kirjautumisellesi uusi tili nimellä {{ name }}?",
-    "confirmNewYes": "Kyllä, luo"
+    "confirmNewYes": "Kyllä, luo",
+    "otherOptions": "Muut tilivaihtoehdot",
+    "addFromOther": "Lisää tili toisesta kirjautumisesta"
   },
   "code": {
     "have": "Onko sinulla koodi toiselta tililtä?",
     "add": "Lisää se tili",
     "signInFirst": "Kirjaudu sisään, niin koodisi tili lisätään.",
     "label": "Linkityskoodi",
-    "haveOne": "Minulla on koodi"
+    "haveOne": "Minulla on koodi",
+    "help": "Koodi tehdään kyseisellä tilillä kohdassa Kirjautuminen."
   }
 }

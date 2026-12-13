@@ -101,13 +101,16 @@
     "delete": "Dieses Konto löschen",
     "deleted": "{{ name }} ist gelöscht.",
     "confirmNew": "Ein neues Konto namens {{ name }} für deine Anmeldung erstellen?",
-    "confirmNewYes": "Ja, anlegen"
+    "confirmNewYes": "Ja, anlegen",
+    "otherOptions": "Weitere Kontooptionen",
+    "addFromOther": "Ein Konto aus einer anderen Anmeldung hinzufügen"
   },
   "code": {
     "have": "Hast du einen Code von einem anderen Konto?",
     "add": "Dieses Konto hinzufügen",
     "signInFirst": "Melde dich an, dann wird das Konto zu deinem Code hinzugefügt.",
     "label": "Verknüpfungscode",
-    "haveOne": "Ich habe einen Code"
+    "haveOne": "Ich habe einen Code",
+    "help": "Den Code erstellt man bei jenem Konto, unter Anmeldung."
   }
 }

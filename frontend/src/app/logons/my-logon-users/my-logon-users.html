@@ -32,19 +32,39 @@
         <!-- deleting is asked about first; outside the list, which no longer has the account once it is gone -->
         <app-delete-account class="mb-3" [account]="d" (deleted)="deleted(d)" (cancelled)="deleting.set(null)" />
       }
-      <!-- a code from another account: in plain view, and all that is asked -->
-      <app-use-code class="mb-3" />
-      @if (newUser(); as n) {
-        <!-- a new account is asked about first -->
-        <div class="alert alert-info py-2 small" role="alert">
-          <p class="mb-2">{{ t('logons.myUsers.confirmNew', { name: n }) || 'Make a new account called ' + n + ', for your sign-in?' }}</p>
-          <div class="toolbar">
-            <button type="button" class="btn btn-sm btn-primary" [disabled]="busy()" (click)="makeNew()"><i class="bi bi-check-lg" aria-hidden="true"></i>{{ t('logons.myUsers.confirmNewYes') || 'Yes, make it' }}</button>
-            <button type="button" class="link-action" (click)="newUser.set(null)">{{ t('logons.userLogins.cancel') || 'Cancel' }}</button>
+      <!-- a new account, asked about first: in view when the sign-in has none to play, else under the options -->
+      <ng-template #newAccount>
+        @if (newUser(); as n) {
+          <div class="alert alert-info py-2 small mb-0" role="alert">
+            <p class="mb-2">{{ t('logons.myUsers.confirmNew', { name: n }) || 'Make a new account called ' + n + ', for your sign-in?' }}</p>
+            <div class="toolbar">
+              <button type="button" class="btn btn-sm btn-primary" [disabled]="busy()" (click)="makeNew()"><i class="bi bi-check-lg" aria-hidden="true"></i>{{ t('logons.myUsers.confirmNewYes') || 'Yes, make it' }}</button>
+              <button type="button" class="link-action" (click)="newUser.set(null)">{{ t('logons.userLogins.cancel') || 'Cancel' }}</button>
+            </div>
           </div>
+        } @else {
+          <button type="button" class="btn btn-framed" [disabled]="busy()" (click)="askNew()"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ t('logons.myUsers.makeNew') || 'Make a new account' }}</button>
+        }
+      </ng-template>
+      @if (!auth.linked().length) {
+        <div class="mb-3"><ng-container [ngTemplateOutlet]="newAccount" /></div>
+      }
+      <!-- the rare things are not in view (a code from another account, one account more): they are behind this -->
+      <button type="button" class="link-action" [attr.aria-expanded]="others()" (click)="others.set(!others())">{{ t('logons.myUsers.otherOptions') || 'Other account options' }}<i class="bi" [class.bi-chevron-down]="!others()" [class.bi-chevron-up]="others()" aria-hidden="true"></i></button>
+      @if (others()) {
+        <div class="mt-2">
+          <div class="border-top py-2">
+            <button type="button" class="link-action" [attr.aria-expanded]="codeShown()" (click)="codeShown.set(!codeShown())"><i class="bi bi-key" aria-hidden="true"></i>{{ t('logons.myUsers.addFromOther') || 'Add an account from another sign-in' }}</button>
+            @if (codeShown()) {
+              <app-use-code class="mt-2" [labelled]="false" />
+              <div class="form-text">{{ t('logons.code.help') || 'The code is made on that account, under Sign-in.' }}</div>
+            }
+          </div>
+          @if (auth.linked().length) {
+            <div class="border-top pt-2"><ng-container [ngTemplateOutlet]="newAccount" /></div>
+          }
         </div>
       }
-      <button type="button" class="btn btn-framed" [disabled]="busy()" (click)="askNew()"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ t('logons.myUsers.makeNew') || 'Make a new account' }}</button>
       @if (message()) {
         <div class="alert alert-success py-2 small mt-3 mb-0" role="status">{{ message() }}</div>
       }

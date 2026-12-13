@@ -101,13 +101,16 @@
     "delete": "Delete this account",
     "deleted": "{{ name }} is deleted.",
     "confirmNew": "Make a new account called {{ name }}, for your sign-in?",
-    "confirmNewYes": "Yes, make it"
+    "confirmNewYes": "Yes, make it",
+    "otherOptions": "Other account options",
+    "addFromOther": "Add an account from another sign-in"
   },
   "code": {
     "have": "Have a code from another account?",
     "add": "Add that account",
     "signInFirst": "Sign in, and the account of your code is added.",
     "label": "Link code",
-    "haveOne": "I have a code"
+    "haveOne": "I have a code",
+    "help": "The code is made on that account, under Sign-in."
   }
 }

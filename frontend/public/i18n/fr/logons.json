@@ -101,13 +101,16 @@
     "delete": "Supprimer ce compte",
     "deleted": "{{ name }} est supprimé.",
     "confirmNew": "Créer un nouveau compte nommé {{ name }} pour ta connexion ?",
-    "confirmNewYes": "Oui, le créer"
+    "confirmNewYes": "Oui, le créer",
+    "otherOptions": "Autres options de compte",
+    "addFromOther": "Ajouter un compte d’une autre connexion"
   },
   "code": {
     "have": "Tu as un code d’un autre compte ?",
     "add": "Ajouter ce compte",
     "signInFirst": "Connecte-toi, et le compte de ton code sera ajouté.",
     "label": "Code de liaison",
-    "haveOne": "J’ai un code"
+    "haveOne": "J’ai un code",
+    "help": "Le code se crée sur ce compte, sous Connexion."
   }
 }

@@ -4,6 +4,7 @@ Hvem der spiller nu, og det der hører til den konto.
 
 - Øverst står, hvem der spiller; du giver kontoen et billede med **Upload billede** under **Profil**. Under **Profil** finder du **Navn** (vises på dine spil), **Alias** (stemples på dine billeder) og **Om mig**, og under **Sprog og land** **Sprog** (også det sprog, navne og beskrivelser af dine billeder skrives på) og **Land**. Landet kan kun du se: det giver appen sit sprog og dine pakker deres valuta, når du ikke har valgt noget.
 - **Skift konto**, øverst: når flere spiller på samme enhed.
+- **Andre kontomuligheder**, i boksen for dit login: **Tilføj en konto fra et andet login** (du skriver koden) og **Opret en ny konto**.
 - **Lås denne konto med brugernavn og adgangskode**, så kun du kan bruge den. Indtil da er kontoen åben: enhver kan vælge den, se alt i den og slette den.
 - **Tilføj et andet login**, under **Login** på en låst konto: du får en kode. **Kopiér link** og åbn det på den anden enhed, eller skriv koden der (**Jeg har en kode** på loginsiden). Koden er alt, der skal til.
 - **Log ud**, under **Login**: du vender tilbage til den konto, du havde, før du loggede ind, den uden navn, med det du lavede der.

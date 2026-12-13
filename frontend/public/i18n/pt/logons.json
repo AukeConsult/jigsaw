@@ -101,13 +101,16 @@
     "delete": "Eliminar esta conta",
     "deleted": "{{ name }} foi eliminada.",
     "confirmNew": "Criar uma conta nova chamada {{ name }} para o seu início de sessão?",
-    "confirmNewYes": "Sim, criar"
+    "confirmNewYes": "Sim, criar",
+    "otherOptions": "Outras opções de conta",
+    "addFromOther": "Adicionar uma conta de outro início de sessão"
   },
   "code": {
     "have": "Tem um código de outra conta?",
     "add": "Adicionar essa conta",
     "signInFirst": "Inicie sessão e a conta do seu código será adicionada.",
     "label": "Código de ligação",
-    "haveOne": "Tenho um código"
+    "haveOne": "Tenho um código",
+    "help": "O código é criado nessa conta, em Início de sessão."
   }
 }

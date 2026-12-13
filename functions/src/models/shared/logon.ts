@@ -136,6 +136,14 @@ export class LogonAccounts {
     return linked.some(stale) ? linked.map((u) => (stale(u) ? now(u) : u)) : linked;
   }
 
+  /**
+   * **The account a sign-in takes up by itself** when the person is back still signed in: its only one, while no account with a name is acting (none is chosen, the one without a name, or a locked one this sign-in
+   * may not play). Null: there is nothing to take up, or there is something to choose.
+   */
+  static toTakeUp(linked: LinkedUser[], acting: { anonymous?: boolean } | null | undefined): string | null {
+    return linked.length === 1 && (!acting || acting.anonymous) ? linked[0].id : null;
+  }
+
   /** A trimmed text, or null when it is empty or not a text. */
   static text(value: unknown, max = MAX_TEXT): string | null {
     if (typeof value !== 'string') return null;

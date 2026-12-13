@@ -101,13 +101,16 @@
     "delete": "Slett denne kontoen",
     "deleted": "{{ name }} er slettet.",
     "confirmNew": "Lage en ny konto med navnet {{ name }}, for innloggingen din?",
-    "confirmNewYes": "Ja, lag den"
+    "confirmNewYes": "Ja, lag den",
+    "otherOptions": "Andre kontovalg",
+    "addFromOther": "Legg til en konto fra en annen innlogging"
   },
   "code": {
     "have": "Har du en kode fra en annen konto?",
     "add": "Legg til den kontoen",
     "signInFirst": "Logg inn, så blir kontoen til koden din lagt til.",
     "label": "Koblingskode",
-    "haveOne": "Jeg har en kode"
+    "haveOne": "Jeg har en kode",
+    "help": "Koden lages på den kontoen, under Innlogging."
   }
 }

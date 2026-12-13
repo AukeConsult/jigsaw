@@ -39,7 +39,7 @@ describe("signing out", () => {
     expect(out.indexOf("users.leave()")).toBeLessThan(out.indexOf("users.resumeAnonymous()"));
     expect(out.indexOf("users.resumeAnonymous()")).toBeLessThan(out.indexOf("auth.logout()"));
     const service = "app/jigsaw/jigsaw-user.service.ts";
-    expect(method(service, "  load(): Promise")).toContain("const id = storedUserId();");
+    expect(method(service, "private async readStored()")).toContain("const id = storedUserId();");
     expect(method(service, "async resumeAnonymous()")).toContain("this.choose(await this.read(mine))");
     expect(method(service, "private async becomeAnonymous()")).toContain("storedAnonymousId()");
     // the account page asks the question every page asks, and its Play anonymously takes the account up
