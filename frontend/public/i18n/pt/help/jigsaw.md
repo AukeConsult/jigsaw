@@ -8,7 +8,7 @@ Monte a imagem. Tudo é guardado automaticamente.
 - **Estado** mostra o tempo e o progresso e permite reiniciar ou eliminar o jogo.
 - **Aspeto** altera a mesa, as peças e o som. O tema muda para toda a aplicação; as peças e o som apenas para este jogo.
 - **Ecrã inteiro**, em **Aspeto**, faz o puzzle ocupar todo o ecrã, também da próxima vez que abrir um puzzle (não num iPhone nem nas aplicações Android e Windows).
-- Um administrador também define a **Classe** (A, B ou C) do que aqui é público e altera o seu **Nome e categorias**.
+- Um administrador também define a **Classe** (A, B ou C) do que aqui é público e altera o seu **Nome e categorias**. Um administrador também a põe na página inicial ou a retira com **Página inicial**.
 - Aberto a partir de **Jogos**, o menu tem **Voltar aos jogos**.
 - O jogo de outro jogador só pode ser visto: o nome dessa pessoa está carimbado na imagem. O menu fica então sem ferramentas para jogar.
 - Num jogo seu, **Enviar desafio** envia um convite. Quem receber a ligação vê o jogo e a sua imagem e pode jogá-la, mesmo quando são privados. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só um jogo com relógio o tem.

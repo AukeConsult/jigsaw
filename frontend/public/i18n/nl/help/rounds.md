@@ -8,8 +8,8 @@ De puzzels waar anderen mee bezig zijn en die ze hebben opgelost, de laatst bewe
 - Een spel met **Van jou** is van jezelf: **Verder** of **Verwijderen**.
 - Scrol omlaag voor oudere spellen.
 - Toon ze als lijst of als kaarten.
-- Je eigen openbare spellen staan hier tussen de andere. Kies bij elke **Openbaar** of **Privé**; een spel met een privéafbeelding is altijd privé, en een privéspel staat hier niet: je vindt het onder **Mijn spellen**.
-- In een uitdaging zijn alle spellen samen openbaar of privé: de maker van de uitdaging kiest **Openbaar** of **Privé** voor allemaal.
-- Spellen van anderen staan er alleen als ze op **Openbaar** staan en iedereen de afbeelding ziet.
+- Je eigen openbare spellen staan hier tussen de andere. Kies bij elke **Openbaar** of **Privé**; een spel met een privéafbeelding is altijd privé, en een privéspel staat hier niet: je vindt het onder **Mijn spellen**. Een spel met een afbeelding op de startpagina toont **Startpagina** in plaats van **Openbaar**.
+- In een uitdaging staan alle spellen samen in de lijst of zijn ze privé: de maker van de uitdaging kiest voor allemaal.
+- Spellen die **Privé** zijn, en spellen met afbeeldingen die niet iedereen ziet, staan niet in de lijst voor anderen.
 - Bij een eigen spel verstuurt **Uitdaging sturen** een uitnodiging. Wie de link krijgt, ziet het spel en de afbeelding en kan de afbeelding leggen, ook als ze privé zijn. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets. Alleen een spel met klok heeft die.
 - Onder **⋮** vind je bij een eigen spel **Verwijderen**, **Uitdaging sturen** en wie het ziet.

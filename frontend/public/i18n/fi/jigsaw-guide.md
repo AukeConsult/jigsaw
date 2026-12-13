@@ -13,6 +13,7 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 - [Paketit](/play/info/help/packages)
 - [Yksi paketti](/play/info/help/package)
 - [Yksi julkaisu](/play/info/help/post)
+- [Tilin sivu](/play/info/help/account-page)
 
 ## Omat
 
@@ -21,6 +22,7 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 - [Kuvasi](/play/info/help/mine/picture)
 - [Omat pakettini](/play/info/help/mine/my-packages)
 - [Omat pelini](/play/info/help/mine/rounds)
+- [Seuraan](/play/info/help/mine/following)
 
 ## Tili
 
@@ -34,6 +36,9 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 - [Julkaise paketteja](/play/info/help/mine/packages)
 - [Tietoa paketista](/play/info/help/mine/packages/edit)
 - [Paketin kuvat](/play/info/help/mine/packages/pictures)
+
+## Admineille
+
 - [Blogikirjoitukset](/play/info/help/mine/info)
 - [Kirjoita blogikirjoitus](/play/info/help/mine/info/edit)
 - [Tarjoukset](/play/info/help/mine/offers)
@@ -41,7 +46,7 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 
 ## Hyvä tietää
 
-- [Täydellä lisenssillä](/play/info/help/license) voit itse valita yhdelle kuvalle päivässä **Julkinen**, jolloin kaikki voivat pelata sitä. Jos haluat julkaista enemmän, tilisi tason pitää olla **Julkaisija**: lähetä sähköpostia osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com) ja pyydä sitä. Täysi lisenssi tulee pian.
+- Valitset kuvalle tai paketille **Julkinen**, ja muut voivat löytää ja pelata sitä; toimittajat valitsevat, mitä etusivulla on. [Täydellä lisenssillä](/play/info/help/license) sinulla on tilaa useammalle kuvalle. Pakettien tekemiseen tilisi tason pitää olla **Julkaisija**: lähetä sähköpostia osoitteeseen [karinauke2@gmail.com](mailto:karinauke2@gmail.com) ja pyydä sitä. Täysi lisenssi tulee pian.
 - Voit jakaa yksityisen kuvan myös ystävien kanssa: paina sen alla **Jaa**. Jokainen, joka saa linkin, voi pelata sitä. Kuva näkyy siellä, minne julkaiset linkin.
 - **Karin's jigsaw ei ole kassakaappi.** Yksityinen kuva ei näy muiden listoilla, mutta se, jolla on suora linkki kuvaan tai sen peliin, voi nähdä sen, ja linkin voi välittää eteenpäin.
 - Voit pelata ja lisätä kuvia antamatta nimeä. Ne säilytetään tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Anna nimesi säilyttääksesi ne. Nimetön tili ei jaa mitään. Nimellinen tili on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.

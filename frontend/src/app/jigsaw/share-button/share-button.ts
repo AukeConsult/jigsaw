@@ -2,6 +2,7 @@ import { Component, ElementRef, HostListener, effect, inject, input, signal, unt
 import { Router } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { platformOf } from '../../core/platform';
+import { PopList } from '../../core/pop-list';
 import { forgetPreference, readPreference, writePreference } from '../../core/preferences';
 import { ShareAfterLogin, ShareWish } from '../../models/shared/share-after-login';
 import { HaveAccount } from '../../../play/components/have-account/have-account';
@@ -52,9 +53,6 @@ export class ShareButton {
 
   protected readonly open = signal(false);
   protected readonly copied = signal(false);
-  /** where the list starts: just under the button, or just over it when the menu is at the bottom of the screen (fixed to the window, so always in view) */
-  protected readonly listTop = signal<number | null>(48);
-  protected readonly listBottom = signal<number | null>(null);
   protected services: ReturnType<typeof ShareLinks.services> = [];
   /** what More hands to the computer's own share dialog (null: the list has no More) */
   protected readonly more = signal<ShareData | null>(null);
@@ -63,18 +61,10 @@ export class ShareButton {
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly list = viewChild<ElementRef<HTMLElement>>('list');
+  /** where the list is shown, by the button */
+  protected readonly at = new PopList(this.list);
 
   constructor() {
-    // the list is shown over the whole page (the top layer): in a row or a card, or a band that scrolls, it would else be cut, covered or put in the wrong place
-    // the list is whole inside the window: it is pulled back from its place by the button where there is not room enough from there (a phone held sideways), also when it grows (the question that makes an account)
-    effect((onCleanup) => {
-      const list = this.list()?.nativeElement;
-      if (!list) return;
-      list.showPopover?.();
-      const sizes = new ResizeObserver(() => this.keepInside(list));
-      sizes.observe(list);
-      onCleanup(() => sizes.disconnect());
-    });
     // an account was made or chosen in the question, here or on the sign-in page: as soon as it has a name and there is something to send, the share opens, so the button is not pressed twice
     effect(() => {
       const back = ShareAfterLogin.isFor(this.wish, this.router.url, this.label());
@@ -115,7 +105,7 @@ export class ShareButton {
   protected async press(event: MouseEvent): Promise<void> {
     const button = event.currentTarget as HTMLElement; // (the event has no button any more once something has been waited for)
     if (this.needsAccount()) {
-      this.place(button);
+      this.at.place(button);
       this.open.update((now) => !now);
       return;
     }
@@ -133,23 +123,10 @@ export class ShareButton {
     const handheld = platform === 'android' || platform === 'ios';
     if (handheld && dialog && (await this.fromDevice(data))) return;
     this.more.set(!handheld && dialog ? data : null);
-    this.place(button);
+    this.at.place(button);
     this.services = ShareLinks.services(url, this.words() || title, handheld);
     this.copied.set(false);
     this.open.update((now) => !now);
-  }
-
-  /** where the list starts: just under the button, or just over it when the button is in the lower half of the window */
-  private place(button: HTMLElement): void {
-    const at = button.getBoundingClientRect();
-    const below = at.top < window.innerHeight / 2;
-    this.listTop.set(below ? Math.round(at.bottom) + 4 : null);
-    this.listBottom.set(below ? null : Math.round(window.innerHeight - at.top) + 4);
-  }
-
-  private keepInside(list: HTMLElement): void {
-    const most = Math.max(8, window.innerHeight - list.offsetHeight - 8);
-    for (const from of [this.listTop, this.listBottom]) from.update((at) => (at === null ? null : Math.min(at, most)));
   }
 
   protected async pressMore(data: ShareData): Promise<void> {

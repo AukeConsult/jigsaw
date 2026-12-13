@@ -1,8 +1,7 @@
 {
   "title": "Volllizenz",
   "gives": "Mit der Volllizenz kann dein Konto:",
-  "privatePictures": "bis zu {{ count }} private Bilder haben",
-  "publishDaily": "bis zu ein Bild pro Tag auf der Startseite veröffentlichen",
+  "privatePictures": "bis zu {{ count }} Bilder haben",
   "once": "Du bezahlst einmal, und die Lizenz bleibt bei deinem Konto.",
   "lookFailed": "Die Lizenz konnte nicht abgerufen werden.",
   "tryAgain": "Erneut versuchen",
@@ -28,9 +27,6 @@
   "formLoading": "Das Zahlungsformular wird geladen…",
   "formFailed": "Das Zahlungsformular konnte nicht geladen werden. Versuche es in einer Weile noch einmal.",
   "cancel": "Abbrechen",
-  "cardNote": "Mehr private Bilder und ein Bild pro Tag auf der Startseite. Du bezahlst einmal.",
-  "hintPrivate": "Mit der Volllizenz hast du Platz für {{ count }} private Bilder",
-  "hintPublish": "Mit der Volllizenz kannst du ein Bild pro Tag öffentlich machen",
-  "publishOne": "Mit deiner Lizenz kannst du ein Bild pro Tag öffentlich machen.",
-  "publishFrom": "Dein nächstes Bild kannst du ab {{ time }} öffentlich machen."
+  "cardNote": "Platz für mehr Bilder. Du bezahlst einmal.",
+  "hintPrivate": "Mit der Volllizenz hast du Platz für {{ count }} Bilder"
 }

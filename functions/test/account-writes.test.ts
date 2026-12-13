@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { Classifier } from "../src/jigsaw/classifier";
 import { JigsawSettings, JigsawSpec, UNVERIFIED_PICTURES_MAX } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // Making, changing and deleting a jigsaw, its picture, its pieces and what the AI says of it are for an account that exists: a call that names none would be counted against no limit.
 

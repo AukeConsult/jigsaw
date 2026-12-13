@@ -20,7 +20,7 @@ Du får bara lägga in bilder som det är lagligt att publicera. När du lägger
 - personer som går att känna igen på den har samtyckt, och för barn deras föräldrar eller vårdnadshavare,
 - den inte innehåller något olagligt, kränkande, hatiskt eller sexuellt explicit, och inget som kränker någon annans integritet.
 
-**En bild du gör offentlig eller lägger i ett paket måste vara ditt eget originalverk.** Någon annans tillstånd räcker inte för det. En bild som gjorts med AI är bara tillåten när det tydligt anges. Du anger det genom att välja kategorin **AI-genererad** för bilden. En bild du håller privat kan också vara en du har tillstånd att använda.
+**En bild du gör offentlig, eller lägger i ett paket, måste vara ditt eget originalverk.** Någon annans tillstånd räcker inte för det. En bild som gjorts med AI är bara tillåten när det tydligt anges. Du anger det genom att välja kategorin **AI-genererad** för bilden. En bild du håller privat kan också vara en du har tillstånd att använda.
 
 Du ensam ansvarar för bilderna du lägger in. Om en bild kränker någons upphovsrätt, integritet eller andra rättigheter bär du risken och eventuella krav. Du måste vara minst 13 år för att ha ett konto och logga in; yngre barn behöver en förälders eller vårdnadshavares tillstånd.
 
@@ -47,13 +47,15 @@ Utgivare får samla bilder i paket och sälja dem till andra användare. När du
 
 Du ansvarar för innehållet och priset i dina paket, och för eventuell skatt på inkomsten. Om någon hävdar att en bild i ditt paket kränker deras rättigheter bär du risken och eventuella krav, även återbetalning till köpare.
 
+Redaktörerna för Karin's jigsaw väljer vilka bilder och paket som visas på förstasidan, och i vilken ordning, och kontrollerar kvaliteten på de bilder som erbjuds. Det som ligger på förstasidan tas bara bort därifrån av redaktörerna; du kan fortfarande radera din bild eller ditt paket.
+
 ### För köpare
 
 När du köper ett paket får du rätt att spela dess bilder i Karin's jigsaw för eget personligt bruk. Du får inte äganderätt till bilderna. Du får inte kopiera, publicera, sälja eller föra dem vidare.
 
 ## 6. Full licens
 
-Ett konto kan få full licens genom att betala en gång, till det pris som visas när du köper den. Med den kan kontot ha upp till 250 privata bilder och publicera upp till en bild om dagen på startsidan. Det är inte en prenumeration: inget dras igen.
+Ett konto kan få full licens genom att betala en gång, till det pris som visas när du köper den. Med den kan kontot ha upp till 250 bilder. Det är inte en prenumeration: inget dras igen.
 
 Licensen hör till kontot den köptes för och kan inte flyttas till ett annat. Den följer kontot när kontot raderas eller stängs. Om hela betalningen återbetalas tas licensen bort.
 
@@ -77,4 +79,4 @@ Om du anser att en bild kränker dina rättigheter, skriv till [karinauke2@gmail
 
 Vi kan uppdatera dessa villkor. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 7 december 2026*
+*Senast uppdaterad: 13 december 2026*

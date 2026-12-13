@@ -20,7 +20,7 @@ Możesz dodawać tylko obrazki, które wolno legalnie publikować. Dodając obra
 - osoby, które można na nim rozpoznać, wyraziły zgodę, a w przypadku dzieci ich rodzice lub opiekunowie,
 - nie zawiera niczego nielegalnego, obraźliwego, nienawistnego ani o charakterze jednoznacznie seksualnym i niczego, co narusza prywatność innej osoby.
 
-**Obrazek, który upubliczniasz lub umieszczasz w pakiecie, musi być twoim własnym, oryginalnym dziełem.** Zgoda kogoś innego nie wystarcza. Obrazek wykonany za pomocą AI jest dozwolony tylko wtedy, gdy jest to wyraźnie zaznaczone. Zaznaczasz to, wybierając dla obrazka kategorię **Wygenerowane przez AI**. Obrazek, który zachowujesz jako prywatny, może być też takim, do którego masz zgodę.
+**Obrazek, który upubliczniasz (jako publiczny lub publiczny) lub umieszczasz w pakiecie, musi być twoim własnym, oryginalnym dziełem.** Zgoda kogoś innego nie wystarcza. Obrazek wykonany za pomocą AI jest dozwolony tylko wtedy, gdy jest to wyraźnie zaznaczone. Zaznaczasz to, wybierając dla obrazka kategorię **Wygenerowane przez AI**. Obrazek, który zachowujesz jako prywatny, może być też takim, do którego masz zgodę.
 
 Wyłącznie ty odpowiadasz za dodawane obrazki. Jeśli obrazek narusza czyjeś prawa autorskie, prywatność lub inne prawa, ryzyko i wszelkie roszczenia spadają na ciebie. Aby mieć konto i się logować, musisz mieć co najmniej 13 lat; młodsze dziecko potrzebuje zgody rodzica lub opiekuna.
 
@@ -31,7 +31,7 @@ Nigdy sami nie sprzedajemy twoich obrazków i używamy ich tylko do działania a
 - obrazki są przechowywane u naszego dostawcy hostingu (Google Firebase),
 - oprócz wyciętej części przechowujemy cały dodany przez ciebie obrazek, aby można było wyciąć go ponownie; cały obrazek widzisz tylko ty i nasi administratorzy (na koncie bez logowania może go zobaczyć każdy, kto z tego konta korzysta), to, co aparat zapisał w pliku (na przykład miejsce wykonania zdjęcia), nie jest przechowywane, a obrazek jest usuwany, gdy go usuniesz,
 - dodany przez ciebie obrazek, także prywatny i ukryty, jest wysyłany do usługi AI (OpenAI), aby zaproponować nazwę i kategorie, a jego nazwa i opis, aby przetłumaczyć je na pozostałe języki aplikacji,
-- obrazek, który upubliczniasz, udostępniasz lub umieszczasz w pakiecie, mogą zobaczyć i układać inni,
+- obrazek, który upubliczniasz (jako publiczny lub publiczny), udostępniasz lub umieszczasz w pakiecie, mogą zobaczyć i układać inni,
 - gdy grasz lub dodajesz obrazki bez podawania imienia, tworzymy dla twojej przeglądarki otwarte konto gościa; nic z niego nie można udostępnić, a konto może zostać usunięte razem z grami i obrazkami, gdy nie będzie używane przez 30 dni,
 - link utworzony przez Udostępnij pokazuje obrazek tam, gdzie go wkleisz, a ta witryna przechowuje własną kopię,
 - konto jest otwarte, dopóki nie zweryfikujesz go logowaniem: każdy może wybrać otwarte konto z imieniem, zobaczyć wszystko, co w nim jest, zmienić je i usunąć,
@@ -47,13 +47,15 @@ Wydawcy mogą łączyć obrazki w pakiety i sprzedawać je innym osobom. Oferuj�
 
 Odpowiadasz za zawartość i cenę swoich pakietów oraz za podatek od swojego dochodu. Jeśli ktoś twierdzi, że obrazek w twoim pakiecie narusza jego prawa, ryzyko i wszelkie roszczenia spadają na ciebie, w tym zwroty pieniędzy dla kupujących.
 
+Redaktorzy Karin's jigsaw wybierają, które obrazki i pakiety są na stronie głównej i w jakiej kolejności, i sprawdzają jakość oferowanych zdjęć. Ze strony głównej usuwa tylko redakcja; swój obrazek lub pakiet nadal możesz usunąć.
+
 ### Dla kupujących
 
 Zakup pakietu daje ci prawo układania jego obrazków w Karin's jigsaw do własnego użytku osobistego. Nie stajesz się właścicielem obrazków. Nie wolno ci ich kopiować, publikować, sprzedawać ani przekazywać dalej.
 
 ## 6. Pełna licencja
 
-Konto może otrzymać pełną licencję po jednorazowej płatności, w cenie pokazanej przy zakupie. Dzięki niej konto może przechowywać do 250 prywatnych obrazków i publikować do jednego obrazka dziennie na stronie głównej. To nie jest subskrypcja: nic nie jest pobierane ponownie.
+Konto może otrzymać pełną licencję po jednorazowej płatności, w cenie pokazanej przy zakupie. Dzięki niej konto może przechowywać do 250 obrazków. To nie jest subskrypcja: nic nie jest pobierane ponownie.
 
 Licencja należy do konta, dla którego ją kupiono, i nie można jej przenieść na inne. Wygasa, gdy konto zostanie usunięte lub zamknięte. Jeśli płatność zostanie w całości zwrócona, licencja jest odbierana.
 
@@ -77,4 +79,4 @@ Jeśli uważasz, że obrazek narusza twoje prawa, napisz na adres [karinauke2@gm
 
 Możemy aktualizować te warunki. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 7 grudnia 2026*
+*Ostatnia aktualizacja: 13 grudnia 2026*

@@ -26,7 +26,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **Your pictures:** the picture as you cut it, a small copy, **the whole picture you added** (so you can cut it again), the name of the file you chose, its name, description, categories, translations, size, who may see it, your account and dates. What the camera wrote into the file, such as where it was taken, is not kept by the app.
 
-**Your play:** your games (where the pieces lie, times, whether solved or private), favorites, the packages you have added or bought (date and price; nothing is charged for packages today), what you publish as a publisher, and a record of how much the AI has been used for your pictures.
+**Your play:** your games (where the pieces lie, times, whether solved or private), favorites, the packages you have added or bought (date and price; nothing is charged for packages today), what you publish as a publisher, and a record of how much the AI has been used for your pictures. We also keep which accounts and pictures you follow, also the ones followed for you when you start playing a picture from an account’s page. Only you are shown this, and nobody is told that you follow them.
 
 **If you pay for the full license**, you pay in Stripe's form: we never receive or keep your card number. We keep a record of the money: the id of the payment at Stripe, the id of your account, what was bought, the amount and currency, whether it was paid or refunded, and when. Your account keeps that it has the license and since when. It also keeps when you last made a picture public with the license. Only you are told that.
 
@@ -38,11 +38,12 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **An account without a sign-in is open.** Anyone can choose a named account without a sign-in from the list on the account page, see everything in it, including private pictures, change it and delete it. **An account is private only after you verify it with a sign-in.** A guest account without a name is not in that list and is used from your browser only.
 
-**What anyone can see about a named account**, also one with a sign-in: its name, alias, picture, what you wrote about yourself, language, settings (including your picture filter), when it was made and last used, its level and whether it needs a sign-in. Your e-mail address, phone number and country are not among these. Those signed in to the same account see each other's name, e-mail address, profile picture and the last four digits of a phone number.
+**What anyone can see about a named account**, also one with a sign-in: its name, alias, picture, what you wrote about yourself, language, settings (including your picture filter), when it was made and last used, its level and whether it needs a sign-in. Your e-mail address, phone number and country are not among these. Those signed in to the same account see each other's name, e-mail address, profile picture and the last four digits of a phone number. Your front page and public pictures, packages and games are also listed together on your own page (its address has your alias), which anyone can see.
 
 **Pictures**
 
-- **Public:** everyone, with your name or alias.
+- **Front page:** everyone, with your name or alias. Only an admin takes it off the front page; you can delete it.
+- **Public:** everyone, with your name or alias, but not on the front page.
 - **Private:** you, people who have a game on it, anyone you send its link to, and administrators.
 - **Hidden:** you, people who have a game on it, and administrators.
 
@@ -119,4 +120,4 @@ You must be at least **13** to have an account and sign in. A younger child need
 
 We may change this statement. The newest version is always in the app.
 
-*Last updated: 12 December 2026*
+*Last updated: 13 December 2026*

@@ -9,7 +9,7 @@
       <ol class="mb-2">
         <li>{{ t('play.packagesHelp.add') || 'Press Add: give the package a title, choose free or a price, and save.' }}</li>
         <li>{{ t('play.packagesHelp.pictures') || 'On the tab Add pictures, upload the pictures that go in it, or choose among yours.' }}</li>
-        <li>{{ t('play.packagesHelp.public') || 'On the tab About the package, set it to Public. A new package is private, so only you see it.' }}</li>
+        <li>{{ t('play.packagesHelp.public') || 'On the tab About the package, set it to Public, so others find it. A new package is private, so only you see it. The editors choose what is on the front page.' }}</li>
         <li>{{ t('play.packagesHelp.others') || 'Others find it under Packages and press Add to my pictures or Buy. Then they can do the puzzles of its pictures.' }}</li>
       </ol>
       <div class="alert alert-warning py-2 small mb-2">{{ t('play.feed.noPayment') || 'Payment is not set up yet: nothing is charged.' }} {{ t('play.packagesHelp.rights') || 'Use only pictures you have the right to share and sell.' }}</div>
@@ -19,6 +19,11 @@
     <button type="button" class="link-action mb-2" (click)="help.set(true)"><i class="bi bi-question-circle" aria-hidden="true"></i>{{ t('play.packagesHelp.how') || 'How to do it' }}</button>
   } @else {
     <p class="text-body-secondary">{{ t('play.feed.intro') || 'You write in one language and the AI translates the others when you save. A tile is shown from the day you say until the day it expires.' }}</p>
+  }
+
+  @if (kind === 'package') {
+    <!-- what the editors may do with a package: always said, where packages are made (the terms say the same) -->
+    <div class="alert alert-secondary small py-2" role="note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>{{ t('play.editorsNote') || "The editors of Karin's jigsaw may decide where your package is placed among the others, pause it (it is then not shown to the public) and check the quality of the pictures offered." }}</div>
   }
 
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
@@ -54,6 +59,8 @@
               @if (row.data.visibility === 'owner') {
                 <!-- private: the tiny lock, as on the pictures (and the yellow border of the row) -->
                 <span class="picture-mark badge" role="img" [title]="t('jigsawNew.visibilityOwner') || 'Private'" [attr.aria-label]="t('jigsawNew.visibilityOwner') || 'Private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+              } @else if (row.data.visibility === 'shared') {
+                <span class="badge text-bg-light border"><i class="bi bi-globe2" aria-hidden="true"></i> {{ t('jigsawNew.visibilityShared') || 'Public' }}</span>
               } @else if (row.data.visibility === 'hidden') {
                 <span class="badge text-bg-secondary"><i class="bi bi-eye-slash" aria-hidden="true"></i> {{ t('jigsawNew.visibilityHidden') || 'Hidden' }}</span>
               }

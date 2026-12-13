@@ -1,4 +1,4 @@
-// A picture that is already uploaded can be chosen for a package: **it is moved there, not copied.** From then on it is the package's: public as its pictures are, not in the general list, and played only by those who
+// A picture that is already uploaded can be chosen for a package: **it is moved there, not copied.** From then on it is the package's: found by those who have the package, not in the general list, and played only by those who
 // have the package. It can be **taken out** again: it is then its owner's alone. Which pictures can be moved in or taken out, and what changes on them, is said here, once.
 
 import { JigsawKinds } from './jigsaw-kind';
@@ -19,8 +19,8 @@ export class PackageMoves {
   }
 
   /** what changes on a picture that is moved in */
-  static into(packageId: string): { packageId: string; visibility: 'everyone' } {
-    return { packageId, visibility: 'everyone' };
+  static into(packageId: string): { packageId: string; visibility: 'shared' } {
+    return { packageId, visibility: 'shared' };
   }
 
   /** Why this one cannot be taken out of a package (nothing: it can; who may do it is who may change the package). */

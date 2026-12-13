@@ -1,8 +1,7 @@
 {
   "title": "Licencia completa",
   "gives": "Con la licencia completa tu cuenta puede:",
-  "privatePictures": "guardar hasta {{ count }} imágenes privadas",
-  "publishDaily": "publicar hasta una imagen al día en la página de inicio",
+  "privatePictures": "guardar hasta {{ count }} imágenes",
   "once": "Pagas una sola vez, y la licencia se queda en tu cuenta.",
   "lookFailed": "No se pudo consultar la licencia.",
   "tryAgain": "Intentar de nuevo",
@@ -28,9 +27,6 @@
   "formLoading": "Cargando el formulario de pago…",
   "formFailed": "No se pudo cargar el formulario de pago. Inténtalo dentro de un rato.",
   "cancel": "Cancelar",
-  "cardNote": "Más imágenes privadas y una imagen al día en la página de inicio. Pagas una sola vez.",
-  "hintPrivate": "Con la licencia completa tienes sitio para {{ count }} imágenes privadas",
-  "hintPublish": "Con la licencia completa puedes hacer pública una imagen al día",
-  "publishOne": "Con tu licencia puedes hacer pública una imagen al día.",
-  "publishFrom": "Puedes hacer pública tu siguiente imagen a partir del {{ time }}."
+  "cardNote": "Sitio para más imágenes. Pagas una sola vez.",
+  "hintPrivate": "Con la licencia completa tienes sitio para {{ count }} imágenes"
 }

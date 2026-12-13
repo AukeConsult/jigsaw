@@ -1,19 +1,29 @@
 <ng-container *transloco="let t">
 <fieldset class="mb-3">
   <legend class="form-label">{{ t('jigsawNew.visibility') || 'Who sees it' }}</legend>
-  <!-- the three choices as a row of pills, the chosen one filled -->
+  <!-- the choices as a row of pills, the chosen one filled -->
   <div class="d-flex flex-wrap gap-2">
-    @if (!publicLocked()) {
+    @if (publicOffered()) {
       <input id="visibility-everyone" name="visibility" class="btn-check" type="radio" autocomplete="off" [checked]="visibility() === 'everyone'" (change)="visibility.set('everyone')">
-      <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="visibility-everyone"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'Public' }}</label>
+      <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="visibility-everyone"><i class="bi bi-house-check me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'Front page' }}</label>
+    }
+    @if (!locked()) {
+    @if (ownerPublic()) {
+      <input id="visibility-shared" name="visibility" class="btn-check" type="radio" autocomplete="off" [checked]="visibility() === 'shared'" [disabled]="!ownerKnown() || sharedLocked()" (change)="visibility.set('shared')">
+      <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="visibility-shared"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityShared') || 'Public' }}</label>
     }
     <input id="visibility-owner" name="visibility" class="btn-check" type="radio" autocomplete="off" [checked]="visibility() === 'owner'" [disabled]="!ownerKnown()" (change)="visibility.set('owner')">
     <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="visibility-owner"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'Private' }}</label>
     <input id="visibility-hidden" name="visibility" class="btn-check" type="radio" autocomplete="off" [checked]="visibility() === 'hidden'" [disabled]="!ownerKnown()" (change)="visibility.set('hidden')">
     <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="visibility-hidden"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityHidden') || 'Hidden' }}</label>
+    }
   </div>
-  @if (byLicense()) {
-    <app-license-hint what="publish" [newTab]="newTab()" />
+  @if (locked()) {
+    <div class="form-text mt-1">{{ t('jigsawNew.visibilityFrontLocked') || 'Only an admin can change what is on the front page.' }}</div>
+  } @else if (ownerPublic() && sharedLocked()) {
+    <a class="d-inline-block small mt-1" routerLink="/play/account" [queryParams]="{ next: router.url }" [target]="newTab() ? '_blank' : undefined">{{ t('jigsawNew.visibilitySharedSignIn') || 'Sign in to choose Public' }}</a>
+  } @else if (visibility() === 'shared') {
+    <div class="form-text mt-1">{{ t('jigsawNew.visibilitySharedHelp') || 'Others can find and play it. The editors choose what is on the front page.' }}</div>
   }
 </fieldset>
 </ng-container>

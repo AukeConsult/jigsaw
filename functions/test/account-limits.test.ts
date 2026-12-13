@@ -111,7 +111,7 @@ describe("uploading pictures", () => {
   it("takes nothing away from playing what is public", async () => {
     const { call, body, fill } = setup();
     await fill("plain");
-    const open = (await call("post", "/jigsaw", "pub").send(body("pub", "For everybody", "everyone")).expect(201)).body as JigsawSpec;
+    const open = (await call("post", "/jigsaw", "pub").send(body("pub", "For everybody", "shared")).expect(201)).body as JigsawSpec;
     await call("get", `/jigsaw/${open.id}`, "plain").expect(200);
     const round = await call("post", `/jigsaw/${open.id}/plays`, "plain").send({ userId: "plain", choice: { pieces: 24, level: "medium" } });
     expect(round.status).not.toBe(403);

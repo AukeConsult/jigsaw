@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { PictureCrop } from "../src/models";
 
+const near = (r: { x: number; y: number; w: number; h: number }) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v * 1000) / 1000]));
+
+describe("a frame that gets another size", () => {
+  it("keeps the same cut", () => {
+    const crop = new PictureCrop(400, 300, 1200, 600).zoomed(2).moved(-37, 11);
+    expect(near(crop.resized(200, 150).source())).toEqual(near(crop.source()));
+  });
+});
+
 describe("the cut a picture gets by itself", () => {
   it("is the biggest part with the shape, round the middle", () => {
     expect(PictureCrop.covering(1200, 600, 4 / 3)).toEqual({ x: 200, y: 0, w: 800, h: 600 });

@@ -1,13 +1,14 @@
 import { Grades, KeptGrade } from './grade';
 import { JigsawCategories } from './category';
 import { JigsawKinds } from './jigsaw-kind';
-import { JIGSAW_VISIBILITIES, JigsawVisibility } from './jigsaw-settings';
+import { JIGSAW_VISIBILITIES, JigsawVisibilities } from './jigsaw-settings';
 import { fingerprint } from './fingerprint';
 import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from './language';
 import { DEFAULT_CURRENCY } from './locale';
 import { PostBodies } from './post-body';
 import { JigsawIndex, JigsawQuery, JigsawSummary, NO_OWNER } from './jigsaw-search';
 import { REASONS, Reasons } from './reasons';
+import { UserLevel, UserLevels } from './user-level';
 
 // A tile of the home page. The home page is a list of tiles, and a tile is a picture, a piece of information, an offer or a package. `FeedItem` is the parent: what every tile has is here, and each kind
 // overrides small hooks (what is wrong with it, where a press leads, where it goes among the pictures) instead of a branch on the kind anywhere. A picture is made from what a search found
@@ -96,7 +97,7 @@ export interface FeedItemData {
   from?: number;
   to?: number;
   /** who sees it on the home page: public (what none says), `owner` (private: only the one who made it, with a banner that says so, to check how it looks) or `hidden` (nobody: it is only in the list of its owner) */
-  visibility?: 'owner' | 'hidden';
+  visibility?: 'shared' | 'owner' | 'hidden';
   /** the UID of the account that made it: who may change or delete it (and an admin) */
   ownerUid?: string;
   createdAt?: number;
@@ -175,7 +176,7 @@ export abstract class FeedItem {
    * Whether the tile is shown with what the person looks for (the filter of the home page). What is not content (an information, an offer) is always shown, and the pictures are filtered by the search
    * before they are tiles; a package overrides this.
    */
-  matchesFilter(_filter: Partial<JigsawQuery>): boolean {
+  matchesFilter(_filter: Partial<JigsawQuery>, _followed?: boolean): boolean {
     return true;
   }
 
@@ -269,9 +270,9 @@ export abstract class KeptItem extends FeedItem {
     return this.data.visibility === 'owner';
   }
 
-  /** Public, what none says: the only kind that is on the home page, for everybody (`FeedEngine`). */
-  get isPublic(): boolean {
-    return this.data.visibility !== 'owner' && this.data.visibility !== 'hidden';
+  /** Public, what none says: the only kind that is on the home page, for everybody (`FeedEngine`); owner public is not. */
+  get isOnFrontPage(): boolean {
+    return JigsawVisibilities.onFrontPage(this.data.visibility);
   }
 
   /** Whether this account (nobody: no account) may see the tile in the lists that are not the home page (`GET /jigsaw-feed`, a package's page): a public one everybody, a private one only its owner, a hidden one nobody. */
@@ -386,9 +387,9 @@ export class PackageItem extends KeptItem {
    * words, in any language, and by who made it. It is a package, so **only when the kind Package is chosen or no kind is** (Picture and Ready jigsaw alone leave it out), and not when something is asked that a package can not have
    * (a size, a difficulty, a motive difficulty, being a favorite, solved or starred).
    */
-  override matchesFilter(filter: Partial<JigsawQuery>): boolean {
+  override matchesFilter(filter: Partial<JigsawQuery>, followed = false): boolean {
     if (filter.favorites || filter.solved || filter.starred || filter.sizes?.length || filter.difficulties?.length || filter.motives?.length) return false;
-    if (filter.kinds?.length && !filter.kinds.includes('package')) return false;
+    if (filter.kinds?.length && !filter.kinds.includes('package') && !(followed && filter.kinds.includes('followed'))) return false;
     if (filter.owners?.length && !filter.owners.includes(this.data.ownerUid ?? NO_OWNER)) return false;
     const tags = JigsawIndex.tagsOf(this.data.categories);
     return (!filter.categories?.length || filter.categories.some((key) => tags.includes(key))) && FeedItems.matches(this.data, filter.text ?? '');
@@ -449,7 +450,7 @@ export class FeedItems {
       to: whole(raw['to']),
       categories: kind === 'package' && JigsawCategories.stored(raw['categories']).length ? JigsawCategories.stored(raw['categories']) : undefined, // only the known ones
       grade: Grades.kept(raw['grade']),
-      visibility: raw['visibility'] === 'owner' ? ('owner' as const) : raw['visibility'] === 'hidden' ? ('hidden' as const) : undefined, // public is what none says
+      visibility: JigsawVisibilities.kept(raw['visibility']), // public is what none says
       ownerUid: text(raw['ownerUid'], 128),
       createdAt: whole(raw['createdAt']),
       updatedAt: whole(raw['updatedAt']),
@@ -536,14 +537,13 @@ export class FeedItems {
 
   /** The reason a visibility sent is not allowed (nothing sent is fine), or ''. */
   static visibilityError(value: unknown): string {
-    return value === undefined || (JIGSAW_VISIBILITIES as readonly unknown[]).includes(value) ? '' : 'A tile is public, private or hidden.';
+    return value === undefined || (JIGSAW_VISIBILITIES as readonly unknown[]).includes(value) ? '' : 'A tile is public, owner public, private or hidden.';
   }
 
   /** What an author chose (`everyone`, `owner` or `hidden`) as it is kept; nothing chosen is what the tile has, and **a new tile is private to begin with**, so its owner looks at it and makes it public when it is good. */
-  private static visibilityOf(chosen: unknown, before: FeedItemData | null): 'owner' | 'hidden' | undefined {
-    const v = chosen as JigsawVisibility | undefined;
-    if (v === undefined) return before ? before.visibility : 'owner';
-    return v === 'owner' || v === 'hidden' ? v : undefined;
+  private static visibilityOf(chosen: unknown, before: FeedItemData | null): FeedItemData['visibility'] {
+    if (chosen === undefined) return before ? before.visibility : 'owner';
+    return JigsawVisibilities.kept(chosen);
   }
 
   /** What is sent to a reader of one language: the words in the master language and in that language, not in the other twelve (the tile asks for what is missing). */
@@ -582,13 +582,15 @@ export class FeedItems {
 
   /**
    * **What whoever looks at a tile is sent of it: what is shown.** Never how it is published (the days it is shown from and to, its place and class, who sees it, when it was made and changed): that is for
-   * whoever may change it, who reads it by the routes of the editor. Only its owner is told that it is private, for the banner on it, and only an admin the class. Only the fields named here go out: a new one does not until it is added.
+   * whoever may change it, who reads it by the routes of the editor. Only its owner and an admin are told who sees it, and only an admin the class. Only the fields named here go out: a new one does not until it is added.
    */
   static publicOf(data: FeedItemData, me?: string, admin = false): FeedItemData {
     const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'hasBody', 'icon', 'price', 'currency', 'categories', 'ownerUid', 'pictureCount', 'coverIds', 'had'] as const;
     const out = Object.fromEntries(shown.filter((field) => data[field] !== undefined).map((field) => [field, data[field]])) as unknown as FeedItemData;
     if (admin && data.grade) out.grade = data.grade;
-    return data.visibility === 'owner' && !!me && data.ownerUid === me ? { ...out, visibility: 'owner' } : out;
+    // who sees it is told to who may change that: its owner (private and owner public) and an admin
+    const own = !!me && data.ownerUid === me;
+    return data.visibility && (admin || own) ? { ...out, visibility: data.visibility } : out;
   }
 
   /**
@@ -599,6 +601,11 @@ export class FeedItems {
     if (data.kind !== 'info' || !data.hasBody || data.visibility === 'hidden') return null;
     if (FeedItems.shown([data as unknown as Record<string, unknown>], now, me).length) return 'shown';
     return !!me && !!data.ownerUid && FeedItems.mayChange(data, me, admin) ? 'own' : null;
+  }
+
+  /** **Who may write a tile of this kind**: information (a blog post) and an offer speak for the app, so they are an admin's alone; a package is what a publisher (or an admin) sells. */
+  static mayWrite(kind: StoredFeedKind, level: UserLevel): boolean {
+    return kind === 'package' ? UserLevels.mayPublish(level) : UserLevels.isAdmin(level);
   }
 
   /** Whether this account may change the tile: the one who made it, and an admin. A tile from before owners has none, and is anybody's who may publish. */

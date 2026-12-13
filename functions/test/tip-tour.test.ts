@@ -24,12 +24,10 @@ describe('the tour of a page', () => {
   it('knows the first tip of a tour, which the bar waits for', () => {
     expect(TipTours.first('list')).toBe('home');
     expect(TipTours.first('pictureview')).toBe('startPlaying');
-    expect(TipTours.first('splash')).toBe('welcome');
     expect(TipTours.first('nothing')).toBeUndefined();
   });
 
-  it('has a tour of words for the welcome splash, and none for a page that is not named', () => {
-    expect(TipTours.steps('splash', () => false)).toEqual(['welcome']);
+  it('has no tour for a page that is not named', () => {
     expect(TipTours.has(undefined)).toBe(false);
     expect(TipTours.has('toString')).toBe(false);
     expect(TipTours.steps('toString', everywhere)).toEqual([]);
@@ -39,7 +37,7 @@ describe('the tour of a page', () => {
     const steps = TipTours.steps('round', everywhere);
     expect(TipTours.next(steps, undefined)).toBe(steps[1]);
     expect(TipTours.next(steps, steps[steps.length - 1])).toBe(steps[0]);
-    expect(TipTours.next(['welcome'], 'welcome')).toBe('welcome');
+    expect(TipTours.next(['board'], 'board')).toBe('board');
     expect(TipTours.previous(steps, steps[0])).toBeUndefined();
     expect(TipTours.previous(steps, steps[2])).toBe(steps[1]);
     expect(TipTours.indexOf(steps, 'board')).toBe(0); // a tip that is not in the tour is the first
@@ -59,7 +57,7 @@ describe('every page has a tour, in every language', () => {
   it('has a tour for every page that has a help page', () => {
     expect(listed.length).toBeGreaterThan(20);
     for (const page of [...new Set([...pagesOfRoutes, ...listed])]) expect(TipTours.has(page), page).toBe(true);
-    for (const page of ['list', 'info', 'pictureview', 'splash']) expect(TipTours.has(page), page).toBe(true);
+    for (const page of ['list', 'info', 'pictureview']) expect(TipTours.has(page), page).toBe(true);
   });
 
   it('has every tour built of tips that exist, and no tour without a tip', () => {

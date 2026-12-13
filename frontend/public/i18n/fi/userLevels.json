@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Pelaa ja tekee yksityisiä tai piilotettuja palapelejä.",
-    "publisher": "Tekee palapelejä myös julkisiksi.",
+    "publisher": "Tekee myös paketteja ja lataa monta kuvaa kerralla.",
     "admin": "Muokkaa ja poistaa myös kaiken, näkee yksityiset palapelit ja asettaa tasoja."
   },
   "needsLogin": "Tili on avoin kaikille: se voi olla vain käyttäjä.",
@@ -39,7 +39,23 @@
     "more": "Nimi ja kategoriat",
     "name": "Nimi",
     "couldNotSave": "Tallennus epäonnistui: yritä uudelleen.",
-    "notTranslated": "Tallennettu, mutta muita kieliä ei voitu kääntää nyt."
+    "notTranslated": "Tallennettu, mutta muita kieliä ei voitu kääntää nyt.",
+    "front": "Etusivu"
   },
-  "backToApp": "Takaisin sovellukseen"
+  "backToApp": "Takaisin sovellukseen",
+  "review": {
+    "title": "Tarkistus",
+    "intro": "Laita etusivulle se, mitä siellä pitää näyttää. Muu pysyy julkisena: muut löytävät sen silti.",
+    "pictures": "Kuvat",
+    "packages": "Paketit",
+    "show": "Näytä",
+    "account": "Tili",
+    "allAccounts": "Kaikki tilit",
+    "all": "Kaikki",
+    "waiting": "Ei etusivulla",
+    "none": "Katsottavaa ei ole.",
+    "noneWaiting": "Mikään ei odota.",
+    "reading": "Luetaan…",
+    "couldNotRead": "Luetteloa ei voitu lukea: yritä uudelleen."
+  }
 }

@@ -1,8 +1,7 @@
 {
   "title": "Full license",
   "gives": "With the full license your account can:",
-  "privatePictures": "keep up to {{ count }} private pictures",
-  "publishDaily": "publish up to one picture a day on the home page",
+  "privatePictures": "keep up to {{ count }} pictures",
   "once": "You pay once, and the license stays with your account.",
   "lookFailed": "The license could not be looked up.",
   "tryAgain": "Try again",
@@ -28,9 +27,6 @@
   "formLoading": "Loading the payment form…",
   "formFailed": "The payment form could not be loaded. Try again in a while.",
   "cancel": "Cancel",
-  "cardNote": "More private pictures, and a picture a day on the home page. You pay once.",
-  "hintPrivate": "With the full license you have room for {{ count }} private pictures",
-  "hintPublish": "With the full license you can make one picture a day public",
-  "publishOne": "With your license you can make one picture public a day.",
-  "publishFrom": "You can make your next picture public from {{ time }}."
+  "cardNote": "Room for more pictures. You pay once.",
+  "hintPrivate": "With the full license you have room for {{ count }} pictures"
 }

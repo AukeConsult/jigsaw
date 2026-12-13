@@ -13,6 +13,7 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 - [Paket](/play/info/help/packages)
 - [Ett paket](/play/info/help/package)
 - [Ett inlägg](/play/info/help/post)
+- [Kontosida](/play/info/help/account-page)
 
 ## Min sida
 
@@ -21,6 +22,7 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 - [Din bild](/play/info/help/mine/picture)
 - [Mina paket](/play/info/help/mine/my-packages)
 - [Mina spel](/play/info/help/mine/rounds)
+- [Jag följer](/play/info/help/mine/following)
 
 ## Konto
 
@@ -34,6 +36,9 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 - [Publicera paket](/play/info/help/mine/packages)
 - [Om paketet](/play/info/help/mine/packages/edit)
 - [Paketets bilder](/play/info/help/mine/packages/pictures)
+
+## För administratörer
+
 - [Blogginlägg](/play/info/help/mine/info)
 - [Skriv ett blogginlägg](/play/info/help/mine/info/edit)
 - [Erbjudanden](/play/info/help/mine/offers)
@@ -41,7 +46,7 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 
 ## Bra att veta
 
-- Med [full licens](/play/info/help/license) kan du själv sätta en bild om dagen till **Offentlig**, så att alla kan spela den. Vill du publicera fler måste du godkännas som **Utgivare**: skicka ett e-postmeddelande till [karinauke2@gmail.com](mailto:karinauke2@gmail.com) och be om det. Den fullständiga licensen kommer snart.
+- Du väljer **Offentlig** för en bild eller ett paket, och andra kan hitta och spela det; redaktörerna väljer vad som visas på förstasidan. Med [full licens](/play/info/help/license) har du plats för fler bilder. För att göra paket måste du godkännas som **Utgivare**: skicka ett e-postmeddelande till [karinauke2@gmail.com](mailto:karinauke2@gmail.com) och be om det. Den fullständiga licensen kommer snart.
 - Du kan också dela en privat bild med vänner: tryck på **Dela** under den. Alla som får länken kan spela den. Där du lägger ut länken visas bilden.
 - **Karin's jigsaw är inget kassaskåp.** En privat bild finns inte i andras listor, men den som har en direktlänk till den, eller till ett spel med den, kan se den, och en länk kan skickas vidare.
 - Du kan spela och lägga till bilder utan att ange namn. De sparas för den här webbläsaren och tas bort efter 30 dagar utan användning. Ange ditt namn för att behålla dem. Ett konto utan namn delar ingenting. Ett konto med namn är privat först när du har verifierat det med en inloggning.

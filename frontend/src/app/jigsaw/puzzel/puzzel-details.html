@@ -36,7 +36,7 @@
         <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the game' }}</legend>
         <div class="d-flex flex-wrap gap-2">
           <input id="side-round-public" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!play.private" [disabled]="round.privacyBusy() || !chooses()" (change)="round.setPrivate(false)">
-          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-public"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'Public' }}</label>
+          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-public"><i class="bi me-1" [class.bi-house-check]="!(round.item()?.visibility === 'shared')" [class.bi-globe2]="round.item()?.visibility === 'shared'" aria-hidden="true"></i>{{ round.item()?.visibility === 'shared' ? (t('jigsawNew.visibilityShared') || 'Public') : (t('jigsawNew.visibilityEveryone') || 'Front page') }}</label>
           <input id="side-round-private" name="sideRoundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!!play.private" [disabled]="round.privacyBusy() || !chooses()" (change)="round.setPrivate(true)">
           <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="side-round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'Private' }}</label>
         </div>

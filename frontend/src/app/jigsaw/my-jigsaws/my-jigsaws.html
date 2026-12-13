@@ -40,14 +40,16 @@
             <label class="btn" for="vis-all">{{ t('jigsawUser.filterAll') || 'All' }} ({{ visibilityCounts().all }})</label>
             @if (publicApplies()) {
               <input id="vis-public" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'everyone'" (change)="chooseVisibility('everyone')">
-              <label class="btn" for="vis-public"><i class="bi bi-globe2" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'Public' }} ({{ visibilityCounts().everyone }})</label>
+              <label class="btn" for="vis-public"><i class="bi bi-house-check" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'Front page' }} ({{ visibilityCounts().everyone }})</label>
+            }
+            @if (publicApplies()) {
+              <input id="vis-shared" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'shared'" (change)="chooseVisibility('shared')">
+              <label class="btn" for="vis-shared"><i class="bi bi-globe2" aria-hidden="true"></i>{{ t('jigsawUser.visibilityShared') || 'Public' }} ({{ visibilityCounts().shared }})</label>
             }
             <input id="vis-private" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'owner'" (change)="chooseVisibility('owner')">
             <label class="btn" for="vis-private"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'Private' }} ({{ visibilityCounts().owner }})</label>
             <input id="vis-hidden" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'hidden'" (change)="chooseVisibility('hidden')">
             <label class="btn" for="vis-hidden"><i class="bi bi-eye-slash" aria-hidden="true"></i>{{ t('jigsawUser.visibilityHidden') || 'Hidden' }} ({{ visibilityCounts().hidden }})</label>
-            <input id="vis-recommended" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'recommended'" (change)="chooseVisibility('recommended')">
-            <label class="btn" for="vis-recommended"><i class="bi bi-star" aria-hidden="true"></i>{{ t('jigsawUser.recommended') || 'Recommended' }} ({{ visibilityCounts().recommended }})</label>
             @if (publicApplies()) {
               <input id="vis-package" type="radio" class="btn-check" name="vis" autocomplete="off" [checked]="shownFilter() === 'package'" (change)="chooseVisibility('package')">
               <label class="btn" for="vis-package"><i class="bi bi-box-seam" aria-hidden="true"></i>{{ t('jigsawUser.inPackage') || 'In a package' }} ({{ visibilityCounts().package }})</label>
@@ -96,11 +98,14 @@
               <div class="mb-1 small">{{ t('jigsawUser.whoSeesThem') || 'Who sees them? Press one:' }}</div>
               <div class="d-flex flex-wrap gap-2 mb-2">
                 @for (v of visibilityChoices; track v.value) {
-                  @if (v.value !== 'everyone' || users.mayPublish()) {
-                  <button type="button" class="btn btn-outline-primary bg-body" [disabled]="changingVisibility()" (click)="setVisibilitySelected(v.value)"><i class="bi" [class]="v.icon" aria-hidden="true"></i>{{ t(v.label) || v.english }}</button>
+                  @if (v.value === 'everyone' ? users.isAdmin() : v.value !== 'shared' || publicApplies()) {
+                  <button type="button" class="btn btn-outline-primary bg-body" [disabled]="changingVisibility() || allLocked()" (click)="setVisibilitySelected(v.value)"><i class="bi" [class]="v.icon" aria-hidden="true"></i>{{ t(v.label) || v.english }}</button>
                   }
                 }
               </div>
+              @if (someLocked()) {
+                <div class="small mb-2">{{ t('jigsawUser.frontStays') || 'What is on the front page stays: only an admin changes that.' }}</div>
+              }
               <button type="button" class="btn btn-outline-danger bg-body" (click)="confirmingSelected.set(true)"><i class="bi bi-trash" aria-hidden="true"></i>{{ t('jigsawUser.deleteSelected') || 'Delete the selected' }}</button>
             }
           </div>
@@ -111,7 +116,7 @@
         @if (view() === 'list') {
           <ul class="list-group">
             @for (item of shownJigsaws(); track item.id + ':' + visRev()) {
-              <li class="list-group-item round-row admin-row" [class.row-selected]="selected().has(item.id)" [class.vis-hidden]="item.visibility === 'hidden'" [class.vis-private]="item.visibility === 'owner'" [class.vis-public]="!item.visibility || item.visibility === 'everyone'">
+              <li class="list-group-item round-row admin-row" [class.row-selected]="selected().has(item.id)" [class.vis-hidden]="item.visibility === 'hidden'" [class.vis-private]="item.visibility === 'owner'" [class.vis-public]="!item.visibility || item.visibility === 'everyone' || item.visibility === 'shared'">
                 <div class="round-body">
                   <!-- over the link that covers the row, so it can be ticked -->
                   <!-- the whole padded area round the box ticks it, a big target for a finger -->
@@ -146,7 +151,6 @@
                     @if (confirmingJigsawId() === item.id) {
                       <ng-container *ngTemplateOutlet="confirm; context: { $implicit: item }" />
                     } @else {
-                      <button type="button" class="link-action" [class.text-warning]="isRecommended(item)" [attr.aria-pressed]="isRecommended(item)" [title]="isRecommended(item) ? (t('jigsawUser.unrecommend') || 'Take away from Recommended') : (t('jigsawUser.recommend') || 'Recommend')" (click)="toggleRecommended(item)"><i class="bi" [class.bi-star-fill]="isRecommended(item)" [class.bi-star]="!isRecommended(item)" aria-hidden="true"></i><span class="round-action-text">{{ t('jigsawUser.recommended') || 'Recommended' }}</span></button>
                       <button type="button" class="link-action danger" [title]="t('jigsawUser.deleteRound') || 'Delete'" (click)="confirmingJigsawId.set(item.id)"><i class="bi bi-trash" aria-hidden="true"></i><span class="round-action-text">{{ t('jigsawUser.deleteRound') || 'Delete' }}</span></button>
                     }
                   </div>
@@ -155,12 +159,12 @@
             }
           </ul>
         } @else {
-          <!-- the same pictures as cards, with the same things to do: the box, the star and Delete lie on the picture -->
+          <!-- the same pictures as cards, with the same things to do: the box and Delete lie on the picture -->
           <!-- the pictures in their own shapes, in lines (`own-cards`: no tile so narrow that the box and the buttons on the picture do not fit) -->
           <div class="tile-grid tile-rows own-cards">
             @for (item of shownJigsaws(); track item.id + ':' + visRev()) {
               <div [style.--app-tile-shape]="shapeOf(item)">
-                <div class="card own-card" [class.h-100]="cardInfo() === 'info'" [class.row-selected]="selected().has(item.id)" [class.vis-hidden]="item.visibility === 'hidden'" [class.vis-private]="item.visibility === 'owner'" [class.vis-public]="!item.visibility || item.visibility === 'everyone'">
+                <div class="card own-card" [class.h-100]="cardInfo() === 'info'" [class.row-selected]="selected().has(item.id)" [class.vis-hidden]="item.visibility === 'hidden'" [class.vis-private]="item.visibility === 'owner'" [class.vis-public]="!item.visibility || item.visibility === 'everyone' || item.visibility === 'shared'">
                   <!-- a press on the picture opens its page (on a card with only the picture, anywhere on it); the name and the description are changed where they are read -->
                   <div [class.flex-grow-1]="cardInfo() === 'info'">
                     <div class="position-relative">
@@ -193,7 +197,6 @@
                       <ng-container *ngTemplateOutlet="tick; context: { $implicit: item }" />
                     </label>
                     <div class="position-absolute top-0 end-0 m-1 d-flex gap-1 z-2">
-                      <button type="button" class="btn btn-overlay" [class.is-recommended]="isRecommended(item)" [attr.aria-pressed]="isRecommended(item)" [title]="isRecommended(item) ? (t('jigsawUser.unrecommend') || 'Take away from Recommended') : (t('jigsawUser.recommend') || 'Recommend')" [attr.aria-label]="t('jigsawUser.recommended') || 'Recommended'" (click)="toggleRecommended(item)"><i class="bi" [class.bi-star-fill]="isRecommended(item)" [class.bi-star]="!isRecommended(item)" aria-hidden="true"></i></button>
                       <button type="button" class="btn btn-overlay" [title]="t('jigsawUser.deleteRound') || 'Delete'" [attr.aria-label]="t('jigsawUser.deleteRound') || 'Delete'" (click)="confirmingJigsawId.set(item.id)"><i class="bi bi-trash" aria-hidden="true"></i></button>
                     </div>
                   </div>
@@ -265,7 +268,7 @@
   <!-- who sees it, chosen on the spot -->
   <ng-template #who let-item>
     @for (v of visibilityChoices; track v.value) {
-      @if (v.value !== 'everyone' || users.mayPublish() || (item.visibility ?? 'everyone') === 'everyone' || (license.mayPublish() && !item.packageId)) {
+      @if (offersChoice(v.value, item)) {
         <div class="form-check mb-0 text-nowrap position-relative z-2">
           <input class="form-check-input" type="radio" [id]="'vis-' + item.id + '-' + v.value" [name]="'vis-' + item.id" [checked]="(item.visibility ?? 'everyone') === v.value" [disabled]="changingVisibilityId() === item.id" (change)="setVisibility(item, v.value)">
           <label class="form-check-label" [for]="'vis-' + item.id + '-' + v.value" [title]="t(v.label) || v.english"><i class="bi me-1" [class]="v.icon" aria-hidden="true"></i><span class="who-word">{{ t(v.label) || v.english }}</span></label>

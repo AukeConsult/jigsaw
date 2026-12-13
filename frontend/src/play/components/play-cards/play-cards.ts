@@ -53,6 +53,11 @@ export class PlayCards implements OnInit {
   /** what the home page shows: here, whether only the favorites or only the solved are listed (the heart and the check on the top of the page) */
   protected readonly view = inject(ListView);
 
+  /** the page of one account (`/play/<alias>/…`): what is its own alone, with none of the person's choices of the home page */
+  readonly account = input<string>();
+  /** of that account, only its packages */
+  readonly packagesOnly = input(false);
+
   /** how many jigsaws a page of the answer has */
   readonly pageSize = input(20);
 
@@ -65,7 +70,11 @@ export class PlayCards implements OnInit {
   /** some of the tiles are pictures or packages (with neither, it is said that there is no picture) */
   protected readonly hasContent = computed(() => this.tiles().some((tile) => isPicture(tile.item) || tile.item instanceof PackageItem));
   /** the seed of this opening of the home page: the order is shaken a little by it (`HomeShake`), and so are the gaps between the pictures with the word Play. A new one each time the page is opened; going back to the page keeps the one it had (so the tile that was pressed last is where it was) */
-  private readonly seed = this.openSeed();
+  private opened?: number;
+  /** (none for the page of one account: it is the newest first, and the seed of the home page is left as it is) */
+  private get seed(): number | undefined {
+    return this.account() ? undefined : (this.opened ??= this.openSeed());
+  }
   private openSeed(): number {
     const kept = this.returning ? readSession<number>(HOME_SEED, 0, (v): v is number => HomeShake.isSeed(v)) : 0;
     const seed = kept || HomeShake.newSeed();
@@ -116,7 +125,7 @@ export class PlayCards implements OnInit {
     effect(() => {
       const chosen = this.list.filter();
       untracked(() => {
-        if (!this.started || chosen === this.filter()) return;
+        if (!this.started || this.account() || chosen === this.filter()) return;
         this.filter.set(chosen);
         this.filtered.set(JigsawFilters.isOn(chosen));
         void this.load(1);
@@ -137,7 +146,7 @@ export class PlayCards implements OnInit {
   async ngOnInit(): Promise<void> {
     await this.list.ready; // who asks is read first (what a person may see depends on it), and the filter is the user's
     this.filter.set(this.list.filter());
-    this.filtered.set(JigsawFilters.isOn(this.filter()));
+    this.filtered.set(!this.account() && JigsawFilters.isOn(this.filter()));
     this.started = true;
     void this.feed.load(); // the packages by name, for the mark on their pictures
     await this.load(1);
@@ -175,7 +184,12 @@ export class PlayCards implements OnInit {
     this.loading.set(true);
     try {
       const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}) }; // only the favorites or the solved ones of the user, when the heart or the check says so (nobody plays: none, so everything)
-      const found = await this.feed.home({ ...(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest), seed: this.seed });
+      const account = this.account();
+      const found = await this.feed.home(
+        account
+          ? { account, page, limit: this.pageSize(), ...(this.packagesOnly() ? { kinds: ['package'] } : {}) }
+          : { ...(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize()) as JigsawSearchRequest), seed: this.seed },
+      );
       if (ticket !== this.ticket) return;
       this.page = page;
       this.tiles.update((now) => {

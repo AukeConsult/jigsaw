@@ -62,7 +62,7 @@ function memoryBodies(): PostBodyStore & { all: Map<string, Map<string, PostBody
 }
 
 function setup() {
-  const levels: Record<string, UserLevel> = { boss: "admin", pub: "publisher", pub2: "publisher", plain: "user" };
+  const levels: Record<string, UserLevel> = { boss: "admin", pub: "admin", pub2: "publisher", plain: "user" };
   const postBodies = memoryBodies();
   const app = createJigsawApp({
     shareSecret: TEST_KEY_SECRET,

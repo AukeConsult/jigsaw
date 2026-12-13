@@ -90,8 +90,8 @@ export class PlayJigsaw implements OnInit, OnDestroy {
   }
 
   /** An admin changed the jigsaw: only what can be changed so is taken, since the round has a picture area and a grid of its own. */
-  protected onClassified({ name, categories, grade, translations }: JigsawSpec): void {
-    this.round.item.update((item) => item && { ...item, name, categories, grade, translations });
+  protected onClassified({ name, categories, grade, translations, visibility }: JigsawSpec): void {
+    this.round.item.update((item) => item && { ...item, name, categories, grade, translations, visibility });
   }
 
   /** The round was deleted: the person goes home. */

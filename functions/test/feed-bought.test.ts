@@ -5,7 +5,9 @@ import type { BoughtStore } from "../src/jigsaw/jigsaw-bought";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
 import { BoughtPackage, BoughtPackages, FeedItemData, FeedItemInput, FeedItems, JigsawSpec, UserLevel, PackageItem } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { memoryFollows, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // A package is got (a free one) or bought: it is then kept under the account (`bought-packages`), and its pictures are in the account's search, and the account may open and play them. Nobody else finds or
 // opens them (but their owner, and an admin). No money is taken: payment is not built.
@@ -72,7 +74,7 @@ function setup() {
     return found ? ({ ...found, protected: true } as typeof found) : found;
   };
   const packagePictures: PackagePictures = { list: async (packageId) => ((await jigsaws.list()) as JigsawSpec[]).filter((j) => j.packageId === packageId) };
-  const app = createJigsawApp({
+  const app = createJigsawApp({ follows: memoryFollows(),
     users,
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
     jigsaw: jigsaws,

@@ -4,12 +4,13 @@
     "logon": "Inloggen op een account dat je al hebt verplaatst ze niet daarheen.",
     "button": "Account maken"
   },
+  "editorsNote": "De redactie van Karin's jigsaw kiest welke afbeeldingen en pakketten op de startpagina staan, en in welke volgorde, en controleert de kwaliteit van de aangeboden foto's.",
   "packagesHelp": {
     "lead": "Een pakket is een verzameling afbeeldingen die anderen gratis kunnen krijgen of kopen.",
     "how": "Zo doe je het",
     "add": "Druk op Toevoegen: geef het pakket een titel, kies gratis of een prijs en sla op.",
     "pictures": "Upload op het tabblad Afbeeldingen toevoegen de afbeeldingen die erin horen, of kies uit je eigen.",
-    "public": "Zet het pakket op het tabblad Over het pakket op Openbaar. Een nieuw pakket is privé, dus alleen jij ziet het.",
+    "public": "Zet het pakket op het tabblad Over het pakket op Openbaar, zodat anderen het vinden. Een nieuw pakket is privé, dus alleen jij ziet het. De redactie kiest wat op de startpagina staat.",
     "others": "Anderen vinden het onder Pakketten en drukken op Aan mijn afbeeldingen toevoegen of Kopen. Dan kunnen ze de afbeeldingen puzzelen.",
     "rights": "Gebruik alleen afbeeldingen die je mag delen en verkopen.",
     "note": "Je kunt afbeeldingen samenbrengen in pakketten die anderen gratis krijgen of kopen."
@@ -148,7 +149,6 @@
   "manyPictures": "Veel afbeeldingen",
   "noPictures": "Je hebt nog geen afbeeldingen.",
   "makePackages": "Pakketten publiceren",
-  "infoWelcome": "Welkom",
   "infoEntry": "Info",
   "helpAll": "Alle hulponderwerpen",
   "infoHelp": "Help",
@@ -230,7 +230,7 @@
     "packageNotFound": "Dit pakket bestaat niet.",
     "chooseMine": "Kies uit je afbeeldingen",
     "chooseMoves": "Een gekozen afbeelding verhuist naar het pakket: ze wordt openbaar, verdwijnt uit de algemene lijst en alleen wie het pakket heeft kan ze spelen.",
-    "chooseNone": "Je hebt geen afbeeldingen om te kiezen: alleen afbeeldingen die in geen pakket zitten kunnen gekozen worden.",
+    "chooseNone": "Je hebt geen afbeeldingen om te kiezen: afbeeldingen in een pakket of op de startpagina kun je niet kiezen.",
     "chooseMore": "Meer tonen",
     "chooseAdd": "Aan het pakket toevoegen ({{ count }})",
     "chooseCancel": "Annuleren",
@@ -249,8 +249,8 @@
     "noneMine": "Je hebt nog geen pakketten.",
     "inPackage": "In het pakket",
     "picturesIntro": "De afbeeldingen die je hier toevoegt, horen bij het pakket. Ze zijn openbaar en staan niet in de algemene lijst.",
-    "privateBanner": "Privé: alleen jij ziet dit. Maak het openbaar als het klaar is.",
-    "visibilityHelp": "Openbaar: iedereen ziet het. Privé: alleen jij ziet het, met een banner erop, zodat je kunt controleren hoe het eruitziet. Verborgen: het wordt niet getoond op de startpagina.",
+    "privateBanner": "Privé: alleen jij ziet dit. Verander wie het ziet als het klaar is.",
+    "visibilityHelp": "Startpagina: iedereen ziet het. Privé: alleen jij ziet het, met een banner erop, zodat je kunt controleren hoe het eruitziet. Verborgen: het wordt niet getoond op de startpagina.",
     "get": "Aan mijn afbeeldingen toevoegen",
     "buy": "Kopen",
     "yours": "In mijn afbeeldingen",
@@ -266,7 +266,7 @@
     "publisher": "Uitgever",
     "noPayment": "Betalen is nog niet ingesteld: er wordt niets in rekening gebracht.",
     "noPackages": "Er zijn nog geen pakketten.",
-    "verifyToAdd": "Vergrendel het account met gebruikersnaam en wachtwoord om pakketten toe te voegen"
+    "verifyToAdd": "Vergrendel het account met een inlog om pakketten toe te voegen"
   },
   "allPackages": "Pakketten",
   "myPackages": "Mijn pakketten",
@@ -324,7 +324,6 @@
   "close": "Sluiten",
   "infoBack": "Terug",
   "editOrDelete": "Bewerken of verwijderen",
-  "welcomePlay": "Speel",
   "piecesAndEffects": "Stukjes en effecten",
   "post": {
     "notFound": "Dit bericht is niet gevonden.",
@@ -427,11 +426,11 @@
     "packagesMenu": "Pakketten zijn verzamelingen afbeeldingen die uitgevers aanbieden, gratis of tegen betaling. Open er een om hem aan de jouwe toe te voegen.",
     "edges": "Alleen randen toont alleen de hoek- en randstukjes in de scroller, zodat je eerst de rand kunt bouwen.",
     "takePhoto": "Foto maken opent meteen de camera en maakt een afbeelding van wat je fotografeert.",
-    "lockAccount": "Een gastaccount staat open voor iedereen. Druk op Dit account vergrendelen om in te loggen met gebruikersnaam en wachtwoord, zodat alleen jij het kunt gebruiken.",
+    "lockAccount": "Een gastaccount staat open voor iedereen. Druk op Dit account vergrendelen om in te loggen met Google of e-mail, zodat alleen jij het kunt gebruiken.",
     "anonymous": "Je kunt zonder account spelen. Wat je zonder account maakt, wordt na 30 dagen verwijderd. Maak een account om het te bewaren en te delen.",
     "rounds": "Spellen toont de openbare spellen van iedereen. Open een spel om ernaar te kijken, of ga een uitdaging aan.",
     "challenge": "Druk bij een spel op Uitdaging sturen: je vriend krijgt een link, speelt dezelfde stukjes en jullie vergelijken tijden.",
-    "pictureVisibility": "Een nieuwe afbeelding is eerst privé: alleen jij vindt hem in de lijsten. Deel hem met een link, of kies Openbaar om hem voor iedereen te tonen.",
+    "pictureVisibility": "Een nieuwe afbeelding is eerst privé: alleen jij vindt hem in de lijsten. Deel hem met een link, of kies Openbaar zodat anderen hem kunnen vinden.",
     "roundVisibility": "Elk spel is openbaar of privé. Wie de link van een uitdaging heeft, kan het toch zien.",
     "card": "Tik op een afbeelding om die als puzzel te spelen.",
     "quick": "Toon alleen favorieten, opgeloste of met een ster gemarkeerde afbeeldingen, en kies hoe groot de tegels zijn en open het filter met de trechter.",
@@ -464,13 +463,34 @@
     "publishList": "Dit is wat je publiceert. Tik op een item om het te wijzigen, of maak een nieuw.",
     "publishForm": "Vul het formulier in en sla op. De woorden worden naar alle talen vertaald.",
     "packagePictures": "Upload afbeeldingen naar het pakket, of verplaats je eigen afbeeldingen erin.",
-    "infoMenu": "Het menu toont alle infopagina’s: welkom, help, over, voorwaarden en privacy.",
-    "welcome": "Welkom! Druk op Speel om de afbeeldingen te zien en er een te kiezen.",
+    "infoMenu": "Het menu toont alle infopagina’s: help, over, voorwaarden en privacy.",
     "of": "{{ n }} van {{ total }}",
     "next": "Volgende",
     "back": "Terug",
     "dontShow": "Deze tips niet meer tonen",
     "label": "Tips",
-    "switch": "Tips tonen"
+    "switch": "Tips tonen",
+    "accountShare": "Dit is één account: de afbeeldingen, pakketten en spellen ervan. Delen stuurt anderen hierheen.",
+    "following": "Dit zijn de accounts en afbeeldingen die je volgt. Ze staan op je startpagina."
+  },
+  "owner": {
+    "yours": "Jouw openbare pagina’s:",
+    "none": "Die pagina bestaat niet.",
+    "home": "Startpagina tonen",
+    "empty": "Hier is nog niets te zien.",
+    "from": "Hier is een mooie afbeelding van {{name}}. Veel puzzelplezier!",
+    "fromPackage": "Een heel pakket afbeeldingen van {{name}}. Veel plezier!",
+    "seeFeed": "Ontdek meer van {{name}}"
+  },
+  "following": "Ik volg",
+  "follow": {
+    "off": "Volgen",
+    "on": "Gevolgd",
+    "needsAccount": "Maak een account om te volgen. Wat je volgt staat dan op je startpagina.",
+    "failed": "Dit kon niet worden gelezen. Probeer het opnieuw.",
+    "accounts": "Accounts",
+    "pictures": "Afbeeldingen",
+    "none": "Je volgt nog niets. Druk op Volgen bij een afbeelding of op de pagina van een account.",
+    "theirs": "Je volgt dit account"
   }
 }

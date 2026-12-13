@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { CATEGORIES_MAX_PER_JIGSAW, JigsawCategories } from "../src/models";
+import { anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 describe("the categories", () => {
   it("has the portraits, with the faces, the group portraits and the pet portraits", () => {
@@ -9,10 +12,10 @@ describe("the categories", () => {
     expect(JigsawCategories.error(["portraits/faces", "family"])).toBe("");
   });
 
-  it("are the sixteen there are (AI generated among them, before Other), each with a key, a name and an icon, and a key is used once", () => {
+  it("are the fifteen there are (AI generated first, Other last), each with a key, a name and an icon, and a key is used once", () => {
     const all = JigsawCategories.all();
-    expect(all).toHaveLength(16);
-    expect(all.map((c) => c.key)).toEqual(["recommended", "ai", "family", "portraits", "travel", "nature", "animals", "flowers", "food", "art", "buildings", "seasons", "transport", "hobbies", "kids", "other"]);
+    expect(all).toHaveLength(15);
+    expect(all.map((c) => c.key)).toEqual(["ai", "family", "portraits", "travel", "nature", "animals", "flowers", "food", "art", "buildings", "seasons", "transport", "hobbies", "kids", "other"]);
     expect(JigsawCategories.of("motive")).toBeUndefined(); // the motive difficulty is a property of a jigsaw, not a category
     expect(new Set(all.map((c) => c.key)).size).toBe(all.length);
     for (const c of all) {
@@ -24,7 +27,6 @@ describe("the categories", () => {
   it("have sub-categories: each with the key of its category, a slash and its own key, the icon of its category, and none of its own", () => {
     expect(JigsawCategories.of("nature")!.subs.map((s) => s.name)).toEqual(["Mountains", "Sea & coast", "Lakes, rivers & waterfalls", "Forest", "Sky & sunsets"]);
     expect(JigsawCategories.of("other")!.subs).toEqual([]);
-    expect(JigsawCategories.of("recommended")).toMatchObject({ name: "Recommended", icon: "bi-star", subs: [] }); // a category on its own, with no sub-categories
     const keys: string[] = [];
     for (const c of JigsawCategories.all()) {
       keys.push(c.key);
@@ -123,9 +125,9 @@ describe("a press on a category when a jigsaw is full", () => {
 
   it("takes the place of the last one chosen, by the order they are shown", () => {
     const shown = JigsawCategories.stored(full);
-    const after = JigsawCategories.pressed(full, "recommended");
+    const after = JigsawCategories.pressed(full, "ai");
     expect(after).toHaveLength(3);
-    expect(after).toContain("recommended");
+    expect(after).toContain("ai");
     expect(after).not.toContain(shown[2]);
     expect(after).toEqual(expect.arrayContaining(shown.slice(0, 2)));
   });
@@ -138,11 +140,11 @@ describe("a press on a category when a jigsaw is full", () => {
 });
 
 describe("AI generated, a category like the others", () => {
-  it("is one category with its own icon and no sub-categories, listed among the others (second, after Recommended, so a press that makes room does not take it away), and chosen like any of them", () => {
+  it("is one category with its own icon and no sub-categories, listed among the others (first, so a press that makes room does not take it away), and chosen like any of them", () => {
     const ai = JigsawCategories.of("ai");
     expect(ai).toMatchObject({ key: "ai", name: "AI generated", icon: "bi-stars", subs: [] });
     const keys = JigsawCategories.all().map((c) => c.key);
-    expect(keys.slice(0, 2)).toEqual(["recommended", "ai"]);
+    expect(keys[0]).toBe("ai");
     expect(JigsawCategories.error(["ai", "nature"])).toBe("");
     expect(JigsawCategories.stored(["other", "nature/forest", "ai"])).toEqual(["ai", "nature/forest", "other"]); // in the order they are shown
     expect(JigsawCategories.toggled(["ai"], "ai")).toEqual([]); // pressed again, it is taken away

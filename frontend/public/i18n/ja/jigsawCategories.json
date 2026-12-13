@@ -4,7 +4,6 @@
   "help": "最大 {{ max }} 件まで選べます。",
   "subOf": "{{ name }}：さらにくわしく（任意）",
   "name": {
-    "recommended": "おすすめ",
     "family": "家族",
     "portraits": "ポートレート",
     "travel": "旅行",
@@ -19,7 +18,6 @@
     "hobbies": "趣味",
     "kids": "子ども",
     "ai": "AI生成",
-
     "other": "その他",
     "family/grandparents": "両親と祖父母",
     "family/children": "子どもたち",

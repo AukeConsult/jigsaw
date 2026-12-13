@@ -8,8 +8,8 @@ The puzzles others are doing and have solved, the last one worked on first.
 - A game marked **Yours** is your own: **Continue** it, or **Delete** it.
 - Scroll down for older games.
 - Show them as a list or as cards.
-- Your own public games are listed here among the others. Choose **Public** or **Private** on each; a game of a private picture is always private, and a private game is not listed here: you find it in **My games**.
-- In a challenge all games are public or private together: who made the challenge chooses **Public** or **Private** for all of them.
-- Only games set to **Public** of pictures that everybody sees are listed.
+- Your own public games are listed here among the others. Choose **Public** or **Private** on each; a game of a private picture is always private, and a private game is not listed here: you find it in **My games**. A game of a picture on the front page says **Front page** in place of **Public**.
+- In a challenge all games are listed or private together: who made the challenge chooses for all of them.
+- Games that are **Private**, and games of pictures that not everybody sees, are not listed for others.
 - On a game of your own, **Send challenge** sends an invitation. Whoever gets the link sees the game and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing. Only a timed game has it.
 - **⋮** on a game of your own has **Delete**, **Send challenge** and who sees it.

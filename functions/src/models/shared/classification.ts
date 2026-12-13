@@ -30,8 +30,8 @@ export class Classifications {
     };
   }
 
-  /** The categories only a person sets: Recommended (there is room for only a few) and AI generated (what a maker states, so a guess would state it wrongly). The AI never answers with them. */
-  static readonly BY_PERSON: readonly string[] = ['recommended', 'ai'];
+  /** The categories only a person sets: AI generated (what a maker states, so a guess would state it wrongly). The AI never answers with them. */
+  static readonly BY_PERSON: readonly string[] = ['ai'];
 
   /** Every key the AI may answer with as a category: the categories and the sub-categories, but those only a person sets. */
   static keys(): string[] {
@@ -75,7 +75,7 @@ export class Classifications {
 
   /**
    * The categories the AI gave, as one would choose them: only those that exist (once each, at most three), a sub-category instead of its category (not both), and "other" only when it is
-   * all there is. **Never Recommended and never AI generated** (`BY_PERSON`): those are a person's choice.
+   * all there is. **Never AI generated** (`BY_PERSON`): that is a person's choice.
    */
   static tidyCategories(raw: unknown): string[] {
     const keys = JigsawCategories.stored(Array.isArray(raw) ? raw.filter((k) => !Classifications.BY_PERSON.includes(k) && JigsawCategories.of(k)) : []);

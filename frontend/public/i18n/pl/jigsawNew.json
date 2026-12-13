@@ -50,7 +50,11 @@
     "large": "Duży 4:3 (1200 × 900)"
   },
   "visibility": "Kto to widzi",
-  "visibilityEveryone": "Publiczne",
+  "visibilityEveryone": "Strona główna",
+  "visibilityShared": "Publiczne",
+  "visibilityFrontLocked": "Tylko administrator może zmienić to, co jest na stronie głównej.",
+  "visibilitySharedHelp": "Inni mogą to znaleźć i układać. Redaktorzy wybierają, co jest na stronie głównej.",
+  "visibilitySharedSignIn": "Zaloguj się, aby wybrać Publiczne",
   "visibilityOwner": "Prywatne",
   "timed": "Z zegarem",
   "timedHelp": "Zegar liczy, ile trwa każda gra.",
@@ -73,8 +77,7 @@
   "kindJigsaw": "Wstępnie pociętą układankę",
   "kindJigsawHelp": "Liczbę elementów i poziom trudności wybierasz teraz.",
   "limitCount": "Wykorzystano obrazków: {{ count }} z {{ max }}.",
-  "limitFull": "Masz {{ max }} obrazków, czyli tyle, ile najwyżej może mieć konto otwarte dla wszystkich. Zablokuj je nazwą użytkownika i hasłem albo usuń jakiś obrazek.",
-  "limitVerify": "Zablokuj to konto nazwą użytkownika i hasłem",
-  "privateCount": "Wykorzystano prywatnych obrazków: {{ count }} z {{ max }}.",
-  "privateFull": "Masz {{ max }} prywatnych obrazków, czyli najwięcej, ile możesz mieć. Usuń jeden, aby dodać kolejny."
+  "limitFull": "Masz {{ max }} obrazków, czyli tyle, ile najwyżej może mieć konto otwarte dla wszystkich. Zablokuj je logowaniem albo usuń jakiś obrazek.",
+  "limitVerify": "Zablokuj to konto logowaniem",
+  "privateFull": "Masz {{ max }} obrazków, czyli najwięcej, ile możesz mieć. Usuń jeden, aby dodać kolejny."
 }

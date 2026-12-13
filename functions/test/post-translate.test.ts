@@ -185,7 +185,7 @@ function stores() {
 }
 
 function setup(translator: BodyTranslator, shared: ReturnType<typeof stores> = stores(), bodyBudgetMs?: number) {
-  const levels: Record<string, UserLevel> = { boss: "admin", pub: "publisher", pub2: "publisher", plain: "user" };
+  const levels: Record<string, UserLevel> = { boss: "admin", pub: "admin", pub2: "publisher", plain: "user" };
   const { feedInfo, postBodies, kept } = shared;
   const app = createJigsawApp({
     shareSecret: TEST_KEY_SECRET,

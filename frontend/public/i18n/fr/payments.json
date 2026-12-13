@@ -1,8 +1,7 @@
 {
   "title": "Licence complète",
   "gives": "Avec la licence complète, ton compte peut :",
-  "privatePictures": "garder jusqu’à {{ count }} images privées",
-  "publishDaily": "publier jusqu’à une image par jour sur la page d’accueil",
+  "privatePictures": "garder jusqu’à {{ count }} images",
   "once": "Tu paies une seule fois, et la licence reste sur ton compte.",
   "lookFailed": "La licence n’a pas pu être consultée.",
   "tryAgain": "Réessayer",
@@ -28,9 +27,6 @@
   "formLoading": "Chargement du formulaire de paiement…",
   "formFailed": "Le formulaire de paiement n’a pas pu être chargé. Réessaie dans un moment.",
   "cancel": "Annuler",
-  "cardNote": "Plus d’images privées, et une image par jour sur la page d’accueil. Tu paies une seule fois.",
-  "hintPrivate": "Avec la licence complète, tu as de la place pour {{ count }} images privées",
-  "hintPublish": "Avec la licence complète, tu peux rendre publique une image par jour",
-  "publishOne": "Avec ta licence, tu peux rendre publique une image par jour.",
-  "publishFrom": "Tu pourras rendre publique ta prochaine image à partir du {{ time }}."
+  "cardNote": "De la place pour plus d’images. Vous payez une seule fois.",
+  "hintPrivate": "Avec la licence complète, vous avez de la place pour {{ count }} images"
 }

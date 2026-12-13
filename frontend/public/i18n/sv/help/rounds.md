@@ -8,8 +8,8 @@ Pusslen som andra håller på med och har löst, den senast använda först.
 - Ett spel märkt **Ditt** är ditt eget: **Fortsätt** det, eller **Ta bort** det.
 - Rulla nedåt för äldre spel.
 - Visa dem som lista eller som kort.
-- Dina egna offentliga spel finns här bland de andra. Välj **Offentlig** eller **Privat** på varje; ett spel med en privat bild är alltid privat, och ett privat spel finns inte här: du hittar det under **Mina spel**.
-- I en utmaning är alla spel offentliga eller privata tillsammans: den som skapade utmaningen väljer **Offentlig** eller **Privat** för alla.
-- Andras spel finns här bara när de är inställda på **Offentlig** och bilden kan ses av alla.
+- Dina egna offentliga spel finns här bland de andra. Välj **Offentlig** eller **Privat** på varje; ett spel med en privat bild är alltid privat, och ett privat spel finns inte här: du hittar det under **Mina spel**. Ett spel med en bild på förstasidan visar **Förstasidan** i stället för **Offentlig**.
+- I en utmaning är alla spel listade eller privata tillsammans: den som skapade utmaningen väljer för alla.
+- Spel som är **Privat**, och spel med bilder som inte alla kan se, visas inte för andra.
 - På ett eget spel skickar **Skicka utmaning** en inbjudan. Den som får länken ser spelet och bilden och kan lägga den, även när de är privata. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting. Bara ett spel på tid har den.
 - Du hittar **Ta bort**, **Skicka utmaning** och vem som ser den under **⋮** på ett eget spel.

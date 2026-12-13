@@ -1,0 +1,67 @@
+<main class="container py-3" *transloco="let t">
+  <h1 class="h4"><i class="bi bi-house-check me-2" aria-hidden="true"></i>{{ t('userLevels.review.title') || 'Review' }}</h1>
+  <p class="small text-body-secondary">{{ t('userLevels.review.intro') || 'Put on the front page what should be shown there. The rest stays Public: others still find it.' }}</p>
+
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <div class="choice-joined" role="group" [attr.aria-label]="t('userLevels.review.title') || 'Review'">
+      @for (k of kinds; track k) {
+        <input type="radio" class="btn-check" name="review-kind" [id]="'review-' + k" autocomplete="off" [checked]="kind() === k" (change)="setKind(k)">
+        <label class="btn btn-sm btn-outline-primary px-3" [for]="'review-' + k">{{ k === 'pictures' ? (t('userLevels.review.pictures') || 'Pictures') : (t('userLevels.review.packages') || 'Packages') }}</label>
+      }
+    </div>
+    <select class="form-select form-select-sm w-auto ms-auto" name="review-account" [attr.aria-label]="t('userLevels.review.account') || 'Account'" (change)="setOwner($any($event.target).value)">
+      <option value="" [selected]="!owner()">{{ t('userLevels.review.allAccounts') || 'All accounts' }}</option>
+      @for (account of choices(); track account.id) {
+        <option [value]="account.id" [selected]="owner() === account.id">{{ account.name }} ({{ account.count }})</option>
+      }
+    </select>
+    <div class="choice-joined" role="group" [attr.aria-label]="t('userLevels.review.show') || 'Show'">
+      <input type="radio" class="btn-check" name="review-show" id="review-all" autocomplete="off" [checked]="!waitingOnly()" (change)="setWaitingOnly(false)">
+      <label class="btn btn-sm btn-outline-primary px-3" for="review-all">{{ t('userLevels.review.all') || 'All' }}</label>
+      <input type="radio" class="btn-check" name="review-show" id="review-waiting" autocomplete="off" [checked]="waitingOnly()" (change)="setWaitingOnly(true)">
+      <label class="btn btn-sm btn-outline-primary px-3" for="review-waiting">{{ t('userLevels.review.waiting') || 'Not on the front page' }} <span class="badge text-bg-secondary ms-1">{{ waiting() }}</span></label>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-danger py-2" role="alert">{{ error() }}</div>
+  }
+
+  <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-4 row-cols-xl-6 g-2">
+    @for (card of cards(); track card.id) {
+      <div class="col">
+        <article class="card h-100" [class.border-success]="card.front">
+          <a class="ratio ratio-4x3 bg-body-secondary card-img-top overflow-hidden" [routerLink]="card.link" [attr.aria-label]="card.title">
+            @if (card.image) {
+              <img class="object-fit-cover" [src]="card.image" loading="lazy" decoding="async" alt="">
+            }
+          </a>
+          <div class="card-body p-2 d-flex flex-column gap-1">
+            <div class="fw-semibold text-truncate" [title]="card.title">{{ card.title }}</div>
+            <div class="small text-body-secondary text-truncate">
+              @if (card.owner) {
+                <i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ card.owner }}
+              }
+              @if (card.pictures !== undefined) {
+                <span class="ms-2"><i class="bi bi-images me-1" aria-hidden="true"></i>{{ card.pictures }}</span>
+              }
+            </div>
+            <button type="button" class="btn btn-sm mt-auto" [class.btn-outline-secondary]="!card.front" [class.btn-success]="card.front" [attr.aria-pressed]="card.front" (click)="toggleFront(card)">
+              <i class="bi me-1" [class.bi-house]="!card.front" [class.bi-house-check]="card.front" aria-hidden="true"></i>{{ t('userLevels.classify.front') || 'Front page' }}
+            </button>
+          </div>
+        </article>
+      </div>
+    }
+  </div>
+
+  @if (!cards().length && !loading() && !error()) {
+    <p class="text-body-secondary text-center py-4">{{ waitingOnly() ? (t('userLevels.review.noneWaiting') || 'Nothing is waiting.') : (t('userLevels.review.none') || 'There is nothing to look at.') }}</p>
+  }
+  @if (loading()) {
+    <div class="text-center py-3"><div class="spinner-border" role="status"><span class="visually-hidden">{{ t('userLevels.review.reading') || 'Reading…' }}</span></div></div>
+  }
+  @if (hasMore()) {
+    <app-load-more [loading]="loading()" [read]="cards()" (more)="more()" />
+  }
+</main>

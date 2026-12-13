@@ -6,7 +6,9 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { BROWSER_KEEP_SECONDS } from "../src/jigsaw/jigsaw-image";
 import { JigsawIndex, PictureVersions, PlaySpec, SUMMARY_FIELDS } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPlays, memoryThumbs, memoryUsers } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPlays, memoryThumbs, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // What a browser may keep, and for how long: the pictures for a day, everything else the API says is asked about every time; Hosting passes that on; and a picture that is stored anew has another address.
 

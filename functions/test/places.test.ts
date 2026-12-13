@@ -2,7 +2,9 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawCut, JigsawPiece, JigsawPieces, JigsawSpec, PLAY_PLACES, PlayPositions, PlaySpec, Plays, STORE_LEFT } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // Where the pieces of a round are saved: on the board where they are seen, in the store from `STORE_LEFT` across; and the rounds saved before that.
 

@@ -28,7 +28,7 @@
   <div [class.d-none]="challenge()">
     @if (shown() === 'rounds') {
       @if (rounds.items().length) {
-        <app-round-list class="mb-3" [games]="rounds.items()" (gamesChange)="setGames($event)" [me]="users.player()" [players]="scope === 'public'" [from]="scope === 'public' ? 'rounds' : undefined" [(view)]="view" [(cardInfo)]="cardInfo" />
+        <app-round-list class="mb-3" [games]="rounds.items()" (gamesChange)="setGames($event)" [me]="users.player()" [players]="scope === 'public'" [from]="scope === 'public' && !account() ? 'rounds' : undefined" [(view)]="view" [(cardInfo)]="cardInfo" />
       }
       @if (rounds.failed()) {
         <div class="alert alert-warning py-2 small" role="alert">{{ scope === 'public' ? (t('play.allRoundsFailed') || 'Could not read the games: try again.') : (t('jigsawUser.roundsFailed') || 'Could not read your games: reload the page.') }}</div>

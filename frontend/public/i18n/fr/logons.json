@@ -69,9 +69,9 @@
   },
   "userLogins": {
     "openNoLogin": "Ce compte est ouvert à tous : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer. Vérifie-le par une connexion pour le rendre privé.",
-    "signIn": "Verrouiller ce compte avec un identifiant et un mot de passe",
+    "signIn": "Verrouiller ce compte avec une connexion",
     "openSignedIn": "Ce compte est ouvert à tous : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer. Verrouille-le avec ta connexion pour le rendre privé.",
-    "protect": "Verrouiller ce compte avec mon identifiant et mon mot de passe",
+    "protect": "Verrouiller ce compte avec ma connexion",
     "onlyThese": "Ce compte est verrouillé. Seules ces connexions peuvent l'utiliser, une à la fois.",
     "loading": "Recherche des connexions…",
     "you": "Cette connexion",

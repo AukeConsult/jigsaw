@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Spielt und macht private oder versteckte Puzzles.",
-    "publisher": "Macht Puzzles auch öffentlich.",
+    "publisher": "Erstellt auch Pakete und lädt viele Bilder auf einmal hoch.",
     "admin": "Ändert und löscht auch alles, sieht private Puzzles und legt Stufen fest."
   },
   "needsLogin": "Das Konto ist für alle offen: es kann nur Nutzer sein.",
@@ -39,7 +39,23 @@
     "more": "Name und Kategorien",
     "name": "Name",
     "couldNotSave": "Speichern nicht möglich: versuche es noch einmal.",
-    "notTranslated": "Gespeichert, aber die anderen Sprachen konnten jetzt nicht übersetzt werden."
+    "notTranslated": "Gespeichert, aber die anderen Sprachen konnten jetzt nicht übersetzt werden.",
+    "front": "Startseite"
   },
-  "backToApp": "Zurück zur App"
+  "backToApp": "Zurück zur App",
+  "review": {
+    "title": "Prüfung",
+    "intro": "Stelle auf die Startseite, was dort gezeigt werden soll. Der Rest bleibt Öffentlich: andere finden ihn trotzdem.",
+    "pictures": "Bilder",
+    "packages": "Pakete",
+    "show": "Anzeigen",
+    "account": "Konto",
+    "allAccounts": "Alle Konten",
+    "all": "Alle",
+    "waiting": "Nicht auf der Startseite",
+    "none": "Es gibt nichts anzusehen.",
+    "noneWaiting": "Nichts wartet.",
+    "reading": "Wird gelesen…",
+    "couldNotRead": "Die Liste konnte nicht gelesen werden: versuche es erneut."
+  }
 }

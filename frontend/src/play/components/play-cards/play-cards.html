@@ -20,9 +20,9 @@
     @for (tile of tiles(); track tile.key) {
       <div [style.--app-tile-shape]="shapeOf(tile)" [attr.data-tile]="tile.key" [attr.data-tip]="tile.key === firstPicture() ? 'card' : null" tabindex="-1">
         @if (isPicture(tile.item)) {
-          <play-card [jigsaw]="tile.item.summary" [packageName]="packageName(tile.item.summary)" [wholeCard]="true" [playMark]="playMarked().has(tile.key)" />
+          <play-card [jigsaw]="tile.item.summary" [packageName]="packageName(tile.item.summary)" [wholeCard]="true" [playMark]="playMarked().has(tile.key)" [fromFeed]="!!account()" />
         } @else {
-          <app-feed-tile [item]="tile.item" />
+          <app-feed-tile [item]="tile.item" [share]="!!account()" />
         }
       </div>
     }
@@ -35,7 +35,10 @@
   @if (!hasContent() && !loading() && !failed()) {
     <!-- nothing to show: a soft panel in the middle with an icon, instead of a line of small text -->
     <div class="text-center py-5 px-3 my-3 rounded-3 border bg-body bg-opacity-75 shadow-sm" role="status">
-      @if (view.favorites() && users.acting()) {
+      @if (account()) {
+        <i class="bi bi-images icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
+        <div class="subsection-title">{{ t('play.owner.empty') || 'Nothing to show here yet.' }}</div>
+      } @else if (view.favorites() && users.acting()) {
         <i class="bi bi-heart icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
         <div class="subsection-title">{{ t('play.noFavorites') || 'You have no favorites yet: press the heart on a picture.' }}</div>
       } @else if (filtered() || view.solved()) {

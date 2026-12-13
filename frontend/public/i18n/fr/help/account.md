@@ -5,7 +5,7 @@ Qui joue en ce moment, et ce qui appartient à ce compte.
 - En haut se trouve qui joue ; tu donnes une image au compte avec **Téléverser une image** sous **Profil**. Sous **Profil** tu as **Nom** (affiché sur tes parties), **Pseudo** (tamponné sur tes images) et **À propos de moi**, et sous **Langue et pays** la **Langue** (aussi celle dans laquelle les noms et descriptions de tes images sont écrits) et le **Pays**. Le pays, toi seul peux le voir : il donne à l’application sa langue et à tes packs leur devise quand tu n’as rien choisi.
 - **Changer de compte**, en haut : quand plusieurs jouent sur le même appareil.
 - **Autres options de compte**, dans le cadre de ta connexion : **Ajouter un compte d’une autre connexion** (tu saisis son code) et **Créer un nouveau compte**.
-- **Verrouiller ce compte avec un identifiant et un mot de passe**, pour que toi seul puisses l’utiliser. Jusque-là, le compte est ouvert : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer.
+- **Verrouiller ce compte avec une connexion**, pour que toi seul puisses l’utiliser. Jusque-là, le compte est ouvert : n’importe qui peut le choisir, voir tout ce qu’il contient et le supprimer.
 - **Ajouter une autre connexion**, sous **Connexion** sur un compte verrouillé : tu reçois un code. **Copier le lien** et ouvre-le sur l’autre appareil, ou saisis le code là-bas (**J’ai un code** sur la page de connexion). Le code suffit.
 - **Se déconnecter**, sous **Connexion** : tu retournes au compte que tu avais avant de te connecter, celui sans nom, avec ce que tu y as fait.
 - **Supprimer mon compte**, tout en bas : supprime définitivement le compte avec ses images et ses parties. On te dit ce qui disparaît et on te demande d’abord.

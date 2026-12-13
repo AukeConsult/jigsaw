@@ -46,8 +46,8 @@ export class PlayPost {
     const read = this.read();
     return read ? (FeedItems.of(read.item) as InfoItem) : null;
   });
-  /** its owner and an admin may change it, if they may publish at all (the page of the editor is for a publisher) */
-  protected readonly mayEdit = computed(() => !!this.read()?.mine && this.users.mayPublish());
+  /** only an admin changes a post (`FeedItems.mayWrite`), so only an admin has Edit */
+  protected readonly mayEdit = computed(() => !!this.read()?.mine && this.users.isAdmin());
   /** the name of the account that published it, or '' */
   protected readonly publisher = computed(() => this.accounts.nameOf(this.item()?.data.ownerUid));
 

@@ -21,6 +21,7 @@ import { PackageItem } from '../../../app/models/shared/feed-item';
 import { PlayChoice, Plays } from '../../../app/models/shared/play';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { HaveAccount } from '../../components/have-account/have-account';
+import { FollowsService } from '../../../app/jigsaw/follows.service';
 import { goBack } from '../../go-back';
 import { tr } from '../../../app/core/i18n';
 import { ViewPicture } from '../../components/view-picture/view-picture';
@@ -35,7 +36,7 @@ import { refusalText } from '../../../app/core/reason';
  * - A **ready jigsaw** (cut already) is looked at first: its picture, what is told about it, and a button that opens the puzzle: Start the round, Continue (a round is going) or Look (it is solved: a jigsaw is not played twice).
  * **The owner of the picture, and an admin, have Edit or delete on top**: the page of the picture (`/play/mine/picture/:id?from=round`), which comes back here.
  * **The name, the picture and the facts about it** (shown or hidden) are the component `play-view-picture`, on top in every version of the page.
- * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). **Somebody sent away to log in or make an account comes back with `?take=1` and the choice in the address, and the round starts at once** (`startIfSent`, `Plays.choiceQuery`/`choiceFromQuery`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
+ * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). **Started from the feed of an account (`?feed=1`), the picture is followed too** (`followFromFeed`). **Somebody sent away to log in or make an account comes back with `?take=1` and the choice in the address, and the round starts at once** (`startIfSent`, `Plays.choiceQuery`/`choiceFromQuery`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
  */
 @Component({
   selector: 'play-round',
@@ -47,6 +48,7 @@ import { refusalText } from '../../../app/core/reason';
 export class PlayRound implements OnInit {
   private readonly jigsaws = inject(JigsawService);
   private readonly plays = inject(PlaysService);
+  private readonly follows = inject(FollowsService);
   private readonly users = inject(JigsawUserService);
   private readonly auth = inject(AuthService);
   private readonly bought = inject(BoughtService);
@@ -140,7 +142,10 @@ export class PlayRound implements OnInit {
       this.played.set(going ? 'going' : rounds.length ? 'solved' : 'new');
       return this.state.set('view');
     }
-    if (going) return void (await this.router.navigate(['/play/jigsaw', this.id], { replaceUrl: true })); // a round is going: it is gone on with
+    if (going) {
+      await this.followFromFeed();
+      return void (await this.router.navigate(['/play/jigsaw', this.id], { replaceUrl: true })); // a round is going: it is gone on with
+    }
     this.solved.set(rounds.filter((r) => r.status === 'solved').map((r) => r.total));
     this.state.set('choose');
   }
@@ -158,14 +163,26 @@ export class PlayRound implements OnInit {
   protected async toAccount(how: 'login' | 'signup'): Promise<void> {
     // back here the round starts at once, with the choice made so far: it goes with the address
     const choice = this.asking()?.choice;
-    const next = `/play/round/${this.id}?${new URLSearchParams({ take: '1', ...(choice ? Plays.choiceQuery(choice) : {}) })}`;
+    const next = `/play/round/${this.id}?${new URLSearchParams({ take: '1', ...(this.fromFeed ? { feed: '1' } : {}), ...(choice ? Plays.choiceQuery(choice) : {}) })}`;
     await this.landing.toLogin(how, { next });
   }
 
   /** the ready jigsaw is opened: the puzzle starts a round, goes on with the one going, or shows the solved one. A visitor's first round is started here, so that the account is made only when it is asked for. */
   protected async openPuzzle(answered = false): Promise<void> {
     if (this.visitor() && this.played() === 'new') return this.start(undefined, answered);
+    await this.followFromFeed();
     await this.router.navigate(['/play/jigsaw', this.id], { replaceUrl: true });
+  }
+
+  /** the page was reached from the feed of an account */
+  private readonly fromFeed = !!this.address.queryParamMap.get('feed');
+
+  /** **Starting to play a picture from the feed of an account follows the picture**, so it is on the player's own home page: not one's own, and not one of a package (the service says no to those too). */
+  private async followFromFeed(): Promise<void> {
+    const jigsaw = this.jigsaw();
+    const me = this.users.acting()?.id;
+    if (!this.fromFeed || !jigsaw || !me || jigsaw.packageId || jigsaw.ownerUid === me) return;
+    await this.follows.set('picture', jigsaw.id, true);
   }
 
   /** Cancel */
@@ -185,6 +202,7 @@ export class PlayRound implements OnInit {
       const me = await this.users.ensure();
       if (!me) return void this.busy.set(false);
       const round = await this.plays.start(this.id, me, choice);
+      await this.followFromFeed();
       await this.router.navigate(['/play/jigsaw', this.id], { queryParams: { round: round.id }, replaceUrl: true }); // a round with no piece moved is not in the lists: the puzzle is told which one to open
     } catch (err) {
       this.error.set(refusalText(err, tr('jigsawPage.couldNotStart', 'Could not start a game: try again.')));

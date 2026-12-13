@@ -8,8 +8,8 @@ Os puzzles que outros estão a fazer e concluíram, com o último trabalhado pri
 - Um jogo marcado com **Você** é seu: **Continuar** ou **Eliminar**.
 - Desloque-se para baixo para ver jogos mais antigos.
 - Mostre-as como lista ou como cartões.
-- Os seus próprios jogos públicos aparecem aqui entre os outros. Escolha **Pública** ou **Privada** em cada um; um jogo de uma imagem privada é sempre privado, e um jogo privado não aparece aqui: encontra-o em **Os meus jogos**.
-- Num desafio, todos os jogos são públicos ou privados em conjunto: quem criou o desafio escolhe **Pública** ou **Privada** para todos.
-- Só aparecem os jogos definidos como **Pública** de imagens que todos veem.
+- Os seus próprios jogos públicos aparecem aqui entre os outros. Escolha **Pública** ou **Privada** em cada um; um jogo de uma imagem privada é sempre privado, e um jogo privado não aparece aqui: encontra-o em **Os meus jogos**. Um jogo de uma imagem da página inicial diz **Página inicial** em vez de **Pública**.
+- Num desafio, todos os jogos aparecem ou são privados em conjunto: quem criou o desafio escolhe para todos.
+- Os jogos em **Privada**, e os de imagens que nem todos veem, não são mostrados aos outros.
 - Num jogo seu, **Enviar desafio** envia um convite. Quem receber a ligação vê o jogo e a sua imagem e pode jogá-la, mesmo quando são privados. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só um jogo com relógio o tem.
 - **⋮** num jogo seu tem **Eliminar**, **Enviar desafio** e quem a vê.

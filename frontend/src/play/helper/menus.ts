@@ -58,12 +58,16 @@ export interface MenuMay {
   readonly levels: boolean;
   /** the user is a publisher or an admin: the user menu has the entry Publish */
   readonly publish: boolean;
+  /** the user is an admin: the menu Publish also has Blog posts and Offers */
+  readonly admin: boolean;
   /** the account is verified (locked): only such an account can have packages, so the user menu has My packages for it alone */
   readonly packages: boolean;
+  /** what the account whose page is open has on it (`/play/<alias>/…`): an entry with nothing behind it is left out */
+  readonly owner?: { readonly pictures: boolean; readonly packages: boolean; readonly games: boolean };
 }
 
 // **A menu is kept small**: it takes room from the page, so it has what is used where it is shown, six entries or so besides the name of the app. What is chosen once (the language, what the home page shows) is a preference. **The
-// last entry of every menu is Help** (on the home page it is Info, to the welcome; **the language, where a menu has it, is at the very bottom**, and the home page has the person icon after it) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
+// last entry of every menu is Help** (on the home page it is Info, to the help; **the language, where a menu has it, is at the very bottom**, and the home page has the person icon after it) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
 
 /** The first entry of every menu: the name of the app, "Karin's jigsaw" with the logo, and it goes home (`/`). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
@@ -107,11 +111,11 @@ const ALL_ROUNDS: PlayMenuItem = { icon: ROUND_ICON, route: '/play/rounds', key:
 /** In the menu of a puzzle opened from everybody's rounds: the way back to them. */
 const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/rounds', fromRounds: true, key: 'play.backToRounds', english: 'Back to games' };
 
-/** The entry to the help and the other info pages (the welcome, the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help opens the help of the page that is open** (`help-pages.ts`), or the whole guide where a page has none of its own. */
+/** The entry to the help and the other info pages (the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help opens the help of the page that is open** (`help-pages.ts`), or the whole guide where a page has none of its own. */
 const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help', key: 'play.infoHelp', english: 'Help', help: true };
 
-/** On the home page the help entry is Info and always opens the welcome: somebody who has just arrived is told what this is. */
-const HOME_INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/welcome', key: 'play.infoEntry', english: 'Info' };
+/** On the home page the help entry is Info and always opens the whole guide. */
+const HOME_INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/help', key: 'play.infoEntry', english: 'Info' };
 
 /** The entry to the admin (`/jigsaw`, a part of the site of its own), in the account menu. */
 const ADMIN: PlayMenuItem = { icon: 'bi-shield-lock', route: '/jigsaw', key: 'play.admin', english: 'Admin' };
@@ -165,17 +169,26 @@ export const pictureRoundsMenu: PlayMenu = browseMenu();
 /** The menu of the challenge page inside the app (`/play/challenge`): the whole main menu, as the page of a picture has. (A shared link leads to `/play/challengeview`, with none.) */
 export const challengeMenu: PlayMenu = browseMenu();
 
-/** The menu of the home page (the list), **the main menu**: the brand, the packages, the user's own pages and everybody's rounds (but its Preferences is the panel of the page, and its Help is Info, to the welcome); for nobody the brand, Add picture and Rounds. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
+/** The menu of the pages of one account (`/play/<alias>/…`): the brand, Back, its pictures, packages and games (without the page that is open, and those with nothing on them) and Help; `:alias` stands for the alias of the page that is open (`PlayMain` writes it in). The logo goes to the home page of everybody. */
+export const ownerMenu: PlayMenu = (user, may) => [
+  ...TOP,
+  ...(may.owner?.pictures ? [{ icon: PICTURES_ICON, route: '/play/:alias/list', hideWhenOpen: true, key: 'play.pictures', english: 'Pictures' }] : []),
+  ...(may.owner?.packages ? [{ icon: 'bi-box-seam', route: '/play/:alias/packages', hideWhenOpen: true, key: 'play.allPackages', english: 'Packages' }] : []),
+  ...(may.owner?.games ? [{ icon: ROUND_ICON, route: '/play/:alias/rounds', hideWhenOpen: true, key: 'play.allRounds', english: 'Games' }] : []),
+  HELP,
+  ...mainTail(user),
+];
+
+/** The menu of the home page (the list), **the main menu**: the brand, the packages, the user's own pages and everybody's rounds (but its Preferences is the panel of the page, and its Help is Info, to the whole guide); for nobody the brand, Add picture and Rounds. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
 export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, HOME_INFO, ...mainTail(user)];
 
 /**
  * The menu of the info pages (`/play/info/...`): the way home (the brand) and every page of the info,
- * one entry each (the welcome, the help, the about page, the terms of use, the privacy statement and, when this is not the installed app already, how to install it). **They all take each other's place in the history** (`replace`), so the back button of the device also leaves the
+ * one entry each (the help, the about page, the terms of use, the privacy statement and, when this is not the installed app already, how to install it). **They all take each other's place in the history** (`replace`), so the back button of the device also leaves the
  * info in one press, to where the person came from, however many of its pages were opened. (A link from one info page to another does the same.)
  */
 export const infoMenu: PlayMenu = () => [
   ...TOP,
-  { icon: 'bi-stars', route: '/play/info/welcome', replace: true, key: 'play.infoWelcome', english: 'Welcome' },
   { icon: 'bi-book', route: '/play/info/help', replace: true, key: 'play.infoHelp', english: 'Help' },
   { icon: 'bi-info-circle', route: '/play/info/about', replace: true, key: 'play.infoAbout', english: 'About' },
   { icon: 'bi-file-earmark-text', route: '/play/info/terms', replace: true, key: 'play.infoTerms', english: 'Terms' },
@@ -213,7 +226,7 @@ export const jigsawMenu: PlayMenu = (user) => [
 /** The menu of the page of a picture (where it is changed, and its rounds are): the way home, Back and the list of the user's pictures. */
 export const pictureMenu: PlayMenu = () => [...TOP, { icon: PICTURES_ICON, route: '/play/mine/pictures', key: 'play.pictures', english: 'Pictures' }, HELP];
 
-/** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a visit begins on, which have their own buttons (the pages a shared link leads to, of a challenge and of a picture, and the welcome splash). */
+/** No menu at all: the helper is not shown, so there is no way home in it either. For the pages a visit begins on, which have their own buttons (the pages a shared link leads to, of a challenge and of a picture). */
 export const nullMenu: PlayMenu = () => null;
 
 /** The menu of the page where a round of a picture is started: only the way home (the brand), Back and Help; the page is the choice of the pieces and the difficulty. */
@@ -227,6 +240,7 @@ export const mineMenu: PlayMenu = (user, may) =>
         ...(may.packages ? [{ icon: 'bi-box-seam', route: '/play/mine/my-packages', hideWhenOpen: true, key: 'play.allPackages', english: 'Packages' }] : []),
         { icon: PICTURES_ICON, route: '/play/mine/pictures', hideWhenOpen: true, key: 'play.pictures', english: 'Pictures' },
         { icon: ROUND_ICON, route: '/play/mine/rounds', hideWhenOpen: true, key: 'play.myRounds', english: 'My games' },
+        { icon: 'bi-bookmark-check', route: '/play/mine/following', hideWhenOpen: true, key: 'play.following', english: 'Following' },
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),
         HELP,
@@ -234,16 +248,20 @@ export const mineMenu: PlayMenu = (user, may) =>
       ]
     : [...TOP, ADD_PICTURE, HELP];
 
-/** The menu of what a publisher or an admin publishes: the brand, back to the user's own pages, their packages, many pictures at once, and the information and the offers of the home page. */
-export const publishMenu: PlayMenu = (user) =>
+/** The menu of what a publisher or an admin publishes: the brand, back to the user's own pages, their packages, many pictures at once, and, for an admin, the information and the offers of the home page. */
+export const publishMenu: PlayMenu = (user, may) =>
   user
     ? [
         ...TOP,
         MY_STUFF,
         { icon: 'bi-box-seam', route: '/play/mine/packages', key: 'play.makePackages', english: 'Publish packages' },
         { icon: 'bi-collection', route: '/play/mine/many', key: 'play.manyPictures', english: 'Many pictures' },
-        { icon: 'bi-card-text', route: '/play/mine/info', key: 'play.feedInfo', english: 'Blog posts' },
-        { icon: 'bi-tag', route: '/play/mine/offers', key: 'play.feedOffers', english: 'Offers' },
+        ...(may.admin
+          ? [
+              { icon: 'bi-card-text', route: '/play/mine/info', key: 'play.feedInfo', english: 'Blog posts' },
+              { icon: 'bi-tag', route: '/play/mine/offers', key: 'play.feedOffers', english: 'Offers' },
+            ]
+          : []),
         HELP,
       ]
     : [...TOP, LOGON, HELP];

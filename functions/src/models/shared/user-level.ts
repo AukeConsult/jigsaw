@@ -67,17 +67,22 @@ export class UserLevels {
   }
 
   /**
-   * Whether giving a jigsaw this visibility is **making it public by somebody who is no publisher** (public is `everyone`, which is also what none says). A jigsaw that is public already (`was`)
-   * may stay so, so its owner can still change its name; `was` is null for a new one.
+   * **Why this account may not give a picture or a package this visibility, or ''.** **Public** (`everyone`, which is also what none says: on the front page) is given by an admin; **Owner public**
+   * (`shared`: others find and play it) by an account that has a sign-in (`verified`); private and hidden by anybody. What it has already (`was`; null for a new one) may stay, so its owner can still
+   * change its name. **What is on the front page is changed by an admin only** (`frontLocked`): its owner cannot take it off either.
    */
-  static publishes(level: UserLevel, visibility: unknown, was: { visibility?: string } | null): boolean {
+  static visibilityError(level: UserLevel, visibility: unknown, was: { visibility?: string; packageId?: string } | null, verified: boolean): string {
+    if (UserLevels.isAdmin(level)) return '';
     const isPublic = (v: unknown) => v === undefined || v === null || v === 'everyone';
-    return isPublic(visibility) && !UserLevels.mayPublish(level) && !(was && isPublic(was.visibility));
+    if (isPublic(visibility)) return was && isPublic(was.visibility) ? '' : REASONS.publicByAdmin;
+    if (UserLevels.frontLocked(false, was)) return REASONS.frontByAdmin;
+    if (visibility !== 'shared' || verified || UserLevels.mayPublish(level) || (was && (was.visibility === 'shared' || isPublic(was.visibility)))) return '';
+    return REASONS.sharedNeedsSignIn;
   }
 
-  /** The reason a jigsaw may not get the visibility asked for, or '': public is for publishers; private and hidden are for anybody. (An account with the full license also makes one picture a day public: the API asks that, `AccountLimits.publishAgainAt`.) */
-  static publishError(level: UserLevel, visibility: unknown, was: { visibility?: string } | null): string {
-    return UserLevels.publishes(level, visibility, was) ? REASONS.publisherPublic : '';
+  /** Whether who sees this is out of its owner's hands: it is on the front page (a picture of a package is not by itself) and the one who asks is no admin. */
+  static frontLocked(admin: boolean, item: { visibility?: string; packageId?: string } | null): boolean {
+    return !admin && !!item && !item.packageId && (item.visibility === undefined || item.visibility === null || item.visibility === 'everyone');
   }
 
   /** The reason an account may not be given `level`, or '': an account with no verified login can only be a `user` (what it is for anybody who knows its id). */

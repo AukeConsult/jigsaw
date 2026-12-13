@@ -4,7 +4,9 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import { firestoreJigsawSearch, type JigsawSearchStore, type SearchCollectionLike } from "../src/jigsaw/jigsaw-search";
 import { JigsawIndex, JigsawSearch, NO_OWNER, SEARCH_MAX_READ, SEARCH_MAX_TEXT, SEARCH_PAGE, SUMMARY_FIELDS } from "../src/models";
 import type { JigsawQuery, JigsawSpec, JigsawSummary } from "../src/models";
-import { TEST_KEY_SECRET, memoryPlays, memoryUsers, noTiles, PUBLISHER } from "./memory-plays";
+import { memoryFollows, TEST_KEY_SECRET, memoryPlays, memoryUsers, noTiles, PUBLISHER, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 /** a jigsaw of these pieces (a grid of 50, so 800 × 600 is 16 × 12 = 192 pieces) */
 const jigsaw = (id: string, over: Partial<JigsawSpec> = {}): JigsawSpec => ({ id, name: id, width: 800, height: 600, gridSize: 50, gridVisible: false, placed: [], createdAt: 1, ...over });
@@ -336,7 +338,7 @@ describe("the route", () => {
   ];
 
   it("finds by category, sub-category, size, difficulty and owner, and says how many", async () => {
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays: memoryPlays(), users: memoryUsers() });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays: memoryPlays(), users: memoryUsers() });
     const body = async (qs: string, me?: string) => (await get(app, qs, me)).body as { items: JigsawSummary[]; total: number; hasMore: boolean };
     expect(ids((await body("")).items)).toEqual(["forest", "family"]);
     expect(ids((await body("?categories=nature")).items)).toEqual(["forest"]);
@@ -356,7 +358,7 @@ describe("the route", () => {
 
   it("never finds a hidden jigsaw: not even for its owner (it is only in the list of the owner's own jigsaws)", async () => {
     const some = [jigsaw("open", { createdAt: 2, ownerUid: "u1" }), jigsaw("tucked", { createdAt: 3, ownerUid: "u1", visibility: "hidden" })];
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(some), plays: memoryPlays(), users: memoryUsers() });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(some), plays: memoryPlays(), users: memoryUsers() });
     expect(ids((await get(app, "", "u1")).body.items)).toEqual(["open"]);
     expect(ids((await get(app, "?owners=u1", "u1")).body.items)).toEqual(["open"]);
     expect(ids((await get(app, "")).body.items)).toEqual(["open"]);
@@ -364,13 +366,13 @@ describe("the route", () => {
 
   it("finds words in the description, and sends the description on for the tiles to show", async () => {
     const some = [jigsaw("harbour", { createdAt: 2, description: "A cold morning at the pier" }), jigsaw("other", { createdAt: 1 })];
-    const res = await get(createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(some), plays: memoryPlays(), users: memoryUsers() }), "?text=pier");
+    const res = await get(createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(some), plays: memoryPlays(), users: memoryUsers() }), "?text=pier");
     expect(ids(res.body.items)).toEqual(["harbour"]);
     expect(res.body.items[0].description).toBe("A cold morning at the pier");
   });
 
   it("gives the summary of a jigsaw: never its objects", async () => {
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays: memoryPlays(), users: memoryUsers() });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays: memoryPlays(), users: memoryUsers() });
     const res = await get(app, "?categories=nature");
     expect(res.body.items[0]).toMatchObject({ id: "forest", name: "forest", categories: ["nature/forest"] });
     expect("placed" in res.body.items[0]).toBe(false);
@@ -384,7 +386,7 @@ describe("the route", () => {
       jigsaw("d"),
       jigsaw("e", { ownerUid: "u3", author: "Hidden", visibility: "owner", language: "sv" }),
     ];
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(some), plays: memoryPlays(), users: memoryUsers() });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(some), plays: memoryPlays(), users: memoryUsers() });
     const all = (await get(app, "/facets")).body;
     expect(all.total).toBe(4); // not the private one
     expect(all.categories).toEqual({ nature: 1, "nature/forest": 1, family: 1 });
@@ -403,7 +405,7 @@ describe("the route", () => {
   });
 
   it("refuses what is not a search, with the reason", async () => {
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays: memoryPlays(), users: memoryUsers() });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays: memoryPlays(), users: memoryUsers() });
     const res = await get(app, "?sizes=tiny");
     expect(res.status).toBe(400);
     expect(res.body.error).toMatch(/not allowed in sizes/);
@@ -412,7 +414,7 @@ describe("the route", () => {
   it("shows a jigsaw only its owner sees to nobody: not its owner, not a player who has a round on it, not who does not say who they are (the home page is public only)", async () => {
     const plays = memoryPlays();
     await plays.create("secret", { jigsawId: "secret", userId: "u3", userName: "U3", status: "active", startedAt: 1, matched: 0, total: 1, storeWidth: 0, overrides: {} } as never, {});
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays, users: memoryUsers() });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays, users: memoryUsers() });
     const seen = async (me?: string) => ids((await get(app, "?sort=name", me)).body.items);
     expect(await seen()).toEqual(["family", "forest"]);
     expect(await seen("u2")).toEqual(["family", "forest"]); // not the owner, and no round on it
@@ -423,7 +425,7 @@ describe("the route", () => {
 
   it("reads once for each question, with the limit, the newest and each user's: what is found and what is counted are the same jigsaws", async () => {
     const calls: { owners: string[]; limit: number }[] = [];
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all, calls), plays: memoryPlays(), users: memoryUsers("u1", "u2") });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all, calls), plays: memoryPlays(), users: memoryUsers("u1", "u2") });
     await get(app, "?categories=nature");
     await get(app, "/facets?categories=nature", "u1");
     expect(calls).toEqual([{ owners: ["u1", "u2"], limit: SEARCH_MAX_READ }, { owners: ["u1", "u2"], limit: SEARCH_MAX_READ }]); // the users are the owners
@@ -434,7 +436,7 @@ describe("the route", () => {
       ...Array.from({ length: SEARCH_MAX_READ + 20 }, (_, i) => jigsaw(`a${i}`, { createdAt: 1000 + i, ownerUid: "ua" })),
       ...Array.from({ length: 10 }, (_, i) => jigsaw(`b${i}`, { createdAt: 1 + i, ownerUid: "ub" })), // all older than every jigsaw of ua
     ];
-    const big = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(many), plays: memoryPlays(), users: memoryUsers("ua", "ub") });
+    const big = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(many), plays: memoryPlays(), users: memoryUsers("ua", "ub") });
     const found = (await get(big, "?limit=100")).body;
     expect(found.total).toBe(SEARCH_MAX_READ + 10); // 500 of ua (the newest) and the 10 of ub, which the newest 500 overall would not have
     const facets = (await get(big, "/facets")).body;
@@ -445,7 +447,7 @@ describe("the route", () => {
 
   it("looks only at the favorites of the user who asks, in the search and in the counts, and at none for nobody", async () => {
     const favorites = { list: async (u: string) => (u === "u1" ? ["forest", "secret"] : []), add: async () => undefined, remove: async () => undefined, removeAllOf: async () => undefined };
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), favorites, plays: memoryPlays(), users: memoryUsers("u1", "u2") });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), favorites, plays: memoryPlays(), users: memoryUsers("u1", "u2") });
     const found = async (qs: string, me?: string) => ids((await get(app, qs, me)).body.items);
     expect(await found("?favorites=true", "u1")).toEqual(["forest"]); // not their own private jigsaw: the home page is public only
     expect(await found("?favorites=true&categories=nature", "u1")).toEqual(["forest"]); // with the rest of the filter
@@ -463,7 +465,7 @@ describe("the route", () => {
     await plays.create("forest", round("u1", "solved"), {});
     await plays.create("family", round("u1", "active"), {}); // not solved yet
     await plays.create("forest", round("u2", "active"), {});
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays, users: memoryUsers("u1", "u2") });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all), plays, users: memoryUsers("u1", "u2") });
     const found = async (qs: string, me?: string) => ids((await get(app, qs, me)).body.items);
     expect(await found("?solved=true", "u1")).toEqual(["forest"]);
     expect(await found("?solved=true&categories=family", "u1")).toEqual([]); // with the rest of the filter
@@ -476,7 +478,7 @@ describe("the route", () => {
   it("makes the search forget what it read when a jigsaw is made, changed or deleted", async () => {
     const forgot: number[] = [];
     const users = memoryUsers("u1");
-    const app = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all, [], forgot), plays: memoryPlays(), users, jigsaw: { list: async () => [], add: async (i) => ({ id: "n", ...i, createdAt: 1 }) as JigsawSpec, update: async (id, i) => ({ id, ...i, createdAt: 1 }) as JigsawSpec, remove: async () => true } });
+    const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all, [], forgot), plays: memoryPlays(), users, jigsaw: { list: async () => [], add: async (i) => ({ id: "n", ...i, createdAt: 1 }) as JigsawSpec, update: async (id, i) => ({ id, ...i, createdAt: 1 }) as JigsawSpec, remove: async () => true } });
     const body = { name: "x", width: 100, height: 100, gridSize: 50, gridVisible: false, placed: [] };
     await u1(app).post("/jigsaw/api/jigsaw").send(body);
     await u1(app).put("/jigsaw/api/jigsaw/n").send(body);
@@ -498,7 +500,7 @@ describe("the jigsaws of one user, a page at a time", () => {
     const first = JigsawSearch.mine(mine, q());
     expect(ids(first.items)).toEqual(["d", "c"]);
     expect([first.total, first.hasMore]).toEqual([4, true]);
-    expect(first.counts).toEqual({ all: 4, everyone: 2, owner: 1, hidden: 1, recommended: 0, package: 0 }); // the hidden and the private ones are in it: they are the user's own
+    expect(first.counts).toEqual({ all: 4, everyone: 2, shared: 0, owner: 1, hidden: 1, package: 0 }); // the hidden and the private ones are in it: they are the user's own
     expect(ids(JigsawSearch.mine(mine, q({ page: 2 })).items)).toEqual(["b", "a"]);
     expect(JigsawSearch.mine(mine, q({ page: 2 })).hasMore).toBe(false);
   });
@@ -506,7 +508,7 @@ describe("the jigsaws of one user, a page at a time", () => {
   it("looks for words, and the counts follow the words but not the choice of who sees them", () => {
     const found = JigsawSearch.mine(mine, q({ text: "harbour", limit: 10 }));
     expect(ids(found.items)).toEqual(["c", "a"]);
-    expect(found.counts).toEqual({ all: 2, everyone: 1, owner: 0, hidden: 1, recommended: 0, package: 0 });
+    expect(found.counts).toEqual({ all: 2, everyone: 1, shared: 0, owner: 0, hidden: 1, package: 0 });
     const hiddenOnly = JigsawSearch.mine(mine, q({ text: "harbour", limit: 10 }), "hidden");
     expect(ids(hiddenOnly.items)).toEqual(["c"]);
     expect(hiddenOnly.counts).toEqual(found.counts); // so the buttons still say what the other choices would give
@@ -531,7 +533,7 @@ describe("the route of one user's jigsaws", () => {
     jigsaw("c", { createdAt: 3, ownerUid: "u2" }),
     jigsaw("d", { createdAt: 4, ownerUid: "u1", visibility: "owner" }),
   ];
-  const app = () => createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(owned), plays: memoryPlays(), users: memoryUsers("u1", "u2") });
+  const app = () => createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(owned), plays: memoryPlays(), users: memoryUsers("u1", "u2") });
   const mineOf = (qs: string, me?: string) => {
     const r = request(app()).get(`/jigsaw/api/jigsaw-search/mine${qs}`);
     return me ? r.set("X-Jigsaw-User", me) : r;
@@ -541,14 +543,14 @@ describe("the route of one user's jigsaws", () => {
     const res = await mineOf("", "u1");
     expect(res.status).toBe(200);
     expect(ids(res.body.items)).toEqual(["d", "b", "a"]);
-    expect(res.body.counts).toEqual({ all: 3, everyone: 1, owner: 1, hidden: 1, recommended: 0, package: 0 });
+    expect(res.body.counts).toEqual({ all: 3, everyone: 1, shared: 0, owner: 1, hidden: 1, package: 0 });
     expect(ids((await mineOf("", "u2")).body.items)).toEqual(["c"]);
     expect((await mineOf("")).status).toBe(401);
   });
 
   it("narrows to the pictures the user has ticked with a heart (`favorites=true`), also in the counts, and only among their own", async () => {
     const hearts = { async list(user: string) { return user === "u1" ? ["a", "d", "c"] : []; }, async add() {}, async remove() {}, async removeAllOf() {} }; // "c" is another user's: not in this list
-    const withHearts = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(owned), plays: memoryPlays(), users: memoryUsers("u1", "u2"), favorites: hearts });
+    const withHearts = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(owned), plays: memoryPlays(), users: memoryUsers("u1", "u2"), favorites: hearts });
     const res = await request(withHearts).get("/jigsaw/api/jigsaw-search/mine?favorites=true").set("X-Jigsaw-User", "u1");
     expect(res.status).toBe(200);
     expect(ids(res.body.items)).toEqual(["d", "a"]);
@@ -563,7 +565,7 @@ describe("the route of one user's jigsaws", () => {
     await plays.create("b", round("u1", "solved"), {});
     await plays.create("a", round("u1", "active"), {}); // not solved yet
     await plays.create("c", round("u1", "solved"), {}); // another user's picture: not in this list
-    const withRounds = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(owned), plays, users: memoryUsers("u1", "u2") });
+    const withRounds = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(owned), plays, users: memoryUsers("u1", "u2") });
     const res = await request(withRounds).get("/jigsaw/api/jigsaw-search/mine?solved=true").set("X-Jigsaw-User", "u1");
     expect(res.status).toBe(200);
     expect(ids(res.body.items)).toEqual(["b"]);
@@ -574,7 +576,7 @@ describe("the route of one user's jigsaws", () => {
 
   it("gives the description, in every language it is kept in: the list shows it and changes it where it is read, so it must never seem to have none", async () => {
     const said = [jigsaw("a", { ownerUid: "u1", description: "A cold morning", translations: { nb: { name: "Brygge", description: "En kald morgen" } } })];
-    const own = createJigsawApp({ ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(said), plays: memoryPlays(), users: memoryUsers("u1") });
+    const own = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: store(said), plays: memoryPlays(), users: memoryUsers("u1") });
     const [item] = (await request(own).get("/jigsaw/api/jigsaw-search/mine").set("X-Jigsaw-User", "u1")).body.items;
     expect(item.description).toBe("A cold morning");
     expect(item.translations.nb.description).toBe("En kald morgen");

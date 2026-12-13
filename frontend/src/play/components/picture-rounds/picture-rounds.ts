@@ -57,7 +57,7 @@ export class PictureRounds implements OnInit {
     try {
       const me = this.users.player();
       const listed = await this.plays.list(id);
-      const of = jigsaw ? { ...jigsaw, ...(Plays.onlyPrivate(jigsaw) ? { onlyPrivate: true as const } : {}), ...(jigsaw.packageId ? { packaged: true as const } : {}) } : { id, name: '' };
+      const of = jigsaw ? { ...jigsaw, ...(Plays.onlyPrivate(jigsaw) ? { onlyPrivate: true as const } : {}), ...(jigsaw.visibility === 'shared' ? { ownerPublic: true as const } : {}), ...(jigsaw.packageId ? { packaged: true as const } : {}) } : { id, name: '' };
       const all = listed.map((play) => ({ play, jigsaw: of }));
       this.games.set([...all.filter((g) => g.play.userId === me), ...all.filter((g) => g.play.userId !== me)]);
       this.revealed.reset();

@@ -8,7 +8,7 @@ Ułóż obrazek. Wszystko zapisuje się samo.
 - **Status** pokazuje czas i postęp oraz pozwala zresetować lub usunąć grę.
 - **Wygląd** zmienia stół, elementy i dźwięk. Motyw zmienia się w całej aplikacji; elementy i dźwięk tylko w tej grze.
 - **Pełny ekran**, w **Wygląd**, pozwala układance wypełnić cały ekran, także przy następnym otwarciu układanki (nie na iPhonie ani w aplikacjach na Androida i Windows).
-- Administrator ustawia też **Klasę** (A, B lub C) tego, co jest tu publiczne, i zmienia jego **Nazwę i kategorie**.
+- Administrator ustawia też **Klasę** (A, B lub C) tego, co jest tu publiczne, i zmienia jego **Nazwę i kategorie**. Administrator umieszcza go też na stronie głównej lub zdejmuje przyciskiem **Strona główna**.
 - Po otwarciu ze strony **Gry** menu ma **Wróć do gier**.
 - Grę innego gracza można tylko oglądać: jego nazwa jest odciśnięta na obrazku. Menu nie ma wtedy narzędzi do układania.
 - Przy własnej grze **Wyślij wyzwanie** wysyła zaproszenie. Kto dostanie link, widzi grę i jej obrazek i może w nią grać, także gdy są prywatne. Nic ukrytego nie można udostępnić: ani ukrytego obrazka, ani ukrytego pakietu. Konto bez imienia niczego nie udostępnia. Ma go tylko gra z zegarem.

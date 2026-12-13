@@ -12,6 +12,8 @@ import { ApiCollection } from '../core/api-collection';
 
 /** What is looked for: a field that is null or left out does not narrow the search. */
 export interface JigsawSearchRequest {
+  /** the page of one account (`/play/<alias>/…`): its front page and public pictures and packages alone */
+  account?: string | null;
   kinds?: FilterKind[] | null;
   categories?: string[] | null;
   sizes?: SizeClass[] | null;

@@ -8,13 +8,14 @@ import { JigsawService } from '../../../../app/jigsaw/jigsaw.service';
 import { LoadMore } from '../../../../app/load-more/load-more';
 import { JigsawSummary } from '../../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../../app/models/shared/tile-shape';
+import { UserLevels } from '../../../../app/models/shared/user-level';
 
 /** how many of one's pictures are read at a time */
 const PAGE = 24;
 
 /**
  * **Choose pictures that are uploaded already, for a package** (framed by the page of the pictures of a package, beside the upload of new ones): the account's own pictures that are in no package
- * (`PackageMoves`; the server says which), ticked in their own shapes and then **moved** into the package, all at once. It says so before anything is done, since a moved picture is public and leaves the other lists.
+ * (`PackageMoves`; the server says which; **not those on the front page, which only an admin takes off**), ticked in their own shapes and then **moved** into the package, all at once. It says so before anything is done, since a moved picture is public and leaves the other lists.
  */
 @Component({
   selector: 'play-choose-pictures',
@@ -47,7 +48,7 @@ export class PlayChoosePictures {
   private page = 0;
 
   protected readonly tiles = computed(() =>
-    this.pictures()?.map((picture) => ({ id: picture.id, url: this.images.thumbUrl(picture), shape: TileShapes.of(picture.width, picture.height), name: this.texts.of(picture).name, private: picture.visibility === 'owner' })) ?? null,
+    this.pictures()?.filter((picture) => !UserLevels.frontLocked(this.users.isAdmin(), picture)).map((picture) => ({ id: picture.id, url: this.images.thumbUrl(picture), shape: TileShapes.of(picture.width, picture.height), name: this.texts.of(picture).name, private: picture.visibility === 'owner' })) ?? null,
   );
 
   /** The button was pressed: the choice is shown, or put away again. */

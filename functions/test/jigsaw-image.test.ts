@@ -1,11 +1,13 @@
 import request from "supertest";
-import { memoryPlays, memoryUsers, PUBLISHER } from "./memory-plays";
+import { memoryPlays, memoryUsers, PUBLISHER, anyoneMayPublish } from "./memory-plays";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import { ImageStore, MAX_PICTURE_BYTES, Picture, etagOf, pictureType } from "../src/jigsaw/jigsaw-image";
 import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
 import type { JigsawSpec } from "../src/models";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 /** the calls of the account that makes the jigsaws: writing one needs an account */
 const u1 = (app: Parameters<typeof request>[0]) => request.agent(app).set("X-Jigsaw-User", "u1");

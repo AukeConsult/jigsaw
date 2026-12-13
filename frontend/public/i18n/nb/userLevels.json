@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Spiller og lager private eller skjulte puslespill.",
-    "publisher": "Gjør også puslespill offentlige.",
+    "publisher": "Lager også pakker og laster opp mange bilder samtidig.",
     "admin": "Endrer og sletter også alt, ser private puslespill og setter nivåer."
   },
   "needsLogin": "Kontoen er åpen for alle: den kan bare være bruker.",
@@ -39,7 +39,23 @@
     "more": "Navn og kategorier",
     "name": "Navn",
     "couldNotSave": "Kunne ikke lagre: prøv igjen.",
-    "notTranslated": "Lagret, men de andre språkene kunne ikke oversettes nå."
+    "notTranslated": "Lagret, men de andre språkene kunne ikke oversettes nå.",
+    "front": "Forsiden"
   },
-  "backToApp": "Tilbake til appen"
+  "backToApp": "Tilbake til appen",
+  "review": {
+    "title": "Gjennomgang",
+    "intro": "Legg på forsiden det som skal vises der. Resten forblir offentlig: andre finner det likevel.",
+    "pictures": "Bilder",
+    "packages": "Pakker",
+    "show": "Vis",
+    "account": "Konto",
+    "allAccounts": "Alle kontoer",
+    "all": "Alle",
+    "waiting": "Ikke på forsiden",
+    "none": "Det er ingenting å se på.",
+    "noneWaiting": "Ingenting venter.",
+    "reading": "Leser…",
+    "couldNotRead": "Kunne ikke lese listen: prøv igjen."
+  }
 }

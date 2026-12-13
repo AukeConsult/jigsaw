@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { shareCard } from "../src/jigsaw/share-card";
 import { JigsawCut, JigsawSpec, SHARE_CARD, SHARE_TEXT_MAX, SharePage, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // The page behind a link that is posted on social media: it tells the social site the picture, its name and a few words, only for a picture the link may open, and takes a person to the welcome page of the picture.
 

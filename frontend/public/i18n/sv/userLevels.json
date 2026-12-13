@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Spelar och gör privata eller dolda pussel.",
-    "publisher": "Gör också pussel offentliga.",
+    "publisher": "Gör också paket och laddar upp många bilder på en gång.",
     "admin": "Ändrar och tar också bort allt, ser privata pussel och sätter nivåer."
   },
   "needsLogin": "Kontot är öppet för alla: det kan bara vara användare.",
@@ -39,7 +39,23 @@
     "more": "Namn och kategorier",
     "name": "Namn",
     "couldNotSave": "Kunde inte spara: försök igen.",
-    "notTranslated": "Sparat, men de andra språken kunde inte översättas nu."
+    "notTranslated": "Sparat, men de andra språken kunde inte översättas nu.",
+    "front": "Förstasidan"
   },
-  "backToApp": "Tillbaka till appen"
+  "backToApp": "Tillbaka till appen",
+  "review": {
+    "title": "Granskning",
+    "intro": "Lägg på förstasidan det som ska visas där. Resten förblir offentligt: andra hittar det ändå.",
+    "pictures": "Bilder",
+    "packages": "Paket",
+    "show": "Visa",
+    "account": "Konto",
+    "allAccounts": "Alla konton",
+    "all": "Alla",
+    "waiting": "Inte på förstasidan",
+    "none": "Det finns inget att titta på.",
+    "noneWaiting": "Inget väntar.",
+    "reading": "Läser…",
+    "couldNotRead": "Listan kunde inte läsas: försök igen."
+  }
 }

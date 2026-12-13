@@ -32,7 +32,7 @@
   "snapTitle": "Przyciąganie",
   "snapHelp": "Jak blisko miejsca musi być element, aby wskoczył na swoje miejsce. Łatwe: z daleka. Trudne: tylko tuż obok.",
   "roundWho": "Kto widzi grę",
-  "roundWhoHelp": "Publiczne: gra jest na listach dla wszystkich. Prywatne: tylko na twoich listach; wyzwanie nadal może ją pokazać.",
+  "roundWhoHelp": "Prywatne: tylko na twoich listach; wyzwanie nadal może ją pokazać. W przeciwnym razie jest na listach dla wszystkich.",
   "challengeAll": "Dotyczy całego wyzwania",
   "challengeByMaker": "Wybiera autor wyzwania"
 }

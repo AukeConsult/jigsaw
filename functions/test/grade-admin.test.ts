@@ -5,7 +5,9 @@ import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import type { AccountDirectory, AccountStore, TokenVerifier } from "../src/logons";
 import { FeedItemData, FeedItemInput, JigsawSpec, LogonAccounts } from "../src/models";
 import type { LogonToken } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // **Only an admin sets a class**, checked by the server with the real gate and the real levels (nothing here says who is an admin by itself, as `grade.test.ts` does): who says an admin's id without
 // the admin's login is refused, and no save of anything else sets one. No test calls Firebase: tokens are fakes.

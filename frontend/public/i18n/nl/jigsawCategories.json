@@ -4,7 +4,6 @@
   "help": "Kies er maximaal {{ max }}.",
   "subOf": "{{ name }}: nauwkeuriger (optioneel)",
   "name": {
-    "recommended": "Aanbevolen",
     "family": "Familie",
     "portraits": "Portretten",
     "travel": "Reizen",
@@ -19,7 +18,6 @@
     "hobbies": "Hobby’s",
     "kids": "Kinderen",
     "ai": "Door AI gegenereerd",
-
     "other": "Overig",
     "family/grandparents": "Ouders & grootouders",
     "family/children": "Kinderen",

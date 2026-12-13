@@ -34,11 +34,11 @@
         <legend class="form-label mb-1">{{ t('jigsawPage.roundWho') || 'Who sees the game' }}</legend>
         <div class="d-flex flex-wrap gap-2">
           <input id="round-public" name="roundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="!isPrivate()" (change)="setPrivate(false)">
-          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="round-public"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityEveryone') || 'Public' }}</label>
+          <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="round-public"><i class="bi me-1" [class.bi-house-check]="!(jigsaw().visibility === 'shared')" [class.bi-globe2]="jigsaw().visibility === 'shared'" aria-hidden="true"></i>{{ jigsaw().visibility === 'shared' ? (t('jigsawNew.visibilityShared') || 'Public') : (t('jigsawNew.visibilityEveryone') || 'Front page') }}</label>
           <input id="round-private" name="roundVisibility" class="btn-check" type="radio" autocomplete="off" [checked]="isPrivate()" (change)="setPrivate(true)">
           <label class="btn btn-sm btn-outline-primary rounded-pill text-nowrap" for="round-private"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('jigsawNew.visibilityOwner') || 'Private' }}</label>
         </div>
-        <div class="form-text mt-1">{{ t('jigsawPage.roundWhoHelp') || 'Public: listed for everyone. Private: listed for you only; a challenge still shows it.' }}</div>
+        <div class="form-text mt-1">{{ t('jigsawPage.roundWhoHelp') || 'Private: listed for you only; a challenge still shows it. Otherwise it is listed for everyone.' }}</div>
       </fieldset>
     }
     <div class="form-check form-switch mt-3">

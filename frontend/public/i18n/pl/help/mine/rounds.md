@@ -8,6 +8,6 @@ Wszystkie twoje gry, publiczne i prywatne.
 - Pokaż je jako listę lub jako karty.
 - Naciśnij swoje imię w menu, aby zobaczyć swoje konto lub wybrać inne.
 - Przy własnej grze **Wyślij wyzwanie** wysyła zaproszenie. Kto dostanie link, widzi grę i jej obrazek i może w nią grać, także gdy są prywatne. Nic ukrytego nie można udostępnić: ani ukrytego obrazka, ani ukrytego pakietu. Konto bez imienia niczego nie udostępnia. Ma go tylko gra z zegarem.
-- **Pokaż wyzwania** pokazuje każde wyzwanie, w którym brałeś udział, także prywatne: kto podjął z tobą prywatne wyzwanie, ma je też na swojej liście. **Pokaż gry** prowadzi z powrotem. Każda karta ma tam **Wyślij wyzwanie**.
-- W wyzwaniu wszystkie gry są razem publiczne albo prywatne: autor wyzwania wybiera **Publiczne** albo **Prywatne** dla wszystkich.
-- Pod **⋮** przy własnej grze są **Usuń**, **Wyślij wyzwanie** i to, kto ją widzi.
+- **Pokaż wyzwania** pokazuje każde wyzwanie, w którym brałeś udział, także prywatne: kto podjął z tobą prywatne wyzwanie, ma je też na swojej liście. **Pokaż gry** prowadzi z powrotem. Gra z obrazkiem ze strony głównej pokazuje **Strona główna** zamiast **Publiczne**.
+- W wyzwaniu wszystkie gry są razem na liście albo prywatne: autor wyzwania wybiera dla wszystkich.
+- Gry ustawione na **Prywatne** oraz gry z obrazkami, których nie widzą wszyscy, nie są pokazywane innym.

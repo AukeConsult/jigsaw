@@ -20,7 +20,7 @@ Du kan bare legge inn bilder som det er lovlig å publisere. Når du legger inn 
 - personer som kan gjenkjennes på det, har samtykket, og for barn deres foreldre eller foresatte,
 - det ikke inneholder noe ulovlig, krenkende, hatefullt eller seksuelt eksplisitt, og ikke noe som krenker andres personvern.
 
-**Et bilde du gjør offentlig eller legger i en pakke, må være ditt eget originale verk.** Andres tillatelse er ikke nok. Et bilde laget med KI er bare tillatt når det tydelig er oppgitt. Du oppgir det ved å velge kategorien **KI-generert** for bildet. Et bilde du holder privat, kan også være et du har tillatelse til å bruke.
+**Et bilde du gjør offentlig, eller legger i en pakke, må være ditt eget originale verk.** Andres tillatelse er ikke nok. Et bilde laget med KI er bare tillatt når det tydelig er oppgitt. Du oppgir det ved å velge kategorien **KI-generert** for bildet. Et bilde du holder privat, kan også være et du har tillatelse til å bruke.
 
 Du alene er ansvarlig for bildene du legger inn. Hvis et bilde krenker noens opphavsrett, personvern eller andre rettigheter, er risikoen og eventuelle krav dine. Du må være minst 13 år for å ha en konto og logge inn; yngre barn trenger tillatelse fra foreldre eller foresatte.
 
@@ -47,13 +47,15 @@ Utgivere kan samle bilder i pakker og selge dem til andre brukere. Når du tilby
 
 Du er ansvarlig for innholdet og prisen i pakkene dine, og for eventuell skatt og avgift på inntekten. Hvis noen hevder at et bilde i pakken din krenker deres rettigheter, er risikoen og eventuelle krav dine, også tilbakebetaling til kjøpere.
 
+Redaktørene i Karin's jigsaw velger hvilke bilder og pakker som er på forsiden, og i hvilken rekkefølge, og kontrollerer kvaliteten på bildene som tilbys. Det som er på forsiden, tas bare av redaktørene; du kan fortsatt slette bildet eller pakken din.
+
 ### For kjøpere
 
 Når du kjøper en pakke, får du rett til å spille bildene i Karin's jigsaw til eget, personlig bruk. Du får ikke eierskap til bildene. Du kan ikke kopiere, publisere, selge eller gi dem videre.
 
 ## 6. Full lisens
 
-En konto kan få full lisens ved å betale én gang, til prisen som vises når du kjøper den. Med den kan kontoen ha opptil 250 private bilder og publisere opptil ett bilde om dagen på hjemmesiden. Det er ikke et abonnement: ingenting belastes igjen.
+En konto kan få full lisens ved å betale én gang, til prisen som vises når du kjøper den. Med den kan kontoen ha opptil 250 bilder. Det er ikke et abonnement: ingenting belastes igjen.
 
 Lisensen hører til kontoen den ble kjøpt for, og kan ikke flyttes til en annen. Den følger kontoen når kontoen slettes eller stenges. Hvis hele betalingen refunderes, tas lisensen bort.
 
@@ -77,4 +79,4 @@ Hvis du mener at et bilde krenker dine rettigheter, skriv til [karinauke2@gmail.
 
 Vi kan oppdatere disse vilkårene. Den nyeste versjonen ligger alltid i appen.
 
-*Sist oppdatert: 7. desember 2026*
+*Sist oppdatert: 13. desember 2026*

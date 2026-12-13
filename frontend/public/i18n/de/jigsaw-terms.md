@@ -47,13 +47,15 @@ Herausgeber dürfen Bilder zu Paketen zusammenstellen und an andere Nutzer verka
 
 Du bist für Inhalt und Preis deiner Pakete sowie für etwaige Steuern auf deine Einnahmen verantwortlich. Behauptet jemand, ein Bild in deinem Paket verletze seine Rechte, trägst du das Risiko und alle Ansprüche, einschließlich Rückerstattungen an Käufer.
 
+Die Redaktion von Karin's jigsaw wählt, welche Bilder und Pakete auf der Startseite stehen und in welcher Reihenfolge, und prüft die Qualität der angebotenen Bilder. Von der Startseite nimmt nur die Redaktion etwas herunter; dein Bild oder Paket kannst du weiterhin löschen.
+
 ### Für Käufer
 
 Mit dem Kauf eines Pakets erhältst du das Recht, seine Bilder in Karin's jigsaw zum eigenen persönlichen Gebrauch zu spielen. Du erwirbst kein Eigentum an den Bildern. Du darfst sie nicht kopieren, veröffentlichen, verkaufen oder weitergeben.
 
 ## 6. Die Volllizenz
 
-Ein Konto kann die Volllizenz durch eine einmalige Zahlung bekommen, zu dem Preis, der beim Kauf angezeigt wird. Mit ihr kann das Konto bis zu 250 private Bilder haben und bis zu ein Bild pro Tag auf der Startseite veröffentlichen. Sie ist kein Abonnement: Es wird nichts erneut abgebucht.
+Ein Konto kann die Volllizenz durch eine einmalige Zahlung bekommen, zu dem Preis, der beim Kauf angezeigt wird. Mit ihr kann das Konto bis zu 250 Bilder haben. Sie ist kein Abonnement: Es wird nichts erneut abgebucht.
 
 Die Lizenz gehört zu dem Konto, für das sie gekauft wurde, und kann nicht auf ein anderes übertragen werden. Sie endet, wenn das Konto gelöscht oder geschlossen wird. Wird die Zahlung vollständig erstattet, wird die Lizenz entzogen.
 
@@ -77,4 +79,4 @@ Wenn du meinst, dass ein Bild deine Rechte verletzt, schreibe an [karinauke2@gma
 
 Wir können diese Bedingungen aktualisieren. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 7. Dezember 2026*
+*Zuletzt aktualisiert: 13. Dezember 2026*

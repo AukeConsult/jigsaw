@@ -5,7 +5,7 @@ Quién juega ahora y lo que pertenece a esa cuenta.
 - Arriba está quién juega; pones una imagen a la cuenta con **Subir imagen** en **Perfil**. En **Perfil** tienes **Nombre** (se muestra en tus partidas), **Alias** (se estampa en tus imágenes) y **Sobre mí**, y en **Idioma y país** el **Idioma** (también en el que se escriben los nombres y descripciones de tus imágenes) y el **País**. El país solo lo ves tú: da a la aplicación su idioma y a tus paquetes su moneda cuando no has elegido ninguno.
 - **Cambiar de cuenta**, arriba: cuando varios juegan en el mismo dispositivo.
 - **Otras opciones de cuenta**, en el recuadro de tu inicio de sesión: **Añadir una cuenta de otro inicio de sesión** (escribes su código) y **Crear una cuenta nueva**.
-- **Bloquear esta cuenta con usuario y contraseña**, para que solo tú puedas usarla. Hasta entonces la cuenta está abierta: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla.
+- **Bloquear esta cuenta con un inicio de sesión**, para que solo tú puedas usarla. Hasta entonces la cuenta está abierta: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla.
 - **Añadir otro inicio de sesión**, en **Inicio de sesión** de una cuenta bloqueada: recibes un código. **Copiar enlace** y ábrelo en el otro dispositivo, o escribe allí el código (**Tengo un código** en la página de inicio de sesión). Basta con el código.
 - **Cerrar sesión**, en **Inicio de sesión**: vuelves a la cuenta que tenías antes de iniciar sesión, la que no tiene nombre, con lo que hiciste en ella.
 - **Eliminar mi cuenta**, al final: elimina la cuenta con sus imágenes y partidas, para siempre. Antes se te dice qué desaparece y se te pregunta.

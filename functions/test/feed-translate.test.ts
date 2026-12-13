@@ -4,7 +4,9 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
 import { FeedItemData, FeedItemInput, FeedTexts, JIGSAW_LANGUAGES, TokenUsageSpec, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryJigsaws, memoryPlays, memoryUsers } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryJigsaws, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // The words of a tile in a language it lacks (one that came after the tile was saved) are made when a reader's page asks, once, and kept: through the routes, with a fake translator.
 

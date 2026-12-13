@@ -8,7 +8,7 @@ import type { Translator } from "../src/jigsaw/translator";
 import { AiUnavailable } from "../src/common/openai-chat";
 import { memoryUsers, TEST_KEY_SECRET } from "./memory-plays";
 
-// Step 1 of the posts (`docs/info-posts-plan.md`): an information can have a body, kept apart from its tile. Only a publisher or an admin writes it, only who may change the tile reads it back for the editor, and
+// Step 1 of the posts (`docs/info-posts-plan.md`): an information can have a body, kept apart from its tile. Only an admin writes it, only who may change the tile reads it back for the editor, and
 // **an information with no body goes through none of it** (the store of the bodies is never asked). No test calls Firestore or OpenAI.
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -80,7 +80,7 @@ const translator: Translator = {
 };
 
 function setup() {
-  const levels: Record<string, UserLevel> = { boss: "admin", pub: "publisher", pub2: "publisher", plain: "user" };
+  const levels: Record<string, UserLevel> = { boss: "admin", pub: "admin", pub2: "publisher", plain: "user" };
   const feedInfo = memoryFeed();
   const postBodies = memoryBodies();
   const app = createJigsawApp({

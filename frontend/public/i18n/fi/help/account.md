@@ -5,7 +5,7 @@ Kuka pelaa nyt, ja mitä siihen tiliin kuuluu.
 - Ylimpänä näkyy, kuka pelaa; tilille lisätään kuva painikkeella **Lataa kuva** kohdassa **Profiili**. **Profiili**-kohdassa ovat **Nimi** (näkyy peleissäsi), **Tunnus** (leimataan kuviisi) ja **Minusta**, ja **Kieli ja maa** -kohdassa **Kieli** (myös kieli, jolla kuviesi nimet ja kuvaukset kirjoitetaan) ja **Maa**. Maan näet vain sinä: se antaa sovellukselle sen kielen ja paketeillesi niiden valuutan, kun et ole valinnut mitään.
 - **Vaihda tiliä**, ylhäällä: kun samalla laitteella pelaa useampi.
 - **Muut tilivaihtoehdot**, kirjautumisesi ruudussa: **Lisää tili toisesta kirjautumisesta** (kirjoitat koodin) ja **Luo uusi tili**.
-- **Lukitse tämä tili käyttäjätunnuksella ja salasanalla**, jotta vain sinä voit käyttää sitä. Siihen asti tili on avoin: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen.
+- **Lukitse tämä tili kirjautumisella**, jotta vain sinä voit käyttää sitä. Siihen asti tili on avoin: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen.
 - **Lisää toinen kirjautuminen**, lukitun tilin kohdassa **Kirjautuminen**: saat koodin. **Kopioi linkki** ja avaa se toisella laitteella, tai kirjoita koodi siellä (**Minulla on koodi** kirjautumissivulla). Pelkkä koodi riittää.
 - **Kirjaudu ulos**, kohdassa **Kirjautuminen**: palaat tiliin, joka sinulla oli ennen kirjautumista, nimettömään tiliin, ja siihen, mitä siellä teit.
 - **Poista tilini**, alimpana: poistaa tilin kuvineen ja peleineen lopullisesti. Saat ensin tietää, mitä katoaa, ja sinulta kysytään.

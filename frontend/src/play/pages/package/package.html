@@ -1,3 +1,6 @@
+@if (feedOf(); as account) {
+  <play-account-banner [account]="account" feed="package" />
+}
 <main class="container-fluid page-margin" *transloco="let t">
   @if (loading()) {
     <div class="text-center py-4"><span class="spinner-border" role="presentation" aria-hidden="true"></span></div>
@@ -26,7 +29,7 @@
             <button type="button" class="btn btn-main btn-outline-danger" [disabled]="busy()" (click)="asking.set(true)"><i class="bi bi-box-arrow-left" aria-hidden="true"></i>{{ t('play.feed.leave') || 'Leave package' }}</button>
           }
         } @else if (unverified()) {
-          <a class="btn btn-main btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id, lock: 1 }"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('play.feed.verifyToAdd') || 'Lock your account with user name and password to add packages' }}</a>
+          <a class="btn btn-main btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id, lock: 1 }"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('play.feed.verifyToAdd') || 'Lock your account with a sign-in to add packages' }}</a>
         } @else if (users.acting()) {
           <button type="button" class="btn btn-main btn-primary" [disabled]="busy()" (click)="get()">
             <i class="bi" [class]="pack.isFree ? 'bi-plus-lg' : 'bi-cart'" aria-hidden="true"></i>{{ pack.isFree ? (t('play.feed.get') || 'Add to my pictures') : (t('play.feed.buy') || 'Buy') }}

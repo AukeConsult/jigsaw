@@ -4,12 +4,13 @@
     "logon": "Loggar du in på ett konto du redan har flyttas de inte dit.",
     "button": "Skapa konto"
   },
+  "editorsNote": "Redaktörerna för Karin's jigsaw väljer vilka bilder och paket som visas på förstasidan, och i vilken ordning, och kontrollerar kvaliteten på de bilder som erbjuds.",
   "packagesHelp": {
     "lead": "Ett paket är en samling bilder som andra kan få gratis eller köpa.",
     "how": "Så här gör du",
     "add": "Tryck på Lägg till: ge paketet en rubrik, välj gratis eller pris, och spara.",
     "pictures": "På fliken Lägg till bilder laddar du upp bilderna som ska vara med, eller väljer bland dina egna.",
-    "public": "På fliken Om paketet sätter du det till Offentlig. Ett nytt paket är privat, så bara du ser det.",
+    "public": "På fliken Om paketet sätter du det till Offentlig, så att andra hittar det. Ett nytt paket är privat, så bara du ser det. Redaktörerna väljer vad som står på förstasidan.",
     "others": "Andra hittar det under Paket och trycker på Lägg till i mina bilder eller Köp. Då kan de pussla bilderna.",
     "rights": "Använd bara bilder som du har rätt att dela och sälja.",
     "note": "Du kan samla bilder i paket som andra får gratis eller köper."
@@ -148,7 +149,6 @@
   "manyPictures": "Många bilder",
   "noPictures": "Du har inga bilder ännu.",
   "makePackages": "Publicera paket",
-  "infoWelcome": "Välkommen",
   "infoEntry": "Info",
   "helpAll": "Alla hjälpämnen",
   "infoHelp": "Hjälp",
@@ -230,7 +230,7 @@
     "packageNotFound": "Det här paketet finns inte.",
     "chooseMine": "Välj bland dina bilder",
     "chooseMoves": "En vald bild flyttas in i paketet: den blir offentlig, försvinner från den vanliga listan, och bara de som har paketet kan spela den.",
-    "chooseNone": "Du har inga bilder att välja: bara bilder som inte finns i ett paket kan väljas.",
+    "chooseNone": "Du har inga bilder att välja: bilder i ett paket eller på förstasidan kan inte väljas.",
     "chooseMore": "Visa fler",
     "chooseAdd": "Lägg till i paketet ({{ count }})",
     "chooseCancel": "Avbryt",
@@ -249,8 +249,8 @@
     "noneMine": "Du har inga paket ännu.",
     "inPackage": "I paketet",
     "picturesIntro": "Bilderna du lägger till här hör till paketet. De är offentliga och finns inte i den vanliga listan.",
-    "privateBanner": "Privat: bara du ser det här. Gör det offentligt när det är klart.",
-    "visibilityHelp": "Offentlig: alla ser det. Privat: bara du ser det, med en banderoll på, så att du kan se hur det ser ut. Dold: det visas inte på startsidan.",
+    "privateBanner": "Privat: bara du ser det här. Ändra vem som ser det när det är klart.",
+    "visibilityHelp": "Förstasidan: alla ser det. Privat: bara du ser det, med en banderoll på, så att du kan se hur det ser ut. Dold: det visas inte på startsidan.",
     "get": "Lägg till i mina bilder",
     "buy": "Köp",
     "yours": "I mina bilder",
@@ -266,7 +266,7 @@
     "publisher": "Utgivare",
     "noPayment": "Betalning är inte inställd ännu: inget dras.",
     "noPackages": "Det finns inga paket ännu.",
-    "verifyToAdd": "Lås kontot med användarnamn och lösenord för att lägga till paket"
+    "verifyToAdd": "Lås kontot med en inloggning för att lägga till paket"
   },
   "allPackages": "Paket",
   "myPackages": "Mina paket",
@@ -324,7 +324,6 @@
   "close": "Stäng",
   "infoBack": "Tillbaka",
   "editOrDelete": "Redigera eller ta bort",
-  "welcomePlay": "Spela",
   "piecesAndEffects": "Bitar och effekter",
   "post": {
     "notFound": "Det här inlägget hittades inte.",
@@ -427,11 +426,11 @@
     "packagesMenu": "Paket är samlingar av bilder som utgivare erbjuder, gratis eller mot betalning. Öppna ett för att lägga till det bland dina.",
     "edges": "Bara kanter visar bara hörn- och kantbitarna i rullningslisten, så du kan bygga ramen först.",
     "takePhoto": "Ta ett foto öppnar kameran direkt och gör en bild av det du fotograferar.",
-    "lockAccount": "Ett gästkonto är öppet för alla. Tryck på Lås det här kontot för att logga in med användarnamn och lösenord, så att bara du kan använda det.",
+    "lockAccount": "Ett gästkonto är öppet för alla. Tryck på Lås det här kontot för att logga in med Google eller e-post, så att bara du kan använda det.",
     "anonymous": "Du kan spela utan konto. Det du gör utan konto tas bort efter 30 dagar, så skapa ett konto för att behålla det och för att dela.",
     "rounds": "Spel visar allas offentliga spel. Öppna ett spel för att titta på det, eller ta en utmaning.",
     "challenge": "Tryck på Skicka utmaning vid ett spel: din vän får en länk, spelar samma bitar och ni jämför tider.",
-    "pictureVisibility": "En ny bild är privat från början: bara du hittar den i listorna. Dela den med en länk, eller välj Offentlig för att visa den för alla.",
+    "pictureVisibility": "En ny bild är privat från början: bara du hittar den i listorna. Dela den med en länk, eller välj Offentlig så att andra kan hitta den.",
     "roundVisibility": "Varje spel är offentligt eller privat. Alla som har länken till en utmaning kan ändå se det.",
     "card": "Tryck på en bild för att spela den som pussel.",
     "quick": "Visa bara favoriter, lösta eller stjärnmärkta bilder, och välj hur stora rutorna är, och öppna filtret med tratten.",
@@ -464,13 +463,34 @@
     "publishList": "Det här är det du publicerar. Tryck på en för att ändra den, eller gör en ny.",
     "publishForm": "Fyll i formuläret och spara. Orden översätts till alla språk.",
     "packagePictures": "Ladda upp bilder till paketet, eller flytta dina egna bilder in i det.",
-    "infoMenu": "Menyn visar alla infosidor: välkommen, hjälp, om, villkor och integritet.",
-    "welcome": "Välkommen! Tryck på Spela för att se bilderna och välja en.",
+    "infoMenu": "Menyn visar alla infosidor: hjälp, om, villkor och integritet.",
     "of": "{{ n }} av {{ total }}",
     "next": "Nästa",
     "back": "Tillbaka",
     "dontShow": "Visa inte de här tipsen igen",
     "label": "Tips",
-    "switch": "Visa tips"
+    "switch": "Visa tips",
+    "accountShare": "Det här är ett konto: dess bilder, paket och spel. Dela skickar andra hit.",
+    "following": "Det här är kontona och bilderna du följer. De finns på din startsida."
+  },
+  "owner": {
+    "yours": "Dina offentliga sidor:",
+    "none": "Den sidan finns inte.",
+    "home": "Visa startsidan",
+    "empty": "Inget att visa här ännu.",
+    "from": "Här är en fin bild från {{name}}. Mycket nöje med pusslet!",
+    "fromPackage": "Ett helt paket med bilder från {{name}}. Ha så kul!",
+    "seeFeed": "Upptäck mer från {{name}}"
+  },
+  "following": "Jag följer",
+  "follow": {
+    "off": "Följ",
+    "on": "Följer",
+    "needsAccount": "Skapa ett konto för att följa. Det du följer finns sedan på din startsida.",
+    "failed": "Det gick inte att läsa. Försök igen.",
+    "accounts": "Konton",
+    "pictures": "Bilder",
+    "none": "Du följer ingenting än. Tryck på Följ på en bild eller på ett kontos sida.",
+    "theirs": "Följer det här kontot"
   }
 }

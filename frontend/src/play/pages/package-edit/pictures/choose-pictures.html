@@ -2,7 +2,7 @@
   @if (open()) {
     <h3 class="subsection-title mb-1">{{ t('play.feed.chooseMine') || 'Choose from your pictures' }}</h3>
     <!-- said before anything is done: the picture itself goes into the package -->
-    <p class="text-body-secondary small">{{ t('play.feed.chooseMoves') || 'A chosen picture moves into the package: it becomes public, leaves the general list, and only those who have the package can play it.' }}</p>
+    <p class="text-body-secondary small">{{ t('play.feed.chooseMoves') || 'A chosen picture moves into the package: it becomes Public, leaves the general list, and only those who have the package can play it.' }}</p>
     @if (loadFailed()) {
       <div class="alert alert-warning py-2 small" role="alert">{{ t('play.feed.chooseLoadFailed') || 'Your pictures could not be read: try again.' }}</div>
     }
@@ -28,7 +28,7 @@
           }
         </div>
       } @else if (!hasMore()) {
-        <p class="text-body-secondary">{{ t('play.feed.chooseNone') || 'You have no pictures to choose: only pictures that are in no package can be chosen.' }}</p>
+        <p class="text-body-secondary">{{ t('play.feed.chooseNone') || 'You have no pictures to choose: pictures in a package or on the front page cannot be chosen.' }}</p>
       }
     }
     @if (hasMore()) {

@@ -113,15 +113,16 @@ export class FeedService {
       if (name !== 'page') question = question.set(name, text);
     }
     // the same question by the same account, within a minute: the answer that was kept; **any change of the filter or the choice drops all that was kept** (`homeCache`, `keepFor`)
-    keepFor(`${storedUserId() ?? ''}:${question.toString()}`);
+    // (the page of one account is not kept, and leaves what is kept of the home page as it is)
+    if (!request.account) keepFor(`${storedUserId() ?? ''}:${question.toString()}`);
     const key = `home:${storedUserId() ?? ''}:${params.toString()}`;
-    const kept = homeCache.get(key) as { tiles: HomeTile[]; hasMore: boolean } | undefined;
+    const kept = request.account ? undefined : (homeCache.get(key) as { tiles: HomeTile[]; hasMore: boolean } | undefined);
     if (kept) return kept;
     const asked = homeCache.generation();
     const found = await firstValueFrom(this.http.get<{ entries: ({ picture: JigsawSummary } | { tile: FeedItemData; at: number })[]; hasMore: boolean }>(`${environment.jigsawApi}/jigsaw-search/home`, { params }));
     const tiles = found.entries.map((entry) => ('picture' in entry ? { key: `picture:${entry.picture.id}`, item: PictureItem.from(entry.picture) } : { key: entry.tile.id, item: FeedItems.of(entry.tile) }));
     const answer = { tiles, hasMore: found.hasMore };
-    homeCache.set(key, answer, asked); // (not kept when a write cleared the cache while this was on its way)
+    if (!request.account) homeCache.set(key, answer, asked); // (not kept when a write cleared the cache while this was on its way)
     return answer;
   }
 }

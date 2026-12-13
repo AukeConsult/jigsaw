@@ -21,7 +21,7 @@ import { PaymentsService, mayOffer } from '../payments.service';
             @if (o.state === 'licensed') {
               {{ o.boughtAt ? (t('payments.licensedSince', { date: day(o.boughtAt) }) || 'This account has the full license, since ' + day(o.boughtAt) + '.') : (t('payments.licensed') || 'This account has the full license.') }}
             } @else {
-              {{ t('payments.cardNote') || 'More private pictures, and a picture a day on the home page. You pay once.' }}
+              {{ t('payments.cardNote') || 'Room for more pictures of your own. You pay once.' }}
             }
           </span>
         </span>

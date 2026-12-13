@@ -17,7 +17,7 @@ import { Revealed } from '../../../app/load-more/revealed';
 const STATUSES = ['', 'upcoming', 'active', 'expired'] as const;
 
 /**
- * The page of the routes `/play/mine/info` and `/play/mine/offers` (the route data `kind` says which): **the tiles of the home page that the account has written**, for a publisher or an admin (an admin sees every tile).
+ * The page of the routes `/play/mine/info` and `/play/mine/offers` (the route data `kind` says which): **the tiles of the home page that the account has written**, for an admin (a publisher has the list of their packages; an admin sees every tile).
  * A search box, a filter on the status (upcoming, active, expired), a row for each tile with its title in the language that is chosen, its dates and its status, and Edit and Delete; the button Add makes a new one.
  * The words are written in one language and the AI makes the other languages when a tile is saved, so a tile is found by the words of any of them.
  */

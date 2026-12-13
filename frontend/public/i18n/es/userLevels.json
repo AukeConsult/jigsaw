@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Juega y crea puzles privados u ocultos.",
-    "publisher": "También hace públicos los puzles.",
+    "publisher": "También crea paquetes y sube muchas imágenes a la vez.",
     "admin": "También cambia y borra todo, ve los puzles privados y fija los niveles."
   },
   "needsLogin": "La cuenta está abierta a todos: solo puede ser usuario.",
@@ -39,7 +39,23 @@
     "more": "Nombre y categorías",
     "name": "Nombre",
     "couldNotSave": "No se pudo guardar: inténtalo de nuevo.",
-    "notTranslated": "Guardado, pero ahora no se pudieron traducir los demás idiomas."
+    "notTranslated": "Guardado, pero ahora no se pudieron traducir los demás idiomas.",
+    "front": "Portada"
   },
-  "backToApp": "Volver a la aplicación"
+  "backToApp": "Volver a la aplicación",
+  "review": {
+    "title": "Revisión",
+    "intro": "Pon en la portada lo que deba mostrarse allí. El resto sigue como pública: otros la encuentran igualmente.",
+    "pictures": "Imágenes",
+    "packages": "Paquetes",
+    "show": "Mostrar",
+    "account": "Cuenta",
+    "allAccounts": "Todas las cuentas",
+    "all": "Todo",
+    "waiting": "No está en la portada",
+    "none": "No hay nada que mirar.",
+    "noneWaiting": "No hay nada esperando.",
+    "reading": "Leyendo…",
+    "couldNotRead": "No se pudo leer la lista: inténtalo de nuevo."
+  }
 }

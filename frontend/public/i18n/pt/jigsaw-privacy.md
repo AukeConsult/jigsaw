@@ -26,7 +26,7 @@ Esta declaração abrange o site e as aplicações Android, iPhone e Windows, qu
 
 **As suas imagens:** a imagem tal como a cortou, uma cópia pequena, **a imagem inteira que adicionou** (para a poder cortar de novo), o nome do ficheiro que escolheu, o seu nome, descrição, categorias, traduções, tamanho, quem a pode ver, a sua conta e datas. O que a câmara escreveu no ficheiro, como o local onde foi tirada, não é guardado pela aplicação.
 
-**Quando joga:** os seus jogos (onde estão as peças, tempos, se concluídos ou privados), favoritos, os pacotes que adicionou ou comprou (data e preço; hoje não se cobra nada pelos pacotes), o que publica como publicador e um registo de quanto a IA foi usada para as suas imagens.
+**Quando joga:** os seus jogos (onde estão as peças, tempos, se concluídos ou privados), favoritos, os pacotes que adicionou ou comprou (data e preço; hoje não se cobra nada pelos pacotes), o que publica como publicador e um registo de quanto a IA foi usada para as suas imagens. Guardamos também as contas e imagens que segue, incluindo as que passa a seguir ao começar a jogar uma imagem da página de uma conta. Isto só lhe é mostrado a si, e ninguém é avisado de que o segue.
 
 **Se pagar a licença completa**, paga no formulário da Stripe: nunca recebemos nem guardamos o número do seu cartão. Mantemos um registo do dinheiro: o id do pagamento na Stripe, o id da sua conta, o que foi comprado, o valor e a moeda, se foi pago ou reembolsado, e quando. A sua conta guarda que tem a licença e desde quando. Também guarda quando tornou pública uma imagem com a licença pela última vez. Só você é informado disso.
 
@@ -38,11 +38,12 @@ Esta declaração abrange o site e as aplicações Android, iPhone e Windows, qu
 
 **Uma conta sem início de sessão está aberta.** Qualquer pessoa pode escolher uma conta com nome e sem início de sessão na lista da página da conta, ver tudo o que contém, incluindo imagens privadas, alterá-la e eliminá-la. **Uma conta só é privada depois de a verificar com um início de sessão.** Uma conta de convidado sem nome não está nessa lista e só é usada a partir do seu navegador.
 
-**O que qualquer pessoa pode ver sobre uma conta com nome**, também uma com início de sessão: o seu nome, alcunha, imagem, o que escreveu sobre si, idioma, definições (incluindo o seu filtro de imagens), quando foi criada e usada pela última vez, o seu nível e se precisa de um início de sessão. O seu endereço de e-mail, número de telefone e país não estão entre estes. Quem iniciou sessão na mesma conta vê o nome, o endereço de e-mail, a imagem de perfil e os últimos quatro dígitos de um número de telefone uns dos outros.
+**O que qualquer pessoa pode ver sobre uma conta com nome**, também uma com início de sessão: o seu nome, alcunha, imagem, o que escreveu sobre si, idioma, definições (incluindo o seu filtro de imagens), quando foi criada e usada pela última vez, o seu nível e se precisa de um início de sessão. O seu endereço de e-mail, número de telefone e país não estão entre estes. Quem iniciou sessão na mesma conta vê o nome, o endereço de e-mail, a imagem de perfil e os últimos quatro dígitos de um número de telefone uns dos outros. As suas imagens, pacotes e jogos da página principal ou públicos aparecem também juntos na sua própria página (o endereço tem o seu alias), que qualquer pessoa pode ver.
 
 **Imagens**
 
-- **Públicas:** todos, com o seu nome ou alcunha.
+- **Página inicial:** todos, com o seu nome ou alcunha. Só um administrador a retira da página inicial; você pode eliminá-la.
+- **Pública:** todos, com o seu nome ou alcunha, mas não na página inicial.
 - **Privadas:** você, as pessoas que têm um jogo nelas, quem receber a ligação para elas e os administradores.
 - **Ocultas:** você, as pessoas que têm um jogo nelas e os administradores.
 
@@ -119,4 +120,4 @@ Tem de ter pelo menos **13** anos para ter uma conta e iniciar sessão. Uma cria
 
 Podemos alterar esta declaração. A versão mais recente está sempre na aplicação.
 
-*Última atualização: 12 de dezembro de 2026*
+*Última atualização: 13 de dezembro de 2026*

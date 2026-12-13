@@ -26,7 +26,7 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 **Kuvasi:** rajaamasi kuva, pieni kopio, **koko lisäämäsi kuva** (jotta voit rajata sen uudelleen), valitsemasi tiedoston nimi, kuvan nimi, kuvaus, luokat, käännökset, koko, kuka saa nähdä sen, tilisi ja päivämäärät. Sitä, mitä kamera kirjoitti tiedostoon, esimerkiksi kuvauspaikkaa, sovellus ei tallenna.
 
-**Pelaamisesi:** pelisi (missä palat ovat, ajat, onko ratkaistu tai yksityinen), suosikit, lisäämäsi tai ostamasi paketit (päivämäärä ja hinta; paketeista ei nyt veloiteta mitään), mitä julkaiset julkaisijana sekä tieto siitä, kuinka paljon tekoälyä on käytetty kuviisi.
+**Pelaamisesi:** pelisi (missä palat ovat, ajat, onko ratkaistu tai yksityinen), suosikit, lisäämäsi tai ostamasi paketit (päivämäärä ja hinta; paketeista ei nyt veloiteta mitään), mitä julkaiset julkaisijana sekä tieto siitä, kuinka paljon tekoälyä on käytetty kuviisi. Tallennamme myös, mitä tilejä ja kuvia seuraat, myös ne, joita alat seurata, kun alat pelata kuvaa tilin sivulta. Tämä näytetään vain sinulle, eikä kenellekään ilmoiteta, että seuraat häntä.
 
 **Jos maksat täydestä lisenssistä**, maksat Stripen lomakkeella: emme koskaan saa emmekä säilytä kortin numeroa. Pidämme kirjaa rahasta: maksun tunnus Stripessä, tilisi tunnus, mitä ostettiin, summa ja valuutta, maksettiinko vai hyvitettiinkö, ja milloin. Tilisi muistaa, että sillä on lisenssi ja mistä lähtien. Se muistaa myös, milloin viimeksi teit kuvan julkiseksi lisenssillä. Se kerrotaan vain sinulle.
 
@@ -38,11 +38,12 @@ Seloste koskee verkkosivustoa sekä Android-, iPhone- ja Windows-sovelluksia, jo
 
 **Tili ilman kirjautumista on avoin.** Kuka tahansa voi valita tilisivun luettelosta nimellisen tilin, jolla ei ole kirjautumista, nähdä kaiken siinä, myös yksityiset kuvat, muuttaa sitä ja poistaa sen. **Tili on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.** Nimetön vierastili ei ole luettelossa, ja sitä käytetään vain sinun selaimestasi.
 
-**Mitä kuka tahansa näkee nimellisestä tilistä**, myös kirjautumisella suojatusta: nimi, alias, kuva, mitä olet kirjoittanut itsestäsi, kieli, asetukset (myös kuvasuodatin), milloin tili tehtiin ja sitä viimeksi käytettiin, sen taso ja vaatiiko se kirjautumisen. Sähköpostiosoitteesi, puhelinnumerosi ja maasi eivät kuulu näihin. Samalle tilille kirjautuneet näkevät toistensa nimen, sähköpostiosoitteen, profiilikuvan ja puhelinnumeron neljä viimeistä numeroa.
+**Mitä kuka tahansa näkee nimellisestä tilistä**, myös kirjautumisella suojatusta: nimi, alias, kuva, mitä olet kirjoittanut itsestäsi, kieli, asetukset (myös kuvasuodatin), milloin tili tehtiin ja sitä viimeksi käytettiin, sen taso ja vaatiiko se kirjautumisen. Sähköpostiosoitteesi, puhelinnumerosi ja maasi eivät kuulu näihin. Samalle tilille kirjautuneet näkevät toistensa nimen, sähköpostiosoitteen, profiilikuvan ja puhelinnumeron neljä viimeistä numeroa. Etusivulla olevat ja julkiset kuvasi, pakettisi ja pelisi näytetään myös koottuina omalla sivullasi (sen osoitteessa on aliaksesi), jonka kaikki näkevät.
 
 **Kuvat**
 
-- **Julkinen:** kaikki, nimesi tai aliaksesi kanssa.
+- **Etusivu:** kaikki, nimesi tai aliaksesi kanssa. Vain ylläpitäjä poistaa sen etusivulta; voit poistaa sen kokonaan.
+- **Julkinen:** kaikki, nimesi tai aliaksesi kanssa, mutta ei etusivulla.
 - **Yksityinen:** sinä, ne joilla on siitä peli, kaikki joille lähetät linkin, ja ylläpitäjät.
 - **Piilotettu:** sinä, ne joilla on siitä peli, ja ylläpitäjät.
 
@@ -119,4 +120,4 @@ Sinun on oltava vähintään **13-vuotias**, jotta voit pitää tiliä ja kirjau
 
 Voimme muuttaa selostetta. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 12. joulukuuta 2026*
+*Päivitetty viimeksi: 13. joulukuuta 2026*

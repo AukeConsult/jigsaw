@@ -30,7 +30,7 @@ describe("the reasons a person can meet", () => {
       const values = Object.fromEntries(holes(REASONS[key]).map((hole, i) => [hole.slice(2, -2), 7 + i]));
       expect(Reasons.read(Reasons.say(key, values)), key).toEqual({ key, values: Object.fromEntries(Object.entries(values).map(([name, n]) => [name, String(n)])) });
     }
-    expect(Reasons.read(AccountLimits.recommendedError(99))?.key).toBe("recommendedFull");
+    expect(Reasons.read(AccountLimits.privateError("user", "owner", 99))?.key).toBe("privateFull");
     expect(Reasons.read("The grid must be a whole number.")).toBeNull();
     expect(Reasons.read("")).toBeNull();
   });

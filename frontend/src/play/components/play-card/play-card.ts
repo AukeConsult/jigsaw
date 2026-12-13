@@ -6,20 +6,22 @@ import { ArrivingPicture } from '../../../app/core/arriving-picture';
 import { AccountAliases } from '../../../app/jigsaw/account-aliases';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
 import { FavoritesService } from '../../../app/jigsaw/favorites.service';
+import { FollowButton } from '../../../app/jigsaw/follow-button/follow-button';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
 import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { snapLevelOfJigsaw } from '../../../app/jigsaw/snap-level';
 import { SolvedService } from '../../../app/jigsaw/solved.service';
 import { pieceGrid } from '../../../app/models/shared/jigsaw';
-import { JigsawCategories } from '../../../app/models/shared/category';
 import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
+import { JigsawVisibilities } from '../../../app/models/shared/jigsaw-settings';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { RoundsStar } from '../rounds-star/rounds-star';
+import { SharePicture } from '../share-picture/share-picture';
 
 /** One jigsaw as a card: its picture, the name, for a ready jigsaw the pieces and the difficulty, and the details; how much of this is shown is the player's choice (`TileDetails`). Press it to open its puzzle, or, for a picture, the start of a round. On the home page (`wholeCard`) a press anywhere on the card does that, not only on the picture or the name; it is the same for everybody, also for who may change the picture (the page it opens leads on to that). */
 @Component({
   selector: 'play-card',
-  imports: [TranslocoDirective, RouterLink, DatePipe, CategoryTags, ArrivingPicture, RoundsStar],
+  imports: [TranslocoDirective, RouterLink, DatePipe, CategoryTags, ArrivingPicture, RoundsStar, SharePicture, FollowButton],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawCategories')],
   templateUrl: './play-card.html',
   host: { class: 'd-block h-100' },
@@ -37,6 +39,8 @@ export class PlayCard {
   readonly wholeCard = input(false);
   /** the alias of the account the picture is from is stamped on it (not where the page says it once for all of them) */
   readonly stamp = input(true);
+  /** the card is in the feed of an account (`/play/<alias>/list`): a small Share over the lower left corner of the picture, no heart (Follow is there as elsewhere), and the picture is followed when it is played from here */
+  readonly fromFeed = input(false);
   /** the card is in the detail of this package: a press opens the page of the picture ready to be changed, not the start of a round */
   readonly editIn = input<string | null>(null);
   /** the card is on the page of this package and who looks owns the package: a press opens the page of the picture (to look at it and change it), with the way back to the package */
@@ -55,7 +59,7 @@ export class PlayCard {
 
   /** A press on the card beside its buttons and links: where the whole card is pressed (the home page) it is as a press on the picture. */
   protected pressedBeside(event: MouseEvent): void {
-    if (this.wholeCard() && !(event.target as Element).closest('button, a')) this.show();
+    if (this.wholeCard() && !(event.target as Element).closest('button, a, .share-menu, app-follow-button')) this.show();
   }
 
   /** The card was pressed: it opens the page before the puzzle (`/play/round/:id`): a ready jigsaw is looked at there, and a picture, which is cut in each round, has its round chosen. */
@@ -64,7 +68,7 @@ export class PlayCard {
     if (pack) return void this.router.navigate(['/play/mine/picture', this.jigsaw().id], { queryParams: { package: pack } });
     const owned = this.ownedIn();
     if (owned) return void this.router.navigate(['/play/mine/picture', this.jigsaw().id], { queryParams: { view: owned } });
-    void this.router.navigate(['/play/round', this.jigsaw().id]);
+    void this.router.navigate(['/play/round', this.jigsaw().id], this.fromFeed() ? { queryParams: { feed: 1 } } : {});
   }
   protected readonly pictureUrl = computed(() => this.images.thumbUrl(this.jigsaw()));
   /** the name and the description in the reader's language */
@@ -76,10 +80,11 @@ export class PlayCard {
     const grid = pieceGrid(j.width, j.height, j.gridSize);
     return grid.columns * grid.rows;
   });
-  /** it is in the category Recommended: a star in the top left corner of the picture says so */
-  protected readonly isRecommended = computed(() => JigsawCategories.isChosen(this.jigsaw().categories ?? [], 'recommended'));
   /** the user has solved this jigsaw: a small mark in the corner of the picture says so */
   protected readonly isSolved = computed(() => this.solved.isSolved(this.jigsaw().id));
+  protected readonly hearted = computed(() => !this.fromFeed() && this.favorites.available());
+  /** Follow beside the heart (in its corner where there is none): a picture of its own (in no package) that others may see, also for somebody with no account, who is then asked for one */
+  protected readonly followable = computed(() => !this.jigsaw().packageId && !JigsawVisibilities.restricted(this.jigsaw().visibility));
   protected readonly favorite = computed(() => this.favorites.isFavorite(this.jigsaw().id));
   protected readonly level = computed(() => snapLevelOfJigsaw(this.jigsaw()));
   /** the alias of the account the picture is from, or '' */

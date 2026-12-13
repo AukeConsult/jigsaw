@@ -4,8 +4,8 @@ import { LicenseOffer } from '../models/shared/payment';
 import { PaymentsService } from './payments.service';
 
 /**
- * **The license of the account that plays**, as the pages that have its limits need it (the picture limit, who sees a picture, My pictures). Nothing is read by itself: a page calls `refresh()` when it
- * is shown, and again after something that may have used the license's turn to make a picture public. Until it is read the account counts as having none: the API says what it allows anyway.
+ * **The license of the account that plays**, as the pages that have its limits need it (the picture limit). Nothing is read by itself: a page calls `refresh()` when it
+ * is shown. Until it is read the account counts as having none: the API says what it allows anyway.
  */
 @Injectable({ providedIn: 'root' })
 export class AccountLicense {
@@ -20,8 +20,6 @@ export class AccountLicense {
     return read && read.account === (this.users.acting()?.id ?? null) ? read.offer : null;
   });
   readonly licensed = computed(() => this.offer()?.state === 'licensed');
-  /** it has the license, and its turn of the day is free */
-  readonly mayPublish = computed(() => this.licensed() && !this.offer()?.publishAgainAt);
 
   async refresh(): Promise<void> {
     const account = this.users.acting()?.id ?? null;

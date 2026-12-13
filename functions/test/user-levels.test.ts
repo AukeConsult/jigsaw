@@ -2,9 +2,9 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { AccountDirectory, AccountStore, TokenVerifier } from "../src/logons";
-import { JigsawCut, JigsawPieces, JigsawSpec, JigsawUsers, LogonAccounts, UserLevels } from "../src/models";
+import { JigsawCut, JigsawPieces, JigsawSpec, JigsawUsers, LogonAccounts, UserLevels, REASONS } from "../src/models";
 import type { LogonToken } from "../src/models";
-import { TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryCodes, memoryPlays, memoryThumbs, memoryUsers, noTiles } from "./memory-plays";
+import { memoryFollows, TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryCodes, memoryPlays, memoryThumbs, memoryUsers, noTiles } from "./memory-plays";
 
 // The level of an account: user, publisher or admin. It counts only for an account that needs a login (the header `X-Jigsaw-User` is not a lock for one that does not), the gate has seen that the
 // login may act as it, and only an admin sets levels. No test calls Firebase: tokens are fakes.
@@ -44,15 +44,23 @@ describe("UserLevels (the model)", () => {
     expect(UserLevels.of(null)).toBe("user");
   });
 
-  it("lets only a publisher make a jigsaw public, and lets one that is public stay so", () => {
-    expect(UserLevels.publishError("user", undefined, null)).toMatch(/publisher/); // none says public
-    expect(UserLevels.publishError("user", "everyone", null)).toMatch(/publisher/);
-    expect(UserLevels.publishError("user", "owner", null)).toBe("");
-    expect(UserLevels.publishError("user", "hidden", { visibility: "everyone" })).toBe("");
-    expect(UserLevels.publishError("user", "everyone", { visibility: "hidden" })).toMatch(/publisher/);
-    expect(UserLevels.publishError("user", undefined, { visibility: "owner" })).toMatch(/publisher/);
-    expect(UserLevels.publishError("user", "everyone", { visibility: undefined })).toBe(""); // public already
-    expect(UserLevels.publishError("publisher", "everyone", null)).toBe("");
+  it("lets only an admin make something public, and only an account with a sign-in make it owner public", () => {
+    const error = UserLevels.visibilityError;
+    for (const level of ["user", "publisher"] as const) {
+      expect(error(level, undefined, null, true)).toBe(REASONS.publicByAdmin); // none says public
+      expect(error(level, "everyone", { visibility: "shared" }, true)).toBe(REASONS.publicByAdmin);
+      expect(error(level, "everyone", { visibility: undefined }, true)).toBe(""); // public already
+      expect(error(level, "shared", { visibility: undefined }, true)).toBe(REASONS.frontByAdmin); // and only an admin takes it down
+      expect(error(level, "owner", { visibility: "everyone" }, true)).toBe(REASONS.frontByAdmin);
+      expect(error(level, "owner", { visibility: undefined, packageId: "k" } as { visibility?: string }, true)).toBe(""); // a picture of a package is not there by itself
+      expect(error(level, "shared", null, true)).toBe("");
+      expect(error(level, "owner", null, false)).toBe("");
+      expect(error(level, "hidden", { visibility: "shared" }, false)).toBe("");
+    }
+    expect(error("user", "shared", null, false)).toBe(REASONS.sharedNeedsSignIn);
+    expect(error("user", "shared", { visibility: "owner" }, false)).toBe(REASONS.sharedNeedsSignIn);
+    expect(error("publisher", "shared", null, false)).toBe(""); // a publisher has a sign-in by being one
+    expect(error("admin", "everyone", null, false)).toBe("");
   });
 
   it("does not let the last admin step down", () => {
@@ -76,7 +84,7 @@ async function setup() {
   const jigsaws = memoryJigsaws();
   const pieces = memoryPieces();
   const plays = memoryPlays();
-  const app = createJigsawApp({ challenges: memoryChallenges(), ...noTiles(), users, plays, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), shareSecret: TEST_KEY_SECRET, accountPictures: memoryImages(), favorites: memoryFavorites(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { codes: memoryCodes(), verifier, accounts, directory } });
+  const app = createJigsawApp({ follows: memoryFollows(), challenges: memoryChallenges(), ...noTiles(), users, plays, jigsaw: jigsaws, jigsawPieces: pieces, jigsawExists: async (id) => (await jigsaws.list()).some((j) => j.id === id), shareSecret: TEST_KEY_SECRET, accountPictures: memoryImages(), favorites: memoryFavorites(), jigsawImages: memoryImages(), jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(), jigsawSearch: { load: async () => jigsaws.list(), ofOwner: async (u) => (await jigsaws.list()).filter((j) => j.ownerUid === u), forget() {} }, logons: { codes: memoryCodes(), verifier, accounts, directory } });
   for (const [id, uid] of [["boss", "fb-boss"], ["boss2", "fb-boss2"], ["pub", "fb-pub"], ["plain", "fb-plain"]]) await users.changeLogons(id, () => [uid]);
   await users.update("boss", { level: "admin" });
   await users.update("boss2", { level: "admin" });
@@ -118,13 +126,13 @@ describe("an admin inside an account (what the page shows)", () => {
 });
 
 describe("who may make a jigsaw public", () => {
-  it("is a publisher or an admin: an account makes private or hidden jigsaws", async () => {
+  it("is an admin: an account and a publisher make owner public, private or hidden ones", async () => {
     const { make } = await setup();
-    expect((await make("plain", "plain")).status).toBe(403); // none says public
-    expect((await make("plain", "plain", { visibility: "everyone" })).status).toBe(403);
-    expect((await make("plain", "plain", { visibility: "owner" })).status).toBe(201);
-    expect((await make("plain", "plain", { visibility: "hidden" })).status).toBe(201);
-    expect((await make("pub", "pub")).status).toBe(201);
+    for (const who of ["plain", "pub"]) {
+      expect((await make(who, who)).status).toBe(403); // none says public
+      expect((await make(who, who, { visibility: "everyone" })).status).toBe(403);
+      for (const visibility of ["shared", "owner", "hidden"]) expect((await make(who, who, { visibility })).status, visibility).toBe(201);
+    }
     expect((await make("boss", "boss")).status).toBe(201);
   });
 
@@ -133,13 +141,13 @@ describe("who may make a jigsaw public", () => {
     expect((await make("free", undefined)).status).toBe(403);
   });
 
-  it("lets a plain account keep a public jigsaw public, but not make a private one public", async () => {
+  it("lets an account keep a public jigsaw public, but not make another public", async () => {
     const { make, call, settings } = await setup();
-    const open = (await make("pub", "pub")).body as JigsawSpec;
+    const open = (await make("boss", "boss")).body as JigsawSpec;
     const mine = (await make("plain", "plain", { visibility: "owner" })).body as JigsawSpec;
     const put = (id: string, as: string, extra: Record<string, unknown>) => call("put", `/jigsaw/${id}`, as, as).send({ ...settings, ownerUid: as, ...extra });
     // a public jigsaw that was handed over to a plain account keeps its visibility when the name is changed
-    expect((await put(open.id, "pub", { name: "Handed over", ownerUid: "plain" })).status).toBe(200);
+    expect((await put(open.id, "boss", { name: "Handed over", ownerUid: "plain" })).status).toBe(200);
     expect((await put(open.id, "plain", { name: "New name" })).status).toBe(200);
     expect((await put(mine.id, "plain", { name: "x" })).status).toBe(403); // saying nothing is public
     expect((await put(mine.id, "plain", { name: "x", visibility: "everyone" })).status).toBe(403);
@@ -150,7 +158,7 @@ describe("who may make a jigsaw public", () => {
 describe("what an admin may do with what is not theirs", () => {
   it("changes and deletes any jigsaw; others cannot", async () => {
     const { make, call, settings } = await setup();
-    const theirs = (await make("pub", "pub")).body as JigsawSpec;
+    const theirs = (await make("pub", "pub", { visibility: "shared" })).body as JigsawSpec;
     const change = { ...settings, name: "Renamed", ownerUid: "pub" };
     expect((await call("put", `/jigsaw/${theirs.id}`, "plain", "plain").send(change)).status).toBe(403);
     expect((await call("delete", `/jigsaw/${theirs.id}`, "plain", "plain")).status).toBe(403);
@@ -161,7 +169,7 @@ describe("what an admin may do with what is not theirs", () => {
 
   it("is not an admin by sending the id of one: the login is asked for, and an account that needs none has no level", async () => {
     const { make, call, settings } = await setup();
-    const theirs = (await make("pub", "pub")).body as JigsawSpec;
+    const theirs = (await make("pub", "pub", { visibility: "shared" })).body as JigsawSpec;
     expect((await call("delete", `/jigsaw/${theirs.id}`, "boss")).status).toBe(401); // no token: the gate
     expect((await call("delete", `/jigsaw/${theirs.id}`, "boss", "plain")).status).toBe(403); // another login
     expect((await call("delete", `/jigsaw/${theirs.id}`, "free")).status).toBe(403); // asks no login, and is a plain account
@@ -207,7 +215,7 @@ describe("what an admin may do with what is not theirs", () => {
     const { app, make, call, pieces } = await setup();
     const cut = JigsawCut.cut(200, 150, 50, () => 0.3);
     if ("error" in cut) throw new Error(cut.error);
-    const made = (await make("pub", "pub")).body as JigsawSpec;
+    const made = (await make("pub", "pub", { visibility: "shared" })).body as JigsawSpec;
     await pieces.replaceAll(made.id, cut.placed.flatMap((p) => JigsawPieces.of(p, cut.columns) ?? []), new Map());
     const round = (await request(app).post(`/jigsaw/api/jigsaw/${made.id}/plays`).set("X-Jigsaw-User", "plain").set("Authorization", "Bearer plain").send({ userId: "plain" })).body as { id: string };
     expect(round.id).toBeTruthy();
@@ -229,12 +237,12 @@ describe("setting a level", () => {
   it("gives an account a level at once, and the account then may do what it brings", async () => {
     const { call, make } = await setup();
     expect((await make("plain", "plain")).status).toBe(403);
-    const set = await call("put", "/jigsaw-levels/plain", "boss", "boss").send({ level: "publisher" });
+    const set = await call("put", "/jigsaw-levels/plain", "boss", "boss").send({ level: "admin" });
     expect(set.status).toBe(200);
-    expect(set.body).toMatchObject({ id: "plain", level: "publisher", protected: true });
+    expect(set.body).toMatchObject({ id: "plain", level: "admin", protected: true });
     expect(set.body).not.toHaveProperty("firebaseUids");
     expect((await make("plain", "plain")).status).toBe(201);
-    expect((await call("get", "/jigsaw-users/plain")).body.level).toBe("publisher"); // the list tells the level
+    expect((await call("get", "/jigsaw-users/plain")).body.level).toBe("admin"); // the list tells the level
     const back = await call("put", "/jigsaw-levels/plain", "boss", "boss").send({ level: "user" });
     expect(back.body.level).toBeUndefined();
     expect((await make("plain", "plain")).status).toBe(403);
@@ -303,7 +311,7 @@ describe("setting a level while there is no admin", () => {
   it("is open to any account that exists, so the first admin can be made; once there is one it is for admins only", async () => {
     const users = memoryUsers("ann", "bob", "cy");
     for (const [id, uid] of [["ann", "fb-boss"], ["bob", "fb-pub"]]) await users.changeLogons(id, () => [uid]);
-    const app = createJigsawApp({ challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { codes: memoryCodes(), verifier, accounts, directory } });
+    const app = createJigsawApp({ follows: memoryFollows(), challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { codes: memoryCodes(), verifier, accounts, directory } });
     const put = (target: string, level: string, as: string | undefined, token?: string) => {
       const r = request(app).put(`/jigsaw/api/jigsaw-levels/${target}`);
       if (as) r.set("X-Jigsaw-User", as);
@@ -325,7 +333,7 @@ describe("setting a level while there is no admin", () => {
   it("does not count an admin on paper (an account that needs no login) as an admin", async () => {
     const users = memoryUsers("ann");
     await users.update("ann", { level: "admin" });
-    const app = createJigsawApp({ challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { codes: memoryCodes(), verifier, accounts, directory } });
+    const app = createJigsawApp({ follows: memoryFollows(), challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { codes: memoryCodes(), verifier, accounts, directory } });
     expect((await request(app).get("/jigsaw/api/jigsaw-levels/open")).body.open).toBe(true);
     expect(UserLevels.hasAdmin([{ level: "admin" }])).toBe(false);
     expect(UserLevels.hasAdmin([{ level: "admin", firebaseUids: ["x"] }])).toBe(true);
@@ -391,7 +399,7 @@ describe("an admin acts as another account with nothing but the admin's own logi
   it("is accepted on every call and on every item, once an account is chosen", async () => {
     const { call, make, settings, users } = await setup();
     const secret = (await make("plain", "plain", { visibility: "owner" })).body as JigsawSpec;
-    const open = (await make("pub", "pub")).body as JigsawSpec;
+    const open = (await make("pub", "pub", { visibility: "shared" })).body as JigsawSpec;
     // the admin's own account is the chosen one, and the login is the key
     expect((await call("get", `/jigsaw/${secret.id}`, "boss", "boss")).status).toBe(200); // another's private jigsaw
     expect((await call("put", `/jigsaw/${open.id}`, "boss", "boss").send({ ...settings, ownerUid: "pub", name: "By an admin login" })).status).toBe(200);
@@ -407,7 +415,7 @@ describe("an admin acts as another account with nothing but the admin's own logi
   it("gives no rights while no account is chosen: logging on alone is no choice", async () => {
     const { call, make, settings, users } = await setup();
     const secret = (await make("plain", "plain", { visibility: "owner" })).body as JigsawSpec;
-    const open = (await make("pub", "pub")).body as JigsawSpec;
+    const open = (await make("pub", "pub", { visibility: "shared" })).body as JigsawSpec;
     // the admin's login comes, and no `X-Jigsaw-User`
     expect((await call("get", `/jigsaw/${secret.id}`, undefined, "boss")).status).toBe(404); // another's private jigsaw is not seen
     expect((await call("put", `/jigsaw/${open.id}`, undefined, "boss").send({ ...settings, ownerUid: "pub", name: "No" })).status).not.toBe(200);
@@ -504,7 +512,7 @@ describe("the front page and a private picture of a verified account", () => {
   it("is found on the front page by nobody, not even its own owner when signed in (the front page is public only); the owner finds it among their own pictures", async () => {
     const { call, make } = await setup();
     const secret = (await make("plain", "plain", { visibility: "owner", name: "Only mine" })).body as JigsawSpec;
-    const open = (await make("pub", "pub", { name: "For everybody" })).body as JigsawSpec;
+    const open = (await make("boss", "boss", { name: "For everybody" })).body as JigsawSpec;
     const found = async (as?: string, token?: string) => ((await call("get", "/jigsaw-search/home", as, token)).body.entries as { picture?: JigsawSpec }[]).flatMap((e) => (e.picture ? [e.picture.id] : []));
     expect(await found("plain", "plain")).toEqual([open.id]); // the owner, signed in: only the public one
     expect(((await call("get", "/jigsaw-search/mine", "plain", "plain")).body.items as JigsawSpec[]).map((j) => j.id)).toEqual([secret.id]); // their own list has it
@@ -520,7 +528,7 @@ describe("an account that has just been made an admin", () => {
     const users = memoryUsers("me", "other");
     await users.changeLogons("me", () => ["fb-boss"]);
     await users.changeLogons("other", () => ["fb-pub"]);
-    const app = createJigsawApp({ challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { codes: memoryCodes(), verifier, accounts, directory } });
+    const app = createJigsawApp({ follows: memoryFollows(), challenges: memoryChallenges(), users, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { codes: memoryCodes(), verifier, accounts, directory } });
     const rename = () => request(app).put("/jigsaw/api/jigsaw-users/other").set("X-Jigsaw-User", "me").set("Authorization", "Bearer boss").send({ name: "Renamed" });
     expect((await rename()).status).toBe(403); // no admin yet, and `me` is not one: it is locked to other sign-ins
     // there is no admin at all, so `me` may make itself one (and the gate has just looked at `me`)
@@ -584,7 +592,7 @@ describe("an admin's login cannot leak (every way I could think of to get admin 
     const users = memoryUsers("plain", "other");
     await users.changeLogons("plain", () => ["fb-plain"]);
     const down = { ...users, linkedTo: async () => { throw new Error("the database is not there"); } };
-    const app = createJigsawApp({ challenges: memoryChallenges(), users: down, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { codes: memoryCodes(), verifier, accounts, directory } });
+    const app = createJigsawApp({ follows: memoryFollows(), challenges: memoryChallenges(), users: down, plays: memoryPlays(), jigsaw: memoryJigsaws(), shareSecret: TEST_KEY_SECRET, logons: { codes: memoryCodes(), verifier, accounts, directory } });
     const res = await request(app).put("/jigsaw/api/jigsaw-users/plain").set("X-Jigsaw-User", "plain").set("Authorization", "Bearer boss").send({ name: "Taken" });
     expect(res.status).toBe(503);
     expect((await users.get("plain"))?.name).toBe("Plain");

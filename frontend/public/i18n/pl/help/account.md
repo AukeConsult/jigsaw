@@ -5,7 +5,7 @@ Kto teraz gra i co należy do tego konta.
 - Na górze widać, kto gra; obrazek dla konta dodasz przyciskiem **Prześlij obrazek** w części **Profil**. W części **Profil** są **Nazwa** (widoczna przy twoich grach), **Alias** (widnieje na twoich obrazkach) i **O mnie**, a w części **Język i kraj** **Język** (także ten, w którym zapisywane są nazwy i opisy twoich obrazków) i **Kraj**. Kraj widzisz tylko ty: daje aplikacji język, a twoim pakietom walutę, gdy żadnych nie wybrano.
 - **Zmień konto**, na górze: gdy na tym samym urządzeniu gra kilka osób.
 - **Inne opcje konta**, w ramce twojego logowania: **Dodaj konto z innego logowania** (wpisujesz jego kod) oraz **Utwórz nowe konto**.
-- **Zablokuj to konto nazwą użytkownika i hasłem**, aby korzystać z niego mogła tylko jedna osoba: ty. Do tego czasu konto jest otwarte: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć.
+- **Zablokuj to konto logowaniem**, aby korzystać z niego mogła tylko jedna osoba: ty. Do tego czasu konto jest otwarte: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć.
 - **Dodaj kolejne logowanie**, w części **Logowanie** zablokowanego konta: dostajesz kod. **Kopiuj link** i otwórz go na drugim urządzeniu albo wpisz tam kod (**Mam kod** na stronie logowania). Wystarczy sam kod.
 - **Wyloguj się**, w części **Logowanie**: wracasz na konto, które było używane przed zalogowaniem, to bez imienia, razem z tym, co tam zostało zrobione.
 - **Usuń moje konto**, na dole konta z imieniem: usuwa konto razem z jego obrazkami i grami, na zawsze. Najpierw dowiadujesz się, co zniknie, i aplikacja prosi o potwierdzenie.

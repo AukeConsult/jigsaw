@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawCut, JigsawPiece, JigsawVisibilities, Plays } from "../src/models";
 import type { JigsawSpec, PlaySpec } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // The two lists of rounds (`GET /jigsaw-rounds`), one reader with a scope. `public` (the page `/play/rounds`): the rounds that are not private, of pictures that are neither private nor hidden, the asker's own private ones not either.
 // `mine` (the page `/play/mine/rounds`): all of the asker's own rounds, public and private, and no other player's. The last worked on first.

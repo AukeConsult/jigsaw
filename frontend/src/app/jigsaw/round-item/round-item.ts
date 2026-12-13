@@ -51,6 +51,8 @@ export class RoundItem {
   readonly packaged = input<boolean>();
   /** the rounds of the jigsaw are private (it is private or hidden): there is no choice of who sees this one */
   readonly onlyPrivate = input<boolean>();
+  /** the picture is owner public: that is what a round that is not private is called */
+  readonly ownerPublic = input<boolean>();
   /** the address of the picture of the jigsaw, and its name: for a list of rounds of many jigsaws */
   readonly picture = input<string>();
   readonly name = input<string>();

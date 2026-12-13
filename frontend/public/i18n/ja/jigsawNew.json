@@ -50,7 +50,11 @@
     "large": "大 4:3（1200 × 900）"
   },
   "visibility": "見られる人",
-  "visibilityEveryone": "公開",
+  "visibilityEveryone": "ホームページ",
+  "visibilityShared": "公開",
+  "visibilityFrontLocked": "ホームページに載っているものを変更できるのは管理者だけです。",
+  "visibilitySharedHelp": "ほかの人が見つけて遊べます。ホームページに載せるものは編集者が選びます。",
+  "visibilitySharedSignIn": "公開を選ぶにはサインインしてください",
   "visibilityOwner": "非公開",
   "timed": "タイマー付き",
   "timedHelp": "ゲームごとにかかった時間を時計で計ります。",
@@ -73,8 +77,7 @@
   "kindJigsaw": "カット済みのジグソーパズル",
   "kindJigsawHelp": "ピースの数と難易度を今ここで選びます。",
   "limitCount": "{{ max }} 枚中 {{ count }} 枚の画像を使用中です。",
-  "limitFull": "画像が {{ max }} 枚あります。誰でも使えるアカウントで持てるのはここまでです。ユーザー名とパスワードでアカウントをロックするか、画像を1枚削除してください。",
-  "limitVerify": "ユーザー名とパスワードでこのアカウントをロック",
-  "privateCount": "{{ max }} 枚中 {{ count }} 枚の非公開画像を使用中です。",
-  "privateFull": "非公開の画像が {{ max }} 枚あります。持てるのはここまでです。追加するには、1枚削除してください。"
+  "limitFull": "画像が {{ max }} 枚あります。誰でも使えるアカウントで持てるのはここまでです。サインインでアカウントをロックするか、画像を1枚削除してください。",
+  "limitVerify": "サインインでこのアカウントをロック",
+  "privateFull": "画像が {{ max }} 枚あります。持てるのはここまでです。追加するには、1枚削除してください。"
 }

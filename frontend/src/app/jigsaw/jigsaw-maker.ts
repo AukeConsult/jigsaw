@@ -64,7 +64,7 @@ export class JigsawMaker {
       name: nameOfFile(file.name),
       author: owner.name,
       ownerUid: owner.id,
-      ...(options.packageId ? { packageId: options.packageId } : { visibility: 'owner' as const }), // a picture of a package is public; a jigsaw that is made is private to begin with: its owner looks at it, and makes it public when it is good
+      ...(options.packageId ? { packageId: options.packageId, visibility: 'shared' as const } : { visibility: 'owner' as const }), // a picture of a package is found by who has the package; any other is private to begin with
       ...(options.timed ? {} : { timed: false }),
       pictureName: file.name.slice(0, JIGSAW_MAX_PICTURE_NAME),
       language: options.language,
@@ -123,7 +123,7 @@ export class JigsawMaker {
       author: owner.name,
       ownerUid: owner.id,
       kind: 'picture',
-      ...(options.packageId ? { packageId: options.packageId } : { visibility: 'owner' as const }), // a picture of a package is public (its owner makes the package, and may change it); another is private to begin with: its owner looks at it, and makes it public when it is good
+      ...(options.packageId ? { packageId: options.packageId, visibility: 'shared' as const } : { visibility: 'owner' as const }), // a picture of a package is found by who has the package; any other is private to begin with
       ...(options.timed ? {} : { timed: false }),
       pictureName: file.name.slice(0, JIGSAW_MAX_PICTURE_NAME),
       language: options.language,

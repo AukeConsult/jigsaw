@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Joue et crée des puzzles privés ou cachés.",
-    "publisher": "Rend aussi les puzzles publics.",
+    "publisher": "Crée aussi des packs et téléverse beaucoup d’images à la fois.",
     "admin": "Modifie et supprime aussi tout, voit les puzzles privés et fixe les niveaux."
   },
   "needsLogin": "Le compte est ouvert à tous : il ne peut être qu’utilisateur.",
@@ -39,7 +39,23 @@
     "more": "Nom et catégories",
     "name": "Nom",
     "couldNotSave": "Impossible d'enregistrer : réessayez.",
-    "notTranslated": "Enregistré, mais les autres langues n'ont pas pu être traduites pour le moment."
+    "notTranslated": "Enregistré, mais les autres langues n'ont pas pu être traduites pour le moment.",
+    "front": "Page d’accueil"
   },
-  "backToApp": "Retour à l’application"
+  "backToApp": "Retour à l’application",
+  "review": {
+    "title": "Contrôle",
+    "intro": "Mettez sur la page d’accueil ce qui doit y être montré. Le reste demeure publique : d’autres le trouvent quand même.",
+    "pictures": "Images",
+    "packages": "Packs",
+    "show": "Afficher",
+    "account": "Compte",
+    "allAccounts": "Tous les comptes",
+    "all": "Tout",
+    "waiting": "Pas sur la page d’accueil",
+    "none": "Il n’y a rien à regarder.",
+    "noneWaiting": "Rien n’attend.",
+    "reading": "Lecture…",
+    "couldNotRead": "Impossible de lire la liste : réessayez."
+  }
 }

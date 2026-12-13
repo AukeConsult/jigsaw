@@ -1,8 +1,7 @@
 {
   "title": "Volledige licentie",
   "gives": "Met de volledige licentie kan je account:",
-  "privatePictures": "tot {{ count }} privé-afbeeldingen bewaren",
-  "publishDaily": "tot één afbeelding per dag op de startpagina publiceren",
+  "privatePictures": "tot {{ count }} afbeeldingen bewaren",
   "once": "Je betaalt één keer, en de licentie blijft bij je account.",
   "lookFailed": "De licentie kon niet worden opgezocht.",
   "tryAgain": "Opnieuw proberen",
@@ -28,9 +27,6 @@
   "formLoading": "Het betaalformulier wordt geladen…",
   "formFailed": "Het betaalformulier kon niet worden geladen. Probeer het straks nog eens.",
   "cancel": "Annuleren",
-  "cardNote": "Meer privé-afbeeldingen, en een afbeelding per dag op de startpagina. Je betaalt één keer.",
-  "hintPrivate": "Met de volledige licentie heb je plaats voor {{ count }} privéafbeeldingen",
-  "hintPublish": "Met de volledige licentie kun je één afbeelding per dag openbaar maken",
-  "publishOne": "Met je licentie kun je één afbeelding per dag openbaar maken.",
-  "publishFrom": "Je volgende afbeelding kun je openbaar maken vanaf {{ time }}."
+  "cardNote": "Ruimte voor meer afbeeldingen. Je betaalt één keer.",
+  "hintPrivate": "Met de volledige licentie heb je ruimte voor {{ count }} afbeeldingen"
 }

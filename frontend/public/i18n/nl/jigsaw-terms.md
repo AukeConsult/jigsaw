@@ -47,13 +47,15 @@ Uitgevers mogen foto's in pakketten bundelen en aan andere gebruikers verkopen. 
 
 Je bent verantwoordelijk voor de inhoud en de prijs van je pakketten, en voor eventuele belasting over je inkomsten. Als iemand stelt dat een foto in je pakket zijn of haar rechten schendt, zijn het risico en eventuele claims voor jou, ook terugbetalingen aan kopers.
 
+De redactie van Karin's jigsaw kiest welke afbeeldingen en pakketten op de startpagina staan, en in welke volgorde, en controleert de kwaliteit van de aangeboden foto's. Wat op de startpagina staat, haalt alleen de redactie eraf; je afbeelding of pakket kun je nog steeds verwijderen.
+
 ### Voor kopers
 
 Met de aankoop van een pakket krijg je het recht de foto's ervan in Karin's jigsaw te spelen voor persoonlijk gebruik. Je krijgt geen eigendom van de foto's. Je mag ze niet kopiëren, publiceren, verkopen of doorgeven.
 
 ## 6. De volledige licentie
 
-Een account kan de volledige licentie krijgen door één keer te betalen, tegen de prijs die bij het kopen wordt getoond. Daarmee kan het account tot 250 privé-afbeeldingen bewaren en tot één afbeelding per dag op de startpagina publiceren. Het is geen abonnement: er wordt niets opnieuw afgeschreven.
+Een account kan de volledige licentie krijgen door één keer te betalen, tegen de prijs die bij het kopen wordt getoond. Daarmee kan het account tot 250 afbeeldingen bewaren. Het is geen abonnement: er wordt niets opnieuw afgeschreven.
 
 De licentie hoort bij het account waarvoor ze is gekocht en kan niet naar een ander worden verplaatst. Ze vervalt als het account wordt verwijderd of gesloten. Als de betaling volledig wordt terugbetaald, wordt de licentie ingetrokken.
 
@@ -77,4 +79,4 @@ Als je vindt dat een foto jouw rechten schendt, schrijf dan naar [karinauke2@gma
 
 Wij kunnen deze voorwaarden aanpassen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 7 december 2026*
+*Laatst bijgewerkt: 13 december 2026*

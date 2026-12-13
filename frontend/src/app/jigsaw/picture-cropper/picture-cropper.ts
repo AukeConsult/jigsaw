@@ -1,12 +1,18 @@
-import { Component, computed, effect, input, output, signal, untracked } from '@angular/core';
+import { Component, HostListener, computed, effect, input, output, signal, untracked } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { takenByAnother } from '../../core/one-pointer';
+import { cssNumber } from '../../core/theme';
 import { CropCorner, FreeCrop, PictureCrop, Rotation, SourceRect } from '../../models/shared/geometry';
+import { ScreenShape } from '../../models/shared/screen-shape';
 import { rotatedPicture } from '../fit-picture';
 
 /** The most room the picture gets on the window, in pixels (it is made as big as it can be in this). */
 const MAX_FRAME_W = 720;
 const MAX_FRAME_H = 460;
+/** What the window needs round the picture, in pixels: above and below it (title, help, turning, buttons); beside it on a low screen (padding, gap, corners); and the zoom slider under a frame. */
+const AROUND_TALL = 300;
+const AROUND_LOW = { w: 76, h: 60 };
+const ZOOM_ROW = 40;
 /** The longest side of the picture the window works on: big enough to see, small enough to turn at once. */
 const PREVIEW_SIDE = 1400;
 
@@ -53,16 +59,29 @@ export class PictureCropper {
   readonly crop = signal<PictureCrop | null>(null);
   readonly freeCrop = signal<FreeCrop | null>(null);
 
-  /** how big the frame is on the page: the shape of the picture area, as big as fits in the room and on the window */
+  /** the size of the window, measured again when it is turned or resized */
+  private readonly screen = signal({ width: window.innerWidth, height: window.innerHeight });
+
+  /** the room the picture has: beside the words and buttons on a low and wide screen, between them on another (the two layouts of `.crop-sides` in styles.scss) */
+  private readonly room = computed(() => {
+    const { width, height } = this.screen();
+    const most = height * 0.96; // the window is never higher than this (styles.scss)
+    const low = ScreenShape.lowAndWide(width, height, cssNumber('--app-low-screen', 600));
+    const w = low ? width * 0.96 - cssNumber('--app-crop-side', 304) - AROUND_LOW.w : width - 80;
+    const h = low ? most - AROUND_LOW.h - (this.free() ? 0 : ZOOM_ROW) : most - AROUND_TALL;
+    return { w: Math.min(MAX_FRAME_W, w), h: Math.max(120, Math.min(MAX_FRAME_H, h)) };
+  });
+
+  /** how big the frame is on the page: the shape of the picture area, as big as fits in the room */
   readonly frame = computed(() => {
-    const k = Math.min(MAX_FRAME_W / this.width(), MAX_FRAME_H / this.height(), (window.innerWidth - 80) / this.width());
+    const k = Math.min(this.room().w / this.width(), this.room().h / this.height());
     return { w: Math.max(40, Math.round(this.width() * k)), h: Math.max(30, Math.round(this.height() * k)) };
   });
 
   /** free: how many pixels of the page one pixel of the view is, so the whole picture fits */
   readonly shown = computed(() => {
     const v = this.view();
-    return v ? Math.min(MAX_FRAME_W / v.w, MAX_FRAME_H / v.h, (window.innerWidth - 80) / v.w, 1) : 1;
+    return v ? Math.min(this.room().w / v.w, this.room().h / v.h, 1) : 1;
   });
 
   /** by which pointer something was grabbed, what of the cut it holds, and where that pointer was */
@@ -112,6 +131,14 @@ export class PictureCropper {
     } catch {
       if (ticket === this.ticket) this.failed.set(true);
     }
+  }
+
+  /** the window was turned or resized: the picture is fitted again, and a cut in a frame stays the same cut */
+  @HostListener('window:resize')
+  protected fitAgain(): void {
+    this.screen.set({ width: window.innerWidth, height: window.innerHeight });
+    const frame = this.frame();
+    this.crop.update((c) => c?.resized(frame.w, frame.h) ?? null);
   }
 
   /** a quarter turn to the left or the right */

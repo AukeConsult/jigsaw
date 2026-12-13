@@ -8,8 +8,8 @@ Palapelit, joita muut tekevät ja ovat ratkaisseet, viimeksi työstetty ensin.
 - Merkinnällä **Omasi** oleva peli on omasi: **Jatka** tai **Poista** se.
 - Vieritä alaspäin nähdäksesi vanhempia pelejä.
 - Näytä ne luettelona tai kortteina.
-- Omat julkiset pelisi näkyvät tässä muiden joukossa. Valitse jokaiselle **Julkinen** tai **Yksityinen**; yksityisen kuvan peli on aina yksityinen, eikä yksityistä peliä näytetä tässä: löydät sen kohdasta **Omat pelini**.
-- Haasteessa kaikki pelit ovat yhdessä julkisia tai yksityisiä: haasteen tekijä valitsee **Julkinen** tai **Yksityinen** niille kaikille.
-- Muiden pelit näkyvät vain, kun niiden valinta on **Julkinen** ja kaikki näkevät kuvan.
+- Omat julkiset pelisi näkyvät tässä muiden joukossa. Valitse jokaiselle **Julkinen** tai **Yksityinen**; yksityisen kuvan peli on aina yksityinen, eikä yksityistä peliä näytetä tässä: löydät sen kohdasta **Omat pelini**. Etusivulla olevan kuvan pelissä lukee **Etusivu** eikä **Julkinen**.
+- Haasteessa kaikki pelit ovat yhdessä listalla tai yksityisiä: haasteen tekijä valitsee niille kaikille.
+- Pelejä, jotka ovat **Yksityinen**, ja pelejä kuvista, joita kaikki eivät näe, ei näytetä muille.
 - Omassa pelissäsi **Lähetä haaste** lähettää kutsun. Linkin saaja näkee pelin ja kuvan ja voi koota sen, vaikka ne olisivat yksityisiä. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja. Nimetön tili ei jaa mitään. Se on vain pelissä, jossa on kello.
 - Oman pelisi **⋮**-painikkeesta löytyvät **Poista**, **Lähetä haaste** ja se, kuka pelin näkee.

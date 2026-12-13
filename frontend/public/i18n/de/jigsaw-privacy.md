@@ -26,7 +26,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Deine Bilder:** das Bild, wie du es zugeschnitten hast, eine kleine Kopie, **das ganze hinzugefügte Bild** (damit du es neu zuschneiden kannst), den Namen der gewählten Datei, Name, Beschreibung, Kategorien, Übersetzungen, Größe, wer es sehen darf, dein Konto und Daten. Was die Kamera in die Datei geschrieben hat, etwa den Aufnahmeort, speichert die App nicht.
 
-**Was du spielst:** deine Spiele (wo die Teile liegen, Zeiten, ob gelöst oder privat), Favoriten, hinzugefügte oder gekaufte Pakete (Datum und Preis; für Pakete wird derzeit nichts berechnet), was du als Herausgeber veröffentlichst, und eine Aufzeichnung, wie viel die KI für deine Bilder genutzt wurde.
+**Was du spielst:** deine Spiele (wo die Teile liegen, Zeiten, ob gelöst oder privat), Favoriten, hinzugefügte oder gekaufte Pakete (Datum und Preis; für Pakete wird derzeit nichts berechnet), was du als Herausgeber veröffentlichst, und eine Aufzeichnung, wie viel die KI für deine Bilder genutzt wurde. Wir speichern auch, welchen Konten und Bildern du folgst, auch denen, denen du folgst, weil du ein Bild von der Seite eines Kontos zu spielen beginnst. Das wird nur dir gezeigt, und niemand erfährt, dass du ihm folgst.
 
 **Wenn du für die Volllizenz bezahlst**, gibst du die Zahlung im Formular von Stripe ein: Wir erhalten und speichern deine Kartennummer nie. Wir führen einen Nachweis über das Geld: die Kennung der Zahlung bei Stripe, die Kennung deines Kontos, was gekauft wurde, Betrag und Währung, ob bezahlt oder erstattet wurde, und wann. Dein Konto speichert, dass es die Lizenz hat und seit wann. Es speichert auch, wann du zuletzt mit der Lizenz ein Bild öffentlich gemacht hast. Das erfährst nur du.
 
@@ -38,11 +38,12 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Ein Konto ohne Anmeldung ist offen.** Jeder kann ein Konto mit Namen und ohne Anmeldung aus der Liste auf der Kontoseite wählen, alles darin sehen, auch private Bilder, es ändern und löschen. **Privat ist ein Konto erst, wenn du es mit einer Anmeldung bestätigt hast.** Ein Gastkonto ohne Namen steht nicht in der Liste und wird nur von deinem Browser aus genutzt.
 
-**Was jeder über ein Konto mit Namen sehen kann**, auch über eines mit Anmeldung: Name, Alias, Bild, was du über dich geschrieben hast, Sprache, Einstellungen (auch den Bildfilter), wann es angelegt und zuletzt genutzt wurde, die Stufe und ob es eine Anmeldung braucht. E-Mail-Adresse, Telefonnummer und Land gehören nicht dazu. Wer am selben Konto angemeldet ist, sieht gegenseitig Name, E-Mail-Adresse, Profilbild und die letzten vier Ziffern einer Telefonnummer.
+**Was jeder über ein Konto mit Namen sehen kann**, auch über eines mit Anmeldung: Name, Alias, Bild, was du über dich geschrieben hast, Sprache, Einstellungen (auch den Bildfilter), wann es angelegt und zuletzt genutzt wurde, die Stufe und ob es eine Anmeldung braucht. E-Mail-Adresse, Telefonnummer und Land gehören nicht dazu. Wer am selben Konto angemeldet ist, sieht gegenseitig Name, E-Mail-Adresse, Profilbild und die letzten vier Ziffern einer Telefonnummer. Deine Bilder, Pakete und Spiele, die auf der Startseite oder öffentlich sind, stehen auch gesammelt auf deiner eigenen Seite (ihre Adresse enthält deinen Alias), die alle sehen können.
 
 **Bilder**
 
-- **Öffentlich:** alle, mit deinem Namen oder Alias.
+- **Startseite:** alle, mit deinem Namen oder Alias. Nur ein Admin nimmt es von der Startseite; du kannst es löschen.
+- **Öffentlich:** alle, mit deinem Namen oder Alias, aber nicht auf der Startseite.
 - **Privat:** du, wer ein Spiel damit hat, wem du den Link schickst, und Administratoren.
 - **Versteckt:** du, wer ein Spiel damit hat, und Administratoren.
 
@@ -119,4 +120,4 @@ Für ein Konto und die Anmeldung musst du mindestens **13 Jahre** alt sein. Jün
 
 Wir können diese Erklärung ändern. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 12. Dezember 2026*
+*Zuletzt aktualisiert: 13. Dezember 2026*

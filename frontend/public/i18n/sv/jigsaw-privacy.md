@@ -26,7 +26,7 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 **Dina bilder:** bilden så som du beskar den, en liten kopia, **hela bilden du lade till** (så att du kan beskära den igen), namnet på filen du valde, bildens namn, beskrivning, kategorier, översättningar, storlek, vem som får se den, ditt konto och datum. Det kameran skrev in i filen, till exempel var bilden togs, sparar appen inte.
 
-**Ditt spelande:** dina spel (var bitarna ligger, tider, om de är lösta eller privata), favoriter, paket du lagt till eller köpt (datum och pris; ingen betalning tas för paket i dag), det du publicerar som utgivare och en uppgift om hur mycket AI:n använts för dina bilder.
+**Ditt spelande:** dina spel (var bitarna ligger, tider, om de är lösta eller privata), favoriter, paket du lagt till eller köpt (datum och pris; ingen betalning tas för paket i dag), det du publicerar som utgivare och en uppgift om hur mycket AI:n använts för dina bilder. Vi sparar också vilka konton och bilder du följer, även dem som börjar följas när du börjar spela en bild från ett kontos sida. Det visas bara för dig, och ingen får veta att du följer dem.
 
 **Betalar du för full licens** gör du det i formuläret från Stripe: vi får och sparar aldrig ditt kortnummer. Vi för en uppgift om pengarna: betalningens id hos Stripe, ditt kontos id, vad som köptes, belopp och valuta, om det betalades eller återbetalades, och när. Ditt konto sparar att det har licensen och sedan när. Det sparar också när du senast gjorde en bild offentlig med licensen. Det får bara du veta.
 
@@ -38,11 +38,12 @@ Policyn gäller webbplatsen och apparna för Android, iPhone och Windows, som vi
 
 **Ett konto utan inloggning är öppet.** Vem som helst kan välja ett konto med namn och utan inloggning i listan på kontosidan, se allt i det, även privata bilder, ändra det och radera det. **Ett konto är privat först när du har verifierat det med en inloggning.** Ett gästkonto utan namn finns inte i listan och används bara från din webbläsare.
 
-**Vad alla kan se om ett konto med namn**, även ett med inloggning: namn, alias, bild, det du skrivit om dig själv, språk, inställningar (även bildfiltret), när det skapades och senast användes, nivån och om det kräver inloggning. Din e-postadress, ditt telefonnummer och ditt land hör inte dit. De som är inloggade på samma konto ser varandras namn, e-postadress, profilbild och de fyra sista siffrorna i ett telefonnummer.
+**Vad alla kan se om ett konto med namn**, även ett med inloggning: namn, alias, bild, det du skrivit om dig själv, språk, inställningar (även bildfiltret), när det skapades och senast användes, nivån och om det kräver inloggning. Din e-postadress, ditt telefonnummer och ditt land hör inte dit. De som är inloggade på samma konto ser varandras namn, e-postadress, profilbild och de fyra sista siffrorna i ett telefonnummer. Dina bilder, paket och spel som är på startsidan eller offentliga visas också samlade på din egen sida (adressen har ditt alias), som alla kan se.
 
 **Bilder**
 
-- **Offentlig:** alla, med ditt namn eller alias.
+- **Förstasidan:** alla, med ditt namn eller alias. Bara en admin tar bort den från förstasidan; du kan radera den.
+- **Offentlig:** alla, med ditt namn eller alias, men inte på förstasidan.
 - **Privat:** du, de som har ett spel med den, alla du skickar länken till och administratörer.
 - **Dold:** du, de som har ett spel med den och administratörer.
 
@@ -119,4 +120,4 @@ Du måste vara minst **13 år** för att ha ett konto och logga in. Yngre barn b
 
 Vi kan ändra policyn. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 12 december 2026*
+*Senast uppdaterad: 13 december 2026*

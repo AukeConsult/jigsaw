@@ -5,7 +5,9 @@ import { ChallengeBook, withChallenges } from "../src/jigsaw/challenge-book";
 import { namedJigsaw } from "../src/jigsaw/plays";
 import { ChallengeSpec, Challenges, JigsawCut, PlaySpec, Plays } from "../src/models";
 import type { JigsawSpec } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryChallenges, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryChallenges, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // **Challenges are documents** (`jigsaw-users/<account>/challenges/<id>`, `ChallengeSpec`). Rule 1: every challenge id has one, under the account that made it; it is made the first time the challenge is accepted. Rule 2: a challenge is always
 // rounds with the same cut and difficulty. Rule 3: it is public or private as a whole, as the round it was made from, and who made it changes it. Rule 4: it is worked out again from its rounds every time one is finished, deleted or made private or public, never counted up. The model first (the rules), then the routes.

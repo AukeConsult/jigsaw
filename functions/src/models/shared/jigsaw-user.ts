@@ -71,8 +71,6 @@ export interface JigsawUserSpec {
   level?: UserLevel;
   /** SERVER ONLY, never in what the API tells the page: the full license the account has paid for (`payment.ts`); written by the payments only, never by a body from the page. It counts only while the account needs a login (`Licenses.has`). */
   license?: License;
-  /** SERVER ONLY, never in what the API tells the page: when the account last made a picture public by its license (milliseconds since 1970): the next one is a day later (`AccountLimits.publishAgainAt`) */
-  publishedAt?: number;
   /** OUTPUT ONLY, never stored: the user has verified accounts, so it needs a login to be used (the page is told this instead of the accounts) */
   protected?: boolean;
   /** OUTPUT ONLY, never stored: neither a name nor an alias has been given (`anonymous.ts`) */
@@ -118,6 +116,15 @@ export class JigsawUsers {
     return list.filter((u) => u !== uid);
   }
 
+  /** The first words of the app's own addresses under `/play` (`play.routes.ts`; a test compares the two): no account may take one as its alias, since `/play/<alias>/…` is to be the account's own. */
+  static readonly PAGE_NAMES: readonly string[] = ['account', 'challenge', 'challengeview', 'info', 'jigsaw', 'license', 'list', 'mine', 'package', 'packages', 'picture', 'pictureview', 'post', 'prefs', 'round', 'rounds'];
+
+  /** Whether an alias would clash with an address: a page of the app, or one with a slash in it, which an address reads as two words. Such a one counts as taken. */
+  static clashes(alias: string): boolean {
+    const wanted = JigsawUsers.normalised(alias);
+    return JigsawUsers.PAGE_NAMES.includes(wanted) || /[\/\\]/.test(wanted);
+  }
+
   /** A user name as it is kept: without spaces round it, in small letters (so "Karin" and "karin" are the same user). */
   static normalised(username: string): string {
     return username.trim().toLowerCase();
@@ -142,7 +149,8 @@ export class JigsawUsers {
     const room = USERNAME_MAX - (tail ? tail.length + 1 : 0);
     const base = (plain.slice(0, room).replace(/-+$/, '') || 'player');
     const made = tail ? `${base}-${tail}` : base;
-    return made.length >= USERNAME_MIN ? made : `${made}-user`.slice(0, USERNAME_MAX);
+    const long = made.length >= USERNAME_MIN ? made : `${made}-user`.slice(0, USERNAME_MAX);
+    return JigsawUsers.clashes(long) ? `${long}-1` : long; // somebody called Mine or Info
   }
 
   /**
@@ -284,14 +292,14 @@ export class JigsawUsers {
   }
 
   /** The user as the API tells it to anyone: without the e-mail address, which is private, without the verified accounts (`protected` says there are some), and without the country unless the one who asks is the account itself. */
-  static publicOf(user: JigsawUserSpec, asker?: string): Omit<JigsawUserSpec, 'firebaseUids' | 'license' | 'publishedAt'> {
-    const { firebaseUids: _accounts, license: _license, publishedAt: _published, country, ...open } = user;
+  static publicOf(user: JigsawUserSpec, asker?: string): Omit<JigsawUserSpec, 'firebaseUids' | 'license'> {
+    const { firebaseUids: _accounts, license: _license, country, ...open } = user;
     return { ...open, ...(country && asker === user.id ? { country } : {}), ...(JigsawUsers.requiresLogon(user) ? { protected: true } : {}) };
   }
 
   /** The user as the person who made it gets it back: the e-mail address too, but never the verified accounts. */
-  static ownerView(user: JigsawUserSpec): Omit<JigsawUserSpec, 'firebaseUids' | 'license' | 'publishedAt'> {
-    const { firebaseUids: _accounts, license: _license, publishedAt: _published, ...rest } = user;
+  static ownerView(user: JigsawUserSpec): Omit<JigsawUserSpec, 'firebaseUids' | 'license'> {
+    const { firebaseUids: _accounts, license: _license, ...rest } = user;
     return { ...rest, ...(JigsawUsers.requiresLogon(user) ? { protected: true } : {}) };
   }
 
@@ -309,6 +317,6 @@ export class JigsawUsers {
   static fromStored(id: string, doc: Partial<JigsawUserSpec>): JigsawUserSpec {
     const username = doc.username ?? id;
     const name = doc.name ?? username;
-    return { id, username, name, ...(Anonymous.is({ username, name }) ? { anonymous: true } : {}), ...(typeof doc.bio === 'string' && doc.bio ? { bio: doc.bio } : {}), language: JigsawLanguages.is(doc.language) ? doc.language : '', ...(Countries.is(doc.country) ? { country: doc.country } : {}), ...(JigsawFilters.is(doc.listFilter) ? { listFilter: JigsawFilters.stored(doc.listFilter) } : {}), ...(PlayLooks.is(doc.playLook) ? { playLook: PlayLooks.stored(doc.playLook) } : {}), ...(TextLooks.is(doc.textLook) ? { textLook: TextLooks.stored(doc.textLook) } : {}), ...(PartSizes.is(doc.tileSize) ? { tileSize: doc.tileSize } : {}), ...(TileDetailLevels.of(doc.tileDetails) ? { tileDetails: TileDetailLevels.of(doc.tileDetails) } : {}), ...(MenuPlaces.is(doc.menuPlace) ? { menuPlace: doc.menuPlace } : {}), ...(typeof doc.pictureEffects === 'boolean' ? { pictureEffects: doc.pictureEffects } : {}), createdAt: doc.createdAt ?? 0, ...(typeof doc.lastUsedAt === 'number' ? { lastUsedAt: doc.lastUsedAt } : {}), ...(typeof doc.pictureAt === 'number' ? { pictureAt: doc.pictureAt } : {}), ...(JigsawUsers.logonsOf(doc).length ? { firebaseUids: JigsawUsers.logonsOf(doc) } : {}), ...(UserLevels.stored(doc) !== 'user' ? { level: UserLevels.stored(doc) } : {}), ...(Licenses.stored(doc.license) ? { license: Licenses.stored(doc.license)! } : {}), ...(typeof doc.publishedAt === 'number' ? { publishedAt: doc.publishedAt } : {}) };
+    return { id, username, name, ...(Anonymous.is({ username, name }) ? { anonymous: true } : {}), ...(typeof doc.bio === 'string' && doc.bio ? { bio: doc.bio } : {}), language: JigsawLanguages.is(doc.language) ? doc.language : '', ...(Countries.is(doc.country) ? { country: doc.country } : {}), ...(JigsawFilters.is(doc.listFilter) ? { listFilter: JigsawFilters.stored(doc.listFilter) } : {}), ...(PlayLooks.is(doc.playLook) ? { playLook: PlayLooks.stored(doc.playLook) } : {}), ...(TextLooks.is(doc.textLook) ? { textLook: TextLooks.stored(doc.textLook) } : {}), ...(PartSizes.is(doc.tileSize) ? { tileSize: doc.tileSize } : {}), ...(TileDetailLevels.of(doc.tileDetails) ? { tileDetails: TileDetailLevels.of(doc.tileDetails) } : {}), ...(MenuPlaces.is(doc.menuPlace) ? { menuPlace: doc.menuPlace } : {}), ...(typeof doc.pictureEffects === 'boolean' ? { pictureEffects: doc.pictureEffects } : {}), createdAt: doc.createdAt ?? 0, ...(typeof doc.lastUsedAt === 'number' ? { lastUsedAt: doc.lastUsedAt } : {}), ...(typeof doc.pictureAt === 'number' ? { pictureAt: doc.pictureAt } : {}), ...(JigsawUsers.logonsOf(doc).length ? { firebaseUids: JigsawUsers.logonsOf(doc) } : {}), ...(UserLevels.stored(doc) !== 'user' ? { level: UserLevels.stored(doc) } : {}), ...(Licenses.stored(doc.license) ? { license: Licenses.stored(doc.license)! } : {}) };
   }
 }

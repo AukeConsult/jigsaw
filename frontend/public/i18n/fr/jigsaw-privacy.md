@@ -26,7 +26,7 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 
 **Tes images :** l'image telle que tu l'as découpée, une petite copie, **l'image entière que tu as ajoutée** (pour pouvoir la redécouper), le nom du fichier choisi, le nom, la description, les catégories, les traductions, la taille, qui peut la voir, ton compte et des dates. Ce que l'appareil photo a écrit dans le fichier, comme le lieu de la prise de vue, n'est pas conservé par l'application.
 
-**Ton jeu :** tes parties (position des pièces, durées, résolues ou privées), les favoris, les lots ajoutés ou achetés (date et prix ; rien n'est facturé pour les lots aujourd'hui), ce que tu publies en tant qu'éditeur, et un relevé de l'utilisation de l'IA pour tes images.
+**Ton jeu :** tes parties (position des pièces, durées, résolues ou privées), les favoris, les lots ajoutés ou achetés (date et prix ; rien n'est facturé pour les lots aujourd'hui), ce que tu publies en tant qu'éditeur, et un relevé de l'utilisation de l'IA pour tes images. Nous conservons aussi les comptes et les images que tu suis, y compris ceux suivis parce que tu commences à jouer une image depuis la page d’un compte. Cela n’est montré qu’à toi, et personne n’est prévenu que tu le suis.
 
 **Si tu paies la licence complète**, tu paies dans le formulaire de Stripe : nous ne recevons et ne conservons jamais ton numéro de carte. Nous gardons une trace de l'argent : l'identifiant du paiement chez Stripe, celui de ton compte, ce qui a été acheté, le montant et la devise, s'il a été payé ou remboursé, et quand. Ton compte retient qu'il a la licence et depuis quand. Il retient aussi quand tu as rendu une image publique avec la licence pour la dernière fois. Toi seul en es informé.
 
@@ -38,11 +38,12 @@ Cette déclaration concerne le site web et les applications Android, iPhone et W
 
 **Un compte sans connexion est ouvert.** N'importe qui peut choisir un compte nommé sans connexion dans la liste de la page du compte, voir tout ce qu'il contient, y compris les images privées, le modifier et le supprimer. **Un compte n'est privé qu'après vérification par une connexion.** Un compte invité sans nom ne figure pas dans cette liste et n'est utilisé que depuis ton navigateur.
 
-**Ce que tout le monde peut voir d'un compte nommé**, même avec connexion : nom, alias, image, ce que tu as écrit sur toi, langue, réglages (y compris le filtre d'images), date de création et de dernière utilisation, niveau et s'il exige une connexion. Ton adresse e-mail, ton numéro de téléphone et ton pays n'en font pas partie. Les personnes connectées au même compte voient mutuellement leur nom, adresse e-mail, photo de profil et les quatre derniers chiffres d'un numéro de téléphone.
+**Ce que tout le monde peut voir d'un compte nommé**, même avec connexion : nom, alias, image, ce que tu as écrit sur toi, langue, réglages (y compris le filtre d'images), date de création et de dernière utilisation, niveau et s'il exige une connexion. Ton adresse e-mail, ton numéro de téléphone et ton pays n'en font pas partie. Les personnes connectées au même compte voient mutuellement leur nom, adresse e-mail, photo de profil et les quatre derniers chiffres d'un numéro de téléphone. Vos images, paquets et parties de l’accueil ou publics sont aussi réunis sur votre propre page (son adresse contient votre alias), que tout le monde peut voir.
 
 **Images**
 
-- **Publique :** tout le monde, avec ton nom ou alias.
+- **Page d’accueil :** tout le monde, avec ton nom ou alias. Seul un administrateur la retire de la page d’accueil ; vous pouvez la supprimer.
+- **Publique :** tout le monde, avec ton nom ou alias, mais pas sur la page d’accueil.
 - **Privée :** toi, les personnes qui ont une partie dessus, celles à qui tu envoies son lien et les administrateurs.
 - **Masquée :** toi, les personnes qui ont une partie dessus et les administrateurs.
 
@@ -119,4 +120,4 @@ Il faut avoir au moins **13 ans** pour avoir un compte et se connecter. Un enfan
 
 Nous pouvons modifier cette déclaration. La version la plus récente est toujours dans l'application.
 
-*Dernière mise à jour : 12 décembre 2026*
+*Dernière mise à jour : 13 décembre 2026*

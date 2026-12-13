@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Gioca e crea puzzle privati o nascosti.",
-    "publisher": "Crea anche puzzle pubblici.",
+    "publisher": "Crea anche pacchetti e carica molte immagini insieme.",
     "admin": "Modifica ed elimina anche qualsiasi cosa, vede i puzzle privati e imposta i livelli."
   },
   "needsLogin": "L'account è aperto a tutti: può essere solo utente.",
@@ -39,7 +39,23 @@
     "more": "Nome e categorie",
     "name": "Nome",
     "couldNotSave": "Impossibile salvare: riprova.",
-    "notTranslated": "Salvato, ma al momento non è stato possibile tradurre le altre lingue."
+    "notTranslated": "Salvato, ma al momento non è stato possibile tradurre le altre lingue.",
+    "front": "Prima pagina"
   },
-  "backToApp": "Torna all'app"
+  "backToApp": "Torna all'app",
+  "review": {
+    "title": "Revisione",
+    "intro": "Metti in prima pagina ciò che deve esservi mostrato. Il resto resta pubblica: gli altri lo trovano comunque.",
+    "pictures": "Immagini",
+    "packages": "Pacchetti",
+    "show": "Mostra",
+    "account": "Account",
+    "allAccounts": "Tutti gli account",
+    "all": "Tutto",
+    "waiting": "Non in prima pagina",
+    "none": "Non c’è niente da guardare.",
+    "noneWaiting": "Niente è in attesa.",
+    "reading": "Lettura…",
+    "couldNotRead": "Non è stato possibile leggere l’elenco: riprova."
+  }
 }

@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawCut, JigsawPiece, JigsawPieces, Plays, DEFAULT_PREFERENCES } from "../src/models";
 import type { JigsawSpec, PlaySpec } from "../src/models";
-import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { PUBLISHER, TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // A round is public (in the list of rounds on the front page, and among the rounds of its jigsaw for everybody) or private (only its player sees it). It is chosen when the round is started
 // and can be changed by its player later. A private round is never on the front page, whoever asks.

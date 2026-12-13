@@ -50,7 +50,11 @@
     "large": "Grande 4:3 (1200 × 900)"
   },
   "visibility": "Quem a vê",
-  "visibilityEveryone": "Pública",
+  "visibilityEveryone": "Página inicial",
+  "visibilityShared": "Pública",
+  "visibilityFrontLocked": "Só um administrador pode alterar o que está na página inicial.",
+  "visibilitySharedHelp": "Outros podem encontrá-la e jogá-la. Os editores escolhem o que está na página inicial.",
+  "visibilitySharedSignIn": "Inicie sessão para escolher Pública",
   "visibilityOwner": "Privada",
   "timed": "Cronometrado",
   "timedHelp": "Um relógio conta quanto tempo demora cada jogo.",
@@ -73,8 +77,7 @@
   "kindJigsaw": "Um puzzle pré-cortado",
   "kindJigsawHelp": "Escolhe agora o número de peças e a dificuldade.",
   "limitCount": "{{ count }} de {{ max }} imagens utilizadas.",
-  "limitFull": "Tem {{ max }} imagens, o máximo que uma conta aberta a todos pode ter. Bloqueie-a com nome de utilizador e palavra-passe ou elimine uma imagem.",
-  "limitVerify": "Bloquear esta conta com nome de utilizador e palavra-passe",
-  "privateCount": "{{ count }} de {{ max }} imagens privadas utilizadas.",
-  "privateFull": "Tem {{ max }} imagens privadas, o máximo permitido. Elimine uma para adicionar outra."
+  "limitFull": "Tem {{ max }} imagens, o máximo que uma conta aberta a todos pode ter. Bloqueie-a com um início de sessão ou elimine uma imagem.",
+  "limitVerify": "Bloquear esta conta com um início de sessão",
+  "privateFull": "Tem {{ max }} imagens, o máximo permitido. Elimine uma para adicionar outra."
 }

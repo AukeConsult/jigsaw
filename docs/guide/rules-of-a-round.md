@@ -21,7 +21,7 @@ The **yellow** working area (where the pieces are drawn), the **blue** board (th
 4. **Yellow above its surroundings:** the working area is over the bars, and every menu, popup, panel and dialog is over it (z-index bands, rule 13 in `CLAUDE.md`).
 5. **Order of a view:** first find the yellow area, then place the blue board in it, and last the pink scroller.
 6. **The yellow area never goes below the footer**, and is always as high as is left down to it; it is measured again whenever the screen or the footer (the app's menu stuck to the bottom) changes.
-7. **The scroller:** beside the picture it is at most 2.5 pieces wide and lies against the right edge (the gap that opens is free space for pieces); below the picture it is only 2 pieces high, against the bottom edge.
+7. **The scroller:** beside the picture it is at most 2.5 pieces wide and lies against the right edge (the gap that opens is free space for pieces); below the picture it is only 2 pieces high, against the bottom edge. It is below on a narrow screen, and beside on a wide one and on a phone held sideways (wider than high and lower than `--app-low-screen`, 600 px: `ScreenShape`).
 
 ## The pieces
 

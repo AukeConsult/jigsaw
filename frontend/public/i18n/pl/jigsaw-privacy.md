@@ -26,7 +26,7 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 
 **Twoje obrazki:** obrazek tak, jak go wyciąłeś, jego małą kopię, **cały dodany przez ciebie obrazek** (abyś mógł wyciąć go ponownie), nazwę wybranego przez ciebie pliku, jego nazwę, opis, kategorie, tłumaczenia, rozmiar, kto może go widzieć, twoje konto i daty. To, co aparat zapisał w pliku, na przykład miejsce wykonania zdjęcia, nie jest przechowywane przez aplikację.
 
-**Granie:** twoje gry (gdzie leżą elementy, czasy, czy ułożone lub prywatne), ulubione, pakiety, które dodałeś lub kupiłeś (data i cena; obecnie za pakiety nie pobiera się opłat), to, co publikujesz jako wydawca, oraz zapis tego, ile AI zostało użyte dla twoich obrazków.
+**Granie:** twoje gry (gdzie leżą elementy, czasy, czy ułożone lub prywatne), ulubione, pakiety, które dodałeś lub kupiłeś (data i cena; obecnie za pakiety nie pobiera się opłat), to, co publikujesz jako wydawca, oraz zapis tego, ile AI zostało użyte dla twoich obrazków. Przechowujemy też, które konta i obrazki obserwujesz, także te, które zaczynasz obserwować, gdy zaczynasz układać obrazek ze strony konta. Widzisz to tylko ty i nikt nie dostaje informacji, że go obserwujesz.
 
 **Jeśli płacisz za pełną licencję**, płacisz w formularzu Stripe: nigdy nie otrzymujemy ani nie przechowujemy numeru twojej karty. Prowadzimy zapis pieniędzy: identyfikator płatności w Stripe, identyfikator twojego konta, co kupiono, kwotę i walutę, czy zapłacono, czy zwrócono, i kiedy. Twoje konto zapisuje, że ma licencję i od kiedy. Zapisuje też, kiedy ostatnio upubliczniono obrazek dzięki licencji. Dowiadujesz się o tym tylko ty.
 
@@ -38,11 +38,12 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 
 **Konto bez logowania jest otwarte.** Każdy może wybrać z listy na stronie konta konto z imieniem, ale bez logowania, zobaczyć wszystko, co w nim jest, w tym prywatne obrazki, zmienić je i usunąć. **Konto jest prywatne dopiero wtedy, gdy zweryfikujesz je logowaniem.** Konto gościa bez imienia nie jest na tej liście i jest używane tylko z twojej przeglądarki.
 
-**Co każdy może zobaczyć o koncie z imieniem**, także z logowaniem: jego nazwę, alias, obrazek, to, co o sobie napisałeś, język, ustawienia (w tym twój filtr obrazków), kiedy zostało utworzone i ostatnio użyte, jego poziom i to, czy wymaga logowania. Twojego adresu e-mail, numeru telefonu ani kraju wśród nich nie ma. Osoby zalogowane na to samo konto widzą nawzajem swoje imię, adres e-mail, obrazek profilowy i cztery ostatnie cyfry numeru telefonu.
+**Co każdy może zobaczyć o koncie z imieniem**, także z logowaniem: jego nazwę, alias, obrazek, to, co o sobie napisałeś, język, ustawienia (w tym twój filtr obrazków), kiedy zostało utworzone i ostatnio użyte, jego poziom i to, czy wymaga logowania. Twojego adresu e-mail, numeru telefonu ani kraju wśród nich nie ma. Osoby zalogowane na to samo konto widzą nawzajem swoje imię, adres e-mail, obrazek profilowy i cztery ostatnie cyfry numeru telefonu. Twoje obrazy, pakiety i gry ze strony głównej lub publiczne są też zebrane na twojej własnej stronie (jej adres zawiera twój alias), którą każdy może zobaczyć.
 
 **Obrazki**
 
-- **Publiczne:** wszyscy, z twoją nazwą lub aliasem.
+- **Strona główna:** wszyscy, z twoją nazwą lub aliasem. Ze strony głównej zdejmuje to tylko administrator; możesz to usunąć.
+- **Publiczne:** wszyscy, z twoją nazwą lub aliasem, ale nie na stronie głównej.
 - **Prywatne:** ty, osoby, które mają grę z nim, każdy, komu wyślesz jego link, oraz administratorzy.
 - **Ukryte:** ty, osoby, które mają grę z nim, oraz administratorzy.
 
@@ -119,4 +120,4 @@ Aby mieć konto i się logować, musisz mieć co najmniej **13** lat. Młodsze d
 
 Możemy zmieniać to oświadczenie. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 12 grudnia 2026*
+*Ostatnia aktualizacja: 13 grudnia 2026*

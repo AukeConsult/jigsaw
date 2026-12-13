@@ -23,7 +23,7 @@ export interface PlayDetail {
 export interface UserGame {
   play: PlaySpec;
   /** `noShare`: nothing of it may be shared (hidden, or of a hidden package), so no Challenge. `onlyPrivate`: its rounds are private, so there is no choice of who sees them. `packaged`: it is in a package (no Challenge on its rounds in a list) */
-  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true; untimed?: true; packaged?: true };
+  jigsaw: { id: string; name: string; language?: string; translations?: Translations; pictureAt?: number; noShare?: true; onlyPrivate?: true; ownerPublic?: true; untimed?: true; packaged?: true };
 }
 
 /** One challenge of the list of challenges (the finished rounds of one picture with the same number of pieces and difficulty): the rounds the asker may see, the shortest time first, and the round the card leads to (`/play/challenge/:jigsawId/:leadId`). `more`: how many rounds there are besides those shown. */
@@ -85,17 +85,18 @@ export class PlaysService {
    * **The two lists of rounds, one reader** (`GET /jigsaw-rounds?scope=`): the Rounds page asks for the `public` ones (everybody's public rounds), My rounds for the `mine` (all of the user's own, public and private). The last worked on first, a part
    * at a time: `next` of one answer is the `before` of the next (none: no more).
    */
-  rounds(scope: RoundsScope, before?: number): Promise<{ games: UserGame[]; next?: number }> {
-    return firstValueFrom(this.http.get<{ games: UserGame[]; next?: number }>(`${environment.jigsawApi}/jigsaw-rounds?${this.listQuery(scope, before)}`));
+  rounds(scope: RoundsScope, before?: number, account?: string): Promise<{ games: UserGame[]; next?: number }> {
+    return firstValueFrom(this.http.get<{ games: UserGame[]; next?: number }>(`${environment.jigsawApi}/jigsaw-rounds?${this.listQuery(scope, before, account)}`));
   }
 
   /** the challenges of the same two lists, one entry for each, the one with the latest work first, a part at a time: `next` of one answer is the `before` of the next (none: no more) */
-  challenges(scope: RoundsScope, before?: number): Promise<{ challenges: ChallengeCard[]; next?: number }> {
-    return firstValueFrom(this.http.get<{ challenges: ChallengeCard[]; next?: number }>(`${environment.jigsawApi}/jigsaw-challenges?${this.listQuery(scope, before)}`));
+  challenges(scope: RoundsScope, before?: number, account?: string): Promise<{ challenges: ChallengeCard[]; next?: number }> {
+    return firstValueFrom(this.http.get<{ challenges: ChallengeCard[]; next?: number }>(`${environment.jigsawApi}/jigsaw-challenges?${this.listQuery(scope, before, account)}`));
   }
 
-  private listQuery(scope: RoundsScope, before?: number): string {
-    return `scope=${scope}${before === undefined ? '' : `&before=${before}`}`;
+  /** (`account`: only those on the pictures of that account) */
+  private listQuery(scope: RoundsScope, before?: number, account?: string): string {
+    return `scope=${scope}${before === undefined ? '' : `&before=${before}`}${account === undefined ? '' : `&account=${encodeURIComponent(account)}`}`;
   }
 
   /** the whole challenge of a round (its page): every finished round of that size and difficulty the asker may see, the shortest time first */

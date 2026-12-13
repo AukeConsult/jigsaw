@@ -13,6 +13,7 @@ $bp-md: 768px;
 $bp-lg: 992px;
 $bp-xl: 1200px;
 $bp-xxl: 1400px;
+$bp-low: 600px; // a screen wider than it is high and lower than this is a phone held sideways: what is normally under each other is side by side (`ScreenShape`)
 // the soft colour pattern behind the pages: little puzzle pieces in the colours of the logo on a quiet wash (the frames of lists and of work, the cards and the forms, keep their own plain background)
 $soft-pattern: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><g fill-opacity='.11'><path transform='translate(10 14) scale(.5)' d='M0 0H28C28-14 52-14 52 0H80V28C94 28 94 52 80 52V80H0V52C14 52 14 28 0 28Z' fill='%230d6efd'/><path transform='translate(96 22) rotate(28) scale(.42)' d='M0 0H28C28-14 52-14 52 0H80V28C94 28 94 52 80 52V80H0V52C14 52 14 28 0 28Z' fill='%2320c997'/><path transform='translate(40 96) rotate(-18) scale(.5)' d='M0 0H28C28-14 52-14 52 0H80V28C94 28 94 52 80 52V80H0V52C14 52 14 28 0 28Z' fill='%23198754'/><path transform='translate(112 100) rotate(75) scale(.4)' d='M0 0H28C28-14 52-14 52 0H80V28C94 28 94 52 80 52V80H0V52C14 52 14 28 0 28Z' fill='%23fd7e14'/></g></svg>"), linear-gradient(120deg, rgba(13, 110, 253, 0.07), rgba(32, 201, 151, 0.08) 55%, rgba(253, 126, 20, 0.07));
 $soft-pattern-size: 9.375rem 9.375rem, auto; // 150 px at the normal text size
@@ -43,6 +44,13 @@ $font-desktop: 1.125; // rem: 18 px, from $bp-xl
 $fs-small: 0.85;
 $fs-tiny: 0.7;
 $fs-stamp: 0.5;
+
+// a phone held sideways: wider than high, and low (`ScreenShape.lowAndWide`)
+@mixin low-wide {
+  @media (orientation: landscape) and (max-height: #{$bp-low - 0.02px}) {
+    @content;
+  }
+}
 
 /** the rules inside apply to a finger (a screen that is touched), where things have to be bigger to be hit */
 @mixin touch {
@@ -222,6 +230,8 @@ $fs-stamp: 0.5;
   --app-sidebar-fold: #{$bp-xl};
   // the width under which the pieces frame of a jigsaw is below the picture instead of beside it
   --app-store-below: #{$bp-xl};
+  --app-low-screen: #{$bp-low}; // but beside it again on a low and wide screen; the window that cuts a picture is side by side there too
+  --app-crop-side: 304px; // how wide the words and buttons of that window are, beside the picture
   // the list of languages: the width of one column and the height of one entry (read by the code that decides how many columns there is room for, `LanguagePopup`)
   --app-language-column: 11rem;
   --app-language-row: 2.25rem;
@@ -262,15 +272,15 @@ $fs-stamp: 0.5;
   }
 }
 
-// what the person of the app has chosen for the text (`TextLook`, said by `play-main`): another basic size, another basic family
+// what the person has chosen for the text (`TextLook`, said by the root of the app, so it holds on every page): another basic size, another basic family
 @each $name, $size in ("small", 87.5%), ("large", 112.5%), ("larger", 125%) {
-  :root:has(play-main[data-text-size='#{$name}']) {
+  :root:has(app-root[data-text-size='#{$name}']) {
     --app-basic-font-size: #{$size};
   }
 }
 
 @each $font in "clear", "playful" {
-  :root:has(play-main[data-font='#{$font}']) {
+  :root:has(app-root[data-font='#{$font}']) {
     --app-font-sans: var(--app-font-#{$font});
   }
 }
@@ -280,7 +290,7 @@ $fs-stamp: 0.5;
   --app-letter-spacing: 0.05em;
   --app-word-spacing: 0.16em;
 }
-:root:has(play-main[data-font='clear']) {
+:root:has(app-root[data-font='clear']) {
   @include open-spacing;
   --app-line-height: 1.7;
 }
@@ -1130,23 +1140,41 @@ small,
     }
   }
 
-  .solved-mark.with-heart {
-    right: calc(var(--app-mark-size) + 0.25rem); // the heart is there: this one sits beside it
+  // Follow is left of the heart (in its corner when there is none), and the check of a solved one left of both
+  .follow-mark {
+    right: 0;
+
+    &.with-heart {
+      right: calc(var(--app-mark-size) + 0.25rem);
+    }
+  }
+
+  .solved-mark.with-heart,
+  .solved-mark.with-follow {
+    right: calc(var(--app-mark-size) + 0.25rem); // one mark is there: this one sits beside it
+  }
+
+  .solved-mark.with-heart.with-follow {
+    right: calc(2 * var(--app-mark-size) + 0.5rem); // two are
   }
 }
 
-@container tile-marks (max-width: 4rem) {
-  .tile-marks .solved-mark.with-heart {
+// a narrow picture has no room side by side: the marks go one under the other
+@container tile-marks (max-width: 6rem) {
+  .tile-marks .follow-mark.with-heart,
+  .tile-marks .solved-mark.with-heart,
+  .tile-marks .solved-mark.with-follow {
     right: 0;
     translate: 0 calc(var(--app-mark-size) + 0.25rem);
+  }
+
+  .tile-marks .solved-mark.with-heart.with-follow {
+    right: 0;
+    translate: 0 calc(2 * var(--app-mark-size) + 0.5rem);
   }
 }
 
 @container tile-marks (max-width: 5rem) {
-  .tile-marks .is-recommended ~ .solved-mark.with-heart {
-    right: 0;
-    translate: 0 calc(var(--app-mark-size) + 0.25rem);
-  }
 }
 
 // **a button on a picture with words on it** (Send challenge, Take challenge, Play this: they always say what they do): a pill of the page's colour in the middle of the bottom edge, so it reads on any picture and leaves the picture free
@@ -1213,10 +1241,6 @@ small,
   order: -1;
 }
 
-.btn-overlay.is-recommended .bi {
-  color: var(--bs-warning); // the star of a recommended picture, on the shade of the button
-}
-
 // the star of a picture that has been played in two rounds or more, with the number of rounds in the middle of it (on a tile of the home page and on the picture looked at). It has no box behind it, only a dark glow round its
 // line (as the heart has), and one size everywhere, whatever the tile or the picture: the smallest the number in it can be read at (about 10px, in a star of 1rem). Beside the star of a recommended one when it has that too
 .btn-overlay.rounds-mark {
@@ -1231,10 +1255,6 @@ small,
   justify-content: center;
   width: var(--rounds-star);
   height: var(--rounds-star);
-
-  &.after-star {
-    translate: calc(var(--app-mark-size) + 0.25rem) 0; // not left: the corner utility start-0 holds that
-  }
 
   > .bi {
     color: var(--bs-warning);
@@ -1314,7 +1334,7 @@ small,
     app-home > a {
       padding: var(--app-logo-gap) 0 var(--app-logo-gap) var(--app-logo-gap);
     }
-    // the header of the menu has the look of the welcome band: little white puzzle pieces on a light wash in the colours of the logo, so it is seen over any picture
+    // the header of the menu: little white puzzle pieces on a light wash in the colours of the logo, so it is seen over any picture
     background-image: $white-pieces, linear-gradient(120deg, #a9c8ff, #9fe3c9 55%, #ffd970);
     background-size: 9.375rem 9.375rem, auto;
   }
@@ -2396,6 +2416,15 @@ app-jigsaw-filter {
   }
 }
 
+// a group of a toolbar (the marks of a blog post's text) goes over to a second line where it is wider than the form, rather than sticking out of it
+.btn-toolbar > .btn-group {
+  flex-wrap: wrap;
+
+  > .btn {
+    flex-grow: 0; // (the last line is not stretched to fill it)
+  }
+}
+
 // **what is pressed keeps its size for a finger, whatever the size of the text** (decided 2026-12-13): the text is smaller on a phone and a tablet, but on a touched screen a button, an entry of the menu or a
 // line of a list that drops down is still as high as it was with 16 px text (in rem, so it follows the chosen text size). The marks on a picture have a size of their own (`--app-mark-size`), and what lies on the
 // board follows the board.
@@ -2490,46 +2519,6 @@ app-jigsaw-filter {
   --bs-btn-active-border-color: var(--scale-color);
   --bs-btn-disabled-color: var(--scale-color);
   --bs-btn-disabled-border-color: var(--scale-color);
-}
-
-/* Karin's welcome: the text, and Karin's picture with her note. The welcome is a container (`app-welcome`): **with little room, a phone, the picture is under the text**, in the middle; with `$welcome-side` or
-   more it is beside it. **The picture has a width of its own and its height follows** (the sizes on the `img` give its shape): never a width taken from the height of the screen or from the file, which left it in a
-   tiny column on a phone held on its side. Without container queries (an old Safari) it stays under the text. */
-$welcome-side: 32rem;
-app-welcome {
-  display: block;
-  container: welcome / inline-size;
-}
-
-.welcome-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem 1.5rem;
-  align-items: start;
-
-  @container welcome (min-width: #{$welcome-side}) {
-    grid-template-columns: minmax(0, 1fr) 14rem;
-  }
-}
-
-.welcome-karin {
-  justify-self: center;
-  width: 12rem;
-  max-width: 100%;
-
-  @container welcome (min-width: #{$welcome-side}) {
-    width: 100%;
-  }
-}
-
-.welcome-note {
-  text-align: end;
-}
-
-.welcome-photo {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 /* the element of the band takes no box of its own: the band inside it is sticky, and a sticky box only sticks inside its parent, so its parent has to be the whole page */
@@ -2686,6 +2675,11 @@ details[open] > summary .open-word > .when-open {
   }
 }
 
+// (icons only also stand closer, so a narrow phone has them on one line)
+.fit-1 .nav-link {
+  padding-inline: 0.5rem;
+}
+
 // a bar that must stay on one line (`LabelFit`, `core/label-fit.ts`): it measures, and when everything does not fit on one line the words of its buttons are hidden (`fit-1`: the icons stay, the words stay for a
 // screen reader)
 .fit-1 .fit-label {
@@ -2753,21 +2747,15 @@ play-main .list-group {
   }
 }
 
-// the list of a share button is a popover (the top layer): without the browser's own placing of one in the middle
+// the list of a share button is a popover (the top layer), without the browser's own placing of one in the middle: fixed at the right of the window, so it always shows inside the view (on a very narrow window it takes
+// the width there is)
 .share-menu[popover] {
+  position: fixed;
   inset: auto 0.5rem auto auto;
   margin: 0;
-  max-height: calc(100dvh - 1rem); // the whole window where it must (`ShareButton.keepInside` moves it up), and it scrolls only when even that is not enough
-}
-
-// the list of languages: fixed to the window at the right, so it always shows inside the view (on a very narrow window it takes the width there is)
-.language-menu {
-  position: fixed;
-  right: 0.5rem;
-  left: auto;
   min-width: 0;
   max-width: calc(100vw - 1rem);
-  max-height: calc(100vh - 4rem);
+  max-height: calc(100dvh - 1rem); // the whole window where it must (`ShareButton.keepInside` moves it up), and it scrolls only when even that is not enough
   overflow-y: auto;
 }
 
@@ -3267,7 +3255,6 @@ body {
 .app-header {
   flex: 0 0 auto;
   z-index: var(--app-z-bar);
-  padding-top: env(safe-area-inset-top);
   background-color: var(--bs-body-bg);
   background-image: linear-gradient(120deg, rgba(13, 110, 253, 0.07), rgba(32, 201, 151, 0.08) 55%, rgba(253, 126, 20, 0.07));
 }
@@ -3600,7 +3587,7 @@ body:has(play-main:is([data-table='felt'], [data-table='wood'], [data-table='sum
 
 // Every other background of the app is the theme's too: the band of the rounds going and the header of the floating menu, with the edges round them. (Jigsaw has its own looks for these.)
 // A white inner shadow lifts them off the page and lets what lies on them be read: a little on a light theme, much where words lie straight on a dark one.
-$themed-places: ".my-rounds.ongoing, .play-helper .brand-item";
+$themed-places: ".my-rounds.ongoing, .play-helper .brand-item, .account-banner";
 
 @each $table in "felt", "wood", "linen", "spring", "summer", "autumn", "winter", "calm", "angry" {
   play-main[data-table='#{$table}'] :is(#{$themed-places}) {
@@ -3620,6 +3607,12 @@ play-main[data-table='plain'] {
   }
 }
 
+// the banner of an account is a framed box, with the edge of the table where there is one (the shadow of a themed one is below)
+.account-banner {
+  border: 2px solid var(--app-theme-edge, var(--bs-border-color));
+  box-shadow: var(--bs-box-shadow-sm);
+}
+
 play-main:not([data-table='jigsaw']) {
   --app-theme-lift: 0.35;
   --app-theme-lift-words: 0.4;
@@ -3631,6 +3624,11 @@ play-main:not([data-table='jigsaw']) {
 
   .play-helper .brand-item {
     --app-theme-lift: var(--app-theme-lift-words);
+  }
+
+  // the banner of an account: words lie straight on it
+  .account-banner {
+    box-shadow: inset 0 0 0 100vmax rgba(255, 255, 255, var(--app-theme-lift-words)), var(--bs-box-shadow-sm);
   }
 
   .play-helper .brand-item + * {
@@ -3932,6 +3930,13 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
     right: 1rem;
     transform: none;
   }
+
+  // but not on a phone held sideways: the store is at the right end there, with its button on top, and the middle is free
+  @include low-wide {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
 }
 
 // rule 4 and 13: the working area of a round is over what is round it (the bars, the sticky bands), so the pieces always show on top; menus, popups, the panels over the board, the helper picture and the dialogs are over it
@@ -4061,6 +4066,11 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   }
 }
 
+// beside the picture on a small board the button reaches down into the scroller: the words of the first move begin under it
+.board-helper-edges:not(.is-below) ~ .store-hint-first {
+  top: max(0.25rem / var(--app-scale, 1), 1.9rem / var(--app-scale, 1) - var(--app-margin));
+}
+
 // each along the whole of its end: a strip below the picture has them at its left and right ends (as high as the strip, above its scroll bar), the store beside the picture at its top and bottom (as wide as it)
 .store-scroll-left,
 .store-scroll-right {
@@ -4144,13 +4154,55 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
 
 .crop-dialog {
   max-width: 96vw;
-  max-height: 96vh;
+  max-height: 96dvh;
   overflow: auto;
 
   @include below($bp-sm) {
     --bs-card-spacer-x: 0.75rem;
     --bs-card-spacer-y: 0.75rem;
   }
+}
+
+// the window that cuts a picture, on a low and wide screen: the picture on the left, as high as the screen lets it (`PictureCropper.room`), the words and the buttons beside it
+@include low-wide {
+  .crop-sides {
+    display: grid;
+    grid-template:
+      'picture title' auto
+      'picture help' auto
+      'picture turn' auto
+      'picture actions' 1fr / auto var(--app-crop-side);
+    column-gap: 1rem;
+
+    > .crop-title {
+      grid-area: title;
+    }
+
+    > .crop-help {
+      grid-area: help;
+    }
+
+    > .crop-picture {
+      grid-area: picture;
+      align-self: center;
+      padding-inline: 0.875rem; // room for the corners, which stick out of the picture
+    }
+
+    > .crop-turn {
+      grid-area: turn;
+      align-content: start;
+    }
+
+    > .crop-actions {
+      grid-area: actions;
+      align-self: end;
+    }
+  }
+}
+
+// nothing lies over the window of a picture that is cut or taken: the menu and the tips of the app are not seen while it is open (the frame is else over every dialog, `--app-z-play-frame`)
+body:has(.crop-backdrop) .play-frame {
+  visibility: hidden;
 }
 
 // what the camera sees, and the photo taken, in the window of the camera (`app-camera-capture`)

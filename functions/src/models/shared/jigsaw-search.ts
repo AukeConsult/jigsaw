@@ -1,3 +1,4 @@
+import { Followed, Follows } from './follow';
 import { JigsawCategories } from './category';
 import { JigsawTexts } from './jigsaw-texts';
 import { JigsawMotives, MotiveLevel } from './motive';
@@ -120,11 +121,11 @@ export interface MineAnswer {
   items: JigsawSummary[];
   total: number;
   hasMore: boolean;
-  counts: { all: number; everyone: number; owner: number; hidden: number; recommended: number; package: number };
+  counts: { all: number; everyone: number; shared: number; owner: number; hidden: number; package: number };
 }
 
-/** what the list of the user's own pictures can be narrowed to: who sees them, or the recommended ones */
-export type MineShown = 'everyone' | 'owner' | 'hidden' | 'recommended' | 'package';
+/** what the list of the user's own pictures can be narrowed to: who sees them, or those of a package */
+export type MineShown = 'everyone' | 'shared' | 'owner' | 'hidden' | 'package';
 
 /** How many jigsaws there are for each choice a filter has, the way the person would see it with the other choices made: what to tick, and how many each tick would give. */
 export interface JigsawFacets {
@@ -249,19 +250,22 @@ export class JigsawSearch {
     };
   }
 
-  /** The choices of the row "What it is" a jigsaw is among: its kind, and From my packages when it is a picture of a package the asker has added (`added`: the ids of those packages, which the service knows). */
-  static kindsOf(jigsaw: Pick<JigsawSummary, 'kind' | 'packageId'>, added: ReadonlySet<string> = NO_PACKAGES): FilterKind[] {
-    return [JigsawKinds.of(jigsaw), ...(jigsaw.packageId && added.has(jigsaw.packageId) ? (['addedPackage'] as const) : [])];
+  /**
+   * The choices of the row "What it is" a jigsaw is among: its kind, From my packages when it is a picture of a package the asker has added (`added`: the ids of those packages), and From those I follow when a
+   * follow of theirs reaches it (`followed`, `Follows.reaches`). The service knows both.
+   */
+  static kindsOf(jigsaw: Pick<JigsawSummary, 'kind' | 'packageId' | 'id' | 'ownerUid' | 'visibility'>, added: ReadonlySet<string> = NO_PACKAGES, followed: Followed = Follows.NOTHING): FilterKind[] {
+    return [JigsawKinds.of(jigsaw), ...(jigsaw.packageId && added.has(jigsaw.packageId) ? (['addedPackage'] as const) : []), ...(Follows.reaches(followed, jigsaw) ? (['followed'] as const) : [])];
   }
 
   /**
    * Whether a jigsaw is what the query asks for: any of each list, every list, and the text. `added` are the ids of the packages the person who asks has added: only they make a picture match From my packages (none: no picture does, so a
    * visitor never finds any).
    */
-  static matches(jigsaw: JigsawSummary, query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES): boolean {
+  static matches(jigsaw: JigsawSummary, query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES, followed: Followed = Follows.NOTHING): boolean {
     const index = JigsawIndex.of(jigsaw);
     return (
-      (!query.kinds?.length || JigsawSearch.kindsOf(jigsaw, added).some((kind) => query.kinds!.includes(kind))) &&
+      (!query.kinds?.length || JigsawSearch.kindsOf(jigsaw, added, followed).some((kind) => query.kinds!.includes(kind))) &&
       (!query.categories?.length || query.categories.some((key) => (index.tags ?? []).includes(key))) &&
       (!query.sizes?.length || JigsawIndex.sizeClassesOf(jigsaw).some((s) => query.sizes!.includes(s))) &&
       (!query.difficulties?.length || JigsawIndex.levelsOf(jigsaw).some((d) => query.difficulties!.includes(d))) &&
@@ -282,8 +286,8 @@ export class JigsawSearch {
    * The counts for a filter, over these jigsaws: for each list, how many jigsaws there are for each of its choices when everything else that is chosen is kept and that list is not
    * (so ticking one more in the list is what the number says), and in all how many match everything. A choice that no jigsaw has is not there; the owners are by name.
    */
-  static facets(items: readonly JigsawSummary[], query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES): JigsawFacets {
-    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }, added));
+  static facets(items: readonly JigsawSummary[], query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES, followed: Followed = Follows.NOTHING): JigsawFacets {
+    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }, added, followed));
     const count = (found: readonly JigsawSummary[], keysOf: (j: JigsawSummary) => string[]): Record<string, number> => {
       const counts: Record<string, number> = {};
       for (const j of found) for (const key of keysOf(j)) counts[key] = (counts[key] ?? 0) + 1;
@@ -298,7 +302,7 @@ export class JigsawSearch {
     }
     return {
       total: items.filter((j) => JigsawSearch.matches(j, query, added)).length,
-      kinds: count(without('kinds'), (j) => JigsawSearch.kindsOf(j, added)),
+      kinds: count(without('kinds'), (j) => JigsawSearch.kindsOf(j, added, followed)),
       categories: count(without('categories'), (j) => JigsawIndex.tagsOf(j.categories)),
       sizes: count(without('sizes'), (j) => JigsawIndex.sizeClassesOf(j)),
       difficulties: count(without('difficulties'), (j) => JigsawIndex.levelsOf(j)),
@@ -309,16 +313,15 @@ export class JigsawSearch {
 
   /**
    * The jigsaws of one user, for the page where the user looks after them (these are all of that user's, also the private and the hidden ones): those with the words of the query in
-   * the name, the author or the description, and, when `only` is said, only those that this one sees or the recommended ones; in the order asked for, and a page of them. The counts say how many there
+   * the name, the author or the description, and, when `only` is said, only those that this one sees or the packaged ones; in the order asked for, and a page of them. The counts say how many there
    * are for each choice of who sees them, with the words kept (so they add up to what the list would show with no choice made).
    */
   static mine(items: readonly JigsawSummary[], query: Pick<JigsawQuery, 'text' | 'sort' | 'limit' | 'page'>, only?: MineShown): MineAnswer {
     const withWords = items.filter((j) => JigsawSearch.hasWords(j, query.text));
-    const recommended = (j: JigsawSummary) => !!j.categories?.includes('recommended');
     const inPackage = (j: JigsawSummary) => !!j.packageId;
-    const counts = { all: withWords.length, everyone: 0, owner: 0, hidden: 0, recommended: withWords.filter(recommended).length, package: withWords.filter(inPackage).length };
+    const counts = { all: withWords.length, everyone: 0, shared: 0, owner: 0, hidden: 0, package: withWords.filter(inPackage).length };
     for (const j of withWords) counts[j.visibility ?? 'everyone']++;
-    const shown = only === 'recommended' ? withWords.filter(recommended) : only === 'package' ? withWords.filter(inPackage) : only ? withWords.filter((j) => (j.visibility ?? 'everyone') === only) : withWords;
+    const shown = only === 'package' ? withWords.filter(inPackage) : only ? withWords.filter((j) => (j.visibility ?? 'everyone') === only) : withWords;
     const page = JigsawSearch.page(shown, query as JigsawQuery);
     return { ...page, counts };
   }

@@ -58,7 +58,7 @@
     <button type="button" class="board-helper board-helper-picture btn" [class.btn-primary]="helper()" [class.btn-framed]="!helper()" data-tip="toggle-help" [attr.aria-pressed]="helper()"
             (pointerdown)="$event.stopPropagation()" (click)="helper.set(!helper())"><i class="bi bi-image me-1" aria-hidden="true"></i>{{ t('play.puzzelHelp') || 'Show picture' }}<i class="bi" [class.bi-toggle-on]="helper()" [class.bi-toggle-off]="!helper()" aria-hidden="true"></i></button>
   }
-  <!-- the store frame of a jigsaw, beside the picture area (below it on a narrow screen, see `stacked`): the pieces wait here, spread out; it scrolls up and down -->
+  <!-- the store frame of a jigsaw, beside the picture area (below it on a narrow screen held upright, see `stacked`): the pieces wait here, spread out; it scrolls up and down -->
   @if (store()) {
     <div class="position-relative flex-shrink-0" [style.margin-left.px]="frameExtra()" [style.margin-top.px]="stripExtra()">
     <div #storeFrame class="store-scroller"[class.overflow-y-auto]="!stacked()" [class.overflow-y-hidden]="stacked()" [class.overflow-x-hidden]="!stacked()" [class.overflow-x-auto]="stacked()" [attr.aria-label]="t('jigsawBoard.piecesStore') || 'Jigsaw pieces store'"

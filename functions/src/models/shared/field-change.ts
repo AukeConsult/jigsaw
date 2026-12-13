@@ -3,7 +3,7 @@
 
 import { FeedItemData, FeedItems, FeedTexts } from './feed-item';
 import { Grades } from './grade';
-import { JigsawSettings, JigsawSpec } from './jigsaw-settings';
+import { JigsawSettings, JigsawSpec, JigsawVisibilities, JigsawVisibility } from './jigsaw-settings';
 import { JigsawTexts, Worded } from './jigsaw-texts';
 import { REASONS } from './reasons';
 
@@ -20,13 +20,13 @@ export interface Asker {
 }
 
 export const JIGSAW_CHANGE_FIELDS = ['name', 'description', 'categories', 'visibility', 'grade'] as const;
-export const PACKAGE_CHANGE_FIELDS = ['title', 'categories', 'grade'] as const;
+export const PACKAGE_CHANGE_FIELDS = ['title', 'categories', 'grade', 'visibility'] as const;
 
 export type JigsawChange = Partial<Pick<JigsawSpec, 'name' | 'description' | 'categories' | 'visibility'> & { grade: 'A' | 'B' | 'C' }>;
-export type PackageChange = { title?: string; categories?: string[]; grade?: 'A' | 'B' | 'C' };
+export type PackageChange = { title?: string; categories?: string[]; grade?: 'A' | 'B' | 'C'; visibility?: JigsawVisibility };
 
 /** what an admin may change of a picture that is not their own (it has to be public) */
-const ADMIN_JIGSAW_FIELDS: readonly string[] = ['name', 'categories', 'grade'];
+const ADMIN_JIGSAW_FIELDS: readonly string[] = ['name', 'categories', 'grade', 'visibility'];
 
 /** The fields a body names, when each is one that can be saved alone and there is at least one. */
 function fieldsOf(body: unknown, allowed: readonly string[]): { change: Record<string, unknown> } | { error: string } {
@@ -44,6 +44,10 @@ function gradeRefusal(item: { visibility?: unknown }, change: object, { admin }:
   return Grades.isPublic(item) ? '' : REASONS.privateClass;
 }
 
+/** Of the pictures and packages of others an admin chooses only whether they are on the front page: public or owner public. */
+const hides = (change: { visibility?: unknown }): boolean => 'visibility' in change && JigsawVisibilities.restricted(change.visibility as string);
+const ADMIN_HIDES = 'An admin only puts what is another’s on the front page, or takes it off.';
+
 export class JigsawFieldChange {
   static read(body: unknown): { change: JigsawChange } | { error: string } {
     return fieldsOf(body, JIGSAW_CHANGE_FIELDS) as { change: JigsawChange } | { error: string };
@@ -59,6 +63,7 @@ export class JigsawFieldChange {
     if (!before.ownerUid || before.ownerUid === who.me) return '';
     if (!who.admin) return REASONS.ownerChange;
     if (!Grades.isPublic(before)) return 'An admin changes only the public pictures of others.';
+    if (hides(change)) return ADMIN_HIDES;
     return Object.keys(change).every((name) => ADMIN_JIGSAW_FIELDS.includes(name)) ? '' : 'An admin changes only the name, the categories and the class of the pictures of others.';
   }
 
@@ -94,7 +99,8 @@ export class PackageFieldChange {
     if (grade) return grade;
     if (FeedItems.mayChange(before, who.me, false)) return '';
     if (!who.admin) return REASONS.itsOwnerChange;
-    return Grades.isPublic(before) ? '' : 'An admin changes only the public packages of others.';
+    if (!Grades.isPublic(before)) return 'An admin changes only the public packages of others.';
+    return hides(change) ? ADMIN_HIDES : '';
   }
 
   /** The package as the change leaves it. A title is the one in the master language; the other words stay until they are translated anew (`FeedItems.toTranslate`). */
@@ -103,7 +109,7 @@ export class PackageFieldChange {
       change.title === undefined
         ? before.texts
         : FeedTexts.read(before.texts.map((t) => (t.language === before.masterLanguage ? { ...t, title: change.title, by: 'author' } : t)));
-    const after = { ...before, texts, ...(change.categories ? { categories: change.categories } : {}), ...(change.grade ? { grade: change.grade } : {}), updatedAt: now };
+    const after = { ...before, texts, ...(change.categories ? { categories: change.categories } : {}), ...(change.grade ? { grade: change.grade } : {}), ...(change.visibility ? { visibility: change.visibility } : {}), updatedAt: now };
     return FeedItems.stored(after as unknown as Record<string, unknown>) as FeedItemData;
   }
 
@@ -115,7 +121,7 @@ export class PackageFieldChange {
 
   /** What is written of the package the change gave (`after`, with the translations when the title changed). */
   static write(before: FeedItemData, after: FeedItemData, change: PackageChange): FieldWrite {
-    const names = [...('categories' in change ? ['categories'] : []), ...('grade' in change ? ['grade'] : []), ...(PackageFieldChange.renames(before, after) ? ['texts', 'sourceHash'] : []), 'updatedAt'] as const;
+    const names = [...('categories' in change ? ['categories'] : []), ...('grade' in change ? ['grade'] : []), ...('visibility' in change ? ['visibility'] : []), ...(PackageFieldChange.renames(before, after) ? ['texts', 'sourceHash'] : []), 'updatedAt'] as const;
     const write: FieldWrite = { set: {}, remove: [] };
     for (const name of names) {
       const value = (after as unknown as Record<string, unknown>)[name];

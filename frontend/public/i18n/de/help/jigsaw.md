@@ -8,7 +8,7 @@ Setze das Bild zusammen. Alles wird von selbst gespeichert.
 - **Status** zeigt Zeit und Fortschritt; dort kannst du das Spiel neu beginnen oder löschen.
 - **Aussehen** ändert Tisch, Teile und Ton. Das Thema ändert sich für die ganze App; Teile und Ton nur für dieses Spiel.
 - **Vollbild** unter **Aussehen** lässt das Puzzle den ganzen Bildschirm füllen, auch wenn du das nächste Mal ein Puzzle öffnest (nicht auf dem iPhone und nicht in den Apps für Android und Windows).
-- Ein Admin setzt hier außerdem die **Klasse** (A, B oder C) von Öffentlichem und ändert **Name und Kategorien**.
+- Ein Admin setzt hier außerdem die **Klasse** (A, B oder C) von Öffentlichem und ändert **Name und Kategorien**. Ein Admin stellt es außerdem mit **Startseite** auf die Startseite oder nimmt es herunter.
 - Aus **Spiele** geöffnet, hat das Menü **Zurück zu den Spielen**.
 - Das Spiel einer anderen Person kann nur angesehen werden: ihr Name ist auf das Bild gestempelt. Das Menü hat dann keine Werkzeuge zum Spielen.
 - Bei einem eigenen Spiel verschickt **Herausforderung senden** eine Einladung. Wer den Link bekommt, sieht das Spiel und das Bild und kann das Bild puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts. Nur ein Spiel auf Zeit hat sie.

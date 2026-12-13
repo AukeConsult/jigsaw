@@ -26,7 +26,7 @@ export class Grades {
     return value === 'A' || value === 'B' ? value : undefined;
   }
 
-  /** Public (everybody sees it): only such a one is classified. */
+  /** Others see it (public or owner public): only such a one is classified. */
   static isPublic(item: Graded): boolean {
     return item.visibility !== 'owner' && item.visibility !== 'hidden';
   }

@@ -1,9 +1,11 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
-import { TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryChallenges, memoryPlays, memoryUsers, PUBLISHER } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryChallenges, memoryPlays, memoryUsers, PUBLISHER, anyoneMayPublish } from "./memory-plays";
 import { JigsawCut, JigsawIndex, JigsawPiece, JigsawPieces, JigsawSearch, PlaySpec, Plays } from "../src/models";
 import type { JigsawSpec, JigsawSummary } from "../src/models";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // The routes of a round of a picture (it has a cut and a difficulty of its own, with its pieces under it) and of a normal round (which is as it always was).
 

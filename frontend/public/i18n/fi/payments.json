@@ -1,8 +1,7 @@
 {
   "title": "Täysi lisenssi",
   "gives": "Täydellä lisenssillä tilisi voi:",
-  "privatePictures": "säilyttää enintään {{ count }} yksityistä kuvaa",
-  "publishDaily": "julkaista enintään yhden kuvan päivässä etusivulla",
+  "privatePictures": "säilyttää enintään {{ count }} kuvaa",
   "once": "Maksat kerran, ja lisenssi pysyy tililläsi.",
   "lookFailed": "Lisenssiä ei voitu tarkistaa.",
   "tryAgain": "Yritä uudelleen",
@@ -28,9 +27,6 @@
   "formLoading": "Maksulomaketta ladataan…",
   "formFailed": "Maksulomaketta ei voitu ladata. Yritä hetken päästä uudelleen.",
   "cancel": "Peruuta",
-  "cardNote": "Enemmän yksityisiä kuvia ja kuva päivässä etusivulle. Maksat kerran.",
-  "hintPrivate": "Täydellä lisenssillä sinulla on tilaa {{ count }} yksityiselle kuvalle",
-  "hintPublish": "Täydellä lisenssillä voit tehdä yhden kuvan päivässä julkiseksi",
-  "publishOne": "Lisenssilläsi voit tehdä yhden kuvan päivässä julkiseksi.",
-  "publishFrom": "Voit tehdä seuraavan kuvasi julkiseksi {{ time }} alkaen."
+  "cardNote": "Tilaa useammalle kuvalle. Maksat kerran.",
+  "hintPrivate": "Täydellä lisenssillä sinulla on tilaa {{ count }} kuvalle"
 }

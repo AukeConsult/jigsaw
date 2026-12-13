@@ -4,7 +4,6 @@
   "help": "Välj upp till {{ max }}.",
   "subOf": "{{ name }}: mer exakt (valfritt)",
   "name": {
-    "recommended": "Rekommenderat",
     "family": "Familj",
     "portraits": "Porträtt",
     "travel": "Resor",
@@ -19,7 +18,6 @@
     "hobbies": "Hobbyer",
     "kids": "Barn",
     "ai": "AI-genererad",
-
     "other": "Övrigt",
     "family/grandparents": "Föräldrar och morföräldrar/farföräldrar",
     "family/children": "Barn",

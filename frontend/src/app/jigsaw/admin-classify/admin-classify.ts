@@ -5,7 +5,7 @@ import { isBoolean, preferenceSignal } from '../../core/preferences';
 import { FEED_TITLE_MAX, FeedItemData } from '../../models/shared/feed-item';
 import { JigsawChange, PackageChange } from '../../models/shared/field-change';
 import { GRADES, Grade, Grades } from '../../models/shared/grade';
-import { JIGSAW_MAX_NAME, JigsawSpec } from '../../models/shared/jigsaw-settings';
+import { JIGSAW_MAX_NAME, JigsawSpec, JigsawVisibilities } from '../../models/shared/jigsaw-settings';
 import { CategoryPicker } from '../category-picker/category-picker';
 import { FeedAdminService } from '../feed-admin.service';
 import { JigsawUserService } from '../jigsaw-user.service';
@@ -15,7 +15,8 @@ import { refusalText } from '../../core/reason';
 
 /**
  * **What an admin does with a public picture or package where it is looked at**: sets its class (A, B or C), and changes its name and categories. Each is saved by itself as it is chosen (only that field is
- * written, `PATCH`); there is no Save button. Nobody else sees it, and nothing is there for what is private or hidden. A page frames it with the one of the two it has, and takes what was saved.
+ * written, `PATCH`); there is no Save button. Beside the class is **Front page**: on, it is public; off, owner public (not for a picture of a package,
+ * which its package stands for, nor where the page's own form has the choice). Nobody else sees the panel, and nothing is there for what is private or hidden. A page frames it with the one of the two it has, and takes what was saved.
  */
 @Component({
   selector: 'app-admin-classify',
@@ -49,6 +50,8 @@ export class AdminClassify {
     return { id: pack.id, name: pack.texts.find((t) => t.language === pack.masterLanguage)?.title ?? '', categories: pack.categories ?? [], grade: pack.grade, visibility: pack.visibility };
   });
   protected readonly shown = computed(() => this.users.isAdmin() && !!this.item() && Grades.isPublic(this.item()!));
+  protected readonly onFront = linkedSignal(() => JigsawVisibilities.onFrontPage(this.item()?.visibility));
+  protected readonly frontOffered = computed(() => !this.classOnly() && !this.picture()?.packageId);
   protected readonly grade = linkedSignal<Grade>(() => (this.item() ? Grades.of(this.item()!) : 'C'));
   protected readonly name = linkedSignal(() => this.item()?.name ?? '');
   protected readonly categories = linkedSignal<string[]>(() => [...(this.item()?.categories ?? [])]);
@@ -61,6 +64,11 @@ export class AdminClassify {
   protected setGrade(grade: Grade): void {
     this.grade.set(grade);
     this.save({ grade });
+  }
+
+  protected toggleFront(): void {
+    this.onFront.set(!this.onFront());
+    this.save({ visibility: this.onFront() ? 'everyone' : 'shared' });
   }
 
   protected setName(field: HTMLInputElement): void {
@@ -101,6 +109,7 @@ export class AdminClassify {
         this.grade.set(Grades.of(this.item()!));
         this.name.set(this.item()!.name);
         this.categories.set([...this.item()!.categories]);
+        this.onFront.set(JigsawVisibilities.onFrontPage(this.item()!.visibility));
       }
     });
   }

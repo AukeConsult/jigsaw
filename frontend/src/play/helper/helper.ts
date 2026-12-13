@@ -123,7 +123,7 @@ export class Helper implements OnInit, OnDestroy {
 
   /** whether the page an entry leads to is the one that is open (its address, or a page under it): such an entry with `hideWhenOpen` is not shown */
   private isOpen(route: string): boolean {
-    const path = this.here().split(/[?#]/)[0];
+    const path = decodeURIComponent(this.here().split(/[?#]/)[0]); // (an alias in the address is written in there as it is)
     return path === route || path.startsWith(`${route}/`);
   }
 

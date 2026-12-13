@@ -26,7 +26,7 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 
 **Bildene dine:** bildet slik du beskar det, en liten kopi, **hele bildet du la inn** (så du kan beskjære det på nytt), navnet på filen du valgte, bildets navn, beskrivelse, kategorier, oversettelser, størrelse, hvem som kan se det, kontoen din og datoer. Det kameraet skrev inn i filen, som hvor bildet ble tatt, lagrer appen ikke.
 
-**Spillingen din:** spillene dine (hvor brikkene ligger, tider, om de er løst eller private), favoritter, pakkene du har lagt til eller kjøpt (dato og pris; det tas ikke betalt for pakker i dag), det du publiserer som utgiver, og en oversikt over hvor mye KI-en er brukt på bildene dine.
+**Spillingen din:** spillene dine (hvor brikkene ligger, tider, om de er løst eller private), favoritter, pakkene du har lagt til eller kjøpt (dato og pris; det tas ikke betalt for pakker i dag), det du publiserer som utgiver, og en oversikt over hvor mye KI-en er brukt på bildene dine. Vi lagrer også hvilke kontoer og bilder du følger, også dem som blir fulgt for deg når du begynner å spille et bilde fra siden til en konto. Dette vises bare til deg, og ingen får beskjed om at du følger dem.
 
 **Betaler du for full lisens**, betaler du i skjemaet fra Stripe: vi får og lagrer aldri kortnummeret ditt. Vi fører en oversikt over pengene: id-en til betalingen hos Stripe, id-en til kontoen din, hva som ble kjøpt, beløp og valuta, om det ble betalt eller refundert, og når. Kontoen din husker at den har lisensen og siden når. Den husker også når du sist gjorde et bilde offentlig med lisensen. Det får bare du vite.
 
@@ -38,11 +38,12 @@ Erklæringen gjelder nettstedet og appene for Android, iPhone og Windows, som vi
 
 **En konto uten innlogging er åpen.** Hvem som helst kan velge en konto med navn og uten innlogging fra listen på kontosiden, se alt i den, også private bilder, endre den og slette den. **En konto er privat først når du har bekreftet den med en innlogging.** En gjestekonto uten navn står ikke i listen og brukes bare fra din nettleser.
 
-**Hva alle kan se om en konto med navn**, også en med innlogging: navn, alias, bilde, det du har skrevet om deg selv, språk, innstillinger (også bildefilteret), når den ble laget og sist brukt, nivået og om den krever innlogging. E-postadressen, telefonnummeret og landet ditt er ikke blant dette. De som er logget inn på samme konto, ser hverandres navn, e-postadresse, profilbilde og de fire siste sifrene i et telefonnummer.
+**Hva alle kan se om en konto med navn**, også en med innlogging: navn, alias, bilde, det du har skrevet om deg selv, språk, innstillinger (også bildefilteret), når den ble laget og sist brukt, nivået og om den krever innlogging. E-postadressen, telefonnummeret og landet ditt er ikke blant dette. De som er logget inn på samme konto, ser hverandres navn, e-postadresse, profilbilde og de fire siste sifrene i et telefonnummer. Bildene, pakkene og spillene dine som er på forsiden eller offentlige, vises også samlet på din egen side (adressen har aliaset ditt), som alle kan se.
 
 **Bilder**
 
-- **Offentlig:** alle, med navnet eller aliaset ditt.
+- **Forsiden:** alle, med navnet eller aliaset ditt. Bare en admin tar det av forsiden; du kan slette det.
+- **Offentlig:** alle, med navnet eller aliaset ditt, men ikke på forsiden.
 - **Privat:** du, de som har et spill med det, alle du sender lenken til, og administratorer.
 - **Skjult:** du, de som har et spill med det, og administratorer.
 
@@ -119,4 +120,4 @@ Du må være minst **13 år** for å ha en konto og logge inn. Yngre barn trenge
 
 Vi kan endre erklæringen. Den nyeste versjonen står alltid i appen.
 
-*Sist oppdatert: 12. desember 2026*
+*Sist oppdatert: 13. desember 2026*

@@ -18,7 +18,7 @@ The rest of the app only plugs it in: `createJigsawApp` mounts `createPayments(.
 
 ## What is paid for
 
-The **full license** of an account: paid once, product id `jigsaw-license`. It gives two things (below, "What the license gives").
+The **full license** of an account: paid once, product id `jigsaw-license`. It gives room for more pictures (below, "What the license gives").
 
 - It is on the account (`jigsaw-users/<id>.license`: `{paymentId, boughtAt}`), written by the service only, and told to nobody else (`JigsawUsers.publicOf`, `ownerView`).
 - It counts only while the account needs a login (`Licenses.has`).
@@ -29,17 +29,11 @@ The **full license** of an account: paid once, product id `jigsaw-license`. It g
 
 | | without | with the license |
 |---|---|---|
-| pictures that are not public (private and hidden together) | 20 (`PRIVATE_PICTURES_MAX`; an account with no login: 5 uploaded) | 250 (`LICENSE_PRIVATE_PICTURES`) |
-| making a picture public (it is then on the home page) | publishers and admins only | one a day |
+| pictures that are not on the front page (owner public, private and hidden together) | 20 (`PRIVATE_PICTURES_MAX`; an account with no login: 5 uploaded) | 250 (`LICENSE_PRIVATE_PICTURES`) |
 
-- The rules are `AccountLimits` (`privateMax`, `privateError`, `publishAgainAt`); the API applies them (`app.ts`: `pictureLimit`, `publishRefusal`).
-- **A day is 24 hours from the last one** (decided 2026-12-07, not a calendar day), kept on the account (`publishedAt`, never told to anybody; the page is told only when the next one is, `LicenseOffer.publishAgainAt`). Hiding or deleting the picture gives no new turn.
-- One exception to that: a new picture that is taken away before its file was ever stored (the page does so when the upload fails) gives the turn back.
-- Making public counts by every way: a new picture, a save, a change of who sees it. Saving one that is public already does not.
-- The turn is taken before the save, as one step (`UserStore.setPublishedAt`), and given back when the save is refused or fails.
-- **A license gives no packages**: it makes no picture of a package public.
+- The rules are `AccountLimits` (`privateMax`, `privateError`); the API applies them (`app.ts`: `pictureLimit`). Publishers and admins have no limit.
+- **The license makes nothing public**: the front page is an admin's choice (`jigsaws-and-sharing.md`). (Until 2026-12-13 it also gave one public picture a day.)
 - Refunded: the license goes. The pictures stay as they are; only new ones are stopped.
-- Nothing looks at a license holder's picture before it is on the home page; an admin can hide or delete it.
 - **The pages**: the choice of who sees a picture offers Public while the turn is free (also the row in My pictures, not the change of many at once), and says from when the next one is; **where a limit stops somebody there is a way to the license** (`app-license-hint`: under that choice, and when the private pictures are full), only while it can be bought (`mayOffer`). The pages read the license with `AccountLicense`.
 
 ## Money is transactions

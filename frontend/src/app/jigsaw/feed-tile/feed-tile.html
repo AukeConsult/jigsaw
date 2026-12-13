@@ -22,6 +22,11 @@
         } @else {
           <i class="bi bi-box-seam icon-xl text-primary" aria-hidden="true"></i>
         }
+        @if (share()) {
+          <div class="picture-corner-start position-absolute bottom-0 start-0 m-1">
+            <app-share-button [url]="shareLink()" [name]="k.titleFor(language())" [onPicture]="true" [iconOnly]="true" [needsAccount]="users.anonymous()" />
+          </div>
+        }
         @if (private()) {
           <!-- a private package: the lock in the lower left corner of its picture, as on a private picture -->
           <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 pe-none"><span class="picture-mark badge" role="img" [attr.aria-label]="t('play.onlyYou') || 'Only you see it'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span></div>

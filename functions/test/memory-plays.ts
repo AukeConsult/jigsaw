@@ -1,3 +1,5 @@
+import { beforeAll, beforeEach, vi } from "vitest";
+import { UserLevels } from "../src/models/shared/user-level";
 import type { LinkCodeStore } from "../src/logons/link-codes";
 import type { Levels } from "../src/jigsaw/user-levels";
 import type { UserStore } from "../src/jigsaw/jigsaw-users";
@@ -8,8 +10,9 @@ import type { ChallengeStore } from "../src/jigsaw/challenge-store";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import type { FavoriteStore } from "../src/jigsaw/jigsaw-favorites";
+import type { FollowStore } from "../src/jigsaw/jigsaw-follows";
 import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
-import { ChallengeSpec, JigsawPiece, JigsawSpec, JigsawUserSpec, JigsawUsers, PlaySpec, Plays } from "../src/models";
+import { ChallengeSpec, Follows, JigsawFollow, JigsawPiece, JigsawSpec, JigsawUserSpec, JigsawUsers, PlaySpec, Plays } from "../src/models";
 
 /** the plays in memory: what the subcollection of a jigsaw is in the app */
 export function memoryPlays(): PlayStore & { all: Map<string, Map<string, PlayRecord>> } {
@@ -259,7 +262,14 @@ export function memoryPieces(): PieceStore & { docs: Map<string, JigsawPiece[]>;
   };
 }
 
-/** every account is a publisher, so a test can make a public jigsaw as anybody (the accounts of the tests have no login, so a level kept on them would not count: see `UserLevels.of`) */
+/** Lets every account make things public, for the tests that are about something else (called at the top of their file): who may is tested by `owner-public.test.ts`, which does not call it. */
+export function anyoneMayPublish(): void {
+  const allow = () => void vi.spyOn(UserLevels, "visibilityError").mockReturnValue("");
+  beforeAll(allow);
+  beforeEach(allow);
+}
+
+/** every account is a publisher, so a test can make packages and many pictures as anybody (the accounts of the tests have no login, so a level kept on them would not count: see `UserLevels.of`) */
 export const PUBLISHER: Levels = { of: async () => "publisher", forget() {} };
 
 /** no tiles beside the pictures: the three collections of the home page are empty */
@@ -301,6 +311,22 @@ export function memoryFavorites(): FavoriteStore {
     async removeAllOf(jigsawId) {
       for (const key of all) if (key.endsWith(` ${jigsawId}`)) all.delete(key);
     },
+  };
+}
+
+/** the follows in memory: what the collection `jigsaw-follows` is in the app */
+export function memoryFollows(): FollowStore & { all: Map<string, JigsawFollow> } {
+  const all = new Map<string, JigsawFollow>();
+  const drop = (gone: (f: JigsawFollow) => boolean) => {
+    for (const [key, follow] of all) if (gone(follow)) all.delete(key);
+  };
+  return {
+    all,
+    list: async (userId) => [...all.values()].filter((f) => f.userId === userId),
+    add: async (follow) => void all.set(Follows.idOf(follow.userId, follow.kind, follow.targetId), follow),
+    remove: async (userId, kind, targetId) => void all.delete(Follows.idOf(userId, kind, targetId)),
+    removeAllBy: async (userId) => drop((f) => f.userId === userId),
+    removeAllOf: async (targetId) => drop((f) => f.targetId === targetId),
   };
 }
 

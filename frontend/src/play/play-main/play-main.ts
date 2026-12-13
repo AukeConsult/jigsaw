@@ -7,7 +7,6 @@ import { AdminBanner } from '../../app/jigsaw/admin-banner/admin-banner';
 import { CameraCapture } from '../../app/jigsaw/camera-capture/camera-capture';
 import { JigsawUserService } from '../../app/jigsaw/jigsaw-user.service';
 import { PlayLook } from '../../app/jigsaw/play-look';
-import { TextLook } from '../../app/jigsaw/text-look';
 import { PartSizeChoice } from '../../app/jigsaw/part-sizes';
 import { TileDetails } from '../../app/jigsaw/tile-details';
 import { PictureEffects } from '../../app/jigsaw/picture-effects';
@@ -16,18 +15,19 @@ import { PlayMenuItem } from '../helper/menus';
 import { rememberPage } from '../last-page';
 import { PhotoShot } from '../photo-shot';
 import { PlayFrame } from '../play-frame/play-frame';
-import { helpOfRoute, menuOfRoute, withHelp } from '../play-route';
+import { aliasOfRoute, helpOfRoute, menuOfRoute, withAlias, withHelp } from '../play-route';
+import { OwnerPages } from '../owner-pages';
 import { FullScreen } from '../full-screen';
 
 /**
  * The main page of the app: **one router outlet, for the page that is open, and the frame that lies over it and shows the helper.** Main is what finds out whether a user is logged on (a user is logged on when an account plays) and gives
  * the helper, which is always there in the frame, its menu: the menu that goes with the page that is open (every route carries one), for who is logged on. It finds out as it is shown (`ngOnInit`: the earlier login is restored and
- * the account that played last is read), and gives the menu again whenever the page or the answer changes. Until it knows the helper has no menu and is not shown. It also says the theme of the app and the size and font of its text and the size of its tiles (`data-table`, `data-text-size`, `data-font`, `data-tiles`, `data-tile-details`, and `data-picture-effects` when they are off: the account's preferences).
+ * the account that played last is read), and gives the menu again whenever the page or the answer changes. Until it knows the helper has no menu and is not shown. It also says the theme of the app and the size of its tiles (`data-table`, `data-tiles`, `data-tile-details`, and `data-picture-effects` when they are off: the account's preferences).
  */
 @Component({
   selector: 'play-main',
   imports: [RouterOutlet, PlayFrame, AdminBanner, CameraCapture],
-  host: { class: 'd-block', '[attr.data-table]': 'look.table()', '[attr.data-text-size]': 'text.value().size', '[attr.data-font]': 'text.value().font', '[attr.data-tiles]': 'sizes.tileSize.value()', '[attr.data-tile-details]': 'details.value()', '[attr.data-picture-effects]': "effects.on.value() ? null : 'off'" },
+  host: { class: 'd-block', '[attr.data-table]': 'look.table()', '[attr.data-tiles]': 'sizes.tileSize.value()', '[attr.data-tile-details]': 'details.value()', '[attr.data-picture-effects]': "effects.on.value() ? null : 'off'" },
   // **The frame with the menu is beside the box that scrolls, never inside it** (`.play-scroll`): a menu stuck to an edge is drawn outside that box, and Safari on an iPhone does not draw what a box that scrolls holds outside itself.
   // The window with the camera of a computer (Take a photo in the menu) is framed here: in the menu, which is moved about, it would not lie over the whole page.
   template: `<div class="play-scroll"><app-admin-banner /><router-outlet></router-outlet></div>
@@ -45,7 +45,6 @@ export class PlayMain implements OnInit {
   /** the theme of the app, the account's preference: the stylesheet paints it behind the pages and the menu */
   protected readonly look = inject(PlayLook);
   /** how big the text is and in which letters, said the same way */
-  protected readonly text = inject(TextLook);
   /** how big the picture tiles are */
   protected readonly sizes = inject(PartSizeChoice);
   /** whether the picture tiles tell their details */
@@ -55,6 +54,8 @@ export class PlayMain implements OnInit {
   private readonly auth = inject(AuthService);
   private readonly users = inject(JigsawUserService);
   private readonly router = inject(Router);
+  /** what the page of an account has, for its menu */
+  private readonly owners = inject(OwnerPages);
 
   /** the menu that goes with the page that is open and the help of that page (its route carries both) */
   private readonly page = toSignal(
@@ -67,7 +68,7 @@ export class PlayMain implements OnInit {
   );
 
   private openPage() {
-    return { menu: menuOfRoute(this.router), help: helpOfRoute(this.router) };
+    return { menu: menuOfRoute(this.router), help: helpOfRoute(this.router), alias: aliasOfRoute(this.router) };
   }
 
   /** main has found out who is logged on */
@@ -76,8 +77,8 @@ export class PlayMain implements OnInit {
   /** the menu of the helper now: none while main finds out, then the menu of the page that is open, for nobody or for the user who plays (it may be none: the helper is not shown) */
   protected readonly menu = computed<readonly PlayMenuItem[] | null>(() => {
     if (!this.known()) return null;
-    const items = this.page().menu(this.users.acting(), { levels: this.users.mayOpenLevels(), publish: this.users.mayPublish(), packages: AccountLimits.verified(this.users.acting()) });
-    return items && withHelp(items, this.page().help);
+    const items = this.page().menu(this.users.acting(), { levels: this.users.mayOpenLevels(), publish: this.users.mayPublish(), admin: this.users.isAdmin(), packages: AccountLimits.verified(this.users.acting()), owner: this.owners.has() });
+    return items && withHelp(withAlias(items, this.page().alias), this.page().help);
   });
 
   async ngOnInit(): Promise<void> {

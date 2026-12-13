@@ -5,7 +5,7 @@ Hvem som spiller nå, og det som hører til den kontoen.
 - Øverst står hvem som spiller; du gir kontoen et bilde med **Last opp bilde** under **Profil**. Under **Profil** finner du **Navn** (vises på spillene dine), **Alias** (stemples på bildene dine) og **Om meg**, og under **Språk og land** **Språk** (også språket navn og beskrivelser av bildene dine skrives på) og **Land**. Landet kan bare du se: det gir appen språket sitt og pakkene dine valutaen sin når du ikke har valgt noe.
 - **Bytt konto**, øverst: når flere spiller på samme enhet.
 - **Andre kontovalg**, i boksen for innloggingen din: **Legg til en konto fra en annen innlogging** (du skriver koden) og **Lag en ny konto**.
-- **Lås denne kontoen med brukernavn og passord**, så bare du kan bruke den. Før det er kontoen åpen: hvem som helst kan velge den, se alt i den og slette den.
+- **Lås denne kontoen med en innlogging**, så bare du kan bruke den. Før det er kontoen åpen: hvem som helst kan velge den, se alt i den og slette den.
 - **Legg til en annen innlogging**, under **Innlogging** på en låst konto: du får en kode. **Kopier lenke** og åpne den på den andre enheten, eller skriv koden der (**Jeg har en kode** på innloggingssiden). Koden er alt som trengs.
 - **Logg ut**, under **Innlogging**: du går tilbake til kontoen du hadde før du logget inn, den uten navn, med det du gjorde der.
 - **Slett kontoen min**, nederst: fjerner kontoen med bildene og spillene dens, for godt. Du får vite hva som forsvinner, og blir spurt først.

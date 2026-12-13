@@ -94,6 +94,7 @@ export class AccountEdit {
     const me = this.users.user();
     const wanted = JigsawUsers.normalised(value);
     if (!me || wanted === me.username || JigsawUsers.usernameError(wanted)) return;
+    if (JigsawUsers.clashes(wanted)) return this.usernameCheck.set('taken'); // a page of the app
     this.checkTimer = setTimeout(async () => {
       const found = await this.users.lookup(wanted);
       if (JigsawUsers.normalised(this.username()) === wanted) this.usernameCheck.set(found && found.id !== me.id ? 'taken' : 'free');

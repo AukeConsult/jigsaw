@@ -8,8 +8,8 @@ Układanki, które inni układają i ułożyli, ostatnio używane na początku.
 - Gra oznaczona **Twoja** jest twoją własną: **Kontynuuj** ją albo **Usuń**.
 - Przewiń w dół, aby zobaczyć starsze gry.
 - Pokaż je jako listę lub jako karty.
-- Twoje własne publiczne gry są tu na liście razem z innymi. Wybierz **Publiczne** lub **Prywatne** przy każdej; gra z prywatnym obrazkiem jest zawsze prywatna, a gra prywatna nie jest tu wyświetlana: znajdziesz ją w **Moje gry**.
-- W wyzwaniu wszystkie gry są razem publiczne albo prywatne: autor wyzwania wybiera **Publiczne** albo **Prywatne** dla wszystkich.
-- Na liście są tylko gry ustawione na **Publiczne**, z obrazkami, które widzą wszyscy.
+- Twoje własne publiczne gry są tu na liście razem z innymi. Wybierz **Publiczne** lub **Prywatne** przy każdej; gra z prywatnym obrazkiem jest zawsze prywatna, a gra prywatna nie jest tu wyświetlana: znajdziesz ją w **Moje gry**. Gra z obrazkiem ze strony głównej pokazuje **Strona główna** zamiast **Publiczne**.
+- W wyzwaniu wszystkie gry są razem na liście albo prywatne: autor wyzwania wybiera dla wszystkich.
+- Gry ustawione na **Prywatne** oraz gry z obrazkami, których nie widzą wszyscy, nie są pokazywane innym.
 - Przy własnej grze **Wyślij wyzwanie** wysyła zaproszenie. Kto dostanie link, widzi grę i jej obrazek i może w nią grać, także gdy są prywatne. Nic ukrytego nie można udostępnić: ani ukrytego obrazka, ani ukrytego pakietu. Konto bez imienia niczego nie udostępnia. Ma go tylko gra z zegarem.
 - Pod **⋮** przy własnej grze są **Usuń**, **Wyślij wyzwanie** i to, kto ją widzi.

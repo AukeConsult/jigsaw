@@ -47,13 +47,15 @@ Publishers may put pictures together in packages and sell them to other users. B
 
 You are responsible for the content and the price of your packages, and for any tax on your income. If someone claims that a picture in your package violates their rights, the risk and any claims are yours, including refunds to buyers.
 
+The editors of Karin's jigsaw choose which pictures and packages are on the front page, and in what order, and check the quality of the pictures offered. What is on the front page is taken off only by the editors; you can still delete your picture or package.
+
 ### For buyers
 
 Buying a package gives you the right to play its pictures in Karin's jigsaw for your own personal use. You do not get ownership of the pictures. You may not copy, publish, sell or pass them on.
 
 ## 6. The full license
 
-An account can get the full license by paying once, at the price shown when you buy it. With it the account can keep up to 250 private pictures and publish up to one picture a day on the home page. It is not a subscription: nothing is charged again.
+An account can get the full license by paying once, at the price shown when you buy it. With it the account can keep up to 250 pictures. It is not a subscription: nothing is charged again.
 
 The license belongs to the account it was bought for and cannot be moved to another. It goes with the account when the account is deleted or closed. If the payment is refunded in full, the license is taken away.
 
@@ -77,4 +79,4 @@ If you believe a picture violates your rights, write to [karinauke2@gmail.com](m
 
 We may update these terms. The newest version is always in the app.
 
-*Last updated: 7 December 2026*
+*Last updated: 13 December 2026*

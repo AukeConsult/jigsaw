@@ -26,7 +26,7 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 **Je afbeeldingen:** de afbeelding zoals je die hebt uitgesneden, een kleine kopie, **de hele afbeelding die je toevoegde** (zodat je opnieuw kunt uitsnijden), de naam van het gekozen bestand, naam, beschrijving, categorieën, vertalingen, formaat, wie haar mag zien, je account en datums. Wat de camera in het bestand schreef, zoals waar de foto is gemaakt, bewaart de app niet.
 
-**Wat je speelt:** je spellen (waar de stukjes liggen, tijden, of ze opgelost of privé zijn), favorieten, pakketten die je hebt toegevoegd of gekocht (datum en prijs; voor pakketten wordt nu niets in rekening gebracht), wat je als uitgever publiceert, en een overzicht van hoeveel de AI voor je afbeeldingen is gebruikt.
+**Wat je speelt:** je spellen (waar de stukjes liggen, tijden, of ze opgelost of privé zijn), favorieten, pakketten die je hebt toegevoegd of gekocht (datum en prijs; voor pakketten wordt nu niets in rekening gebracht), wat je als uitgever publiceert, en een overzicht van hoeveel de AI voor je afbeeldingen is gebruikt. We bewaren ook welke accounts en afbeeldingen je volgt, ook die je volgt doordat je een afbeelding begint te spelen vanaf de pagina van een account. Alleen jij krijgt dit te zien, en niemand krijgt bericht dat je hem volgt.
 
 **Betaal je voor de volledige licentie**, dan doe je dat in het formulier van Stripe: wij ontvangen en bewaren je kaartnummer nooit. We houden bij wat er met het geld is gebeurd: de id van de betaling bij Stripe, de id van je account, wat er is gekocht, bedrag en valuta, of het is betaald of terugbetaald, en wanneer. Je account onthoudt dat het de licentie heeft en sinds wanneer. Het onthoudt ook wanneer je voor het laatst met de licentie een afbeelding openbaar maakte. Dat krijg alleen jij te horen.
 
@@ -38,11 +38,12 @@ Deze verklaring geldt voor de website en de apps voor Android, iPhone en Windows
 
 **Een account zonder login is open.** Iedereen kan in de lijst op de accountpagina een account met naam en zonder login kiezen, alles erin zien, ook privé-afbeeldingen, het wijzigen en verwijderen. **Een account is pas privé nadat je het met een login hebt bevestigd.** Een gastaccount zonder naam staat niet in die lijst en wordt alleen vanuit jouw browser gebruikt.
 
-**Wat iedereen kan zien van een account met naam**, ook een account met login: naam, alias, afbeelding, wat je over jezelf schreef, taal, instellingen (ook het afbeeldingenfilter), wanneer het is gemaakt en voor het laatst gebruikt, het niveau en of een login nodig is. Je e-mailadres, telefoonnummer en land horen daar niet bij. Wie op hetzelfde account is ingelogd, ziet elkaars naam, e-mailadres, profielfoto en de laatste vier cijfers van een telefoonnummer.
+**Wat iedereen kan zien van een account met naam**, ook een account met login: naam, alias, afbeelding, wat je over jezelf schreef, taal, instellingen (ook het afbeeldingenfilter), wanneer het is gemaakt en voor het laatst gebruikt, het niveau en of een login nodig is. Je e-mailadres, telefoonnummer en land horen daar niet bij. Wie op hetzelfde account is ingelogd, ziet elkaars naam, e-mailadres, profielfoto en de laatste vier cijfers van een telefoonnummer. Je afbeeldingen, pakketten en spellen die op de voorpagina staan of openbaar zijn, staan ook bij elkaar op je eigen pagina (het adres bevat je alias), die iedereen kan zien.
 
 **Afbeeldingen**
 
-- **Openbaar:** iedereen, met je naam of alias.
+- **Startpagina:** iedereen, met je naam of alias. Alleen een admin haalt het van de startpagina; jij kunt het verwijderen.
+- **Openbaar:** iedereen, met je naam of alias, maar niet op de startpagina.
 - **Privé:** jij, wie er een spel mee heeft, iedereen aan wie je de link stuurt, en beheerders.
 - **Verborgen:** jij, wie er een spel mee heeft, en beheerders.
 
@@ -119,4 +120,4 @@ Je moet minstens **13 jaar** zijn om een account te hebben en in te loggen. Een 
 
 We kunnen deze verklaring wijzigen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 12 december 2026*
+*Laatst bijgewerkt: 13 december 2026*

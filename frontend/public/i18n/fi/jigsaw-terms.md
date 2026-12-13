@@ -47,13 +47,15 @@ Julkaisijat voivat koota kuvia paketeiksi ja myydä niitä muille käyttäjille.
 
 Vastaat pakettiesi sisällöstä ja hinnasta sekä tuloistasi mahdollisesti maksettavista veroista. Jos joku väittää, että pakettisi kuva loukkaa hänen oikeuksiaan, riski ja mahdolliset vaatimukset ovat sinun, mukaan lukien palautukset ostajille.
 
+Karin's jigsaw -palvelun toimittajat valitsevat, mitkä kuvat ja paketit ovat etusivulla ja missä järjestyksessä, ja tarkistavat tarjottujen kuvien laadun. Etusivulta poistaa vain toimitus; voit edelleen poistaa kuvasi tai pakettisi kokonaan.
+
 ### Ostajille
 
 Paketin ostaminen antaa sinulle oikeuden pelata sen kuvia Karin's jigsaw -sovelluksessa omaan henkilökohtaiseen käyttöösi. Et saa kuvien omistusoikeutta. Et saa kopioida, julkaista, myydä etkä välittää niitä eteenpäin.
 
 ## 6. Täysi lisenssi
 
-Tili voi saada täyden lisenssin maksamalla kerran, ostohetkellä näytettävään hintaan. Sen avulla tili voi säilyttää enintään 250 yksityistä kuvaa ja julkaista enintään yhden kuvan päivässä etusivulla. Se ei ole tilaus: mitään ei veloiteta uudelleen.
+Tili voi saada täyden lisenssin maksamalla kerran, ostohetkellä näytettävään hintaan. Sen avulla tili voi säilyttää enintään 250 kuvaa. Se ei ole tilaus: mitään ei veloiteta uudelleen.
 
 Lisenssi kuuluu tilille, jolle se ostettiin, eikä sitä voi siirtää toiselle. Se päättyy, kun tili poistetaan tai suljetaan. Jos maksu hyvitetään kokonaan, lisenssi poistetaan.
 
@@ -77,4 +79,4 @@ Jos katsot, että kuva loukkaa oikeuksiasi, kirjoita osoitteeseen [karinauke2@gm
 
 Voimme päivittää näitä ehtoja. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 7. joulukuuta 2026*
+*Päivitetty viimeksi: 13. joulukuuta 2026*

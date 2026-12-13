@@ -13,6 +13,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - [Pakete](/play/info/help/packages)
 - [Ein Paket](/play/info/help/package)
 - [Ein Beitrag](/play/info/help/post)
+- [Kontoseite](/play/info/help/account-page)
 
 ## Meins
 
@@ -21,6 +22,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - [Dein Bild](/play/info/help/mine/picture)
 - [Meine Pakete](/play/info/help/mine/my-packages)
 - [Meine Spiele](/play/info/help/mine/rounds)
+- [Ich folge](/play/info/help/mine/following)
 
 ## Konto
 
@@ -34,6 +36,9 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - [Pakete veröffentlichen](/play/info/help/mine/packages)
 - [Über das Paket](/play/info/help/mine/packages/edit)
 - [Bilder des Pakets](/play/info/help/mine/packages/pictures)
+
+## Für Admins
+
 - [Blogbeiträge](/play/info/help/mine/info)
 - [Blogbeitrag schreiben](/play/info/help/mine/info/edit)
 - [Angebote](/play/info/help/mine/offers)
@@ -41,7 +46,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 
 ## Gut zu wissen
 
-- Mit der [Volllizenz](/play/info/help/license) kannst du selbst ein Bild pro Tag auf **Öffentlich** stellen, damit alle es spielen können. Um mehr zu veröffentlichen, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum. Die Volllizenz kommt bald.
+- Du wählst **Öffentlich** für ein Bild oder ein Paket, und andere können es finden und spielen; die Redaktion wählt, was auf der Startseite steht. Mit der [Volllizenz](/play/info/help/license) hast du Platz für mehr Bilder. Um Pakete zu machen, musst du als **Herausgeber** freigegeben werden: Schick eine E-Mail an [karinauke2@gmail.com](mailto:karinauke2@gmail.com) und bitte darum. Die Volllizenz kommt bald.
 - Du kannst ein privates Bild auch mit Freunden teilen: Tippe darunter auf **Teilen**. Jeder, der den Link bekommt, kann es spielen. Dort, wo du den Link veröffentlichst, wird das Bild gezeigt.
 - **Karin's jigsaw ist kein Tresor.** Ein privates Bild steht nicht in den Listen anderer, aber wer einen direkten Link zu ihm oder zu einem Spiel damit hat, kann es sehen, und ein Link kann weitergegeben werden.
 - Du kannst ohne Angabe eines Namens spielen und Bilder hinzufügen. Sie werden für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung entfernt. Gib deinen Namen an, um sie zu behalten. Ein Konto ohne Namen teilt nichts. Ein Konto mit Namen ist erst privat, wenn du es mit einer Anmeldung bestätigt hast.

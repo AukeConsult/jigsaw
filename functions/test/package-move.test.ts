@@ -13,8 +13,8 @@ describe("moving a picture into a package", () => {
     expect(PackageMoves.may({ ownerUid: "pub", kind: "picture", packageId: "k1" }, "pub")).toBe(false);
   });
 
-  it("makes it the package's, and public", () => {
-    expect(PackageMoves.into("k1")).toEqual({ packageId: "k1", visibility: "everyone" });
+  it("makes it the package's, and owner public", () => {
+    expect(PackageMoves.into("k1")).toEqual({ packageId: "k1", visibility: "shared" });
   });
 
   it("can be undone: a picture in a package is taken out, and is then in none and private", () => {
@@ -32,6 +32,6 @@ describe("one's own pictures in a package", () => {
     ];
     const answer = JigsawSearch.mine(own, { sort: "new", limit: 10, page: 1 }, "package");
     expect(answer.items.map((j) => j.id)).toEqual(["a"]);
-    expect(answer.counts).toEqual({ all: 2, everyone: 1, owner: 1, hidden: 0, recommended: 0, package: 1 });
+    expect(answer.counts).toEqual({ all: 2, everyone: 1, shared: 0, owner: 1, hidden: 0, package: 1 });
   });
 });

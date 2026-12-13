@@ -69,9 +69,9 @@
   },
   "userLogins": {
     "openNoLogin": "Tämä tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Tee siitä yksityinen vahvistamalla se kirjautumisella.",
-    "signIn": "Lukitse tämä tili käyttäjätunnuksella ja salasanalla",
+    "signIn": "Lukitse tämä tili kirjautumisella",
     "openSignedIn": "Tämä tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Tee siitä yksityinen lukitsemalla se kirjautumisellasi.",
-    "protect": "Lukitse tämä tili omalla käyttäjätunnuksellani ja salasanallani",
+    "protect": "Lukitse tämä tili omalla kirjautumisellani",
     "onlyThese": "Tämä tili on lukittu. Vain nämä kirjautumiset voivat käyttää sitä, yksi kerrallaan.",
     "loading": "Etsitään kirjautumisia…",
     "you": "Tämä kirjautuminen",

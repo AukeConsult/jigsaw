@@ -4,7 +4,9 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
 import { BoughtPackage, FeedItemData, FeedItemInput, JigsawSpec, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { memoryFollows, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // The home page as the service decides it (`FeedEngine`, `GET /jigsaw-search/home`), through the whole app: who sees what, what each choice of the filter gives, and that reading page by page is the same as
 // all of it at once. The rules of the places are tested by themselves in `home-feed.test.ts`.
@@ -53,7 +55,7 @@ async function setup() {
   const favorites = new Map<string, string[]>();
   const packagePictures: PackagePictures = { list: async (packageId) => ((await jigsaws.list()) as JigsawSpec[]).filter((j) => j.packageId === packageId) };
   const plays = memoryPlays();
-  const app = createJigsawApp({
+  const app = createJigsawApp({ follows: memoryFollows(),
     users: memoryUsers("boss", "pub", "pub2", "plain"),
     levels: { of: async (who) => levels[who ?? ""] ?? "user", forget() {} },
     jigsaw: jigsaws,
@@ -113,8 +115,8 @@ async function setup() {
   const inSummer = await make("pub", "In summer", { packageId: summer, visibility: undefined });
   const inWinter = await make("pub", "In winter", { packageId: winter, visibility: undefined });
   for (const id of [mineOnly, off, past, future]) await make("pub", `In ${id}`, { packageId: id, visibility: undefined });
-  const note = await tile("info", "pub", "Note");
-  const sale = await tile("offers", "pub", "Sale");
+  const note = await tile("info", "boss", "Note");
+  const sale = await tile("offers", "boss", "Sale");
 
   const home = async (as?: string, query = "") => {
     const res = await call("get", `/jigsaw-search/home?limit=100${query}`, as);
@@ -198,12 +200,12 @@ describe("what a person finds on the home page", () => {
 
   it("the basic rule holds for a private or hidden information or offer too: only its owner has it, in their own lists, and never on the home page", async () => {
     const t = await setup();
-    const quiet = await t.call("post", "/jigsaw-info", "pub").send({ masterLanguage: "en", title: "Draft", text: "Words", visibility: "owner" });
+    const quiet = await t.call("post", "/jigsaw-info", "boss").send({ masterLanguage: "en", title: "Draft", text: "Words", visibility: "owner" });
     expect(quiet.status, quiet.body.error).toBe(201);
-    const off = await t.call("post", "/jigsaw-offers", "pub").send({ masterLanguage: "en", title: "Gone", text: "Words", label: "-5 %", link: "https://example.com", visibility: "hidden" });
+    const off = await t.call("post", "/jigsaw-offers", "boss").send({ masterLanguage: "en", title: "Gone", text: "Words", label: "-5 %", link: "https://example.com", visibility: "hidden" });
     expect(off.status, off.body.error).toBe(201);
     for (const as of [undefined, "pub", "boss"]) expect(t.tiles(await t.home(as), "info"), String(as)).toEqual([t.ids.note]);
-    expect(((await t.call("get", "/jigsaw-info", "pub")).body.items as { id: string }[]).map((i) => i.id)).toContain(quiet.body.item.id);
+    expect(((await t.call("get", "/jigsaw-info", "boss")).body.items as { id: string }[]).map((i) => i.id)).toContain(quiet.body.item.id);
   });
 
   it("the basic rule holds under Favorites, Solved and Starred: a private picture is not listed there either, for its owner", async () => {

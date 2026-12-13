@@ -5,7 +5,7 @@ Who is playing now, and what belongs to that account.
 - At the top is who is playing; you give the account a picture with **Upload picture** under **Profile**. Under **Profile** are your **Name** (shown on your games), your **Alias** (stamped on your pictures) and **About me**, and under **Language and country** the **Language** (also the one the names and descriptions of your pictures are written in) and the **Country**. The country is only yours to see: it gives the app its language and the currency of your packages when you have chosen none.
 - **Switch account**, at the top: when several people play on the same device.
 - **Other account options**, in the box of your sign-in: **Add an account from another sign-in** (you type its code) and **Make a new account**.
-- **Lock this account with user name and password**, so only you can use it. Until then the account is open: anybody can pick it, see everything in it and delete it.
+- **Lock this account with a sign-in**, so only you can use it. Until then the account is open: anybody can pick it, see everything in it and delete it.
 - **Add another sign-in**, under **Sign-in** on a locked account: you get a code. **Copy link** and open it on the other device, or type the code there (**I have a code** on the sign-in page). The code is all that is needed.
 - **Sign out**, under **Sign-in**: you go back to the account you had before you logged on, the one without a name, with what you did there.
 - **Delete my account**, at the bottom of an account with a name: removes the account with its pictures and games, for good. You are told what goes and asked first.

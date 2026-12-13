@@ -19,6 +19,8 @@ import { TileDetailsSwitch } from '../../../app/jigsaw/tile-details-switch/tile-
 import { LoadMore } from '../../../app/load-more/load-more';
 import { Revealed } from '../../../app/load-more/revealed';
 import { PlayCard } from '../../components/play-card/play-card';
+import { AccountBanner } from '../../components/account-banner/account-banner';
+import { JigsawUserSpec } from '../../../app/models/shared/jigsaw-user';
 import { priceText } from '../../../app/payments/price-text';
 import { FEED_PATHS } from '../feed/feed-kind';
 
@@ -27,16 +29,21 @@ import { FEED_PATHS } from '../feed/feed-kind';
  * button that **adds it to my pictures (free) or buys it** (nothing is charged: payment is not built): it is then kept under the account (`bought-packages`), its pictures are in the account's search and the cards open the start of
  * a round. Until then the cards are only looked at (a lock on each). Its owner and an admin may open the pictures without having got it. **Whoever has added it and did not make it can leave it again** (Leave package next to the mark In my pictures, asked
  * first; for a priced package it says nothing is refunded): the page is then as before it was added, and the rounds played are kept. A link leads to all the packages.
+ *
+ * **Shared from the feed of an account, `/play/<alias>/packageview/:id`** (the route says `feed`), it has the banner of that account on top, which leads to the rest of the feed.
  */
 @Component({
   selector: 'play-package',
-  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, LoadMore, TileSizeSwitch, TileDetailsSwitch],
+  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, LoadMore, TileSizeSwitch, TileDetailsSwitch, AccountBanner],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './package.html',
 })
 export class PlayPackage {
-  private readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id') ?? '';
+  private readonly address = inject(ActivatedRoute).snapshot;
+  private readonly id = this.address.paramMap.get('id') ?? '';
+  /** the account whose feed it was shared from, when the package is its own */
+  protected readonly feedOf = signal<JigsawUserSpec | null>(null);
   private readonly feed = inject(FeedService);
   /** the words of the package in the language that is chosen, made now when it lacks them */
   protected readonly words = inject(FeedWords);
@@ -96,6 +103,10 @@ export class PlayPackage {
       this.pictures.set(found.pictures);
       this.had.set(found.bought);
       this.expired.set(found.expired);
+      if (this.address.data['feed']) {
+        const owner = await this.users.lookup(this.address.paramMap.get('alias') ?? '').catch(() => null);
+        this.feedOf.set(owner?.username && owner.id === (found.item as PackageItem).data.ownerUid ? owner : null);
+      }
     }
     this.loading.set(false);
   }
@@ -103,7 +114,7 @@ export class PlayPackage {
   /** An admin changed the package: what was saved is shown (what is only sent, such as the pictures of its tile, stays). */
   protected saved(data: FeedItemData): void {
     const now = this.item();
-    if (now) this.item.set(FeedItems.of({ ...now.data, texts: data.texts, categories: data.categories, grade: data.grade }) as PackageItem);
+    if (now) this.item.set(FeedItems.of({ ...now.data, texts: data.texts, categories: data.categories, grade: data.grade, visibility: data.visibility }) as PackageItem);
   }
 
   /** Gets or buys the package, and reads the page again: the pictures can be opened. */

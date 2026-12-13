@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Gra i tworzy układanki prywatne lub ukryte.",
-    "publisher": "Tworzy też układanki publiczne.",
+    "publisher": "Tworzy też pakiety i przesyła wiele obrazków naraz.",
     "admin": "Zmienia i usuwa wszystko, widzi układanki prywatne i ustawia poziomy."
   },
   "needsLogin": "Konto jest otwarte dla wszystkich: może być tylko graczem.",
@@ -39,7 +39,23 @@
     "more": "Nazwa i kategorie",
     "name": "Nazwa",
     "couldNotSave": "Nie udało się zapisać: spróbuj ponownie.",
-    "notTranslated": "Zapisano, ale teraz nie udało się przetłumaczyć na pozostałe języki."
+    "notTranslated": "Zapisano, ale teraz nie udało się przetłumaczyć na pozostałe języki.",
+    "front": "Strona główna"
   },
-  "backToApp": "Wróć do aplikacji"
+  "backToApp": "Wróć do aplikacji",
+  "review": {
+    "title": "Przegląd",
+    "intro": "Umieść na stronie głównej to, co ma być tam pokazywane. Reszta pozostaje publiczna: inni i tak ją znajdą.",
+    "pictures": "Zdjęcia",
+    "packages": "Pakiety",
+    "show": "Pokaż",
+    "account": "Konto",
+    "allAccounts": "Wszystkie konta",
+    "all": "Wszystko",
+    "waiting": "Poza stroną główną",
+    "none": "Nie ma nic do obejrzenia.",
+    "noneWaiting": "Nic nie czeka.",
+    "reading": "Wczytywanie…",
+    "couldNotRead": "Nie udało się wczytać listy: spróbuj ponownie."
+  }
 }

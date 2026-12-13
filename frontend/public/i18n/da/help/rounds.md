@@ -8,8 +8,8 @@ De puslespil, andre er i gang med og har løst, den senest brugte først.
 - Et spil mærket **Dit** er dit eget: **Fortsæt** det, eller **Slet** det.
 - Rul ned for ældre spil.
 - Vis dem som liste eller som kort.
-- Dine egne offentlige spil står her blandt de andre. Vælg **Offentlig** eller **Privat** på hver; et spil med et privat billede er altid privat, og et privat spil står ikke her: du finder det under **Mine spil**.
-- I en udfordring er alle spil offentlige eller private sammen: den, der lavede udfordringen, vælger **Offentlig** eller **Privat** for dem alle.
-- Andres spil er kun på listen, når de er sat til **Offentlig**, og billedet kan ses af alle.
+- Dine egne offentlige spil står her blandt de andre. Vælg **Offentlig** eller **Privat** på hver; et spil med et privat billede er altid privat, og et privat spil står ikke her: du finder det under **Mine spil**. Et spil med et billede på forsiden viser **Forsiden** i stedet for **Offentlig**.
+- I en udfordring er alle spil på listen eller private sammen: den, der lavede udfordringen, vælger for dem alle.
+- Spil, der er **Privat**, og spil med billeder, som ikke alle kan se, vises ikke for andre.
 - På et af dine egne spil sender **Send udfordring** en invitation. Den, der får linket, ser spillet og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun et spil på tid har den.
 - Under **⋮** på et af dine egne spil **Slet**, **Send udfordring** og hvem der ser den.

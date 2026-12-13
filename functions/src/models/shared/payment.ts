@@ -62,8 +62,6 @@ export interface LicenseOffer {
   prices: Price[];
   state: LicenseState;
   boughtAt?: number;
-  /** a license that has made its picture of the day public: when it may make the next one (`AccountLimits.publishAgainAt`) */
-  publishAgainAt?: number;
 }
 
 /** What the page needs to show Stripe's form for one payment. */

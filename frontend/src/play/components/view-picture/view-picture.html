@@ -9,6 +9,9 @@
     <play-share-picture [jigsaw]="j" [onPicture]="!noPicture()" />
     <play-rounds-star [jigsawId]="j.id" />
   </div>
+  @if (followable()) {
+    <div class="text-center mt-2"><app-follow-button kind="picture" [targetId]="j.id" [ownerId]="j.ownerUid" /></div>
+  }
   <!-- the text under the picture, with no frame: its size, date, package and the facts about it in one flowing line, and the description under it -->
   <div class="tiny text-body-secondary text-center mt-1 mb-3">
     <div class="d-flex flex-wrap justify-content-center align-items-center column-gap-3 row-gap-1">
@@ -33,7 +36,11 @@
         <app-category-tags [keys]="j.categories" />
       }
       @if (j.author) {
-        <span class="text-break"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ j.author }}</span>
+        @if (alias()) {
+          <a class="text-break" [routerLink]="['/play', alias(), 'list']"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ j.author }}</a>
+        } @else {
+          <span class="text-break"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ j.author }}</span>
+        }
       }
     </div>
     @if (words().description; as description) {

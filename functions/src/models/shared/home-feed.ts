@@ -1,3 +1,5 @@
+import { JigsawVisibilities } from './jigsaw-settings';
+import { Followed, Follows } from './follow';
 // **The rules of the home page**: the pictures a search found, with the other tiles (information, offers, packages) among them. Which tiles a filter lets through is said by each tile (`matchesFilter`); the order and
 // the places are said here. **The service decides it all** (`FeedEngine`) and sends the page ready to be drawn; the app only draws it.
 
@@ -24,6 +26,8 @@ export interface HomeSlice {
   all: readonly Placed[];
   /** the seed the order is shaken by (`HomeShake`): the packages are shaken by it as the pictures are */
   seed?: number;
+  /** the packages that are placed as class A, whatever their class: those of the accounts the person follows */
+  ahead?: ReadonlySet<string>;
 }
 
 export class HomeFeed {
@@ -58,12 +62,15 @@ export class HomeFeed {
 
   /**
    * **Whether the home page lists this picture itself.** A picture of a package the person has added (`got`) is listed among the others, in the same order as they. One of a package the person made (`made`)
-   * is not: the package's own tile stands for all of them, or their list would be full of them. Under Favorites and Solved, which are what the person ticked or did themself, it is listed whoever made the
-   * package. (Whether the person may use it at all is `BoughtPackages.mayUse`.)
+   * is not: the package's own tile stands for all of them, or their list would be full of them. Under Favorites and Solved, which are what the person ticked or did themself, everything is listed, whoever made
+   * the package and also what is owner public. **What a follow reaches is listed too, also when it is owner public** (`followed`, `Follows.reaches`). (Whether the person may use it at all is `BoughtPackages.mayUse`.)
    */
-  static lists(picture: { packageId?: string }, only: Pick<JigsawQuery, 'favorites' | 'solved' | 'starred'>, got: ReadonlySet<string>, made: ReadonlySet<string>): boolean {
+  static lists(picture: { id?: string; ownerUid?: string; packageId?: string; visibility?: string }, only: Pick<JigsawQuery, 'favorites' | 'solved' | 'starred'>, got: ReadonlySet<string>, made: ReadonlySet<string>, followed: Followed = Follows.NOTHING): boolean {
+    if (only.favorites || only.solved) return true;
     const id = picture.packageId;
-    return !id || !!only.favorites || !!only.solved || !!only.starred || (got.has(id) && !made.has(id));
+    // on its own only a public one is on the front page (**an owner public one is not**); one of a package the person has added is, whichever of the two it is
+    if (!id) return JigsawVisibilities.onFrontPage(picture.visibility) || Follows.reaches(followed, picture);
+    return !!only.starred || (got.has(id) && !made.has(id));
   }
 
   /**
@@ -71,13 +78,15 @@ export class HomeFeed {
    * published it; it has no size and no difficulty). A publisher with packages only is among the publishers too, with no name here (the page says it by the account). `packages` says how many packages match everything
    * that is chosen; `total` stays the pictures.
    */
-  static counted(facets: JigsawFacets, packages: readonly PackageItem[], query: JigsawQuery): JigsawFacets {
-    const through = (without: Partial<JigsawQuery>) => packages.filter((p) => p.matchesFilter({ ...query, ...without }));
+  static counted(facets: JigsawFacets, packages: readonly PackageItem[], query: JigsawQuery, followed: ReadonlySet<string> = new Set()): JigsawFacets {
+    const through = (without: Partial<JigsawQuery>) => packages.filter((p) => p.matchesFilter({ ...query, ...without }, followed.has(p.id)));
     const categories = { ...facets.categories };
     for (const p of through({ categories: undefined })) for (const tag of JigsawIndex.tagsOf(p.categories)) categories[tag] = (categories[tag] ?? 0) + 1;
     const kinds = { ...facets.kinds };
     const seen = through({ kinds: undefined }).length;
     if (seen) kinds['package'] = (kinds['package'] ?? 0) + seen;
+    const theirs = through({ kinds: undefined }).filter((p) => followed.has(p.id)).length;
+    if (theirs) kinds['followed'] = (kinds['followed'] ?? 0) + theirs;
     const owners = facets.owners.map((owner) => ({ ...owner }));
     for (const p of through({ owners: undefined })) {
       const id = p.data.ownerUid ?? NO_OWNER;
@@ -115,9 +124,9 @@ export class HomeFeed {
    * another comes after one more picture, and those that would be left together after the last picture move up among the last ones. Only where there are too few pictures to part them are packages together
    * (all of them when only packages are asked for).
    */
-  static packages(tiles: readonly FeedItem[], pictures: readonly Placed[], seed?: number): { tile: FeedItem; at: number }[] {
+  static packages(tiles: readonly FeedItem[], pictures: readonly Placed[], seed?: number, ahead?: ReadonlySet<string>): { tile: FeedItem; at: number }[] {
     // a package is shaken as a picture is (`HomeShake`), so it stays among the pictures made at about the same time
-    const shaken = (tile: PackageItem): Placed => ({ rank: tile.rank, createdAt: HomeShake.time(tile.createdAt, tile.id, seed) });
+    const shaken = (tile: PackageItem): Placed => ({ rank: ahead?.has(tile.id) ? 0 : tile.rank, createdAt: HomeShake.time(tile.createdAt, tile.id, seed) });
     const sorted = tiles
       .filter((tile): tile is PackageItem => tile.kind === 'package')
       .map((tile) => ({ tile, place: shaken(tile) }))
@@ -143,7 +152,7 @@ export class HomeFeed {
     const end = from + pictures.length;
     const first = from === 0;
     const last = end >= total;
-    const placed = [...HomeFeed.fixed(tiles).map((p) => ({ ...p, at: last ? Math.min(p.at, total) : p.at })), ...HomeFeed.packages(tiles, all, slice.seed)]
+    const placed = [...HomeFeed.fixed(tiles).map((p) => ({ ...p, at: last ? Math.min(p.at, total) : p.at })), ...HomeFeed.packages(tiles, all, slice.seed, slice.ahead)]
       .filter(({ at }) => (at > from || (first && at === 0)) && at <= end)
       .sort((a, b) => a.at - b.at); // (the sort keeps the order the two lists have among themselves: information and offers before a package)
     const out: HomeEntry<P>[] = [];

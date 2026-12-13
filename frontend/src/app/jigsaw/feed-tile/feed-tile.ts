@@ -8,6 +8,9 @@ import { FeedWords } from '../feed-words.service';
 import { JigsawImageService } from '../jigsaw-image.service';
 import { FEED_TEXT_MAX, FeedAction, FeedItem, InfoItem, KeptItem, OfferItem, PackageItem } from '../../models/shared/feed-item';
 import { ArrivingPicture } from '../../core/arriving-picture';
+import { SharePage } from '../../models/shared/share-page';
+import { ShareButton } from '../share-button/share-button';
+import { JigsawUserService } from '../jigsaw-user.service';
 import { renderMarkdown } from '../../core/markdown';
 import { PostBodies } from '../../models/shared/post-body';
 import { PartSizes } from '../../models/shared/part-size';
@@ -19,13 +22,14 @@ import { PartSizeChoice } from '../part-sizes';
  */
 @Component({
   selector: 'app-feed-tile',
-  imports: [TranslocoDirective, ArrivingPicture],
+  imports: [TranslocoDirective, ArrivingPicture, ShareButton],
   providers: [provideTranslocoScope('play')],
   templateUrl: './feed-tile.html',
   host: { class: 'd-block h-100' },
 })
 export class FeedTile {
   private readonly router = inject(Router);
+  protected readonly users = inject(JigsawUserService);
   /** the words are shown in the language that is chosen, and change with it */
   protected readonly language = inject(LanguageService).lang;
 
@@ -38,6 +42,10 @@ export class FeedTile {
   readonly item = input.required<FeedItem>();
   /** a package the account has got: the tile says so */
   readonly had = input(false);
+  /** a package: a small Share over the lower left corner of its picture (the pages of an account) */
+  readonly share = input(false);
+  /** what Share sends: the preview of the package, which leads to it under its account */
+  protected readonly shareLink = computed(() => SharePage.packageLink(window.location.origin, this.item().id));
 
   /** the tile with its words in the language that is chosen (made now when it lacks them, `FeedWords`) */
   private readonly shown = computed(() => this.words.of(this.item()));
@@ -98,7 +106,7 @@ export class FeedTile {
   });
 
   protected press(event?: Event): void {
-    if ((event?.target as Element | null)?.closest('a')) return; // a link in the words leads where it says, the tile does not
+    if ((event?.target as Element | null)?.closest('a, app-share-button')) return; // a link in the words, or Share, does what it says, the tile does not
     const action = this.action();
     if (action.type === 'route') void this.router.navigateByUrl(action.to);
     else if (action.type === 'link') window.open(action.url, '_blank', 'noopener');

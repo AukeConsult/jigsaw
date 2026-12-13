@@ -32,7 +32,7 @@
   "snapTitle": "Snap-avstand",
   "snapHelp": "Hvor nær en brikke må være plassen sin før den klikker på plass. Lett: langt unna. Vanskelig: bare helt inntil.",
   "roundWho": "Hvem ser spillet",
-  "roundWhoHelp": "Offentlig: spillet står i listene for alle. Privat: bare du har det i listene; en utfordring kan likevel vise det.",
+  "roundWhoHelp": "Privat: bare du har det i listene; en utfordring kan likevel vise det. Ellers står det i listene for alle.",
   "challengeAll": "Gjelder hele utfordringen",
   "challengeByMaker": "Den som laget utfordringen, velger"
 }

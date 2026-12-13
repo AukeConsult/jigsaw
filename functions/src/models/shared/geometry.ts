@@ -159,6 +159,12 @@ export class PictureCrop {
     return new PictureCrop(this.frameW, this.frameH, this.naturalW, this.naturalH, next, aroundX - (aroundX - this.x) * ratio, aroundY - (aroundY - this.y) * ratio);
   }
 
+  /** the same cut in a frame of another size (of the same shape: the window was turned or resized) */
+  resized(frameW: number, frameH: number): PictureCrop {
+    const k = frameW / this.frameW;
+    return new PictureCrop(frameW, frameH, this.naturalW, this.naturalH, this.zoom, this.x * k, this.y * k);
+  }
+
   /** what the frame shows, as a part of the picture in its own pixels: the cut */
   source(): SourceRect {
     return { x: -this.x / this.scale + 0, y: -this.y / this.scale + 0, w: this.frameW / this.scale, h: this.frameH / this.scale }; // + 0: not -0

@@ -4,7 +4,7 @@ import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore } from "../src/jigsaw/jigsaw-feed";
 import type { FeedItemData, JigsawSpec, LogonToken, PlaySpec } from "../src/models";
 import { JigsawUsers } from "../src/models";
-import { TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryCodes, memoryPlays, memoryThumbs, memoryUsers } from "./memory-plays";
+import { memoryFollows, TEST_KEY_SECRET, memoryFavorites, memoryImages, memoryJigsaws, memoryPieces, memoryChallenges, memoryCodes, memoryPlays, memoryThumbs, memoryUsers } from "./memory-plays";
 import type { AccountDirectory, AccountStore, TokenVerifier } from "../src/logons";
 
 // An account is deleted with all it has: its pictures (with what others have on them), its own rounds and hearts, its account picture and the information and offers it wrote. Not while it has packages, nor
@@ -43,7 +43,7 @@ function setup({ packages = [] as string[] } = {}) {
   const feedInfo = tiles("u1", "u2");
   const feedOffers = tiles("u2", "u1");
   const codes = memoryCodes();
-  const app = createJigsawApp({ challenges: memoryChallenges(),
+  const app = createJigsawApp({ follows: memoryFollows(), challenges: memoryChallenges(),
     users, plays, favorites, feedInfo, feedOffers, feedPackages: tiles(...packages), accountPictures, shareSecret: TEST_KEY_SECRET,
     jigsaw: jigsaws, jigsawPieces: memoryPieces(), jigsawImages: images, jigsawOriginals: memoryImages(), jigsawThumbs: memoryThumbs(),
     jigsawSearch: { load: async () => [], ofOwner: async (owner) => (await jigsaws.list()).filter((j) => j.ownerUid === owner).slice(0, AT_ONCE) as never, forget() {} },

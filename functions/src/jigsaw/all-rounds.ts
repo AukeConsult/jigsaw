@@ -1,5 +1,5 @@
 import express from "express";
-import { ChallengeListing, Challenges, JigsawSpec, PlaySpec, Plays } from "../models";
+import { ChallengeListing, ChallengeSpec, Challenges, JigsawSpec, JigsawUsers, PlaySpec, Plays } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import type { ChallengeStore } from "./challenge-store";
 import { PlayStore, UserGame, gameOf, namedJigsaw } from "./plays";
@@ -19,6 +19,8 @@ export interface RoundListDeps {
   listed: (jigsaw: JigsawSpec, me: string | undefined) => Promise<boolean>;
   /** whether nothing of this jigsaw may be shared */
   noShare: (jigsaw: JigsawSpec) => Promise<boolean>;
+  /** the ids of the pictures of an account whose rounds can be in a list for `me`: those with a finished public round (the counts say which), and those `me` has a round on */
+  playedOf: (account: string, me: string | undefined) => Promise<string[]>;
 }
 
 /**
@@ -47,6 +49,33 @@ async function readListed(plays: PlayStore, deps: RoundListDeps, me: string | un
     if (next === undefined || items.length >= ALL_PAGE) break;
   }
   return { items, ...(next !== undefined ? { next } : {}) };
+}
+
+/** The played pictures of an account whose public rounds are in the lists for whoever asks. */
+async function listedOf(deps: RoundListDeps, account: string, me: string | undefined): Promise<JigsawSpec[]> {
+  const jigsaws = await deps.jigsaws(await deps.playedOf(account, me));
+  const listed = await Promise.all(jigsaws.map((jigsaw) => deps.listed(jigsaw, me)));
+  return jigsaws.filter((_, i) => listed[i]);
+}
+
+/** **The games on one account's pictures** (`/play/<alias>/rounds`): the same rules as everybody's (`readListed`), read picture by picture, since those of one account are few among all. */
+async function readAccount(plays: PlayStore, deps: RoundListDeps, account: string, me: string | undefined, before: number | undefined): Promise<{ games: UserGame[]; next?: number }> {
+  const found = await Promise.all((await listedOf(deps, account, me)).map(async (jigsaw) => (await plays.list(jigsaw.id)).filter((p) => !p.fresh && Plays.listedPublic(p) && Plays.worthListing(p, me)).map((play) => ({ play, jigsaw }))));
+  const all = found
+    .flat()
+    .filter((r) => before === undefined || Plays.lastActive(r.play) < before)
+    .sort((a, b) => Plays.lastActive(b.play) - Plays.lastActive(a.play));
+  const part = all.slice(0, ALL_PAGE);
+  const games = await Promise.all(part.map(async (r) => gameOf(r.play, r.jigsaw, await deps.noShare(r.jigsaw))));
+  return { games, ...(all.length > ALL_PAGE ? { next: Plays.lastActive(part[part.length - 1].play) } : {}) };
+}
+
+/** The `account` of a request: the one whose pictures the list is about, or none; false when it is not an id. */
+function accountOfList(req: express.Request, res: express.Response): string | undefined | false {
+  const { account } = req.query;
+  if (account === undefined) return undefined;
+  if (typeof account === "string" && !JigsawUsers.idError(account)) return account;
+  return bad(res, "`account` is the id of an account."), false;
 }
 
 /** The `before` of a request: a time in milliseconds, or none. */
@@ -95,11 +124,13 @@ export function allRoundsRouter(plays: PlayStore, deps: RoundListDeps): express.
   router.get("/", async (req, res) => {
     const before = beforeOf(req, res);
     const scope = scopeOf(req, res);
-    if (before === false || scope === false) return;
+    const account = accountOfList(req, res);
+    if (before === false || scope === false || account === false) return;
     if (scope === "mine") {
       const me = askerOfMine(req, res);
       return me === false ? undefined : void res.json(await readMine(plays, deps, me, before));
     }
+    if (account) return void res.json(await readAccount(plays, deps, account, askerOf(req), before));
     const { items, next } = await readListed(plays, deps, askerOf(req), before);
     const games = await Promise.all(items.map(async (r) => gameOf(r.play, r.jigsaw, await deps.noShare(r.jigsaw))));
     res.json({ games, ...(next !== undefined ? { next } : {}) });
@@ -123,6 +154,28 @@ function byChallenge(rounds: readonly PlaySpec[]): Map<string, PlaySpec[]> {
 /** The round of the asker that is their best in a challenge (the one their Challenge button shares), or none. */
 const bestOf = (own: readonly PlaySpec[] | undefined): string | undefined => (own?.length ? Challenges.ranked(own)[0].id : undefined);
 
+/** A public challenge as everybody sees it in a list: the picture, its public rounds, and which of them is the asker's best. */
+async function openCard(deps: RoundListDeps, challenge: ChallengeSpec, jigsaw: JigsawSpec, mine: ReadonlyMap<string, PlaySpec[]>): Promise<ChallengeCard> {
+  const { jigsawId: _same, rounds, ...card } = Challenges.card(challenge, challenge.open!, bestOf(mine.get(challenge.id)?.filter((p) => !Plays.isPrivate(p, jigsaw))));
+  return { ...card, jigsaw: namedJigsaw(jigsaw, await deps.noShare(jigsaw)), rounds: rounds.map((p) => Plays.publicOf(p, jigsaw)) };
+}
+
+/** Whether a challenge is in the list of everybody: public, with two public finished rounds, on a jigsaw that is listed. */
+const inPublicList = (challenge: ChallengeSpec): boolean => !!challenge.open && Challenges.isListed(challenge);
+
+/** **The challenges on one account's pictures**: those the rounds of its pictures are part of, under the same rules as everybody's, the latest work first. */
+async function readAccountChallenges(plays: PlayStore, challenges: ChallengeStore, deps: RoundListDeps, account: string, me: string | undefined, before: number | undefined): Promise<{ challenges: ChallengeCard[]; next?: number }> {
+  const jigsaws = new Map((await listedOf(deps, account, me)).map((j) => [j.id, j]));
+  const refs = (await Promise.all([...jigsaws.keys()].map((id) => plays.challenged(id)))).flat().flatMap((r) => (r.challengeOwner ? [{ ownerId: r.challengeOwner, id: r.challengeId }] : []));
+  const mine = byChallenge(me ? (await plays.listOfUser(me)).map((r) => r.play) : []);
+  const found = (await challenges.many(refs))
+    .filter((c) => inPublicList(c) && jigsaws.has(c.jigsawId) && (before === undefined || c.listedAt! < before))
+    .sort((a, b) => b.listedAt! - a.listedAt!);
+  const part = found.slice(0, ALL_PAGE);
+  const cards = await Promise.all(part.map((c) => openCard(deps, c, jigsaws.get(c.jigsawId)!, mine)));
+  return { challenges: cards, ...(found.length > ALL_PAGE ? { next: part[part.length - 1].listedAt } : {}) };
+}
+
 /**
  * **Scope `public`, the challenges**: the challenges that are in everybody's list (`ChallengeSpec.listedAt`: a public challenge with two or more public finished rounds), the latest work first, read from their documents a batch at a time, keeping those of jigsaws
  * that are listed for the asker. **Only public rounds are in it** (`ChallengeSpec.open`), the asker's own private ones not either.
@@ -137,9 +190,8 @@ async function readOpenChallenges(plays: PlayStore, challenges: ChallengeStore, 
     const jigsaws = new Map((await deps.jigsaws([...new Set(batch.map((c) => c.jigsawId))])).map((j) => [j.id, j]));
     for (const challenge of batch) {
       const jigsaw = jigsaws.get(challenge.jigsawId);
-      if (!jigsaw || !challenge.open || !Challenges.isListed(challenge) || !(await deps.listed(jigsaw, me))) continue;
-      const { jigsawId: _same, rounds, ...card } = Challenges.card(challenge, challenge.open, bestOf(mine.get(challenge.id)?.filter((p) => !Plays.isPrivate(p, jigsaw))));
-      cards.push({ ...card, jigsaw: namedJigsaw(jigsaw, await deps.noShare(jigsaw)), rounds: rounds.map((p) => Plays.publicOf(p, jigsaw)) });
+      if (!jigsaw || !inPublicList(challenge) || !(await deps.listed(jigsaw, me))) continue;
+      cards.push(await openCard(deps, challenge, jigsaw, mine));
     }
     next = batch.length === ALL_READ ? batch[batch.length - 1].listedAt : undefined;
     if (next === undefined || cards.length >= ALL_PAGE) break;
@@ -196,11 +248,13 @@ export function challengesRouter(plays: PlayStore, challenges: ChallengeStore, d
   router.get("/", async (req, res) => {
     const before = beforeOf(req, res);
     const scope = scopeOf(req, res);
-    if (before === false || scope === false) return;
+    const account = accountOfList(req, res);
+    if (before === false || scope === false || account === false) return;
     if (scope === "mine") {
       const mine = askerOfMine(req, res);
       return mine === false ? undefined : void res.json(await readMineChallenges(plays, challenges, deps, mine, before));
     }
+    if (account) return void res.json(await readAccountChallenges(plays, challenges, deps, account, askerOf(req), before));
     res.json(await readOpenChallenges(plays, challenges, deps, askerOf(req), before));
   });
   return router;

@@ -133,7 +133,7 @@
       @if (mine() && g.private) {
         <span class="badge text-bg-warning"><i class="bi bi-lock-fill me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityOwner') || 'Private' }}</span>
       } @else if (mine() && !nameless()) {
-        <span class="text-nowrap"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'Public' }}</span>
+        <span class="text-nowrap"><i class="bi me-1" [class.bi-house-check]="!ownerPublic()" [class.bi-globe2]="ownerPublic()" aria-hidden="true"></i>{{ ownerPublic() ? (t('jigsawUser.visibilityShared') || 'Public') : (t('jigsawUser.visibilityEveryone') || 'Front page') }}</span>
       }
     </div>
   </ng-template>
@@ -192,7 +192,7 @@
     @if (!nameless() && !onlyPrivate()) {
       <div class="form-check mb-0 position-relative z-2">
         <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-public'" [name]="'who-' + g.id" [checked]="!g.private" [disabled]="saving() || !chooses()" (change)="setPrivate(false)">
-        <label class="form-check-label" [for]="'who-' + g.id + '-public'"><i class="bi bi-globe2 me-1" aria-hidden="true"></i>{{ t('jigsawUser.visibilityEveryone') || 'Public' }}</label>
+        <label class="form-check-label" [for]="'who-' + g.id + '-public'"><i class="bi me-1" [class.bi-house-check]="!ownerPublic()" [class.bi-globe2]="ownerPublic()" aria-hidden="true"></i>{{ ownerPublic() ? (t('jigsawUser.visibilityShared') || 'Public') : (t('jigsawUser.visibilityEveryone') || 'Front page') }}</label>
       </div>
       <div class="form-check mb-0 position-relative z-2">
         <input class="form-check-input" type="radio" [id]="'who-' + g.id + '-private'" [name]="'who-' + g.id" [checked]="!!g.private" [disabled]="saving() || !chooses()" (change)="setPrivate(true)">

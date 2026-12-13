@@ -50,7 +50,11 @@
     "large": "Grande 4:3 (1200 × 900)"
   },
   "visibility": "Chi la vede",
-  "visibilityEveryone": "Pubblica",
+  "visibilityEveryone": "Prima pagina",
+  "visibilityShared": "Pubblica",
+  "visibilityFrontLocked": "Solo un amministratore può cambiare ciò che è in prima pagina.",
+  "visibilitySharedHelp": "Altri possono trovarla e giocarla. I redattori scelgono cosa va in prima pagina.",
+  "visibilitySharedSignIn": "Accedi per scegliere Pubblica",
   "visibilityOwner": "Privata",
   "timed": "A tempo",
   "timedHelp": "Un cronometro conta quanto dura ogni partita.",
@@ -73,8 +77,7 @@
   "kindJigsaw": "Un puzzle già tagliato",
   "kindJigsawHelp": "Scegli ora il numero di pezzi e la difficoltà.",
   "limitCount": "{{ count }} immagini usate su {{ max }}.",
-  "limitFull": "Hai {{ max }} immagini, il massimo per un account aperto a tutti. Bloccalo con nome utente e password, oppure elimina un'immagine.",
-  "limitVerify": "Blocca questo account con nome utente e password",
-  "privateCount": "{{ count }} immagini private usate su {{ max }}.",
-  "privateFull": "Hai {{ max }} immagini private, il massimo possibile. Eliminane una per aggiungerne un'altra."
+  "limitFull": "Hai {{ max }} immagini, il massimo per un account aperto a tutti. Bloccalo con un accesso, oppure elimina un'immagine.",
+  "limitVerify": "Blocca questo account con un accesso",
+  "privateFull": "Hai {{ max }} immagini, il massimo possibile. Eliminane una per aggiungerne un’altra."
 }

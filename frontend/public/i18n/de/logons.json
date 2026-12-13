@@ -69,9 +69,9 @@
   },
   "userLogins": {
     "openNoLogin": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Bestätige es mit einer Anmeldung, um es privat zu machen.",
-    "signIn": "Dieses Konto mit Benutzername und Passwort sperren",
+    "signIn": "Dieses Konto mit einer Anmeldung sperren",
     "openSignedIn": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Sperre es mit deiner Anmeldung, um es privat zu machen.",
-    "protect": "Dieses Konto mit meinem Benutzernamen und Passwort sperren",
+    "protect": "Dieses Konto mit meiner Anmeldung sperren",
     "onlyThese": "Dieses Konto ist gesperrt. Nur diese Anmeldungen können es benutzen, eine nach der anderen.",
     "loading": "Die Anmeldungen werden gesucht…",
     "you": "Diese Anmeldung",

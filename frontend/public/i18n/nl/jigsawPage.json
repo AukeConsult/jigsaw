@@ -32,7 +32,7 @@
   "snapTitle": "Klikafstand",
   "snapHelp": "Hoe dicht een stukje bij zijn plek moet zijn voordat het vastklikt. Makkelijk: van ver. Moeilijk: pas helemaal dichtbij.",
   "roundWho": "Wie ziet het spel",
-  "roundWhoHelp": "Openbaar: het spel staat voor iedereen in de lijsten. Privé: alleen in jouw lijsten; een uitdaging kan het toch tonen.",
+  "roundWhoHelp": "Privé: alleen in jouw lijsten; een uitdaging kan het toch tonen. Anders staat het voor iedereen in de lijsten.",
   "challengeAll": "Geldt voor de hele uitdaging",
   "challengeByMaker": "De maker van de uitdaging kiest"
 }

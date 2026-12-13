@@ -16,10 +16,10 @@ export const TIP_STEPS = {
   adjust: { icon: 'bi-palette', target: 'adjust', english: 'Look has the theme, the size of the text, the language and what the home page shows.' },
   rounds: { icon: 'bi-clock-history', target: 'rounds', english: 'Games shows the public games of everybody. Open a game to look at it, or take a challenge.' },
   challenge: { icon: 'bi-trophy', english: 'Press Send challenge on a game: your friend gets a link, plays the same pieces and you compare times.' },
-  pictureVisibility: { icon: 'bi-eye', english: 'A new picture is private to begin with: only you find it in the lists. Share it with a link, or choose Public to list it for everyone.' },
+  pictureVisibility: { icon: 'bi-eye', english: 'A new picture is private to begin with: only you find it in the lists. Share it with a link, or choose Public so others can find it.' },
   roundVisibility: { icon: 'bi-eye', english: 'Each game is public or private. Anyone who has the link of a challenge can still see it.' },
   anonymous: { icon: 'bi-person-badge', english: 'You can play without an account. What you make without one is removed after 30 days, so make an account to keep it and to share.' },
-  lockAccount: { icon: 'bi-lock', target: 'lock', english: 'A guest account is open to anyone. Press Lock this account to sign in with a user name and password, so that only you can use it.' },
+  lockAccount: { icon: 'bi-lock', target: 'lock', english: 'A guest account is open to anyone. Press Lock this account to sign in with Google or e-mail, so that only you can use it.' },
   takePhoto: { icon: 'bi-camera', target: 'photo', english: 'Take a photo opens the camera at once and makes a picture of what you shoot.' },
   logonIcon: { icon: 'bi-person-circle', target: 'logon', english: 'You can play without an account, but what you make without one is removed after 30 days. Press the person icon to log on or make an account to keep it and to share.' },
   help: { icon: 'bi-question-circle', target: 'help', english: 'Help explains this page: what it is for and what you can do on it.' },
@@ -41,6 +41,7 @@ export const TIP_STEPS = {
   otherList: { icon: 'bi-trophy', target: 'other-list', english: 'This button goes between the games and the challenges. Press a game to see its picture.' },
   takeChallenge: { icon: 'bi-trophy', target: 'take-challenge', english: 'Press Take the challenge to play the same pieces and beat their time.' },
   packageTile: { icon: 'bi-box-seam', english: 'Press a package to see its pictures and add it to yours.' },
+  accountShare: { icon: 'bi-share', target: 'account-banner', english: 'This is one account: its pictures, packages and games. Share sends others here.' },
   getPackage: { icon: 'bi-box-seam', english: 'Add the package to your pictures to open and play what is in it.' },
   signIn: { icon: 'bi-person-circle', english: 'Sign in or make an account, so that your pictures and games are kept and can be shared.' },
   theme: { icon: 'bi-palette', english: 'Choose the theme, the size of the text and the font. Every choice is saved as you make it.' },
@@ -52,13 +53,13 @@ export const TIP_STEPS = {
   myList: { icon: 'bi-images', english: 'These are the pictures you made. Press one to change it or to start playing.' },
   myRounds: { icon: 'bi-clock-history', english: 'These are your games. Continue one, look at it, or delete it.' },
   myPackages: { icon: 'bi-box-seam', english: 'These are the packages you have. Press one to open its pictures.' },
+  following: { icon: 'bi-bookmark-check', english: 'These are the accounts and pictures you follow. They are on your home page.' },
   many: { icon: 'bi-collection', english: 'Upload many pictures at once. Each becomes a picture with its own name and categories.' },
   publishList: { icon: 'bi-card-list', english: 'This is what you publish. Press one to change it, or make a new one.' },
   publishForm: { icon: 'bi-pencil-square', english: 'Fill in the form and save. The words are translated to every language.' },
   packagePictures: { icon: 'bi-images', english: 'Upload pictures to the package, or move your own pictures into it.' },
-  infoMenu: { icon: 'bi-info-circle', english: 'The menu lists every info page: welcome, help, about, terms and privacy.' },
+  infoMenu: { icon: 'bi-info-circle', english: 'The menu lists every info page: help, about, terms and privacy.' },
   license: { icon: 'bi-patch-check', english: 'The full license is paid once and stays with your account.' },
-  welcome: { icon: 'bi-hand-thumbs-up', english: 'Welcome! Press Play to see the pictures and choose one.' },
 } as const satisfies Record<string, TipStep>;
 
 export type TipId = keyof typeof TIP_STEPS;
@@ -68,16 +69,16 @@ const MENU: readonly TipId[] = ['home', 'adjust', 'help'];
 
 /**
  * The tour of each page, by the name of the page: the names of its help page (`help-pages.ts`), `list` for the home page, `info` for the info pages (they have a menu of their own) and `pictureview` for the welcome of
- * a posted link. **A page with a menu starts with the home button and the menu; a page with none (the welcome of a picture, the welcome splash) has only what is on it; a challenge has two addresses, with and without a menu, and what is not on the screen is left out.** **Every page has a tour** (the welcome splash too, with words only).
+ * a posted link. **A page with a menu starts with the home button and the menu; a page with none (the welcome of a picture) has only what is on it; a challenge has two addresses, with and without a menu, and what is not on the screen is left out.** **Every page has a tour** (the welcome splash too, with words only).
  */
 const TOURS: Readonly<Record<string, readonly TipId[]>> = {
-  splash: ['welcome'],
   list: ['home', 'menu', 'adjust', 'help', 'card', 'quick', 'packagesMenu', 'mine', 'add', 'rounds', 'logonIcon'],
   info: [...MENU, 'infoMenu'],
   pictureview: ['startPlaying'],
   challenge: [...MENU, 'takeChallenge'],
   account: [...MENU, 'anonymous', 'signIn', 'lockAccount'],
   'account/preferences': [...MENU, 'theme', 'tipsSwitch'],
+  'account-page': [...MENU, 'accountShare'],
   license: [...MENU, 'license'],
   prefs: [...MENU, 'filter'],
   picture: [...MENU, 'startPlaying', 'pictureRounds'],
@@ -91,6 +92,7 @@ const TOURS: Readonly<Record<string, readonly TipId[]>> = {
   'mine/pictures': [...MENU, 'myList', 'takePhoto'],
   'mine/my-packages': [...MENU, 'myPackages'],
   'mine/rounds': [...MENU, 'myRounds', 'roundVisibility', 'challenge'],
+  'mine/following': [...MENU, 'following'],
   'mine/picture': [...MENU, 'startPlaying', 'pictureVisibility', 'autosave'],
   'mine/many': [...MENU, 'many'],
   'mine/info': [...MENU, 'publishList'],

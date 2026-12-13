@@ -1,11 +1,13 @@
 import request from "supertest";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
 import { documentStore, type CollectionLike } from "../src/common/document-store";
-import { FeedItemData, FeedItemInput, Grades, HomeFeed, JigsawFieldChange, JigsawSearch, JigsawSettings, JigsawSpec, JigsawSummary, PackageFieldChange, PackageItem, RECOMMENDED_PICTURES_MAX, TokenUsageSpec, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
+import { FeedItemData, FeedItemInput, Grades, HomeFeed, JigsawFieldChange, JigsawSearch, JigsawSettings, JigsawSpec, JigsawSummary, PackageFieldChange, PackageItem, TokenUsageSpec, UserLevel } from "../src/models";
+import { memoryFollows, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // The classes A, B and C (`Grades`): only an admin sets them, on what is public; the home page shows A first. And the save of only some fields (`PATCH`, `field-change.ts`) they are set with.
 
@@ -142,7 +144,7 @@ function setup() {
   const jigsaws = memoryJigsaws();
   const paid: string[] = [];
   const packagePictures: PackagePictures = { list: async (packageId) => ((await jigsaws.list()) as JigsawSpec[]).filter((j) => j.packageId === packageId) };
-  const app = createJigsawApp({
+  const app = createJigsawApp({ follows: memoryFollows(),
     users: memoryUsers("boss", "pub", "ann", "bob"),
     levels: { of: async (who) => levels[who ?? ""] ?? "user", forget() {} },
     jigsaw: jigsaws,
@@ -233,18 +235,13 @@ describe("classifying through the API", () => {
     }
   });
 
-  it("holds the rules of a save of the whole for who sees it and for Recommended", async () => {
+  it("holds the rules of a save of the whole for who sees it", async () => {
+    vi.restoreAllMocks(); // the real rule of who may make things public, which this is about
     const a = setup();
     const secret = await a.make("Secret", { visibility: "owner" });
-    expect((await a.call("patch", `/jigsaw/${secret.id}`, "ann").send({ visibility: "everyone" })).status).toBe(403); // only a publisher makes it public
+    expect((await a.call("patch", `/jigsaw/${secret.id}`, "ann").send({ visibility: "everyone" })).status).toBe(403); // only an admin makes it public
     expect((await a.call("patch", `/jigsaw/${secret.id}`, "ann").send({ visibility: "hidden" })).status).toBe(200);
     expect((await a.call("patch", `/jigsaw/${secret.id}`, "bob").send({ name: "x" })).status).toBe(404);
-    for (let i = 0; i < RECOMMENDED_PICTURES_MAX; i++) {
-      const one = await a.make(`R${i}`);
-      expect((await a.call("patch", `/jigsaw/${one.id}`, "boss").send({ categories: ["recommended"] })).status).toBe(200);
-    }
-    const more = await a.make("One more");
-    expect((await a.call("patch", `/jigsaw/${more.id}`, "ann").send({ categories: ["recommended"] })).status).toBe(403);
   });
 
   it("does the same for a package: the class is the admin's, a new title is translated, and the publisher's save keeps the class", async () => {

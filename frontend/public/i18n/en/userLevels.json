@@ -10,7 +10,7 @@
   },
   "help": {
     "user": "Plays and makes private or hidden jigsaws.",
-    "publisher": "Also makes jigsaws public.",
+    "publisher": "Also makes packages and uploads many pictures at once.",
     "admin": "Also changes and deletes anything, sees private jigsaws and sets levels."
   },
   "needsLogin": "The account is open to everyone: it can only be a user.",
@@ -39,7 +39,23 @@
     "more": "Name and categories",
     "name": "Name",
     "couldNotSave": "Could not save: try again.",
-    "notTranslated": "Saved, but the other languages could not be translated now."
+    "notTranslated": "Saved, but the other languages could not be translated now.",
+    "front": "Front page"
   },
-  "backToApp": "Back to the app"
+  "backToApp": "Back to the app",
+  "review": {
+    "title": "Review",
+    "intro": "Put on the front page what should be shown there. The rest stays Public: others still find it.",
+    "pictures": "Pictures",
+    "packages": "Packages",
+    "show": "Show",
+    "account": "Account",
+    "allAccounts": "All accounts",
+    "all": "All",
+    "waiting": "Not on the front page",
+    "none": "There is nothing to look at.",
+    "noneWaiting": "Nothing is waiting.",
+    "reading": "Reading…",
+    "couldNotRead": "Could not read the list: try again."
+  }
 }

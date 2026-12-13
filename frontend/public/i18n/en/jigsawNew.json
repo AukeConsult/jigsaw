@@ -50,7 +50,11 @@
     "large": "Large 4:3 (1200 × 900)"
   },
   "visibility": "Who sees it",
-  "visibilityEveryone": "Public",
+  "visibilityEveryone": "Front page",
+  "visibilityShared": "Public",
+  "visibilityFrontLocked": "Only an admin can change what is on the front page.",
+  "visibilitySharedHelp": "Others can find and play it. The editors choose what is on the front page.",
+  "visibilitySharedSignIn": "Sign in to choose Public",
   "visibilityOwner": "Private",
   "timed": "Timed",
   "timedHelp": "A clock counts how long each game takes.",
@@ -73,8 +77,7 @@
   "kindJigsaw": "A ready-cut jigsaw",
   "kindJigsawHelp": "You choose the number of pieces and the difficulty now.",
   "limitCount": "{{ count }} of {{ max }} pictures used.",
-  "limitFull": "You have {{ max }} pictures, the most an account that is open to everyone can have. Lock it with user name and password, or delete a picture.",
-  "limitVerify": "Lock this account with user name and password",
-  "privateCount": "{{ count }} of {{ max }} private pictures used.",
-  "privateFull": "You have {{ max }} private pictures, the most you can have. Delete one to add another."
+  "limitFull": "You have {{ max }} pictures, the most an account that is open to everyone can have. Lock it with a sign-in, or delete a picture.",
+  "limitVerify": "Lock this account with a sign-in",
+  "privateFull": "You have {{ max }} pictures, the most you can have. Delete one to add another."
 }

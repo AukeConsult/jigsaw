@@ -20,6 +20,7 @@ import { JigsawPieces, pieceGrid } from '../../models/shared/jigsaw';
 import { Box, Point } from '../../models/shared/geometry';
 import { FitText } from '../fit-text';
 import { areaMargin, PlacedObject, STORE_SPACE } from '../../models/shared/placed'; // the margin round the picture on the pieces area: a piece may go into it (the model), and the board draws it (the padding of `.scale-content` in `jigsaw-board.html`, `margin`, at the top and the left, at the right when there is no store beside the picture, and at the bottom when the store is not below)
+import { ScreenShape } from '../../models/shared/screen-shape';
 
 /** Grid points closer than this are not numbered: the numbers would run into each other. */
 const MIN_NUMBERED_STEP_PX = 20;
@@ -475,7 +476,7 @@ export class JigsawBoard {
    */
   private readonly stripHeight = computed(() => Math.round(STACKED_STORE_ROWS * (this.gridSize() || STORE_MIN_HEIGHT_PX)) + STORE_SCROLLBAR_PX); // only a few pieces high, and its scroll bar under them
   /** what the pieces area has room for on the screen: its width (the area border is not counted) */
-  private readonly room = signal<{ width: number; height: number; view: number } | null>(null);
+  private readonly room = signal<{ width: number; below: boolean } | null>(null);
   /**
    * How big the pieces area is drawn compared with the stored pixels (at most 1): the picture, with the space round it, is fitted to the room there is, in its own
    * proportions, so it is whole on any screen. Everything on the area is drawn at this scale (the pieces, the grid, the frames); what the person does on it is
@@ -497,14 +498,13 @@ export class JigsawBoard {
     return Math.min(store ? SCALE_MAX : 1, Math.max(SCALE_MIN, fit)); // a jigsaw is drawn bigger than its stored size when the room is there: the picture gets 2/3 of the width
   });
   /**
-   * Whether the store frame is below the picture instead of beside it: on a screen narrower than `--app-store-below` (styles.scss).
+   * Whether the store frame is below the picture instead of beside it (`ScreenShape.storeBelow`, found by `measureArea`).
    * Only how it is drawn changes: the pieces keep the places they are stored at, and `place` puts them where the frame is shown.
    */
   readonly stacked = computed(() => {
     const store = this.store();
     const room = this.room();
-    if (!store || !room || !(room.width > 0)) return false;
-    return room.view < cssNumber('--app-store-below', 1200);
+    return !!store && !!room && room.width > 0 && room.below;
   });
   private readonly destroyRef = inject(DestroyRef);
   private readonly injector = inject(Injector);
@@ -868,7 +868,8 @@ export class JigsawBoard {
     this.areaHeight.set(this.fillScreen() ? Math.max(200, Math.floor(footerTop() - root.getBoundingClientRect().top - SCREEN_MARGIN_PX)) : null);
     const width = root.clientWidth - 2 * ROOT_PADDING_PX; // the room is what the page gives the area, less its margin: it does not grow with its content
     const now = this.room();
-    if (now?.width !== width || now.view !== window.innerWidth) this.room.set({ width, height: 0, view: window.innerWidth });
+    const below = ScreenShape.storeBelow(window.innerWidth, window.innerHeight, cssNumber('--app-store-below', 1200), cssNumber('--app-low-screen', 600));
+    if (now?.width !== width || now.below !== below) this.room.set({ width, below });
   }
 
   /** the distance between the points the centres stick to: the grid, or a pixel when the grid is not shown */

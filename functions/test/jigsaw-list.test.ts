@@ -2,9 +2,11 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { JigsawStore } from "../src/common/jigsaw-list";
-import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER, anyoneMayPublish } from "./memory-plays";
 import { areaMargin, JIGSAW_MAX_PLACED, JigsawSettings } from "../src/models";
 import type { JigsawSpec } from "../src/models";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 /** the calls of the account that makes the jigsaws: writing one needs an account */
 const u1 = (app: Parameters<typeof request>[0]) => request.agent(app).set("X-Jigsaw-User", "u1");

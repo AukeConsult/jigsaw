@@ -52,7 +52,7 @@ function looking(req: Request): boolean {
   const p = req.path;
   if (req.method === "POST" && /^\/jigsaw\/[^/]+\/translate\/?$/.test(p)) return true;
   if (req.method !== "GET" && req.method !== "HEAD") return false;
-  if (/^\/jigsaw-users(\/|$)/.test(p) || p.startsWith("/jigsaw-favorites") || p.startsWith("/jigsaw-search/mine") || p.startsWith("/payments") || p.startsWith("/session")) return false;
+  if (/^\/jigsaw-users(\/|$)/.test(p) || p.startsWith("/jigsaw-favorites") || p.startsWith("/jigsaw-follows") || p.startsWith("/jigsaw-search/mine") || p.startsWith("/payments") || p.startsWith("/session")) return false;
   const round = /^\/jigsaw\/[^/]+\/plays\/([^/]+)/.exec(p)?.[1];
   if (round) return req.get(ROUND_HEADER) === round; // entering a round
   return true;

@@ -1,6 +1,6 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
-import { Grades, JigsawIndex, JigsawSearch, JigsawSummary, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves } from "../models";
+import { Grades, JigsawIndex, JigsawUsers, JigsawSearch, JigsawSummary, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
 import { FeedEngine, FeedSources, TileSources } from "./feed-engine";
@@ -93,10 +93,11 @@ export function jigsawSearchRouter(
   tileSources?: TileSources,
   /** how many rounds have been played of each picture: the star on its tile, and the choice of only those */
   playedCounts?: FeedSources["playedCounts"],
+  follows?: FeedSources["follows"],
 ): express.Router {
   const router = apiRouter();
   // what a person finds, how it is filtered, ordered and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
-  const engine = new FeedEngine({ search: store, owners, favorites, roundsOf, packagesOf, isAdmin, playedCounts }, tileSources);
+  const engine = new FeedEngine({ search: store, owners, favorites, follows, roundsOf, packagesOf, isAdmin, playedCounts }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
   router.get("/mine", async (req, res) => {
@@ -105,8 +106,8 @@ export function jigsawSearchRouter(
     const parsed = JigsawSearch.parse(req.query as Record<string, unknown>);
     if ("error" in parsed) return bad(res, parsed.error);
     const only = req.query.visibility;
-    const shownOnly = (["everyone", "owner", "hidden", "recommended", "package"] as const).find((choice) => choice === only);
-    if (only !== undefined && only !== "" && !shownOnly) return bad(res, "The visibility must be everyone, owner, hidden, recommended or package.");
+    const shownOnly = (["everyone", "shared", "owner", "hidden", "package"] as const).find((choice) => choice === only);
+    if (only !== undefined && only !== "" && !shownOnly) return bad(res, "The visibility must be everyone, shared, owner, hidden or package.");
     // (`movable`: only the pictures that can be chosen for a package, `PackageMoves`)
     // opening the list (its first page, no words) reads it anew: what was kept a moment ago may lack a picture that was just saved, since another instance of the function saved it; paging and typing use what was kept
     const opening = parsed.query.page === 1 && !parsed.query.text;
@@ -128,11 +129,13 @@ export function jigsawSearchRouter(
     if ("error" in parsed) return bad(res, parsed.error);
     res.json(await engine.facets(askerOf(req), parsed.query));
   });
-  // a page of the home page: the pictures with the other tiles placed among them
+  // a page of the home page: the pictures with the other tiles placed among them; with `account`, the page of that one account
   router.get("/home", async (req, res) => {
     const parsed = JigsawSearch.parse(req.query as Record<string, unknown>);
     if ("error" in parsed) return bad(res, parsed.error);
-    res.json(await engine.home(askerOf(req), parsed.query));
+    const { account } = req.query;
+    if (account !== undefined && (typeof account !== "string" || JigsawUsers.idError(account))) return bad(res, "`account` is the id of an account.");
+    res.json(await engine.home(askerOf(req), parsed.query, account));
   });
   return router;
 }

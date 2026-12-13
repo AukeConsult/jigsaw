@@ -10,7 +10,7 @@ import { JigsawUserService } from '../jigsaw-user.service';
 
 /**
  * Over the Save button of a new picture or jigsaw: **what an account that is not verified has left of its uploaded pictures** (`AccountLimits`), with the way to verify the account; when it is full it says so and `full` is
- * true, so the form does not offer to save. A **verified user who is no publisher** is told the same of the pictures that are not public (more of them with the full license, and the way to it when full). Nothing for a publisher or an admin. The API refuses by itself: this only says why before the person tries. Used by the form of a picture (`play-picture-form`).
+ * true, so the form does not offer to save. A **verified user who is no publisher** is told the same of the pictures that are not on the front page (more of them with the full license, and the way to it when full). Nothing for a publisher or an admin. The API refuses by itself: this only says why before the person tries. Used by the form of a picture (`play-picture-form`).
  */
 @Component({
   selector: 'app-upload-limit',
@@ -31,19 +31,18 @@ import { JigsawUserService } from '../jigsaw-user.service';
         <div class="alert py-2 small text-center" [class.alert-warning]="full()" [class.alert-info]="!full()" role="status">
           @if (privateOnly()) {
             @if (full()) {
-              {{ t('jigsawNew.privateFull', { max: max() }) || 'You have ' + max() + ' pictures that are not public, the most you can have. Delete one to add another.' }}
-              <!-- (in a tab of its own: leaving this page would lose the picture that is chosen) -->
-              <app-license-hint what="private" [newTab]="true" />
-            } @else {
-              {{ t('jigsawNew.privateCount', { count: count(), max: max() }) || count() + ' of ' + max() + ' private pictures used.' }}
-            }
-          } @else {
-            @if (full()) {
-              {{ t('jigsawNew.limitFull', { max: max() }) || 'You have ' + max() + ' pictures, the most an account that is open to everyone can have. Lock it with user name and password, or delete a picture.' }}
+              {{ t('jigsawNew.privateFull', { max: max() }) || 'You have ' + max() + ' pictures, the most you can have. Delete one to add another.' }}
+              <app-license-hint />
             } @else {
               {{ t('jigsawNew.limitCount', { count: count(), max: max() }) || count() + ' of ' + max() + ' pictures used.' }}
             }
-            <a class="alert-link ms-1" routerLink="/play/account" [queryParams]="{ next: router.url, lock: 1 }">{{ t('jigsawNew.limitVerify') || 'Lock this account with user name and password' }}</a>
+          } @else {
+            @if (full()) {
+              {{ t('jigsawNew.limitFull', { max: max() }) || 'You have ' + max() + ' pictures, the most an account that is open to everyone can have. Lock it with a sign-in, or delete a picture.' }}
+            } @else {
+              {{ t('jigsawNew.limitCount', { count: count(), max: max() }) || count() + ' of ' + max() + ' pictures used.' }}
+            }
+            <a class="alert-link ms-1" routerLink="/play/account" [queryParams]="{ next: router.url, lock: 1 }">{{ t('jigsawNew.limitVerify') || 'Lock this account with a sign-in' }}</a>
           }
         </div>
       }

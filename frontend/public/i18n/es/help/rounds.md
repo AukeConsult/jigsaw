@@ -8,8 +8,8 @@ Los puzles que otros están haciendo y han resuelto, primero los trabajados más
 - Una partida marcada **Tuya** es tuya: **Continuar** o **Eliminar**.
 - Desplázate hacia abajo para ver partidas anteriores.
 - Muéstralas en lista o en tarjetas.
-- Tus propias partidas públicas aparecen aquí entre las demás. Elige **Pública** o **Privada** en cada una; una partida de una imagen privada es siempre privada, y una partida privada no aparece aquí: la encuentras en **Mis partidas**.
-- En un reto todas las partidas son públicas o privadas a la vez: quien creó el reto elige **Pública** o **Privada** para todas.
-- Las partidas de otros solo aparecen si están en **Pública** y todos ven la imagen.
+- Tus propias partidas públicas aparecen aquí entre las demás. Elige **Pública** o **Privada** en cada una; una partida de una imagen privada es siempre privada, y una partida privada no aparece aquí: la encuentras en **Mis partidas**. Una partida de una imagen de la portada dice **Portada** en lugar de **Pública**.
+- En un reto todas las partidas aparecen o son privadas a la vez: quien creó el reto elige para todas.
+- Las partidas en **Privada**, y las de imágenes que no ven todos, no se muestran a los demás.
 - En una partida tuya, **Enviar reto** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada. Solo lo tiene una partida con reloj.
 - **⋮** en una partida tuya tiene **Eliminar**, **Enviar reto** y quién la ve.

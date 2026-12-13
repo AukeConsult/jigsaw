@@ -20,7 +20,7 @@ Vous ne pouvez ajouter que des images dont la publication est légale. En ajouta
 - les personnes reconnaissables ont donné leur accord et, pour les enfants, leurs parents ou tuteurs,
 - elle ne contient rien d’illégal, d’injurieux, de haineux ou de sexuellement explicite, ni rien qui porte atteinte à la vie privée d’autrui.
 
-**Une image que vous rendez publique ou mettez dans un lot doit être votre œuvre originale.** L’autorisation d’une autre personne ne suffit pas pour cela. Une image créée avec l’IA n’est autorisée que si cela est clairement indiqué. Vous l’indiquez en choisissant pour l’image la catégorie **Généré par IA**. Une image que vous gardez privée peut aussi être une image que vous avez l’autorisation d’utiliser.
+**Une image que vous rendez publique, ou mettez dans un lot, doit être votre œuvre originale.** L’autorisation d’une autre personne ne suffit pas pour cela. Une image créée avec l’IA n’est autorisée que si cela est clairement indiqué. Vous l’indiquez en choisissant pour l’image la catégorie **Généré par IA**. Une image que vous gardez privée peut aussi être une image que vous avez l’autorisation d’utiliser.
 
 Vous êtes seul responsable des images que vous ajoutez. Si une image viole le droit d’auteur, la vie privée ou d’autres droits de quelqu’un, le risque et les réclamations sont à votre charge. Il faut avoir au moins 13 ans pour avoir un compte et se connecter ; un enfant plus jeune a besoin de l’autorisation d’un parent ou tuteur.
 
@@ -47,13 +47,15 @@ Les éditeurs peuvent réunir des images en lots et les vendre à d’autres uti
 
 Vous êtes responsable du contenu et du prix de vos lots, ainsi que des impôts sur vos revenus. Si quelqu’un affirme qu’une image de votre lot viole ses droits, le risque et les réclamations sont à votre charge, y compris les remboursements aux acheteurs.
 
+Les rédacteurs de Karin's jigsaw choisissent les images et les packs de la page d’accueil, et leur ordre, et contrôlent la qualité des images proposées. Seule la rédaction retire quelque chose de la page d’accueil ; vous pouvez toujours supprimer votre image ou votre pack.
+
 ### Pour les acheteurs
 
 L’achat d’un lot vous donne le droit de jouer avec ses images dans Karin's jigsaw pour votre usage personnel. Vous n’acquérez pas la propriété des images. Vous ne pouvez pas les copier, les publier, les vendre ni les transmettre.
 
 ## 6. La licence complète
 
-Un compte peut obtenir la licence complète en payant une seule fois, au prix affiché au moment de l’achat. Avec elle, le compte peut garder jusqu’à 250 images privées et publier jusqu’à une image par jour sur la page d’accueil. Ce n’est pas un abonnement : rien n’est prélevé à nouveau.
+Un compte peut obtenir la licence complète en payant une seule fois, au prix affiché au moment de l’achat. Avec elle, le compte peut garder jusqu’à 250 images. Ce n’est pas un abonnement : rien n’est prélevé à nouveau.
 
 La licence appartient au compte pour lequel elle a été achetée et ne peut pas être transférée à un autre. Elle disparaît quand le compte est supprimé ou fermé. Si le paiement est remboursé en totalité, la licence est retirée.
 
@@ -77,4 +79,4 @@ Si vous estimez qu’une image viole vos droits, écrivez à [karinauke2@gmail.c
 
 Nous pouvons mettre à jour ces conditions. La version la plus récente se trouve toujours dans l’application.
 
-*Dernière mise à jour : 7 décembre 2026*
+*Dernière mise à jour : 13 décembre 2026*

@@ -12,7 +12,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('JIGSAW_URL', 'http://localhost:4210')
-PHOTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'frontend', 'public', 'images', 'front.jpg')
+PHOTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'front.jpg')
 HAS_ACCOUNT = "!!localStorage.getItem('jigsaw.userId')"
 failed = []
 
@@ -29,7 +29,7 @@ def menu(page):
 
 def visit(browser):
     page = browser.new_context(viewport={'width': 1100, 'height': 800}, locale='en-US').new_page()
-    page.add_init_script("localStorage.setItem('play.welcomeShownAt', String(Date.now())); localStorage.setItem('play.tipsOff', 'true')")  # the welcome splash would open instead of the home page
+    page.add_init_script("localStorage.setItem('play.tipsOff', 'true')")  # no bar of tips over the page
     for route in ('**/translate**', '**/classify**'):
         page.route(route, lambda r: r.fulfill(status=503, content_type='application/json', body='{"error":"no AI in this walk"}'))
     return page

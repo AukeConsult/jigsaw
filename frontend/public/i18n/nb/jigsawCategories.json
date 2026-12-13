@@ -4,7 +4,6 @@
   "help": "Velg opptil {{ max }}.",
   "subOf": "{{ name }}: mer presist (valgfritt)",
   "name": {
-    "recommended": "Anbefalt",
     "family": "Familie",
     "portraits": "Portretter",
     "travel": "Reise",
@@ -19,7 +18,6 @@
     "hobbies": "Hobbyer",
     "kids": "Barn",
     "ai": "KI-generert",
-
     "other": "Annet",
     "family/grandparents": "Foreldre og besteforeldre",
     "family/children": "Barn",

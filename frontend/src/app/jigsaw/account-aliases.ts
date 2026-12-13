@@ -4,8 +4,8 @@ import { JigsawUserService } from './jigsaw-user.service';
 
 /**
  * **The alias and the name of an account by its id**, for saying who a picture or a package is from (a jigsaw keeps the owner's id and name, a package the id only, and several accounts can have the same name).
- * **Only the accounts that are asked about are read**, never all of them: what is asked at the same moment goes in one question, and an account is asked about once, and again when who plays, or their alias,
- * changes. An account that is not known (yet, or any more) has none.
+ * **Only the accounts that are asked about are read**, never all of them: what is asked at the same moment goes in one question, and an account is asked about once, and again when who plays, or their alias or name,
+ * changes, and when `again` says so. An account that is not known (yet, or any more) has none.
  */
 @Injectable({ providedIn: 'root' })
 export class AccountAliases {
@@ -17,7 +17,7 @@ export class AccountAliases {
   private waiting: string[] = [];
 
   constructor() {
-    const me = computed(() => `${this.users.user()?.id ?? ''}/${this.users.user()?.username ?? ''}`);
+    const me = computed(() => `${this.users.user()?.id ?? ''}/${this.users.user()?.username ?? ''}/${this.users.user()?.name ?? ''}`);
     effect(() => {
       me();
       untracked(() => this.ask([...this.asked]));
@@ -32,6 +32,11 @@ export class AccountAliases {
   /** the name of the account, or '' */
   nameOf(id: string | undefined): string {
     return this.known(id)?.name || '';
+  }
+
+  /** asks for the account again: what it says now may not be what was read before (an admin changed it, or it was changed on another device) */
+  again(id: string | undefined): void {
+    if (id) this.ask([id]);
   }
 
   private known(id: string | undefined): { username: string; name: string } | undefined {

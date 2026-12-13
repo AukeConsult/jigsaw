@@ -69,9 +69,9 @@
   },
   "userLogins": {
     "openNoLogin": "To konto jest otwarte dla każdego: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć. Zweryfikuj je logowaniem, aby było prywatne.",
-    "signIn": "Zablokuj to konto nazwą użytkownika i hasłem",
+    "signIn": "Zablokuj to konto logowaniem",
     "openSignedIn": "To konto jest otwarte dla każdego: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć. Zablokuj je swoim logowaniem, aby było prywatne.",
-    "protect": "Zablokuj to konto moją nazwą użytkownika i hasłem",
+    "protect": "Zablokuj to konto moim logowaniem",
     "onlyThese": "To konto jest zablokowane. Mogą z niego korzystać tylko te logowania, jedno naraz.",
     "loading": "Szukam logowań…",
     "you": "To logowanie",

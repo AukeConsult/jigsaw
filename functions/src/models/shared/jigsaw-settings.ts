@@ -35,11 +35,21 @@ export const STORE_HEIGHT_FACTOR = 3;
 export const BOARD_MAX_PX = 2 * JIGSAW_MAX_SIDE;
 
 /** who sees a jigsaw in the lists: everyone (public), its owner and its players (private), or only its owner in the list of the owner's own jigsaws (hidden) */
-export type JigsawVisibility = 'everyone' | 'owner' | 'hidden';
-export const JIGSAW_VISIBILITIES: readonly JigsawVisibility[] = ['everyone', 'owner', 'hidden'];
+export type JigsawVisibility = 'everyone' | 'shared' | 'owner' | 'hidden';
+export const JIGSAW_VISIBILITIES: readonly JigsawVisibility[] = ['everyone', 'shared', 'owner', 'hidden'];
 
 /** What the kinds of visibility mean (what a document without one means is `everyone`). */
 export class JigsawVisibilities {
+  /** **Public** (`everyone`, which is also what none says): on the front page. Only an admin gives it (`UserLevels.visibilityError`). **Owner public** (`shared`) is found and played by others, and is not there. */
+  static onFrontPage(visibility: string | undefined): boolean {
+    return visibility === undefined || visibility === 'everyone';
+  }
+
+  /** what is stored of a visibility: nothing for public */
+  static kept(value: unknown): 'shared' | 'owner' | 'hidden' | undefined {
+    return value === 'shared' || value === 'owner' || value === 'hidden' ? value : undefined;
+  }
+
   /** only its owner, and the players who have a round on it, may see it (private and hidden) */
   static restricted(visibility: string | undefined): boolean {
     return visibility === 'owner' || visibility === 'hidden';
@@ -66,7 +76,7 @@ export interface JigsawSpec {
   ownerUid?: string;
   /** a jigsaw: `picture` is only a stored picture (the pieces and the difficulty are chosen in each round: no grid, store or snap range of its own); without it, a ready jigsaw (every document from before kinds) */
   kind?: JigsawKind;
-  /** a jigsaw: who sees it: `everyone` (also when it says nothing: the default), `owner` (private: its owner and its players) or `hidden` (only in the list of its owner's own jigsaws, nowhere else); the last two need an owner */
+  /** a jigsaw: who sees it: `everyone` (public, on the front page; also when it says nothing), `shared` (owner public: not on the front page), `owner` (private: its owner and its players) or `hidden` (only in the list of its owner's own jigsaws, nowhere else); the last two need an owner */
   visibility?: JigsawVisibility;
   /** a jigsaw: a clock counts how long each round takes (also when it says nothing: the default); `false` means no clock */
   timed?: boolean;
@@ -208,7 +218,7 @@ export class JigsawSettings {
       ...(typeof i.author === 'string' && i.author.trim() ? { author: i.author.trim() } : {}),
       ...(typeof i.ownerUid === 'string' && i.ownerUid ? { ownerUid: i.ownerUid } : {}),
       ...(picture ? { kind: 'picture' as const } : {}), // a ready jigsaw is what none says
-      ...(i.visibility === 'owner' || i.visibility === 'hidden' ? { visibility: i.visibility } : {}), // `everyone` is what none says
+      ...(JigsawVisibilities.kept(i.visibility) ? { visibility: JigsawVisibilities.kept(i.visibility) } : {}), // `everyone` is what none says
       ...(i.timed === false ? { timed: false } : {}), // timed is what none says
       ...(PictureVersions.kept(i.pictureAt) ? { pictureAt: PictureVersions.kept(i.pictureAt) } : {}),
       ...(typeof i.pictureName === 'string' && i.pictureName.trim() ? { pictureName: i.pictureName.trim() } : {}),
@@ -242,7 +252,7 @@ export class JigsawSettings {
       ...(doc.author ? { author: doc.author } : {}),
       ...(doc.ownerUid ? { ownerUid: doc.ownerUid } : {}),
       ...(JigsawKinds.isPicture(doc) ? { kind: 'picture' as const } : {}),
-      ...(doc.visibility === 'owner' || doc.visibility === 'hidden' ? { visibility: doc.visibility } : {}),
+      ...(JigsawVisibilities.kept(doc.visibility) ? { visibility: JigsawVisibilities.kept(doc.visibility) } : {}),
       ...(doc.timed === false ? { timed: false } : {}),
       ...(PictureVersions.kept(doc.pictureAt) ? { pictureAt: doc.pictureAt } : {}),
       ...(doc.pictureName ? { pictureName: doc.pictureName } : {}),
@@ -280,7 +290,7 @@ export class JigsawSettings {
     const kind = JigsawKinds.error(input.kind);
     if (kind) return kind;
     if (input.timed !== undefined && typeof input.timed !== 'boolean') return 'Timed is yes or no.';
-    if (input.visibility !== undefined && !(JIGSAW_VISIBILITIES as readonly unknown[]).includes(input.visibility)) return 'A jigsaw is public, private or hidden.';
+    if (input.visibility !== undefined && !(JIGSAW_VISIBILITIES as readonly unknown[]).includes(input.visibility)) return 'A jigsaw is public, owner public, private or hidden.';
     if (JigsawVisibilities.restricted(input.visibility as string) && !input.ownerUid) return 'A private or hidden jigsaw needs an owner: choose the author from the accounts.';
     if (input.packageId !== undefined && (typeof input.packageId !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(input.packageId))) return 'Not a package id.';
     if (input.pictureName !== undefined && (typeof input.pictureName !== 'string' || input.pictureName.trim().length > JIGSAW_MAX_PICTURE_NAME)) {

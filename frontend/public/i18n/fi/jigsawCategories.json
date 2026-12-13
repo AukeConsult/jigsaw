@@ -4,7 +4,6 @@
   "help": "Valitse enintään {{ max }}.",
   "subOf": "{{ name }}: tarkemmin (valinnainen)",
   "name": {
-    "recommended": "Suositeltu",
     "family": "Perhe",
     "portraits": "Muotokuvat",
     "travel": "Matkat",
@@ -19,7 +18,6 @@
     "hobbies": "Harrastukset",
     "kids": "Lapset",
     "ai": "Tekoälyn luoma",
-
     "other": "Muu",
     "family/grandparents": "Vanhemmat ja isovanhemmat",
     "family/children": "Lapset",

@@ -1,6 +1,6 @@
 import express from "express";
 import type { UserStore } from "../jigsaw/jigsaw-users";
-import { AccountLimits, JigsawUserSpec, JigsawUsers, LICENSE_PRODUCT, LicenseCheckout, LicenseOffer, Licenses, Payments, Prices, Transactions } from "../models";
+import { JigsawUserSpec, JigsawUsers, LICENSE_PRODUCT, LicenseCheckout, LicenseOffer, Licenses, Payments, Prices, Transactions } from "../models";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { mayCharge } from "./settings";
 import { complete } from "./settle";
@@ -42,8 +42,7 @@ export function licenseRouter(deps: WebhookDeps & { users: UserStore }): express
     }
     const settings = deps.settings();
     const license = Licenses.has(account) ? account!.license : undefined;
-    const again = license ? AccountLimits.publishAgainAt(account!.publishedAt, deps.now()) : null;
-    const offer: LicenseOffer = { enabled: mayCharge(settings), prices: settings.prices, state: Licenses.state(account), ...(license ? { boughtAt: license.boughtAt } : {}), ...(again ? { publishAgainAt: again } : {}) };
+    const offer: LicenseOffer = { enabled: mayCharge(settings), prices: settings.prices, state: Licenses.state(account), ...(license ? { boughtAt: license.boughtAt } : {}) };
     res.json(offer);
   });
 

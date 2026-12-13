@@ -63,7 +63,7 @@ function fakeTranslator(mode: "ok" | "unavailable" | "failed" = "ok"): Translato
 }
 
 function setup(mode: "ok" | "unavailable" | "failed" = "ok") {
-  const levels: Record<string, UserLevel> = { boss: "admin", pub: "publisher", pub2: "publisher", plain: "user" };
+  const levels: Record<string, UserLevel> = { boss: "admin", chief: "admin", pub: "publisher", pub2: "publisher", plain: "user" };
   const feedInfo = memoryFeed();
   const feedOffers = memoryFeed();
   const feedPackages = memoryFeed();
@@ -71,7 +71,7 @@ function setup(mode: "ok" | "unavailable" | "failed" = "ok") {
   const kept: { userId: string; usage: Omit<TokenUsageSpec, "id"> }[] = [];
   const app = createJigsawApp({
     shareSecret: TEST_KEY_SECRET,
-    users: memoryUsers("boss", "pub", "pub2", "plain"),
+    users: memoryUsers("boss", "chief", "pub", "pub2", "plain"),
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
     feedInfo,
     feedOffers,
@@ -93,48 +93,56 @@ const info = { masterLanguage: "en", title: "Welcome", text: "Press a picture.",
 const offer = { masterLanguage: "en", title: "Autumn", text: "Ten pictures.", label: "-20 %", link: "https://example.com", visibility: "everyone" };
 
 describe("who may write the tiles", () => {
-  it("is a publisher or an admin: not an account that plays, not nobody", async () => {
+  const pack = { masterLanguage: "en", title: "Summer", text: "Pictures." };
+
+  it("information and offers are an admin's alone: not a publisher's, not an account that plays, not nobody", async () => {
     const { call } = setup();
-    expect((await call("post", "/jigsaw-info", "plain").send(info)).status).toBe(403);
-    expect((await call("post", "/jigsaw-info").send(info)).status).toBe(403);
-    expect((await call("get", "/jigsaw-info", "plain")).status).toBe(403);
-    expect((await call("post", "/jigsaw-info", "pub").send(info)).status).toBe(201);
+    for (const as of ["pub2", "plain", undefined]) {
+      expect((await call("post", "/jigsaw-info", as).send(info)).status, String(as)).toBe(403);
+      expect((await call("post", "/jigsaw-offers", as).send(offer)).status, String(as)).toBe(403);
+      expect((await call("get", "/jigsaw-info", as)).status, String(as)).toBe(403);
+    }
+    expect((await call("post", "/jigsaw-info", "pub2").send(info)).body.error).toBe("Only an admin can do this.");
+    expect((await call("post", "/jigsaw-info", "boss").send(info)).status).toBe(201);
     expect((await call("post", "/jigsaw-offers", "boss").send(offer)).status).toBe(201);
   });
 
-  it("is the one who made a tile, and an admin: another publisher neither sees, changes nor deletes it", async () => {
+  it("a package is a publisher's too, and is the one who made it and an admin's: another publisher neither sees, changes nor deletes it", async () => {
     const { call } = setup();
-    const id = (await call("post", "/jigsaw-info", "pub").send(info)).body.item.id as string;
-    expect((await call("get", `/jigsaw-info/${id}`, "pub2")).status).toBe(403);
-    expect((await call("put", `/jigsaw-info/${id}`, "pub2").send({ ...info, title: "Mine now" })).status).toBe(403);
-    expect((await call("delete", `/jigsaw-info/${id}`, "pub2")).status).toBe(403);
-    expect((await call("put", `/jigsaw-info/${id}`, "boss").send({ ...info, title: "By an admin" })).status).toBe(200);
-    expect((await call("get", `/jigsaw-info/${id}`, "boss")).body.item.ownerUid).toBe("pub"); // the owner stays the one who made it
-    expect((await call("delete", `/jigsaw-info/${id}`, "boss")).status).toBe(204);
-    expect((await call("get", `/jigsaw-info/${id}`, "pub")).status).toBe(404);
+    expect((await call("post", "/jigsaw-packages", "plain").send(pack)).status).toBe(403);
+    const id = (await call("post", "/jigsaw-packages", "pub2").send(pack)).body.item.id as string;
+    expect((await call("get", `/jigsaw-packages/${id}`, "boss")).body.item.ownerUid).toBe("pub2");
+    const mine = (await call("post", "/jigsaw-packages", "boss").send(pack)).body.item.id as string;
+    expect((await call("get", `/jigsaw-packages/${mine}`, "pub2")).status).toBe(403);
+    expect((await call("put", `/jigsaw-packages/${mine}`, "pub2").send({ ...pack, title: "Mine now" })).status).toBe(403);
+    expect((await call("delete", `/jigsaw-packages/${mine}`, "pub2")).status).toBe(403);
+    expect((await call("put", `/jigsaw-packages/${id}`, "boss").send({ ...pack, title: "By an admin" })).status).toBe(200);
+    expect((await call("get", `/jigsaw-packages/${id}`, "boss")).body.item.ownerUid).toBe("pub2"); // the owner stays the one who made it
+    expect((await call("delete", `/jigsaw-packages/${id}`, "boss")).status).toBe(204);
+    expect((await call("get", `/jigsaw-packages/${id}`, "pub2")).status).toBe(404);
   });
 });
 
 describe("adding a tile", () => {
   it("saves it with the owner who asks, and has the AI make the words of the other languages", async () => {
     const { call, translator, kept } = setup();
-    const res = await call("post", "/jigsaw-info", "pub").send({ ...info, ownerUid: "someone-else", id: "hack" });
+    const res = await call("post", "/jigsaw-info", "boss").send({ ...info, ownerUid: "someone-else", id: "hack" });
     expect(res.status).toBe(201);
     expect(res.body.translation).toBe("done");
     const item = res.body.item as FeedItemData;
-    expect(item).toMatchObject({ kind: "info", masterLanguage: "en", ownerUid: "pub", createdAt: NOW, updatedAt: NOW });
+    expect(item).toMatchObject({ kind: "info", masterLanguage: "en", ownerUid: "boss", createdAt: NOW, updatedAt: NOW });
     expect(item.id).not.toBe("hack");
     expect(item.texts).toHaveLength(JIGSAW_LANGUAGES.length);
     expect(item.texts.find((t) => t.language === "en")).toMatchObject({ title: "Welcome", by: "author" });
     expect(item.texts.find((t) => t.language === "nb")).toMatchObject({ title: "Welcome nb", text: "Press a picture. nb", by: "ai" });
     expect(translator.asked).toEqual([{ from: "en", to: OTHERS, title: "Welcome" }]);
     expect(kept).toHaveLength(1); // what the AI used is kept for the account that saved
-    expect(kept[0]).toMatchObject({ userId: "pub", usage: { kind: "translate", status: "ok", feedId: item.id, applied: true } });
+    expect(kept[0]).toMatchObject({ userId: "boss", usage: { kind: "translate", status: "ok", feedId: item.id, applied: true } });
   });
 
   it("writes the master words in the language of the author, which is then not translated", async () => {
     const { call, translator } = setup();
-    const res = await call("post", "/jigsaw-info", "pub").send({ masterLanguage: "nb", title: "Velkommen", text: "Trykk på et bilde." });
+    const res = await call("post", "/jigsaw-info", "boss").send({ masterLanguage: "nb", title: "Velkommen", text: "Trykk på et bilde." });
     expect((res.body.item as FeedItemData).texts.find((t) => t.language === "nb")?.by).toBe("author");
     expect(translator.asked[0].from).toBe("nb");
     expect(translator.asked[0].to).not.toContain("nb");
@@ -143,12 +151,12 @@ describe("adding a tile", () => {
 
   it("refuses what is not right, and saves nothing", async () => {
     const { call, feedInfo, feedOffers, translator } = setup();
-    expect((await call("post", "/jigsaw-info", "pub").send({ masterLanguage: "en", title: "No words" })).status).toBe(400);
-    expect((await call("post", "/jigsaw-info", "pub").send({ ...info, masterLanguage: "xx" })).body.error).toMatch(/language/);
-    expect((await call("post", "/jigsaw-offers", "pub").send({ ...offer, link: undefined })).body.error).toMatch(/leads somewhere/);
-    expect((await call("post", "/jigsaw-offers", "pub").send({ ...offer, link: "http://example.com" })).body.error).toMatch(/https/);
-    expect((await call("post", "/jigsaw-offers", "pub").send({ ...offer, label: undefined })).body.error).toMatch(/mark/);
-    expect((await call("post", "/jigsaw-info", "pub").send({ ...info, from: 5 * DAY, to: 1 * DAY })).body.error).toMatch(/expires before/);
+    expect((await call("post", "/jigsaw-info", "boss").send({ masterLanguage: "en", title: "No words" })).status).toBe(400);
+    expect((await call("post", "/jigsaw-info", "boss").send({ ...info, masterLanguage: "xx" })).body.error).toMatch(/language/);
+    expect((await call("post", "/jigsaw-offers", "boss").send({ ...offer, link: undefined })).body.error).toMatch(/leads somewhere/);
+    expect((await call("post", "/jigsaw-offers", "boss").send({ ...offer, link: "http://example.com" })).body.error).toMatch(/https/);
+    expect((await call("post", "/jigsaw-offers", "boss").send({ ...offer, label: undefined })).body.error).toMatch(/mark/);
+    expect((await call("post", "/jigsaw-info", "boss").send({ ...info, from: 5 * DAY, to: 1 * DAY })).body.error).toMatch(/expires before/);
     expect(feedInfo.all.size + feedOffers.all.size).toBe(0);
     expect(translator.asked).toHaveLength(0);
   });
@@ -156,7 +164,7 @@ describe("adding a tile", () => {
   it("keeps a tile with only the master words when the AI cannot be asked or fails, and says so", async () => {
     for (const mode of ["unavailable", "failed"] as const) {
       const { call, kept } = setup(mode);
-      const res = await call("post", "/jigsaw-info", "pub").send(info);
+      const res = await call("post", "/jigsaw-info", "boss").send(info);
       expect(res.status).toBe(201);
       expect(res.body.translation).toBe(mode);
       expect(res.body.item.texts).toHaveLength(1);
@@ -168,12 +176,12 @@ describe("adding a tile", () => {
 describe("changing a tile", () => {
   it("makes the other languages again when the master words change, but not when only the dates change", async () => {
     const { call, translator } = setup();
-    const id = (await call("post", "/jigsaw-info", "pub").send(info)).body.item.id as string;
+    const id = (await call("post", "/jigsaw-info", "boss").send(info)).body.item.id as string;
     expect(translator.asked).toHaveLength(1);
-    const dates = await call("put", `/jigsaw-info/${id}`, "pub").send({ ...info, from: 90 * DAY, to: 120 * DAY });
+    const dates = await call("put", `/jigsaw-info/${id}`, "boss").send({ ...info, from: 90 * DAY, to: 120 * DAY });
     expect(dates.body.translation).toBe("none");
     expect(translator.asked).toHaveLength(1); // nothing to translate
-    const words = await call("put", `/jigsaw-info/${id}`, "pub").send({ ...info, text: "Other words." });
+    const words = await call("put", `/jigsaw-info/${id}`, "boss").send({ ...info, text: "Other words." });
     expect(words.body.translation).toBe("done");
     expect(translator.asked).toHaveLength(2);
     expect(translator.asked[1].to).toEqual(OTHERS);
@@ -183,57 +191,55 @@ describe("changing a tile", () => {
 
   it("never overwrites a language an author wrote, and makes a language that was missing when the AI was away", async () => {
     const { call, feedInfo, translator } = setup();
-    const id = (await call("post", "/jigsaw-info", "pub").send(info)).body.item.id as string;
+    const id = (await call("post", "/jigsaw-info", "boss").send(info)).body.item.id as string;
     const stored = feedInfo.all.get(id) as FeedItemData;
     feedInfo.all.set(id, { ...stored, texts: stored.texts.map((t) => (t.language === "sv" ? { ...t, title: "Mitt eget", by: "author" } : t)) }); // an author corrected the Swedish
-    const res = await call("put", `/jigsaw-info/${id}`, "pub").send({ ...info, text: "Changed." });
+    const res = await call("put", `/jigsaw-info/${id}`, "boss").send({ ...info, text: "Changed." });
     expect(translator.asked[1].to).not.toContain("sv");
     expect((res.body.item as FeedItemData).texts.find((t) => t.language === "sv")).toMatchObject({ title: "Mitt eget", by: "author" });
     // the AI was away at the first save: the next save makes what is missing
     const { call: call2, translator: t2 } = setup("unavailable");
-    const id2 = (await call2("post", "/jigsaw-offers", "pub").send(offer)).body.item.id as string;
+    const id2 = (await call2("post", "/jigsaw-offers", "boss").send(offer)).body.item.id as string;
     expect(t2.asked).toHaveLength(1);
-    expect((await call2("put", `/jigsaw-offers/${id2}`, "pub").send(offer)).body.translation).toBe("unavailable");
+    expect((await call2("put", `/jigsaw-offers/${id2}`, "boss").send(offer)).body.translation).toBe("unavailable");
     expect(t2.asked).toHaveLength(2);
   });
 
   it("refuses what is not right and says there is no such tile", async () => {
     const { call } = setup();
-    const id = (await call("post", "/jigsaw-info", "pub").send(info)).body.item.id as string;
-    expect((await call("put", `/jigsaw-info/${id}`, "pub").send({ ...info, text: "" })).status).toBe(400);
-    expect((await call("put", "/jigsaw-info/nothing", "pub").send(info)).status).toBe(404);
-    expect((await call("delete", "/jigsaw-info/nothing", "pub")).status).toBe(404);
-    expect((await call("get", "/jigsaw-info/nothing", "pub")).status).toBe(404);
+    const id = (await call("post", "/jigsaw-info", "boss").send(info)).body.item.id as string;
+    expect((await call("put", `/jigsaw-info/${id}`, "boss").send({ ...info, text: "" })).status).toBe(400);
+    expect((await call("put", "/jigsaw-info/nothing", "boss").send(info)).status).toBe(404);
+    expect((await call("delete", "/jigsaw-info/nothing", "boss")).status).toBe(404);
+    expect((await call("get", "/jigsaw-info/nothing", "boss")).status).toBe(404);
   });
 });
 
 describe("the list of a collection", () => {
-  it("is the tiles of the account (an admin: all), searched in any language, and filtered by status", async () => {
+  it("is the tiles of the collection, searched in any language, and filtered by status", async () => {
     const { call } = setup();
-    await call("post", "/jigsaw-info", "pub").send({ ...info, title: "Welcome", text: "Press a picture." });
-    await call("post", "/jigsaw-info", "pub").send({ ...info, title: "Old news", text: "Gone.", from: 10 * DAY, to: 20 * DAY });
-    await call("post", "/jigsaw-info", "pub").send({ ...info, title: "Soon", text: "Later.", from: 150 * DAY });
-    await call("post", "/jigsaw-info", "pub2").send({ ...info, title: "Not mine", text: "Words." });
-    await call("post", "/jigsaw-offers", "pub").send(offer);
+    await call("post", "/jigsaw-info", "boss").send({ ...info, title: "Welcome", text: "Press a picture." });
+    await call("post", "/jigsaw-info", "boss").send({ ...info, title: "Old news", text: "Gone.", from: 10 * DAY, to: 20 * DAY });
+    await call("post", "/jigsaw-info", "boss").send({ ...info, title: "Soon", text: "Later.", from: 150 * DAY });
+    await call("post", "/jigsaw-offers", "boss").send(offer);
     const titles = async (path: string, as: string) => ((await call("get", path, as)).body.items as FeedItemData[]).map((i) => i.texts[0].title).sort();
-    expect(await titles("/jigsaw-info", "pub")).toEqual(["Old news", "Soon", "Welcome"]); // not the other publisher's, not the offers
-    expect(await titles("/jigsaw-info", "boss")).toEqual(["Not mine", "Old news", "Soon", "Welcome"]);
-    expect(await titles("/jigsaw-info?status=active", "pub")).toEqual(["Welcome"]);
-    expect(await titles("/jigsaw-info?status=expired", "pub")).toEqual(["Old news"]);
-    expect(await titles("/jigsaw-info?status=upcoming", "pub")).toEqual(["Soon"]);
-    expect(await titles("/jigsaw-info?search=picture", "pub")).toEqual(["Welcome"]);
-    expect(await titles("/jigsaw-info?search=press%20nb", "pub")).toEqual(["Welcome"]); // the words of the other languages are searched too
-    expect(await titles("/jigsaw-offers", "pub")).toEqual(["Autumn"]);
-    expect((await call("get", "/jigsaw-info", "pub")).body.now).toBe(NOW);
+    expect(await titles("/jigsaw-info", "boss")).toEqual(["Old news", "Soon", "Welcome"]); // not the offers
+    expect(await titles("/jigsaw-info?status=active", "boss")).toEqual(["Welcome"]);
+    expect(await titles("/jigsaw-info?status=expired", "boss")).toEqual(["Old news"]);
+    expect(await titles("/jigsaw-info?status=upcoming", "boss")).toEqual(["Soon"]);
+    expect(await titles("/jigsaw-info?search=picture", "boss")).toEqual(["Welcome"]);
+    expect(await titles("/jigsaw-info?search=press%20nb", "boss")).toEqual(["Welcome"]); // the words of the other languages are searched too
+    expect(await titles("/jigsaw-offers", "boss")).toEqual(["Autumn"]);
+    expect((await call("get", "/jigsaw-info", "boss")).body.now).toBe(NOW);
   });
 });
 
 describe("GET /jigsaw-feed: what the home page shows of the tiles", () => {
   it("is the information and the offers that are active, with their words in every language", async () => {
     const { call } = setup();
-    await call("post", "/jigsaw-info", "pub").send({ ...info, title: "Now" });
-    await call("post", "/jigsaw-info", "pub").send({ ...info, title: "Over", to: 5 * DAY });
-    await call("post", "/jigsaw-info", "pub").send({ ...info, title: "Later", from: 150 * DAY });
+    await call("post", "/jigsaw-info", "boss").send({ ...info, title: "Now" });
+    await call("post", "/jigsaw-info", "boss").send({ ...info, title: "Over", to: 5 * DAY });
+    await call("post", "/jigsaw-info", "boss").send({ ...info, title: "Later", from: 150 * DAY });
     await call("post", "/jigsaw-offers", "boss").send(offer);
     const res = await call("get", "/jigsaw-feed");
     expect(res.status).toBe(200);
@@ -253,30 +259,30 @@ describe("GET /jigsaw-feed: what the home page shows of the tiles", () => {
 describe("who sees a tile: public, private or hidden", () => {
   it("is private to begin with, so its owner looks at it first; public is what none says", async () => {
     const { call } = setup();
-    const made = async (extra: Record<string, unknown>) => (await call("post", "/jigsaw-info", "pub").send({ ...info, visibility: undefined, ...extra })).body.item as FeedItemData;
+    const made = async (extra: Record<string, unknown>) => (await call("post", "/jigsaw-info", "boss").send({ ...info, visibility: undefined, ...extra })).body.item as FeedItemData;
     expect((await made({})).visibility).toBe("owner"); // nothing said: private
     expect(await made({ visibility: "everyone" })).not.toHaveProperty("visibility"); // public is what none says
     expect((await made({ visibility: "hidden" })).visibility).toBe("hidden");
-    expect((await call("post", "/jigsaw-info", "pub").send({ ...info, visibility: "nobody" })).body.error).toMatch(/public, private or hidden/);
+    expect((await call("post", "/jigsaw-info", "boss").send({ ...info, visibility: "nobody" })).body.error).toMatch(/public, private or hidden/);
   });
 
   it("is kept when a change says nothing, and changed when it does", async () => {
     const { call } = setup();
-    const id = (await call("post", "/jigsaw-info", "pub").send({ ...info, visibility: "hidden" })).body.item.id as string;
-    expect((await call("put", `/jigsaw-info/${id}`, "pub").send({ ...info, visibility: undefined, title: "Changed" })).body.item.visibility).toBe("hidden");
-    expect((await call("put", `/jigsaw-info/${id}`, "pub").send({ ...info, visibility: "owner" })).body.item.visibility).toBe("owner");
-    expect((await call("put", `/jigsaw-info/${id}`, "pub").send({ ...info, visibility: "everyone" })).body.item).not.toHaveProperty("visibility");
+    const id = (await call("post", "/jigsaw-info", "boss").send({ ...info, visibility: "hidden" })).body.item.id as string;
+    expect((await call("put", `/jigsaw-info/${id}`, "boss").send({ ...info, visibility: undefined, title: "Changed" })).body.item.visibility).toBe("hidden");
+    expect((await call("put", `/jigsaw-info/${id}`, "boss").send({ ...info, visibility: "owner" })).body.item.visibility).toBe("owner");
+    expect((await call("put", `/jigsaw-info/${id}`, "boss").send({ ...info, visibility: "everyone" })).body.item).not.toHaveProperty("visibility");
   });
 
   it("is on the home page for everybody when public, for its owner only when private, and for nobody when hidden", async () => {
     const { call } = setup();
-    for (const [title, visibility] of [["Public", "everyone"], ["Private", "owner"], ["Hidden", "hidden"]]) await call("post", "/jigsaw-info", "pub").send({ ...info, title, visibility });
-    await call("post", "/jigsaw-offers", "pub").send({ ...offer, title: "Private offer", visibility: "owner" });
+    for (const [title, visibility] of [["Public", "everyone"], ["Private", "owner"], ["Hidden", "hidden"]]) await call("post", "/jigsaw-info", "boss").send({ ...info, title, visibility });
+    await call("post", "/jigsaw-offers", "boss").send({ ...offer, title: "Private offer", visibility: "owner" });
     const seenBy = async (as?: string) => ((await call("get", "/jigsaw-feed", as)).body.items as FeedItemData[]).map((i) => i.texts[0].title).sort();
-    expect(await seenBy("pub")).toEqual(["Private", "Private offer", "Public"]); // the owner checks how a private one looks (it carries a banner on the page)
+    expect(await seenBy("boss")).toEqual(["Private", "Private offer", "Public"]); // the owner checks how a private one looks (it carries a banner on the page)
     expect(await seenBy()).toEqual(["Public"]); // a visitor
     expect(await seenBy("pub2")).toEqual(["Public"]); // another publisher
-    expect(await seenBy("boss")).toEqual(["Public"]); // even an admin: private is for the owner, to look at
+    expect(await seenBy("chief")).toEqual(["Public"]); // even another admin: private is for the owner, to look at
     expect(await seenBy("plain")).toEqual(["Public"]);
   });
 });

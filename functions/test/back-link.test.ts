@@ -18,7 +18,7 @@ const statement = (name: string): string => {
 };
 
 /** the menus with Back (those made by `browseMenu` have it from there) */
-const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "aroundAccount", "pictureMenu", "roundMenu", "mineMenu", "publishMenu"];
+const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "aroundAccount", "pictureMenu", "roundMenu", "mineMenu", "publishMenu", "ownerMenu"];
 /** the menus of the account page and of the pages under it, made by `aroundAccount`, which has Back */
 const ACCOUNT = ["accountMenu", "accountSubMenu"];
 const BROWSING = ["packagesMenu", "packageMenu", "postMenu", "roundsMenu", "pictureRoundsMenu", "challengeMenu"];

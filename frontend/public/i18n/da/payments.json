@@ -1,8 +1,7 @@
 {
   "title": "Fuld licens",
   "gives": "Med fuld licens kan din konto:",
-  "privatePictures": "have op til {{ count }} private billeder",
-  "publishDaily": "udgive op til ét billede om dagen på forsiden",
+  "privatePictures": "have op til {{ count }} billeder",
   "once": "Du betaler én gang, og licensen bliver på din konto.",
   "lookFailed": "Licensen kunne ikke slås op.",
   "tryAgain": "Prøv igen",
@@ -28,9 +27,6 @@
   "formLoading": "Indlæser betalingsformularen…",
   "formFailed": "Betalingsformularen kunne ikke indlæses. Prøv igen om lidt.",
   "cancel": "Annuller",
-  "cardNote": "Flere private billeder og ét billede om dagen på forsiden. Du betaler én gang.",
-  "hintPrivate": "Med fuld licens har du plads til {{ count }} private billeder",
-  "hintPublish": "Med fuld licens kan du gøre ét billede om dagen offentligt",
-  "publishOne": "Med din licens kan du gøre ét billede offentligt om dagen.",
-  "publishFrom": "Du kan gøre dit næste billede offentligt fra {{ time }}."
+  "cardNote": "Plads til flere billeder. Du betaler én gang.",
+  "hintPrivate": "Med fuld licens har du plads til {{ count }} billeder"
 }

@@ -5,6 +5,7 @@ import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { ShareButton } from '../../../app/jigsaw/share-button/share-button';
 import { ShareKeyService } from '../../../app/jigsaw/share-keys';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
+import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { SharePage } from '../../../app/models/shared/share-page';
 
 /**
@@ -21,17 +22,21 @@ import { SharePage } from '../../../app/models/shared/share-page';
     <ng-container *transloco="let t">
       @if (asks() || link()) {
         <!-- on a picture: in its upper right corner (of the frame round it, which the page positions) -->
-        <div [class]="onPicture() ? 'position-absolute top-0 end-0 m-2' : ''">
-          <app-share-button [url]="link() ?? ''" [name]="sent().title" [words]="sent().text" [onPicture]="onPicture()" [needsAccount]="asks()" />
+        <div [class]="onPicture() && !iconOnly() ? 'position-absolute top-0 end-0 m-2' : ''">
+          <app-share-button [url]="link() ?? ''" [name]="sent().title" [words]="sent().text" [onPicture]="onPicture()" [iconOnly]="iconOnly()" [needsAccount]="asks()" />
         </div>
       }
     </ng-container>
   `,
 })
 export class SharePicture {
-  readonly jigsaw = input.required<JigsawSpec>();
+  readonly jigsaw = input.required<JigsawSpec | (JigsawSummary & Pick<JigsawSpec, 'noShare'>)>();
   /** the Share button is stamped on the picture the page shows it in */
   readonly onPicture = input(false);
+  /** only the small icon, in a corner the place gives it (a tile) */
+  readonly iconOnly = input(false);
+  /** it is shared from the feed of its account: the link leads to the picture under that account (`SharePage.feedLink`) */
+  readonly fromFeed = input(false);
 
   private readonly users = inject(JigsawUserService);
   private readonly keys = inject(ShareKeyService);
@@ -54,7 +59,7 @@ export class SharePicture {
     const jigsaw = this.jigsaw();
     if (jigsaw.noShare || this.users.anonymous()) return null; // (the server says it: a hidden picture, or one of a hidden package; an account without a name shares nothing, `asks`)
     const to = (key?: string) => SharePage.link(window.location.origin, jigsaw.id, key);
-    if (!this.keyed()) return to();
+    if (!this.keyed()) return this.fromFeed() ? SharePage.feedLink(window.location.origin, jigsaw.id) : to();
     const key = this.key();
     return key ? to(key) : null;
   });

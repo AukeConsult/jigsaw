@@ -19,15 +19,16 @@ import { Home } from '../home/home';
   template: `
     <ng-container *transloco="let t">
       <header class="app-header menu-style">
-        <nav appLabelFit class="d-flex flex-wrap align-items-center gap-2 px-3 py-2" [attr.aria-label]="t('userLevels.menu') || 'Admin'">
+        <nav appLabelFit class="d-flex flex-wrap align-items-center gap-1 gap-sm-2 px-2 px-sm-3 py-2" [attr.aria-label]="t('userLevels.menu') || 'Admin'">
           <app-home />
           <div class="nav nav-pills flex-nowrap">
             <a class="nav-link" routerLink="/jigsaw" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [title]="t('userLevels.title') || 'Account levels'"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i><span class="fit-label">{{ t('userLevels.title') || 'Account levels' }}</span></a>
             @if (users.isAdmin()) {
+              <a class="nav-link" routerLink="/jigsaw/review" routerLinkActive="active" [title]="t('userLevels.review.title') || 'Review'"><i class="bi bi-house-check me-1" aria-hidden="true"></i><span class="fit-label">{{ t('userLevels.review.title') || 'Review' }}</span></a>
               <a class="nav-link" routerLink="/jigsaw/ai-use" routerLinkActive="active" [title]="t('jigsawUser.aiUsage') || 'AI use'"><i class="bi bi-stars me-1" aria-hidden="true"></i><span class="fit-label">{{ t('jigsawUser.aiUsage') || 'AI use' }}</span></a>
             }
           </div>
-          <div class="d-flex align-items-center gap-2 ms-auto">
+          <div class="d-flex align-items-center gap-1 gap-sm-2 ms-auto">
             @if (users.user(); as me) {
               <a class="nav-link text-nowrap" routerLink="/play/account" [title]="me.username"><i class="bi bi-person-circle me-1" aria-hidden="true"></i><span class="fit-label">{{ me.name }}</span></a>
             }

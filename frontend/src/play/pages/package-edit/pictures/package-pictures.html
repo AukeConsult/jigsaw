@@ -2,7 +2,7 @@
   @if (arrived) {
     <div class="alert alert-success py-2 small" role="status"><i class="bi bi-check-circle me-1" aria-hidden="true"></i>{{ t('play.feed.savedNowPictures') || 'Saved. Now add the pictures.' }}</div>
   }
-  <p class="text-body-secondary">{{ t('play.feed.picturesIntro') || 'The pictures you add here belong to the package. They are public and are not in the general list.' }}</p>
+  <p class="text-body-secondary">{{ t('play.feed.picturesIntro') || 'The pictures you add here belong to the package. They are Public and are not in the general list.' }}</p>
 
   <!-- the pictures that are in the package -->
   @if (failed() === 'delete') {

@@ -26,7 +26,7 @@ Esta declaración abarca el sitio web y las aplicaciones para Android, iPhone y 
 
 **Tus imágenes:** la imagen tal como la recortaste, una copia pequeña, **la imagen entera que añadiste** (para poder recortarla de nuevo), el nombre del archivo elegido, el nombre, la descripción, las categorías, las traducciones, el tamaño, quién puede verla, tu cuenta y fechas. Lo que la cámara escribió en el archivo, como el lugar de la foto, la aplicación no lo guarda.
 
-**Tu juego:** tus partidas (dónde están las piezas, tiempos, si están resueltas o son privadas), favoritos, los paquetes añadidos o comprados (fecha y precio; hoy no se cobra nada por los paquetes), lo que publicas como editor y un registro de cuánto se ha usado la IA con tus imágenes.
+**Tu juego:** tus partidas (dónde están las piezas, tiempos, si están resueltas o son privadas), favoritos, los paquetes añadidos o comprados (fecha y precio; hoy no se cobra nada por los paquetes), lo que publicas como editor y un registro de cuánto se ha usado la IA con tus imágenes. También guardamos las cuentas e imágenes que sigues, incluidas las que sigues al empezar a jugar una imagen desde la página de una cuenta. Solo se te muestra a ti, y a nadie se le avisa de que lo sigues.
 
 **Si pagas la licencia completa**, pagas en el formulario de Stripe: nunca recibimos ni guardamos el número de tu tarjeta. Llevamos un registro del dinero: el id del pago en Stripe, el id de tu cuenta, qué se compró, el importe y la moneda, si se pagó o se reembolsó, y cuándo. Tu cuenta guarda que tiene la licencia y desde cuándo. También guarda cuándo hiciste pública una imagen con la licencia por última vez. Solo se te dice a ti.
 
@@ -38,11 +38,12 @@ Esta declaración abarca el sitio web y las aplicaciones para Android, iPhone y 
 
 **Una cuenta sin inicio de sesión está abierta.** Cualquiera puede elegir en la lista de la página de la cuenta una cuenta con nombre y sin inicio de sesión, ver todo lo que contiene, incluidas las imágenes privadas, cambiarla y borrarla. **Una cuenta solo es privada cuando la verificas con un inicio de sesión.** Una cuenta de invitado sin nombre no está en la lista y solo se usa desde tu navegador.
 
-**Lo que cualquiera puede ver de una cuenta con nombre**, también si tiene inicio de sesión: nombre, alias, imagen, lo que escribiste sobre ti, idioma, ajustes (también el filtro de imágenes), cuándo se creó y se usó por última vez, su nivel y si requiere iniciar sesión. Tu correo, tu teléfono y tu país no están entre estos datos. Quienes inician sesión en la misma cuenta ven mutuamente el nombre, el correo, la foto de perfil y las cuatro últimas cifras de un teléfono.
+**Lo que cualquiera puede ver de una cuenta con nombre**, también si tiene inicio de sesión: nombre, alias, imagen, lo que escribiste sobre ti, idioma, ajustes (también el filtro de imágenes), cuándo se creó y se usó por última vez, su nivel y si requiere iniciar sesión. Tu correo, tu teléfono y tu país no están entre estos datos. Quienes inician sesión en la misma cuenta ven mutuamente el nombre, el correo, la foto de perfil y las cuatro últimas cifras de un teléfono. Tus imágenes, paquetes y partidas de la portada o públicos se muestran también juntos en tu propia página (su dirección lleva tu alias), que cualquiera puede ver.
 
 **Imágenes**
 
-- **Pública:** todo el mundo, con tu nombre o alias.
+- **Portada:** todo el mundo, con tu nombre o alias. Solo un administrador la quita de la portada; tú puedes eliminarla.
+- **Pública:** todo el mundo, con tu nombre o alias, pero no en la portada.
 - **Privada:** tú, quienes tienen una partida en ella, a quienes envíes su enlace y los administradores.
 - **Oculta:** tú, quienes tienen una partida en ella y los administradores.
 
@@ -119,4 +120,4 @@ Debes tener al menos **13 años** para tener una cuenta e iniciar sesión. Un me
 
 Podemos cambiar esta declaración. La versión más reciente está siempre en la aplicación.
 
-*Última actualización: 12 de diciembre de 2026*
+*Última actualización: 13 de diciembre de 2026*

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { preferenceSignal } from '../../../app/core/preferences';
@@ -38,6 +38,9 @@ export class RoundsLists implements OnInit {
   protected readonly scope = inject(ROUNDS_SCOPE);
   private readonly keys = ROUNDS_KEYS[this.scope];
 
+  /** only the games and challenges on the pictures of this account (`/play/<alias>/rounds`); none: everybody's, or the user's own by the scope */
+  readonly account = input<string>();
+
   /** the list that is open (kept on the device) */
   protected readonly shown = preferenceSignal<List>(this.keys.shown, 'rounds', (v): v is List => LISTS.some((l) => l === v));
   /** rows or cards, and what a card shows (kept on the device) */
@@ -54,12 +57,12 @@ export class RoundsLists implements OnInit {
 
   protected readonly rounds = new Batches<UserGame>(async (before) => {
     if (this.none()) return { items: [] };
-    const { games, next } = await this.plays.rounds(this.scope, before);
+    const { games, next } = await this.plays.rounds(this.scope, before, this.account());
     return { items: games, next };
   });
   protected readonly challenges = new Batches<ChallengeCard>(async (before) => {
     if (this.none()) return { items: [] };
-    const { challenges, next } = await this.plays.challenges(this.scope, before);
+    const { challenges, next } = await this.plays.challenges(this.scope, before, this.account());
     return { items: challenges, next };
   });
 

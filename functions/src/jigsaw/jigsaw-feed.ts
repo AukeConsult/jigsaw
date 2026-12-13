@@ -15,7 +15,7 @@ import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
 import { REASONS, Reasons } from "../models/shared/reasons";
 
-// The tiles of the home page that are not pictures. Each kind has its own collection (`jigsaw-info`, `jigsaw-offers`), its own routes (`feedManageRouter`: a publisher or an admin adds, changes and deletes
+// The tiles of the home page that are not pictures. Each kind has its own collection (`jigsaw-info`, `jigsaw-offers`), its own routes (`feedManageRouter`: an admin adds, changes and deletes
 // their own) and, for now, no more than that; what is shown on the home page is decided when the collections are read (`jigsawFeedRouter`: `GET /jigsaw-feed`), where a rule of who is shown what can
 // be added later without touching the collections or the pages. The words of a tile are in every language: the author writes the master language and the AI makes the others when it is saved.
 
@@ -111,7 +111,7 @@ export interface FeedDeps {
 export type TranslationResult = "none" | "done" | "unavailable" | "failed";
 
 /**
- * The routes of one kind of tile, for a publisher or an admin (`/jigsaw-info`, `/jigsaw-offers`): the list with a search and a status, one tile, and add, change and delete. **A publisher sees and changes
+ * The routes of one kind of tile, for who may write it (`/jigsaw-info` and `/jigsaw-offers`: an admin; `/jigsaw-packages`: a publisher too): the list with a search and a status, one tile, and add, change and delete. **A publisher sees and changes
  * their own, an admin any** (`FeedItems.mayChange`). Every save checks the tile with the one rule (`error()`), and has the AI make the words of the languages that have none or are out of date
  * (`FeedItems.toTranslate`) from the master language; if that cannot be done the tile is saved as it is and the answer says so.
  * **A post** (an information, given `post`): the text of the post is sent with the tile as `markdown` and kept apart from it, in the master language (`PostBodyStore`); sending none leaves the body as it is, sending it empty
@@ -123,11 +123,11 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
   const bodies = post?.bodies;
   const byId = (id: string) => findById(store, id);
 
-  /** who asks, when they may publish: an account with a level of publisher or admin */
+  /** who asks, when they may write tiles of this kind (`FeedItems.mayWrite`): information and offers an admin, packages a publisher too */
   const who: express.RequestHandler = async (req, res, next) => {
     const me = askerOf(req);
     const level = await deps.levels.of(me);
-    if (!me || !UserLevels.mayPublish(level)) return bad(res, REASONS.publisherOnly, 403);
+    if (!me || !FeedItems.mayWrite(kind, level)) return bad(res, kind === "package" ? REASONS.publisherOnly : REASONS.adminOnly, 403);
     res.locals.me = me;
     res.locals.admin = UserLevels.isAdmin(level);
     next();
@@ -174,6 +174,9 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
   /** Why what was sent cannot be saved as this tile ('' when it can). */
   const sentError = (body: Record<string, unknown>, made: FeedItemData): string =>
     languageError(body) || FeedItems.visibilityError(body["visibility"]) || (kind === "package" ? FeedItems.categoriesError(body["categories"]) : "") || (bodies ? FeedItems.bodyError(body["markdown"]) : "") || FeedItems.of(made).error();
+
+  // who may give which visibility (`UserLevels.visibilityError`); who writes packages is a publisher or an admin, and both have a sign-in
+  const visibilityRefusal = (res: express.Response, visibility: unknown, was: FeedItemData | null): string => UserLevels.visibilityError(res.locals.admin ? "admin" : "publisher", visibility, was, true);
 
   /** The text of the post that was sent with the tile (trimmed; empty means no body); nothing when none was sent or this is not a kind that has posts. */
   const textOf = (body: Record<string, unknown>): string | undefined => (bodies && typeof body["markdown"] === "string" ? body["markdown"].trim() : undefined);
@@ -233,6 +236,8 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     const made = FeedItems.edited(null, kind, body, me, deps.now());
     const error = sentError(body, { ...made, id: "new" });
     if (error) return bad(res, error, 400);
+    const refused = visibilityRefusal(res, made.visibility, null);
+    if (refused) return bad(res, refused, 403);
     if (made.icon) return bad(res, "No such image.", 400); // a new post has no images yet
     const { data, result, spent } = await translated(made);
     const saved = await store.add(inputOf(data));
@@ -253,6 +258,8 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
     if (!before) return;
     const body = (req.body ?? {}) as Record<string, unknown>;
     const made = FeedItems.edited(before, kind, body, me, deps.now());
+    const refused = visibilityRefusal(res, made.visibility, before);
+    if (refused) return bad(res, refused, 403);
     const error = sentError(body, made);
     if (error) return bad(res, error, 400);
     if (made.icon && !(post && before.hasImages && (await post.images.list(before.id)).some((i) => i.id === made.icon))) return bad(res, "No such image.", 400); // the icon is one of the post's own images
@@ -276,7 +283,7 @@ export function feedManageRouter(kind: StoredFeedKind, store: FeedStore, deps: F
       if (!before) return;
       const read = PackageFieldChange.read(req.body);
       if ("error" in read) return bad(res, read.error);
-      const refused = PackageFieldChange.refusal(before, read.change, { me, admin });
+      const refused = PackageFieldChange.refusal(before, read.change, { me, admin }) || ("visibility" in read.change ? visibilityRefusal(res, read.change.visibility, before) : "");
       if (refused) return bad(res, refused, 403);
       const changed = PackageFieldChange.apply(before, read.change, deps.now());
       const error = FeedItems.of(changed).error();

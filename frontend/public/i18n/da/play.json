@@ -4,12 +4,13 @@
     "logon": "Logger du ind på en konto, du allerede har, flyttes de ikke dertil.",
     "button": "Opret konto"
   },
+  "editorsNote": "Redaktørerne af Karin's jigsaw vælger, hvilke billeder og pakker der er på forsiden, og i hvilken rækkefølge, og kontrollerer kvaliteten af de billeder, der tilbydes.",
   "packagesHelp": {
     "lead": "En pakke er en samling billeder, som andre kan få gratis eller købe.",
     "how": "Sådan gør du",
     "add": "Tryk på Tilføj: giv pakken en titel, vælg gratis eller en pris, og gem.",
     "pictures": "På fanen Tilføj billeder uploader du de billeder, der skal med, eller vælger blandt dine egne.",
-    "public": "På fanen Om pakken sætter du den til Offentlig. En ny pakke er privat, så kun du ser den.",
+    "public": "På fanen Om pakken sætter du den til Offentlig, så andre finder den. En ny pakke er privat, så kun du ser den. Redaktørerne vælger, hvad der er på forsiden.",
     "others": "Andre finder den under Pakker og trykker på Føj til mine billeder eller Køb. Så kan de samle puslespil af billederne.",
     "rights": "Brug kun billeder, du har ret til at dele og sælge.",
     "note": "Du kan samle billeder i pakker, som andre får gratis eller køber."
@@ -148,7 +149,6 @@
   "manyPictures": "Mange billeder",
   "noPictures": "Du har ingen billeder endnu.",
   "makePackages": "Udgiv pakker",
-  "infoWelcome": "Velkommen",
   "infoEntry": "Info",
   "helpAll": "Alle hjælpeemner",
   "infoHelp": "Hjælp",
@@ -230,7 +230,7 @@
     "packageNotFound": "Denne pakke findes ikke.",
     "chooseMine": "Vælg blandt dine billeder",
     "chooseMoves": "Et valgt billede flyttes ind i pakken: det bliver offentligt, forsvinder fra den almindelige liste, og kun dem, der har pakken, kan spille det.",
-    "chooseNone": "Du har ingen billeder at vælge: kun billeder, der ikke er i en pakke, kan vælges.",
+    "chooseNone": "Du har ingen billeder at vælge: billeder i en pakke eller på forsiden kan ikke vælges.",
     "chooseMore": "Vis flere",
     "chooseAdd": "Føj til pakken ({{ count }})",
     "chooseCancel": "Annuller",
@@ -249,8 +249,8 @@
     "noneMine": "Du har ingen pakker endnu.",
     "inPackage": "I pakken",
     "picturesIntro": "De billeder, du tilføjer her, hører til pakken. De er offentlige og er ikke på den almindelige liste.",
-    "privateBanner": "Privat: kun du ser dette. Gør det offentligt, når det er klart.",
-    "visibilityHelp": "Offentlig: alle ser det. Privat: kun du ser det, med et banner på, så du kan se, hvordan det ser ud. Skjult: det vises ikke på forsiden.",
+    "privateBanner": "Privat: kun du ser dette. Skift, hvem der ser det, når det er klar.",
+    "visibilityHelp": "Forsiden: alle ser det. Privat: kun du ser det, med et banner på, så du kan se, hvordan det ser ud. Skjult: det vises ikke på forsiden.",
     "get": "Føj til mine billeder",
     "buy": "Køb",
     "yours": "I mine billeder",
@@ -266,7 +266,7 @@
     "publisher": "Udgiver",
     "noPayment": "Betaling er ikke sat op endnu: intet trækkes.",
     "noPackages": "Der er ingen pakker endnu.",
-    "verifyToAdd": "Lås kontoen med brugernavn og adgangskode for at tilføje pakker"
+    "verifyToAdd": "Lås kontoen med et login for at tilføje pakker"
   },
   "allPackages": "Pakker",
   "myPackages": "Mine pakker",
@@ -324,7 +324,6 @@
   "close": "Luk",
   "infoBack": "Tilbage",
   "editOrDelete": "Rediger eller slet",
-  "welcomePlay": "Spil",
   "piecesAndEffects": "Brikker og effekter",
   "post": {
     "notFound": "Dette opslag kunne ikke findes.",
@@ -427,11 +426,11 @@
     "packagesMenu": "Pakker er samlinger af billeder, som udgivere tilbyder, gratis eller til en pris. Åbn en for at lægge den til dine.",
     "edges": "Kun kanter viser kun hjørne- og kantbrikkerne i rulleren, så du kan bygge rammen først.",
     "takePhoto": "Tag et foto åbner kameraet med det samme og laver et billede af det, du tager.",
-    "lockAccount": "En gæstekonto er åben for alle. Tryk på Lås denne konto for at logge ind med brugernavn og adgangskode, så kun du kan bruge den.",
+    "lockAccount": "En gæstekonto er åben for alle. Tryk på Lås denne konto for at logge ind med Google eller e-mail, så kun du kan bruge den.",
     "anonymous": "Du kan spille uden konto. Det du laver uden, fjernes efter 30 dage, så lav en konto for at beholde det og for at dele.",
     "rounds": "Alle spil viser alles offentlige spil. Åbn et spil for at se på det, eller tag en udfordring.",
     "challenge": "Tryk på Send udfordring ved et spil: din ven får et link, spiller de samme brikker, og I sammenligner tider.",
-    "pictureVisibility": "Et nyt billede er privat til at begynde med: kun du finder det i listerne. Del det med et link, eller vælg Offentlig for at vise det for alle.",
+    "pictureVisibility": "Et nyt billede er privat til at begynde med: kun du finder det i listerne. Del det med et link, eller vælg Offentlig, så andre kan finde det.",
     "roundVisibility": "Hvert spil er offentligt eller privat. Alle der har linket til en udfordring kan stadig se det.",
     "card": "Tryk på et billede for at spille det som puslespil.",
     "quick": "Vis kun favoritter, løste eller stjernemarkerede billeder, og vælg hvor store felterne er, og åbn filteret med tragten.",
@@ -464,13 +463,34 @@
     "publishList": "Det er det, du udgiver. Tryk på en for at ændre den, eller lav en ny.",
     "publishForm": "Udfyld formularen og gem. Ordene oversættes til alle sprog.",
     "packagePictures": "Upload billeder til pakken, eller flyt dine egne billeder ind i den.",
-    "infoMenu": "Menuen viser alle infosider: velkommen, hjælp, om, vilkår og privatliv.",
-    "welcome": "Velkommen! Tryk på Spil for at se billederne og vælge et.",
+    "infoMenu": "Menuen viser alle infosider: hjælp, om, vilkår og privatliv.",
     "of": "{{ n }} af {{ total }}",
     "next": "Næste",
     "back": "Tilbage",
     "dontShow": "Vis ikke disse tips igen",
     "label": "Tips",
-    "switch": "Vis tips"
+    "switch": "Vis tips",
+    "accountShare": "Dette er én konto: dens billeder, pakker og spil. Del sender andre hertil.",
+    "following": "Det her er de konti og billeder, du følger. De ligger på din forside."
+  },
+  "owner": {
+    "yours": "Dine offentlige sider:",
+    "none": "Den side findes ikke.",
+    "home": "Vis forsiden",
+    "empty": "Intet at vise her endnu.",
+    "from": "Her er et dejligt billede fra {{name}}. God fornøjelse med puslespillet!",
+    "fromPackage": "En hel pakke med billeder fra {{name}}. Hyg dig!",
+    "seeFeed": "Opdag mere fra {{name}}"
+  },
+  "following": "Jeg følger",
+  "follow": {
+    "off": "Følg",
+    "on": "Følger",
+    "needsAccount": "Opret en konto for at følge. Det du følger, ligger så på din forside.",
+    "failed": "Det kunne ikke læses. Prøv igen.",
+    "accounts": "Konti",
+    "pictures": "Billeder",
+    "none": "Du følger ikke noget endnu. Tryk på Følg på et billede eller på en kontos side.",
+    "theirs": "Følger denne konto"
   }
 }

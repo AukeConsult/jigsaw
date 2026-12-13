@@ -14,10 +14,10 @@ export type Section = keyof typeof SECTIONS;
 
 const keyOf = (section: Section): string => `play.last.${section}`;
 
-/** The address the section opens: the page that was open in it last, or its first page. */
-export function lastPage(section: Section): string {
+/** The address the section opens: the page that was open in it last (`closed`: pages this person may not open), or its first page. */
+export function lastPage(section: Section, closed: readonly string[] = []): string {
   const { under, pages } = SECTIONS[section];
-  const page = readPreference<string>(keyOf(section), pages[0], (value): value is string => (pages as readonly unknown[]).includes(value));
+  const page = readPreference<string>(keyOf(section), pages[0], (value): value is string => (pages as readonly unknown[]).includes(value) && !closed.includes(value as string));
   return `${under}/${page}`;
 }
 

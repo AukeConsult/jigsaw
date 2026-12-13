@@ -26,7 +26,7 @@ Questa informativa riguarda il sito web e le app per Android, iPhone e Windows, 
 
 **Le tue immagini:** l'immagine come l'hai ritagliata, una copia piccola, **l'intera immagine che hai aggiunto** (così puoi ritagliarla di nuovo), il nome del file che hai scelto, il suo nome, la descrizione, le categorie, le traduzioni, le dimensioni, chi può vederla, il tuo account e le date. Ciò che la fotocamera ha scritto nel file, per esempio il luogo in cui è stata scattata, non viene conservato dall'app.
 
-**Il tuo gioco:** le tue partite (dove si trovano i pezzi, i tempi, se risolte o private), i preferiti, i pacchetti che hai aggiunto o acquistato (data e prezzo; oggi per i pacchetti non si addebita nulla), ciò che pubblichi come editore e una registrazione di quanto è stata usata l'IA per le tue immagini.
+**Il tuo gioco:** le tue partite (dove si trovano i pezzi, i tempi, se risolte o private), i preferiti, i pacchetti che hai aggiunto o acquistato (data e prezzo; oggi per i pacchetti non si addebita nulla), ciò che pubblichi come editore e una registrazione di quanto è stata usata l'IA per le tue immagini. Conserviamo anche quali account e immagini segui, compresi quelli seguiti perché inizi a giocare un’immagine dalla pagina di un account. Viene mostrato solo a te, e nessuno viene avvisato che lo segui.
 
 **Se paghi la licenza completa**, paghi nel modulo di Stripe: non riceviamo né conserviamo mai il numero della tua carta. Teniamo traccia del denaro: l'id del pagamento presso Stripe, l'id del tuo account, che cosa è stato acquistato, l'importo e la valuta, se è stato pagato o rimborsato, e quando. Il tuo account ricorda di avere la licenza e da quando. Ricorda anche quando hai reso pubblica l'ultima volta un'immagine con la licenza. Lo diciamo solo a te.
 
@@ -38,11 +38,12 @@ Questa informativa riguarda il sito web e le app per Android, iPhone e Windows, 
 
 **Un account senza accesso è aperto.** Chiunque può scegliere dall'elenco nella pagina dell'account un account con nome senza accesso, vedere tutto ciò che contiene, comprese le immagini private, modificarlo ed eliminarlo. **Un account è privato solo dopo che lo hai verificato con un accesso.** Un account ospite senza nome non compare in quell'elenco e viene usato solo dal tuo browser.
 
-**Ciò che chiunque può vedere di un account con nome**, anche uno con accesso: il suo nome, alias, immagine, ciò che hai scritto su di te, la lingua, le impostazioni (compreso il filtro delle immagini), quando è stato creato e usato per l'ultima volta, il suo livello e se richiede un accesso. Il tuo indirizzo e-mail, il tuo numero di telefono e il tuo paese non rientrano tra questi. Chi ha effettuato l'accesso allo stesso account vede reciprocamente nome, indirizzo e-mail, immagine del profilo e le ultime quattro cifre di un numero di telefono.
+**Ciò che chiunque può vedere di un account con nome**, anche uno con accesso: il suo nome, alias, immagine, ciò che hai scritto su di te, la lingua, le impostazioni (compreso il filtro delle immagini), quando è stato creato e usato per l'ultima volta, il suo livello e se richiede un accesso. Il tuo indirizzo e-mail, il tuo numero di telefono e il tuo paese non rientrano tra questi. Chi ha effettuato l'accesso allo stesso account vede reciprocamente nome, indirizzo e-mail, immagine del profilo e le ultime quattro cifre di un numero di telefono. Le tue immagini, i pacchetti e le partite in prima pagina o pubblici sono elencati insieme anche nella tua pagina (l’indirizzo contiene il tuo alias), che chiunque può vedere.
 
 **Immagini**
 
-- **Pubbliche:** tutti, con il tuo nome o alias.
+- **Prima pagina:** tutti, con il tuo nome o alias. Solo un amministratore la toglie dalla prima pagina; tu puoi eliminarla.
+- **Pubblica:** tutti, con il tuo nome o alias, ma non in prima pagina.
 - **Private:** tu, le persone che hanno una partita su di essa, chiunque a cui invii il suo link e gli amministratori.
 - **Nascoste:** tu, le persone che hanno una partita su di essa e gli amministratori.
 
@@ -119,4 +120,4 @@ Devi avere almeno **13** anni per avere un account e accedere. Un bambino più p
 
 Possiamo modificare questa informativa. La versione più recente è sempre nell'app.
 
-*Ultimo aggiornamento: 12 dicembre 2026*
+*Ultimo aggiornamento: 13 dicembre 2026*

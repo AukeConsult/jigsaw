@@ -4,12 +4,13 @@
     "logon": "Te connecter à un compte existant ne les y déplace pas.",
     "button": "Créer un compte"
   },
+  "editorsNote": "Les rédacteurs de Karin's jigsaw choisissent les images et les packs de la page d’accueil, et leur ordre, et contrôlent la qualité des images proposées.",
   "packagesHelp": {
     "lead": "Un pack est une collection d’images que les autres peuvent obtenir gratuitement ou acheter.",
     "how": "Comment faire",
     "add": "Appuyez sur Ajouter : donnez un titre au pack, choisissez gratuit ou un prix, puis enregistrez.",
     "pictures": "Dans l’onglet Ajouter des images, envoyez les images qui en font partie ou choisissez parmi les vôtres.",
-    "public": "Dans l’onglet À propos du pack, mettez-le sur « Publique ». Un nouveau pack est privé : vous seul le voyez.",
+    "public": "Dans l’onglet À propos du pack, mettez-le sur « Publique », pour que les autres le trouvent. Un nouveau pack est privé : vous seul le voyez. La rédaction choisit ce qui est sur la page d’accueil.",
     "others": "Les autres le trouvent sous Packs et appuient sur Ajouter à mes images ou Acheter. Ils peuvent alors faire les puzzles de ses images.",
     "rights": "N’utilisez que des images que vous avez le droit de partager et de vendre.",
     "note": "Vous pouvez réunir des images dans des packs que les autres obtiennent gratuitement ou achètent."
@@ -148,7 +149,6 @@
   "manyPictures": "Beaucoup d'images",
   "noPictures": "Tu n'as pas encore d'images.",
   "makePackages": "Publier des packs",
-  "infoWelcome": "Bienvenue",
   "infoEntry": "Infos",
   "helpAll": "Tous les sujets d’aide",
   "infoHelp": "Aide",
@@ -230,7 +230,7 @@
     "packageNotFound": "Ce paquet n'existe pas.",
     "chooseMine": "Choisir parmi tes images",
     "chooseMoves": "Une image choisie est déplacée dans le paquet : elle devient publique, quitte la liste générale, et seuls ceux qui ont le paquet peuvent la jouer.",
-    "chooseNone": "Tu n’as aucune image à choisir : seules les images qui ne sont dans aucun paquet peuvent l’être.",
+    "chooseNone": "Aucune image à choisir : les images d’un pack ou de la page d’accueil ne peuvent pas être choisies.",
     "chooseMore": "Afficher plus",
     "chooseAdd": "Ajouter au paquet ({{ count }})",
     "chooseCancel": "Annuler",
@@ -249,8 +249,8 @@
     "noneMine": "Tu n’as pas encore de packs.",
     "inPackage": "Dans le pack",
     "picturesIntro": "Les images que tu ajoutes ici font partie du paquet. Elles sont publiques et ne sont pas dans la liste générale.",
-    "privateBanner": "Privée : toi seul le vois. Rends-le public quand il est prêt.",
-    "visibilityHelp": "Publique : tout le monde le voit. Privée : toi seul le vois, avec une bannière dessus, pour vérifier son aspect. Masqué : il n'est pas affiché sur la page d'accueil.",
+    "privateBanner": "Privée : vous seul la voyez. Changez qui la voit quand elle est prête.",
+    "visibilityHelp": "Page d’accueil : tout le monde le voit. Privée : toi seul le vois, avec une bannière dessus, pour vérifier son aspect. Masqué : il n'est pas affiché sur la page d'accueil.",
     "get": "Ajouter à mes images",
     "buy": "Acheter",
     "yours": "Dans mes images",
@@ -266,7 +266,7 @@
     "publisher": "Éditeur",
     "noPayment": "Le paiement n'est pas encore en place : rien n'est débité.",
     "noPackages": "Il n'y a pas encore de paquets.",
-    "verifyToAdd": "Verrouille le compte avec un identifiant et un mot de passe pour ajouter des packs"
+    "verifyToAdd": "Verrouille le compte avec une connexion pour ajouter des packs"
   },
   "allPackages": "Packs",
   "myPackages": "Mes paquets",
@@ -324,7 +324,6 @@
   "close": "Fermer",
   "infoBack": "Retour",
   "editOrDelete": "Modifier ou supprimer",
-  "welcomePlay": "Jouer",
   "piecesAndEffects": "Pièces et effets",
   "post": {
     "notFound": "Cette publication est introuvable.",
@@ -427,11 +426,11 @@
     "packagesMenu": "Les paquets sont des collections d’images proposées par des éditeurs, gratuites ou payantes. Ouvrez-en un pour l’ajouter aux vôtres.",
     "edges": "Bords seulement montre seulement les pièces de coin et de bord dans le défileur, pour construire d’abord le cadre.",
     "takePhoto": "Prendre une photo ouvre aussitôt l’appareil photo et fait une image de ce que vous photographiez.",
-    "lockAccount": "Un compte invité est ouvert à tous. Appuyez sur Verrouiller ce compte pour vous connecter avec un identifiant et un mot de passe, afin que vous seul puissiez l’utiliser.",
+    "lockAccount": "Un compte invité est ouvert à tous. Appuyez sur Verrouiller ce compte pour vous connecter avec Google ou par e-mail, afin que vous seul puissiez l’utiliser.",
     "anonymous": "Vous pouvez jouer sans compte. Ce que vous faites sans compte est supprimé après 30 jours : créez un compte pour le garder et le partager.",
     "rounds": "Parties montre les parties publiques de tout le monde. Ouvrez une partie pour la regarder, ou relevez un défi.",
     "challenge": "Appuyez sur Envoyer un défi sur une partie : votre ami reçoit un lien, joue les mêmes pièces et vous comparez vos temps.",
-    "pictureVisibility": "Une nouvelle image est privée au départ : vous seul la trouvez dans les listes. Partagez-la avec un lien, ou choisissez Publique pour la lister pour tout le monde.",
+    "pictureVisibility": "Une nouvelle image est privée au départ : vous seul la trouvez dans les listes. Partagez-la avec un lien, ou choisissez Publique pour que les autres la trouvent.",
     "roundVisibility": "Chaque partie est publique ou privée. Quiconque a le lien d’un défi peut quand même la voir.",
     "card": "Appuie sur une image pour la jouer comme puzzle.",
     "quick": "Affiche seulement les favoris, les images résolues ou marquées d’une étoile, et choisis la taille des vignettes, et ouvre le filtre avec l’entonnoir.",
@@ -464,13 +463,34 @@
     "publishList": "Voici ce que tu publies. Appuie sur un élément pour le modifier, ou crée-en un nouveau.",
     "publishForm": "Remplis le formulaire et enregistre. Les mots sont traduits dans toutes les langues.",
     "packagePictures": "Envoie des images dans le paquet, ou déplace-y tes propres images.",
-    "infoMenu": "Le menu liste toutes les pages d’info : bienvenue, aide, à propos, conditions et confidentialité.",
-    "welcome": "Bienvenue ! Appuyez sur Jouer pour voir les images et en choisir une.",
+    "infoMenu": "Le menu liste toutes les pages d’info : aide, à propos, conditions et confidentialité.",
     "of": "{{ n }} sur {{ total }}",
     "next": "Suivant",
     "back": "Retour",
     "dontShow": "Ne plus afficher ces conseils",
     "label": "Conseils",
-    "switch": "Afficher les conseils"
+    "switch": "Afficher les conseils",
+    "accountShare": "Voici un compte : ses images, ses paquets et ses parties. Partager envoie les autres ici.",
+    "following": "Voici les comptes et les images que vous suivez. Ils sont sur votre page d’accueil."
+  },
+  "owner": {
+    "yours": "Vos pages publiques :",
+    "none": "Cette page n’existe pas.",
+    "home": "Afficher l’accueil",
+    "empty": "Rien à afficher ici pour l’instant.",
+    "from": "Voici une belle image de {{name}}. Amusez-vous bien !",
+    "fromPackage": "Tout un paquet d’images de {{name}}. Amusez-vous bien !",
+    "seeFeed": "Découvrir plus de {{name}}"
+  },
+  "following": "Mes abonnements",
+  "follow": {
+    "off": "Suivre",
+    "on": "Suivi",
+    "needsAccount": "Créez un compte pour suivre. Ce que vous suivez sera alors sur votre page d’accueil.",
+    "failed": "Lecture impossible. Réessayez.",
+    "accounts": "Comptes",
+    "pictures": "Images",
+    "none": "Vous ne suivez encore rien. Appuyez sur Suivre sur une image ou sur la page d’un compte.",
+    "theirs": "Compte suivi"
   }
 }

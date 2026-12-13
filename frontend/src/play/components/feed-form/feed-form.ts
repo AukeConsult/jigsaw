@@ -1,3 +1,4 @@
+import { JigsawVisibility } from '../../../app/models/shared/jigsaw-settings';
 import { Component, Injector, OnDestroy, OnInit, computed, effect, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -5,6 +6,7 @@ import { CategoryPicker } from '../../../app/jigsaw/category-picker/category-pic
 import { VisibilityChoice } from '../../../app/jigsaw/visibility-choice/visibility-choice';
 import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
 import { LanguageService } from '../../../app/core/language.service';
+import { AccountAliases } from '../../../app/jigsaw/account-aliases';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawLanguages } from '../../../app/models/shared/language';
 import { CURRENCIES, DEFAULT_CURRENCY } from '../../../app/models/shared/locale';
@@ -35,7 +37,7 @@ const isNewTile = (v: unknown): v is NewTileDefaults => {
 };
 
 /**
- * **The form of one tile of the home page, added or changed** by a publisher or an admin: information, an offer or a package. The words are written in one language, the master language (the one the author chooses),
+ * **The form of one tile of the home page, added or changed**: information and an offer by an admin, a package also by a publisher. The words are written in one language, the master language (the one the author chooses),
  * and **the AI makes the other languages when the tile is saved**: A tile is shown from a day until a day (both can be left empty). Only the one who wrote a tile (or an admin) changes it. It is framed by the page of a piece of information or an offer (`PlayFeedEdit`) and
  * by the first tab of the page of a package (`PlayPackageEdit`), which is told what is kept (`kept`).
  * **An information can also be a post** (`play-post-text`: a text of its own, with preview, images and links, kept apart from the tile and translated by the service; `play-post-translations`: the text in the other languages,
@@ -69,6 +71,7 @@ export class PlayFeedForm implements OnInit, OnDestroy {
   private readonly languageService = inject(LanguageService);
   protected readonly language = this.languageService.lang;
   private readonly users = inject(JigsawUserService);
+  private readonly aliases = inject(AccountAliases);
   protected readonly titleMax = FEED_TITLE_MAX;
   protected readonly textMax = FEED_TEXT_MAX;
   protected readonly labelMax = FEED_LABEL_MAX;
@@ -88,7 +91,7 @@ export class PlayFeedForm implements OnInit, OnDestroy {
   /** a package: the categories it is in, which the person's search finds it by */
   protected readonly categories = signal<string[]>([]);
   /** who sees it on the home page: a new tile is private to begin with, so its owner looks at it (it has a banner that says so) and makes it public when it is good */
-  protected readonly visibility = signal<'everyone' | 'owner' | 'hidden'>('owner');
+  protected readonly visibility = signal<JigsawVisibility>('owner');
   /** a post: its text in Markdown, in the master language (empty: the information is none) */
   protected readonly markdown = signal('');
   /** a blog post: the id of the one of its images that is its icon on the tile ('' for none) */
@@ -317,6 +320,7 @@ export class PlayFeedForm implements OnInit, OnDestroy {
         this.autoSaved.set(true);
       }
       this.stamp.update((n) => n + 1);
+      this.aliases.again(answer.item.ownerUid); // the name it is shown with is the account's as it is now
       if (!id || id === 'new') this.id.set(answer.item.id);
       return answer;
     } catch (err) {

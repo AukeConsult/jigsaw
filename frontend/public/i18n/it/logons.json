@@ -69,9 +69,9 @@
   },
   "userLogins": {
     "openNoLogin": "Questo account è aperto a tutti: chiunque può sceglierlo, vedere tutto quello che contiene ed eliminarlo. Verificalo con un accesso per renderlo privato.",
-    "signIn": "Blocca questo account con nome utente e password",
+    "signIn": "Blocca questo account con un accesso",
     "openSignedIn": "Questo account è aperto a tutti: chiunque può sceglierlo, vedere tutto quello che contiene ed eliminarlo. Bloccalo con il tuo accesso per renderlo privato.",
-    "protect": "Blocca questo account con il mio nome utente e la mia password",
+    "protect": "Blocca questo account con il mio accesso",
     "onlyThese": "Questo account è bloccato. Solo questi accessi possono usarlo, uno alla volta.",
     "loading": "Cerco gli accessi…",
     "you": "Questo accesso",

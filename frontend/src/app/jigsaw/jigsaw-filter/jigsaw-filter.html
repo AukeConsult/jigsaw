@@ -6,7 +6,7 @@
       <legend class="form-label">{{ t('jigsawList.kind') || 'Type' }}</legend>
       <div class="choice-group">
         @for (k of shownKinds(); track k) {
-          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('kinds', k)" [class.btn-outline-secondary]="!chosen('kinds', k)" [attr.aria-pressed]="chosen('kinds', k)" (click)="toggle('kinds', k)"><i class="bi" [class]="k === 'picture' ? 'bi-image' : k === 'package' ? 'bi-box-seam' : k === 'addedPackage' ? 'bi-bag-check' : 'bi-puzzle'" aria-hidden="true"></i> {{ t('jigsawList.kinds.' + k) || k }}@if (chosen('kinds', k)) {<span class="choice-count">{{ count('kinds', k) }}</span>}</button>
+          <button type="button" class="btn btn-sm" [class.btn-primary]="chosen('kinds', k)" [class.btn-outline-secondary]="!chosen('kinds', k)" [attr.aria-pressed]="chosen('kinds', k)" (click)="toggle('kinds', k)"><i class="bi" [class]="k === 'picture' ? 'bi-image' : k === 'package' ? 'bi-box-seam' : k === 'addedPackage' ? 'bi-bag-check' : k === 'followed' ? 'bi-bookmark-check' : 'bi-puzzle'" aria-hidden="true"></i> {{ t('jigsawList.kinds.' + k) || k }}@if (chosen('kinds', k)) {<span class="choice-count">{{ count('kinds', k) }}</span>}</button>
         }
       </div>
     </fieldset>

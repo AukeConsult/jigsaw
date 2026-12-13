@@ -69,9 +69,9 @@
   },
   "userLogins": {
     "openNoLogin": "Denne konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Bekræft den med et login for at gøre den privat.",
-    "signIn": "Lås denne konto med brugernavn og adgangskode",
+    "signIn": "Lås denne konto med et login",
     "openSignedIn": "Denne konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Lås den med dit login for at gøre den privat.",
-    "protect": "Lås denne konto med mit brugernavn og min adgangskode",
+    "protect": "Lås denne konto med mit login",
     "onlyThese": "Denne konto er låst. Kun disse logins kan bruge den, ét ad gangen.",
     "loading": "Leder efter logins…",
     "you": "Dette login",

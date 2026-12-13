@@ -32,7 +32,7 @@
   "snapTitle": "Snap-avstånd",
   "snapHelp": "Hur nära en bit måste vara sin plats innan den klickar på plats. Lätt: långt ifrån. Svår: bara precis intill.",
   "roundWho": "Vem ser spelet",
-  "roundWhoHelp": "Offentlig: spelet finns i listorna för alla. Privat: bara du har det i listorna; en utmaning kan ändå visa det.",
+  "roundWhoHelp": "Privat: bara du har det i listorna; en utmaning kan ändå visa det. Annars finns det i listorna för alla.",
   "challengeAll": "Gäller hela utmaningen",
   "challengeByMaker": "Den som skapade utmaningen väljer"
 }

@@ -1,3 +1,4 @@
+import { JigsawVisibility } from '../models/shared/jigsaw-settings';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -38,7 +39,7 @@ export interface FeedBody {
   /** the class of information and of an offer: A, B or C (C takes it away) */
   grade?: string;
   /** who sees it on the home page: `everyone`, `owner` (private: only its owner, with a banner) or `hidden` */
-  visibility?: 'everyone' | 'owner' | 'hidden';
+  visibility?: JigsawVisibility;
   /** a package: what it costs in cents (nothing: free) and the currency */
   price?: number;
   currency?: string;

@@ -3,9 +3,11 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { JigsawStore } from "../src/common/jigsaw-list";
 import type { PieceStore } from "../src/jigsaw/jigsaw-pieces";
-import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER } from "./memory-plays";
+import { TEST_KEY_SECRET, memoryPlays, memoryUsers, PUBLISHER, anyoneMayPublish } from "./memory-plays";
 import { JigsawSettings, JigsawCut, JigsawPiece, JigsawPieces, JigsawUsers, PlayPositions, PlaySpec, Plays } from "../src/models";
 import type { JigsawSpec } from "../src/models";
+
+anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
 // ---- the stores in memory: what Firestore and Storage are in the app ----
 

@@ -13,11 +13,6 @@ export const UNVERIFIED_PICTURES_MAX = 5;
 export const PRIVATE_PICTURES_MAX = 20;
 /** the same with the full license */
 export const LICENSE_PRIVATE_PICTURES = 250;
-/** how long after an account has made a picture public by its license it may make the next one (milliseconds): 24 hours, not a calendar day */
-export const LICENSE_PUBLISH_EVERY_MS = 24 * 60 * 60 * 1000;
-/** the most pictures of one owner that are in the category Recommended at a time */
-export const RECOMMENDED_PICTURES_MAX = 5;
-
 /** The part of an account that says whether it is verified: the verified logins on the server (`firebaseUids`), `protected` as the page gets it. */
 export interface Verifiable {
   firebaseUids?: unknown;
@@ -25,11 +20,6 @@ export interface Verifiable {
 }
 
 export class AccountLimits {
-  /** Why one more picture of an owner who has `has` recommended ones may not be recommended, or ''. It is for everybody, publishers and admins too. */
-  static recommendedError(has: number): string {
-    return has < RECOMMENDED_PICTURES_MAX ? '' : Reasons.say('recommendedFull', { max: RECOMMENDED_PICTURES_MAX });
-  }
-
   /** How many pictures that are not public a verified account that is no publisher can have. */
   static privateMax(licensed: boolean): number {
     return licensed ? LICENSE_PRIVATE_PICTURES : PRIVATE_PICTURES_MAX;
@@ -38,13 +28,8 @@ export class AccountLimits {
   /** The reason a verified account of this level may not have one more picture that is not public when it has `has` of them, or ''. A publisher and an admin have no limit. */
   static privateError(level: UserLevel, visibility: string | undefined, has: number, licensed = false): string {
     const max = AccountLimits.privateMax(licensed);
-    if (UserLevels.mayPublish(level) || !JigsawVisibilities.restricted(visibility) || has < max) return '';
+    if (UserLevels.mayPublish(level) || JigsawVisibilities.onFrontPage(visibility) || has < max) return '';
     return Reasons.say('privateFull', { max: max });
-  }
-
-  /** When an account that last made a picture public by its license at `publishedAt` may make the next one, or null when it may now. */
-  static publishAgainAt(publishedAt: number | undefined, now: number): number | null {
-    return publishedAt !== undefined && now < publishedAt + LICENSE_PUBLISH_EVERY_MS ? publishedAt + LICENSE_PUBLISH_EVERY_MS : null;
   }
 
   /** The account has a verified login. */

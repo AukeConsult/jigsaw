@@ -10,6 +10,11 @@
               <label class="btn btn-sm btn-outline-primary px-3" [for]="'admin-class-' + g">{{ g }}</label>
             }
           </div>
+          @if (frontOffered()) {
+            <button type="button" class="btn btn-sm" [class.btn-outline-secondary]="!onFront()" [class.btn-success]="onFront()" [attr.aria-pressed]="onFront()" (click)="toggleFront()">
+              <i class="bi me-1" [class.bi-house]="!onFront()" [class.bi-house-check]="onFront()" aria-hidden="true"></i>{{ t('userLevels.classify.front') || 'Front page' }}
+            </button>
+          }
           @if (!classOnly()) {
             <button type="button" class="link-action ms-auto" [attr.aria-expanded]="open()" (click)="open.set(!open())">
               <i class="bi" [class.bi-chevron-down]="!open()" [class.bi-chevron-up]="open()" aria-hidden="true"></i>{{ t('userLevels.classify.more') || 'Name and categories' }}

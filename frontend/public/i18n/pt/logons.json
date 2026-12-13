@@ -69,9 +69,9 @@
   },
   "userLogins": {
     "openNoLogin": "Esta conta está aberta a qualquer pessoa: qualquer um a pode escolher, ver tudo o que contém e eliminá-la. Verifique-a com um início de sessão para a tornar privada.",
-    "signIn": "Bloquear esta conta com nome de utilizador e palavra-passe",
+    "signIn": "Bloquear esta conta com um início de sessão",
     "openSignedIn": "Esta conta está aberta a qualquer pessoa: qualquer um a pode escolher, ver tudo o que contém e eliminá-la. Bloqueie-a com o seu início de sessão para a tornar privada.",
-    "protect": "Bloquear esta conta com o meu nome de utilizador e palavra-passe",
+    "protect": "Bloquear esta conta com o meu início de sessão",
     "onlyThese": "Esta conta está bloqueada. Só estes inícios de sessão a podem usar, um de cada vez.",
     "loading": "A procurar os inícios de sessão…",
     "you": "Este início de sessão",

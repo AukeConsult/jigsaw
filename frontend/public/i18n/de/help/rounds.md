@@ -8,8 +8,8 @@ Die Puzzles, an denen andere arbeiten und die sie gelöst haben, die zuletzt bea
 - Ein Spiel mit **Deins** ist dein eigenes: **Fortsetzen** oder **Löschen**.
 - Scrolle nach unten für ältere Spiele.
 - Zeige sie als Liste oder als Karten.
-- Deine eigenen öffentlichen Spiele stehen hier unter den anderen. Wähle bei jedem **Öffentlich** oder **Privat**; ein Spiel mit einem privaten Bild ist immer privat, und ein privates Spiel steht hier nicht: du findest es unter **Meine Spiele**.
-- In einer Herausforderung sind alle Spiele gemeinsam öffentlich oder privat: Wer die Herausforderung gestellt hat, wählt **Öffentlich** oder **Privat** für alle.
-- Spiele anderer stehen nur hier, wenn sie auf **Öffentlich** gestellt sind und alle das Bild sehen.
+- Deine eigenen öffentlichen Spiele stehen hier unter den anderen. Wähle bei jedem **Öffentlich** oder **Privat**; ein Spiel mit einem privaten Bild ist immer privat, und ein privates Spiel steht hier nicht: du findest es unter **Meine Spiele**. Ein Spiel mit einem Bild auf der Startseite zeigt **Startseite** statt **Öffentlich**.
+- In einer Herausforderung sind alle Spiele gemeinsam gelistet oder privat: Wer die Herausforderung gestellt hat, wählt für alle.
+- Spiele, die **Privat** sind, und Spiele mit Bildern, die nicht alle sehen, werden anderen nicht gezeigt.
 - Bei einem eigenen Spiel verschickt **Herausforderung senden** eine Einladung. Wer den Link bekommt, sieht das Spiel und das Bild und kann das Bild puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts. Nur ein Spiel auf Zeit hat sie.
 - Unter **⋮** findest du bei einem eigenen Spiel **Löschen**, **Herausforderung senden** und wer es sieht.

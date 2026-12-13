@@ -4,7 +4,6 @@
   "help": "Wybierz najwyżej {{ max }}.",
   "subOf": "{{ name }}: dokładniej (opcjonalnie)",
   "name": {
-    "recommended": "Polecane",
     "family": "Rodzina",
     "portraits": "Portrety",
     "travel": "Podróże",
@@ -19,7 +18,6 @@
     "hobbies": "Hobby",
     "kids": "Dzieci",
     "ai": "Wygenerowane przez AI",
-
     "other": "Inne",
     "family/grandparents": "Rodzice i dziadkowie",
     "family/children": "Dzieci",

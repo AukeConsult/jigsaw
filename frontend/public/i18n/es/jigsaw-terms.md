@@ -20,7 +20,7 @@ Solo puedes añadir imágenes que sea legal publicar. Al añadir una imagen conf
 - las personas que se pueden reconocer en ella han dado su consentimiento y, en el caso de niños, sus padres o tutores,
 - no contiene nada ilegal, ofensivo, de odio o sexualmente explícito, ni nada que vulnere la privacidad de otra persona.
 
-**Una imagen que haces pública o pones en un paquete debe ser obra original tuya.** El permiso de otra persona no basta para ello. Una imagen creada con IA solo se permite si se indica claramente. Lo indicas eligiendo para la imagen la categoría **Generado por IA**. Una imagen que mantienes privada también puede ser una que tengas permiso para usar.
+**Una imagen que haces pública, o pones en un paquete, debe ser obra original tuya.** El permiso de otra persona no basta para ello. Una imagen creada con IA solo se permite si se indica claramente. Lo indicas eligiendo para la imagen la categoría **Generado por IA**. Una imagen que mantienes privada también puede ser una que tengas permiso para usar.
 
 Solo tú respondes de las imágenes que añades. Si una imagen vulnera los derechos de autor, la privacidad u otros derechos de alguien, el riesgo y las reclamaciones son tuyos. Debes tener al menos 13 años para tener una cuenta e iniciar sesión; un menor de esa edad necesita el permiso de su padre, madre o tutor.
 
@@ -47,13 +47,15 @@ Los editores pueden reunir imágenes en paquetes y venderlos a otros usuarios. A
 
 Respondes del contenido y del precio de tus paquetes, y de los impuestos sobre tus ingresos. Si alguien afirma que una imagen de tu paquete vulnera sus derechos, el riesgo y las reclamaciones son tuyos, incluidos los reembolsos a los compradores.
 
+Los editores de Karin's jigsaw eligen qué imágenes y paquetes están en la portada, y en qué orden, y revisan la calidad de las imágenes ofrecidas. Solo la redacción quita algo de la portada; puedes seguir eliminando tu imagen o tu paquete.
+
 ### Para compradores
 
 Comprar un paquete te da derecho a jugar con sus imágenes en Karin's jigsaw para tu uso personal. No obtienes la propiedad de las imágenes. No puedes copiarlas, publicarlas, venderlas ni pasarlas a otros.
 
 ## 6. La licencia completa
 
-Una cuenta puede obtener la licencia completa pagando una sola vez, al precio que se muestra al comprarla. Con ella la cuenta puede guardar hasta 250 imágenes privadas y publicar hasta una imagen al día en la página de inicio. No es una suscripción: no se vuelve a cobrar nada.
+Una cuenta puede obtener la licencia completa pagando una sola vez, al precio que se muestra al comprarla. Con ella la cuenta puede guardar hasta 250 imágenes. No es una suscripción: no se vuelve a cobrar nada.
 
 La licencia pertenece a la cuenta para la que se compró y no se puede pasar a otra. Desaparece cuando la cuenta se elimina o se cierra. Si el pago se reembolsa por completo, la licencia se retira.
 
@@ -77,4 +79,4 @@ Si crees que una imagen vulnera tus derechos, escribe a [karinauke2@gmail.com](m
 
 Podemos actualizar estas condiciones. La versión más reciente está siempre en la aplicación.
 
-*Última actualización: 7 de diciembre de 2026*
+*Última actualización: 13 de diciembre de 2026*

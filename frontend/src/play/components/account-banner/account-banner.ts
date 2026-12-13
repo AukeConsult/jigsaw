@@ -1,0 +1,68 @@
+import { Component, computed, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { OWNER_HAS_NOTHING, OwnerHas } from '../../owner-pages';
+import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { AccountAvatar } from '../../../app/jigsaw/account-avatar/account-avatar';
+import { ShareButton } from '../../../app/jigsaw/share-button/share-button';
+import { FollowButton } from '../../../app/jigsaw/follow-button/follow-button';
+import { JigsawUserSpec } from '../../../app/models/shared/jigsaw-user';
+import { SharePage } from '../../../app/models/shared/share-page';
+import { UserLevels } from '../../../app/models/shared/user-level';
+
+/**
+ * The banner of an account, on the top of a page, under the menu: its picture (a person icon when it has none), its name, and the Share button, which shares the link to its own page (`SharePage.accountLink`: by the id, so a changed alias does not
+ * break it). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself; on the user's own pages (`/play/mine/…`, `mine`) it has instead the ways to what others see of them.** Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`). All it shows, anybody may see already.
+ */
+@Component({
+  selector: 'play-account-banner',
+  imports: [RouterLink, TranslocoDirective, AccountAvatar, ShareButton, FollowButton],
+  providers: [provideTranslocoScope('play')],
+  host: { class: 'd-block' },
+  template: `
+    <header class="account-banner d-flex align-items-center gap-2 gap-sm-3 rounded-4 m-2 m-sm-3 p-2 p-sm-3" data-tip="account-banner" *transloco="let t">
+      <app-account-avatar [id]="account().id" [at]="account().pictureAt" size="lg" />
+      <div class="col text-break">
+        <h2 class="page-title mb-1">{{ account().name || account().username }}</h2>
+        @if (feed()) {
+          @let name = account().name || account().username;
+          <p class="mb-0">{{ feed() === 'package' ? (t('play.owner.fromPackage', { name: name }) || 'A whole package of pictures!') : (t('play.owner.from', { name: name }) || 'Here is a lovely picture!') }}</p>
+          <a [routerLink]="['/play', account().username, 'list']">{{ t('play.owner.seeFeed', { name: account().name || account().username }) || 'See all the pictures' }}</a>
+        } @else if (mine() && (has().pictures || has().packages || has().games)) {
+          <nav class="d-flex flex-wrap align-items-center column-gap-3" [attr.aria-label]="t('play.owner.yours') || 'Your public pages:'">
+            <span class="text-body-secondary">{{ t('play.owner.yours') || 'Your public pages:' }}</span>
+            @if (has().pictures) {
+              <a [routerLink]="['/play', account().username, 'list']">{{ t('play.pictures') || 'Pictures' }}</a>
+            }
+            @if (publisher() && has().packages) {
+              <a [routerLink]="['/play', account().username, 'packages']">{{ t('play.allPackages') || 'Packages' }}</a>
+            }
+            @if (has().games) {
+              <a [routerLink]="['/play', account().username, 'rounds']">{{ t('play.allRounds') || 'Games' }}</a>
+            }
+          </nav>
+        } @else if (!mine() && account().bio) {
+          <p class="mb-0">{{ account().bio }}</p>
+        }
+      </div>
+      <!-- Follow the account (not on one's own), and Share (not over what was shared from the feed) -->
+      @if (!mine()) {
+        <app-follow-button kind="account" [targetId]="account().id" />
+      }
+      @if (!feed()) {
+        <app-share-button [url]="link()" [name]="account().name || account().username" />
+      }
+    </header>
+  `,
+})
+export class AccountBanner {
+  readonly account = input.required<JigsawUserSpec>();
+  /** it is over the user's own pages: the ways to what others see, in place of what the account wrote */
+  readonly mine = input(false);
+  /** it is over a picture or a package shared from the account's feed */
+  readonly feed = input<'' | 'picture' | 'package'>('');
+  /** on the user's own pages: which of the public pages have something on them (the others have no link) */
+  readonly has = input<OwnerHas>(OWNER_HAS_NOTHING);
+  /** only a publisher or an admin makes packages: nobody else has a way to a page of them */
+  protected readonly publisher = computed(() => UserLevels.mayPublish(UserLevels.of(this.account())));
+  protected readonly link = computed(() => SharePage.accountLink(window.location.origin, this.account().id));
+}

@@ -2,14 +2,14 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import { JigsawSpec, PlaySpec, UserLevel } from "../src/models";
-import { TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
+import { memoryFollows, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, noTiles } from "./memory-plays";
 
 // The owner of a private picture sends a link to it: whoever has the link may see that picture and play it, and nothing else.
 
 function setup() {
   const levels: Record<string, UserLevel> = { boss: "admin" };
   const jigsaws = memoryJigsaws();
-  const app = createJigsawApp({
+  const app = createJigsawApp({ follows: memoryFollows(),
     users: memoryUsers("anna", "bo", "boss"),
     levels: { of: async (id) => levels[id ?? ""] ?? "user", forget() {} },
     jigsaw: jigsaws,

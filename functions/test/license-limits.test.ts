@@ -1,35 +1,19 @@
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
-import { AccountLimits, JigsawSpec, JigsawUsers, LICENSE_PRIVATE_PICTURES, LICENSE_PUBLISH_EVERY_MS, REASONS, UserLevel } from "../src/models";
+import { AccountLimits, JigsawSpec, JigsawUsers, LICENSE_PRIVATE_PICTURES, REASONS, UserLevel } from "../src/models";
 import { TEST_KEY_SECRET, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
-// What the full license gives: room for 250 pictures that are not public, and one picture a day made public (24 hours from the last, not a calendar day).
-
-const DAY = LICENSE_PUBLISH_EVERY_MS;
+// What the full license gives: room for 250 pictures that are not on the front page. It makes nothing public: that is an admin's.
 
 describe("the limits of the full license", () => {
   it("has room for 250 pictures that are not public", () => {
-    for (const visibility of ["owner", "hidden"]) {
+    for (const visibility of ["shared", "owner", "hidden"]) {
       expect(AccountLimits.privateError("user", visibility, LICENSE_PRIVATE_PICTURES - 1, true)).toBe("");
       expect(AccountLimits.privateError("user", visibility, LICENSE_PRIVATE_PICTURES, true)).toContain("250");
     }
   });
 
-  it("is a turn that is free again after 24 hours", () => {
-    expect(DAY).toBe(24 * 60 * 60 * 1000);
-    expect(AccountLimits.publishAgainAt(undefined, 5)).toBeNull();
-    expect(AccountLimits.publishAgainAt(1000, 1000)).toBe(1000 + DAY);
-    expect(AccountLimits.publishAgainAt(1000, 999 + DAY)).toBe(1000 + DAY);
-    expect(AccountLimits.publishAgainAt(1000, 1000 + DAY)).toBeNull();
-  });
-
-  it("is not told to the page with the account", () => {
-    const user = { id: "u", username: "u", name: "U", language: "en", createdAt: 1, publishedAt: 5 };
-    expect(JigsawUsers.publicOf(user, "u")).not.toHaveProperty("publishedAt");
-    expect(JigsawUsers.ownerView(user)).not.toHaveProperty("publishedAt");
-    expect(JigsawUsers.fromStored("u", user).publishedAt).toBe(5);
-  });
 });
 
 function setup() {
@@ -66,50 +50,16 @@ function setup() {
   return { time, add, save, patch, remove, offer, made };
 }
 
-describe("making a picture public with the license", () => {
-  it("is one a day, also by a change, and saving one that is public already does not count", async () => {
-    const { time, add, save, patch, offer, made } = setup();
-    expect(await offer()).not.toHaveProperty("publishAgainAt");
-    const first = await made("everyone");
-    expect((await offer()).publishAgainAt).toBe(time.now + DAY);
+describe("the license and the front page", () => {
+  it("makes nothing public: a holder is refused as anybody who is no admin, and chooses owner public as anybody with a sign-in", async () => {
+    const { add, patch, made } = setup();
+    for (const who of ["holder", "plain"]) {
+      const refused = await add(who, "everyone");
+      expect([refused.status, refused.body.error]).toEqual([403, REASONS.publicByAdmin]);
+      await add(who, "shared").expect(201);
+    }
     const kept = await made("owner");
-    const second = await add("holder", "everyone");
-    expect([second.status, second.body.error]).toEqual([403, REASONS.publishWait]);
     expect((await patch(kept, "everyone")).status).toBe(403);
-    expect((await save(kept, "everyone")).status).toBe(403);
-    await save(first, "everyone").expect(200); // public already
-    await patch(first, "owner").expect(200); // and taking it off the home page gives no new turn
-    expect((await patch(first, "everyone")).status).toBe(403);
-    time.now += DAY;
-    await patch(kept, "everyone").expect(200);
-    expect((await save(first, "everyone")).status).toBe(403);
-  });
-
-  it("gives the turn back when the save does not happen", async () => {
-    const { add, offer } = setup();
-    await add("holder", "everyone", { width: -1 }).expect(400);
-    expect(await offer()).not.toHaveProperty("publishAgainAt");
-    await add("holder", "everyone").expect(201);
-  });
-
-  it("gives the turn back when the new picture is taken away before its file arrived, and not for one that was there before", async () => {
-    const { time, patch, remove, offer, made } = setup();
-    const failed = await made("everyone");
-    await remove(failed);
-    expect(await offer()).not.toHaveProperty("publishAgainAt");
-    const older = await made("owner");
-    time.now += 1000;
-    await patch(older, "everyone").expect(200);
-    await remove(older); // made before the turn was taken: deleting it gives none back
-    expect((await offer()).publishAgainAt).toBe(time.now + DAY);
-  });
-
-  it("is not for an account without the license, nor for a picture of a package", async () => {
-    const { add, offer } = setup();
-    const plain = await add("plain", "everyone");
-    expect(plain.status).toBe(403);
-    expect(plain.body.error).toMatch(/publisher/);
-    expect((await add("holder", "everyone", { packageId: "pack-1" })).status).toBe(403);
-    expect(await offer()).not.toHaveProperty("publishAgainAt"); // no turn was used
+    await patch(kept, "shared").expect(200);
   });
 });

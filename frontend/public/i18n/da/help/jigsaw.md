@@ -8,7 +8,7 @@ Saml billedet. Alt gemmes af sig selv.
 - **Status** viser tid og fremskridt, og dér kan du starte forfra eller slette spillet.
 - **Udseende** ændrer bordet, brikkerne og lyden. Temaet ændres for hele appen; brikkerne og lyden kun for dette spil.
 - **Fuld skærm**, under **Udseende**, lader puslespillet fylde hele skærmen, også næste gang du åbner et puslespil (ikke på iPhone eller i appsene til Android og Windows).
-- En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**.
+- En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**. En administrator sætter det også på forsiden eller tager det af med **Forsiden**.
 - Åbnet fra **Alle spil** har menuen **Tilbage til spil**.
 - En anden spillers spil kan kun ses på: navnet er stemplet på billedet. Menuen har så ingen værktøjer til at spille.
 - På et af dine egne spil sender **Send udfordring** en invitation. Den, der får linket, ser spillet og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun et spil på tid har den.

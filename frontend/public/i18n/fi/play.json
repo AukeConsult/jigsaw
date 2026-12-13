@@ -4,12 +4,13 @@
     "logon": "Jos kirjaudut jo olemassa olevalle tilille, niitä ei siirretä sinne.",
     "button": "Tee tili"
   },
+  "editorsNote": "Karin's jigsaw -palvelun toimittajat valitsevat, mitkä kuvat ja paketit ovat etusivulla ja missä järjestyksessä, ja tarkistavat tarjottujen kuvien laadun.",
   "packagesHelp": {
     "lead": "Paketti on kokoelma kuvia, jonka muut voivat saada ilmaiseksi tai ostaa.",
     "how": "Näin teet sen",
     "add": "Paina Lisää: anna paketille otsikko, valitse ilmainen tai hinta ja tallenna.",
     "pictures": "Lataa välilehdellä Lisää kuvia pakettiin tulevat kuvat tai valitse omistasi.",
-    "public": "Valitse paketille Julkinen Tietoa paketista -välilehdellä. Uusi paketti on yksityinen, joten vain sinä näet sen.",
+    "public": "Valitse paketille Julkinen Tietoa paketista -välilehdellä, niin muut löytävät sen. Uusi paketti on yksityinen, joten vain sinä näet sen. Toimitus valitsee, mitä etusivulla on.",
     "others": "Muut löytävät sen kohdasta Paketit ja painavat Lisää omiin kuviini tai Osta. Sitten he voivat koota kuvista palapelejä.",
     "rights": "Käytä vain kuvia, joita sinulla on oikeus jakaa ja myydä.",
     "note": "Voit koota kuvia paketeiksi, jotka muut saavat ilmaiseksi tai ostavat."
@@ -148,7 +149,6 @@
   "manyPictures": "Monta kuvaa",
   "noPictures": "Sinulla ei ole vielä kuvia.",
   "makePackages": "Julkaise paketteja",
-  "infoWelcome": "Tervetuloa",
   "infoEntry": "Info",
   "helpAll": "Kaikki ohjeaiheet",
   "infoHelp": "Ohje",
@@ -230,7 +230,7 @@
     "packageNotFound": "Tällaista pakettia ei ole.",
     "chooseMine": "Valitse omista kuvistasi",
     "chooseMoves": "Valittu kuva siirtyy pakettiin: siitä tulee julkinen, se poistuu yleisestä luettelosta, ja vain paketin omistajat voivat pelata sitä.",
-    "chooseNone": "Sinulla ei ole valittavia kuvia: vain kuvat, jotka eivät ole missään paketissa, voi valita.",
+    "chooseNone": "Sinulla ei ole valittavia kuvia: paketissa tai etusivulla olevia ei voi valita.",
     "chooseMore": "Näytä lisää",
     "chooseAdd": "Lisää pakettiin ({{ count }})",
     "chooseCancel": "Peruuta",
@@ -249,8 +249,8 @@
     "noneMine": "Sinulla ei ole vielä paketteja.",
     "inPackage": "Paketissa",
     "picturesIntro": "Tänne lisäämäsi kuvat kuuluvat pakettiin. Ne ovat julkisia, eivätkä ne ole tavallisessa luettelossa.",
-    "privateBanner": "Yksityinen: vain sinä näet tämän. Tee siitä julkinen, kun se on valmis.",
-    "visibilityHelp": "Julkinen: kaikki näkevät sen. Yksityinen: vain sinä näet sen, ja siinä on banneri, jotta voit tarkistaa, miltä se näyttää. Piilotettu: sitä ei näytetä etusivulla.",
+    "privateBanner": "Yksityinen: vain sinä näet tämän. Vaihda, kuka sen näkee, kun se on valmis.",
+    "visibilityHelp": "Etusivu: kaikki näkevät sen. Yksityinen: vain sinä näet sen, ja siinä on banneri, jotta voit tarkistaa, miltä se näyttää. Piilotettu: sitä ei näytetä etusivulla.",
     "get": "Lisää omiin kuviini",
     "buy": "Osta",
     "yours": "Omissa kuvissani",
@@ -266,7 +266,7 @@
     "publisher": "Julkaisija",
     "noPayment": "Maksamista ei ole vielä otettu käyttöön: mitään ei veloiteta.",
     "noPackages": "Paketteja ei ole vielä.",
-    "verifyToAdd": "Lukitse tili käyttäjätunnuksella ja salasanalla lisätäksesi paketteja"
+    "verifyToAdd": "Lukitse tili kirjautumisella lisätäksesi paketteja"
   },
   "allPackages": "Paketit",
   "myPackages": "Omat pakettini",
@@ -324,7 +324,6 @@
   "close": "Sulje",
   "infoBack": "Takaisin",
   "editOrDelete": "Muokkaa tai poista",
-  "welcomePlay": "Pelaa",
   "piecesAndEffects": "Palat ja tehosteet",
   "post": {
     "notFound": "Julkaisua ei löytynyt.",
@@ -427,11 +426,11 @@
     "packagesMenu": "Paketit ovat julkaisijoiden tarjoamia kuvakokoelmia, ilmaisia tai maksullisia. Avaa yksi lisätäksesi sen omiisi.",
     "edges": "Vain reunat näyttää vain kulma- ja reunapalat selaimessa, jotta voit rakentaa kehyksen ensin.",
     "takePhoto": "Ota valokuva avaa kameran heti ja tekee kuvasta kuvan.",
-    "lockAccount": "Vierastili on kaikkien käytettävissä. Paina Lukitse tämä tili kirjautuaksesi käyttäjätunnuksella ja salasanalla, niin vain sinä voit käyttää sitä.",
+    "lockAccount": "Vierastili on kaikkien käytettävissä. Paina Lukitse tämä tili kirjautuaksesi Googlella tai sähköpostilla, niin vain sinä voit käyttää sitä.",
     "anonymous": "Voit pelata ilman tiliä. Ilman tiliä tekemäsi poistetaan 30 päivän kuluttua, joten luo tili säilyttääksesi sen ja jakaaksesi.",
     "rounds": "Pelit näyttää kaikkien julkiset pelit. Avaa peli katsoaksesi sitä tai ota haaste vastaan.",
     "challenge": "Paina pelin kohdalla Lähetä haaste: ystäväsi saa linkin, pelaa samat palat ja vertaatte aikoja.",
-    "pictureVisibility": "Uusi kuva on aluksi yksityinen: vain sinä löydät sen luetteloista. Jaa se linkillä tai valitse Julkinen, niin kaikki näkevät sen.",
+    "pictureVisibility": "Uusi kuva on aluksi yksityinen: vain sinä löydät sen luetteloista. Jaa se linkillä tai valitse Julkinen, niin muut löytävät sen.",
     "roundVisibility": "Jokainen peli on julkinen tai yksityinen. Jokainen, jolla on haasteen linkki, voi silti nähdä sen.",
     "card": "Paina kuvaa pelataksesi sen palapelinä.",
     "quick": "Näytä vain suosikit, ratkaistut tai tähdellä merkityt kuvat ja valitse ruutujen koko ja avaa suodatin suppilosta.",
@@ -464,13 +463,34 @@
     "publishList": "Tämä on se, minkä julkaiset. Paina yhtä muuttaaksesi sitä tai tee uusi.",
     "publishForm": "Täytä lomake ja tallenna. Sanat käännetään kaikille kielille.",
     "packagePictures": "Lataa kuvia pakettiin tai siirrä omia kuviasi siihen.",
-    "infoMenu": "Valikko luettelee kaikki tietosivut: tervetuloa, ohje, tietoa, ehdot ja tietosuoja.",
-    "welcome": "Tervetuloa! Paina Pelaa nähdäksesi kuvat ja valitaksesi yhden.",
+    "infoMenu": "Valikko luettelee kaikki tietosivut: ohje, tietoa, ehdot ja tietosuoja.",
     "of": "{{ n }} / {{ total }}",
     "next": "Seuraava",
     "back": "Takaisin",
     "dontShow": "Älä näytä näitä vihjeitä enää",
     "label": "Vihjeet",
-    "switch": "Näytä vihjeet"
+    "switch": "Näytä vihjeet",
+    "accountShare": "Tämä on yksi tili: sen kuvat, paketit ja pelit. Jaa tuo muut tänne.",
+    "following": "Nämä ovat seuraamasi tilit ja kuvat. Ne näkyvät etusivullasi."
+  },
+  "owner": {
+    "yours": "Julkiset sivusi:",
+    "none": "Sellaista sivua ei ole.",
+    "home": "Näytä etusivu",
+    "empty": "Täällä ei ole vielä näytettävää.",
+    "from": "Tässä on ihana kuva käyttäjältä {{name}}. Mukavia palapelihetkiä!",
+    "fromPackage": "Kokonainen paketti kuvia käyttäjältä {{name}}. Pidä hauskaa!",
+    "seeFeed": "Löydä lisää käyttäjältä {{name}}"
+  },
+  "following": "Seuraan",
+  "follow": {
+    "off": "Seuraa",
+    "on": "Seurataan",
+    "needsAccount": "Luo tili seurataksesi. Seuraamasi näkyy sitten etusivullasi.",
+    "failed": "Tietoja ei voitu lukea. Yritä uudelleen.",
+    "accounts": "Tilit",
+    "pictures": "Kuvat",
+    "none": "Et seuraa vielä mitään. Paina Seuraa kuvassa tai tilin sivulla.",
+    "theirs": "Seurataan tätä tiliä"
   }
 }

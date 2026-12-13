@@ -15,7 +15,7 @@ import { CutShape, CutShapes } from '../../../app/models/shared/cut-shape';
 import { PictureCrop, SourceRect } from '../../../app/models/shared/geometry';
 import { JigsawCut } from '../../../app/models/shared/jigsaw';
 import { JigsawKind, JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
-import { JIGSAW_MAX_NAME, JIGSAW_MAX_PICTURE_NAME, JigsawInput, JigsawSettings, JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
+import { JIGSAW_MAX_NAME, JIGSAW_MAX_PICTURE_NAME, JigsawInput, JigsawSettings, JigsawSpec, JigsawVisibility } from '../../../app/models/shared/jigsaw-settings';
 import { JigsawMotives, MotiveLevel } from '../../../app/models/shared/motive';
 import { tr } from '../../../app/core/i18n';
 import { PlayListFilter } from '../../play-list-filter';
@@ -100,7 +100,9 @@ export class NewPicture {
   readonly categories = signal<string[]>([]);
   readonly motive = signal('');
   /** who sees it: a new one is private to begin with (only its owner) until its owner makes it hidden, or public (a publisher) */
-  readonly visibility = signal<'everyone' | 'owner' | 'hidden'>('owner');
+  readonly visibility = signal<JigsawVisibility>('owner');
+  /** the picture that is open belongs to a package */
+  readonly inPackage = signal(false);
   /** the account that plays owns it (it follows the account: when the page is opened afresh the account is read a moment after the page is made) */
   readonly ownerUid = computed(() => this.users.user()?.id ?? '');
 
@@ -211,6 +213,7 @@ export class NewPicture {
       this.categories.set(jigsaw.categories ?? []);
       this.motive.set(jigsaw.motive ?? '');
       this.visibility.set(jigsaw.visibility ?? 'everyone');
+      this.inPackage.set(!!jigsaw.packageId);
       this.size.set({ width: jigsaw.width, height: jigsaw.height });
       // a saved picture is whole at the size it has; a saved ready jigsaw shows the standard size nearest to its own
       this.sizeKey.set(JigsawKinds.isPicture(jigsaw) ? 'whole' : nearestSize(jigsaw.width, jigsaw.height));
@@ -541,7 +544,7 @@ export class NewPicture {
     return {
       name,
       ...(this.original ? { ...(this.original.author ? { author: this.original.author } : {}), ...(ownerId ? { ownerUid: ownerId } : {}) } : owner ? { author: owner.name, ownerUid: owner.id } : {}),
-      ...(this.visibility() !== 'everyone' && ownerId ? { visibility: this.visibility() as 'owner' | 'hidden' } : {}),
+      ...(this.visibility() !== 'everyone' && ownerId ? { visibility: this.visibility() } : {}),
       ...(!this.isPicture() && !this.choice.timed() ? { timed: false } : {}), // timed is what none says
       ...(!this.isPicture() && CutShapes.kept(this.choice.cutShape()) ? { cutShape: this.choice.cutShape() } : {}), // classic is what none says
       ...(this.pictureName() || this.original?.pictureName ? { pictureName: this.pictureName() || this.original?.pictureName } : {}), // kept with the jigsaw as information
