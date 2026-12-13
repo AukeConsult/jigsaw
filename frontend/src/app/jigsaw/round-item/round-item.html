@@ -28,11 +28,11 @@
         <ng-container *ngTemplateOutlet="thumb" />
       </div>
       @if (cardInfo() === 'info') {
-        <div class="p-2 text-break flex-grow-1">
+        <div class="px-1 py-2 text-break flex-grow-1">
           <ng-container *ngTemplateOutlet="title" />
           <ng-container *ngTemplateOutlet="about" />
         </div>
-        <div class="round-card-actions px-2 pb-2">
+        <div class="round-card-actions px-1 pb-2">
           <ng-container *ngTemplateOutlet="go" />
           @if (mine() && more()) {
             <ng-container *ngTemplateOutlet="rest" />

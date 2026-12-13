@@ -23,6 +23,12 @@ describe("the time on top of the puzzle", () => {
     expect(Number(/--app-z-sidebar: (\d+);/.exec(styles)?.[1])).toBeGreaterThan(clock);
   });
 
+  it("the help picture is over the board and under the panels, so it never hides them", () => {
+    const z = (name: string) => Number(new RegExp(`--app-z-${name}: (\\d+);`).exec(source("styles.scss"))?.[1]);
+    expect(z("helper")).toBeGreaterThan(z("play"));
+    expect(z("helper")).toBeLessThan(z("sidebar"));
+  });
+
   it("never takes a press, and has no number for a layer in its own file", () => {
     const clock = source("app/jigsaw/puzzel/puzzel-clock.ts");
     expect(clock).toMatch(/host: \{ class: '[^']*\bpe-none\b/);

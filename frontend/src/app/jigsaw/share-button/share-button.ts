@@ -66,7 +66,15 @@ export class ShareButton {
 
   constructor() {
     // the list is shown over the whole page (the top layer): in a row or a card, or a band that scrolls, it would else be cut, covered or put in the wrong place
-    effect(() => this.list()?.nativeElement.showPopover?.());
+    // the list is whole inside the window: it is pulled back from its place by the button where there is not room enough from there (a phone held sideways), also when it grows (the question that makes an account)
+    effect((onCleanup) => {
+      const list = this.list()?.nativeElement;
+      if (!list) return;
+      list.showPopover?.();
+      const sizes = new ResizeObserver(() => this.keepInside(list));
+      sizes.observe(list);
+      onCleanup(() => sizes.disconnect());
+    });
     // an account was made or chosen in the question, here or on the sign-in page: as soon as it has a name and there is something to send, the share opens, so the button is not pressed twice
     effect(() => {
       const back = ShareAfterLogin.isFor(this.wish, this.router.url, this.label());
@@ -137,6 +145,11 @@ export class ShareButton {
     const below = at.top < window.innerHeight / 2;
     this.listTop.set(below ? Math.round(at.bottom) + 4 : null);
     this.listBottom.set(below ? null : Math.round(window.innerHeight - at.top) + 4);
+  }
+
+  private keepInside(list: HTMLElement): void {
+    const most = Math.max(8, window.innerHeight - list.offsetHeight - 8);
+    for (const from of [this.listTop, this.listBottom]) from.update((at) => (at === null ? null : Math.min(at, most)));
   }
 
   protected async pressMore(data: ShareData): Promise<void> {
