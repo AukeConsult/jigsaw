@@ -12,12 +12,12 @@
           }
         </div>
       </button>
-      @if (playMark()) {
-        <!-- the word Play, thin letters in the middle of the picture; its size follows the width of the picture (`.play-watermark`) -->
-        <span class="play-watermark position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center pe-none" aria-hidden="true">{{ t('play.playMark') || 'Play' }}</span>
-      }
       <!-- played in two rounds or more: a star with their number in the middle, in the top left corner -->
       <play-rounds-star [rounds]="jigsaw().rounds ?? 0" />
+      @if (playMark()) {
+        <!-- the word Play as a badge at the top of the picture, after the star when there is one (`.play-badge`) -->
+        <span class="play-badge badge text-bg-primary position-absolute top-0 start-0 m-1 pe-none" aria-hidden="true"><i class="bi bi-play-fill" aria-hidden="true"></i>{{ t('play.playMark') || 'Play' }}</span>
+      }
       @if (isSolved()) {
         <!-- solved by the user: a small green check in the top right corner of the picture (left of the heart when there is one) -->
         <span class="solved-mark position-absolute top-0 m-1" [class.with-heart]="hearted()" [class.with-follow]="followable()" [title]="t('play.solvedByYou') || 'You have solved this'" role="img" [attr.aria-label]="t('play.solvedByYou') || 'You have solved this'"><i class="bi bi-check-lg" aria-hidden="true"></i></span>

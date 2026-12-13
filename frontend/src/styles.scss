@@ -1009,18 +1009,6 @@ h6,
   font-weight: 300;
 }
 
-// the word Play over the middle of a picture (a picture of the home page, 2 to 4 pictures apart, `HomeFeed.playPlaces`): thin outlined letters with a faint dark edge, so they are seen on a light picture too. **Its size follows the width
-// of the picture** (`cqw`: the width of `.tile-marks`, which holds the picture) and not the text size of the card, between a little over the basic size and four times it, so it is neither lost on a small tile nor huge on a large one.
-.play-watermark {
-  font-family: var(--app-font-standard);
-  font-size: clamp(calc(var(--app-font-size) * 0.9), 20cqw, calc(var(--app-font-size) * 4));
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  color: transparent;
-  -webkit-text-stroke: 0.8px color-mix(in srgb, var(--bs-white) 95%, transparent);
-  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--bs-black) 50%, transparent));
-}
-
 // the small size: notes, small fields, and (about 80 % of the text of the fields) the label of a field, the label of a switch and the help under a field
 small,
 .small,
@@ -2046,6 +2034,18 @@ play-have-account {
   &:focus-visible {
     border-color: var(--app-primary);
   }
+}
+
+// the word Play as a badge at the top of a picture (a picture of the home page, 2 to 4 pictures apart, `HomeFeed.playPlaces`): upper left, as high as the marks on the picture, and after the star when there is one
+.tile-marks .play-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  height: var(--app-mark-size);
+}
+
+.tile-marks play-rounds-star:has(.rounds-mark) + .play-badge {
+  left: calc(var(--app-mark-size) + 0.25rem);
 }
 
 // the lower right corner of a picture on a tile: who it is from (the stamp, always there, whatever the tiles tell), and the lock; never so wide that it reaches the mark of a package in the other corner

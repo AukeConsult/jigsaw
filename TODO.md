@@ -171,4 +171,3 @@ To do:
 - [ ] Let native speakers read the eight new `play.json` files (and `jigsawPage.startTitle`, which was changed in all languages).
 - [ ] The titles of the pages (the browser tab: `title:` of the routes in `play.routes.ts`) are English; give the app a title strategy that translates them (`titles.*` keys are already left out of `check:i18n`).
 - [ ] The texts of the tiles of the home page come from the backend and are English (`TODO.md`, "The home page: tiles").
-- [ ] Delete `_old-play/` when nothing more is needed from the first try (it is not built; it imports `jigsaw/jigsaw-fields`, which is gone).
