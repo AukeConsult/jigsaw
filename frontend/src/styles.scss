@@ -1943,15 +1943,22 @@ play-have-account {
   min-width: 12rem;
 }
 
-// the tile of a blog post has a frame in the colour of the theme, so it is seen among the pictures (a package has the same frame and more)
-.feed-post {
+// every tile has a frame in the colour of the theme (a picture, a post, information, an offer), and a package a thicker one (below); a private one keeps its yellow (`.card-private`, `.feed-private`). The picture follows the inner corners of its frame (the inner radius is said here: Bootstrap counts it from its own 1px, and a pale sliver shows in the corners of a thicker frame)
+:where(play-card) > .card,
+.feed-tile {
+  --bs-card-border-width: 0.125rem;
   --bs-card-border-color: color-mix(in srgb, var(--app-primary) 75%, transparent);
+  --bs-card-inner-border-radius: calc(var(--bs-card-border-radius) - var(--bs-card-border-width));
+
+  .tile-picture {
+    border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+  }
 }
 
 .feed-package {
-  // the tile of a package stands out among the pictures, in the colours of the theme: a wash of its colour, a frame of it and a deeper shadow
+  // the tile of a package stands out among the pictures, in the colours of the theme: a wash of its colour, a thicker frame and a deeper shadow
   --bs-card-bg: color-mix(in srgb, var(--app-primary) 14%, var(--bs-body-bg));
-  --bs-card-border-color: color-mix(in srgb, var(--app-primary) 75%, transparent);
+  --bs-card-border-width: 0.25rem;
 
   &.card {
     box-shadow: var(--app-lifted-shadow);
@@ -1966,19 +1973,22 @@ play-have-account {
 
 .feed-tile > .card-body,
 .tile-grid play-card .tile-text {
-  padding: clamp(0.25rem, 3cqw, 0.5rem);
+  --app-tile-pad: clamp(0.25rem, 3cqw, 0.5rem);
+  padding: var(--app-tile-pad);
 }
 
 // EVERY private display (a tile, a picture, a picture or a round of one's own, as a row or a card) has the same yellow border, the colour of the banner: --app-private-border
 .feed-private {
   // a private tile (shown to its owner, to check how it looks): a border in the colour of the banner, so it stands out in the grid
   --bs-card-border-color: var(--app-private-border);
+  --bs-card-border-width: var(--app-private-border-width);
   border-width: var(--app-private-border-width);
 }
 
 .feed-expired {
   // a tile whose time is past (in the list of what its owner made): a red border, after the private one so that it wins
   --bs-card-border-color: var(--bs-danger);
+  --bs-card-border-width: 0.1875rem;
   border-width: 0.1875rem;
 }
 
@@ -1999,6 +2009,7 @@ play-have-account {
 // a private picture among the others: the same border as a private tile
 .card-private {
   --bs-card-border-color: var(--app-private-border);
+  --bs-card-border-width: var(--app-private-border-width);
   border-width: var(--app-private-border-width);
 }
 
@@ -2024,6 +2035,12 @@ play-have-account {
 .feed-cover {
   // the picture of a package on its tile: the whole width of the tile, a fixed shape, so the tiles stay in line (it does not shrink in the column of the tile)
   flex-shrink: 0;
+  border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+}
+
+// it goes right out to the frame, as the picture of a picture tile does: the room round the words is taken back round it (under it stays the room a picture tile has over its name; 0.25rem of it is the gap of the column)
+.feed-tile .tile-marks:has(> .feed-cover) {
+  margin: calc(-1 * var(--app-tile-pad)) calc(-1 * var(--app-tile-pad)) calc(var(--app-tile-pad) - 0.25rem);
 }
 
 .feed-pressable {
@@ -2041,11 +2058,20 @@ play-have-account {
   display: inline-flex;
   align-items: center;
   gap: 0.2em;
+  left: 0;
   height: var(--app-mark-size);
 }
 
-.tile-marks play-rounds-star:has(.rounds-mark) + .play-badge {
+.tile-marks :where(play-rounds-star:has(.rounds-mark)) + .play-badge {
   left: calc(var(--app-mark-size) + 0.25rem);
+}
+
+// (a narrow picture has no room for it beside the marks of the other corner: it goes on a line under them)
+@container tile-marks (max-width: 12rem) {
+  .tile-marks .play-badge {
+    left: 0;
+    translate: 0 calc(var(--app-mark-size) + 0.25rem);
+  }
 }
 
 // the lower right corner of a picture on a tile: who it is from (the stamp, always there, whatever the tiles tell), and the lock; never so wide that it reaches the mark of a package in the other corner
