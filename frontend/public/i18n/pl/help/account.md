@@ -3,6 +3,7 @@
 Kto teraz gra i co należy do tego konta.
 
 - Na górze widać, kto gra; obrazek dla konta dodasz przyciskiem **Prześlij obrazek** w części **Profil**. W części **Profil** są **Nazwa** (widoczna przy twoich grach), **Alias** (widnieje na twoich obrazkach) i **O mnie**, a w części **Język i kraj** **Język** (także ten, w którym zapisywane są nazwy i opisy twoich obrazków) i **Kraj**. Kraj widzisz tylko ty: daje aplikacji język, a twoim pakietom walutę, gdy żadnych nie wybrano.
+- Konto z logowaniem może też dodać **Linki** do swoich stron w mediach społecznościowych lub witryny: wklej adres i naciśnij **Dodaj**. Każdy widzi je na twoich stronach. W przypadku Facebooka **Otwórz mój profil na Facebooku** prowadzi do adresu, który trzeba skopiować.
 - **Zmień konto**, na górze: gdy na tym samym urządzeniu gra kilka osób.
 - **Inne opcje konta**, w ramce twojego logowania: **Dodaj konto z innego logowania** (wpisujesz jego kod) oraz **Utwórz nowe konto**.
 - **Zablokuj to konto logowaniem**, aby korzystać z niego mogła tylko jedna osoba: ty. Do tego czasu konto jest otwarte: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć.

@@ -3,6 +3,7 @@
 Hvem der spiller nu, og det der hører til den konto.
 
 - Øverst står, hvem der spiller; du giver kontoen et billede med **Upload billede** under **Profil**. Under **Profil** finder du **Navn** (vises på dine spil), **Alias** (stemples på dine billeder) og **Om mig**, og under **Sprog og land** **Sprog** (også det sprog, navne og beskrivelser af dine billeder skrives på) og **Land**. Landet kan kun du se: det giver appen sit sprog og dine pakker deres valuta, når du ikke har valgt noget.
+- En konto med login kan også tilføje **Links** til sine sider på sociale medier eller et websted: indsæt en adresse, og tryk på **Tilføj**. Alle ser dem på dine sider. For Facebook fører **Åbn min Facebook-profil** dig til den adresse, du skal kopiere.
 - **Skift konto**, øverst: når flere spiller på samme enhed.
 - **Andre kontomuligheder**, i boksen for dit login: **Tilføj en konto fra et andet login** (du skriver koden) og **Opret en ny konto**.
 - **Lås denne konto med et login**, så kun du kan bruge den. Indtil da er kontoen åben: enhver kan vælge den, se alt i den og slette den.

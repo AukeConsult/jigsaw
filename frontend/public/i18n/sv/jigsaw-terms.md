@@ -24,6 +24,8 @@ Du får bara lägga in bilder som det är lagligt att publicera. När du lägger
 
 Du ensam ansvarar för bilderna du lägger in. Om en bild kränker någons upphovsrätt, integritet eller andra rättigheter bär du risken och eventuella krav. Du måste vara minst 13 år för att ha ett konto och logga in; yngre barn behöver en förälders eller vårdnadshavares tillstånd.
 
+Länkar som du lägger till på kontot ska leda till dina egna sidor, och inte till något olagligt, kränkande, hatiskt, sexuellt explicit, vilseledande eller skadligt. Vi får ta bort en länk.
+
 ## 4. Hur vi använder dina bilder
 
 Vi säljer aldrig dina bilder själva, och vi använder dem bara för att driva appen. Om du är utgivare och erbjuder dem i ett paket säljs de på din begäran och för din räkning. För att driva appen:
@@ -79,4 +81,4 @@ Om du anser att en bild kränker dina rättigheter, skriv till [karinauke2@gmail
 
 Vi kan uppdatera dessa villkor. Den senaste versionen finns alltid i appen.
 
-*Senast uppdaterad: 13 december 2026*
+*Senast uppdaterad: 14 december 2026*

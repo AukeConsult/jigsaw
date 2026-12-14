@@ -95,6 +95,13 @@
     "showGuests": "ゲストアカウントを表示"
   },
   "edit": {
+    "links": "リンク",
+    "linkAdd": "追加",
+    "linkRemove": "リンクを削除",
+    "linksHelp": "Instagramなど、自分のページのアドレスを貼り付けてください。このリンクは誰でも見られます。",
+    "linkFacebook": "自分のFacebookプロフィールを開く",
+    "linkFacebookHelp": "開いたページで自分のプロフィールのアドレスをコピーし、上に貼り付けてください。",
+    "linksLocked": "リンクを追加できるのは、サインインのあるアカウントだけです。",
     "usernameLabel": "エイリアス",
     "usernameFree": "使えます：ほかの人はこのエイリアスを使っていません。",
     "usernameTaken": "使用済み：ほかの人がこのエイリアスを使っています。",
@@ -134,7 +141,7 @@
   "puzzelLogon": "パズルを組み立てるにはログインしてください。",
   "fullScreen": "全画面表示",
   "puzzelEdges": "外周のみ",
-  "accountEntry": "アカウント",
+  "accountEntry": "プロフィール",
   "preferences": "見た目",
   "allPreferences": "すべての設定",
   "roundsOfPicture": "この画像のゲーム",
@@ -472,6 +479,7 @@
     "following": "フォローしているアカウントと画像です。ホームページに表示されます。"
   },
   "owner": {
+    "links": "リンク",
     "yours": "あなたの公開ページ：",
     "address": "このアドレスを教えると、ほかの人があなたの画像を見られます：",
     "none": "そのページはありません。",

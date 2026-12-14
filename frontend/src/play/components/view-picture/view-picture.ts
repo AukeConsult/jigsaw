@@ -3,7 +3,6 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
-import { AccountAliases } from '../../../app/jigsaw/account-aliases';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
 import { FollowButton } from '../../../app/jigsaw/follow-button/follow-button';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
@@ -14,6 +13,7 @@ import { Follows } from '../../../app/models/shared/follow';
 import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { RoundsStar } from '../rounds-star/rounds-star';
 import { SharePicture } from '../share-picture/share-picture';
+import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
 
 /**
  * **A picture looked at** (the top of the page before the puzzle): its name, the picture in its own shape with no box round it and **Share stamped on it** (`play-share-picture`; not for a picture that is not sent), and under it, in tiny letters and with no frame, its text: how big it is, when it was added
@@ -22,7 +22,7 @@ import { SharePicture } from '../share-picture/share-picture';
  */
 @Component({
   selector: 'play-view-picture',
-  imports: [TranslocoDirective, RouterLink, DatePipe, ArrivingPicture, CategoryTags, SharePicture, RoundsStar, FollowButton],
+  imports: [TranslocoDirective, RouterLink, DatePipe, ArrivingPicture, CategoryTags, SharePicture, RoundsStar, FollowButton, AccountLink],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   host: { class: 'd-block' },
   templateUrl: './view-picture.html',
@@ -34,9 +34,6 @@ export class ViewPicture {
 
   private readonly images = inject(JigsawImageService);
   private readonly texts = inject(JigsawWords);
-  private readonly aliases = inject(AccountAliases);
-  /** the alias of the account the picture is from: who made it is then the way to its pictures ('' when not known) */
-  protected readonly alias = computed(() => this.aliases.of(this.jigsaw().ownerUid));
 
   /** the picture could not be read (a jigsaw can be made without one) */
   protected readonly noPicture = signal(false);

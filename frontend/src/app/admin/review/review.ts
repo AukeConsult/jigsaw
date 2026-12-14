@@ -13,6 +13,7 @@ import { LoadMore } from '../../load-more/load-more';
 import { FeedTexts } from '../../models/shared/feed-item';
 import { JigsawVisibilities } from '../../models/shared/jigsaw-settings';
 import { ReviewService } from './review.service';
+import { AccountLink } from '../../jigsaw/account-link/account-link';
 
 type Kind = 'pictures' | 'packages';
 const isKind = (value: unknown): value is Kind => value === 'pictures' || value === 'packages';
@@ -40,7 +41,7 @@ const REVIEW_PAGE = 48;
 
 @Component({
   selector: 'app-review',
-  imports: [TranslocoDirective, RouterLink, LoadMore],
+  imports: [TranslocoDirective, RouterLink, LoadMore, AccountLink],
   providers: [provideTranslocoScope('userLevels')],
   templateUrl: './review.html',
 })

@@ -251,6 +251,19 @@ Decided 2026-12-01: **every account with no verified sign-in is open, and that i
 ## Account ids are not disguised
 For an account that needs no login the id is all it takes to act as it, and **the answers of the API say the real ids** (`userId`, `ownerUid`, `owners`). There was a disguise (a stand-in `p.<…>` for the id of any account but the asker's own, `public-ids.ts`); it was removed on 2026-12-01: the list of accounts (`GET /jigsaw-users`, by alias) gives the ids of the named open accounts to anybody anyway (decided 2026-12-01: the list is kept), and this app is not secure and cannot be. **A locked account's id alone gives nothing**: the gate asks for its sign-in.
 
+## Links of an account (social media, a web site)
+
+An account can have up to **5 links** (`SocialLinks`, `models/shared/social-links.ts`; the field `links` of the account). The rules, all in that one file:
+
+- **A link is a `https` address of a web site.** What is pasted without a scheme, or with `http://`, is given `https://`. Refused: another scheme, a `name@` in front of the host (it reads as another site, and takes an e-mail address for a link), a host that is no name on the web, more than 200 characters, and Facebook's addresses of one's own profile (`/me`, `profile.php` without an id), which would lead every visitor to their own.
+- **No page can read where somebody is logged in**, so the account page has **Open my Facebook profile** (`facebook.com/me`, only while the account has no Facebook link): the person copies the address from there. Fetching it by "Connect with Facebook" was not built: it needs Meta's approval of the `user_link` permission.
+- **The service is known by the host** (Instagram, Facebook, YouTube, TikTok, Pinterest, X) and gives the icon; anything else is a web site, **shown with its own icon** (a globe while it has none).
+- **The icon of a web site is fetched by the service** (`functions/src/jigsaw/site-icon.ts`, `GET /jigsaw-users/:id/link-icon?link=…`, open like the picture of an account), so a visitor's browser asks nothing of the other site. Only for a web link the account has and is told with; only `https` on its own port; **only hosts on the open internet, checked on the address that is connected to**; at most 3 redirects, 6 seconds, 150 KB; a PNG, JPEG, WEBP, GIF or ICO, never SVG. The page's `rel="icon"`, else `/favicon.ico`; a site is asked once a day by each running instance, and nothing is stored.
+- **Only an account with a sign-in has links** (`PUT /jigsaw-users/:id` answers 403 for another; taking them away is always allowed), **and they are told only while it has one** (`JigsawUsers.publicOf`): an open account could be given anybody's address by anybody. They are kept when the account is opened again, and seen again when it is locked.
+- **Where:** they are added and removed under Profile on the account page (saved at once; `AccountEdit.addLink`), and **shown as icons in the upper right corner of every frame that says who the account is** (`app-social-icons`, with `rel="noopener noreferrer nofollow ugc"`): the card of who plays on top of the account page, and the banner of the account wherever it is (its own pages `/play/<alias>/…`, the user's `/play/mine` pages, and over a picture or package shared from its feed).
+
+Tests: `functions/test/social-links.test.ts`.
+
 ## Limits of an account that is not verified
 **An account with no verified login:**
 1. **cannot add packages** (neither Add to my pictures nor Buy);

@@ -51,7 +51,7 @@
       <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 gap-md-3">
         <div class="header-details">
           @if (jigsaw().author) {
-            <div class="text-body-secondary"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ jigsaw().author }}</div>
+            <div class="text-body-secondary"><i class="bi bi-person me-1" aria-hidden="true"></i><app-account-link [id]="jigsaw().ownerUid" [name]="jigsaw().author!" /></div>
           }
           @if (jigsaw().visibility === 'hidden') {
             <div class="text-body-secondary small"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>{{ t('jigsawPage.hiddenNote') || 'Hidden: only in its owner’s own list of jigsaws' }}</div>

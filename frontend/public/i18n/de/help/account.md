@@ -3,6 +3,7 @@
 Wer gerade spielt und was zu diesem Konto gehört.
 
 - Oben steht, wer spielt; ein Bild bekommt das Konto mit **Bild hochladen** unter **Profil**. Unter **Profil** findest du **Name** (bei deinen Spielen angezeigt), **Alias** (als Stempel auf deinen Bildern) und **Über mich**, und unter **Sprache und Land** die **Sprache** (auch die, in der Namen und Beschreibungen deiner Bilder geschrieben werden) und das **Land**. Das Land kannst nur du sehen: Es gibt der App ihre Sprache und deinen Paketen ihre Währung, wenn du nichts gewählt hast.
+- Ein Konto mit Anmeldung kann auch **Links** zu seinen Seiten in sozialen Netzwerken oder zu einer Website hinzufügen: Füge eine Adresse ein und drücke **Hinzufügen**. Jeder sieht sie auf deinen Seiten. Für Facebook bringt dich **Mein Facebook-Profil öffnen** zu der Adresse, die du kopieren kannst.
 - **Konto wechseln**, oben: wenn mehrere an einem Gerät spielen.
 - **Weitere Kontooptionen**, im Kasten deiner Anmeldung: **Ein Konto aus einer anderen Anmeldung hinzufügen** (du gibst den Code ein) und **Neues Konto erstellen**.
 - **Dieses Konto mit einer Anmeldung sperren**, damit nur du es benutzen kannst. Bis dahin ist das Konto offen: Jeder kann es wählen, alles darin sehen und es löschen.

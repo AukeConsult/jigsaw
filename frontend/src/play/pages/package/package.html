@@ -16,7 +16,7 @@
       }
       <span class="small text-body-secondary"><i class="bi bi-images" aria-hidden="true"></i> {{ pictures().length === 1 ? (t('play.feed.pictureOne') || '1 picture') : (t('play.feed.pictureCount', { count: pictures().length }) || pictures().length + ' pictures') }}</span>
       @if (publisher()) {
-        <span class="small text-body-secondary text-break" [title]="t('play.feed.publisher') || 'Publisher'"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ publisher() }}</span>
+        <span class="small text-body-secondary text-break" [title]="t('play.feed.publisher') || 'Publisher'"><i class="bi bi-person-circle me-1" aria-hidden="true"></i><app-account-link [id]="item()?.data?.ownerUid" [name]="publisher()" /></span>
       }
       <!-- on top: edit it (its owner), and add it to my pictures (free) or buy it: what the account has says so instead -->
       <span class="ms-auto d-flex flex-wrap align-items-center justify-content-end gap-2">

@@ -22,6 +22,7 @@ import { PlaySpec, Plays } from '../../../app/models/shared/play';
 import { HaveAccount } from '../../components/have-account/have-account';
 import { PuzzelView } from '../../puzzel-view';
 import { refusalText } from '../../../app/core/reason';
+import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
 
 /**
  * **A challenge, as one component** (the picture and the round it is of are its inputs), framed by two places: the page of the route `/play/challenge/:jigsawId/:playId` (`PlayChallenge`), where the invitation of the Challenge button leads, with no menu, and everybody's rounds (`PlayRounds`), where it opens in place of the lists when a challenge is pressed, with that page's menu and a way back. It shows: **the picture, who challenges, the result of their round** (pieces in place or solved, the time, the number
@@ -33,7 +34,7 @@ import { refusalText } from '../../../app/core/reason';
  */
 @Component({
   selector: 'play-challenge-view',
-  imports: [RouterLink, TranslocoDirective, ArrivingPicture, HaveAccount, ChallengePlayers],
+  imports: [RouterLink, TranslocoDirective, ArrivingPicture, HaveAccount, ChallengePlayers, AccountLink],
   providers: [provideTranslocoScope('play', 'jigsawList', 'jigsawPage')],
   host: { class: 'd-block' },
   templateUrl: './challenge-view.html',

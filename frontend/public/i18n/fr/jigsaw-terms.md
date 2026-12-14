@@ -24,6 +24,8 @@ Vous ne pouvez ajouter que des images dont la publication est légale. En ajouta
 
 Vous êtes seul responsable des images que vous ajoutez. Si une image viole le droit d’auteur, la vie privée ou d’autres droits de quelqu’un, le risque et les réclamations sont à votre charge. Il faut avoir au moins 13 ans pour avoir un compte et se connecter ; un enfant plus jeune a besoin de l’autorisation d’un parent ou tuteur.
 
+Les liens que vous ajoutez à votre compte doivent mener à vos propres pages, et à rien d’illégal, d’injurieux, de haineux, de sexuellement explicite, de trompeur ou de nuisible. Nous pouvons retirer un lien.
+
 ## 4. Comment nous utilisons vos images
 
 Nous ne vendons jamais vos images nous-mêmes et nous ne les utilisons que pour faire fonctionner l’application. Si vous êtes éditeur et les proposez dans un lot, elles sont vendues à votre demande et en votre nom. Pour faire fonctionner l’application :
@@ -79,4 +81,4 @@ Si vous estimez qu’une image viole vos droits, écrivez à [karinauke2@gmail.c
 
 Nous pouvons mettre à jour ces conditions. La version la plus récente se trouve toujours dans l’application.
 
-*Dernière mise à jour : 13 décembre 2026*
+*Dernière mise à jour : 14 décembre 2026*

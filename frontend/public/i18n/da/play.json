@@ -95,6 +95,13 @@
     "showGuests": "Vis gæstekonti"
   },
   "edit": {
+    "links": "Links",
+    "linkAdd": "Tilføj",
+    "linkRemove": "Fjern linket",
+    "linksHelp": "Indsæt adressen på din side, for eksempel på Instagram. Alle kan se disse links.",
+    "linkFacebook": "Åbn min Facebook-profil",
+    "linkFacebookHelp": "Kopiér adressen på din profil dér, og indsæt den ovenfor.",
+    "linksLocked": "Kun en konto med login kan have links.",
     "usernameLabel": "Alias",
     "usernameFree": "Ledigt: ingen andre har dette kaldenavn.",
     "usernameTaken": "Optaget: en anden har dette kaldenavn.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Log ind for at lægge puslespillet.",
   "fullScreen": "Fuld skærm",
   "puzzelEdges": "Kun kanten",
-  "accountEntry": "Konto",
+  "accountEntry": "Profil",
   "preferences": "Udseende",
   "allPreferences": "Alle indstillinger",
   "roundsOfPicture": "Spil med dette billede",
@@ -472,6 +479,7 @@
     "following": "Det her er de konti og billeder, du følger. De ligger på din forside."
   },
   "owner": {
+    "links": "Links",
     "yours": "Dine offentlige sider:",
     "address": "Giv andre denne adresse, så finder de dine billeder:",
     "none": "Den side findes ikke.",

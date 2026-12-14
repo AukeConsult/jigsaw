@@ -95,6 +95,13 @@
     "showGuests": "Mostra gli account ospite"
   },
   "edit": {
+    "links": "Link",
+    "linkAdd": "Aggiungi",
+    "linkRemove": "Rimuovi il link",
+    "linksHelp": "Incolla l’indirizzo della tua pagina, per esempio su Instagram. Tutti possono vedere questi link.",
+    "linkFacebook": "Apri il mio profilo Facebook",
+    "linkFacebookHelp": "Copia lì l’indirizzo del tuo profilo e incollalo qui sopra.",
+    "linksLocked": "Solo un account con accesso può avere link.",
     "usernameLabel": "Alias",
     "usernameFree": "Libero: nessun altro ha questo alias.",
     "usernameTaken": "Occupato: qualcun altro ha questo alias.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Accedi per comporre il puzzle.",
   "fullScreen": "Schermo intero",
   "puzzelEdges": "Solo bordi",
-  "accountEntry": "Account",
+  "accountEntry": "Profilo",
   "preferences": "Aspetto",
   "allPreferences": "Tutte le preferenze",
   "roundsOfPicture": "Partite di questa immagine",
@@ -472,6 +479,7 @@
     "following": "Questi sono gli account e le immagini che segui. Sono nella tua pagina iniziale."
   },
   "owner": {
+    "links": "Link",
     "yours": "Le tue pagine pubbliche:",
     "address": "Dai questo indirizzo agli altri per mostrare le tue immagini:",
     "none": "Questa pagina non esiste.",

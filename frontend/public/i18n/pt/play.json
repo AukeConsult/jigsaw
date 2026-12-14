@@ -95,6 +95,13 @@
     "showGuests": "Mostrar contas de convidado"
   },
   "edit": {
+    "links": "Ligações",
+    "linkAdd": "Adicionar",
+    "linkRemove": "Remover a ligação",
+    "linksHelp": "Cole o endereço da sua página, por exemplo no Instagram. Qualquer pessoa pode ver estas ligações.",
+    "linkFacebook": "Abrir o meu perfil do Facebook",
+    "linkFacebookHelp": "Copie aí o endereço do seu perfil e cole-o acima.",
+    "linksLocked": "Só uma conta com sessão pode ter ligações.",
     "usernameLabel": "Alcunha",
     "usernameFree": "Livre: mais ninguém tem esta alcunha.",
     "usernameTaken": "Em uso: outra pessoa tem esta alcunha.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Entre para montar o puzzle.",
   "fullScreen": "Ecrã inteiro",
   "puzzelEdges": "Só os bordos",
-  "accountEntry": "Conta",
+  "accountEntry": "Perfil",
   "preferences": "Aspeto",
   "allPreferences": "Todas as preferências",
   "roundsOfPicture": "Jogos desta imagem",
@@ -472,6 +479,7 @@
     "following": "Estas são as contas e imagens que segue. Estão na sua página inicial."
   },
   "owner": {
+    "links": "Ligações",
     "yours": "As suas páginas públicas:",
     "address": "Dê este endereço a outros para que vejam as suas imagens:",
     "none": "Essa página não existe.",

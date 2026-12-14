@@ -3188,6 +3188,21 @@ play-main .list-group {
   font-size: var(--app-fs-heading);
 }
 
+// the own icon of a web site an account links to: as big as the icons of the text round it
+.link-favicon {
+  width: 1em;
+  height: 1em;
+  object-fit: contain;
+  vertical-align: -0.125em;
+}
+
+// the links of an account in the upper corner of its frame: on a phone they take two short rows, so the name and the text beside them keep their room
+.social-corner nav {
+  @include below($bp-sm) {
+    max-width: 6rem;
+  }
+}
+
 .icon-xl {
   font-size: calc(var(--app-fs-title) * 1.75); // a big icon over a message (nothing here, no match): from the title size, so it follows the screen like the text does
 }

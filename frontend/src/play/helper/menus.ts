@@ -5,8 +5,7 @@ import { PuzzelToggle } from '../puzzel-view';
 import { cameraWay, isInApp } from '../../app/core/platform';
 
 /**
- * One entry of the menu of the helper: an icon, the words, and either the page a press goes to (a plain link: the pages are routes) or, with `toggle`, a switch of the page that is open (on or off: `PuzzelView`). The words are a text (an
- * account's alias) or a key of the texts of the app with its English.
+ * One entry of the menu of the helper: an icon, the words, and either the page a press goes to (a plain link: the pages are routes) or, with `toggle`, a switch of the page that is open (on or off: `PuzzelView`). The words are a key of the texts of the app with its English.
  */
 export interface PlayMenuItem {
   readonly icon: string;
@@ -28,7 +27,6 @@ export interface PlayMenuItem {
   readonly mark?: 'filter';
   /** the entry shows its icon only, no words (they are still its title, and what a screen reader says) */
   readonly iconOnly?: boolean;
-  readonly text?: string;
   readonly key?: string;
   readonly english?: string;
   /** the entry is the choice of the language (the flag and name of the language in use, and the list one step down): it has no icon or words of its own */
@@ -131,8 +129,8 @@ const PREFERENCES: PlayMenuItem = { icon: 'bi-palette', route: '/play/account/pr
 /** On the home page Preferences opens a panel over the page with the choices of that page (`play-home-panel`), which leads on to all of them. */
 const HOME_PREFERENCES: PlayMenuItem = { icon: 'bi-palette', toggle: 'homePrefs', key: 'play.preferences', english: 'Look', tip: 'adjust' };
 
-/** The entry to the account page, by the alias of the account that plays (several accounts can have the same name): **in the user's own menu only** (`mineMenu`), where it is the very last. */
-const accountEntry = (user: { readonly username: string }): PlayMenuItem => ({ icon: 'bi-person-circle', route: '/play/account', text: user.username });
+/** The entry to the account page, worded Profile: the very last of the user's own menu (`mineMenu`), and in the menus of the pages under the account page. */
+const PROFILE: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Profile' };
 
 /** The entries of the page menu for a user who is logged on, at its start: the brand (home), the packages, the user's own pages and the filter of the list. */
 const pageEntries: readonly PlayMenuItem[] = [...TOP, PACKAGES, MY_STUFF, FILTER];
@@ -202,9 +200,6 @@ export const infoMenu: PlayMenu = () => [
   { icon: 'bi-lightbulb', showTips: true, key: 'play.tips.switch', english: 'Show tips' }, // the tips are turned on again and begin at the first
 ];
 
-/** The entry to the account page, on the pages under it. */
-const ACCOUNT: PlayMenuItem = { icon: 'bi-person-circle', route: '/play/account', key: 'play.accountEntry', english: 'Account' };
-
 /**
  * The menu of the account page and of the pages under it: the way home (the brand) and Back, the way to the user's own pages, **for an admin, Admin** (the levels of the accounts; also for every account while
  * there is no admin, so the first one can be made: `may.levels`), the preferences and Help. For nobody only the way home, Back, Help and the language, since the account page is the way in.
@@ -216,7 +211,7 @@ const aroundAccount = (...own: readonly PlayMenuItem[]): PlayMenu => (user, may)
 export const accountMenu: PlayMenu = aroundAccount();
 
 /** The menu of the preferences and of the full license: with the way to the account page. */
-export const accountSubMenu: PlayMenu = aroundAccount(ACCOUNT);
+export const accountSubMenu: PlayMenu = aroundAccount(PROFILE);
 
 /** The menu of the puzzle: the way home (the brand), for one opened from everybody's rounds the way back to them, for a user, next to it, the way to their own pages, two switches that open a panel (the details of the round, and Look and sound, which has Full screen too) and Help. **The helpers of playing are not in it: Show picture and Edges only are buttons on the board, where they work** (`jigsaw-board.html`). **On another player's round, which can only be looked at, Look and Help are not there** (`ownRound`). */
 export const jigsawMenu: PlayMenu = (user) => [
@@ -249,7 +244,7 @@ export const mineMenu: PlayMenu = (user, may) =>
         ...(may.publish ? [{ icon: 'bi-megaphone', route: '/play/mine/publish', key: 'play.publish', english: 'Publish' }] : []),
         ...newPicture(),
         HELP,
-        user.anonymous ? LOGON : accountEntry(user),
+        user.anonymous ? LOGON : PROFILE,
       ]
     : [...TOP, ADD_PICTURE, HELP];
 

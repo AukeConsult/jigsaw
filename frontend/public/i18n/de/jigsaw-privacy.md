@@ -20,7 +20,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Wenn du ohne Namen spielst oder ein Bild hinzufügst**, wirst du zuerst darauf hingewiesen, und dann legen wir für deinen Browser ein offenes Gastkonto an: eine zufällige ID, deine Sprache, wann es angelegt und zuletzt genutzt wurde, und deine Einstellungen. Dein Browser bewahrt die ID auf, und wir zeigen sie anderen nicht. Aus einem solchen Konto kann nichts geteilt werden.
 
-**Wenn du ein Konto hast**, speichern wir Namen und Alias, was du über dich schreibst, dein Bild, falls du eines hinzufügst, Sprache, dein Land, falls du eines wählst, und Einstellungen (auch deinen Bildfilter), wann das Konto angelegt und zuletzt gewählt wurde, und seine Stufe.
+**Wenn du ein Konto hast**, speichern wir Namen und Alias, was du über dich schreibst, dein Bild, falls du eines hinzufügst, Sprache, dein Land, falls du eines wählst, und Einstellungen (auch deinen Bildfilter), wann das Konto angelegt und zuletzt gewählt wurde, und seine Stufe. Wir speichern auch die Links zu deinen Seiten, die du hinzufügst, etwa in sozialen Netzwerken oder zu einer Website. Um das Symbol einer Website zu zeigen, auf die ein Konto verlinkt, ruft unser Dienst es von dieser Website ab; dein Gerät nimmt keinen Kontakt zu ihr auf.
 
 **Wenn du dich anmeldest** mit Google, E-Mail und Passwort oder einem per E-Mail gesendeten Link, übernimmt das Google Firebase Authentication. Wir erhalten und speichern dein Passwort nie. Wir speichern einen Eintrag zur Anmeldung: ihre ID, deine E-Mail-Adresse und ob sie bestätigt ist, Name und Adresse des Profilbilds, falls die Anmeldung sie hat, deine Telefonnummer, falls sie eine hat, wie und wann du dich angemeldet hast und wie oft. Dieser Eintrag wird mit Seven Friends, unserer anderen App, geteilt, damit eine Anmeldung in beiden gilt. Wir speichern auch, welche Anmeldungen ein Konto nutzen dürfen.
 
@@ -38,7 +38,7 @@ Diese Erklärung gilt für die Website und die Apps für Android, iPhone und Win
 
 **Ein Konto ohne Anmeldung ist offen.** Jeder kann ein Konto mit Namen und ohne Anmeldung aus der Liste auf der Kontoseite wählen, alles darin sehen, auch private Bilder, es ändern und löschen. **Privat ist ein Konto erst, wenn du es mit einer Anmeldung bestätigt hast.** Ein Gastkonto ohne Namen steht nicht in der Liste und wird nur von deinem Browser aus genutzt.
 
-**Was jeder über ein Konto mit Namen sehen kann**, auch über eines mit Anmeldung: Name, Alias, Bild, was du über dich geschrieben hast, Sprache, Einstellungen (auch den Bildfilter), wann es angelegt und zuletzt genutzt wurde, die Stufe und ob es eine Anmeldung braucht. E-Mail-Adresse, Telefonnummer und Land gehören nicht dazu. Wer am selben Konto angemeldet ist, sieht gegenseitig Name, E-Mail-Adresse, Profilbild und die letzten vier Ziffern einer Telefonnummer. Deine Bilder, Pakete und Spiele, die auf der Startseite oder öffentlich sind, stehen auch gesammelt auf deiner eigenen Seite (ihre Adresse enthält deinen Alias), die alle sehen können.
+**Was jeder über ein Konto mit Namen sehen kann**, auch über eines mit Anmeldung: Name, Alias, Bild, was du über dich geschrieben hast, Sprache, Einstellungen (auch den Bildfilter), wann es angelegt und zuletzt genutzt wurde, die Stufe und ob es eine Anmeldung braucht. E-Mail-Adresse, Telefonnummer und Land gehören nicht dazu. Wer am selben Konto angemeldet ist, sieht gegenseitig Name, E-Mail-Adresse, Profilbild und die letzten vier Ziffern einer Telefonnummer. Deine Bilder, Pakete und Spiele, die auf der Startseite oder öffentlich sind, stehen auch gesammelt auf deiner eigenen Seite (ihre Adresse enthält deinen Alias), die alle sehen können. Hat ein Konto mit Anmeldung Links hinzugefügt, kann jeder auch diese sehen.
 
 **Bilder**
 
@@ -120,4 +120,4 @@ Für ein Konto und die Anmeldung musst du mindestens **13 Jahre** alt sein. Jün
 
 Wir können diese Erklärung ändern. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 13. Dezember 2026*
+*Zuletzt aktualisiert: 14. Dezember 2026*

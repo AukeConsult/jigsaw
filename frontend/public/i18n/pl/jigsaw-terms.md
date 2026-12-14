@@ -24,6 +24,8 @@ Możesz dodawać tylko obrazki, które wolno legalnie publikować. Dodając obra
 
 Wyłącznie ty odpowiadasz za dodawane obrazki. Jeśli obrazek narusza czyjeś prawa autorskie, prywatność lub inne prawa, ryzyko i wszelkie roszczenia spadają na ciebie. Aby mieć konto i się logować, musisz mieć co najmniej 13 lat; młodsze dziecko potrzebuje zgody rodzica lub opiekuna.
 
+Linki dodane do konta muszą prowadzić do twoich własnych stron i do niczego nielegalnego, obraźliwego, nienawistnego, o treści erotycznej, wprowadzającego w błąd ani szkodliwego. Możemy usunąć link.
+
 ## 4. Jak używamy twoich obrazków
 
 Nigdy sami nie sprzedajemy twoich obrazków i używamy ich tylko do działania aplikacji. Jeśli jesteś wydawcą i oferujesz je w pakiecie, są sprzedawane na twoją prośbę i w twoim imieniu. Aby aplikacja działała:
@@ -79,4 +81,4 @@ Jeśli uważasz, że obrazek narusza twoje prawa, napisz na adres [karinauke2@gm
 
 Możemy aktualizować te warunki. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 13 grudnia 2026*
+*Ostatnia aktualizacja: 14 grudnia 2026*

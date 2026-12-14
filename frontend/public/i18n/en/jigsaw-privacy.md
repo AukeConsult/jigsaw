@@ -20,7 +20,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **If you play or add a picture without giving a name**, the app tells you first, and then makes an open guest account for your browser: a random id, your language, when it was made and last used, and your settings. Your browser keeps the id, and we do not show it to others. Nothing in such an account can be shared.
 
-**If you have an account**, we keep your name and alias, anything you write about yourself, the picture of yourself if you add one, your language, your country if you choose one, and settings (including your picture filter), when the account was made and last chosen, and its level.
+**If you have an account**, we keep your name and alias, anything you write about yourself, the picture of yourself if you add one, your language, your country if you choose one, and settings (including your picture filter), when the account was made and last chosen, and its level. We also keep the links you add to your pages, such as on social media or a web site. To show the icon of a web site an account links to, our service fetches it from that site; your device does not contact it.
 
 **If you sign in** with Google, e-mail and password, or a link sent by e-mail, Google Firebase Authentication handles it. We never receive or store your password. We keep a record of the sign-in: its id, your e-mail address and whether it is confirmed, your name and profile picture address if the sign-in has them, your phone number if it has one, how and when you signed in and how many times. This record is shared with Seven Friends, our other app, so one sign-in works in both. We also keep which sign-ins may use each account.
 
@@ -38,7 +38,7 @@ This statement covers the website and the Android, iPhone and Windows apps, whic
 
 **An account without a sign-in is open.** Anyone can choose a named account without a sign-in from the list on the account page, see everything in it, including private pictures, change it and delete it. **An account is private only after you verify it with a sign-in.** A guest account without a name is not in that list and is used from your browser only.
 
-**What anyone can see about a named account**, also one with a sign-in: its name, alias, picture, what you wrote about yourself, language, settings (including your picture filter), when it was made and last used, its level and whether it needs a sign-in. Your e-mail address, phone number and country are not among these. Those signed in to the same account see each other's name, e-mail address, profile picture and the last four digits of a phone number. Your front page and public pictures, packages and games are also listed together on your own page (its address has your alias), which anyone can see.
+**What anyone can see about a named account**, also one with a sign-in: its name, alias, picture, what you wrote about yourself, language, settings (including your picture filter), when it was made and last used, its level and whether it needs a sign-in. Your e-mail address, phone number and country are not among these. Those signed in to the same account see each other's name, e-mail address, profile picture and the last four digits of a phone number. Your front page and public pictures, packages and games are also listed together on your own page (its address has your alias), which anyone can see. If an account with a sign-in has added links, anyone can see those too.
 
 **Pictures**
 
@@ -120,4 +120,4 @@ You must be at least **13** to have an account and sign in. A younger child need
 
 We may change this statement. The newest version is always in the app.
 
-*Last updated: 13 December 2026*
+*Last updated: 14 December 2026*

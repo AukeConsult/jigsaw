@@ -118,7 +118,7 @@
     }
     <div class="tiny text-body-secondary d-flex flex-wrap align-items-center column-gap-2">
       @if (player() && !mine()) {
-        <span class="small text-author"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ g.userName || t('jigsawPage.someone') || 'Someone' }}</span>
+        <span class="small text-author"><i class="bi bi-person me-1" aria-hidden="true"></i><app-account-link [id]="g.userId" [name]="g.userName || t('jigsawPage.someone') || 'Someone'" linkClass="text-reset position-relative z-2" /></span>
       }
       @if (g.protected) {
         <!-- started by a login of the account that plays it -->

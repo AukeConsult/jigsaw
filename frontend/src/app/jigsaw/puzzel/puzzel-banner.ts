@@ -7,6 +7,7 @@ import { ChallengeButton } from '../challenge-button/challenge-button';
 import { ChallengePlayers } from '../challenge-players/challenge-players';
 import { PlaysService } from '../plays.service';
 import { PuzzelRound } from './puzzel-round';
+import { AccountLink } from '../account-link/account-link';
 
 /**
  * **What is written in the middle of the picture.** On another player's round, which can only be looked at, their name is stamped there and stays. When the round is finished (every piece is in its place) it says so,
@@ -20,7 +21,7 @@ import { PuzzelRound } from './puzzel-round';
  */
 @Component({
   selector: 'app-puzzel-banner',
-  imports: [TranslocoDirective, NgTemplateOutlet, ChallengeButton, ChallengePlayers],
+  imports: [TranslocoDirective, NgTemplateOutlet, ChallengeButton, ChallengePlayers, AccountLink],
   providers: [provideTranslocoScope('jigsawPlay', 'jigsawPage')],
   template: `
     <ng-container *transloco="let t">
@@ -61,7 +62,7 @@ import { PuzzelRound } from './puzzel-round';
       }
       @if (round.viewOnly()) {
         <div class="player-stamp rounded-3 fw-semibold text-nowrap">
-          <i class="bi bi-person-fill me-2" aria-hidden="true"></i>{{ round.play()?.userName || t('jigsawPage.someone') || 'Someone' }}
+          <i class="bi bi-person-fill me-2" aria-hidden="true"></i><app-account-link [id]="round.play()?.userId" [name]="round.play()?.userName || t('jigsawPage.someone') || 'Someone'" linkClass="text-reset pe-auto" />
         </div>
       }
     </ng-container>

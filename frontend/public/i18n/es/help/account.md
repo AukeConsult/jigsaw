@@ -3,6 +3,7 @@
 Quién juega ahora y lo que pertenece a esa cuenta.
 
 - Arriba está quién juega; pones una imagen a la cuenta con **Subir imagen** en **Perfil**. En **Perfil** tienes **Nombre** (se muestra en tus partidas), **Alias** (se estampa en tus imágenes) y **Sobre mí**, y en **Idioma y país** el **Idioma** (también en el que se escriben los nombres y descripciones de tus imágenes) y el **País**. El país solo lo ves tú: da a la aplicación su idioma y a tus paquetes su moneda cuando no has elegido ninguno.
+- Una cuenta con sesión también puede añadir **Enlaces** a sus páginas en redes sociales o a un sitio web: pega una dirección y pulsa **Añadir**. Todos los ven en tus páginas. Para Facebook, **Abrir mi perfil de Facebook** te lleva a la dirección que hay que copiar.
 - **Cambiar de cuenta**, arriba: cuando varios juegan en el mismo dispositivo.
 - **Otras opciones de cuenta**, en el recuadro de tu inicio de sesión: **Añadir una cuenta de otro inicio de sesión** (escribes su código) y **Crear una cuenta nueva**.
 - **Bloquear esta cuenta con un inicio de sesión**, para que solo tú puedas usarla. Hasta entonces la cuenta está abierta: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla.

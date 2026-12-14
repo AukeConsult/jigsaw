@@ -11,6 +11,7 @@ import { clockOf } from '../duration';
 import { JigsawUserService } from '../jigsaw-user.service';
 import { PlaysService } from '../plays.service';
 import { CardInfo, ViewShape } from '../view-switch/view-switch';
+import { AccountLink } from '../account-link/account-link';
 
 /**
  * **One round of a jigsaw, as a row or a card of a list**: the one way a round is shown, with the same rules wherever it is (under a picture, in My rounds, in everybody's rounds). It says who plays it (**Yours**, a blue badge beside the name, or their
@@ -21,7 +22,7 @@ import { CardInfo, ViewShape } from '../view-switch/view-switch';
  */
 @Component({
   selector: 'app-round-item',
-  imports: [DatePipe, NgTemplateOutlet, RouterLink, TranslocoDirective, ArrivingPicture, ChallengeButton],
+  imports: [DatePipe, NgTemplateOutlet, RouterLink, TranslocoDirective, ArrivingPicture, ChallengeButton, AccountLink],
   providers: [provideTranslocoScope('jigsawPage', 'jigsawUser')],
   templateUrl: './round-item.html',
   host: {

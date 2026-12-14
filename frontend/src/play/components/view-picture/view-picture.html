@@ -36,11 +36,7 @@
         <app-category-tags [keys]="j.categories" />
       }
       @if (j.author) {
-        @if (alias()) {
-          <a class="text-break" [routerLink]="['/play', alias(), 'list']"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ j.author }}</a>
-        } @else {
-          <span class="text-break"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ j.author }}</span>
-        }
+        <span class="text-break"><i class="bi bi-person me-1" aria-hidden="true"></i><app-account-link [id]="j.ownerUid" [name]="j.author" /></span>
       }
     </div>
     @if (words().description; as description) {

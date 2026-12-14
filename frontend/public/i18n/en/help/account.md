@@ -3,6 +3,7 @@
 Who is playing now, and what belongs to that account.
 
 - At the top is who is playing; you give the account a picture with **Upload picture** under **Profile**. Under **Profile** are your **Name** (shown on your games), your **Alias** (stamped on your pictures) and **About me**, and under **Language and country** the **Language** (also the one the names and descriptions of your pictures are written in) and the **Country**. The country is only yours to see: it gives the app its language and the currency of your packages when you have chosen none.
+- An account with a sign-in can also add **Links** to its pages on social media or a web site: paste an address and press **Add**. Everybody sees them on your pages. For Facebook, **Open my Facebook profile** takes you to the address to copy.
 - **Switch account**, at the top: when several people play on the same device.
 - **Other account options**, in the box of your sign-in: **Add an account from another sign-in** (you type its code) and **Make a new account**.
 - **Lock this account with a sign-in**, so only you can use it. Until then the account is open: anybody can pick it, see everything in it and delete it.

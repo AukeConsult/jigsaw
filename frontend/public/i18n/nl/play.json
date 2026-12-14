@@ -95,6 +95,13 @@
     "showGuests": "Gastaccounts tonen"
   },
   "edit": {
+    "links": "Links",
+    "linkAdd": "Toevoegen",
+    "linkRemove": "De link verwijderen",
+    "linksHelp": "Plak het adres van je pagina, bijvoorbeeld op Instagram. Iedereen kan deze links zien.",
+    "linkFacebook": "Mijn Facebook-profiel openen",
+    "linkFacebookHelp": "Kopieer daar het adres van je profiel en plak het hierboven.",
+    "linksLocked": "Alleen een account met aanmelding kan links hebben.",
     "usernameLabel": "Alias",
     "usernameFree": "Vrij: niemand anders heeft deze alias.",
     "usernameTaken": "Bezet: iemand anders heeft deze alias.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Log in om de puzzel te leggen.",
   "fullScreen": "Volledig scherm",
   "puzzelEdges": "Alleen rand",
-  "accountEntry": "Account",
+  "accountEntry": "Profiel",
   "preferences": "Uiterlijk",
   "allPreferences": "Alle voorkeuren",
   "roundsOfPicture": "Spellen met deze afbeelding",
@@ -472,6 +479,7 @@
     "following": "Dit zijn de accounts en afbeeldingen die je volgt. Ze staan op je startpagina."
   },
   "owner": {
+    "links": "Links",
     "yours": "Jouw openbare pagina’s:",
     "address": "Geef anderen dit adres, dan zien ze je afbeeldingen:",
     "none": "Die pagina bestaat niet.",

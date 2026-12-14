@@ -71,7 +71,7 @@ export type UserChange = UserSettings & {
 };
 
 /** The fields of a change that are written as they are, every one of them (the type sees to it): nothing else of a change is ever saved. `level` and `pictureAt` have rules of their own. */
-const WRITTEN: Record<keyof UserSettings | "lastUsedAt", true> = { name: true, bio: true, username: true, language: true, country: true, listFilter: true, playLook: true, textLook: true, tileSize: true, tileDetails: true, menuPlace: true, pictureEffects: true, lastUsedAt: true };
+const WRITTEN: Record<keyof UserSettings | "lastUsedAt", true> = { name: true, bio: true, links: true, username: true, language: true, country: true, listFilter: true, playLook: true, textLook: true, tileSize: true, tileDetails: true, menuPlace: true, pictureEffects: true, lastUsedAt: true };
 
 /** The collection `jigsaw-users`. */
 export function firestoreUserStore(): UserStore {
@@ -243,6 +243,12 @@ export function jigsawUsersRouter(store: UserStore, pictures: ImageStore, use?: 
     const read = JigsawUsers.change(req.body);
     if ("error" in read) return bad(res, read.error);
     const { picture, ...rest } = read.change;
+    // links only for an account with a sign-in: an open one could be given anybody's address by anybody (taking them away is always allowed)
+    if (rest.links?.length) {
+      const account = await accountOf(req, res);
+      if (!account) return;
+      if (!JigsawUsers.requiresLogon(account)) return bad(res, REASONS.linksNeedSignIn, 403);
+    }
     if (rest.country && !LocaleData.hasCountry(rest.country)) return bad(res, "Choose a country from the list.");
     // an account without a name that gets one: its pictures and rounds say it from now on
     const naming = rest.name !== undefined && Anonymous.is(await store.get(req.params.id));

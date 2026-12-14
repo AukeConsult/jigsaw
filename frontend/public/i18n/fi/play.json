@@ -95,6 +95,13 @@
     "showGuests": "Näytä vierastilit"
   },
   "edit": {
+    "links": "Linkit",
+    "linkAdd": "Lisää",
+    "linkRemove": "Poista linkki",
+    "linksHelp": "Liitä sivusi osoite, esimerkiksi Instagramissa. Kaikki näkevät nämä linkit.",
+    "linkFacebook": "Avaa Facebook-profiilini",
+    "linkFacebookHelp": "Kopioi siellä profiilisi osoite ja liitä se yläpuolelle.",
+    "linksLocked": "Vain tilillä, johon kirjaudutaan, voi olla linkkejä.",
     "usernameLabel": "Tunnus",
     "usernameFree": "Vapaa: kenelläkään muulla ei ole tätä tunnusta.",
     "usernameTaken": "Varattu: jollakulla toisella on tämä tunnus.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Kirjaudu sisään kootaksesi palapelin.",
   "fullScreen": "Koko näyttö",
   "puzzelEdges": "Vain reunat",
-  "accountEntry": "Tili",
+  "accountEntry": "Profiili",
   "preferences": "Ulkoasu",
   "allPreferences": "Kaikki asetukset",
   "roundsOfPicture": "Tämän kuvan pelit",
@@ -472,6 +479,7 @@
     "following": "Nämä ovat seuraamasi tilit ja kuvat. Ne näkyvät etusivullasi."
   },
   "owner": {
+    "links": "Linkit",
     "yours": "Julkiset sivusi:",
     "address": "Anna tämä osoite muille, niin he näkevät kuvasi:",
     "none": "Sellaista sivua ei ole.",

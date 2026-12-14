@@ -23,6 +23,7 @@ import { AccountBanner } from '../../components/account-banner/account-banner';
 import { JigsawUserSpec } from '../../../app/models/shared/jigsaw-user';
 import { priceText } from '../../../app/payments/price-text';
 import { FEED_PATHS } from '../feed/feed-kind';
+import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
 
 /**
  * The page of the route `/play/package/:id`, where a package tile leads: **a package**, with its words in the language that is chosen, whether it is free or what it costs, who published it, and its pictures as cards. **Its owner has a button on top to edit it** (an admin too, unless they have added it: then they look as a buyer does). On top is also the
@@ -34,7 +35,7 @@ import { FEED_PATHS } from '../feed/feed-kind';
  */
 @Component({
   selector: 'play-package',
-  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, LoadMore, TileSizeSwitch, TileDetailsSwitch, AccountBanner],
+  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, LoadMore, TileSizeSwitch, TileDetailsSwitch, AccountBanner, AccountLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './package.html',

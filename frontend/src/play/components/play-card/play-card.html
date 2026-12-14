@@ -51,7 +51,7 @@
       <!-- the lower right corner: who the picture is from, stamped on it (the alias of the account; the name that was kept, for one whose account is not known), and the lock of a picture of a package the person has not got -->
       <div class="picture-corner position-absolute bottom-0 end-0 m-1 d-flex justify-content-end align-items-end gap-1 pe-none">
         @if (stamp() ? alias() || item.author : ''; as from) {
-          <span class="stamp badge text-truncate"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ from }}</span>
+          <span class="stamp badge text-truncate"><i class="bi bi-person me-1" aria-hidden="true"></i><app-account-link [id]="item.ownerUid" [name]="from" linkClass="text-reset pe-auto" /></span>
         }
         @if (locked()) {
           <span class="btn btn-overlay" role="img" [title]="t('play.feed.lockedHint') || 'Add the package to my pictures to play them.'" [attr.aria-label]="t('play.feed.lockedHint') || 'Add the package to my pictures to play them.'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>

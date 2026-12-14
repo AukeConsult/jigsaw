@@ -95,6 +95,13 @@
     "showGuests": "Visa gästkonton"
   },
   "edit": {
+    "links": "Länkar",
+    "linkAdd": "Lägg till",
+    "linkRemove": "Ta bort länken",
+    "linksHelp": "Klistra in adressen till din sida, till exempel på Instagram. Alla kan se de här länkarna.",
+    "linkFacebook": "Öppna min Facebook-profil",
+    "linkFacebookHelp": "Kopiera adressen till din profil där och klistra in den ovanför.",
+    "linksLocked": "Bara ett konto med inloggning kan ha länkar.",
     "usernameLabel": "Alias",
     "usernameFree": "Ledigt: ingen annan har det här aliaset.",
     "usernameTaken": "Upptaget: någon annan har det här aliaset.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Logga in för att lägga pusslet.",
   "fullScreen": "Helskärm",
   "puzzelEdges": "Bara kanten",
-  "accountEntry": "Konto",
+  "accountEntry": "Profil",
   "preferences": "Utseende",
   "allPreferences": "Alla inställningar",
   "roundsOfPicture": "Spel med den här bilden",
@@ -472,6 +479,7 @@
     "following": "Det här är kontona och bilderna du följer. De finns på din startsida."
   },
   "owner": {
+    "links": "Länkar",
     "yours": "Dina offentliga sidor:",
     "address": "Ge andra den här adressen så hittar de dina bilder:",
     "none": "Den sidan finns inte.",

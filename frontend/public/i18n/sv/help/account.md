@@ -3,6 +3,7 @@
 Vem som spelar nu, och det som hör till det kontot.
 
 - Överst står vem som spelar; du ger kontot en bild med **Ladda upp bild** under **Profil**. Under **Profil** finns **Namn** (visas på dina spel), **Alias** (stämplas på dina bilder) och **Om mig**, och under **Språk och land** **Språk** (också språket som namn och beskrivningar av dina bilder skrivs på) och **Land**. Landet kan bara du se: det ger appen sitt språk och dina paket sin valuta när du inte har valt något.
+- Ett konto med inloggning kan också lägga till **Länkar** till sina sidor i sociala medier eller en webbplats: klistra in en adress och tryck på **Lägg till**. Alla ser dem på dina sidor. För Facebook tar **Öppna min Facebook-profil** dig till adressen att kopiera.
 - **Byt konto**, överst: när flera spelar på samma enhet.
 - **Fler kontoalternativ**, i rutan för din inloggning: **Lägg till ett konto från en annan inloggning** (du skriver koden) och **Skapa ett nytt konto**.
 - **Lås det här kontot med en inloggning**, så att bara du kan använda det. Till dess är kontot öppet: vem som helst kan välja det, se allt i det och radera det.

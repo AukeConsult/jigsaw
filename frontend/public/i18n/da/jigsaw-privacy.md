@@ -20,7 +20,7 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 
 **Hvis du spiller eller tilføjer et billede uden at oplyse navn**, får du først besked, og så opretter vi en åben gæstekonto til din browser: et tilfældigt id, dit sprog, hvornår den blev oprettet og sidst brugt, og dine indstillinger. Din browser gemmer id'et, og vi viser det ikke til andre. Intet i sådan en konto kan deles.
 
-**Hvis du har en konto**, gemmer vi navn og alias, det du skriver om dig selv, billedet af dig, hvis du tilføjer et, sprog, dit land hvis du vælger et, og indstillinger (også dit billedfilter), hvornår kontoen blev oprettet og sidst valgt, og dens niveau.
+**Hvis du har en konto**, gemmer vi navn og alias, det du skriver om dig selv, billedet af dig, hvis du tilføjer et, sprog, dit land hvis du vælger et, og indstillinger (også dit billedfilter), hvornår kontoen blev oprettet og sidst valgt, og dens niveau. Vi gemmer også de links, du tilføjer til dine sider, for eksempel på sociale medier eller et websted. For at vise ikonet for et websted, en konto linker til, henter vores tjeneste det fra webstedet; din enhed kontakter det ikke.
 
 **Hvis du logger ind** med Google, e-mail og adgangskode eller et link sendt på e-mail, håndteres det af Google Firebase Authentication. Vi modtager og gemmer aldrig din adgangskode. Vi gemmer en post om login: dets id, din e-mailadresse og om den er bekræftet, navn og adresse på profilbilledet, hvis login har det, telefonnummer, hvis det har et, hvordan og hvornår du loggede ind og hvor mange gange. Posten deles med Seven Friends, vores anden app, så ét login virker i begge. Vi gemmer også, hvilke logins der må bruge hver konto.
 
@@ -38,7 +38,7 @@ Politikken gælder webstedet og apps til Android, iPhone og Windows, som viser w
 
 **En konto uden login er åben.** Enhver kan vælge en konto med navn og uden login på listen på kontosiden, se alt i den, også private billeder, ændre den og slette den. **En konto er først privat, når du har bekræftet den med et login.** En gæstekonto uden navn er ikke på listen og bruges kun fra din browser.
 
-**Hvad alle kan se om en konto med navn**, også en med login: navn, alias, billede, det du har skrevet om dig selv, sprog, indstillinger (også billedfilteret), hvornår den blev oprettet og sidst brugt, niveauet og om den kræver login. Din e-mailadresse, dit telefonnummer og dit land er ikke iblandt. De, der er logget ind på samme konto, ser hinandens navn, e-mailadresse, profilbillede og de sidste fire cifre i et telefonnummer. Dine billeder, pakker og spil, der er på forsiden eller offentlige, vises også samlet på din egen side (adressen har dit alias), som alle kan se.
+**Hvad alle kan se om en konto med navn**, også en med login: navn, alias, billede, det du har skrevet om dig selv, sprog, indstillinger (også billedfilteret), hvornår den blev oprettet og sidst brugt, niveauet og om den kræver login. Din e-mailadresse, dit telefonnummer og dit land er ikke iblandt. De, der er logget ind på samme konto, ser hinandens navn, e-mailadresse, profilbillede og de sidste fire cifre i et telefonnummer. Dine billeder, pakker og spil, der er på forsiden eller offentlige, vises også samlet på din egen side (adressen har dit alias), som alle kan se. Har en konto med login tilføjet links, kan alle også se dem.
 
 **Billeder**
 
@@ -120,4 +120,4 @@ Du skal være mindst **13 år** for at have en konto og logge ind. Yngre børn s
 
 Vi kan ændre politikken. Den nyeste version findes altid i appen.
 
-*Sidst opdateret: 13. december 2026*
+*Sidst opdateret: 14. december 2026*

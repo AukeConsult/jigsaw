@@ -1,0 +1,28 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { AccountAliases } from '../account-aliases';
+
+/**
+ * **The name or alias of an account, wherever one is shown: a way to its page** (`/play/<alias>/list`). It is given the account's id (its alias is then asked for, `AccountAliases`) or the alias itself where that is at hand, and the words to
+ * show. An account with no alias (without a name, or not known yet) is only the words. A press goes to the account and nowhere else: a card or tile it lies on is not pressed with it.
+ */
+@Component({
+  selector: 'app-account-link',
+  imports: [NgTemplateOutlet, RouterLink],
+  template: `<ng-template #words>{{ name() }}</ng-template>@if (to(); as found) {<a [class]="linkClass()" [routerLink]="['/play', found, 'list']" (click)="$event.stopPropagation()"><ng-container *ngTemplateOutlet="words" /></a>} @else {<ng-container *ngTemplateOutlet="words" />}`,
+})
+export class AccountLink {
+  private readonly aliases = inject(AccountAliases);
+
+  /** the account, by its id */
+  readonly id = input<string | undefined>();
+  /** its alias, where the page has it already */
+  readonly alias = input('');
+  /** what is shown: its name or its alias */
+  readonly name = input.required<string>();
+  /** the classes of the link, where the place gives it its look */
+  readonly linkClass = input('');
+
+  protected readonly to = computed(() => this.alias() || this.aliases.of(this.id()));
+}

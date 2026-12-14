@@ -6,7 +6,7 @@
         @if (r.userId === me()) {
           <span class="challenge-name"><span class="badge text-bg-dark"><i class="bi bi-person-fill me-1" aria-hidden="true"></i>{{ t('jigsawPage.yours') || 'Yours' }}</span></span>
         } @else {
-          <span class="challenge-name" [title]="r.userName || ''">{{ r.userName || t('jigsawPage.someone') || 'Someone' }}</span>
+          <span class="challenge-name" [title]="r.userName || ''"><app-account-link [id]="r.userId" [name]="r.userName || t('jigsawPage.someone') || 'Someone'" linkClass="text-reset position-relative z-2" /></span>
         }
         @if (r.elapsedMs && r.timed !== false) {
           <span class="challenge-time" [title]="t('jigsawPage.timePlayed') || 'Time played'"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ clock(r.elapsedMs) }}</span>

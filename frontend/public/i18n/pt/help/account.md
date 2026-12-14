@@ -3,6 +3,7 @@
 Quem está a jogar agora e o que pertence a essa conta.
 
 - No topo está quem joga; dá uma imagem à conta com **Carregar imagem** em **Perfil**. Em **Perfil** estão o **Nome** (aparece nos seus jogos), a **Alcunha** (carimbada nas suas imagens) e **Sobre mim**, e em **Idioma e país** o **Idioma** (também aquele em que se escrevem os nomes e descrições das suas imagens) e o **País**. O país só é visível para si: dá à aplicação o seu idioma e a moeda dos seus pacotes, quando não escolheu nenhum.
+- Uma conta com sessão pode também adicionar **Ligações** para as suas páginas nas redes sociais ou um sítio web: cole um endereço e prima **Adicionar**. Todos as veem nas suas páginas. No Facebook, **Abrir o meu perfil do Facebook** leva-o ao endereço a copiar.
 - **Mudar de conta**, no topo: quando várias pessoas jogam no mesmo dispositivo.
 - **Outras opções de conta**, na caixa do seu início de sessão: **Adicionar uma conta de outro início de sessão** (escreve o código) e **Criar uma conta nova**.
 - **Bloquear esta conta com um início de sessão**, para que só você a possa usar. Até lá, a conta está aberta: qualquer pessoa a pode escolher, ver tudo o que contém e eliminá-la.

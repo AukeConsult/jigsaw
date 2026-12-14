@@ -46,7 +46,7 @@
         <!-- to the right: the alias of the account it is from, stamped as on a picture -->
         <span class="d-flex align-items-center gap-2 ms-auto min-w-0">
           @if (alias(); as from) {
-            <span class="stamp badge picture-mark text-truncate"><i class="bi bi-person me-1" aria-hidden="true"></i>{{ from }}</span>
+            <span class="stamp badge picture-mark text-truncate"><i class="bi bi-person me-1" aria-hidden="true"></i><app-account-link [id]="k.data.ownerUid" [name]="from" linkClass="text-reset" /></span>
           }
         </span>
       </div>

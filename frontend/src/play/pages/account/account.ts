@@ -14,11 +14,15 @@ import { MyLogonUsers } from '../../../app/logons/my-logon-users/my-logon-users'
 import { UserLogins } from '../../../app/logons/user-logins/user-logins';
 import { JigsawUserSpec, USERNAME_MAX, USERNAME_MIN, USER_BIO_MAX, USER_NAME_MAX } from '../../../app/models/shared/jigsaw-user';
 import { AccountEdit } from '../../../app/jigsaw/account-edit';
+import { SOCIAL_LINKS_MAX, SOCIAL_LINK_MAX, SocialLinks } from '../../../app/models/shared/social-links';
 import { LicenseCard } from '../../../app/payments/license-card/license-card';
 import { LogonReturn } from '../../../app/models/shared/logon';
 import { UseCode } from '../../../app/logons/use-code/use-code';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
+import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
+import { SocialIcons } from '../../../app/jigsaw/social-icons/social-icons';
+import { LinkIcon } from '../../../app/jigsaw/social-icons/link-icon';
 
 /**
  * The page of the route `/play/account`, who is on and everything about the user's account: **the app's own page, made of the real shared components** (`app-my-logon-users`, what a signed-in login can do about the accounts: play as one, make a new one, delete one, add the
@@ -27,7 +31,7 @@ import { map } from 'rxjs';
  */
 @Component({
   selector: 'play-account',
-  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, LicenseCard, UseCode],
+  imports: [TranslocoDirective, RouterLink, AccountAvatar, LanguageField, MyLogonUsers, UserLogins, HaveAccount, OpenAccounts, DeleteAccount, LicenseCard, UseCode, AccountLink, SocialIcons, LinkIcon],
   providers: [provideTranslocoScope('play', 'userLevels'), AccountEdit],
   host: { class: 'd-block' },
   templateUrl: './account.html',
@@ -58,6 +62,11 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly mineIds = computed(() => this.auth.linked().map((u) => u.id));
   protected readonly nameMax = USER_NAME_MAX;
   protected readonly bioMax = USER_BIO_MAX;
+  protected readonly linksMax = SOCIAL_LINKS_MAX;
+  protected readonly linkMax = SOCIAL_LINK_MAX;
+  protected readonly facebookMe = SocialLinks.FACEBOOK_ME;
+  /** the account has a link to Facebook already: the way to find the address is not offered then */
+  protected readonly hasFacebook = (me: JigsawUserSpec) => (me.links ?? []).some((link) => SocialLinks.service(link).name === 'Facebook');
   /** An account the person chose but cannot play as, and why: nobody is signed in, or the login that is signed in is not verified for it. Nothing was switched. */
   protected readonly blocked = signal<{ name: string } | null>(null);
 

@@ -7,22 +7,24 @@ import { ShareButton } from '../../../app/jigsaw/share-button/share-button';
 import { FollowButton } from '../../../app/jigsaw/follow-button/follow-button';
 import { JigsawUserSpec } from '../../../app/models/shared/jigsaw-user';
 import { SharePage } from '../../../app/models/shared/share-page';
+import { SocialIcons } from '../../../app/jigsaw/social-icons/social-icons';
 import { UserLevels } from '../../../app/models/shared/user-level';
+import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
 
 /**
  * The banner of an account, on the top of a page, under the menu: its picture (a person icon when it has none), its name, and the Share button, which shares the link to its own page (`SharePage.accountLink`: by the id, so a changed alias does not
- * break it). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself; on the user's own pages (`/play/mine/…`, `mine`) it has instead the ways to what others see of them, and under them the short address `/play/<alias>`** (it stops working when the alias is changed; Share does not). Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`). All it shows, anybody may see already.
+ * break it). **Its links are icons in its upper right corner, wherever the banner is** (`app-social-icons`). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself; on the user's own pages (`/play/mine/…`, `mine`) it has instead the ways to what others see of them, and under them the short address `/play/<alias>`** (it stops working when the alias is changed; Share does not). Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`). All it shows, anybody may see already.
  */
 @Component({
   selector: 'play-account-banner',
-  imports: [RouterLink, TranslocoDirective, AccountAvatar, ShareButton, FollowButton],
+  imports: [RouterLink, TranslocoDirective, AccountAvatar, ShareButton, FollowButton, AccountLink, SocialIcons],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
     <header class="account-banner d-flex align-items-center gap-2 gap-sm-3 rounded-4 m-2 m-sm-3 p-2 p-sm-3" data-tip="account-banner" *transloco="let t">
       <app-account-avatar [id]="account().id" [at]="account().pictureAt" size="lg" />
       <div class="col text-break">
-        <h2 class="page-title mb-1">{{ account().name || account().username }}</h2>
+        <h2 class="page-title mb-1"><app-account-link [alias]="account().username" [name]="account().name || account().username" linkClass="text-reset" /></h2>
         @if (feed()) {
           @let name = account().name || account().username;
           <p class="mb-0">{{ feed() === 'package' ? (t('play.owner.fromPackage', { name: name }) || 'A whole package of pictures!') : (t('play.owner.from', { name: name }) || 'Here is a lovely picture!') }}</p>
@@ -42,17 +44,24 @@ import { UserLevels } from '../../../app/models/shared/user-level';
           </nav>
           <!-- the short address of the account, to read out or write down: /play/ and the alias, which goes to its pictures -->
           <p class="tiny mb-0"><span class="text-body-secondary me-2">{{ t('play.owner.address') || 'Give others this address to show them your pictures:' }}</span><a [routerLink]="['/play', account().username]">{{ address() }}</a></p>
-        } @else if (!mine() && account().bio) {
-          <p class="mb-0">{{ account().bio }}</p>
+        } @else if (!mine()) {
+          @if (account().bio) {
+            <p class="mb-0">{{ account().bio }}</p>
+          }
         }
       </div>
-      <!-- Follow the account (not on one's own), and Share (not over what was shared from the feed) -->
-      @if (!mine()) {
-        <app-follow-button kind="account" [targetId]="account().id" />
-      }
-      @if (!feed()) {
-        <app-share-button [url]="link()" [subject]="account().id" [name]="account().name || account().username" />
-      }
+      <!-- the right side: the links in the upper corner, under them Follow the account (not on one's own) and Share (not over what was shared from the feed) -->
+      <div class="d-flex flex-column align-items-end align-self-stretch">
+        <app-social-icons class="social-corner" [owner]="account().id" [links]="account().links" />
+        <div class="d-flex align-items-center gap-2 my-auto">
+          @if (!mine()) {
+            <app-follow-button kind="account" [targetId]="account().id" />
+          }
+          @if (!feed()) {
+            <app-share-button [url]="link()" [subject]="account().id" [name]="account().name || account().username" />
+          }
+        </div>
+      </div>
     </header>
   `,
 })

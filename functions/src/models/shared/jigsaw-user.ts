@@ -10,6 +10,7 @@ import { UserLevel, UserLevels } from './user-level';
 import { Anonymous } from './anonymous';
 import { License, Licenses } from './payment';
 import { REASONS, Reasons } from './reasons';
+import { SocialLinks } from './social-links';
 
 // A user of the jigsaws: someone who plays. There is no sign-in yet: a person chooses a user name and a name, and plays as that user (the plays of a jigsaw say which user
 // played them). The users are kept in the collection `jigsaw-users`, one document each, with an id the database makes (the UID, which is what a play is kept by). The user
@@ -35,6 +36,8 @@ export interface JigsawUserSpec {
   name: string;
   /** a few words the person writes about themselves ("Who am I"); open to whoever reads the account, like the name; none until something is written */
   bio?: string;
+  /** the person's pages on social media, or a web site (`SocialLinks`: `https` addresses); open to whoever reads the account, **told only while the account needs a sign-in** (`publicOf`) */
+  links?: string[];
   /** the language the app is shown in for the user (a code of `JIGSAW_LANGUAGES`; empty when the user has not chosen: the app is then in the language of the browser) */
   language: string;
   /** where the account is (a code of ISO 3166-1, two capital letters): it gives the app its language, and the packages their currency, when none is chosen; none until chosen. **Private**: only the account itself is told it (`publicOf`) */
@@ -78,7 +81,7 @@ export interface JigsawUserSpec {
 }
 
 /** What a person chooses about their account (besides its picture): the fields of a change that are kept just as they are. A new setting is added here, and the compiler says where else. */
-export type UserSettings = Partial<Pick<JigsawUserSpec, 'name' | 'bio' | 'username' | 'language' | 'country' | 'listFilter' | 'playLook' | 'textLook' | 'tileSize' | 'tileDetails' | 'menuPlace' | 'pictureEffects'>>;
+export type UserSettings = Partial<Pick<JigsawUserSpec, 'name' | 'bio' | 'links' | 'username' | 'language' | 'country' | 'listFilter' | 'playLook' | 'textLook' | 'tileSize' | 'tileDetails' | 'menuPlace' | 'pictureEffects'>>;
 
 /** A change of an account as the page asks for it: the settings, and the picture (a data address; null takes it away). */
 export type UserEdit = UserSettings & { picture?: string | null };
@@ -214,6 +217,11 @@ export class JigsawUsers {
       if (error) return { error };
       change.bio = (body.bio as string).trim();
     }
+    if (body.links !== undefined) {
+      const error = SocialLinks.error(body.links);
+      if (error) return { error };
+      change.links = SocialLinks.stored(body.links);
+    }
     if (body.username !== undefined) {
       const error = JigsawUsers.usernameError(body.username);
       if (error) return { error };
@@ -256,7 +264,7 @@ export class JigsawUsers {
       if (typeof body.pictureEffects !== 'boolean') return { error: 'The effects on pictures are on or off.' };
       change.pictureEffects = body.pictureEffects;
     }
-    return Object.keys(change).length ? { change } : { error: 'Say what to change: the account name, the alias, the language, the country, the picture, the filter of the list, the play area, the text, the size of the tiles, their effects, the menu or the home page.' };
+    return Object.keys(change).length ? { change } : { error: 'Say what to change: the account name, the alias, the links, the language, the country, the picture, the filter of the list, the play area, the text, the size of the tiles, their effects, the menu or the home page.' };
   }
 
   /** The order of the accounts in a list: the one used last first; those never used after those that were, newest made first; then by name. */
@@ -291,10 +299,11 @@ export class JigsawUsers {
     return { username: JigsawUsers.normalised(input.username), name: input.name.trim(), language: JigsawLanguages.is(input.language) ? input.language : '', createdAt };
   }
 
-  /** The user as the API tells it to anyone: without the verified accounts (`protected` says there are some), and without the country unless the one who asks is the account itself. */
+  /** The user as the API tells it to anyone: without the verified accounts (`protected` says there are some), without the country unless the one who asks is the account itself, and with links only when it needs a sign-in. */
   static publicOf(user: JigsawUserSpec, asker?: string): Omit<JigsawUserSpec, 'firebaseUids' | 'license'> {
-    const { firebaseUids: _accounts, license: _license, country, ...open } = user;
-    return { ...open, ...(country && asker === user.id ? { country } : {}), ...(JigsawUsers.requiresLogon(user) ? { protected: true } : {}) };
+    const { firebaseUids: _accounts, license: _license, country, links, ...open } = user;
+    const locked = JigsawUsers.requiresLogon(user);
+    return { ...open, ...(country && asker === user.id ? { country } : {}), ...(links && locked ? { links } : {}), ...(locked ? { protected: true } : {}) };
   }
 
   /**
@@ -311,6 +320,6 @@ export class JigsawUsers {
   static fromStored(id: string, doc: Partial<JigsawUserSpec>): JigsawUserSpec {
     const username = doc.username ?? id;
     const name = doc.name ?? username;
-    return { id, username, name, ...(Anonymous.is({ username, name }) ? { anonymous: true } : {}), ...(typeof doc.bio === 'string' && doc.bio ? { bio: doc.bio } : {}), language: JigsawLanguages.is(doc.language) ? doc.language : '', ...(Countries.is(doc.country) ? { country: doc.country } : {}), ...(JigsawFilters.is(doc.listFilter) ? { listFilter: JigsawFilters.stored(doc.listFilter) } : {}), ...(PlayLooks.is(doc.playLook) ? { playLook: PlayLooks.stored(doc.playLook) } : {}), ...(TextLooks.is(doc.textLook) ? { textLook: TextLooks.stored(doc.textLook) } : {}), ...(PartSizes.is(doc.tileSize) ? { tileSize: doc.tileSize } : {}), ...(TileDetailLevels.of(doc.tileDetails) ? { tileDetails: TileDetailLevels.of(doc.tileDetails) } : {}), ...(MenuPlaces.is(doc.menuPlace) ? { menuPlace: doc.menuPlace } : {}), ...(typeof doc.pictureEffects === 'boolean' ? { pictureEffects: doc.pictureEffects } : {}), createdAt: doc.createdAt ?? 0, ...(typeof doc.lastUsedAt === 'number' ? { lastUsedAt: doc.lastUsedAt } : {}), ...(typeof doc.pictureAt === 'number' ? { pictureAt: doc.pictureAt } : {}), ...(JigsawUsers.logonsOf(doc).length ? { firebaseUids: JigsawUsers.logonsOf(doc) } : {}), ...(UserLevels.stored(doc) !== 'user' ? { level: UserLevels.stored(doc) } : {}), ...(Licenses.stored(doc.license) ? { license: Licenses.stored(doc.license)! } : {}) };
+    return { id, username, name, ...(Anonymous.is({ username, name }) ? { anonymous: true } : {}), ...(typeof doc.bio === 'string' && doc.bio ? { bio: doc.bio } : {}), ...(SocialLinks.stored(doc.links).length ? { links: SocialLinks.stored(doc.links) } : {}), language: JigsawLanguages.is(doc.language) ? doc.language : '', ...(Countries.is(doc.country) ? { country: doc.country } : {}), ...(JigsawFilters.is(doc.listFilter) ? { listFilter: JigsawFilters.stored(doc.listFilter) } : {}), ...(PlayLooks.is(doc.playLook) ? { playLook: PlayLooks.stored(doc.playLook) } : {}), ...(TextLooks.is(doc.textLook) ? { textLook: TextLooks.stored(doc.textLook) } : {}), ...(PartSizes.is(doc.tileSize) ? { tileSize: doc.tileSize } : {}), ...(TileDetailLevels.of(doc.tileDetails) ? { tileDetails: TileDetailLevels.of(doc.tileDetails) } : {}), ...(MenuPlaces.is(doc.menuPlace) ? { menuPlace: doc.menuPlace } : {}), ...(typeof doc.pictureEffects === 'boolean' ? { pictureEffects: doc.pictureEffects } : {}), createdAt: doc.createdAt ?? 0, ...(typeof doc.lastUsedAt === 'number' ? { lastUsedAt: doc.lastUsedAt } : {}), ...(typeof doc.pictureAt === 'number' ? { pictureAt: doc.pictureAt } : {}), ...(JigsawUsers.logonsOf(doc).length ? { firebaseUids: JigsawUsers.logonsOf(doc) } : {}), ...(UserLevels.stored(doc) !== 'user' ? { level: UserLevels.stored(doc) } : {}), ...(Licenses.stored(doc.license) ? { license: Licenses.stored(doc.license)! } : {}) };
   }
 }

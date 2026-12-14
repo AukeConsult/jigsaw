@@ -95,6 +95,13 @@
     "showGuests": "Pokaż konta gości"
   },
   "edit": {
+    "links": "Linki",
+    "linkAdd": "Dodaj",
+    "linkRemove": "Usuń link",
+    "linksHelp": "Wklej adres swojej strony, na przykład na Instagramie. Te linki widzi każdy.",
+    "linkFacebook": "Otwórz mój profil na Facebooku",
+    "linkFacebookHelp": "Skopiuj tam adres swojego profilu i wklej go powyżej.",
+    "linksLocked": "Tylko konto z logowaniem może mieć linki.",
     "usernameLabel": "Alias",
     "usernameFree": "Wolny: nikt inny nie ma tego aliasu.",
     "usernameTaken": "Zajęty: ktoś inny ma ten alias.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Zaloguj się, aby układać puzzle.",
   "fullScreen": "Pełny ekran",
   "puzzelEdges": "Tylko brzegi",
-  "accountEntry": "Konto",
+  "accountEntry": "Profil",
   "preferences": "Wygląd",
   "allPreferences": "Wszystkie preferencje",
   "roundsOfPicture": "Gry z tym obrazkiem",
@@ -472,6 +479,7 @@
     "following": "To konta i obrazy, które obserwujesz. Są na Twojej stronie głównej."
   },
   "owner": {
+    "links": "Linki",
     "yours": "Twoje publiczne strony:",
     "address": "Podaj innym ten adres, a zobaczą twoje obrazy:",
     "none": "Nie ma takiej strony.",

@@ -20,7 +20,7 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 
 **Jeśli grasz lub dodajesz obrazek bez podawania imienia**, aplikacja najpierw ci o tym mówi, a potem tworzy dla twojej przeglądarki otwarte konto gościa: losowy identyfikator, twój język, kiedy konto utworzono i ostatnio użyto, oraz twoje ustawienia. Twoja przeglądarka przechowuje identyfikator, a my nie pokazujemy go innym. Nic z takiego konta nie można udostępnić.
 
-**Jeśli masz konto**, przechowujemy twoją nazwę i alias, wszystko, co o sobie napiszesz, obrazek przedstawiający ciebie, jeśli go dodasz, twój język, twój kraj, jeśli go wybierzesz, oraz ustawienia (w tym twój filtr obrazków), kiedy konto utworzono i ostatnio wybrano oraz jego poziom.
+**Jeśli masz konto**, przechowujemy twoją nazwę i alias, wszystko, co o sobie napiszesz, obrazek przedstawiający ciebie, jeśli go dodasz, twój język, twój kraj, jeśli go wybierzesz, oraz ustawienia (w tym twój filtr obrazków), kiedy konto utworzono i ostatnio wybrano oraz jego poziom. Przechowujemy także linki do twoich stron, które dodasz, na przykład w mediach społecznościowych lub do witryny. Aby pokazać ikonę witryny, do której prowadzi link na koncie, nasza usługa pobiera ją z tej witryny; twoje urządzenie się z nią nie łączy.
 
 **Jeśli się logujesz** przez Google, e-mail i hasło albo link wysłany e-mailem, obsługuje to Google Firebase Authentication. Nigdy nie otrzymujemy ani nie przechowujemy twojego hasła. Przechowujemy zapis logowania: jego identyfikator, twój adres e-mail i informację, czy jest potwierdzony, twoje imię i adres obrazka profilowego, jeśli logowanie je ma, twój numer telefonu, jeśli logowanie go ma, jak i kiedy się logowałeś oraz ile razy. Ten zapis jest dzielony z Seven Friends, naszą drugą aplikacją, aby jedno logowanie działało w obu. Przechowujemy też informację, które logowania mogą korzystać z każdego konta.
 
@@ -38,7 +38,7 @@ To oświadczenie obejmuje stronę internetową oraz aplikacje na Androida, iPhon
 
 **Konto bez logowania jest otwarte.** Każdy może wybrać z listy na stronie konta konto z imieniem, ale bez logowania, zobaczyć wszystko, co w nim jest, w tym prywatne obrazki, zmienić je i usunąć. **Konto jest prywatne dopiero wtedy, gdy zweryfikujesz je logowaniem.** Konto gościa bez imienia nie jest na tej liście i jest używane tylko z twojej przeglądarki.
 
-**Co każdy może zobaczyć o koncie z imieniem**, także z logowaniem: jego nazwę, alias, obrazek, to, co o sobie napisałeś, język, ustawienia (w tym twój filtr obrazków), kiedy zostało utworzone i ostatnio użyte, jego poziom i to, czy wymaga logowania. Twojego adresu e-mail, numeru telefonu ani kraju wśród nich nie ma. Osoby zalogowane na to samo konto widzą nawzajem swoje imię, adres e-mail, obrazek profilowy i cztery ostatnie cyfry numeru telefonu. Twoje obrazy, pakiety i gry ze strony głównej lub publiczne są też zebrane na twojej własnej stronie (jej adres zawiera twój alias), którą każdy może zobaczyć.
+**Co każdy może zobaczyć o koncie z imieniem**, także z logowaniem: jego nazwę, alias, obrazek, to, co o sobie napisałeś, język, ustawienia (w tym twój filtr obrazków), kiedy zostało utworzone i ostatnio użyte, jego poziom i to, czy wymaga logowania. Twojego adresu e-mail, numeru telefonu ani kraju wśród nich nie ma. Osoby zalogowane na to samo konto widzą nawzajem swoje imię, adres e-mail, obrazek profilowy i cztery ostatnie cyfry numeru telefonu. Twoje obrazy, pakiety i gry ze strony głównej lub publiczne są też zebrane na twojej własnej stronie (jej adres zawiera twój alias), którą każdy może zobaczyć. Jeśli konto z logowaniem dodało linki, każdy może zobaczyć także je.
 
 **Obrazki**
 
@@ -120,4 +120,4 @@ Aby mieć konto i się logować, musisz mieć co najmniej **13** lat. Młodsze d
 
 Możemy zmieniać to oświadczenie. Najnowsza wersja jest zawsze w aplikacji.
 
-*Ostatnia aktualizacja: 13 grudnia 2026*
+*Ostatnia aktualizacja: 14 grudnia 2026*

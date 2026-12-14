@@ -1,5 +1,7 @@
 import { Injectable, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
 import { JigsawUsers, UserEdit } from '../models/shared/jigsaw-user';
+import { SocialLinks } from '../models/shared/social-links';
+import { reasonText } from '../core/reason';
 import { pictureFromFile } from './account-picture';
 import { JigsawUserService } from './jigsaw-user.service';
 
@@ -7,7 +9,7 @@ import { JigsawUserService } from './jigsaw-user.service';
 const EDIT_PAUSE_MS = 800;
 
 /**
- * Editing the account that plays, on the page of the account (`/play/account`): the form has the alias, the name, a picture, a text about oneself and a country, and **saves by itself** a pause after the
+ * Editing the account that plays, on the page of the account (`/play/account`): the form has the alias, the name, a picture, a text about oneself, links and a country, and **saves by itself** a pause after the
  * last change (there is no Save and nothing to press: what is waiting is saved when the form is closed or the page is left, `close`). Nothing is saved while the name is empty, or the alias is not allowed or, when it is a new one, has not been looked up and found free.
  * The page shows the fields and calls this; it provides its own, so it starts new each time the page is opened.
  */
@@ -21,6 +23,9 @@ export class AccountEdit {
   /** "Who am I": what the person writes about themselves */
   readonly bio = signal('');
   readonly username = signal('');
+  /** what is typed in the field of a new link, and why it was not added */
+  readonly linkText = signal('');
+  readonly linkError = signal('');
   /** the country of the account ('' when it has none). **It follows the account**, like the language. */
   readonly country = linkedSignal(() => this.users.user()?.country ?? '');
   /** the picture in the form: undefined is the one the account has, null that it is taken away, a data address a new one that is chosen */
@@ -71,6 +76,8 @@ export class AccountEdit {
     this.pictureFailed.set(false);
     this.usernameCheck.set('');
     this.error.set('');
+    this.linkText.set('');
+    this.linkError.set('');
     this.editing.set(true);
   }
 
@@ -99,6 +106,29 @@ export class AccountEdit {
       const found = await this.users.lookup(wanted);
       if (JigsawUsers.normalised(this.username()) === wanted) this.usernameCheck.set(found && found.id !== me.id ? 'taken' : 'free');
     }, 400);
+  }
+
+  /**
+   * A link is pasted into its field and added (the field is left, or Add or Enter is pressed): it is saved at once. The list is always the one the account has, so there is nothing of it in the form to keep in step.
+   * What can not be added stays in the field, with the reason under it.
+   */
+  async addLink(typed: string): Promise<void> {
+    this.linkText.set(typed);
+    this.linkError.set('');
+    const me = this.users.user();
+    if (!me || !typed.trim() || this.busy()) return;
+    // (checked as it is typed, so the reason is the one for what was typed)
+    const links = [...(me.links ?? []), typed];
+    const refused = SocialLinks.error(links);
+    if (refused) return this.linkError.set(reasonText(refused));
+    if (await this.send({ links: SocialLinks.stored(links) })) this.linkText.set('');
+  }
+
+  async removeLink(link: string): Promise<void> {
+    const me = this.users.user();
+    if (!me || this.busy()) return;
+    this.linkError.set('');
+    await this.send({ links: (me.links ?? []).filter((l) => l !== link) });
   }
 
   /** A file is chosen for the picture: it is cut square and shrunk (it is saved by itself a moment later). */
@@ -138,12 +168,17 @@ export class AccountEdit {
   /** The changes are saved: only what differs from the account is sent. The form stays open. */
   private async save(): Promise<void> {
     const change = this.change();
-    if (!Object.keys(change).length) return;
+    if (Object.keys(change).length) await this.send(change);
+  }
+
+  /** Sends a change of the account: whether it went through; why not is kept in `error`. */
+  private async send(change: UserEdit): Promise<boolean> {
     this.busy.set(true);
     this.error.set('');
     const error = await this.users.update(change);
     this.busy.set(false);
     if (error) this.error.set(error);
     else await this.onSaved();
+    return !error;
   }
 }

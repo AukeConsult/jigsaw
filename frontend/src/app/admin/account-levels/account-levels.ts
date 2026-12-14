@@ -10,6 +10,7 @@ import { DeleteAccount } from '../../jigsaw/delete-account/delete-account';
 import { JigsawUserService } from '../../jigsaw/jigsaw-user.service';
 import { LoadMore } from '../../load-more/load-more';
 import { Revealed } from '../../load-more/revealed';
+import { AccountLink } from '../../jigsaw/account-link/account-link';
 
 /**
  * **The levels of the accounts** (`/jigsaw`), for an admin (or for every account that plays while there is no admin, so the first one can be made). Each
@@ -17,7 +18,7 @@ import { Revealed } from '../../load-more/revealed';
  */
 @Component({
   selector: 'app-account-levels',
-  imports: [FormsModule, TranslocoDirective, AccountAvatar, DeleteAccount, LoadMore],
+  imports: [FormsModule, TranslocoDirective, AccountAvatar, DeleteAccount, LoadMore, AccountLink],
   providers: [provideTranslocoScope('userLevels')],
   templateUrl: './account-levels.html',
 })

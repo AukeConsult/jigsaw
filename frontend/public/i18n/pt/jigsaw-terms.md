@@ -24,6 +24,8 @@ Só pode adicionar imagens que seja legal publicar. Ao adicionar uma imagem, con
 
 A responsabilidade pelas imagens que adiciona é exclusivamente sua. Se uma imagem violar os direitos de autor, a privacidade ou outros direitos de alguém, o risco e quaisquer reclamações são seus. Tem de ter pelo menos 13 anos para ter uma conta e iniciar sessão; uma criança mais nova precisa da autorização de um dos pais ou de um tutor.
 
+As ligações que adicionar à sua conta têm de levar a páginas suas, e a nada ilegal, ofensivo, de ódio, sexualmente explícito, enganador ou prejudicial. Podemos remover uma ligação.
+
 ## 4. Como usamos as suas imagens
 
 Nunca vendemos nós próprios as suas imagens e só as usamos para fazer funcionar a aplicação. Se for publicador e as oferecer num pacote, são vendidas a seu pedido e em seu nome. Para fazer funcionar a aplicação:
@@ -79,4 +81,4 @@ Se acredita que uma imagem viola os seus direitos, escreva para [karinauke2@gmai
 
 Podemos atualizar estes termos. A versão mais recente está sempre na aplicação.
 
-*Última atualização: 13 de dezembro de 2026*
+*Última atualização: 14 de dezembro de 2026*

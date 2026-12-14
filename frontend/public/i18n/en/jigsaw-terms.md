@@ -24,6 +24,8 @@ You may only add pictures that are legal to publish. By adding a picture you con
 
 You alone are responsible for the pictures you add. If a picture violates someone's copyright, privacy or other rights, the risk and any claims are yours. You must be at least 13 to have an account and sign in; a younger child needs the permission of a parent or guardian.
 
+Links you add to your account must lead to pages of your own, and to nothing illegal, abusive, hateful, sexually explicit, misleading or harmful. We may remove a link.
+
 ## 4. How we use your pictures
 
 We never sell your pictures ourselves, and we use them only to run the app. If you are a publisher and offer them in a package, they are sold at your request and on your behalf. To run the app:
@@ -79,4 +81,4 @@ If you believe a picture violates your rights, write to [karinauke2@gmail.com](m
 
 We may update these terms. The newest version is always in the app.
 
-*Last updated: 13 December 2026*
+*Last updated: 14 December 2026*

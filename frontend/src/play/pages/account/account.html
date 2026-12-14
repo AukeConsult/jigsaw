@@ -20,15 +20,19 @@
           <div class="flex-grow-1 min-w-0">
             <div class="small text-body-secondary">{{ t('play.account.playingAs') || 'You are playing as' }}</div>
             <h1 class="page-title mb-0 d-flex flex-wrap align-items-center gap-2">
-              <span class="text-break">{{ me.name }}</span>
+              <span class="text-break"><app-account-link [alias]="me.username" [name]="me.name" linkClass="text-reset" /></span>
               <!-- the level, only when it gives more than playing -->
               @if (users.level() !== 'user') {
                 <span class="badge text-bg-secondary fw-normal" [title]="t('userLevels.help.' + users.level()) || ''">{{ t('userLevels.level.' + users.level()) || users.level() }}</span>
               }
             </h1>
-            <div class="small text-body-secondary text-break">{{ me.username }}</div>
+            <div class="small text-break"><app-account-link [alias]="me.username" [name]="me.username" /></div>
           </div>
-          <button type="button" class="btn btn-framed" (click)="leave()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ t('play.account.chooseAnother') || 'Switch account' }}</button>
+          <!-- the right side: the links in the upper corner, under them Switch account -->
+          <div class="d-flex flex-column align-items-end align-self-stretch ms-auto">
+            <app-social-icons class="social-corner" [owner]="me.id" [links]="me.links" />
+            <button type="button" class="btn btn-framed my-auto" (click)="leave()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ t('play.account.chooseAnother') || 'Switch account' }}</button>
+          </div>
         </div>
         @if (!me.protected) {
           <!-- no sign-in is verified for it: said on top, where it is seen at once, with the way down to the Sign-in, which says what it means and locks it -->
@@ -80,6 +84,44 @@
               <div class="col-12">
                 <label class="form-label" for="play-edit-bio">{{ t('play.edit.bio') || 'About me' }} <span class="text-body-secondary">{{ t('play.edit.optional') || '(optional)' }}</span></label>
                 <textarea id="play-edit-bio" name="bio" class="form-control" rows="3" [attr.maxlength]="bioMax" [value]="edit.bio()" (input)="edit.bio.set($any($event.target).value)"></textarea>
+              </div>
+              <!-- the person's pages on social media: an account without a sign-in is open to anybody and has none -->
+              <div class="col-12">
+                <label class="form-label" for="play-edit-link">{{ t('play.edit.links') || 'Links' }} <span class="text-body-secondary">{{ t('play.edit.optional') || '(optional)' }}</span></label>
+                @if (me.protected) {
+                  @for (link of me.links ?? []; track link) {
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                      <app-link-icon [owner]="me.id" [link]="link" />
+                      <a class="flex-grow-1 min-w-0 text-truncate" [href]="link" target="_blank" rel="noopener noreferrer">{{ link }}</a>
+                      <button type="button" class="link-action danger" [disabled]="edit.busy()" [attr.aria-label]="(t('play.edit.linkRemove') || 'Remove the link') + ': ' + link" [title]="t('play.edit.linkRemove') || 'Remove the link'" (click)="edit.removeLink(link)"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                    </div>
+                  }
+                  @if ((me.links?.length ?? 0) < linksMax) {
+                    <div class="input-group">
+                      <input #linkField id="play-edit-link" name="link" class="form-control" type="text" inputmode="url" autocapitalize="none" spellcheck="false" [attr.maxlength]="linkMax"
+                             [value]="edit.linkText()" (change)="edit.addLink(linkField.value)" (keydown.enter)="$event.preventDefault(); edit.addLink(linkField.value)">
+                      <button type="button" class="btn btn-framed" [disabled]="edit.busy()" (click)="edit.addLink(linkField.value)"><i class="bi bi-plus-lg" aria-hidden="true"></i> {{ t('play.edit.linkAdd') || 'Add' }}</button>
+                    </div>
+                    @if (edit.linkError()) {
+                      <div class="form-text text-danger" role="alert">{{ edit.linkError() }}</div>
+                    }
+                    <!-- no page can read where somebody is logged in: this opens their own Facebook profile, for the address to be copied from -->
+                    @if (!hasFacebook(me)) {
+                      <div class="mt-1">
+                        <a class="link-action" [href]="facebookMe" target="_blank" rel="noopener noreferrer"><i class="bi bi-facebook" aria-hidden="true"></i>{{ t('play.edit.linkFacebook') || 'Open my Facebook profile' }}</a>
+                        <div class="form-text mt-0">{{ t('play.edit.linkFacebookHelp') || 'Copy the address of your profile there, and paste it above.' }}</div>
+                      </div>
+                    }
+                  }
+                  <div class="form-text">{{ t('play.edit.linksHelp') || 'Paste the address of your page, for example on Instagram. Everybody can see these links.' }}</div>
+                } @else {
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="form-text m-0">{{ t('play.edit.linksLocked') || 'Only an account with a sign-in can have links.' }}</span>
+                    @if (!users.steppedIn()) {
+                      <button type="button" class="link-action" (click)="signIn.scrollIntoView({ behavior: 'smooth' })">{{ t('play.account.lockIt') || 'Lock it' }}</button>
+                    }
+                  </div>
+                }
               </div>
             </div>
           </div>

@@ -7,6 +7,7 @@ export * from './puzzle';
 export * from './geometry';
 export * from './jigsaw';
 export * from './jigsaw-user';
+export * from './social-links';
 export * from './user-level';
 export * from './placed';
 export * from './play';

@@ -5,6 +5,7 @@ import { pieceGrid } from '../../models/shared/jigsaw';
 import { snapLevelOfJigsaw } from '../snap-level';
 import { JigsawKinds } from '../../models/shared/jigsaw-kind';
 import { ArrivingPicture } from '../../core/arriving-picture';
+import { AccountLink } from '../account-link/account-link';
 
 /**
  * The top of the form of a picture (`play-picture-form`): the picture as it will look, and under and beside it the places where the form puts its own parts (`draft-*` and `draft` content): what is made, the name, the
@@ -12,7 +13,7 @@ import { ArrivingPicture } from '../../core/arriving-picture';
  */
 @Component({
   selector: 'app-jigsaw-header',
-  imports: [TranslocoDirective, ArrivingPicture],
+  imports: [TranslocoDirective, ArrivingPicture, AccountLink],
   providers: [provideTranslocoScope('jigsawPage'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawNew')],
   templateUrl: './jigsaw-header.html',
 })

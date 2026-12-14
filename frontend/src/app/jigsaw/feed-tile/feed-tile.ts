@@ -15,6 +15,7 @@ import { renderMarkdown } from '../../core/markdown';
 import { PostBodies } from '../../models/shared/post-body';
 import { PartSizes } from '../../models/shared/part-size';
 import { PartSizeChoice } from '../part-sizes';
+import { AccountLink } from '../account-link/account-link';
 
 /**
  * A tile of the home page that is not a picture: information, an offer or a package, each in its own form but in the same frame as a card, so the grid stays in line. It is shared by the list of the home page, My packages
@@ -22,7 +23,7 @@ import { PartSizeChoice } from '../part-sizes';
  */
 @Component({
   selector: 'app-feed-tile',
-  imports: [TranslocoDirective, ArrivingPicture, ShareButton],
+  imports: [TranslocoDirective, ArrivingPicture, ShareButton, AccountLink],
   providers: [provideTranslocoScope('play')],
   templateUrl: './feed-tile.html',
   host: { class: 'd-block h-100' },

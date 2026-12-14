@@ -95,6 +95,13 @@
     "showGuests": "Afficher les comptes invités"
   },
   "edit": {
+    "links": "Liens",
+    "linkAdd": "Ajouter",
+    "linkRemove": "Retirer le lien",
+    "linksHelp": "Collez l’adresse de votre page, par exemple sur Instagram. Tout le monde peut voir ces liens.",
+    "linkFacebook": "Ouvrir mon profil Facebook",
+    "linkFacebookHelp": "Copiez-y l’adresse de votre profil et collez-la ci-dessus.",
+    "linksLocked": "Seul un compte avec connexion peut avoir des liens.",
     "usernameLabel": "Pseudo",
     "usernameFree": "Libre : personne d'autre n'a ce pseudo.",
     "usernameTaken": "Pris : quelqu'un d'autre a ce pseudo.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Connecte-toi pour faire le puzzle.",
   "fullScreen": "Plein écran",
   "puzzelEdges": "Bord seul",
-  "accountEntry": "Compte",
+  "accountEntry": "Profil",
   "preferences": "Apparence",
   "allPreferences": "Toutes les préférences",
   "roundsOfPicture": "Parties de cette image",
@@ -472,6 +479,7 @@
     "following": "Voici les comptes et les images que vous suivez. Ils sont sur votre page d’accueil."
   },
   "owner": {
+    "links": "Liens",
     "yours": "Vos pages publiques :",
     "address": "Donnez cette adresse aux autres pour qu’ils voient vos images :",
     "none": "Cette page n’existe pas.",

@@ -95,6 +95,13 @@
     "showGuests": "Vis gjestekontoer"
   },
   "edit": {
+    "links": "Lenker",
+    "linkAdd": "Legg til",
+    "linkRemove": "Fjern lenken",
+    "linksHelp": "Lim inn adressen til siden din, for eksempel på Instagram. Alle kan se disse lenkene.",
+    "linkFacebook": "Åpne Facebook-profilen min",
+    "linkFacebookHelp": "Kopier adressen til profilen din der, og lim den inn over.",
+    "linksLocked": "Bare en konto med innlogging kan ha lenker.",
     "usernameLabel": "Alias",
     "usernameFree": "Ledig: ingen andre har dette kallenavnet.",
     "usernameTaken": "Opptatt: noen andre har dette kallenavnet.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Logg inn for å legge puslespillet.",
   "fullScreen": "Fullskjerm",
   "puzzelEdges": "Bare kant",
-  "accountEntry": "Konto",
+  "accountEntry": "Profil",
   "preferences": "Utseende",
   "allPreferences": "Alle innstillinger",
   "roundsOfPicture": "Spill med dette bildet",
@@ -472,6 +479,7 @@
     "following": "Dette er kontoene og bildene du følger. De ligger på forsiden din."
   },
   "owner": {
+    "links": "Lenker",
     "yours": "Dine offentlige sider:",
     "address": "Gi andre denne adressen, så finner de bildene dine:",
     "none": "Den siden finnes ikke.",

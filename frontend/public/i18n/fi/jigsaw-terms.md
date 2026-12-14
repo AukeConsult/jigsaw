@@ -24,6 +24,8 @@ Saat lisätä vain kuvia, jotka on laillista julkaista. Lisäämällä kuvan vak
 
 Vastaat yksin lisäämistäsi kuvista. Jos kuva loukkaa jonkun tekijänoikeutta, yksityisyyttä tai muita oikeuksia, riski ja mahdolliset vaatimukset ovat sinun. Sinun on oltava vähintään 13-vuotias, jotta voit pitää tiliä ja kirjautua; nuorempi lapsi tarvitsee vanhemman tai huoltajan luvan.
 
+Tilille lisäämiesi linkkien täytyy johtaa omille sivuillesi eikä mihinkään laittomaan, loukkaavaan, vihamieliseen, seksuaalisesti paljastavaan, harhaanjohtavaan tai haitalliseen. Voimme poistaa linkin.
+
 ## 4. Miten käytämme kuviasi
 
 Emme koskaan itse myy kuviasi, ja käytämme niitä vain sovelluksen toimintaan. Jos olet julkaisija ja tarjoat niitä paketissa, ne myydään pyynnöstäsi ja puolestasi. Sovelluksen toimintaa varten:
@@ -79,4 +81,4 @@ Jos katsot, että kuva loukkaa oikeuksiasi, kirjoita osoitteeseen [karinauke2@gm
 
 Voimme päivittää näitä ehtoja. Uusin versio on aina sovelluksessa.
 
-*Päivitetty viimeksi: 13. joulukuuta 2026*
+*Päivitetty viimeksi: 14. joulukuuta 2026*

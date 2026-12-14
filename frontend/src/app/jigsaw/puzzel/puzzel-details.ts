@@ -4,6 +4,7 @@ import { PlaySpec, Plays } from '../../models/shared/play';
 import { PuzzelRound } from './puzzel-round';
 import { ChallengeButton } from '../challenge-button/challenge-button';
 import { JigsawUserService } from '../jigsaw-user.service';
+import { AccountLink } from '../account-link/account-link';
 
 /**
  * **The details of the round that is open**: the name of the jigsaw and who made it, how it is cut, how far the round has come, the time played (of a timed round), who sees the round, and what the player can do with it (reset it, delete it, the cheat that shows the numbers
@@ -12,7 +13,7 @@ import { JigsawUserService } from '../jigsaw-user.service';
  */
 @Component({
   selector: 'app-puzzel-details',
-  imports: [TranslocoDirective, ChallengeButton],
+  imports: [TranslocoDirective, ChallengeButton, AccountLink],
   providers: [provideTranslocoScope('jigsawPlay'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawPage'), provideTranslocoScope('jigsawNew'), provideTranslocoScope('jigsawShell')],
   templateUrl: './puzzel-details.html',
 })

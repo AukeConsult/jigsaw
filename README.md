@@ -6,7 +6,7 @@
 
 **Make a jigsaw puzzle from any picture and put it together on the screen, alone or with others.**
 
-Pick a picture, choose how many pieces and how hard it should be, and play. Rounds are timed, everything saves by itself, you can pick up where you left off on any device, and you can challenge friends to put the same cut together faster than you did.
+Pick a picture, choose how many pieces and how hard it should be, and play. Everything saves by itself, so you can pick up a game where you left it, and you can challenge friends to put the same cut together faster than you did.
 
 **Try it:** <https://karins-jigsaw.web.app/>
 
@@ -23,17 +23,30 @@ The name and logo are a trademark and are not part of the license: see [Trademar
 
 ## What it does
 
+**Play**
+
 - **Any picture becomes a jigsaw.** Upload a picture file, crop and turn it, choose the number of pieces and the difficulty. Five tab shapes: classic, round, pointed, square, wave.
-- **A picture or a ready jigsaw.** A picture is cut fresh each round (pieces, difficulty and shape chosen by the player); a ready jigsaw has one fixed cut.
-- **Real puzzle play.** Pieces click together and into place, stick in groups, and none is ever lost off the board. A store of waiting pieces, a helper picture, edge-pieces-only, tables and sounds to choose from, full screen.
-- **Rounds and challenges.** Every game is a round with its own clock. Send a challenge link and a friend plays the exact same cut; finished rounds of the same cut are ranked by time.
-- **Sharing and packages.** Pictures are public, private or hidden. Publishers can make packages of pictures; the home page is a list of tiles ordered by class and newest first.
-- **AI helps, never decides alone.** The service suggests categories and a name for a new picture and translates names and descriptions. All AI is done on the server; no key ever reaches a client.
+- **A picture or a ready cut.** A picture is cut fresh for each game (the player chooses pieces, difficulty and shape); a ready jigsaw has one fixed cut.
+- **Real puzzle play.** Pieces click together and into place, stick in groups, and none is ever lost off the board. A store of waiting pieces, a picture to look at, edge pieces only, tables, effects and sounds to choose from, full screen.
+- **Challenges.** A game can be timed. Send a challenge for a timed game and a friend plays the exact same cut; the finished public games are ranked by time.
+- **Short tips on every page**, until you tick them off.
+
+**Find and share**
+
+- **Front page, Public or Private** (and Hidden). Others can find and play a public picture; the editors choose what is on the front page.
+- **A page for each account** (`/play/<alias>`) with its pictures, packages and games, and **Follow** to get an account or a picture on your own home page.
+- **Packages** of pictures, made by publishers.
+- **Blog posts and offers** between the pictures on the home page, written by admins.
+- **AI helps, never decides alone.** The service suggests categories and a name for a new picture, and translates names, descriptions and posts. All AI is done on the server; no key ever reaches a client.
+
+**For everybody**
+
 - **13 languages** for the app and the user guide: English, Norwegian, Swedish, Danish, Finnish, German, French, Spanish, Italian, Dutch, Polish, Portuguese and Japanese.
 - **Everywhere.** The web app, plus Android, iPhone/iPad and Windows apps that wrap the live site.
-- **Accounts that stay out of the way.** A new person only says their name; a login with email or Google (Firebase) verifies an account and lifts the limits of a guest account.
+- **Accounts that stay out of the way.** You can play without giving a name; a guest account is just a name; a login with email or Google (Firebase) verifies an account and lifts the guest limits.
+- **A full license for an account** (room for more pictures that are not on the front page), paid through Stripe, is coming soon. It is something else than the [license of the source code](#license).
 
-> **Karin's jigsaw is not a safe for pictures.** "Private" and "hidden" decide who finds a picture in the lists and who may change it. They do not lock it: anybody who has a direct link to a picture or a round can see it, and the file of a private picture is read by its address like any other. Do not upload anything you would not want others to see. The terms, the privacy statement and the guide say the same.
+> **Karin's jigsaw is not a safe for pictures.** "Private" and "hidden" decide who finds a picture in the lists and who may change it. They do not lock it: anybody who has a direct link to a picture or a game can see it, and the file of a private picture is read by its address like any other. Do not upload anything you would not want others to see. The terms, the privacy statement and the guide say the same.
 
 ## How it is built
 
@@ -41,10 +54,11 @@ The name and logo are a trademark and are not part of the license: see [Trademar
 |---|---|---|
 | Web app | [`frontend/`](frontend) | Angular 20 (standalone components, signals), Bootstrap 5 + SCSS, Transloco for texts |
 | Backend | [`functions/`](functions) | Node 22, TypeScript, Express, as one Firebase Cloud Function (`jigsawApi`, served at `/jigsaw/api`) |
-| The model | [`functions/src/models/shared/`](functions/src/models/shared) | Plain TypeScript classes shared by the app and the service: the cut, the pieces, the rules of a round. Copied into the frontend by `scripts/sync-models.mjs` |
+| The model | [`functions/src/models/shared/`](functions/src/models/shared) | Plain TypeScript classes shared by the app and the service: the cut, the pieces, the rules of a game. Copied into the frontend by `scripts/sync-models.mjs` |
 | Data | | Firestore and Cloud Storage (Firebase project `sevenfriends`, collections and paths of its own) |
 | Native apps | [`client-wrappers/`](client-wrappers/README.md) | Capacitor (Android, iOS) and .NET WPF + WebView2 (Windows), app id `io.karinsjigsaw.app` |
 | AI | [`functions/src/common/openai-chat.ts`](functions/src/common/openai-chat.ts) | OpenAI, from the service only |
+| Payments | [`functions/src/payments/`](functions/src/payments), [`frontend/src/app/payments/`](frontend/src/app/payments) | Stripe: the form in the app, the webhook in the service |
 | Tests | [`functions/test/`](functions/test) | Vitest on the model classes and the routes, plus a Firestore emulator suite |
 
 The ideas the code is built on: classes work on their own object, model objects never change (a move gives a new object), components are thin, one validation is used by the forms, the page and the API alike, and positions are stored in pixels and drawn at a scale. They are written out in [CLAUDE.md](CLAUDE.md).
@@ -64,22 +78,27 @@ npm run check:i18n        # every language is complete
 npm run build             # builds both
 ```
 
-The app runs against local emulators (ports are offset so it can run next to Seven Friends). The AI features need your own OpenAI key and settings in `/.env` (copy `.env.example`, then `npm run sync:env`). **Do not deploy** from a clone: the Firebase project is shared with Seven Friends and only the maintainers deploy.
+The app runs against local emulators (ports are offset so it can run next to Seven Friends). The AI features and payments need your own OpenAI and Stripe (test) keys in `/.env` (copy `.env.example`, then `npm run sync:env`). **Do not deploy** from a clone: the Firebase project is shared with Seven Friends and only the maintainers deploy.
 
-`python scripts/self-play.py` starts a browser that plays a round by itself from start to solved, which is a quick way to see the board work.
+With the app running, `python scripts/self-play.py` (Python with Playwright) opens a browser that plays a game by itself from start to solved, which is a quick way to see the board work.
 
 ## Documentation
 
-Start at [docs/guide](docs/guide/README.md).
+Start at [docs/guide](docs/guide/README.md). In the code and these guides a game is called a *round*.
 
 | Read | What is in it |
 |---|---|
 | [The user guide](frontend/public/i18n/en/jigsaw-guide.md) | How to use the app (one file per language in `frontend/public/i18n/<language>/`) |
+| [The app, page by page](docs/guide/play-app.md) | The home page, the menus and every page |
 | [The rules of a round](docs/guide/rules-of-a-round.md) | The board, the pieces and the page round them, on one page |
 | [Board layout](docs/guide/board-layout.md) · [Pieces and play](docs/guide/pieces-and-play.md) | How the board and the pieces work |
+| [Rounds and challenges](docs/guide/rounds-and-plays.md) | Games, the clock, challenges and who sees them |
 | [The model](docs/guide/model.md) · [API and code](docs/guide/api-and-code.md) | Classes, stored fields, the API and the code layout |
-| [Jigsaws and sharing](docs/guide/jigsaws-and-sharing.md) | Public, private and hidden, and why this is not a safe |
+| [Jigsaws and sharing](docs/guide/jigsaws-and-sharing.md) | Who sees a picture, and why this is not a safe |
+| [Finding and lists](docs/guide/finding-and-lists.md) | Search, filters, favorites and following |
 | [Users and logon](docs/guide/users-and-logon.md) | Accounts, levels and signing in with Firebase |
+| [Blog posts](docs/guide/blog-posts.md) | Writing, translating and showing them |
+| [Payments](docs/guide/payments.md) | The full license and how money is kept |
 | [AI classification](docs/guide/ai-classification.md) | What the AI does, and what it costs |
 | [Files and storage](docs/guide/files-and-storage.md) | Where jigsaws, pieces and pictures are kept |
 | [Privacy statement](docs/privacy-statement.md) | What is kept, who sees it and for how long |
@@ -95,7 +114,8 @@ Karin's jigsaw stands on the work of others. Each keeps its own license, and non
 - [Transloco](https://jsverse.gitbook.io/transloco) (MIT)
 - [Firebase](https://firebase.google.com): Hosting, Cloud Functions, Firestore, Storage and Authentication (client SDKs Apache-2.0; the services are Google's and have their own terms)
 - [Express](https://expressjs.com) (MIT), [cors](https://github.com/expressjs/cors) (MIT), [sharp](https://sharp.pixelplumbing.com) (Apache-2.0)
-- [Capacitor](https://capacitorjs.com) (MIT) for the Android and iPhone apps; [.NET](https://dotnet.microsoft.com) and [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) for Windows
+- [Stripe](https://stripe.com) libraries for payments (MIT; the service is under Stripe's terms)
+- [Capacitor](https://capacitorjs.com) (MIT) and [Capacitor Firebase Authentication](https://github.com/capawesome-team/capacitor-firebase) (Apache-2.0) for the Android and iPhone apps; [.NET](https://dotnet.microsoft.com) and [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) for Windows
 - [OpenAI](https://openai.com) for classification and translation (a service, under OpenAI's terms)
 - [Vitest](https://vitest.dev) and [Playwright](https://playwright.dev) for tests and the self-playing script (MIT / Apache-2.0)
 - [TypeScript](https://www.typescriptlang.org) (Apache-2.0)
@@ -114,7 +134,7 @@ In short:
 
 This summary is not the license: if they differ, the text in [LICENSE](LICENSE) is what counts. Versions published before this license was adopted were released under the GNU General Public License v3.0 and stay available under it for those who received them.
 
-Pictures uploaded by users belong to their owners and are not covered by this license. The pictures in demo or seed data are only for trying the app out.
+Pictures uploaded by users belong to their owners and are not covered by this license.
 
 ## Trademarks and brand
 

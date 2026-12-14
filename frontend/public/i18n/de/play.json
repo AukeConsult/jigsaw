@@ -95,6 +95,13 @@
     "showGuests": "Gastkonten anzeigen"
   },
   "edit": {
+    "links": "Links",
+    "linkAdd": "Hinzufügen",
+    "linkRemove": "Link entfernen",
+    "linksHelp": "Füge die Adresse deiner Seite ein, zum Beispiel bei Instagram. Jeder kann diese Links sehen.",
+    "linkFacebook": "Mein Facebook-Profil öffnen",
+    "linkFacebookHelp": "Kopiere dort die Adresse deines Profils und füge sie oben ein.",
+    "linksLocked": "Nur ein Konto mit Anmeldung kann Links haben.",
     "usernameLabel": "Alias",
     "usernameFree": "Frei: Niemand sonst hat diesen Alias.",
     "usernameTaken": "Vergeben: Jemand anderes hat diesen Alias.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Melde dich an, um das Puzzle zu legen.",
   "fullScreen": "Vollbild",
   "puzzelEdges": "Nur Rand",
-  "accountEntry": "Konto",
+  "accountEntry": "Profil",
   "preferences": "Aussehen",
   "allPreferences": "Alle Einstellungen",
   "roundsOfPicture": "Spiele mit diesem Bild",
@@ -472,6 +479,7 @@
     "following": "Das sind die Konten und Bilder, denen du folgst. Sie sind auf deiner Startseite."
   },
   "owner": {
+    "links": "Links",
     "yours": "Deine öffentlichen Seiten:",
     "address": "Gib anderen diese Adresse, dann finden sie deine Bilder:",
     "none": "Diese Seite gibt es nicht.",

@@ -39,6 +39,7 @@ function open(req: Request): boolean {
   if (p === "/health" || p === "/session" || p.startsWith("/session/")) return true;
   if (req.method === "POST" && /^\/jigsaw-users(\/anonymous)?\/?$/.test(p)) return true; // making a user, with a name or without
   if (read && /^\/jigsaw-users\/[^/]+\/picture\/?$/.test(p)) return true; // the picture of an account is a picture, as open as its name: an image in a list cannot carry a token
+  if (read && /^\/jigsaw-users\/[^/]+\/link-icon\/?$/.test(p)) return true; // the icon of a web site the account links to: an image too, and the links are told to everybody
   if (req.method === "POST" && /^\/logon-codes\/redeem\/?$/.test(p)) return true; // a login that is not verified yet uses a link code: the code says for which account
   return read && (/^\/jigsaw-users\/?$/.test(p) || p.startsWith("/jigsaw-users/by-username/") || /^\/jigsaw-users\/[^/]+\/?$/.test(p)); // who the users are, to choose from
 }

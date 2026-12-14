@@ -17,11 +17,12 @@ import { Follows } from '../../../app/models/shared/follow';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { RoundsStar } from '../rounds-star/rounds-star';
 import { SharePicture } from '../share-picture/share-picture';
+import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
 
 /** One jigsaw as a card: its picture, the name, for a ready jigsaw the pieces and the difficulty, and the details; how much of this is shown is the player's choice (`TileDetails`). Press it to open its puzzle, or, for a picture, the start of a round. On the home page (`wholeCard`) a press anywhere on the card does that, not only on the picture or the name; it is the same for everybody, also for who may change the picture (the page it opens leads on to that). */
 @Component({
   selector: 'play-card',
-  imports: [TranslocoDirective, RouterLink, DatePipe, CategoryTags, ArrivingPicture, RoundsStar, SharePicture, FollowButton],
+  imports: [TranslocoDirective, RouterLink, DatePipe, CategoryTags, ArrivingPicture, RoundsStar, SharePicture, FollowButton, AccountLink],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawCategories')],
   templateUrl: './play-card.html',
   host: { class: 'd-block h-100' },

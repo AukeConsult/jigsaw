@@ -95,6 +95,13 @@
     "showGuests": "Show guest accounts"
   },
   "edit": {
+    "links": "Links",
+    "linkAdd": "Add",
+    "linkRemove": "Remove the link",
+    "linksHelp": "Paste the address of your page, for example on Instagram. Everybody can see these links.",
+    "linkFacebook": "Open my Facebook profile",
+    "linkFacebookHelp": "Copy the address of your profile there, and paste it above.",
+    "linksLocked": "Only an account with a sign-in can have links.",
     "usernameLabel": "Alias",
     "usernameFree": "Free: nobody else has this alias.",
     "usernameTaken": "Taken: somebody else has this alias.",
@@ -134,7 +141,7 @@
   "puzzelLogon": "Log on to put the puzzle together.",
   "fullScreen": "Full screen",
   "puzzelEdges": "Edges only",
-  "accountEntry": "Account",
+  "accountEntry": "Profile",
   "preferences": "Look",
   "allPreferences": "All preferences",
   "roundsOfPicture": "Games of this picture",
@@ -472,6 +479,7 @@
     "following": "These are the accounts and pictures you follow. They are on your home page."
   },
   "owner": {
+    "links": "Links",
     "yours": "Your public pages:",
     "address": "Give others this address to show them your pictures:",
     "none": "There is no such page.",

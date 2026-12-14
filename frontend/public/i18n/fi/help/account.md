@@ -3,6 +3,7 @@
 Kuka pelaa nyt, ja mitä siihen tiliin kuuluu.
 
 - Ylimpänä näkyy, kuka pelaa; tilille lisätään kuva painikkeella **Lataa kuva** kohdassa **Profiili**. **Profiili**-kohdassa ovat **Nimi** (näkyy peleissäsi), **Tunnus** (leimataan kuviisi) ja **Minusta**, ja **Kieli ja maa** -kohdassa **Kieli** (myös kieli, jolla kuviesi nimet ja kuvaukset kirjoitetaan) ja **Maa**. Maan näet vain sinä: se antaa sovellukselle sen kielen ja paketeillesi niiden valuutan, kun et ole valinnut mitään.
+- Tili, johon kirjaudutaan, voi myös lisätä **Linkit** sivuilleen sosiaalisessa mediassa tai verkkosivustolle: liitä osoite ja paina **Lisää**. Kaikki näkevät ne sivuillasi. Facebookia varten **Avaa Facebook-profiilini** vie sinut kopioitavaan osoitteeseen.
 - **Vaihda tiliä**, ylhäällä: kun samalla laitteella pelaa useampi.
 - **Muut tilivaihtoehdot**, kirjautumisesi ruudussa: **Lisää tili toisesta kirjautumisesta** (kirjoitat koodin) ja **Luo uusi tili**.
 - **Lukitse tämä tili kirjautumisella**, jotta vain sinä voit käyttää sitä. Siihen asti tili on avoin: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen.

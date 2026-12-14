@@ -24,6 +24,8 @@ Je mag alleen foto's toevoegen die je legaal mag publiceren. Door een foto toe t
 
 Alleen jij bent verantwoordelijk voor de foto's die je toevoegt. Als een foto het auteursrecht, de privacy of andere rechten van iemand schendt, zijn het risico en eventuele claims voor jou. Je moet minstens 13 jaar zijn om een account te hebben en in te loggen; een jonger kind heeft toestemming van een ouder of voogd nodig.
 
+Links die je aan je account toevoegt, moeten naar je eigen pagina’s leiden en niet naar iets illegaals, beledigends, haatdragends, seksueel expliciets, misleidends of schadelijks. We mogen een link verwijderen.
+
 ## 4. Hoe wij je foto's gebruiken
 
 Wij verkopen je foto's nooit zelf en gebruiken ze alleen om de app te laten werken. Als je uitgever bent en ze in een pakket aanbiedt, worden ze op jouw verzoek en namens jou verkocht. Om de app te laten werken:
@@ -79,4 +81,4 @@ Als je vindt dat een foto jouw rechten schendt, schrijf dan naar [karinauke2@gma
 
 Wij kunnen deze voorwaarden aanpassen. De nieuwste versie staat altijd in de app.
 
-*Laatst bijgewerkt: 13 december 2026*
+*Laatst bijgewerkt: 14 december 2026*

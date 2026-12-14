@@ -24,6 +24,8 @@ Du darfst nur Bilder hinzufügen, deren Veröffentlichung rechtmäßig ist. Mit 
 
 Du allein bist für die Bilder verantwortlich, die du hinzufügst. Verletzt ein Bild das Urheberrecht, die Privatsphäre oder andere Rechte, trägst du das Risiko und alle Ansprüche. Für ein Konto und die Anmeldung musst du mindestens 13 Jahre alt sein; jüngere Kinder brauchen die Erlaubnis eines Elternteils oder Sorgeberechtigten.
 
+Links, die du deinem Konto hinzufügst, müssen zu deinen eigenen Seiten führen und nicht zu etwas Illegalem, Beleidigendem, Hasserfülltem, sexuell Explizitem, Irreführendem oder Schädlichem. Wir dürfen einen Link entfernen.
+
 ## 4. Wie wir deine Bilder verwenden
 
 Wir selbst verkaufen deine Bilder niemals und verwenden sie nur zum Betrieb der App. Wenn du Herausgeber bist und sie in einem Paket anbietest, werden sie auf deinen Wunsch und in deinem Namen verkauft. Für den Betrieb der App gilt:
@@ -79,4 +81,4 @@ Wenn du meinst, dass ein Bild deine Rechte verletzt, schreibe an [karinauke2@gma
 
 Wir können diese Bedingungen aktualisieren. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 13. Dezember 2026*
+*Zuletzt aktualisiert: 14. Dezember 2026*

@@ -15,7 +15,7 @@
     <h1 class="page-title mb-1">{{ words.of(post).titleFor(language()) }}</h1>
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       @if (publisher()) {
-        <span class="small text-body-secondary text-break" [title]="t('play.feed.publisher') || 'Publisher'"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ publisher() }}</span>
+        <span class="small text-body-secondary text-break" [title]="t('play.feed.publisher') || 'Publisher'"><i class="bi bi-person-circle me-1" aria-hidden="true"></i><app-account-link [id]="item()?.data?.ownerUid" [name]="publisher()" /></span>
       }
       @if (mayEdit()) {
         <a class="btn btn-main btn-outline-primary ms-auto" [routerLink]="[editPath, post.id]"><i class="bi bi-pencil" aria-hidden="true"></i>{{ t('play.post.edit') || 'Edit the post' }}</a>

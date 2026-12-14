@@ -93,7 +93,7 @@ describe("the dialogs of play-have-account", () => {
   it("has the main menu on the pages that browse, without the entry of the page that is open, and no Filter in it (the funnel is on the home page)", () => {
     const menus = front("helper/menus.ts");
     expect(menus).toContain("(user ? [BRAND, MY_STUFF, PACKAGES, ALL_ROUNDS] : [BRAND, ADD_PICTURE, ALL_ROUNDS])");
-    expect(menus).toContain("export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, HOME_INFO, ...mainTail(user)];");
+    expect(menus).toContain("export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, SHARE_APP, HOME_INFO, ...mainTail(user)];");
     expect(menus).toContain("export const packagesMenu: PlayMenu = browseMenu(PACKAGES);"); // no Packages (it is that page)
     expect(menus).toContain("[...TOP, ...mainEntries(user).filter((entry) => entry !== BRAND && entry !== leaving), HELP, ...mainTail(user)];"); // no Preferences on any of the pages that browse
     expect(menus).toContain("export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);");

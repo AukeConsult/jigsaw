@@ -13,6 +13,7 @@ import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { PackageCovers, postContext } from '../../../app/jigsaw/post-markdown';
 import { FeedItems, InfoItem } from '../../../app/models/shared/feed-item';
 import { FEED_PATHS } from '../feed/feed-kind';
+import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
 
 /**
  * The page of the route `/play/post/:id`, where the tile of a post leads: **a post**, its title in the language that is chosen and the whole text below (the tile shows the start of the text, so the page does not repeat it) (Markdown, drawn by `renderMarkdown`, which here may also
@@ -22,7 +23,7 @@ import { FEED_PATHS } from '../feed/feed-kind';
  */
 @Component({
   selector: 'play-post',
-  imports: [TranslocoDirective, RouterLink],
+  imports: [TranslocoDirective, RouterLink, AccountLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './post.html',

@@ -40,7 +40,7 @@
             <div class="fw-semibold text-truncate" [title]="card.title">{{ card.title }}</div>
             <div class="small text-body-secondary text-truncate">
               @if (card.owner) {
-                <i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ card.owner }}
+                <i class="bi bi-person-circle me-1" aria-hidden="true"></i><app-account-link [alias]="card.owner" [name]="card.owner" />
               }
               @if (card.pictures !== undefined) {
                 <span class="ms-2"><i class="bi bi-images me-1" aria-hidden="true"></i>{{ card.pictures }}</span>

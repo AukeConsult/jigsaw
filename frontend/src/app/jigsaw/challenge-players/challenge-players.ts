@@ -2,6 +2,7 @@ import { Component, input } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { PlaySpec } from '../../models/shared/play';
 import { clockOf } from '../duration';
+import { AccountLink } from '../account-link/account-link';
 
 /**
  * **The results of a challenge, one line for each player** (the place, the player and the time, the best first: the order is the caller's, `Challenges.ranked`). The card of a challenge shows the top three of them in the tiny size; the page of
@@ -9,7 +10,7 @@ import { clockOf } from '../duration';
  */
 @Component({
   selector: 'app-challenge-players',
-  imports: [TranslocoDirective],
+  imports: [TranslocoDirective, AccountLink],
   providers: [provideTranslocoScope('play', 'jigsawPage')],
   host: { class: 'challenge-players d-block' },
   templateUrl: './challenge-players.html',
