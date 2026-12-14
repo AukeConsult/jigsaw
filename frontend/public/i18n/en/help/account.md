@@ -6,9 +6,9 @@ Who is playing now, and what belongs to that account.
 - An account with a sign-in can also add **Links** to its pages on social media or a web site: paste an address and press **Add**. Everybody sees them on your pages. For Facebook, **Open my Facebook profile** takes you to the address to copy.
 - **Switch account**, at the top: when several people play on the same device.
 - **Other account options**, in the box of your sign-in: **Add an account from another sign-in** (you type its code) and **Make a new account**.
-- **Lock this account with a sign-in**, so only you can use it. Until then the account is open: anybody can pick it, see everything in it and delete it.
+- **Lock this account with a sign-in**, so only you can use it. Until then the account is open: anybody can pick it, see everything in it and delete it. It also gives the account a page of its own that others can visit.
 - **Add another sign-in**, under **Sign-in** on a locked account: you get a code. **Copy link** and open it on the other device, or type the code there (**I have a code** on the sign-in page). The code is all that is needed.
 - **Sign out**, under **Sign-in**: you go back to the account you had before you logged on, the one without a name, with what you did there.
 - **Delete my account**, at the bottom of an account with a name: removes the account with its pictures and games, for good. You are told what goes and asked first.
 - Without an account you are asked one question at a time. **Do you have an account?** **I have an account**: **Log in with email or Google**, or **Use my guest account** and press your name. **I have no account**: **Make a guest account** (you say your name, and if somebody open already has it you are asked whether that is you) or **Make an account with a login**. Or **Continue anonymously**. A guest account is open: anybody who knows your name can use it. **Back** goes to the question before.
-- Changing your alias, when you have added pictures or packages, is asked about first: it changes your public link.
+- On an account with a sign-in, changing your alias, when you have added pictures or packages, is asked about first: it changes your public link.

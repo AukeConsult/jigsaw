@@ -6,6 +6,7 @@ import { pictureFromFile } from './account-picture';
 import { FeedService } from './feed.service';
 import { JigsawService } from './jigsaw.service';
 import { JigsawUserService } from './jigsaw-user.service';
+import { AccountLimits } from '../models/shared/account-limits';
 
 /** how long the account form waits after the last change before it saves it */
 const EDIT_PAUSE_MS = 800;
@@ -13,7 +14,7 @@ const EDIT_PAUSE_MS = 800;
 /**
  * Editing the account that plays, on the page of the account (`/play/account`): the form has the alias, the name, a picture, a text about oneself, links and a country, and **saves by itself** a pause after the
  * last change (there is no Save and nothing to press: what is waiting is saved when the form is closed or the page is left, `close`).
- * **The one thing that is asked first is a new alias of an account that has added pictures or packages**: it stops addresses from working, so it waits for a yes (`aliasWarning`). Nothing is saved while the name is empty, or the alias is not allowed or, when it is a new one, has not been looked up and found free.
+ * **The one thing that is asked first is a new alias of an account with a page of its own that has added pictures or packages**: it stops addresses from working, so it waits for a yes (`aliasWarning`). Nothing is saved while the name is empty, or the alias is not allowed or, when it is a new one, has not been looked up and found free.
  * The page shows the fields and calls this; it provides its own, so it starts new each time the page is opened.
  */
 @Injectable()
@@ -47,7 +48,7 @@ export class AccountEdit {
   /** the alias in the form is not saved: it stops addresses that may have been given out, and there is no yes yet */
   private readonly held = computed(() => {
     const current = this.users.user()?.username ?? '';
-    return JigsawUsers.changesAddress(current, this.username()) && JigsawUsers.normalised(this.username()) !== this.agreed() && this.active() !== false;
+    return AccountLimits.hasFeed(this.users.user()) && JigsawUsers.changesAddress(current, this.username()) && JigsawUsers.normalised(this.username()) !== this.agreed() && this.active() !== false;
   });
   /** the person is told what the new alias stops from working, and asked: only for an alias that can be had */
   readonly aliasWarning = computed(() => this.held() && this.active() === true && this.usernameCheck() === 'free');

@@ -6,9 +6,9 @@ Wie er nu speelt en wat bij dat account hoort.
 - Een account met aanmelding kan ook **Links** toevoegen naar eigen pagina’s op sociale media of een website: plak een adres en druk op **Toevoegen**. Iedereen ziet ze op je pagina’s. Voor Facebook brengt **Mijn Facebook-profiel openen** je naar het adres om te kopiëren.
 - **Account wisselen**, bovenaan: als meer mensen op hetzelfde apparaat spelen.
 - **Andere accountopties**, in het vak van je inlog: **Een account van een andere inlog toevoegen** (je typt de code) en **Een nieuw account maken**.
-- **Dit account vergrendelen met een inlog**, zodat alleen jij het kunt gebruiken. Tot dan is het account open: iedereen kan het kiezen, alles erin zien en het verwijderen.
+- **Dit account vergrendelen met een inlog**, zodat alleen jij het kunt gebruiken. Tot dan is het account open: iedereen kan het kiezen, alles erin zien en het verwijderen. Het account krijgt dan ook een eigen pagina die anderen kunnen bezoeken.
 - **Nog een login toevoegen**, onder **Inloggen** bij een vergrendeld account: je krijgt een code. **Link kopiëren** en open die op het andere apparaat, of typ daar de code (**Ik heb een code** op de inlogpagina). Alleen de code is nodig.
 - **Uitloggen**, onder **Inloggen**: je gaat terug naar het account dat je had voordat je inlogde, dat zonder naam, met wat je daar deed.
 - **Mijn account verwijderen**, onderaan: verwijdert het account met zijn afbeeldingen en spellen, definitief. Je hoort eerst wat er verdwijnt en het wordt je gevraagd.
 - Zonder account krijg je één vraag tegelijk. **Heb je een account?** **Ik heb een account**: **Inloggen met e-mail of Google**, of **Mijn gastaccount gebruiken** en op je naam drukken. **Ik heb geen account**: **Een gastaccount maken** (je zegt je naam, en als een open account die al heeft, word je gevraagd of jij dat bent) of **Een account met een login maken**. Of **Anoniem doorgaan**. Een gastaccount is open: iedereen die je naam kent, kan het gebruiken. **Terug** gaat naar de vraag ervoor.
-- Wijzig je de alias nadat je afbeeldingen of pakketten hebt toegevoegd, dan wordt eerst om bevestiging gevraagd: je openbare link verandert.
+- Bij een account met login: wijzig je de alias nadat je afbeeldingen of pakketten hebt toegevoegd, dan wordt eerst om bevestiging gevraagd: je openbare link verandert.

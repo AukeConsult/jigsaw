@@ -6,9 +6,9 @@ Quem está a jogar agora e o que pertence a essa conta.
 - Uma conta com sessão pode também adicionar **Ligações** para as suas páginas nas redes sociais ou um sítio web: cole um endereço e prima **Adicionar**. Todos as veem nas suas páginas. No Facebook, **Abrir o meu perfil do Facebook** leva-o ao endereço a copiar.
 - **Mudar de conta**, no topo: quando várias pessoas jogam no mesmo dispositivo.
 - **Outras opções de conta**, na caixa do seu início de sessão: **Adicionar uma conta de outro início de sessão** (escreve o código) e **Criar uma conta nova**.
-- **Bloquear esta conta com um início de sessão**, para que só você a possa usar. Até lá, a conta está aberta: qualquer pessoa a pode escolher, ver tudo o que contém e eliminá-la.
+- **Bloquear esta conta com um início de sessão**, para que só você a possa usar. Até lá, a conta está aberta: qualquer pessoa a pode escolher, ver tudo o que contém e eliminá-la. A conta passa também a ter uma página própria que outros podem visitar.
 - **Adicionar outro início de sessão**, em **Início de sessão** numa conta bloqueada: recebe um código. **Copiar ligação** e abra-a no outro dispositivo, ou escreva lá o código (**Tenho um código** na página de início de sessão). Só é preciso o código.
 - **Terminar sessão**, em **Início de sessão**: volta à conta que tinha antes de entrar, a que não tem nome, com o que fez nela.
 - **Eliminar a minha conta**, no fundo de uma conta com nome: remove a conta com as suas imagens e os seus jogos, definitivamente. Antes, é-lhe dito o que desaparece e é-lhe pedida confirmação.
 - Sem conta, é-lhe feita uma pergunta de cada vez. **Tem uma conta?** **Tenho uma conta**: **Iniciar sessão com e-mail ou Google** ou **Usar a minha conta de convidado** e prima o seu nome. **Não tenho conta**: **Criar uma conta de convidado** (diz o seu nome e, se alguém aberto já o tiver, é-lhe perguntado se é você) ou **Criar uma conta com início de sessão**. Ou **Continuar anonimamente**. Uma conta de convidado é aberta: qualquer pessoa que saiba o seu nome a pode usar. **Voltar** regressa à pergunta anterior.
-- Se alterar o alias depois de ter adicionado imagens ou pacotes, é-lhe perguntado primeiro: altera a sua ligação pública.
+- Numa conta com início de sessão, se alterar o alias depois de ter adicionado imagens ou pacotes, é-lhe perguntado primeiro: altera a sua ligação pública.
