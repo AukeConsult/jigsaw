@@ -120,7 +120,7 @@ export class JigsawUsers {
   }
 
   /** The first words of the app's own addresses under `/play` (`play.routes.ts`; a test compares the two): no account may take one as its alias, since `/play/<alias>/…` is to be the account's own. */
-  static readonly PAGE_NAMES: readonly string[] = ['account', 'challenge', 'challengeview', 'info', 'jigsaw', 'license', 'list', 'mine', 'package', 'packages', 'picture', 'pictureview', 'post', 'prefs', 'round', 'rounds'];
+  static readonly PAGE_NAMES: readonly string[] = ['account', 'challenge', 'challengeview', 'info', 'jigsaw', 'license', 'list', 'mine', 'package', 'picture', 'pictureview', 'post', 'prefs', 'round', 'rounds'];
 
   /** Whether an alias would clash with an address: a page of the app, or one with a slash in it, which an address reads as two words. Such a one counts as taken. */
   static clashes(alias: string): boolean {

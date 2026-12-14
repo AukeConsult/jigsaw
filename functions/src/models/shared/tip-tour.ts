@@ -23,10 +23,9 @@ export const TIP_STEPS = {
   takePhoto: { icon: 'bi-camera', target: 'photo', english: 'Take a photo opens the camera at once and makes a picture of what you shoot.' },
   logonIcon: { icon: 'bi-person-circle', target: 'logon', english: 'You can play without an account, but what you make without one is removed after 30 days. Press the person icon to log on or make an account to keep it and to share.' },
   help: { icon: 'bi-question-circle', target: 'help', english: 'Help explains this page: what it is for and what you can do on it.' },
-  packagesMenu: { icon: 'bi-box-seam', target: 'packages', english: 'Packages are collections of pictures that publishers offer, free or for a price. Open one to add it to yours.' },
   edges: { icon: 'bi-bounding-box', target: 'toggle-edges', english: 'Edges only shows just the corner and edge pieces in the scroller, so you can build the frame first.' },
   card: { icon: 'bi-image', target: 'card', english: 'Press a picture to play it as a puzzle.' },
-  quick: { icon: 'bi-heart', target: 'quick', english: 'Show only your favorites, the solved or the starred pictures or what you follow, choose how big the tiles are, and open the filter with the funnel.' },
+  quick: { icon: 'bi-heart', target: 'quick', english: 'Show only your favorites, the solved or the starred pictures, what you follow or the packages, choose how big the tiles are, and open the filter with the funnel.' },
   mine: { icon: 'bi-person-lines-fill', target: 'mine', english: 'My stuff has your pictures, your games and your packages.' },
   add: { icon: 'bi-plus-lg', target: 'add', english: 'Add a picture of your own and make it a puzzle.' },
   startPlaying: { icon: 'bi-play-fill', target: 'start', english: 'Press Start playing to begin a game of this picture.' },
@@ -40,7 +39,6 @@ export const TIP_STEPS = {
   details: { icon: 'bi-list-check', target: 'toggle-details', english: 'See the time and how many pieces are in place, and reset or delete the game.' },
   otherList: { icon: 'bi-trophy', target: 'other-list', english: 'This button goes between the games and the challenges. Press a game to see its picture.' },
   takeChallenge: { icon: 'bi-trophy', target: 'take-challenge', english: 'Press Take the challenge to play the same pieces and beat their time.' },
-  packageTile: { icon: 'bi-box-seam', english: 'Press a package to see its pictures and add it to yours.' },
   accountShare: { icon: 'bi-share', target: 'account-banner', english: 'This is one account: its pictures, packages and games. Share sends others here.' },
   getPackage: { icon: 'bi-box-seam', english: 'Add the package to your pictures to open and play what is in it.' },
   signIn: { icon: 'bi-person-circle', english: 'Sign in or make an account, so that your pictures and games are kept and can be shared.' },
@@ -72,7 +70,7 @@ const MENU: readonly TipId[] = ['home', 'adjust', 'help'];
  * a posted link. **A page with a menu starts with the home button and the menu; a page with none (the welcome of a picture) has only what is on it; a challenge has two addresses, with and without a menu, and what is not on the screen is left out.** **Every page has a tour** (the welcome splash too, with words only).
  */
 const TOURS: Readonly<Record<string, readonly TipId[]>> = {
-  list: ['home', 'menu', 'adjust', 'help', 'card', 'quick', 'packagesMenu', 'mine', 'add', 'rounds', 'logonIcon'],
+  list: ['home', 'menu', 'adjust', 'help', 'card', 'quick', 'mine', 'add', 'rounds', 'logonIcon'],
   info: [...MENU, 'infoMenu'],
   pictureview: ['startPlaying'],
   challenge: [...MENU, 'takeChallenge'],
@@ -85,7 +83,6 @@ const TOURS: Readonly<Record<string, readonly TipId[]>> = {
   round: [...MENU, 'pieces', 'visibility', 'startRound'],
   rounds: [...MENU, 'otherList', 'challenge'],
   jigsaw: [...MENU, 'board', 'helperPicture', 'edges', 'look', 'details'],
-  packages: [...MENU, 'packageTile'],
   package: [...MENU, 'getPackage'],
   post: [...MENU],
   'mine/addpicture': [...MENU, 'takePhoto', 'file', 'pictureVisibility', 'save'],

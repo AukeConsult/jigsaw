@@ -131,12 +131,13 @@ export class PlayCards implements OnInit {
         void this.load(1);
       });
     });
-    // the heart Favorites on the top of the page: the list is asked for again, from the first page
+    // a switch on the top of the page (the heart, the check, the star, the bookmark, the box): the list is asked for again, from the first page
     effect(() => {
       this.view.favorites();
       this.view.solved();
       this.view.starred();
       this.view.followed();
+      this.view.packages();
       this.language(); // (the words come only in the language that is chosen: another language asks for the page again)
       untracked(() => {
         if (this.started) void this.load(1);
@@ -186,10 +187,11 @@ export class PlayCards implements OnInit {
     try {
       const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}), ...(this.view.followed() ? { followed: true as const } : {}) }; // only the favorites, the solved or the followed ones of the user, when the heart, the check or the bookmark says so (nobody plays: none, so everything)
       const account = this.account();
+      const question = this.view.packages() ? JigsawFilters.packagesOnly(asked) : asked;
       const found = await this.feed.home(
         account
           ? { account, page, limit: this.pageSize, ...(this.packagesOnly() ? { kinds: ['package'] } : {}) }
-          : { ...(JigsawFilters.query(listQuestion(asked, !!this.users.acting()), page, this.pageSize) as JigsawSearchRequest), seed: this.seed },
+          : { ...(JigsawFilters.query(listQuestion(question, !!this.users.acting()), page, this.pageSize) as JigsawSearchRequest), seed: this.seed },
       );
       if (ticket !== this.ticket) return;
       this.page = page;

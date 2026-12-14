@@ -96,8 +96,6 @@ export interface FeedItemData {
   coverIds?: string[];
   /** **worked out, never kept nor sent**: where the pictures anybody may see in a package are from, set by the service while it looks for packages */
   pictureLocations?: Located[];
-  /** a package the account that reads has got (said by `GET /jigsaw-feed`, never saved): the home page does not list it */
-  had?: boolean;
   /** after how many pictures it comes (nothing: its kind says) */
   slot?: number;
   /** milliseconds since 1970: it is shown from and to this time (the day it is shown from, and the day it expires) */
@@ -377,11 +375,6 @@ export class PackageItem extends KeptItem {
     return [this.data, ...(this.data.pictureLocations ?? [])];
   }
 
-  /** the person has got the package (the answer about them says so) */
-  get had(): boolean {
-    return !!this.data.had;
-  }
-
   /**
    * **Whether the filter lets the package through.** It is looked for as a picture is: in one of the chosen categories (a category chosen finds its sub-categories too), with every word of the search text in its
    * words, in any language, and by who made it. It is a package, so **only when the kind Package is chosen or no kind is** (Picture and Ready jigsaw alone leave it out), and not when something is asked that a package can not have
@@ -585,7 +578,7 @@ export class FeedItems {
    * whoever may change it, who reads it by the routes of the editor. Only its owner and an admin are told who sees it, and only an admin the class. Only the fields named here go out: a new one does not until it is added.
    */
   static publicOf(data: FeedItemData, me?: string, admin = false): FeedItemData {
-    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'hasBody', 'icon', 'price', 'currency', 'categories', 'location', 'place', 'point', 'ownerUid', 'pictureCount', 'coverIds', 'had'] as const;
+    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'hasBody', 'icon', 'price', 'currency', 'categories', 'location', 'place', 'point', 'ownerUid', 'pictureCount', 'coverIds'] as const;
     const out = Object.fromEntries(shown.filter((field) => data[field] !== undefined).map((field) => [field, data[field]])) as unknown as FeedItemData;
     if (admin && data.grade) out.grade = data.grade;
     // who sees it is told to who may change that: its owner (private and owner public) and an admin

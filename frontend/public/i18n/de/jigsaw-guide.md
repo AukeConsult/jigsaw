@@ -10,7 +10,6 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - [Vor dem Puzzle](/play/info/help/round)
 - [Das Puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
-- [Pakete](/play/info/help/packages)
 - [Ein Paket](/play/info/help/package)
 - [Ein Beitrag](/play/info/help/post)
 - [Kontoseite](/play/info/help/account-page)

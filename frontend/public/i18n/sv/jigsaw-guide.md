@@ -10,7 +10,6 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 - [Före pusslet](/play/info/help/round)
 - [Pusslet](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
-- [Paket](/play/info/help/packages)
 - [Ett paket](/play/info/help/package)
 - [Ett inlägg](/play/info/help/post)
 - [Kontosida](/play/info/help/account-page)

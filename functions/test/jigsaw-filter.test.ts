@@ -178,3 +178,17 @@ describe("the type, a choice of a filter: picture, ready jigsaw, package", () =>
     expect(JigsawFilters.is(on({ kinds: ["private" as never] }))).toBe(false);
   });
 });
+
+describe("the packages button of the home page", () => {
+  const filter: JigsawFilter = { ...JigsawFilters.empty(), text: "wood", kinds: ["picture"], categories: ["nature"], owners: ["karin"], sizes: ["small"], difficulties: ["hard"], motives: ["hard"] };
+
+  it("asks for packages only, whatever kind is ticked, without the choices a package does not have, and keeps the rest", () => {
+    expect(JigsawFilters.query(JigsawFilters.packagesOnly(filter))).toEqual({ kinds: ["package"], categories: ["nature"], owners: ["karin"], text: "wood", page: 1 });
+  });
+
+  it("leaves the filter itself as it was", () => {
+    const before = structuredClone(filter);
+    JigsawFilters.packagesOnly(filter);
+    expect(filter).toEqual(before);
+  });
+});

@@ -35,12 +35,12 @@ import { Revealed } from '../../../app/load-more/revealed';
           </div>
         </section>
       } @empty {
-        <p class="text-body-secondary text-center py-4 mb-0">{{ t('play.feed.noneMine') || 'You have no packages yet.' }}</p>
+        <p class="text-body-secondary text-center py-4 mb-0">{{ t('play.feed.noneMine') || 'You have no packages yet. You find packages on the home page.' }}</p>
       }
       @if (revealed.hasMore()) {
         <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
       }
-      <div class="text-center"><a class="btn btn-outline-primary" routerLink="/play/packages"><i class="bi bi-box-seam me-1" aria-hidden="true"></i>{{ t('play.allPackages') || 'Packages' }}</a></div>
+      <div class="text-center"><a class="btn btn-outline-primary" routerLink="/"><i class="bi bi-house me-1" aria-hidden="true"></i>{{ t('play.owner.home') || 'Show home page' }}</a></div>
     }
   </main>`,
 })

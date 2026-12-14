@@ -10,7 +10,6 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 - [Antes del puzle](/play/info/help/round)
 - [El puzle](/play/info/help/jigsaw)
 - [Filtro](/play/info/help/prefs)
-- [Paquetes](/play/info/help/packages)
 - [Un paquete](/play/info/help/package)
 - [Una publicación](/play/info/help/post)
 - [Página de una cuenta](/play/info/help/account-page)

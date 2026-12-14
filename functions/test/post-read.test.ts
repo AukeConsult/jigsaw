@@ -176,8 +176,8 @@ describe("the press on the tile of a post", () => {
 
   it("leads to the page of the post, whatever route it also has; an information that is no post leads as before", () => {
     expect(tile({ hasBody: true }).action()).toEqual({ type: "route", to: "/play/post/t9" });
-    expect(tile({ hasBody: true, route: "/play/packages" }).action()).toEqual({ type: "route", to: "/play/post/t9" });
-    expect(tile({ route: "/play/packages" }).action()).toEqual({ type: "route", to: "/play/packages" });
+    expect(tile({ hasBody: true, route: "/play/rounds" }).action()).toEqual({ type: "route", to: "/play/post/t9" });
+    expect(tile({ route: "/play/rounds" }).action()).toEqual({ type: "route", to: "/play/rounds" });
     expect(tile({}).action()).toEqual({ type: "none" });
   });
 });

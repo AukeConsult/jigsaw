@@ -126,7 +126,7 @@ export class FeedEngine {
     const [read, followed] = await Promise.all([Promise.all(sources.documents.map((source) => source())), following]);
     const documents = read.flat() as Record<string, unknown>[];
     const theirs = (tile: FeedItem) => tile.kind === "package" && Follows.reaches(followed, (tile as PackageItem).data);
-    // only public tiles are on the home page: an owner public one is found elsewhere (the list of packages), a private one is its owner's, in their own lists, and a hidden one nobody's
+    // only public tiles are on the home page: an owner public one is found elsewhere (on its publisher's pages), a private one is its owner's, in their own lists, and a hidden one nobody's
     // (the page of one account has its front page and public packages, those the person has added too, and no information or offers)
     const shown: FeedItem[] = FeedItems.shown(documents, sources.now(), me).filter((tile) =>
       account ? tile.kind === "package" && (tile as PackageItem).data.ownerUid === account && !JigsawVisibilities.restricted((tile as PackageItem).data.visibility) : tile.isOnFrontPage || theirs(tile),

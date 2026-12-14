@@ -14,7 +14,6 @@ export const HELP_PAGES = [
   'rounds',
   'challenge',
   'jigsaw',
-  'packages',
   'package',
   'post',
   'mine/addpicture',

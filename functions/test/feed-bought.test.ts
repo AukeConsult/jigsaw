@@ -228,17 +228,7 @@ describe("the pictures of a package", () => {
   });
 });
 
-describe("the home page and a package that is got", () => {
-  it("says which packages the account has got, and keeps them on the list of all", async () => {
-    const { call, pack, get } = setup();
-    const id = await pack();
-    const tiles = async (as?: string) => (await call("get", "/jigsaw-feed", as)).body.items as FeedItemData[];
-    await get("plain", id);
-    expect((await tiles("plain")).find((t) => t.id === id)?.had).toBe(true);
-    expect((await tiles("other")).find((t) => t.id === id)?.had).toBeUndefined();
-    expect((await tiles()).find((t) => t.id === id)?.had).toBeUndefined();
-  });
-
+describe("a package that is got", () => {
   it("gives the packages the account has got, also one that is not on the home page any more", async () => {
     const { call, pack, get, words } = setup();
     const kept = await pack();
@@ -249,7 +239,6 @@ describe("the home page and a package that is got", () => {
     await call("put", `/jigsaw-packages/${gone}`, "pub").send({ ...words, visibility: "hidden" });
     const mine = async (as?: string) => (await call("get", "/jigsaw-feed/mine", as)).body.items as FeedItemData[];
     expect((await mine("plain")).map((t) => t.id).sort()).toEqual([kept, gone].sort());
-    expect((await mine("plain")).every((t) => t.had)).toBe(true);
     expect(await mine("other")).toEqual([]);
     expect(await mine()).toEqual([]);
   });
@@ -287,12 +276,6 @@ describe("the home page and a package that is got", () => {
     expect(FeedItems.publicOf(data, "karin")).toEqual({ id: "k", kind: "package", masterLanguage: "en", texts: [], ownerUid: "karin", visibility: "owner" });
     expect(FeedItems.publicOf(data, "leif")).not.toHaveProperty("visibility");
     expect(FeedItems.publicOf(data)).not.toHaveProperty("visibility");
-  });
-
-  it("says that the account has it (the model)", () => {
-    const tile = (had?: boolean) => FeedItems.of({ id: "k", kind: "package", masterLanguage: "en", texts: [{ language: "en", title: "Forests" }], ...(had ? { had } : {}) } as FeedItemData);
-    expect((tile() as PackageItem).had).toBe(false);
-    expect((tile(true) as PackageItem).had).toBe(true);
   });
 });
 

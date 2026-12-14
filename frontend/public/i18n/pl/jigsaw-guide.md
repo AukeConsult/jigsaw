@@ -10,7 +10,6 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 - [Przed układaniem](/play/info/help/round)
 - [Układanka](/play/info/help/jigsaw)
 - [Filtr](/play/info/help/prefs)
-- [Pakiety](/play/info/help/packages)
 - [Jeden pakiet](/play/info/help/package)
 - [Jeden wpis](/play/info/help/post)
 - [Strona konta](/play/info/help/account-page)

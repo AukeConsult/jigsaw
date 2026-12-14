@@ -22,7 +22,7 @@ describe("an alias and the addresses of the app", () => {
   });
 
   it("counts a page and a slash as a clash, in any capitals, and nothing else", () => {
-    for (const alias of ["mine", " Info ", "PACKAGES", "a/b", "a\\b"]) expect(JigsawUsers.clashes(alias), alias).toBe(true);
+    for (const alias of ["mine", " Info ", "PACKAGE", "a/b", "a\\b"]) expect(JigsawUsers.clashes(alias), alias).toBe(true);
     for (const alias of ["karin", "minee", "info-1", "my list"]) expect(JigsawUsers.clashes(alias), alias).toBe(false);
   });
 

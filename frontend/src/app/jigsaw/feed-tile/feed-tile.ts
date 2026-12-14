@@ -41,8 +41,6 @@ export class FeedTile {
   private readonly tileSize = inject(PartSizeChoice).tileSize;
 
   readonly item = input.required<FeedItem>();
-  /** a package the account has got: the tile says so */
-  readonly had = input(false);
   /** a package: a small Share over the lower left corner of its picture (the pages of an account) */
   readonly share = input(false);
   /** what Share sends: the preview of the package, which leads to it under its account */

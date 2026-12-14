@@ -10,7 +10,6 @@
 - [パズルの前に](/play/info/help/round)
 - [パズル](/play/info/help/jigsaw)
 - [絞り込み](/play/info/help/prefs)
-- [パッケージ](/play/info/help/packages)
 - [1つのパッケージ](/play/info/help/package)
 - [1つの投稿](/play/info/help/post)
 - [アカウントのページ](/play/info/help/account-page)

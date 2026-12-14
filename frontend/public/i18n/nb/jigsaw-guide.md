@@ -10,7 +10,6 @@ Velg hva du vil lese om. **Hjelp**-knappen på en side åpner hjelpen for den si
 - [Før puslespillet](/play/info/help/round)
 - [Puslespillet](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
-- [Pakker](/play/info/help/packages)
 - [En pakke](/play/info/help/package)
 - [Ett innlegg](/play/info/help/post)
 - [Kontoside](/play/info/help/account-page)

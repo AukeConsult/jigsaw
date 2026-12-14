@@ -10,7 +10,6 @@ Choose what you want to read about. The **Help** button on a page opens the help
 - [Before the puzzle](/play/info/help/round)
 - [The puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
-- [Packages](/play/info/help/packages)
 - [One package](/play/info/help/package)
 - [One post](/play/info/help/post)
 - [Account page](/play/info/help/account-page)

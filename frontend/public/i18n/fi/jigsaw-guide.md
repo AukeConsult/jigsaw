@@ -10,7 +10,6 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 - [Ennen palapeliä](/play/info/help/round)
 - [Palapeli](/play/info/help/jigsaw)
 - [Suodatin](/play/info/help/prefs)
-- [Paketit](/play/info/help/packages)
 - [Yksi paketti](/play/info/help/package)
 - [Yksi julkaisu](/play/info/help/post)
 - [Tilin sivu](/play/info/help/account-page)

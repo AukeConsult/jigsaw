@@ -21,7 +21,7 @@ const statement = (name: string): string => {
 const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "aroundAccount", "pictureMenu", "roundMenu", "mineMenu", "publishMenu"];
 /** the menus of the account page and of the pages under it, made by `aroundAccount`, which has Back */
 const ACCOUNT = ["accountMenu", "accountSubMenu"];
-const BROWSING = ["packagesMenu", "packageMenu", "postMenu", "roundsMenu", "pictureRoundsMenu", "challengeMenu"];
+const BROWSING = ["packageMenu", "postMenu", "roundsMenu", "pictureRoundsMenu", "challengeMenu"];
 /** the home page (and what its menu is made of), the pages of an account (its home page), the puzzle, and the pages with no menu */
 const WITHOUT = ["mainEntries", "listMenu", "ownerMenu", "jigsawMenu", "nullMenu"];
 

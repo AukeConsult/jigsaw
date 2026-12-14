@@ -10,7 +10,6 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 - [Vóór de puzzel](/play/info/help/round)
 - [De puzzel](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
-- [Pakketten](/play/info/help/packages)
 - [Eén pakket](/play/info/help/package)
 - [Eén bericht](/play/info/help/post)
 - [Accountpagina](/play/info/help/account-page)

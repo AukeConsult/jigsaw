@@ -447,10 +447,7 @@ export function jigsawFeedRouter(
   const sent = async (item: ReturnType<typeof FeedItems.of>, me: string | undefined) => sentTile(item, pictures, random, me, await isAdmin(me));
   router.get("/", async (req, res) => {
     const me = askerOf(req);
-    const items = await read(me);
-    // the packages the person has got say so (asked only when there is a package to ask about)
-    const mine = access && me && items.some((i) => i.kind === "package") ? await access.ids(me) : new Set<string>();
-    res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), ...(item.kind === "package" && mine.has(item.id) ? { had: true } : {}) }))) });
+    res.json({ items: await Promise.all((await read(me)).map((item) => sent(item, me))) });
   });
   /** a package a person has got, also when it is not on the home page any more (null: it is deleted) */
   const keptPackage = async (id: string) => {
@@ -465,7 +462,7 @@ export function jigsawFeedRouter(
     const shown = ids.length ? await read(me) : [];
     const found = await Promise.all(ids.map(async (id) => shown.find((i) => i.kind === "package" && i.id === id) ?? (await keptPackage(id))));
     const items = found.filter((item): item is NonNullable<typeof item> => !!item);
-    res.json({ items: await Promise.all(items.map(async (item) => ({ ...(await sent(item, me)), had: true }))) });
+    res.json({ items: await Promise.all(items.map((item) => sent(item, me))) });
   });
   router.get("/package/:id", async (req, res) => {
     const me = askerOf(req);

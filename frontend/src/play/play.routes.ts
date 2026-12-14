@@ -4,7 +4,7 @@ import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
 import { adminOnlyGuard } from '../app/admin/admin.guard';
 import { packageEditorGuard, publisherGuard } from '../app/jigsaw/publisher.guard';
 import { verifiedGuard } from '../app/jigsaw/verified.guard';
-import { accountMenu, accountSubMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, challengeMenu, pictureMenu, roundMenu, mineMenu, packageMenu, packagesMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu, ownerMenu } from './helper/menus';
+import { accountMenu, accountSubMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, challengeMenu, pictureMenu, roundMenu, mineMenu, packageMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu, ownerMenu } from './helper/menus';
 import { PlayMine } from './pages/mine/mine';
 import { PlayOwner } from './pages/owner/owner';
 import { PlayAccount } from './pages/account/account';
@@ -12,7 +12,6 @@ import { PlayAddPicture } from './pages/add-picture/add-picture';
 import { PlayMany } from './pages/many/many';
 import { PlayPackage } from './pages/package/package';
 import { PlayPost } from './pages/post/post';
-import { PlayPackages } from './pages/packages/packages';
 import { PlayMyPackages } from './pages/my-packages/my-packages';
 import { PlayFollowing } from './pages/following/following';
 import { PlayPackagePictures } from './pages/package-edit/pictures/package-pictures';
@@ -80,7 +79,6 @@ export const PLAY_ROUTES: Routes = [
       { path: 'rounds', component: PlayRounds, title: 'Games', data: { menu: roundsMenu, help: helpPage('rounds') } }, // everybody's public rounds
       { path: 'challengeview/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: nullMenu, help: helpPage('challenge'), outside: true } }, // where a shared challenge link leads: the challenge, with no menu
       { path: 'challenge/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: challengeMenu, help: helpPage('challenge') } }, // the same page inside the app (Take challenge on a game), with a menu
-      { path: 'packages', component: PlayPackages, title: 'All packages', data: { menu: packagesMenu, help: helpPage('packages') } }, // every package there is to get, as tiles
       { path: 'package/:id', component: PlayPackage, title: 'Package', data: { menu: packageMenu, help: helpPage('package') } }, // where a package tile of the home page leads: the package and its pictures
       { path: 'post/:id', component: PlayPost, title: 'Post', data: { menu: postMenu, help: helpPage('post') } }, // where the tile of a post leads: the whole post
       { path: 'prefs', component: PlayPrefs, title: 'Picture preferences', data: { menu: pageMenu, help: helpPage('prefs') } },

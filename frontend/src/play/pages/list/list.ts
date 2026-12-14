@@ -11,6 +11,7 @@ import { FavoritesSwitch } from '../../../app/jigsaw/favorites-switch/favorites-
 import { SolvedSwitch } from '../../../app/jigsaw/solved-switch/solved-switch';
 import { StarredSwitch } from '../../../app/jigsaw/starred-switch/starred-switch';
 import { FollowedSwitch } from '../../../app/jigsaw/followed-switch/followed-switch';
+import { PackagesSwitch } from '../../../app/jigsaw/packages-switch/packages-switch';
 import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
 import { TileDetailsSwitch } from '../../../app/jigsaw/tile-details-switch/tile-details-switch';
 import { PlayFilterChoices } from '../../components/filter-choices/filter-choices';
@@ -18,13 +19,13 @@ import { PlayListFilter } from '../../play-list-filter';
 import { ListView } from '../../list-view';
 
 /**
- * The page of the route `/list`, the home page: the picture list, as the cards of the jigsaws, newest first (the component `play-cards`), with **quick choices above it, only icons: the heart that lists only the favorites (`app-favorites-switch`), the green check that lists only the solved ones (`app-solved-switch`), the star (`app-starred-switch`), the bookmark that lists only what is followed (`app-followed-switch`), how much the tiles tell (`app-tile-details-switch`), the tile size (`app-tile-size-switch`) and the funnel that opens the filter as a dropdown under them (`play-filter-choices`, the same choices as the Filter page; open or closed is kept on the device, `play.filterOpen`)**, and, on the top, **the band of the rounds that are going** (`app-my-rounds`: only the rounds that are
+ * The page of the route `/list`, the home page: the picture list, as the cards of the jigsaws, newest first (the component `play-cards`), with **quick choices above it, only icons: the heart that lists only the favorites (`app-favorites-switch`), the green check that lists only the solved ones (`app-solved-switch`), the star (`app-starred-switch`), the bookmark that lists only what is followed (`app-followed-switch`), the box that lists only the packages (`app-packages-switch`), how much the tiles tell (`app-tile-details-switch`), the tile size (`app-tile-size-switch`) and the funnel that opens the filter as a dropdown under them (`play-filter-choices`, the same choices as the Filter page; open or closed is kept on the device, `play.filterOpen`)**, and, on the top, **the band of the rounds that are going** (`app-my-rounds`: only the rounds that are
  * going, each a picture that opens its puzzle). The band is always there while the user has rounds going (it shows nothing otherwise). A press on a card opens its puzzle
  * (`/play/jigsaw/:id`), or, for a picture, the start of a round.
  */
 @Component({
   selector: 'play-list',
-  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch],
+  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -33,10 +34,10 @@ import { ListView } from '../../list-view';
       <section class="mb-4" [attr.aria-label]="t('play.jigsaws') || 'Jigsaws'">
         <!-- everybody knows these are jigsaws: the heading is only for a screen reader -->
         <h2 class="visually-hidden">{{ t('play.jigsaws') || 'Jigsaws' }}</h2>
-        <!-- quick choices, only icons: which pictures (the funnel with the filter, the heart, the check, the star and the bookmark, together in one frame that is blue while any of them is on), how much the tiles tell and the size of the tiles (the same choices as in the preferences).
+        <!-- quick choices, only icons: which pictures (the funnel with the filter, the heart, the check, the star, the bookmark and the box, together in one frame that is blue while any of them is on), how much the tiles tell and the size of the tiles (the same choices as in the preferences).
              The room between the groups is wider than between the icons of one group, so the groups can be told apart; on a narrow screen the frames wrap to a second line (right-aligned) and the gaps are smaller, so nothing is cut off -->
         <div class="d-flex flex-wrap align-items-center justify-content-end gap-1 gap-sm-4 mb-2" data-tip="quick">
-          <!-- everything that filters the list is in one frame: the funnel (the dropdown with the choices), the heart, the check, the star and the bookmark. The frame is lit (blue) while any of them is on, the funnel itself only while a choice of the dropdown is made -->
+          <!-- everything that filters the list is in one frame: the funnel (the dropdown with the choices), the heart, the check, the star, the bookmark and the box. The frame is lit (blue) while any of them is on, the funnel itself only while a choice of the dropdown is made -->
           <div class="quick-frame d-flex align-items-center gap-3 gap-sm-4 px-3 py-1" [class.is-lit]="filtering()">
             <div class="segmented" role="group">
               <input id="quick-filter" type="checkbox" class="btn-check" autocomplete="off" [checked]="filterOpen()" [attr.aria-expanded]="filterOpen()" [attr.aria-label]="t('play.picturePreferences') || 'Filter'" (change)="filterOpen.set($any($event.target).checked)">
@@ -46,6 +47,7 @@ import { ListView } from '../../list-view';
             <app-solved-switch [(only)]="view.solved" />
             <app-starred-switch [(only)]="view.starred" />
             <app-followed-switch [(only)]="view.followed" />
+            <app-packages-switch [(only)]="view.packages" />
           </div>
           <!-- how the tiles look (what they tell and how big they are) in a frame of the same kind -->
           <div class="quick-frame d-flex align-items-center gap-3 gap-sm-4 px-3 py-1">
@@ -80,8 +82,8 @@ export class PlayList {
   /** a choice of the dropdown is made: the funnel says so even while the choices are closed */
   private readonly filter = inject(PlayListFilter);
   protected readonly filterOn = computed(() => JigsawFilters.isOn(this.filter.filter()));
-  /** any of the five that filter the list is on (the dropdown, the heart, the check, the star, the bookmark): the frame round them says so */
-  protected readonly filtering = computed(() => this.filterOn() || this.view.favorites() || this.view.solved() || this.view.starred() || this.view.followed());
+  /** any of the six that filter the list is on (the dropdown, the heart, the check, the star, the bookmark, the box): the frame round them says so */
+  protected readonly filtering = computed(() => this.filterOn() || this.view.favorites() || this.view.solved() || this.view.starred() || this.view.followed() || this.view.packages());
 
   /** the choices that are on, in the order of their icons, for the line under them */
   protected readonly chosen = computed(() =>
@@ -91,6 +93,7 @@ export class PlayList {
       { key: 'solved', english: 'solved', on: this.view.solved() },
       { key: 'starred', english: 'two finished games or more', on: this.view.starred() },
       { key: 'followed', english: 'what you follow', on: this.view.followed() },
+      { key: 'packages', english: 'packages', on: this.view.packages() },
     ].filter((c) => c.on),
   );
 

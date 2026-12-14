@@ -172,6 +172,14 @@ export class JigsawFilters {
     return JigsawFilters.isOn(filter) ? filter : null;
   }
 
+  /**
+   * **The filter as the home page's packages button asks it** (the box on the top of the page): only packages, whatever kind is ticked, and **without the choices a package does not have** (size, difficulty, motive),
+   * which would leave none. Everything else that is chosen (words, categories, where from, who made it) still narrows. The filter itself is not changed: this is only what is asked.
+   */
+  static packagesOnly(filter: JigsawFilter): JigsawFilter {
+    return { ...filter, kinds: ['package'], sizes: [], difficulties: [], motives: [] };
+  }
+
   /** What the search is asked for this filter: a list that is empty, and a text with no words, are left out. */
   static query(filter: JigsawFilter, page = 1, limit?: number): Partial<JigsawQuery> {
     const text = filter.text.trim();

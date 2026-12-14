@@ -10,7 +10,6 @@ Choisis ce que tu veux lire. Le bouton **Aide** d’une page ouvre l’aide de c
 - [Avant le puzzle](/play/info/help/round)
 - [Le puzzle](/play/info/help/jigsaw)
 - [Filtre](/play/info/help/prefs)
-- [Packs](/play/info/help/packages)
 - [Un pack](/play/info/help/package)
 - [Une publication](/play/info/help/post)
 - [Page d’un compte](/play/info/help/account-page)

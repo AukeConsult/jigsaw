@@ -1053,18 +1053,6 @@ small,
   margin-inline: auto;
 }
 
-.have-mark {
-  // a small blue ring with a check, in the top right corner of a package's picture: the account has the package (the box is the size of the other marks, `.tile-marks`)
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 2px solid var(--bs-primary);
-  background: color-mix(in srgb, var(--bs-body-bg) 85%, transparent);
-  color: var(--bs-primary);
-  box-shadow: var(--bs-box-shadow-sm);
-}
-
 .solved-mark {
   // a small green round mark with a check, in the top right corner of a card's picture (right: 0.25rem from the edge, or left of the heart: its size and place are set with the other marks, `.tile-marks`)
   right: 0;
@@ -1077,7 +1065,7 @@ small,
   box-shadow: var(--bs-box-shadow-sm);
 }
 
-// **The marks on a picture tile (the star, the check of a solved one, the heart, the lock) are as big as the mark of a package in the other corner** (a `.badge`: its width, from the badge's own size), all one box, and
+// **The marks on a picture tile (the star, the check of a solved one, the heart, the lock) are all as big as a badge** (a `.badge`: its width, from the badge's own size), all one box, and
 // follow the size of the text as it does. Where a narrow picture has no room side by side, the check goes under the heart.
 .tile-marks {
   --app-mark-size: calc(var(--app-fs-tiny) * 0.85 * 2.1); // the badge: an icon of 1em and 0.55em of room on each side
@@ -1089,8 +1077,7 @@ small,
 
   // every mark is the same box, whatever is in it (a square button, or the round check)
   .btn-overlay,
-  .solved-mark,
-  .have-mark {
+  .solved-mark {
     display: inline-flex;
     align-items: center;
     justify-content: center;
