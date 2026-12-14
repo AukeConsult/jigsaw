@@ -1,7 +1,7 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
 import { DocumentStore, documentStore, findById, patchById } from "../common/document-store";
-import { AiUsage, FeedItemData, FeedItemInput, FeedItems, Grades, JIGSAW, JIGSAW_LANGUAGES, JigsawIndex, JigsawLanguages, JigsawSummary, POST_IMAGE_GRACE_MS, POST_IMAGES_MAX, PostBodies, PostBody, JigsawVisibilities, PackageFieldChange, StoredFeedKind, SUMMARY_FIELDS, TokenUsages, UserLevels } from "../models";
+import { AiUsage, FeedItemData, FeedItemInput, FeedItems, Grades, JIGSAW, JIGSAW_LANGUAGES, JigsawIndex, JigsawLanguages, JigsawSummary, POST_IMAGE_GRACE_MS, POST_IMAGES_MAX, PostBodies, PostBody, JigsawVisibilities, PackageFieldChange, StoredFeedKind, SUMMARY_FIELDS, TokenUsages, UserLevels, PackageItem, FeedItem } from "../models";
 import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { Translator } from "./translator";
 import { randomBytes } from "crypto";
@@ -410,6 +410,15 @@ export async function sentTile(item: ReturnType<typeof FeedItems.of>, pictures: 
   if (item.kind !== "package" || !pictures) return told;
   const found = shownPictures(await pictures.list(item.id));
   return { ...told, pictureCount: found.length, coverIds: sampled(found, COVER_IDS, random).map((p) => p.id) };
+}
+
+/** A package with the places of the pictures anybody may see in it, so it is found by those too (`PackageItem.places`); they are never sent (`publicOf`). Any other tile as it is. */
+export async function withPictureLocations(item: FeedItem, pictures: PackagePictures): Promise<FeedItem> {
+  if (item.kind !== "package") return item;
+  const inside = shownPictures(await pictures.list(item.id))
+    .filter((p) => p.location)
+    .map(({ location, place, point }) => ({ location, place, point }));
+  return inside.length ? FeedItems.of({ ...(item as PackageItem).data, pictureLocations: inside }) : item;
 }
 
 /** What the page of a package asks about the person: what they have got, and the package even when it is not on the home page any more. */

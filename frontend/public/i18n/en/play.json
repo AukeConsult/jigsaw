@@ -333,6 +333,8 @@
   "filterOn": "The filter is on",
   "playedBy": "Games finished: {{ rounds }} · Players: {{ players }}",
   "notPlayed": "Nobody has finished it yet.",
+  "readAgain": "Refresh",
+  "shareSelection": "Share selection",
   "close": "Close",
   "infoBack": "Back",
   "editOrDelete": "Edit or delete",

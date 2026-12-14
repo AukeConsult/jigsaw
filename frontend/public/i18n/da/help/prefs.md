@@ -6,5 +6,7 @@ Vælg hvilke billeder og pakker forsiden viser.
 - Afgræns med **Kategori**, **Størrelse**, **Sværhedsgrad** og **Udgiver**.
 - Se hvor mange der passer, og tryk på **Vis forsiden**.
 - Dine valg bliver husket.
-- **Sted**: sæt flueben ved lande, og steder under et valgt land, eller tryk **Kort**. Tryk på en by eller et punkt på kortet for at søge omkring det: vælg **25**, **100** eller **500 km** og tryk **Brug**. Under den kan du i stedet vælge nærmeste by eller hele landet.
+- **Sted**: sæt flueben ved lande, og steder under et valgt land, eller tryk **Kort**. Tryk på en by eller et punkt på kortet for at søge omkring det: vælg **25**, **100** eller **500 km** og tryk **Brug**. Under den kan du i stedet vælge nærmeste by eller hele landet. En pakke findes både på sit eget sted og på stederne for billederne i den.
 - De fem lande med flest vises; **Mere…** viser resten.
+- **Del udvalget** laver et link med dine valg. Den, der åbner det, får samme filter og ser forsiden. Favoritter, løste og det, du følger, er ikke med.
+- **Opdater** læser alt igen, når noget nyt mangler.

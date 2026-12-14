@@ -6,5 +6,7 @@ Choisis les images et les packs que montre l’accueil.
 - Affine par **Catégorie**, **Taille**, **Difficulté** et **Éditeur**.
 - Regarde combien correspondent, puis appuie sur **Afficher la page d’accueil**.
 - Tes choix sont retenus.
-- **Lieu** : cochez des pays, et des lieux sous un pays coché, ou appuyez sur **Carte**. Sur la carte, touchez une ville ou un point pour chercher autour : choisissez **25**, **100** ou **500 km** et appuyez sur **Utiliser**. En dessous, vous pouvez plutôt choisir la ville la plus proche ou tout le pays.
+- **Lieu** : cochez des pays, et des lieux sous un pays coché, ou appuyez sur **Carte**. Sur la carte, touchez une ville ou un point pour chercher autour : choisissez **25**, **100** ou **500 km** et appuyez sur **Utiliser**. En dessous, vous pouvez plutôt choisir la ville la plus proche ou tout le pays. Un paquet est trouvé par son propre lieu et par ceux de ses images.
 - Les cinq pays qui en ont le plus sont affichés ; **Plus…** montre les autres.
+- **Partager la sélection** crée un lien qui contient vos choix. Qui l’ouvre obtient le même filtre et voit la page d’accueil. Les favoris, les puzzles résolus et vos abonnements n’y sont pas.
+- **Actualiser** relit tout, quand une nouveauté manque.

@@ -4212,9 +4212,18 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
   }
 }
 
-// nothing lies over the window of a picture that is cut or taken: the menu and the tips of the app are not seen while it is open (the frame is else over every dialog, `--app-z-play-frame`)
-body:has(.crop-backdrop) .play-frame {
-  visibility: hidden;
+// **The windows that cover the screen**: a picture that is cut or taken, and the map of the countries.
+body:has(.crop-backdrop, .location-map-backdrop) {
+  // nothing lies over them: the menu and the tips of the app are not seen (the frame is else over every dialog, `--app-z-play-frame`)
+  .play-frame {
+    visibility: hidden;
+  }
+
+  // they are inside the box of the page, and an iPhone cuts away what a box that scrolls holds outside itself (see `.play-scroll`): under the tips or a menu at an edge their top, with the way to close
+  // them, would not be seen. So the box is the whole screen while one is open.
+  .play-scroll {
+    inset: 0;
+  }
 }
 
 // ---- the map of the countries (a dialog over the page, `app-location-map`) ------------------------------------------------------------------------
@@ -4310,10 +4319,6 @@ body:has(.crop-backdrop) .play-frame {
     vector-effect: non-scaling-stroke;
     pointer-events: none;
   }
-}
-
-body:has(.location-map-backdrop) .play-frame {
-  visibility: hidden; // nothing lies over the map (as with the window of a picture)
 }
 
 // what the camera sees, and the photo taken, in the window of the camera (`app-camera-capture`)

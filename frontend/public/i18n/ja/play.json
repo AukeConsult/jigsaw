@@ -333,6 +333,8 @@
   "filterOn": "絞り込み中です",
   "playedBy": "完成したゲーム：{{ rounds }} ・ プレイヤー：{{ players }}",
   "notPlayed": "まだ誰も完成させていません。",
+  "readAgain": "更新",
+  "shareSelection": "絞り込みを共有",
   "close": "閉じる",
   "infoBack": "戻る",
   "editOrDelete": "編集または削除",

@@ -34,6 +34,7 @@ import { PlayJigsaw } from './pages/jigsaw/jigsaw';
 import { PlayAccountPrefs } from './pages/account-prefs/account-prefs';
 import { PlayMain } from './play-main/play-main';
 import { lastPage } from './last-page';
+import { sharedFilterGuard } from './shared-filter.guard';
 import { HELP_PAGES, helpPage } from './help-pages';
 
 /**
@@ -48,7 +49,7 @@ export const PLAY_ROUTES: Routes = [
     title: 'Play',
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'list' }, // /play goes to the list
-      { path: 'list', component: PlayList, title: 'Pictures', data: { menu: listMenu, tips: 'list' } },
+      { path: 'list', component: PlayList, title: 'Pictures', data: { menu: listMenu, tips: 'list' }, canActivate: [sharedFilterGuard] },
       {
         path: 'account', // the account and its preferences: the preferences' menu has the way back to the account
         data: { menu: accountMenu },

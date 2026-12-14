@@ -42,6 +42,8 @@ export class PlayListFilter {
   /** whose filter this is now: undefined until the user has been read, then the id of the account (null: nobody) */
   private owner: string | null | undefined;
   private timer: ReturnType<typeof setTimeout> | undefined;
+  /** the last keeping with the user, done or on its way */
+  private saving: Promise<void> = Promise.resolve();
 
   constructor() {
     this.ready = this.users.load().then(() => this.adopt());
@@ -60,7 +62,21 @@ export class PlayListFilter {
     this.filter.set(filter);
     writeKept(filter);
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => void this.users.keep({ listFilter: this.filter() }), SAVE_PAUSE_MS);
+    this.timer = setTimeout(() => this.keepWithUser(), SAVE_PAUSE_MS);
+  }
+
+  /** The last choice is kept with the user now, without the pause: for before the app is loaded again, which would take the user's filter as it was. */
+  saveNow(): Promise<void> {
+    if (this.timer !== undefined) {
+      clearTimeout(this.timer);
+      this.keepWithUser();
+    }
+    return this.saving;
+  }
+
+  private keepWithUser(): void {
+    this.timer = undefined;
+    this.saving = this.users.keep({ listFilter: this.filter() }).catch(() => undefined);
   }
 
   /**
@@ -78,6 +94,7 @@ export class PlayListFilter {
     const user = this.users.user();
     const first = this.owner === undefined;
     clearTimeout(this.timer); // a choice not kept yet belonged to the one who made it
+    this.timer = undefined;
     this.owner = user?.id ?? null;
     if (user?.listFilter) this.keep(user.listFilter);
     else if (!first) this.keep(JigsawFilters.empty());

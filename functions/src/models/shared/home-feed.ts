@@ -82,7 +82,7 @@ export class HomeFeed {
     const through = (without: Partial<JigsawQuery>) => packages.filter((p) => p.matchesFilter({ ...query, ...without }, followed.has(p.id)));
     const categories = { ...facets.categories };
     for (const p of through({ categories: undefined })) for (const tag of JigsawIndex.tagsOf(p.categories)) categories[tag] = (categories[tag] ?? 0) + 1;
-    const anywhere = through({ locations: undefined, around: undefined }).map((p) => p.data);
+    const anywhere = through({ locations: undefined, around: undefined }).map((p) => p.places);
     const locations = JigsawSearch.locationCounts(anywhere, { ...facets.locations });
     const unplaced = query.around ? JigsawSearch.unplacedCounts(anywhere, { ...facets.unplaced }) : undefined;
     const kinds = { ...facets.kinds };

@@ -6,5 +6,7 @@ Wähle, welche Bilder und Pakete die Startseite zeigt.
 - Grenze ein nach **Kategorie**, **Größe**, **Schwierigkeit** und **Herausgeber**.
 - Sieh, wie viele passen, und drücke **Startseite anzeigen**.
 - Deine Wahl wird gemerkt.
-- **Ort**: Länder ankreuzen und Orte unter einem angekreuzten Land, oder auf **Karte** drücken. Auf der Karte auf eine Stadt oder einen Punkt tippen, um ringsum zu suchen: **25**, **100** oder **500 km** wählen und **Verwenden** drücken. Darunter kannst du stattdessen die nächste Stadt oder das ganze Land wählen.
+- **Ort**: Länder ankreuzen und Orte unter einem angekreuzten Land, oder auf **Karte** drücken. Auf der Karte auf eine Stadt oder einen Punkt tippen, um ringsum zu suchen: **25**, **100** oder **500 km** wählen und **Verwenden** drücken. Darunter kannst du stattdessen die nächste Stadt oder das ganze Land wählen. Ein Paket wird über seinen eigenen Ort und über die Orte seiner Bilder gefunden.
 - Die fünf Länder mit den meisten werden angezeigt; **Mehr…** zeigt die übrigen.
+- **Auswahl teilen** erstellt einen Link mit deiner Auswahl. Wer ihn öffnet, bekommt denselben Filter und sieht die Startseite. Favoriten, Gelöstes und Gefolgtes sind nicht dabei.
+- **Aktualisieren** liest alles neu, wenn etwas Neues fehlt.

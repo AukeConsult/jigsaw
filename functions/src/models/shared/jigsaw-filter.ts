@@ -2,7 +2,7 @@ import { JigsawCategories } from './category';
 import { Around, ContinentOf, Located, Locations, SEARCH_MAX_LOCATIONS } from './location';
 import { FILTER_KINDS, FilterKind, JigsawKinds } from './jigsaw-kind';
 import { JigsawMotives, MotiveLevel } from './motive';
-import { DIFFICULTIES, Difficulty, JigsawQuery, NO_OWNER, SEARCH_MAX_CATEGORIES, SEARCH_MAX_OWNERS, SEARCH_MAX_TEXT, SIZE_CLASSES, SizeClass } from './jigsaw-search';
+import { DIFFICULTIES, Difficulty, JigsawQuery, JigsawSearch, NO_OWNER, SEARCH_MAX_CATEGORIES, SEARCH_MAX_OWNERS, SEARCH_MAX_TEXT, SIZE_CLASSES, SizeClass } from './jigsaw-search';
 
 /** What a person has chosen to look for on a page (a filter of jigsaws): a list that is empty is "all". Each list means "any of these", and the lists together "and". The choices a page remembers, and what the search is asked. */
 export interface JigsawFilter {
@@ -39,6 +39,9 @@ export const JIGSAW_FILTER_FIELDS: readonly JigsawFilterField[] = ['text', 'kind
 /** The lists of a filter that are chosen by ticking, with what can be ticked in each and the most that can be. */
 type TickedField = Exclude<JigsawFilterField, 'text' | 'around' | 'favorites' | 'solved' | 'starred' | 'followed'>;
 const MOST: Record<TickedField, number> = { kinds: FILTER_KINDS.length, categories: SEARCH_MAX_CATEGORIES, locations: SEARCH_MAX_LOCATIONS, sizes: SIZE_CLASSES.length, difficulties: DIFFICULTIES.length, motives: JigsawMotives.keys().length, owners: SEARCH_MAX_OWNERS };
+
+/** The lists of a filter that a link holds: those a person ticks in the choices (sizes, difficulties and words cannot be ticked there). */
+const LINKED = ['kinds', 'categories', 'locations', 'motives', 'owners'] as const;
 
 /** The rules of a filter of jigsaws: one place, so every page that has one (and its remembered choice) agrees. A filter is never changed: a choice gives a new one. */
 export class JigsawFilters {
@@ -133,6 +136,40 @@ export class JigsawFilters {
   /** The filter with this publisher added, so what they just made is not left out of it (nothing chosen shows everybody's already; one there is no room for is left out). */
   static withOwner(filter: JigsawFilter, owner: string): JigsawFilter {
     return !filter.owners.length || filter.owners.includes(owner) || !JigsawFilters.canChoose(filter, 'owners', owner) ? filter : { ...filter, owners: [...filter.owners, owner] };
+  }
+
+  /**
+   * **A filter as a link holds it** (`/play/list?…`, written as the search is asked; '' when there is nothing to hold): what is ticked, the circle with its name (`near`) and the star. **Nothing that is the person's own** is in it
+   * (favorites, solved, followed, the pictures of the packages they added), since it would mean something else to whoever opens the link.
+   */
+  static linkQuery(filter: JigsawFilter): string {
+    const params: [string, string][] = [];
+    for (const field of LINKED) {
+      const values = (filter[field] as string[]).filter((value) => value !== 'addedPackage');
+      if (values.length) params.push([field, values.join(',')]);
+    }
+    if (filter.around) {
+      params.push(['around', Locations.aroundText(filter.around)]);
+      if (filter.around.name) params.push(['near', filter.around.name]);
+    }
+    if (filter.starred) params.push(['starred', 'true']);
+    return params.map(([name, value]) => `${name}=${encodeURIComponent(value).replace(/%2C/g, ',').replace(/%2F/g, '/')}`).join('&');
+  }
+
+  /** The filter a link holds (its parameters, as the address gives them), or null when it holds none. Anybody can write an address: what the search would not be asked for is left out, and the rest is taken. */
+  static fromLink(params: Record<string, unknown>): JigsawFilter | null {
+    const text = (name: string): string => (typeof params[name] === 'string' ? (params[name] as string) : '');
+    const allowed = (field: string, value: string): boolean => value !== '' && value !== 'addedPackage' && !('error' in JigsawSearch.parse({ [field]: value }));
+    let filter = JigsawFilters.empty();
+    for (const field of LINKED) {
+      const values = [...new Set(text(field).split(','))].filter((value) => allowed(field, value));
+      filter = { ...filter, [field]: values.slice(0, MOST[field]) };
+    }
+    const around = Locations.parseAround(text('around'));
+    const name = Locations.tidyPlace(text('near'));
+    if (around) filter = JigsawFilters.circled(filter, Locations.isAround({ ...around, name }) ? { ...around, name } : around);
+    if (text('starred') === 'true') filter = { ...filter, starred: true };
+    return JigsawFilters.isOn(filter) ? filter : null;
   }
 
   /** What the search is asked for this filter: a list that is empty, and a text with no words, are left out. */

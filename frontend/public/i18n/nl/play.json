@@ -333,6 +333,8 @@
   "filterOn": "Het filter staat aan",
   "playedBy": "Afgemaakte spellen: {{ rounds }} · Spelers: {{ players }}",
   "notPlayed": "Nog niemand heeft hem afgemaakt.",
+  "readAgain": "Vernieuwen",
+  "shareSelection": "Selectie delen",
   "close": "Sluiten",
   "infoBack": "Terug",
   "editOrDelete": "Bewerken of verwijderen",

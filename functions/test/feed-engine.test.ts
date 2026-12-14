@@ -125,7 +125,7 @@ async function setup() {
   };
   const names = (answer: { entries: Entry[] }) => answer.entries.flatMap((e) => (e.picture ? [e.picture.name] : [])).sort();
   const tiles = (answer: { entries: Entry[] }, kind = "package") => [...new Set(answer.entries.flatMap((e) => (e.tile?.kind === kind ? [e.tile.id] : [])))].sort();
-  return { call, home, names, tiles, bought, favorites, jigsaws, plays, ids: { summer, winter, empty, mineOnly, off, past, future, note, sale }, pictures: { open, secret, hidden, ready, inSummer, inWinter } };
+  return { make, call, home, names, tiles, bought, favorites, jigsaws, plays, ids: { summer, winter, empty, mineOnly, off, past, future, note, sale }, pictures: { open, secret, hidden, ready, inSummer, inWinter } };
 }
 
 const OPEN = (extra: string[] = []) => [...Array.from({ length: 12 }, (_, i) => `Open ${i}`), "Ready", ...extra].sort();
@@ -460,5 +460,19 @@ describe("reading the home page", () => {
       expect((await t.call("get", `/jigsaw-search/home?${query}`)).status, query).toBe(400);
     }
     expect((await t.call("get", "/jigsaw-search/home")).status).toBe(200);
+  });
+});
+
+describe("a package and the places of its pictures", () => {
+  it("is found, and counted, by where the pictures in it are from, also with no place of its own", async () => {
+    const t = await setup();
+    await t.make("pub", "In Pushkar", { packageId: t.ids.winter, visibility: undefined, location: "IN", place: "Pushkar" });
+    expect(t.tiles(await t.home(undefined, "&locations=IN"))).toEqual([t.ids.winter]);
+    expect(t.tiles(await t.home(undefined, "&locations=IN%2FPushkar"))).toEqual([t.ids.winter]);
+    expect(t.tiles(await t.home(undefined, "&locations=FR"))).toEqual([]);
+    const facets = (await t.call("get", "/jigsaw-search/facets")).body;
+    expect(facets.locations).toMatchObject({ IN: 1, "IN/Pushkar": 1 });
+    // the places of the pictures are only looked in, never sent
+    expect(JSON.stringify((await t.home()).entries)).not.toContain("pictureLocations");
   });
 });

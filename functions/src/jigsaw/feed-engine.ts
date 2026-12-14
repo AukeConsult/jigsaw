@@ -1,5 +1,5 @@
 import { FeedItem, FeedItemData, FeedItems, Grades, HomeFeed, HomeShake, JigsawVisibilities, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawTexts, BoughtPackages, PackageItem, SEARCH_MAX_READ, Followed, Follows } from "../models";
-import { PackagePictures, sentTile } from "./jigsaw-feed";
+import { PackagePictures, sentTile, withPictureLocations } from "./jigsaw-feed";
 import type { JigsawSearchStore } from "./jigsaw-search";
 
 /** What the engine reads about the pictures and the person who asks. */
@@ -133,7 +133,10 @@ export class FeedEngine {
     );
     const had = !account && me && shown.some((tile) => tile.kind === "package") ? await sources.had(me) : new Set<string>();
     const made = (tile: FeedItem) => tile.kind === "package" && !!me && (tile as PackageItem).data.ownerUid === me;
-    const offered = shown.filter((tile) => wanted(tile, theirs(tile)) && (tile.kind !== "package" || made(tile) || !had.has(tile.id)));
+    // a package is looked for by the places of its pictures too, so they are read before the filter is asked
+    const open = shown.filter((tile) => tile.kind !== "package" || made(tile) || !had.has(tile.id));
+    const placed = await Promise.all(open.map((tile) => withPictureLocations(tile, sources.packagePictures)));
+    const offered = placed.filter((tile) => wanted(tile, theirs(tile)));
     const ready = await Promise.all(offered.map(async (tile) => ({ tile, sent: await sentTile(tile as Parameters<typeof sentTile>[0], sources.packagePictures, sources.random, me, admin) })));
     return ready.filter(({ tile, sent }) => tile.kind !== "package" || !!(sent as { pictureCount?: number }).pictureCount);
   }

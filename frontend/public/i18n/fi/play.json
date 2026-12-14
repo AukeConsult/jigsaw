@@ -333,6 +333,8 @@
   "filterOn": "Suodatin on päällä",
   "playedBy": "Valmiita pelejä: {{ rounds }} · Pelaajia: {{ players }}",
   "notPlayed": "Kukaan ei ole vielä saanut sitä valmiiksi.",
+  "readAgain": "Päivitä",
+  "shareSelection": "Jaa valinta",
   "close": "Sulje",
   "infoBack": "Takaisin",
   "editOrDelete": "Muokkaa tai poista",

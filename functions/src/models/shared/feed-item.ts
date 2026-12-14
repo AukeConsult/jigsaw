@@ -1,7 +1,7 @@
 import { JigsawKinds } from './jigsaw-kind';
 import { Grades, KeptGrade } from './grade';
 import { JigsawCategories } from './category';
-import { GeoPoint, Locations } from './location';
+import { GeoPoint, Located, Locations } from './location';
 import { JIGSAW_VISIBILITIES, JigsawVisibilities } from './jigsaw-settings';
 import { fingerprint } from './fingerprint';
 import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from './language';
@@ -85,7 +85,7 @@ export interface FeedItemData {
   currency?: string;
   /** a package: the categories it is in, the same as a picture's (`JigsawCategories`), by which the person's search finds it */
   categories?: string[];
-  /** a package: where it is from, its own (not worked out from its pictures), the same three as a picture's (`Locations`) */
+  /** a package: where it is from, its own (not worked out from its pictures), the same three as a picture's (`Locations`); it is found by its pictures' places too (`PackageItem.places`) */
   location?: string;
   place?: string;
   point?: GeoPoint;
@@ -94,6 +94,8 @@ export interface FeedItemData {
   /** **sent, never kept**: a package says how many pictures it holds and the ids of a few of them (chosen at random each time it is asked), so a tile can show one */
   pictureCount?: number;
   coverIds?: string[];
+  /** **worked out, never kept nor sent**: where the pictures anybody may see in a package are from, set by the service while it looks for packages */
+  pictureLocations?: Located[];
   /** a package the account that reads has got (said by `GET /jigsaw-feed`, never saved): the home page does not list it */
   had?: boolean;
   /** after how many pictures it comes (nothing: its kind says) */
@@ -370,6 +372,11 @@ export class PackageItem extends KeptItem {
     return this.data.categories ?? [];
   }
 
+  /** Where the package is found from: its own place, and those of the pictures in it (`pictureLocations`). */
+  get places(): readonly Located[] {
+    return [this.data, ...(this.data.pictureLocations ?? [])];
+  }
+
   /** the person has got the package (the answer about them says so) */
   get had(): boolean {
     return !!this.data.had;
@@ -378,15 +385,15 @@ export class PackageItem extends KeptItem {
   /**
    * **Whether the filter lets the package through.** It is looked for as a picture is: in one of the chosen categories (a category chosen finds its sub-categories too), with every word of the search text in its
    * words, in any language, and by who made it. It is a package, so **only when the kind Package is chosen or no kind is** (Picture and Ready jigsaw alone leave it out), and not when something is asked that a package can not have
-   * (a size, a difficulty, a motive difficulty, being a favorite, solved or starred). With only what is followed, its account has to be (`followed`).
+   * (a size, a difficulty, a motive difficulty, being a favorite, solved or starred). With only what is followed, its account has to be (`followed`). Where it is from is its own place or that of any picture in it (`places`).
    */
   override matchesFilter(filter: Partial<JigsawQuery>, followed = false): boolean {
     if (filter.favorites || filter.solved || filter.starred || filter.sizes?.length || filter.difficulties?.length || filter.motives?.length) return false;
     if (filter.followed && !followed) return false;
     if (filter.kinds?.length && !filter.kinds.includes('package')) return false;
     if (filter.owners?.length && !filter.owners.includes(this.data.ownerUid ?? NO_OWNER)) return false;
-    if (filter.locations?.length && !Locations.matches(filter.locations, this.data)) return false;
-    if (filter.around && !Locations.within(filter.around, this.data)) return false;
+    if (filter.locations?.length && !this.places.some((place) => Locations.matches(filter.locations!, place))) return false;
+    if (filter.around && !this.places.some((place) => Locations.within(filter.around!, place))) return false;
     const tags = JigsawIndex.tagsOf(this.data.categories);
     return (!filter.categories?.length || filter.categories.some((key) => tags.includes(key))) && FeedItems.matches(this.data, filter.text ?? '');
   }

@@ -333,6 +333,8 @@
   "filterOn": "Filteret er på",
   "playedBy": "Ferdige spill: {{ rounds }} · Spillere: {{ players }}",
   "notPlayed": "Ingen har fullført den ennå.",
+  "readAgain": "Oppdater",
+  "shareSelection": "Del utvalget",
   "close": "Lukk",
   "infoBack": "Tilbake",
   "editOrDelete": "Rediger eller slett",

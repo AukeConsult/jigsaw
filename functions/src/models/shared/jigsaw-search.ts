@@ -339,23 +339,31 @@ export class JigsawSearch {
     };
   }
 
-  /** By country (or continent), how many say where they are from but have no point. */
-  static unplacedCounts(items: readonly Located[], counts: Record<string, number> = {}): Record<string, number> {
-    for (const { location, point } of items) if (location && !point) counts[location] = (counts[location] ?? 0) + 1;
+  /** By country (or continent), how many say where they are from but have no point. One with several places (a package) is counted once in each country, and not at all when any of them has a point. */
+  static unplacedCounts(items: readonly (Located | readonly Located[])[], counts: Record<string, number> = {}): Record<string, number> {
+    for (const item of items) {
+      const places = [item].flat() as Located[];
+      if (places.some((place) => place.point)) continue;
+      for (const location of new Set(places.map((place) => place.location))) if (location) counts[location] = (counts[location] ?? 0) + 1;
+    }
     return counts;
   }
 
-  /** How many there are of each location, and of each place in a country. Places that differ only in their capital letters are one, written as the first one is. */
-  static locationCounts(items: readonly { location?: string; place?: string }[], counts: Record<string, number> = {}): Record<string, number> {
+  /** How many there are of each location, and of each place in a country. Places that differ only in their capital letters are one, written as the first one is. One with several places (a package) is counted once for each. */
+  static locationCounts(items: readonly (Located | readonly Located[])[], counts: Record<string, number> = {}): Record<string, number> {
     const written = new Map(Object.keys(counts).map((key) => [key.toLowerCase(), key]));
-    for (const { location, place } of items) {
-      if (!location) continue;
-      counts[location] = (counts[location] ?? 0) + 1;
-      if (!place) continue;
-      const key = Locations.key(location, place);
-      const known = written.get(key.toLowerCase()) ?? key;
-      written.set(key.toLowerCase(), known);
-      counts[known] = (counts[known] ?? 0) + 1;
+    for (const item of items) {
+      const keys = new Set<string>();
+      for (const { location, place } of [item].flat() as Located[]) {
+        if (!location) continue;
+        keys.add(location);
+        if (!place) continue;
+        const key = Locations.key(location, place);
+        const known = written.get(key.toLowerCase()) ?? key;
+        written.set(key.toLowerCase(), known);
+        keys.add(known);
+      }
+      for (const key of keys) counts[key] = (counts[key] ?? 0) + 1;
     }
     return counts;
   }
