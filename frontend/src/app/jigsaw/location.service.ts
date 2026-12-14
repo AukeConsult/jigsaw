@@ -1,11 +1,12 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, effect, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { tr, translationsLoaded } from '../core/i18n';
 import { LanguageService } from '../core/language.service';
-import { ContinentOf, Located, Locations } from '../models/shared/location';
+import { FoundPlace } from '../models/shared/geocode';
+import { ContinentOf, GeoPoint, Located, Locations } from '../models/shared/location';
 import { PhotoPosition } from '../models/shared/photo-position';
 import { WorldMap, WorldMapData } from '../models/shared/world-map';
 import { JigsawService } from './jigsaw.service';
@@ -18,7 +19,7 @@ const CONTINENT_NAMES: Record<string, string> = { '150': 'Europe', '142': 'Asia'
 
 /**
  * What the app needs to say where something is from: the names of countries (from the browser) and of continents (the app's own texts), in the language shown, which continent a country is in (the service says), the places that are
- * used already, finding a typed place and the map of the countries, which is read from the service only when it is needed.
+ * used already, searching for a typed place or a tapped spot (OpenStreetMap, asked by the service) and the map of the countries, which is read from the service only when it is needed.
  */
 @Injectable({ providedIn: 'root' })
 export class LocationService {
@@ -57,10 +58,10 @@ export class LocationService {
     return tr(`location.continents.${code}`, continent);
   }
 
-  /** "Lofoten, Norway", or only the country; '' when there is none. */
-  label({ location, place }: Located): string {
+  /** "Karl Johans gate, Oslo, Norway": the levels that are said, the most exact first; '' when there is none. */
+  label({ location, place, spot }: Located): string {
     if (!location) return '';
-    return place ? `${place}, ${this.name(location)}` : this.name(location);
+    return [spot, place, this.name(location)].filter(Boolean).join(', ');
   }
 
   /** The map of the countries, read once. */
@@ -87,7 +88,7 @@ export class LocationService {
     }
   }
 
-  /** The places that pictures everybody sees have, as keys (`NO/Lofoten`). */
+  /** The places and spots that pictures everybody sees have, as keys (`NO/Oslo`, `NO/Oslo/Karl Johans gate`). */
   async places(): Promise<string[]> {
     try {
       const facets = await this.jigsaws.facets({ sort: 'new', limit: 1 });
@@ -97,8 +98,14 @@ export class LocationService {
     }
   }
 
-  /** Where a typed text is, as the AI says (nothing when it names no place). Throws when it cannot be asked. */
-  locate(text: string): Promise<Located> {
-    return firstValueFrom(this.http.post<Located>(`${environment.jigsawApi}/jigsaw-locate`, { text }, { params: new HttpParams() }));
+  /** What a typed text can be, the best first (nothing when it names no place). Throws when it cannot be asked. */
+  search(text: string): Promise<FoundPlace[]> {
+    return firstValueFrom(this.http.post<FoundPlace[]>(`${environment.jigsawApi}/jigsaw-geocode`, { text }));
+  }
+
+  /** What is at a spot, or null (at sea). Throws when it cannot be asked. */
+  async at(point: GeoPoint): Promise<FoundPlace | null> {
+    const found = await firstValueFrom(this.http.post<FoundPlace>(`${environment.jigsawApi}/jigsaw-geocode/at`, { point }));
+    return found.location ? found : null;
   }
 }

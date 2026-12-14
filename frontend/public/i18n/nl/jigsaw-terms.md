@@ -34,6 +34,7 @@ Wij verkopen je foto's nooit zelf en gebruiken ze alleen om de app te laten werk
 - bewaren we naast de uitsnede ook de hele foto die je toevoegde, zodat je haar opnieuw kunt bijsnijden; alleen jij en onze beheerders kunnen de hele foto zien (in een account zonder login iedereen die het account gebruikt), wat de camera in het bestand schreef wordt niet bewaard (behalve waar een foto is genomen, als je dat wilt gebruiken: het land en een punt afgerond op ongeveer 10 km), en ze wordt verwijderd als je de foto verwijdert,
 - wordt een foto die je toevoegt, ook een privé- of verborgen foto, naar een AI-dienst (OpenAI) gestuurd die een naam, categorieën en de herkomst voorstelt, en de naam en beschrijving om ze naar de andere talen van de app te vertalen,
 - de kaart waarop je een locatie kunt kiezen, komt van OpenStreetMap en wordt geleverd door OpenFreeMap: bij het openen wordt hij daar opgehaald,
+- woorden waarmee je een plaats zoekt, en een punt dat je op een kaart aantikt, stuurt onze dienst naar de zoekdienst van OpenStreetMap om de plaats te vinden,
 - kan een foto die je openbaar maakt, deelt of in een pakket zet door anderen worden bekeken en gespeeld,
 - als je speelt of afbeeldingen toevoegt zonder een naam op te geven, maken we een open gastaccount voor je browser; niets daarin kan worden gedeeld, en het kan met zijn spellen en afbeeldingen worden verwijderd als het 30 dagen niet is gebruikt,
 - een link die je met Delen maakt, toont de foto waar je hem plaatst, en die site bewaart een eigen kopie,

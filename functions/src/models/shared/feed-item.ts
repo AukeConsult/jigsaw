@@ -88,6 +88,7 @@ export interface FeedItemData {
   /** a package: where it is from, its own (not worked out from its pictures), the same three as a picture's (`Locations`); it is found by its pictures' places too (`PackageItem.places`) */
   location?: string;
   place?: string;
+  spot?: string;
   point?: GeoPoint;
   /** its class (`Grades`; nothing is C): a package's is set by an admin, the class of information and of an offer is chosen in its form (where it comes among the others of its place) */
   grade?: KeptGrade;
@@ -490,7 +491,7 @@ export class FeedItems {
     const kept = kind === 'info' && before?.hasBody && typeof markdown !== 'string' ? FeedTexts.entryOf(before.texts, masterLanguage)?.text : undefined; // a save that does not send the text leaves the tile's words as they were
     const master: FeedText = clean({ language: masterLanguage, title, text: fromText || text(body['text'], FEED_TEXT_MAX) || kept, label: kind === 'offer' ? text(body['label'], FEED_LABEL_MAX) : undefined, by: 'author' as const });
     const others = (before?.texts ?? []).filter((t) => t.language !== masterLanguage);
-    const own: Record<StoredFeedKind, readonly string[]> = { info: ['route'], offer: ['route', 'link'], package: ['price', 'currency', 'categories', 'location', 'place', 'point'] };
+    const own: Record<StoredFeedKind, readonly string[]> = { info: ['route'], offer: ['route', 'link'], package: ['price', 'currency', 'categories', 'location', 'place', 'spot', 'point'] };
     const fields = [...own[kind], 'slot', 'from', 'to'];
     const sent = Object.fromEntries(fields.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));
     // a post: sending its text (`markdown`) makes it one, sending it empty takes the body away, and sending none leaves it as it is (a form that does not know the body cannot lose it)
@@ -578,7 +579,7 @@ export class FeedItems {
    * whoever may change it, who reads it by the routes of the editor. Only its owner and an admin are told who sees it, and only an admin the class. Only the fields named here go out: a new one does not until it is added.
    */
   static publicOf(data: FeedItemData, me?: string, admin = false): FeedItemData {
-    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'hasBody', 'icon', 'price', 'currency', 'categories', 'location', 'place', 'point', 'ownerUid', 'pictureCount', 'coverIds'] as const;
+    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'hasBody', 'icon', 'price', 'currency', 'categories', 'location', 'place', 'spot', 'point', 'ownerUid', 'pictureCount', 'coverIds'] as const;
     const out = Object.fromEntries(shown.filter((field) => data[field] !== undefined).map((field) => [field, data[field]])) as unknown as FeedItemData;
     if (admin && data.grade) out.grade = data.grade;
     // who sees it is told to who may change that: its owner (private and owner public) and an admin

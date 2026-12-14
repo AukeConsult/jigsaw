@@ -43,7 +43,7 @@ describe("what the AI is asked and allowed to say about a picture", () => {
     const schema = Classifications.schema() as { type: string; required: string[]; additionalProperties: boolean; properties: Record<string, { type: string; enum?: (string | number)[]; items?: { enum: string[] } }> };
     expect(schema.type).toBe("object");
     expect(schema.additionalProperties).toBe(false);
-    expect(schema.required).toEqual(["categories", "detail", "colour", "landmark", "name", "country", "place", "latitude", "longitude"]);
+    expect(schema.required).toEqual(["categories", "detail", "colour", "landmark", "name", "country", "place", "spot", "latitude", "longitude"]);
     expect(schema.properties.detail.enum).toEqual([1, 2, 3, 4, 5]);
     expect(schema.properties.colour.enum).toEqual([1, 2, 3, 4, 5]);
     expect(schema.properties.landmark.type).toBe("boolean");

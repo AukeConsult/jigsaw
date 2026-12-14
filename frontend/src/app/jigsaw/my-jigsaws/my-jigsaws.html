@@ -264,7 +264,7 @@
     @if (item.categories?.length) {
       <app-category-tags [keys]="item.categories" />
     }
-    <app-location-tags [location]="item.location" [place]="item.place" />
+    <app-location-tags [location]="item.location" [place]="item.place" [spot]="item.spot" />
   </ng-template>
   <!-- who sees it, chosen on the spot -->
   <ng-template #who let-item>

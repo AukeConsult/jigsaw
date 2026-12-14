@@ -446,7 +446,7 @@ export class NewPicture {
       if (fill.name) this.name.set(fill.name);
       if (fill.categories) this.categories.set(fill.categories);
       if (fill.motive) this.motive.set(fill.motive);
-      if (fill.location || fill.place || fill.point) this.located.update((now) => Locations.kept({ ...now, ...fill }));
+      if (fill.location || fill.place || fill.spot || fill.point) this.located.update((now) => Locations.kept({ ...now, ...fill }));
       const sent = this.values();
       await this.jigsaws.update(id, new JigsawSettings(this.settings(this.nameOrFile(), storeWidth)).stored());
       return sent;

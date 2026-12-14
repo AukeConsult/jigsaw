@@ -3,7 +3,7 @@ import type { ExpressionSpecification, FilterSpecification, GeoJSONSource, Map a
 import { LanguageService } from '../../core/language.service';
 import { cssVar } from '../../core/theme';
 import { Around, GeoPoint, Locations } from '../../models/shared/location';
-import { MapCity, MapNames } from '../../models/shared/map-names';
+import { MapNames } from '../../models/shared/map-names';
 import { WorldMapData } from '../../models/shared/world-map';
 import { LocationService } from '../location.service';
 import { MapTap, MapView, WORLD_VIEW, WorldView } from './map-view';
@@ -12,7 +12,7 @@ import { MapTap, MapView, WORLD_VIEW, WorldView } from './map-view';
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 /** how long the map is waited for before our own outlines are shown instead: its look, its worker and the first view of it */
 const LOAD_WAIT_MS = 20_000;
-/** this near or nearer, the spot that is tapped says where in the country */
+/** this near or nearer, the spot that is tapped says where in the country (what is there is asked for) */
 const NEAR_ZOOM = 6;
 /** how near a point that is there already is looked at from */
 const POINT_ZOOM = 7;
@@ -20,8 +20,6 @@ const POINT_ZOOM = 7;
 const REACH_PX = 8;
 /** the room left round a circle that is looked at, in pixels */
 const CIRCLE_PADDING = 24;
-/** a city farther than this from the middle of a circle is not offered, in kilometres */
-const CITY_REACH_KM = 500;
 
 /**
  * **The map of streets and places.** The library and the look of the map are fetched when it is opened, never before. A tap says where, and the local name of the town or place under it. The countries that are
@@ -50,8 +48,6 @@ export class StreetMap implements MapView {
 
   readonly tapped = output<MapTap>();
   readonly failed = output<void>();
-  /** the city or town nearest to the middle of the circle, told when the map round it has come */
-  readonly city = output<MapCity | null>();
 
   protected readonly loading = signal(true);
   private readonly box = viewChild.required<ElementRef<HTMLDivElement>>('box');
@@ -185,18 +181,7 @@ export class StreetMap implements MapView {
       type: 'FeatureCollection',
       features: circle ? [{ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [Locations.ring(circle)] } }] : [],
     });
-    if (!circle) return;
-    this.lookAt(circle);
-    // the towns are those of the map as it is looked at, so they are asked for when it has come
-    this.map.once('idle', () => {
-      if (!this.gone && this.circle() === circle) this.city.emit(this.nearestCity(circle.point));
-    });
-  }
-
-  private nearestCity(to: GeoPoint): MapCity | null {
-    const things = this.map?.querySourceFeatures('openmaptiles', { sourceLayer: 'place' }) ?? [];
-    const spots = things.flatMap((feature) => (feature.geometry.type === 'Point' ? [{ properties: feature.properties, at: feature.geometry.coordinates }] : []));
-    return MapNames.nearestCity(spots, to, CITY_REACH_KM) ?? null;
+    if (circle) this.lookAt(circle);
   }
 
   private lookAt(circle: Around): void {

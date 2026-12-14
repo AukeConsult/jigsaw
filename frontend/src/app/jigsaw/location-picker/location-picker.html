@@ -7,17 +7,23 @@
     </div>
   }
   <div class="input-group input-group-sm">
-    <input [id]="id" type="text" class="form-control" autocomplete="off" [attr.maxlength]="placeMax" [value]="typed()" [placeholder]="t('location.search') || 'Type a country or a place…'" (focus)="readPlaces()" (input)="type($any($event.target).value)" (keydown.enter)="enter($event)">
+    <input [id]="id" type="text" class="form-control" autocomplete="off" [attr.maxlength]="wordsMax" [value]="typed()" [placeholder]="t('location.search') || 'Type a country, a town or a street…'" (focus)="readPlaces()" (input)="type($any($event.target).value)" (keydown.enter)="search($event)">
+    <button type="button" class="btn btn-outline-secondary" [disabled]="!typed().trim() || searching()" (click)="search()"><i class="bi bi-search" aria-hidden="true"></i> {{ searching() ? (t('location.finding') || 'Looking…') : (t('location.find') || 'Search') }}</button>
     <button type="button" class="btn btn-outline-secondary" (click)="openMap()"><i class="bi bi-map" aria-hidden="true"></i> {{ t('location.map') || 'Map' }}</button>
   </div>
-  @if (typed().trim()) {
+  @if (found().length) {
+    <!-- what the search found, to choose from -->
     <div class="list-group list-group-flush border rounded mt-1">
-      @for (m of matches(); track m.location + '/' + (m.place ?? '')) {
+      @for (one of found(); track $index) {
+        <button type="button" class="list-group-item list-group-item-action py-1 small" (click)="take(one)">{{ locations.label(one) }}@if (one.detail) { <span class="text-body-secondary">({{ one.detail }})</span> }</button>
+      }
+    </div>
+    <div class="form-text">{{ t('location.credit') || 'Search results © OpenStreetMap contributors' }}</div>
+  } @else if (matches().length) {
+    <div class="list-group list-group-flush border rounded mt-1">
+      @for (m of matches(); track $index) {
         <button type="button" class="list-group-item list-group-item-action py-1 small" (click)="choose(m)">{{ locations.label(m) }}</button>
       }
-      <button type="button" class="list-group-item list-group-item-action py-1 small" [disabled]="finding()" (click)="find()">
-        <i class="bi bi-stars" aria-hidden="true"></i> {{ finding() ? (t('location.finding') || 'Looking…') : (t('location.find', { text: typed().trim() }) || 'Find “' + typed().trim() + '”') }}
-      </button>
     </div>
   }
   @if (problem()) {
@@ -25,17 +31,26 @@
   }
   @if (isCountry()) {
     <div class="input-group input-group-sm mt-1">
-      <label class="input-group-text" [for]="id + '-place'">{{ t('location.place') || 'Place' }}</label>
-      <input [id]="id + '-place'" type="text" class="form-control" autocomplete="off" [attr.list]="id + '-known'" [attr.maxlength]="placeMax" [value]="value().place ?? ''" [placeholder]="t('location.placeHint') || 'Region, city or spot'" (focus)="readPlaces()" (change)="setPlace($any($event.target).value)">
-      <datalist [id]="id + '-known'">
-        @for (p of known(); track p) {
+      <label class="input-group-text" [for]="id + '-place'">{{ t('location.town') || 'Region or town' }}</label>
+      <input [id]="id + '-place'" type="text" class="form-control" autocomplete="off" [attr.list]="id + '-places'" [attr.maxlength]="placeMax" [value]="value().place ?? ''" (focus)="readPlaces()" (change)="setPlace($any($event.target).value)">
+      <datalist [id]="id + '-places'">
+        @for (p of knownPlaces(); track p) {
           <option [value]="p"></option>
+        }
+      </datalist>
+    </div>
+    <div class="input-group input-group-sm mt-1">
+      <label class="input-group-text" [for]="id + '-spot'">{{ t('location.place') || 'Place' }}</label>
+      <input [id]="id + '-spot'" type="text" class="form-control" autocomplete="off" [attr.list]="id + '-spots'" [attr.maxlength]="placeMax" [value]="value().spot ?? ''" [placeholder]="t('location.placeHint') || 'Spot, street or part of town'" (focus)="readPlaces()" (change)="setSpot($any($event.target).value)">
+      <datalist [id]="id + '-spots'">
+        @for (s of knownSpots(); track s) {
+          <option [value]="s"></option>
         }
       </datalist>
     </div>
   }
   <div class="form-text">{{ t('location.help') || 'Where the picture is from. Who sees the picture sees it too.' }}</div>
   @if (mapOpen()) {
-    <app-location-map [chosen]="value().location ? [value().location!] : []" [point]="value().point" [movable]="!!value().place" (picked)="picked($event)" (pointed)="pointed($event)" (closed)="mapOpen.set(false)" />
+    <app-location-map [chosen]="value().location ? [value().location!] : []" [point]="value().point" [movable]="!!(value().place || value().spot)" (picked)="picked($event)" (pointed)="pointed($event)" (closed)="mapOpen.set(false)" />
   }
 </ng-container>

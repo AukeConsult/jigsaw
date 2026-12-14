@@ -63,7 +63,7 @@
     @if (pack.categories.length) {
       <app-category-tags class="d-block mb-2" [keys]="pack.categories" />
     }
-    <app-location-tags class="d-block mb-2" [location]="pack.data.location" [place]="pack.data.place" />
+    <app-location-tags class="d-block mb-2" [location]="pack.data.location" [place]="pack.data.place" [spot]="pack.data.spot" />
     @if (words.of(pack).textFor(language())) {
       <p class="text-body-secondary">{{ words.of(pack).textFor(language()) }}</p>
     }

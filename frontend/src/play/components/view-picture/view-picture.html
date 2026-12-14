@@ -34,7 +34,7 @@
       }
       @if (j.categories?.length) {
         <app-category-tags [keys]="j.categories" />
-        <app-location-tags [location]="j.location" [place]="j.place" />
+        <app-location-tags [location]="j.location" [place]="j.place" [spot]="j.spot" />
       }
       @if (j.author) {
         <span class="text-break"><i class="bi bi-person me-1" aria-hidden="true"></i><app-account-link [id]="j.ownerUid" [name]="j.author" /></span>

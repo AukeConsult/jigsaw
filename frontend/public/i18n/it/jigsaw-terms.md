@@ -34,6 +34,7 @@ Non vendiamo mai noi stessi le tue immagini e le usiamo solo per far funzionare 
 - oltre alla parte che hai ritagliato, conserviamo l'intera immagine che hai aggiunto, così puoi ritagliarla di nuovo; solo tu e i nostri amministratori potete vedere l'intera immagine (in un account senza accesso, può vederla chiunque usi l'account), ciò che la fotocamera ha scritto nel file non viene conservato (tranne dove è stata scattata una foto, quando scegli di usarlo: il paese e un punto arrotondato a circa 10 km), e viene rimossa quando elimini l'immagine,
 - un'immagine che aggiungi, anche privata o nascosta, viene inviata a un servizio di IA (OpenAI) per suggerire un nome, categorie e la provenienza, e il suo nome e la sua descrizione per tradurli nelle altre lingue dell'app,
 - la mappa su cui puoi scegliere un luogo è di OpenStreetMap ed è fornita da OpenFreeMap: aprendola viene scaricata da loro,
+- le parole con cui cerchi un luogo, e un punto che tocchi su una mappa, sono inviati dal nostro servizio alla ricerca di OpenStreetMap per trovare il luogo,
 - un'immagine che rendi pubblica, condividi o inserisci in un pacchetto può essere vista e giocata da altri,
 - quando giochi o aggiungi immagini senza indicare un nome, creiamo un account ospite aperto per il tuo browser; nulla in esso può essere condiviso e può essere rimosso insieme alle sue partite e immagini dopo 30 giorni di inutilizzo,
 - un link creato con Condividi mostra l'immagine dove lo pubblichi, e quel sito conserva una propria copia,

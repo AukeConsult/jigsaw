@@ -99,6 +99,8 @@ export interface JigsawSpec {
   location?: string;
   /** a jigsaw: a region, a city or a spot in that country */
   place?: string;
+  /** a jigsaw: a known spot, a street or a part of town (in the place, or in the country when it has no town) */
+  spot?: string;
   /** a jigsaw: the point of the place or of the photo, rounded to about 10 km */
   point?: GeoPoint;
   /** a jigsaw: its class, A or B, set by an admin (see `Grades`; nothing is C). A save of the whole jigsaw keeps what is there */
@@ -136,14 +138,14 @@ export interface JigsawSpec {
 }
 
 /** What the page sends to make a jigsaw. */
-export type JigsawInput = Pick<JigsawSpec, 'name' | 'author' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'pictureAt' | 'pictureName' | 'packageId' | 'description' | 'categories' | 'location' | 'place' | 'point' | 'grade' | 'motive' | 'language' | 'translations' | 'width' | 'height' | 'gridSize' | 'gridVisible' | 'placed' | 'storeWidth' | 'snapPercent' | 'cutShape' | 'frameWidth' | 'lineWidth' | 'lineColor' | 'backColor'>;
+export type JigsawInput = Pick<JigsawSpec, 'name' | 'author' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'pictureAt' | 'pictureName' | 'packageId' | 'description' | 'categories' | 'location' | 'place' | 'spot' | 'point' | 'grade' | 'motive' | 'language' | 'translations' | 'width' | 'height' | 'gridSize' | 'gridVisible' | 'placed' | 'storeWidth' | 'snapPercent' | 'cutShape' | 'frameWidth' | 'lineWidth' | 'lineColor' | 'backColor'>;
 
 /** The stored fields of a jigsaw except `placed` (the objects on its board, most of a big document) and the id: what a list that only names, counts or ranks jigsaws reads. A test keeps it in step with `JigsawInput`. */
-export const JIGSAW_HEAD_FIELDS = ['name', 'author', 'ownerUid', 'kind', 'visibility', 'timed', 'pictureAt', 'pictureName', 'packageId', 'description', 'categories', 'location', 'place', 'point', 'grade', 'motive', 'language', 'translations', 'width', 'height', 'gridSize', 'gridVisible', 'storeWidth', 'snapPercent', 'cutShape', 'frameWidth', 'lineWidth', 'lineColor', 'backColor', 'createdAt'] as const satisfies readonly (keyof JigsawInput | 'createdAt')[];
+export const JIGSAW_HEAD_FIELDS = ['name', 'author', 'ownerUid', 'kind', 'visibility', 'timed', 'pictureAt', 'pictureName', 'packageId', 'description', 'categories', 'location', 'place', 'spot', 'point', 'grade', 'motive', 'language', 'translations', 'width', 'height', 'gridSize', 'gridVisible', 'storeWidth', 'snapPercent', 'cutShape', 'frameWidth', 'lineWidth', 'lineColor', 'backColor', 'createdAt'] as const satisfies readonly (keyof JigsawInput | 'createdAt')[];
 
 /** A jigsaw as it comes from outside (the page, the API): it checks itself. */
 export class JigsawSettings {
-  constructor(readonly input: { name?: unknown; author?: unknown; ownerUid?: unknown; kind?: unknown; visibility?: unknown; timed?: unknown; pictureAt?: unknown; pictureName?: unknown; packageId?: unknown; description?: unknown; categories?: unknown; location?: unknown; place?: unknown; point?: unknown; grade?: unknown; motive?: unknown; language?: unknown; translations?: unknown; width?: unknown; height?: unknown; gridSize?: unknown; gridVisible?: unknown; placed?: unknown; storeWidth?: unknown; snapPercent?: unknown; cutShape?: unknown; frameWidth?: unknown; lineWidth?: unknown; lineColor?: unknown; backColor?: unknown }) {}
+  constructor(readonly input: { name?: unknown; author?: unknown; ownerUid?: unknown; kind?: unknown; visibility?: unknown; timed?: unknown; pictureAt?: unknown; pictureName?: unknown; packageId?: unknown; description?: unknown; categories?: unknown; location?: unknown; place?: unknown; spot?: unknown; point?: unknown; grade?: unknown; motive?: unknown; language?: unknown; translations?: unknown; width?: unknown; height?: unknown; gridSize?: unknown; gridVisible?: unknown; placed?: unknown; storeWidth?: unknown; snapPercent?: unknown; cutShape?: unknown; frameWidth?: unknown; lineWidth?: unknown; lineColor?: unknown; backColor?: unknown }) {}
 
   /**
    * A side of a jigsaw whose grid points are half a step in from the edge, made to fit the grid: a whole number of steps (at least one, at most

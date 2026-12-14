@@ -34,6 +34,7 @@ Emme koskaan itse myy kuviasi, ja käytämme niitä vain sovelluksen toimintaan.
 - säilytämme rajatun osan lisäksi koko lisäämäsi kuvan, jotta voit rajata sen uudelleen; vain sinä ja ylläpitäjämme voimme nähdä koko kuvan (tilillä, jolla ei ole kirjautumista, kaikki tiliä käyttävät näkevät sen), kameran tiedostoon kirjoittamia tietoja ei säilytetä (paitsi kuvauspaikkaa, kun päätät käyttää sitä: maa ja noin 10 kilometriin pyöristetty piste), ja koko kuva poistetaan, kun poistat kuvan,
 - lisäämäsi kuva, myös yksityinen ja piilotettu, lähetetään tekoälypalveluun (OpenAI), joka ehdottaa nimeä, luokkia ja kuvan sijaintia, ja nimi ja kuvaus käännettäviksi sovelluksen muille kielille,
 - kartta, jolta voit valita sijainnin, on OpenStreetMapista ja sen toimittaa OpenFreeMap: kun avaat sen, se haetaan heiltä,
+- sanat, joilla haet paikkaa, ja kartalta napauttamasi kohdan palvelumme lähettää OpenStreetMapin hakuun paikan löytämiseksi,
 - muut voivat nähdä ja pelata kuvaa, jonka teet julkiseksi, jaat tai lisäät pakettiin,
 - kun pelaat tai lisäät kuvia antamatta nimeä, teemme selaimellesi avoimen vierastilin; siltä ei voi jakaa mitään, ja se voidaan poistaa peleineen ja kuvineen, kun sitä ei ole käytetty 30 päivään,
 - Jaa-toiminnolla tehty linkki näyttää kuvan siellä, minne julkaiset sen, ja se sivusto säilyttää oman kopionsa,

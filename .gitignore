@@ -38,3 +38,6 @@ client-wrappers/windows/msix/output/
 *.keystore
 *.pfx
 *.jks
+# what scripts/convert-locations.mjs writes: names of places of pictures
+scripts/location-proposal.json
+scripts/location-backup-*.json

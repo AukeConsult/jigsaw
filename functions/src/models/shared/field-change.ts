@@ -20,21 +20,21 @@ export interface Asker {
   admin: boolean;
 }
 
-export const JIGSAW_CHANGE_FIELDS = ['name', 'description', 'categories', 'location', 'place', 'point', 'visibility', 'grade'] as const;
-export const PACKAGE_CHANGE_FIELDS = ['title', 'categories', 'location', 'place', 'point', 'grade', 'visibility'] as const;
+export const JIGSAW_CHANGE_FIELDS = ['name', 'description', 'categories', 'location', 'place', 'spot', 'point', 'visibility', 'grade'] as const;
+export const PACKAGE_CHANGE_FIELDS = ['title', 'categories', 'location', 'place', 'spot', 'point', 'grade', 'visibility'] as const;
 
-export type JigsawChange = Partial<Pick<JigsawSpec, 'name' | 'description' | 'categories' | 'location' | 'place' | 'visibility'> & { point: GeoPoint | null; grade: 'A' | 'B' | 'C' }>;
-export type PackageChange = { title?: string; categories?: string[]; location?: string; place?: string; point?: GeoPoint | null; grade?: 'A' | 'B' | 'C'; visibility?: JigsawVisibility };
+export type JigsawChange = Partial<Pick<JigsawSpec, 'name' | 'description' | 'categories' | 'location' | 'place' | 'spot' | 'visibility'> & { point: GeoPoint | null; grade: 'A' | 'B' | 'C' }>;
+export type PackageChange = { title?: string; categories?: string[]; location?: string; place?: string; spot?: string; point?: GeoPoint | null; grade?: 'A' | 'B' | 'C'; visibility?: JigsawVisibility };
 
 /** what an admin may change of a picture that is not their own (it has to be public) */
-const ADMIN_JIGSAW_FIELDS: readonly string[] = ['name', 'categories', 'location', 'place', 'point', 'grade', 'visibility'];
+const ADMIN_JIGSAW_FIELDS: readonly string[] = ['name', 'categories', 'location', 'place', 'spot', 'point', 'grade', 'visibility'];
 
-const LOCATION_FIELDS = ['location', 'place', 'point'] as const;
+const LOCATION_FIELDS = ['location', 'place', 'spot', 'point'] as const;
 
-/** The thing as the change of its location leaves it: **a place and a point belong to the country**, so another country takes away the ones that are not sent with it. */
+/** The thing as the change of its location leaves it: **a place, a spot and a point belong to the country**, so another country takes away the ones that are not sent with it. */
 function located<T extends { location?: unknown }>(before: T, change: object): T {
   const sent = change as { location?: unknown };
-  return 'location' in sent && (sent.location || undefined) !== before.location ? { ...before, place: undefined, point: undefined, ...change } : { ...before, ...change };
+  return 'location' in sent && (sent.location || undefined) !== before.location ? { ...before, place: undefined, spot: undefined, point: undefined, ...change } : { ...before, ...change };
 }
 
 /** The fields a body names, when each is one that can be saved alone and there is at least one. */

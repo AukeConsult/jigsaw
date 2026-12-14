@@ -1,5 +1,6 @@
-// **Where a picture (or a package) is from**: a property of its own, not a category. Three things, all optional: the **location** (the code of a country, ISO 3166-1, or of a continent when the country is not
-// known), a **place** within a country (a region, a city or a spot, one free field) and a **point** (rounded to about 10 km, which the circle search measures from). The names of countries and
+// **Where a picture (or a package) is from**: a property of its own, not a category. All optional, in **three levels**: the **location** (the code of a country, ISO 3166-1, or of a continent when the country is not
+// known), a **place** within a country (a region or a town) and a **spot** (a known spot, a street or a part of town; in the place, or straight in the country when it has no town); and a **point** (rounded to
+// about 10 km, which the circle search measures from). The names of countries and
 // continents are not kept: the browser gives them in every language (`Intl.DisplayNames`). Which continent a country is in is the service's to say (`locale-data.ts`): nothing here keeps a list of countries.
 
 /** The continents as they are kept: the numbers of UN M49, and Antarctica, which has its two letters. */
@@ -30,10 +31,11 @@ export interface Around {
   name?: string;
 }
 
-/** Where something is from. A place and a point belong to a country. */
+/** Where something is from. A place, a spot and a point belong to a country. */
 export interface Located {
   location?: string;
   place?: string;
+  spot?: string;
   point?: GeoPoint;
 }
 
@@ -67,12 +69,13 @@ export class Locations {
   }
 
   /** The reason what was sent is not allowed, or ''. Nothing sent is fine, and so is an empty text or null (it takes the thing away). */
-  static error(sent: { location?: unknown; place?: unknown; point?: unknown }): string {
-    const { location, place, point } = sent;
+  static error(sent: { location?: unknown; place?: unknown; spot?: unknown; point?: unknown }): string {
+    const { location, place, spot, point } = sent;
     if (location !== undefined && location !== '' && !Locations.isCode(location)) return 'The location is the code of a country or a continent.';
-    if (place !== undefined && place !== '') {
-      if (typeof place !== 'string' || place.trim().length > PLACE_MAX) return `A place is at most ${PLACE_MAX} characters.`;
-      if (/[,/]/.test(place)) return 'A place has no comma and no slash.';
+    for (const name of [place, spot]) {
+      if (name === undefined || name === '') continue;
+      if (typeof name !== 'string' || name.trim().length > PLACE_MAX) return `A place is at most ${PLACE_MAX} characters.`;
+      if (/[,/]/.test(name)) return 'A place has no comma and no slash.';
       if (!Locations.isCountry(location)) return 'A place belongs to a country.';
     }
     if (point !== undefined && point !== null) {
@@ -82,14 +85,15 @@ export class Locations {
     return '';
   }
 
-  /** What is kept of what was sent: only what is allowed, the place tidied and the point rounded. */
-  static kept(sent: { location?: unknown; place?: unknown; point?: unknown }): Located {
+  /** What is kept of what was sent: only what is allowed, the names tidied and the point rounded. A spot that only says the place again is left out. */
+  static kept(sent: { location?: unknown; place?: unknown; spot?: unknown; point?: unknown }): Located {
     if (!Locations.isCode(sent.location)) return {};
     const out: Located = { location: sent.location };
     if (!Locations.isCountry(sent.location)) return out;
     const place = Locations.tidyPlace(sent.place);
+    const spot = Locations.tidyPlace(sent.spot);
     const point = Locations.rounded(sent.point);
-    return { ...out, ...(place ? { place } : {}), ...(point ? { point } : {}) };
+    return { ...out, ...(place ? { place } : {}), ...(spot && spot.toLowerCase() !== place.toLowerCase() ? { spot } : {}), ...(point ? { point } : {}) };
   }
 
   /** The countries a filter lists before "more": the first ones (the caller puts those with the most first), and every chosen one, so that it can be taken away. */
@@ -151,56 +155,106 @@ export class Locations {
     return parts.length === 3 && Locations.isAround(around) ? Locations.keptAround(around) : undefined;
   }
 
-  // ----- the choices of a search: `150` (a continent), `NO` (a country), `NO/Lofoten` (a place in a country) -----
+  // ----- the choices of a search: `150` (a continent), `NO` (a country), `NO/Oslo` (a region or town), `NO/Oslo/Karl Johans gate` (a spot in it) and `NO//Preikestolen` (a spot with no town) -----
 
-  static key(location: string, place?: string): string {
+  static key(location: string, place?: string, spot?: string): string {
+    if (spot) return `${location}/${place ?? ''}/${spot}`;
     return place ? `${location}/${place}` : location;
   }
 
-  static split(key: string): { code: string; place: string } {
-    const at = key.indexOf('/');
-    return at < 0 ? { code: key, place: '' } : { code: key.slice(0, at), place: key.slice(at + 1) };
+  static split(key: string): { code: string; place: string; spot: string } {
+    const [code = '', place = '', ...rest] = key.split('/');
+    return { code, place, spot: rest.join('/') };
   }
 
   static isKey(key: unknown): boolean {
     if (typeof key !== 'string') return false;
-    const { code, place } = Locations.split(key);
-    return key.includes('/') ? Locations.isCountry(code) && !!place && place === Locations.tidyPlace(place) : Locations.isCode(code);
+    const parts = key.split('/');
+    if (parts.length === 1) return Locations.isCode(key);
+    const [code, place, spot] = parts;
+    const tidy = (name: string) => name === Locations.tidyPlace(name);
+    if (parts.length > 3 || !Locations.isCountry(code) || !tidy(place!)) return false;
+    return parts.length === 2 ? !!place : !!spot && tidy(spot);
   }
 
   /** A key as it is compared: the case of a place does not matter. */
   private static plain(key: string): string {
-    const { code, place } = Locations.split(key);
-    return Locations.key(code, place.toLowerCase());
+    const { code, place, spot } = Locations.split(key);
+    return Locations.key(code, place.toLowerCase(), spot.toLowerCase());
   }
 
-  /** What is chosen of a filter is found in something from here: its own country (or continent), or its place. (A continent finds its countries when the service has added them to the choices.) */
-  static matches(keys: readonly string[], item: Located): boolean {
-    if (!item.location) return false;
-    const own = [item.location, ...(item.place ? [Locations.plain(Locations.key(item.location, item.place))] : [])];
-    return keys.some((key) => own.includes(Locations.plain(key)));
+  /** The wider choices a key is in: its country, and for a spot in a town that town too. */
+  static wider(key: string): string[] {
+    const { code, place, spot } = Locations.split(key);
+    if (spot && place) return [code, Locations.key(code, place)];
+    return key.includes('/') ? [code] : [];
   }
 
-  /** Whether this is chosen: a country counts as chosen when a place in it is. */
-  static isChosen(keys: readonly string[], key: string): boolean {
-    const wanted = Locations.plain(key);
-    return keys.some((k) => Locations.plain(k) === wanted || (!key.includes('/') && Locations.split(k).code === key && k.includes('/')));
+  /** Whether `inner` is `outer` or something in it. */
+  private static isIn(inner: string, outer: string): boolean {
+    return [inner, ...Locations.wider(inner)].some((key) => Locations.plain(key) === Locations.plain(outer));
   }
 
   /**
-   * The choices after this is pressed, or `keys` as they are when there is no room. As with categories the narrower choice takes the place of the wider one (a place that of its country, a country that of its
-   * continent, when `continentOf` says which that is), and a continent takes the place of what is chosen in it; taking the last place of a country away leaves the country.
+   * What is chosen of a filter is found in something from here: its country (or continent), its place or its spot. **A choice that names a place (`NO/Bølera`) also finds a spot of that name in any town**, so a
+   * filter or a link made before the spot had a level of its own still finds it. (A continent finds its countries when the service has added them to the choices.)
+   */
+  static matches(keys: readonly string[], item: Located): boolean {
+    const { location, place, spot } = item;
+    if (!location) return false;
+    const own = [location, ...(place ? [Locations.key(location, place)] : []), ...(spot ? [Locations.key(location, spot), Locations.key(location, place, spot)] : [])].map((key) => Locations.plain(key));
+    return keys.some((key) => own.includes(Locations.plain(key)));
+  }
+
+  /** Whether this is chosen: a country or a place counts as chosen when something in it is. */
+  static isChosen(keys: readonly string[], key: string): boolean {
+    return keys.some((k) => Locations.isIn(k, key));
+  }
+
+  /** The choices one level under `parent` (a country, or a place in one) among these keys, each once: the places of a country and its spots with no town, or the spots of a place. */
+  static under(keys: readonly string[], parent: string): string[] {
+    const town = parent.includes('/');
+    const found = new Map<string, string>();
+    for (const key of keys) {
+      const { code, place, spot } = Locations.split(key);
+      let child = '';
+      if (town) child = spot && place && Locations.plain(Locations.key(code, place)) === Locations.plain(parent) ? key : '';
+      else if (code === parent && (place || spot)) child = place ? Locations.key(code, place) : key;
+      if (child && !found.has(Locations.plain(child))) found.set(Locations.plain(child), child);
+    }
+    return [...found.values()];
+  }
+
+  /** How many there are of a choice. A place nothing is counted under (chosen before its name got the level of a spot) counts the spots of that name, which it finds. */
+  static countOf(counts: Readonly<Record<string, number>>, key: string): number {
+    const wanted = Locations.plain(key);
+    const own = Object.keys(counts).find((k) => Locations.plain(k) === wanted);
+    if (own) return counts[own]!;
+    const { code, place, spot } = Locations.split(wanted);
+    if (spot || !place) return 0;
+    return Object.entries(counts).reduce((sum, [k, count]) => {
+      const other = Locations.split(Locations.plain(k));
+      return other.code === code && other.spot === place ? sum + count : sum;
+    }, 0);
+  }
+
+  /**
+   * The choices after this is pressed, or `keys` as they are when there is no room. As with categories the narrower choice takes the place of the wider one (a spot that of its town and country, a place that of
+   * its country, a country that of its continent, when `continentOf` says which that is), and a continent takes the place of what is chosen in it; taking the last one in a town or a country away leaves that
+   * town or country.
    */
   static toggled(keys: readonly string[], key: string, max = SEARCH_MAX_LOCATIONS, continentOf: ContinentOf = () => undefined): string[] {
     if (!Locations.isKey(key)) return [...keys];
-    const { code, place } = Locations.split(key);
+    const { code } = Locations.split(key);
+    const wider = Locations.wider(key);
     let next: string[];
     if (Locations.isChosen(keys, key)) {
-      const gone = Locations.plain(key);
-      next = keys.filter((k) => Locations.plain(k) !== gone && (!!place || Locations.split(k).code !== code));
-      if (place && !next.some((k) => Locations.split(k).code === code)) next.push(code);
-    } else if (place) {
-      next = [...keys.filter((k) => k !== code && k !== continentOf(code)), key];
+      next = keys.filter((k) => !Locations.isIn(k, key));
+      const parent = wider[wider.length - 1];
+      if (parent && !next.some((k) => Locations.isIn(k, parent))) next.push(parent);
+    } else if (wider.length) {
+      const gone = [...wider.map((w) => Locations.plain(w)), continentOf(code) ?? ''];
+      next = [...keys.filter((k) => !gone.includes(Locations.plain(k))), key];
     } else if (Locations.isContinent(code)) {
       next = [...keys.filter((k) => continentOf(Locations.split(k).code) !== code), key];
     } else {

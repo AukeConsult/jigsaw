@@ -32,7 +32,7 @@
       </fieldset>
     }
   }
-  <!-- where from: countries, the most first, with how many; the places of a chosen country under it; the map -->
+  <!-- where from: countries, the most first, with how many; the places of a chosen country under it, and the spots of a chosen place under those; the map -->
   @if (shownCountries().length || shownContinents().length || filter().around) {
     <fieldset class="mb-2">
       <legend class="form-label">{{ t('location.label') || 'Location' }}</legend>
@@ -52,18 +52,18 @@
         <button type="button" class="btn btn-sm btn-outline-secondary" (click)="mapOpen.set(true)"><i class="bi bi-map" aria-hidden="true"></i> {{ t('location.map') || 'Map' }}</button>
       </div>
     </fieldset>
-    @for (c of withPlaces(); track c.code) {
+    @for (row of rows(); track row.key) {
       <fieldset class="mb-2 ms-3">
-        <legend class="small text-body-secondary mb-1">{{ t('location.placesOf', { name: c.name }) || c.name + ': more exactly (optional)' }}</legend>
+        <legend class="small text-body-secondary mb-1">{{ t('location.placesOf', { name: row.name }) || row.name + ': more exactly (optional)' }}</legend>
         <div class="choice-group">
-          @for (p of c.places; track p.key) {
-            <button type="button" class="btn btn-sm" [class.btn-primary]="isPlace(p.key)" [class.btn-outline-secondary]="!isPlace(p.key)" [attr.aria-pressed]="isPlace(p.key)" [disabled]="!canPlace(p.key)" (click)="togglePlace(p.key)">{{ p.place }}<span class="choice-count">({{ p.count }})</span></button>
+          @for (p of row.choices; track p.key) {
+            <button type="button" class="btn btn-sm" [class.btn-primary]="isPlace(p.key)" [class.btn-outline-secondary]="!isPlace(p.key)" [attr.aria-pressed]="isPlace(p.key)" [disabled]="!canPlace(p.key)" (click)="togglePlace(p.key)">{{ p.name }}<span class="choice-count">({{ p.count }})</span></button>
           }
         </div>
       </fieldset>
     }
     @if (mapOpen()) {
-      <app-location-map [chosen]="mapChosen()" [available]="mapAvailable()" [count]="countCircle" [around]="filter().around" (circled)="circle($event)" (ticked)="togglePlace($event)" (closed)="mapOpen.set(false)" />
+      <app-location-map [chosen]="mapChosen()" [available]="mapAvailable()" [count]="countCircle" [around]="filter().around" [keys]="filter().locations" (circled)="circle($event)" (ticked)="togglePlace($event)" (closed)="mapOpen.set(false)" />
     }
   }
   @if (shownMotives().length) {

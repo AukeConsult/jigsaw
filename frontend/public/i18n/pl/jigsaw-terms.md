@@ -34,6 +34,7 @@ Nigdy sami nie sprzedajemy twoich obrazków i używamy ich tylko do działania a
 - oprócz wyciętej części przechowujemy cały dodany przez ciebie obrazek, aby można było wyciąć go ponownie; cały obrazek widzisz tylko ty i nasi administratorzy (na koncie bez logowania może go zobaczyć każdy, kto z tego konta korzysta), to, co aparat zapisał w pliku, nie jest przechowywane (poza miejscem wykonania zdjęcia, gdy zdecydujesz się go użyć: krajem i punktem zaokrąglonym do około 10 km), a obrazek jest usuwany, gdy go usuniesz,
 - dodany przez ciebie obrazek, także prywatny i ukryty, jest wysyłany do usługi AI (OpenAI), aby zaproponować nazwę, kategorie i pochodzenie, a jego nazwa i opis, aby przetłumaczyć je na pozostałe języki aplikacji,
 - mapa, na której możesz wybrać miejsce, pochodzi z OpenStreetMap i jest udostępniana przez OpenFreeMap: po otwarciu jest pobierana od nich,
+- słowa, którymi szukasz miejsca, i punkt dotknięty na mapie nasza usługa wysyła do wyszukiwarki OpenStreetMap, aby znaleźć miejsce,
 - obrazek, który upubliczniasz (jako publiczny lub publiczny), udostępniasz lub umieszczasz w pakiecie, mogą zobaczyć i układać inni,
 - gdy grasz lub dodajesz obrazki bez podawania imienia, tworzymy dla twojej przeglądarki otwarte konto gościa; nic z niego nie można udostępnić, a konto może zostać usunięte razem z grami i obrazkami, gdy nie będzie używane przez 30 dni,
 - link utworzony przez Udostępnij pokazuje obrazek tam, gdzie go wkleisz, a ta witryna przechowuje własną kopię,

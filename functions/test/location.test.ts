@@ -42,9 +42,9 @@ describe("a location", () => {
     expect([stored.location, stored.place, stored.point]).toEqual(["NO", "Lofoten", { lat: 68.2, lon: 13.6 }]);
     const before = JigsawSettings.fromStored("a", { ...stored, createdAt: 1 });
     const write = JigsawFieldChange.write(before, { location: "IT" });
-    expect(write).toEqual({ set: { location: "IT" }, remove: ["place", "point"] });
+    expect(write).toEqual({ set: { location: "IT" }, remove: ["place", "spot", "point"] });
     expect(JigsawFieldChange.write(before, { categories: ["nature"] })).toEqual({ set: { categories: ["nature"] }, remove: [] });
-    expect(JigsawFieldChange.write(before, { location: "" })).toEqual({ set: {}, remove: ["location", "place", "point"] });
+    expect(JigsawFieldChange.write(before, { location: "" })).toEqual({ set: {}, remove: ["location", "place", "spot", "point"] });
   });
 });
 
@@ -139,7 +139,7 @@ describe("a package with a location", () => {
     expect(read).toEqual({ change: { location: "IT" } });
     const after = PackageFieldChange.apply(before, { location: "IT" }, 5);
     expect([after.location, after.place]).toEqual(["IT", undefined]);
-    expect(PackageFieldChange.write(before, after, { location: "IT" })).toEqual({ set: { location: "IT", updatedAt: 5 }, remove: ["place", "point"] });
+    expect(PackageFieldChange.write(before, after, { location: "IT" })).toEqual({ set: { location: "IT", updatedAt: 5 }, remove: ["place", "spot", "point"] });
   });
 });
 
@@ -223,22 +223,12 @@ describe("the position in a photo", () => {
 });
 
 describe("the routes of locations", () => {
-  const locator = { locate: async (text: string) => (text === "Lofoten" ? { location: "NO", place: "Lofoten", point: { lat: 68.2, lon: 13.6 } } : { location: "ZZ" }) };
-  const app = () => createJigsawApp({ locator, plays: memoryPlays(), users: memoryUsers("u1"), jigsawSearch: { load: async () => [], ofOwner: async () => [] } as never });
+  const app = () => createJigsawApp({ plays: memoryPlays(), users: memoryUsers("u1"), jigsawSearch: { load: async () => [], ofOwner: async () => [] } as never });
 
   it("give the map to anybody", async () => {
     const res = await request(app()).get("/jigsaw/api/jigsaw-map");
     expect(res.status).toBe(200);
     expect(res.body.countries.length).toBe(map.countries.length);
-  });
-
-  it("find a typed place for an account, and only a country that exists", async () => {
-    const a = app();
-    expect((await request(a).post("/jigsaw/api/jigsaw-locate").send({ text: "Lofoten" })).status).toBe(403);
-    const found = await request(a).post("/jigsaw/api/jigsaw-locate").set("X-Jigsaw-User", "u1").send({ text: "Lofoten" });
-    expect(found.body).toEqual({ location: "NO", place: "Lofoten", point: { lat: 68.2, lon: 13.6 } });
-    expect((await request(a).post("/jigsaw/api/jigsaw-locate").set("X-Jigsaw-User", "u1").send({ text: "nothing" })).body).toEqual({});
-    expect((await request(a).post("/jigsaw/api/jigsaw-locate").set("X-Jigsaw-User", "u1").send({ text: "" })).status).toBe(400);
   });
 });
 
@@ -347,17 +337,6 @@ describe('the map of streets and places', () => {
     expect(MapNames.local({ 'name:en': 'Tokyo', 'name:latin': 'Tōkyō', name: '東京' })).toBe('Tōkyō');
     expect(MapNames.local({ name: 'Svolvær' })).toBe('Svolvær');
     expect(MapNames.local({ ref: 'E6' })).toBe('');
-  });
-
-  it('finds the nearest city or town, never a village, and none that is too far', () => {
-    const things = [
-      { properties: { class: 'village', name: 'Tiny' }, at: [10, 60.01] },
-      { properties: { class: 'town', name: 'Near' }, at: [10, 60.3] },
-      { properties: { class: 'city', name: 'Far' }, at: [10, 61] },
-      { properties: { class: 'country', name: 'Land' }, at: [10, 60] },
-    ];
-    expect(MapNames.nearestCity(things, { lat: 60, lon: 10 }, 500)).toEqual({ name: 'Near', point: { lat: 60.3, lon: 10 } });
-    expect(MapNames.nearestCity(things, { lat: 60, lon: 10 }, 20)).toBeUndefined();
   });
 
   it('takes towns, lakes and mountains as places, never countries, seas or roads', () => {

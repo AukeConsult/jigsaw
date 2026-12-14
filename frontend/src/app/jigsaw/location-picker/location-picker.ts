@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, model, signal } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { FoundPlace, SEARCH_WORDS_MAX } from '../../models/shared/geocode';
 import { CONTINENTS, Located, Locations, PLACE_MAX } from '../../models/shared/location';
 import { LocationMap } from '../location-map/location-map';
 import { LocationService } from '../location.service';
@@ -10,8 +11,9 @@ const MATCHES = 6;
 let pickers = 0;
 
 /**
- * **Says where something is from**: the map, typing a few letters of a country (or of a place that is used already), or asking the AI where a typed place is. Only what is chosen is shown, never a list to pick from.
- * With a country there is a field for the place in it. The AI is also asked for the point of a place that was typed. Use it wherever a location is set (`[(value)]`); the rules are those of `Locations`.
+ * **Says where something is from**, in three levels (country, region or town, spot): the map, typing a few letters of a country (or of a place that is used already), or **Search**, which lists what OpenStreetMap
+ * finds (asked only when Search or Enter is pressed). Only what is chosen is shown, never a list to pick from. With a country there is a field for the region or town and one for the spot in it, and a name written
+ * there is looked up once for its point. Use it wherever a location is set (`[(value)]`); the rules are those of `Locations`.
  */
 @Component({
   selector: 'app-location-picker',
@@ -29,8 +31,11 @@ export class LocationPicker {
 
   protected readonly id = `location-${++pickers}`;
   protected readonly placeMax = PLACE_MAX;
+  protected readonly wordsMax = SEARCH_WORDS_MAX;
   protected readonly typed = signal('');
-  protected readonly finding = signal(false);
+  protected readonly searching = signal(false);
+  /** what OpenStreetMap found of what is typed */
+  protected readonly found = signal<FoundPlace[]>([]);
   /** what was said of the last search that found nothing: '' (nothing to say), 'notFound' or 'findFailed' */
   protected readonly problem = signal('');
   protected readonly mapOpen = signal(false);
@@ -39,7 +44,7 @@ export class LocationPicker {
 
   protected readonly isCountry = computed(() => Locations.isCountry(this.value().location));
 
-  /** what matches what is typed: the countries and continents by name, and the places used already */
+  /** what matches what is typed, without asking anybody: the countries and continents by name, and the places used already */
   protected readonly matches = computed(() => {
     const words = this.typed().trim().toLowerCase();
     if (!words) return [];
@@ -47,12 +52,16 @@ export class LocationPicker {
     const named = codes.filter((c) => c.name.toLowerCase().includes(words)).sort((a, b) => Number(!a.name.toLowerCase().startsWith(words)) - Number(!b.name.toLowerCase().startsWith(words)));
     const placed = this.places()
       .map((key) => Locations.split(key))
-      .filter((p) => p.place.toLowerCase().includes(words));
-    return [...placed.map((p) => ({ location: p.code, place: p.place })), ...named.map((c) => ({ location: c.code }) as Located)].slice(0, MATCHES);
+      .filter((p) => (p.spot || p.place).toLowerCase().includes(words));
+    return [...placed.map((p) => Locations.kept({ location: p.code, place: p.place, spot: p.spot })), ...named.map((c) => ({ location: c.code }) as Located)].slice(0, MATCHES);
   });
 
-  /** the places of the chosen country that are used already */
-  protected readonly known = computed(() => this.places().map((key) => Locations.split(key)).filter((p) => p.code === this.value().location).map((p) => p.place));
+  /** the places (or the spots) used already where the picture is from, for the fields to suggest */
+  protected readonly knownPlaces = computed(() => Locations.under(this.places(), this.value().location ?? '').map((key) => Locations.split(key).place).filter(Boolean));
+  protected readonly knownSpots = computed(() => {
+    const { location = '', place } = this.value();
+    return Locations.under(this.places(), place ? Locations.key(location, place) : location).map((key) => Locations.split(key).spot).filter(Boolean);
+  });
 
   /** The places used already are read when somebody begins to say where. */
   protected async readPlaces(): Promise<void> {
@@ -63,68 +72,83 @@ export class LocationPicker {
 
   protected type(text: string): void {
     this.typed.set(text);
+    this.found.set([]);
     this.problem.set('');
     void this.readPlaces();
   }
 
-  protected choose(item: Located): void {
+  private done(): void {
     this.typed.set('');
+    this.found.set([]);
     this.problem.set('');
-    // the same country keeps its place and point; another one takes them away. A point from a photo stays when the first place is chosen in its country
+  }
+
+  protected choose(item: Located): void {
+    this.done();
+    // the same country chosen by itself keeps what is said in it. A point from a photo stays when the first place is chosen in its country
     const now = this.value();
-    const point = item.location === now.location && !now.place ? now.point : undefined;
-    this.value.set(item.location === now.location && !item.place ? now : Locations.kept({ point, ...item }));
-    if (item.place) void this.findPoint();
+    const named = !!(item.place || item.spot);
+    if (item.location === now.location && !named) return;
+    const point = item.location === now.location && !now.place && !now.spot ? now.point : undefined;
+    this.value.set(Locations.kept({ point, ...item }));
+    if (named) void this.findPoint();
+  }
+
+  /** One of what the search found, with its point. */
+  protected take(one: FoundPlace): void {
+    this.done();
+    this.value.set(Locations.kept(one));
   }
 
   protected clear(): void {
     this.value.set({});
   }
 
-  /** The first match is taken by Enter; with none, the AI is asked. */
-  protected enter(event: Event): void {
-    event.preventDefault();
-    const first = this.matches()[0];
-    if (first) this.choose(first);
-    else void this.find();
-  }
-
-  /** Asks the AI where the typed text is. */
-  protected async find(): Promise<void> {
-    const text = this.typed().trim().slice(0, PLACE_MAX);
-    if (!text || this.finding()) return;
-    this.finding.set(true);
+  /** Lists what OpenStreetMap finds of the typed text. */
+  protected async search(event?: Event): Promise<void> {
+    event?.preventDefault();
+    const text = this.typed().trim().slice(0, SEARCH_WORDS_MAX);
+    if (!text || this.searching()) return;
+    this.searching.set(true);
     this.problem.set('');
     try {
-      const found = await this.locations.locate(text);
-      if (found.location) {
-        this.typed.set('');
-        this.value.set(found);
-      } else this.problem.set('notFound');
+      const found = await this.locations.search(text);
+      if (this.typed().trim().slice(0, SEARCH_WORDS_MAX) !== text) return; // (typed on while it was looked for)
+      this.found.set(found);
+      if (!found.length) this.problem.set('notFound');
     } catch {
       this.problem.set('findFailed');
     } finally {
-      this.finding.set(false);
+      this.searching.set(false);
     }
   }
 
-  /** A place is typed (or taken away, and its point with it). */
+  /** A region or town is written (or taken away). Another one takes the spot in the old one, and the point, away. */
   protected setPlace(text: string): void {
     const place = Locations.tidyPlace(text);
-    const { location, place: before, point } = this.value();
+    const { location, place: before, spot, point } = this.value();
     if (place === (before ?? '')) return;
-    this.value.set(Locations.kept({ location, place, point: before ? undefined : point })); // (a point of a photo stays when its place is named)
+    this.value.set(Locations.kept({ location, place, spot: before ? undefined : spot, point: before ? undefined : point }));
     if (place) void this.findPoint();
   }
 
-  /** The point of the chosen place, asked of the AI when there is none; nothing is said when it cannot be. */
+  /** A spot is written (or taken away). */
+  protected setSpot(text: string): void {
+    const spot = Locations.tidyPlace(text);
+    const now = this.value();
+    if (spot === (now.spot ?? '')) return;
+    this.value.set(Locations.kept({ ...now, spot }));
+    if (spot) void this.findPoint();
+  }
+
+  /** The point of what is written, looked up when there is none; nothing is said when it cannot be. */
   private async findPoint(): Promise<void> {
     const asked = this.value();
-    if (!asked.location || !asked.place || asked.point) return;
+    if (!asked.location || (!asked.place && !asked.spot) || asked.point) return;
     try {
-      const found = await this.locations.locate(this.locations.label(asked));
+      const found = (await this.locations.search(this.locations.label(asked).slice(0, SEARCH_WORDS_MAX))).find((one) => one.location === asked.location);
       const now = this.value();
-      if (found.location === asked.location && found.point && now.location === asked.location && now.place === asked.place && !now.point) this.value.set({ ...now, point: found.point });
+      if (found?.point && now.location === asked.location && now.place === asked.place && now.spot === asked.spot && !now.point) this.value.set({ ...now, point: found.point });
     } catch {
       /* no point: the place is kept all the same */
     }
@@ -135,13 +159,11 @@ export class LocationPicker {
     void this.readPlaces();
   }
 
-  /** what was chosen on the map: a country alone is chosen as anywhere else; a town or a spot is taken as it is */
+  /** what was chosen on the map, with just the levels that were chosen there */
   protected picked(item: Located): void {
     this.mapOpen.set(false);
-    if (!item.place && !item.point) return this.choose(item);
-    this.typed.set('');
-    this.problem.set('');
-    this.value.set(item);
+    this.done();
+    this.value.set(Locations.kept(item));
   }
 
   protected pointed(point: Located['point'] | null): void {

@@ -90,7 +90,7 @@ export class AdminClassify {
   /** all three are written together: an empty one takes its thing away */
   protected setLocated(located: Located): void {
     this.located.set(located);
-    this.save({ location: located.location ?? '', place: located.place ?? '', point: located.point ?? null });
+    this.save({ location: located.location ?? '', place: located.place ?? '', spot: located.spot ?? '', point: located.point ?? null });
   }
 
   /** the changes are saved one after the other, so that the last one chosen is the one that stays */

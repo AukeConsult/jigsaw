@@ -23,7 +23,7 @@ export interface AiUsage {
   imageDetail?: string;
 }
 
-/** What the AI was used for. */
+/** What the AI was used for (`locate`: an earlier version asked the AI where a typed place is; what it used is still kept). */
 export type TokenUsageKind = 'classify' | 'translate' | 'locate';
 
 /** One call that is kept for a user: what it used and what it was for. */

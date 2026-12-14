@@ -64,7 +64,7 @@ export class JigsawFilters {
   /** Whether this can be ticked now: it is ticked already (so it can be taken away), or there is room. */
   static canChoose(filter: JigsawFilter, field: TickedField, value: string): boolean {
     // (a place takes the place of its country, so there is always room for it then)
-    if (field === 'locations') return Locations.isChosen(filter.locations, value) || filter.locations.length < MOST.locations || (value.includes('/') && filter.locations.includes(Locations.split(value).code));
+    if (field === 'locations') return Locations.isChosen(filter.locations, value) || filter.locations.length < MOST.locations || Locations.wider(value).some((wider) => filter.locations.includes(wider));
     return field === 'categories' ? JigsawCategories.canChoose(filter.categories, value, MOST.categories) : JigsawFilters.isChosen(filter, field, value) || filter[field].length < MOST[field];
   }
 

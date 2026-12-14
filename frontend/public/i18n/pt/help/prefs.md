@@ -6,7 +6,7 @@ Escolha que imagens e pacotes a página inicial mostra.
 - Restrinja por **Categoria**, **Tamanho**, **Dificuldade** e **Publicador**.
 - Veja quantos correspondem e prima **Mostrar a página inicial**.
 - As suas escolhas são memorizadas.
-- **Local**: assinale países, e locais sob um país assinalado, ou prima **Mapa**. No mapa, toque numa cidade ou num ponto para procurar à volta: escolha **25**, **100** ou **500 km** e prima **Usar**. Por baixo pode, em vez disso, escolher a cidade mais próxima ou o país inteiro. Um pacote é encontrado pelo seu próprio local e pelos das suas imagens.
+- **Local**: assinale países, regiões e cidades sob um país assinalado e sítios sob uma cidade assinalada, ou prima **Mapa**. No mapa, toque numa cidade ou num ponto para procurar à volta: escolha **25**, **100** ou **500 km** e prima **Usar**. Por baixo pode, em vez disso, escolher a rua, a cidade ou o país inteiro. Um pacote é encontrado pelo seu próprio local e pelos das suas imagens.
 - São mostrados os cinco países com mais; **Mais…** mostra os restantes.
 - **Partilhar seleção** cria uma ligação com as suas escolhas. Quem a abrir fica com o mesmo filtro e vê a página inicial. Os favoritos, os resolvidos e o que segue não vão incluídos.
 - **Atualizar** lê tudo de novo, quando falta alguma novidade.

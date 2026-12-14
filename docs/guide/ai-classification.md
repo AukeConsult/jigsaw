@@ -20,6 +20,6 @@ Part of the project guide (moved out of `CLAUDE.md`; text unchanged). Read this 
 
 ## Where a picture is from
 
-The classification also says `country`, `place`, `latitude` and `longitude`, **only when it is certain** (a famous place, or the name, description or point given with the picture say it); else they are empty. It is told the places already used, so one place is written one way. It fills only what is empty (`Classifications.fillLocation`), and a location does not by itself make a picture lacking. A country the service does not know is dropped (`knownPlace`).
+The classification also says `country`, `place` (region or town), `spot`, `latitude` and `longitude`, **only when it is certain** (a famous place, or the name, description or point given with the picture say it); else they are empty. It is told the places already used, so one place is written one way. It fills only what is empty (`Classifications.fillLocation`), and a location does not by itself make a picture lacking. A country the service does not know is dropped (`knownPlace`).
 
-`POST /jigsaw-locate {text}` asks where a typed place is (for an account; its use is kept as `locate`).
+A place somebody searches for is not asked of the AI but of OpenStreetMap (`finding-and-lists.md`, "Location"). Token use of the kind `locate` is from an earlier version that asked the AI.

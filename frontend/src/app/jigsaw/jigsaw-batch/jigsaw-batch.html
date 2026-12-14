@@ -111,7 +111,7 @@
                 <app-category-tags [keys]="item.jigsaw?.categories" />
               }
               @if (item.jigsaw?.location) {
-                <app-location-tags [location]="item.jigsaw?.location" [place]="item.jigsaw?.place" />
+                <app-location-tags [location]="item.jigsaw?.location" [place]="item.jigsaw?.place" [spot]="item.jigsaw?.spot" />
               }
               @if (item.problem) {
                 <div class="small text-danger text-break">{{ item.state === 'failed' ? item.problem : (t('jigsawBatch.aiFailed', { reason: item.problem }) || 'Made, but the AI could not classify it: ' + item.problem) }}</div>

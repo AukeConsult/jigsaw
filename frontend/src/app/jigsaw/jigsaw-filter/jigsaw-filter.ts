@@ -131,19 +131,22 @@ export class JigsawFilterBar {
     })).filter((c) => (many && c.count > 0) || c.own > 0 || (this.filter().locations ?? []).includes(c.code));
   });
 
-  /** the chosen countries that have places to tick from */
-  protected readonly withPlaces = computed(() =>
+  /** the rows under the countries: under each chosen country its places (and its spots with no town), and under each chosen place its spots */
+  protected readonly rows = computed(() =>
     this.shownCountries()
       .filter((c) => this.isPlace(c.code))
-      .map((c) => ({ ...c, places: this.placesOf(c.code) }))
-      .filter((c) => c.places.length),
+      .flatMap((c) => {
+        const places = this.choicesUnder(c.code);
+        const spots = places.filter((p) => this.isPlace(p.key)).map((p) => ({ key: p.key, name: p.name, choices: this.choicesUnder(p.key) }));
+        return [{ key: c.code, name: c.name, choices: places }, ...spots].filter((row) => row.choices.length);
+      }),
   );
 
-  private placesOf(code: string): { key: string; place: string; count: number }[] {
+  private choicesUnder(parent: string): { key: string; name: string; count: number }[] {
     const counts = this.locationCounts();
-    const keys = [...Object.keys(counts), ...(this.filter().locations ?? [])].filter((key) => key.startsWith(`${code}/`));
-    const seen = new Map(keys.map((key) => [key.toLowerCase(), key]));
-    return [...seen.values()].map((key) => ({ key, place: Locations.split(key).place, count: counts[key] ?? 0 })).sort((a, b) => b.count - a.count || a.place.localeCompare(b.place));
+    return Locations.under([...Object.keys(counts), ...(this.filter().locations ?? [])], parent)
+      .map((key) => ({ key, name: Locations.split(key).spot || Locations.split(key).place, count: Locations.countOf(counts, key) }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
   }
 
   /** what the map lights and tints */

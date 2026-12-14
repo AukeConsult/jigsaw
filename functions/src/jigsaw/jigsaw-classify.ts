@@ -23,8 +23,8 @@ export interface ClassifyDeps {
 }
 
 /** Where the AI said, when it is a country that exists (or a continent); else nothing of it. */
-export const knownPlace = ({ location, place, point }: Located): Located =>
-  location && (LocaleData.hasCountry(location) || LocaleData.withCountries([location]).length > 1) ? { location, ...(place ? { place } : {}), ...(point ? { point } : {}) } : {};
+export const knownPlace = ({ location, place, spot, point }: Located): Located =>
+  location && (LocaleData.hasCountry(location) || LocaleData.withCountries([location]).length > 1) ? { location, ...(place ? { place } : {}), ...(spot ? { spot } : {}), ...(point ? { point } : {}) } : {};
 
 /**
  * The classification of one jigsaw by its picture, `POST /jigsaw/:id/classify` (mounted at `/jigsaw/:id/classify`): the AI says the categories, the motive difficulty and the name the picture
@@ -60,8 +60,8 @@ export function jigsawClassifyRouter(deps: ClassifyDeps): express.Router {
       return bad(res, `The classification failed: ${err instanceof Error ? err.message : "unknown error"}`, 502);
     }
 
-    const { usage, location, place, point, ...said } = found; // what it used is kept for the user, not given to the page
-    const answer = { ...said, ...knownPlace({ location, place, point }) };
+    const { usage, location, place, spot, point, ...said } = found; // what it used is kept for the user, not given to the page
+    const answer = { ...said, ...knownPlace({ location, place, spot, point }) };
     const apply = req.query.apply === "true";
     if (!apply) {
       await keep(usage, "ok", false);

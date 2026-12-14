@@ -13,6 +13,7 @@ export class LocationTags {
 
   readonly location = input<string | undefined>(undefined);
   readonly place = input<string | undefined>(undefined);
+  readonly spot = input<string | undefined>(undefined);
 
-  protected readonly label = computed(() => this.locations.label({ location: this.location(), place: this.place() }));
+  protected readonly label = computed(() => this.locations.label({ location: this.location(), place: this.place(), spot: this.spot() }));
 }

@@ -3,7 +3,7 @@
  * Copies the settings of the functions from the top-level `/.env` (not committed) to the functions folder, and splits them in two, because Firebase treats a secret differently:
  *
  *   /.env  ->  functions/.env           the settings that are not secret (the AI model, how closely a picture is looked at, the organization and project; paying: on or off, the prices and
- *                                       Stripe's publishable key): the emulator reads it, and a deploy takes it with the function
+ *                                       Stripe's publishable key; another server for the search of places): the emulator reads it, and a deploy takes it with the function
  *              functions/.secret.local  the keys (OpenAI, Stripe), only for the emulator: it is never deployed (a deployed function gets its keys from Firebase secrets)
  *
  * It runs before every build of the functions (an npm pre-hook), and by hand with:
@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 /** What goes to `functions/.env` (not secret), and what goes to `functions/.secret.local` (secret). */
-export const PUBLIC_KEYS = ["OPENAI_MODEL", "OPENAI_IMAGE_DETAIL", "OPENAI_ORG_ID", "OPENAI_PROJECT_ID", "PAYMENT", "LICENSE_PRICES", "STRIPE_PUBLISHABLE_KEY"];
+export const PUBLIC_KEYS = ["OPENAI_MODEL", "OPENAI_IMAGE_DETAIL", "OPENAI_ORG_ID", "OPENAI_PROJECT_ID", "PAYMENT", "LICENSE_PRICES", "STRIPE_PUBLISHABLE_KEY", "GEOCODER_URL"];
 /** The secret keys of /.env, each with the name it has as a Firebase secret of the deployed function (the emulator reads a declared secret by this name from `.secret.local`). */
 export const SECRETS = { OPENAI_API_KEY: "JIGSAW_OPENAI_API_KEY", STRIPE_SECRET_KEY: "JIGSAW_STRIPE_SECRET_KEY", STRIPE_WEBHOOK_SECRET: "JIGSAW_STRIPE_WEBHOOK_SECRET" };
 export const SECRET_KEYS = Object.keys(SECRETS);

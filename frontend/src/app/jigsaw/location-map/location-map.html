@@ -15,14 +15,16 @@
       @if (simple()) {
         <app-outline-map [start]="start()" [chosen]="lit()" [available]="available()" [point]="dot()" [circle]="shown()" (tapped)="tap($event)" />
       } @else {
-        <app-street-map [start]="start()" [chosen]="lit()" [available]="available()" [point]="dot()" [circle]="shown()" (tapped)="tap($event)" (city)="cityTold($event)" (failed)="simple.set(true)" />
+        <app-street-map [start]="start()" [chosen]="lit()" [available]="available()" [point]="dot()" [circle]="shown()" (tapped)="tap($event)" (failed)="simple.set(true)" />
       }
     </div>
     <div class="card-footer d-flex flex-wrap align-items-center gap-2">
       @if (simple()) {
         <span class="small text-body-secondary w-100" role="status">{{ t('location.simpleMap') || 'The detailed map could not be loaded. This is the simple one.' }}</span>
       }
-      @if (count()) {
+      @if (looking()) {
+        <span class="small text-body-secondary" role="status"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span> {{ t('location.finding') || 'Looking…' }}</span>
+      } @else if (count()) {
         @if (shown(); as a) {
           <!-- the circle: round what, how far, what it finds, and taking it -->
           <span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ a.name ? (t('location.around', { name: a.name }) || 'Around ' + a.name) : (t('location.aroundSpot') || 'Around this spot') }}</span>
@@ -37,28 +39,32 @@
           @if (circle(); as c) {
             <button type="button" class="btn btn-sm btn-primary" (click)="circled.emit(c)">{{ t('location.useIt') || 'Use it' }}</button>
           }
-          <!-- instead: round the nearest city, or the whole country -->
-          @if ((!a.name && city()) || country()) {
-            <span class="w-100 d-flex flex-wrap align-items-center gap-2">
-              @if (!a.name && city(); as near) {
-                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="aroundCity(near)"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ t('location.nearestCity', { name: near.name }) || 'Nearest city: ' + near.name }}</button>
-              }
-              @if (country(); as code) {
-                <button type="button" class="btn btn-sm" [class.btn-primary]="chosen().includes(code)" [class.btn-outline-secondary]="!chosen().includes(code)" [attr.aria-pressed]="chosen().includes(code)" (click)="tickCountry(code)"><i class="bi bi-globe" aria-hidden="true"></i> {{ t('location.allOf', { name: locations.name(code) }) || 'All of ' + locations.name(code) }}@if (numbers(); as n) { ({{ n.all }}) }</button>
-                @if (numbers()?.noPoint; as noPoint) {
-                  <span class="small text-body-secondary">{{ t('location.noPoint', { name: locations.name(code), count: noPoint }) || 'In ' + locations.name(code) + ' without an exact place: ' + noPoint }}</span>
-                }
-              }
-            </span>
-          }
-        } @else {
+        } @else if (!ticks().length) {
           <span class="small text-body-secondary">{{ t('location.tapCircle') || 'Tap a town or a spot.' }}</span>
         }
-      } @else if (marked(); as m) {
-        <span role="status"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ locations.label(m) }}</span>
-        <button type="button" class="btn btn-sm btn-primary" (click)="picked.emit(m)">{{ t('location.useIt') || 'Use it' }}</button>
+        <!-- instead: the street, the town or the whole country -->
+        @if (ticks().length) {
+          <span class="w-100 d-flex flex-wrap align-items-center gap-2">
+            @for (one of ticks(); track one.key) {
+              <button type="button" class="btn btn-sm" [class.btn-primary]="one.chosen" [class.btn-outline-secondary]="!one.chosen" [attr.aria-pressed]="one.chosen" (click)="tick(one.key)"><i class="bi" [class]="$last ? 'bi-globe' : 'bi-geo-alt'" aria-hidden="true"></i> {{ t('location.allOf', { name: one.name }) || 'All of ' + one.name }}@if (one.count !== null) { ({{ one.count }}) }</button>
+            }
+            @if (country(); as code) {
+              @if (numbers()?.noPoint; as noPoint) {
+                <span class="small text-body-secondary">{{ t('location.noPoint', { name: locations.name(code), count: noPoint }) || 'In ' + locations.name(code) + ' without an exact place: ' + noPoint }}</span>
+              }
+            }
+          </span>
+        }
+      } @else if (marked()) {
+        <!-- the levels of what was tapped: the one marked is taken by "Use it" -->
+        <span class="d-flex flex-wrap gap-1" role="group" [attr.aria-label]="t('location.label') || 'Location'">
+          @for (one of choices(); track one.index) {
+            <button type="button" class="btn btn-sm" [class.btn-primary]="marked() === one.value" [class.btn-outline-secondary]="marked() !== one.value" [attr.aria-pressed]="marked() === one.value" (click)="mark(one.index)">{{ locations.label(one.value) }}</button>
+          }
+        </span>
+        <button type="button" class="btn btn-sm btn-success" (click)="picked.emit(marked()!)"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('location.useIt') || 'Use it' }}</button>
       } @else if (!simple() || moving()) {
-        <span class="small text-body-secondary">{{ moving() ? (t('location.tapPoint') || 'Tap where it is.') : (t('location.tapPlace') || 'Tap a town or a country.') }}</span>
+        <span class="small text-body-secondary">{{ moving() ? (t('location.tapPoint') || 'Tap where it is.') : (t('location.tapPlace') || 'Tap a street, a town or a country.') }}</span>
       }
         @if (movable() && !marked()) {
           <span class="ms-auto d-flex gap-1">

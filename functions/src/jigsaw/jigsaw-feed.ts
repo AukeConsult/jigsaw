@@ -417,7 +417,7 @@ export async function withPictureLocations(item: FeedItem, pictures: PackagePict
   if (item.kind !== "package") return item;
   const inside = shownPictures(await pictures.list(item.id))
     .filter((p) => p.location)
-    .map(({ location, place, point }) => ({ location, place, point }));
+    .map(({ location, place, spot, point }) => ({ location, place, spot, point }));
   return inside.length ? FeedItems.of({ ...(item as PackageItem).data, pictureLocations: inside }) : item;
 }
 

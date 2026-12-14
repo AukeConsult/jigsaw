@@ -53,13 +53,13 @@ export interface JigsawIndexFields {
 }
 
 /** The part of a jigsaw a list needs: everything but the pieces and the picture's details. It is all a search reads (`SUMMARY_FIELDS`). */
-export type JigsawSummary = Pick<JigsawSpec, 'id' | 'name' | 'author' | 'description' | 'language' | 'translations' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'packageId' | 'pictureAt' | 'categories' | 'location' | 'place' | 'point' | 'grade' | 'motive' | 'width' | 'height' | 'gridSize' | 'snapPercent' | 'createdAt'> & {
+export type JigsawSummary = Pick<JigsawSpec, 'id' | 'name' | 'author' | 'description' | 'language' | 'translations' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'packageId' | 'pictureAt' | 'categories' | 'location' | 'place' | 'spot' | 'point' | 'grade' | 'motive' | 'width' | 'height' | 'gridSize' | 'snapPercent' | 'createdAt'> & {
   /** how many rounds have been played of it (`HomeFeed.roundsMark`): given by the home page only, and only when there are enough for its star; never stored */
   rounds?: number;
 };
 
 /** The fields of a document a search reads (not `placed`, the biggest). */
-export const SUMMARY_FIELDS = ['name', 'author', 'description', 'language', 'translations', 'ownerUid', 'kind', 'visibility', 'timed', 'packageId', 'pictureAt', 'categories', 'location', 'place', 'point', 'grade', 'motive', 'width', 'height', 'gridSize', 'snapPercent', 'createdAt'] as const;
+export const SUMMARY_FIELDS = ['name', 'author', 'description', 'language', 'translations', 'ownerUid', 'kind', 'visibility', 'timed', 'packageId', 'pictureAt', 'categories', 'location', 'place', 'spot', 'point', 'grade', 'motive', 'width', 'height', 'gridSize', 'snapPercent', 'createdAt'] as const;
 
 /** What is worked out from a jigsaw to match it by. */
 export class JigsawIndex {
@@ -349,19 +349,22 @@ export class JigsawSearch {
     return counts;
   }
 
-  /** How many there are of each location, and of each place in a country. Places that differ only in their capital letters are one, written as the first one is. One with several places (a package) is counted once for each. */
+  /** How many there are of each location, of each place in a country and of each spot. Names that differ only in their capital letters are one, written as the first one is. One with several places (a package) is counted once for each. */
   static locationCounts(items: readonly (Located | readonly Located[])[], counts: Record<string, number> = {}): Record<string, number> {
     const written = new Map(Object.keys(counts).map((key) => [key.toLowerCase(), key]));
     for (const item of items) {
       const keys = new Set<string>();
-      for (const { location, place } of [item].flat() as Located[]) {
-        if (!location) continue;
-        keys.add(location);
-        if (!place) continue;
-        const key = Locations.key(location, place);
+      const as = (key: string) => {
         const known = written.get(key.toLowerCase()) ?? key;
         written.set(key.toLowerCase(), known);
         keys.add(known);
+        return known;
+      };
+      for (const { location, place, spot } of [item].flat() as Located[]) {
+        if (!location) continue;
+        keys.add(location);
+        const town = place ? Locations.split(as(Locations.key(location, place))).place : '';
+        if (spot) as(Locations.key(location, town, spot));
       }
       for (const key of keys) counts[key] = (counts[key] ?? 0) + 1;
     }

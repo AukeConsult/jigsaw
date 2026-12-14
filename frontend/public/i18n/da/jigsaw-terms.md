@@ -34,6 +34,7 @@ Vi sælger aldrig selv dine billeder, og vi bruger dem kun til at drive appen. H
 - gemmer vi ud over udsnittet hele billedet, du lagde ind, så du kan beskære det igen; kun du og vores administratorer kan se hele billedet (i en konto uden login kan alle, der bruger kontoen, se det), det, kameraet skrev ind i filen, gemmes ikke (undtagen hvor et billede blev taget, når du vælger at bruge det: landet og et punkt afrundet til ca. 10 km), og det fjernes, når du sletter billedet,
 - sendes et billede, du lægger ind, også private og skjulte, til en AI-tjeneste (OpenAI), der foreslår navn, kategorier, og hvor det er fra, og navnet og beskrivelsen for at oversætte dem til appens andre sprog,
 - kortet, hvor du kan vælge et sted, er fra OpenStreetMap og leveres af OpenFreeMap: når du åbner det, hentes det fra dem,
+- ord, du søger et sted med, og et punkt, du trykker på i et kort, sendes af vores tjeneste til OpenStreetMaps søgning for at finde stedet,
 - kan et billede, du gør offentligt, deler eller lægger i en pakke, ses og spilles af andre,
 - når du spiller eller tilføjer billeder uden at angive navn, opretter vi en åben gæstekonto til din browser; intet i den kan deles, og den kan fjernes med sine spil og billeder, når den ikke har været brugt i 30 dage,
 - et link lavet med Del viser billedet der, hvor du slår det op, og det websted beholder sin egen kopi,
