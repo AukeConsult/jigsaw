@@ -7,5 +7,6 @@ As imagens de uma conta. Qualquer pessoa pode vê-la.
 - **Imagens** tem as imagens e pacotes da página principal e públicos. Prima uma para jogar. Os privados e ocultos nunca estão aqui. O botão de partilha nela envia essa imagem.
 - Prima o coração numa imagem para a tornar favorita. Os ícones por cima das imagens mostram só as suas favoritas (coração), o que já resolveu (visto) ou as imagens com dois ou mais jogos terminados (estrela). O coração e o visto aparecem quando tem alguma.
 - A caixa por cima das imagens mostra só os pacotes; existe quando a conta tem algum (só um publicador tem pacotes). Um pacote também tem um botão de partilha. **Jogos** no menu tem os que outros e a conta jogaram com as suas imagens, quando há algum.
+- O funil restringe as imagens com as mesmas opções do filtro da página inicial. O que escolher, e os ícones ligados, fica guardado para cada conta. Só uma conta com início de sessão tem página.
 - O logótipo leva à página inicial de todos.
 - Se chegou à aplicação por uma ligação para esta conta, o menu da página inicial tem um botão com o nome dela que traz de volta aqui.

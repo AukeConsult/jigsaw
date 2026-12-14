@@ -20,13 +20,13 @@
           <div class="flex-grow-1 min-w-0">
             <div class="small text-body-secondary">{{ t('play.account.playingAs') || 'You are playing as' }}</div>
             <h1 class="page-title mb-0 d-flex flex-wrap align-items-center gap-2">
-              <span class="text-break"><app-account-link [alias]="me.username" [name]="me.name" linkClass="text-reset" /></span>
+              <span class="text-break"><app-account-link [alias]="me.protected ? me.username : ''" [name]="me.name" linkClass="text-reset" /></span>
               <!-- the level, only when it gives more than playing -->
               @if (users.level() !== 'user') {
                 <span class="badge text-bg-secondary fw-normal" [title]="t('userLevels.help.' + users.level()) || ''">{{ t('userLevels.level.' + users.level()) || users.level() }}</span>
               }
             </h1>
-            <div class="small text-break"><app-account-link [alias]="me.username" [name]="me.username" /></div>
+            <div class="small text-break"><app-account-link [alias]="me.protected ? me.username : ''" [name]="me.username" /></div>
           </div>
           <!-- the right side: the links, and right under them Switch account -->
           <div class="d-flex flex-column align-items-end ms-auto">

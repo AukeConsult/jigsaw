@@ -5,7 +5,7 @@ import { AccountAliases } from '../account-aliases';
 
 /**
  * **The name or alias of an account, wherever one is shown: a way to its page** (`/play/<alias>/list`). It is given the account's id (its alias is then asked for, `AccountAliases`) or the alias itself where that is at hand, and the words to
- * show. An account with no alias (without a name, or not known yet) is only the words. A press goes to the account and nowhere else: a card or tile it lies on is not pressed with it.
+ * show. An account with no alias (without a name, or not known yet) or with no page of its own (no logon, `AccountLimits.hasFeed`) is only the words. A press goes to the account and nowhere else: a card or tile it lies on is not pressed with it.
  */
 @Component({
   selector: 'app-account-link',
@@ -17,12 +17,12 @@ export class AccountLink {
 
   /** the account, by its id */
   readonly id = input<string | undefined>();
-  /** its alias, where the page has it already */
+  /** its alias, where the page has it already and knows that it has a page */
   readonly alias = input('');
   /** what is shown: its name or its alias */
   readonly name = input.required<string>();
   /** the classes of the link, where the place gives it its look */
   readonly linkClass = input('');
 
-  protected readonly to = computed(() => this.alias() || this.aliases.of(this.id()));
+  protected readonly to = computed(() => this.alias() || this.aliases.feedOf(this.id()));
 }

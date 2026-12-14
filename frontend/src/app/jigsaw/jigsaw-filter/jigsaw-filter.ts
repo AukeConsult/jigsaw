@@ -36,6 +36,8 @@ export class JigsawFilterBar {
   readonly filter = model<JigsawFilter>(JigsawFilters.empty());
   /** how many jigsaws there are for each choice, with the rest of the filter kept (null until they are counted): shown beside each tick, and what the owners to tick from are */
   readonly facets = input<JigsawFacets | null>(null);
+  /** the choices are for the feed of this account alone: there is no publisher to choose, and a circle is counted there */
+  readonly account = input<string>();
   /** picture, ready cut and package: each offered only when there is one of it (see `available`) */
   protected readonly kinds = FILTER_KINDS;
   protected readonly categories = JigsawCategories.all();
@@ -167,7 +169,7 @@ export class JigsawFilterBar {
 
   /** what the map says a circle would find, with the rest of the filter kept */
   protected readonly countCircle = (around: Around): Promise<JigsawFacets> =>
-    this.jigsaws.facets(JigsawFilters.query(JigsawFilters.circled(this.filter(), around)) as JigsawSearchRequest);
+    this.jigsaws.facets({ ...(JigsawFilters.query(JigsawFilters.circled(this.filter(), around)) as JigsawSearchRequest), account: this.account() });
 
   /** "Use it" on the map: the circle is searched in, and the map is closed */
   protected circle(around: Around): void {

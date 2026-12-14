@@ -1,5 +1,6 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { JigsawUsers } from '../models/shared/jigsaw-user';
+import { AccountLimits } from '../models/shared/account-limits';
 import { JigsawUserService } from './jigsaw-user.service';
 
 /**
@@ -10,7 +11,7 @@ import { JigsawUserService } from './jigsaw-user.service';
 @Injectable({ providedIn: 'root' })
 export class AccountAliases {
   private readonly users = inject(JigsawUserService);
-  private readonly byId = signal<ReadonlyMap<string, { username: string; name: string }>>(new Map());
+  private readonly byId = signal<ReadonlyMap<string, { username: string; name: string; protected?: boolean }>>(new Map());
   /** the ids that have been asked about, or are about to be */
   private readonly asked = new Set<string>();
   /** the ids of the next question */
@@ -29,6 +30,12 @@ export class AccountAliases {
     return this.known(id)?.username || '';
   }
 
+  /** the alias of the account when it has a page of its own (`AccountLimits.hasFeed`), else '' */
+  feedOf(id: string | undefined): string {
+    const account = this.known(id);
+    return account && AccountLimits.hasFeed(account) ? account.username : '';
+  }
+
   /** the name of the account, or '' */
   nameOf(id: string | undefined): string {
     return this.known(id)?.name || '';
@@ -39,7 +46,7 @@ export class AccountAliases {
     if (id) this.ask([id]);
   }
 
-  private known(id: string | undefined): { username: string; name: string } | undefined {
+  private known(id: string | undefined): { username: string; name: string; protected?: boolean } | undefined {
     if (!id) return undefined;
     if (!this.asked.has(id)) this.ask([id]);
     return this.byId().get(id);

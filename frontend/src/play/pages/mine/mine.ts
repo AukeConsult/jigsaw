@@ -4,9 +4,10 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { AccountBanner } from '../../components/account-banner/account-banner';
+import { AccountLimits } from '../../../app/models/shared/account-limits';
 import { OWNER_HAS_NOTHING, OwnerHas, OwnerPages, hasBanner } from '../../owner-pages';
 
-/** The frame of the user's own pages (`/play/mine/…`): over each, for an account with a name **that has something others see** (`hasBanner`), its banner with its short address. */
+/** The frame of the user's own pages (`/play/mine/…`): over each, for an account with a name and a logon **that has something others see** (`hasBanner`), its banner with its short address. */
 @Component({
   selector: 'play-mine',
   imports: [RouterOutlet, AccountBanner],
@@ -22,10 +23,10 @@ import { OWNER_HAS_NOTHING, OwnerHas, OwnerPages, hasBanner } from '../../owner-
 })
 export class PlayMine {
   private readonly users = inject(JigsawUserService);
-  /** the account that acts, when it has a name: one without has no page of its own */
+  /** the account that acts, when it has a page of its own: a name and a logon (`AccountLimits.hasFeed`) */
   protected readonly named = computed(() => {
     const user = this.users.acting();
-    return user?.username && !user.anonymous ? user : null;
+    return user?.username && !user.anonymous && AccountLimits.hasFeed(user) ? user : null;
   });
   /** what of the account others see */
   protected readonly has = signal<OwnerHas>(OWNER_HAS_NOTHING);

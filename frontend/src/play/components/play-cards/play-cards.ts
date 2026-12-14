@@ -5,6 +5,7 @@ import { LanguageService } from '../../../app/core/language.service';
 import { NavigationTrigger } from '../../../app/core/navigation-trigger';
 import { readPreference, writePreference } from '../../../app/core/preferences';
 import { FeedWords } from '../../../app/jigsaw/feed-words.service';
+import { ReadAgain } from '../../../app/jigsaw/read-again';
 import { FeedService, HomeTile, isPicture } from '../../../app/jigsaw/feed.service';
 import { FeedTile } from '../../../app/jigsaw/feed-tile/feed-tile';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
@@ -18,7 +19,8 @@ import { JigsawFilter, JigsawFilters } from '../../../app/models/shared/jigsaw-f
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../app/models/shared/tile-shape';
 import { ListView } from '../../list-view';
-import { FeedOnly } from '../../feed-only';
+import { PlayFeedFilters } from '../../play-feed-filters';
+import { FeedFilters } from '../../../app/models/shared/feed-filter';
 import { PlayListFilter, listQuestion } from '../../play-list-filter';
 import { PlayCard } from '../play-card/play-card';
 
@@ -50,14 +52,19 @@ export class PlayCards implements OnInit {
   private readonly lastTile = readPreference<string>(LAST_TILE, '', (v): v is string => typeof v === 'string');
 
   private readonly list = inject(PlayListFilter);
+  private readonly again = inject(ReadAgain);
   private readonly feed = inject(FeedService);
   /** what the home page shows: here, whether only the favorites or only the solved are listed (the heart and the check on the top of the page) */
   protected readonly view = inject(ListView);
 
   /** the page of one account (`/play/<alias>/…`): what is its own alone, with none of the person's choices of the home page */
   readonly account = input<string>();
-  /** what that feed is narrowed to (the icons over it) */
-  readonly only = input<ReadonlySet<FeedOnly>>(new Set());
+  /** what that feed is narrowed to, as it is kept for it (the funnel and the icons over it) */
+  private readonly feeds = inject(PlayFeedFilters);
+  private readonly keptFilter = computed(() => FeedFilters.filterOf(this.feeds.all(), this.account() ?? ''));
+  private readonly keptOnly = computed(() => FeedFilters.onlyOf(this.feeds.all(), this.account() ?? ''));
+  /** the feed is narrowed: an empty list then means nothing matches */
+  protected readonly narrowed = computed(() => !!this.account() && (this.keptOnly().length > 0 || JigsawFilters.isOn(this.keptFilter())));
 
   /** how many jigsaws a page of the answer has */
   private readonly pageSize = 20;
@@ -132,6 +139,15 @@ export class PlayCards implements OnInit {
         void this.load(1);
       });
     });
+    // Refresh was pressed: the names of the packages and the first page are read again (the tiles stay until the answer is there)
+    effect(() => {
+      this.again.asked();
+      untracked(() => {
+        if (!this.started) return;
+        void this.feed.load();
+        void this.load(1);
+      });
+    });
     // a switch on the top of the page (the heart, the check, the star, the bookmark, the box): the list is asked for again, from the first page
     effect(() => {
       this.view.favorites();
@@ -139,7 +155,8 @@ export class PlayCards implements OnInit {
       this.view.starred();
       this.view.followed();
       this.view.packages();
-      this.only();
+      this.keptFilter();
+      this.keptOnly();
       this.language(); // (the words come only in the language that is chosen: another language asks for the page again)
       untracked(() => {
         if (this.started) void this.load(1);
@@ -149,6 +166,7 @@ export class PlayCards implements OnInit {
 
   async ngOnInit(): Promise<void> {
     await this.list.ready; // who asks is read first (what a person may see depends on it), and the filter is the user's
+    if (this.account()) await this.feeds.ready;
     this.filter.set(this.list.filter());
     this.filtered.set(!this.account() && JigsawFilters.isOn(this.filter()));
     this.started = true;
@@ -188,10 +206,12 @@ export class PlayCards implements OnInit {
     this.loading.set(true);
     try {
       const account = this.account();
-      // what the icons say: those over the feed of an account, else those of the home page, which has its filter too (nobody plays: the heart, the check and the bookmark ask for nothing)
-      const on = (word: FeedOnly) => (account ? this.only().has(word) : this.view[word]());
-      const asked: JigsawFilter = { ...(account ? JigsawFilters.empty() : this.filter()), ...(on('favorites') ? { favorites: true as const } : {}), ...(on('solved') ? { solved: true as const } : {}), ...(on('starred') ? { starred: true as const } : {}), ...(!account && this.view.followed() ? { followed: true as const } : {}) };
-      const question = on('packages') ? JigsawFilters.packagesOnly(asked) : asked;
+      // the feed of an account is narrowed by what is kept for it, the home page by its filter and its icons (nobody plays: the heart, the check and the bookmark ask for nothing)
+      const home = (): JigsawFilter => {
+        const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}), ...(this.view.followed() ? { followed: true as const } : {}) };
+        return this.view.packages() ? JigsawFilters.packagesOnly(asked) : asked;
+      };
+      const question = account ? FeedFilters.question(this.keptFilter(), this.keptOnly()) : home();
       const found = await this.feed.home({
         ...(JigsawFilters.query(listQuestion(question, !!this.users.acting()), page, this.pageSize) as JigsawSearchRequest),
         ...(account ? { account } : { seed: this.seed }),

@@ -25,6 +25,7 @@ export * from './follow';
 export * from './jigsaw-search';
 export * from './snap-reach';
 export * from './jigsaw-filter';
+export * from './feed-filter';
 export * from './classification';
 export * from './token-usage';
 export * from './logon';

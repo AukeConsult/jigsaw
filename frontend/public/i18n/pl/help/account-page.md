@@ -7,5 +7,6 @@ Obrazy jednego konta. Każdy może ją zobaczyć.
 - **Obrazy** to obrazy i pakiety konta ze strony głównej oraz publiczne. Naciśnij jeden, aby zagrać. Prywatnych i ukrytych nigdy tu nie ma. Przycisk udostępniania na nim wysyła ten obraz.
 - Naciśnij serce na obrazie, aby dodać go do ulubionych. Ikony nad obrazami pokazują tylko Twoje ulubione (serce), to, co masz ułożone (ptaszek), albo obrazy z co najmniej dwiema ukończonymi grami (gwiazdka). Serce i ptaszek pojawiają się, gdy coś takiego masz.
 - Pudełko nad obrazkami pokazuje tylko pakiety; jest, gdy konto je ma (tylko wydawca ma pakiety). Pakiet też ma przycisk udostępniania. **Gry** w menu to gry, które inni i konto rozegrali na jego obrazach, gdy takie są.
+- Lejek zawęża obrazy tymi samymi wyborami co filtr strony głównej. To, co wybierzesz, i włączone ikony są pamiętane dla każdego konta. Tylko konto z logowaniem ma stronę.
 - Logo prowadzi na stronę główną wszystkich.
 - Jeśli trafiłeś do aplikacji przez link do tego konta, menu strony głównej ma przycisk z jego nazwą, który prowadzi tu z powrotem.

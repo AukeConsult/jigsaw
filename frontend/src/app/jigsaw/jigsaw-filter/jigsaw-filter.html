@@ -77,7 +77,7 @@
       </div>
     </fieldset>
   }
-  @if (shownOwners().length) {
+  @if (!account() && shownOwners().length) {
     <fieldset class="mb-2">
       <legend class="form-label">{{ t('jigsawList.owner') || 'Publisher' }} <span class="text-body-secondary">{{ t('jigsawList.ownersHelp', { max: maxOwners }) || '(choose one or more)' }}</span></legend>
       <div class="choice-group">

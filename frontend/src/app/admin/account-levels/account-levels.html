@@ -24,8 +24,8 @@
           </form>
           } @else {
           <div class="flex-grow-1">
-            <div class="fw-semibold"><app-account-link [alias]="a.username" [name]="a.name" linkClass="text-reset" /> @if (a.id === users.user()?.id) { <span class="badge text-bg-secondary">{{ t('userLevels.you') || 'You' }}</span> }</div>
-            <div class="small"><app-account-link [alias]="a.username" [name]="a.username" /></div>
+            <div class="fw-semibold"><app-account-link [alias]="a.protected ? a.username : ''" [name]="a.name" linkClass="text-reset" /> @if (a.id === users.user()?.id) { <span class="badge text-bg-secondary">{{ t('userLevels.you') || 'You' }}</span> }</div>
+            <div class="small"><app-account-link [alias]="a.protected ? a.username : ''" [name]="a.username" /></div>
             @if (!a.protected) { <div class="small text-warning-emphasis"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>{{ t('userLevels.needsLogin') || 'The account is open to everyone: it can only be a user.' }}</div> }
           </div>
           }

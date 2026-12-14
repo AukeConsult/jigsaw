@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import express from "express";
-import { FeedItemData, FeedItems, JigsawLanguages, JigsawSpec, JigsawUserSpec, JigsawUsers, JigsawVisibilities, SHARE_CARD, SHARE_PATH, SharePage } from "../models";
+import { AccountLimits, FeedItemData, FeedItems, JigsawLanguages, JigsawSpec, JigsawUserSpec, JigsawUsers, JigsawVisibilities, SHARE_CARD, SHARE_PATH, SharePage } from "../models";
 import { ImageStore, isPictureId } from "./jigsaw-image";
 import { ShareKeys } from "./share-link";
 import { isPlayId } from "./plays";
@@ -63,10 +63,10 @@ export function sharePageRouter(deps: SharePageDeps): express.Router {
     return jigsaw && !(await deps.noShare(jigsaw)) && !(await deps.keys.keptToItself(jigsaw)) ? jigsaw : null;
   };
 
-  /** the account a link may show: one with a name */
+  /** the account a link may show: one with a name and a public page (`AccountLimits.hasFeed`) */
   const shownAccount = async (id: string): Promise<JigsawUserSpec | null> => {
     const user = JigsawUsers.idError(id) ? null : await deps.accountById(id);
-    return user?.username ? user : null;
+    return user?.username && AccountLimits.hasFeed(user) ? user : null;
   };
 
   /** a head card (`account-card.ts`): words, the account's own picture and the newest of the pictures; made once for the same content */

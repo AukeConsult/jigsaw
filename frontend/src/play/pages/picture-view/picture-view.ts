@@ -1,3 +1,4 @@
+import { AccountLimits } from '../../../app/models/shared/account-limits';
 import { Location } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -74,7 +75,7 @@ export class PlayPictureView implements OnInit {
     if (!jigsaw || (this.welcome && jigsaw.noShare)) return this.state.set('missing'); // (nothing hidden is shown through a link)
     if (this.address.data['feed']) {
       const owner = await this.users.lookup(this.address.paramMap.get('alias') ?? '').catch(() => null);
-      if (owner?.username && owner.id === jigsaw.ownerUid) this.feedOf.set(owner);
+      if (owner?.username && owner.id === jigsaw.ownerUid && AccountLimits.hasFeed(owner)) this.feedOf.set(owner);
     }
     this.jigsaw.set(jigsaw);
     this.state.set('shown');

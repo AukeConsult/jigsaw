@@ -9,6 +9,7 @@ import { JigsawCard } from '../jigsaw-card/jigsaw-card';
 import { JigsawService } from '../jigsaw.service';
 import { JigsawUserService } from '../jigsaw-user.service';
 import { PlaysService, UserGame } from '../plays.service';
+import { ReadAgain } from '../read-again';
 
 /** What the band showed last for each account, kept while the app is open: the band is drawn from it at once when the home page opens again (it is read anew behind it), so it never goes away for a moment. */
 const REMEMBERED = new Map<string, { going: UserGame[]; jigsaws: JigsawSpec[] }>();
@@ -19,7 +20,7 @@ const RETRY_MS = 1500;
 /**
  * The band at the top of the app's list with the user's rounds that are not solved: the picture of each (press it to go straight on with the round, in the puzzle of the app), and under it, in tiny text, the time played. Scrolls sideways;
  * shows nothing when there are no rounds. **It must not get lost**: what it showed last is kept and shown at once, a read that fails is tried again and never blanks what is shown, a jigsaw that cannot be read is tried again (its round is not
- * left out for good), and it is read again when the account that plays changes and when the person comes back to the page.
+ * left out for good), and it is read again when the account that plays changes, when the person comes back to the page and on Refresh.
  */
 @Component({
   selector: 'app-my-rounds',
@@ -33,6 +34,7 @@ export class MyRounds {
   private readonly users = inject(JigsawUserService);
   private readonly jigsawService = inject(JigsawService);
   private readonly auth = inject(AuthService);
+  private readonly again = inject(ReadAgain);
 
   /** the jigsaws of the open rounds, each read by itself (a round only names its jigsaw, so the cards are made from these) */
   private readonly jigsaws = signal<JigsawSpec[]>([]);
@@ -53,9 +55,10 @@ export class MyRounds {
   protected readonly canForward = signal(false);
 
   constructor() {
-    // read when the band is made, and again whenever another account plays
+    // read when the band is made, again whenever another account plays, and when Refresh is pressed
     effect(() => {
       this.users.player();
+      this.again.asked();
       untracked(() => void this.readRounds());
     });
     // the buttons are worked out again when the row is drawn or its cards change, and when the window is resized

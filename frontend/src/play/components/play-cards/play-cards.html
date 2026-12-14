@@ -35,7 +35,7 @@
   @if (!hasContent() && !loading() && !failed()) {
     <!-- nothing to show: a soft panel in the middle with an icon, instead of a line of small text -->
     <div class="text-center py-5 px-3 my-3 rounded-3 border bg-body bg-opacity-75 shadow-sm" role="status">
-      @if (account() && !only().size) {
+      @if (account() && !narrowed()) {
         <i class="bi bi-images icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
         <div class="subsection-title">{{ t('play.owner.empty') || 'Nothing to show here yet.' }}</div>
       } @else if (!account() && view.favorites() && users.acting()) {

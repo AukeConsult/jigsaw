@@ -7,5 +7,6 @@ Yhden tilin kuvat. Kaikki näkevät sen.
 - **Kuvat** näyttää tilin etusivun kuvat ja paketit sekä julkiset. Paina yhtä pelataksesi. Yksityisiä ja piilotettuja ei näy koskaan. Kuvan jakopainikkeella lähetät juuri sen kuvan.
 - Paina kuvan sydäntä, niin siitä tulee suosikki. Kuvien yläpuolella olevat kuvakkeet näyttävät vain suosikkisi (sydän), ratkaisemasi (väkänen) tai kuvat, joilla on vähintään kaksi valmista peliä (tähti). Sydän ja väkänen näkyvät, kun sinulla on niitä.
 - Kuvien yläpuolella oleva laatikko näyttää vain paketit; se näkyy, kun tilillä on niitä (paketteja on vain julkaisijalla). Myös paketissa on jakopainike. Valikon **Pelit** näyttää pelit, joita muut ja tili ovat pelanneet sen kuvilla, kun niitä on.
+- Suppilo rajaa kuvat samoilla valinnoilla kuin etusivun suodatin. Valintasi ja päällä olevat kuvakkeet muistetaan jokaiselle tilille. Vain kirjautumisella suojatulla tilillä on sivu.
 - Logo vie kaikkien etusivulle.
 - Jos tulit sovellukseen tämän tilin linkin kautta, etusivun valikossa on tilin nimellä varustettu painike, joka vie takaisin tänne.

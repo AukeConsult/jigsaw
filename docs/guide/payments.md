@@ -29,7 +29,7 @@ The **full license** of an account: paid once, product id `jigsaw-license`. It g
 
 | | without | with the license |
 |---|---|---|
-| pictures that are not on the front page (owner public, private and hidden together) | 20 (`PRIVATE_PICTURES_MAX`; an account with no login: 5 uploaded) | 250 (`LICENSE_PRIVATE_PICTURES`) |
+| pictures that are not on the front page (owner public, private and hidden together) | 100 (`PRIVATE_PICTURES_MAX`; an account with no login: 5 uploaded) | 250 (`LICENSE_PRIVATE_PICTURES`) |
 
 - The rules are `AccountLimits` (`privateMax`, `privateError`); the API applies them (`app.ts`: `pictureLimit`). Publishers and admins have no limit.
 - **The license makes nothing public**: the front page is an admin's choice (`jigsaws-and-sharing.md`). (Until 2026-12-13 it also gave one public picture a day.)

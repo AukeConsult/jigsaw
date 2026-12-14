@@ -5,6 +5,7 @@ import { refusalText } from '../core/reason';
 import { clearSession } from '../core/session-storage';
 import { JigsawUserService } from '../jigsaw/jigsaw-user.service';
 import { forgetPlayList } from '../../play/play-list-filter';
+import { forgetFeedFilters } from '../../play/play-feed-filters';
 import { LinkCodes, LogonErrand, LogonReturn } from '../models/shared/logon';
 import { AuthService } from './auth.service';
 import { LogonsService } from './logons.service';
@@ -132,6 +133,7 @@ export class LogonLanding {
     this.takeCode();
     this.auth.forgetEmail();
     forgetPlayList();
+    forgetFeedFilters();
     clearSession();
     await this.auth.logout();
     location.replace(ACCOUNT_PAGE);

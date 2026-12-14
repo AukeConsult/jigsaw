@@ -1,7 +1,8 @@
-import { Injectable, effect, inject, signal, untracked } from '@angular/core';
+import { Injectable, Injector, effect, inject, signal, untracked } from '@angular/core';
 import { JigsawFilter, JigsawFilters } from '../app/models/shared/jigsaw-filter';
 import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
 import { LocationService } from '../app/jigsaw/location.service';
+import { PlayFeedFilters } from './play-feed-filters';
 import { Located } from '../app/models/shared/location';
 import { forgetPreference, readPreference, writePreference } from '../app/core/preferences';
 
@@ -32,6 +33,7 @@ export const listQuestion = (filter: JigsawFilter, acting: boolean): JigsawFilte
 export class PlayListFilter {
   private readonly users = inject(JigsawUserService);
   private readonly locations = inject(LocationService);
+  private readonly injector = inject(Injector);
 
   /** what the list is filtered by now (everything, when nothing was chosen) */
   readonly filter = signal<JigsawFilter>(readKept());
@@ -42,8 +44,6 @@ export class PlayListFilter {
   /** whose filter this is now: undefined until the user has been read, then the id of the account (null: nobody) */
   private owner: string | null | undefined;
   private timer: ReturnType<typeof setTimeout> | undefined;
-  /** the last keeping with the user, done or on its way */
-  private saving: Promise<void> = Promise.resolve();
 
   constructor() {
     this.ready = this.users.load().then(() => this.adopt());
@@ -65,25 +65,17 @@ export class PlayListFilter {
     this.timer = setTimeout(() => this.keepWithUser(), SAVE_PAUSE_MS);
   }
 
-  /** The last choice is kept with the user now, without the pause: for before the app is loaded again, which would take the user's filter as it was. */
-  saveNow(): Promise<void> {
-    if (this.timer !== undefined) {
-      clearTimeout(this.timer);
-      this.keepWithUser();
-    }
-    return this.saving;
-  }
-
   private keepWithUser(): void {
     this.timer = undefined;
-    this.saving = this.users.keep({ listFilter: this.filter() }).catch(() => undefined);
+    void this.users.keep({ listFilter: this.filter() }).catch(() => undefined);
   }
 
   /**
    * A picture was made: its categories, where it is from and who made it are added to the filter, so the picture is not left out of the list (see `JigsawFilters.withCategories` and `withOwner`: a choice that is not made shows everything
-   * already, so nothing is added to it).
+   * already, so nothing is added to it). The maker's own feed is widened the same way (`PlayFeedFilters`, asked for only now: it reads the account when it is first used).
    */
   addPicture(categories: readonly string[], located: Located = {}): void {
+    void this.injector.get(PlayFeedFilters).addPicture(categories, located, this.locations.continentOf);
     const withCategories = JigsawFilters.withLocation(JigsawFilters.withCategories(this.filter(), categories), located, this.locations.continentOf);
     const me = this.users.acting()?.id;
     this.set(me ? JigsawFilters.withOwner(withCategories, me) : withCategories);

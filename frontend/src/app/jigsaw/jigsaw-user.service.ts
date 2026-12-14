@@ -163,6 +163,11 @@ export class JigsawUserService {
     return firstValueFrom(this.http.get<JigsawUserSpec>(this.url(id)));
   }
 
+  /** The account as it is told itself (what is private with it: the country, the filters of the feeds), whoever was chosen before. */
+  own(id: string): Promise<JigsawUserSpec> {
+    return firstValueFrom(this.http.get<JigsawUserSpec>(this.url(id), { headers: { 'X-Jigsaw-User': id } }));
+  }
+
   /** the account with this alias */
   private readByAlias(username: string): Promise<JigsawUserSpec> {
     return firstValueFrom(this.http.get<JigsawUserSpec>(`${environment.jigsawApi}/jigsaw-users/by-username/${encodeURIComponent(JigsawUsers.normalised(username))}`));

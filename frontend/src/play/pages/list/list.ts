@@ -19,6 +19,7 @@ import { TileDetailsSwitch } from '../../../app/jigsaw/tile-details-switch/tile-
 import { PlayFilterChoices } from '../../components/filter-choices/filter-choices';
 import { PlayListFilter } from '../../play-list-filter';
 import { ShowingOnly } from '../../components/showing-only/showing-only';
+import { Funnel } from '../../components/funnel/funnel';
 import { ListView } from '../../list-view';
 
 /**
@@ -28,7 +29,7 @@ import { ListView } from '../../list-view';
  */
 @Component({
   selector: 'play-list',
-  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch, ShowingOnly],
+  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch, ShowingOnly, Funnel],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -42,10 +43,7 @@ import { ListView } from '../../list-view';
         <div class="d-flex flex-wrap align-items-center justify-content-end gap-1 gap-sm-4 mb-2" data-tip="quick">
           <!-- everything that filters the list is in one frame: the funnel (the dropdown with the choices), the heart, the check, the star, the bookmark and the box. The frame is lit (blue) while any of them is on, the funnel itself only while a choice of the dropdown is made -->
           <div class="quick-frame d-flex align-items-center gap-3 gap-sm-4 px-3 py-1" [class.is-lit]="filtering()">
-            <div class="segmented" role="group">
-              <input id="quick-filter" type="checkbox" class="btn-check" autocomplete="off" [checked]="filterOpen()" [attr.aria-expanded]="filterOpen()" [attr.aria-label]="t('play.picturePreferences') || 'Filter'" (change)="filterOpen.set($any($event.target).checked)">
-              <label class="btn" for="quick-filter" [title]="t('play.picturePreferences') || 'Filter'"><i class="bi icon-md" [class]="filterOn() ? 'bi-funnel-fill text-primary' : 'bi-funnel'" aria-hidden="true"></i></label>
-            </div>
+            <play-funnel [(open)]="filterOpen" [on]="filterOn()" />
             <app-favorites-switch [(only)]="view.favorites" />
             <app-solved-switch [(only)]="view.solved" />
             <app-starred-switch [(only)]="view.starred" />

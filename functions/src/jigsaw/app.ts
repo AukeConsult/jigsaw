@@ -183,11 +183,13 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   });
   router.use("/jigsaw/:id/share", logons.identify, shareLinkRouter(shareKeys, jigsawById, async (c, me) => c.ownerUid === me || (!!c.packageId && (await ownsOrHas(c, me))), (c) => noShare(c)));
   router.use("/jigsaw/:id/plays", logons.identify, playsRouter(plays, { jigsaw: jigsawById, pieces, userOf: playerOf, mayManage: isAdmin, mayStart: async (c, userId, req) => (await ownsOrHas(c, userId)) || (await byLink(c, req)), random: stores.random, challenges }));
+  // whether an account has a public page: one without a verified login has none (`AccountLimits.hasFeed`), so nothing is found there
+  const hasFeed = async (account: string) => AccountLimits.hasFeed(await users.get(account));
   // everybody's rounds (`/play/rounds`): of others only public ones of jigsaws that are neither private nor hidden (of a picture of a package only for who has it), and always the asker's own
   const roundLists = { jigsaws: jigsawsByIds, listed: async (c: JigsawSpec, me: string | undefined) => !JigsawVisibilities.restricted(c.visibility) && (await canSee(c, me)), noShare: (c: JigsawSpec) => noShare(c),
     // the pictures of an account whose rounds its page of games can list: so those of no game are not read (the counts are kept for a short while)
     playedOf: async (account: string, me: string | undefined) => {
-      const [own, played, mine] = await Promise.all([search.ofOwner(account, SEARCH_MAX_READ), roundCounts.get("all", () => plays.playedCounts()), me ? plays.listOfUser(me) : []]);
+      const [own, played, mine] = await Promise.all([hasFeed(account).then((has) => (has ? search.ofOwner(account, SEARCH_MAX_READ) : [])), roundCounts.get("all", () => plays.playedCounts()), me ? plays.listOfUser(me) : []]);
       const asked = new Set(mine.map((r) => r.jigsawId));
       return own.filter((j) => played.has(j.id) || asked.has(j.id)).map((j) => j.id);
     },
@@ -389,6 +391,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     packagePictures: tilePictures,
     had: (userId) => bought.ids(userId),
     publishes: async (account) => UserLevels.mayPublish(await levels.of(account)),
+    hasFeed,
     now: stores.now ?? Date.now,
     random: stores.random ?? Math.random,
   }, () => roundCounts.get("all", () => plays.playedCounts()), followedBy));

@@ -10,7 +10,7 @@ import { REASONS, Reasons } from './reasons';
 export const UNVERIFIED_PICTURES_MAX = 5;
 
 /** how many pictures that are not public (private or hidden) a verified account that is not a publisher can have; deleting one makes room */
-export const PRIVATE_PICTURES_MAX = 20;
+export const PRIVATE_PICTURES_MAX = 100;
 /** the same with the full license */
 export const LICENSE_PRIVATE_PICTURES = 250;
 /** The part of an account that says whether it is verified: the verified logins on the server (`firebaseUids`), `protected` as the page gets it. */
@@ -40,6 +40,14 @@ export class AccountLimits {
   /** Whether "public" and "in a package" can apply to what an account has (the filters of My pictures): not for one with no verified login; an admin who is in it has them. */
   static publicApplies(account: Verifiable | null | undefined, admin = false): boolean {
     return admin || AccountLimits.verified(account);
+  }
+
+  /**
+   * Whether the account has a public page of its own (`/play/<alias>/…`, its feed and the games on its pictures): **only one with a verified login**. An account without one keeps private pictures, to try things
+   * out and to play among themselves, and plays what is public like anybody.
+   */
+  static hasFeed(account: Verifiable | null | undefined): boolean {
+    return AccountLimits.verified(account);
   }
 
   /** The reason this account may not add a package, or ''. */

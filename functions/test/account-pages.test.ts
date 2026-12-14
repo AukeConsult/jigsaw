@@ -23,8 +23,15 @@ function setup(level: "publisher" | "user" = "publisher") {
     picture("gone", "ann", "hidden"),
     picture("inside", "ann", "shared", { packageId: "summer" }),
     picture("other", "bob", undefined),
+    picture("try", "cat", "shared"),
   ];
-  const users = memoryUsers("ann", "bob");
+  const users = memoryUsers("ann", "bob", "cat");
+  const get = users.get.bind(users);
+  // ann and bob have a logon, cat has none (the flag the page is told, so the gate of this test asks nobody for a token)
+  users.get = async (id) => {
+    const found = await get(id);
+    return found && id !== "cat" ? ({ ...found, protected: true } as typeof found) : found;
+  };
   const jigsaws = { ...memoryJigsaws(), list: async () => pictures, get: async (id: string) => pictures.find((p) => p.id === id) ?? null, byIds: async (ids: readonly string[]) => pictures.filter((p) => ids.includes(p.id!)) };
   const plays = memoryPlays();
   const challenges = memoryChallenges();
@@ -87,6 +94,23 @@ describe("the pictures and packages of one account", () => {
     expect(await home("&account=ann&favorites=true&solved=true", "bob")).toEqual({ pictures: [], tiles: [] });
     // nobody has no favorites and has solved nothing
     for (const query of ["favorites=true", "solved=true"]) expect(await home(`&account=ann&${query}`), query).toEqual({ pictures: [], tiles: [] });
+  });
+
+  it("is counted for a filter as it is shown: that account's pictures and packages alone", async () => {
+    const { read, app } = setup();
+    expect(await read("/jigsaw-search/facets?account=ann")).toMatchObject({ total: 2, packages: 1 });
+    expect(await read("/jigsaw-search/facets?account=bob")).toMatchObject({ total: 1 });
+    expect((await read("/jigsaw-search/facets")).total).toBe(2); // the home page as before
+    await request(app).get("/jigsaw/api/jigsaw-search/facets?account=a%2Fb").expect(400);
+  });
+
+  it("is not there for an account without a logon: no pictures, no counts, no games and no card", async () => {
+    const { home, read, round, app } = setup();
+    await round("try", "bob");
+    expect(await home("&account=cat")).toEqual({ pictures: [], tiles: [] });
+    expect(await read("/jigsaw-search/facets?account=cat")).toMatchObject({ total: 0 });
+    expect((await read("/jigsaw-rounds?account=cat")).games).toEqual([]);
+    expect((await request(app).get("/s/u/cat").expect(200)).text).toContain('href="/play/list"');
   });
 
   it("has no packages for an account that is not a publisher, whose pictures are there as before", async () => {

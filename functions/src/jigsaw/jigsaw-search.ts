@@ -75,6 +75,10 @@ export function firestoreJigsawSearch(
 /** A continent is asked for as its countries too: what a picture says is a country, and only the service knows which continent it is in. */
 const withCountries = (query: JigsawQuery): JigsawQuery => (query.locations ? { ...query, locations: LocaleData.withCountries(query.locations) } : query);
 
+/** `account` of a question about the feed of one account: its id, or left out. */
+const isAccount = (account: unknown): account is string | undefined => account === undefined || (typeof account === "string" && !JigsawUsers.idError(account));
+const NOT_AN_ACCOUNT = "`account` is the id of an account.";
+
 /**
  * The routes of looking for jigsaws (mounted at `/jigsaw-search`). GET `/home` with categories, sizes, difficulties, owners, text, favorites, solved, sort, limit and page: a page of the
  * home page. `/facets` counts the jigsaws for each choice. Both are over what `store.load` reads. **Public jigsaws are found by everybody, and a private one only by those it is private for**:
@@ -131,14 +135,16 @@ export function jigsawSearchRouter(
   router.get("/facets", async (req, res) => {
     const parsed = JigsawSearch.parse(req.query as Record<string, unknown>);
     if ("error" in parsed) return bad(res, parsed.error);
-    res.json(await engine.facets(askerOf(req), withCountries(parsed.query)));
+    const { account } = req.query;
+    if (!isAccount(account)) return bad(res, NOT_AN_ACCOUNT);
+    res.json(await engine.facets(askerOf(req), withCountries(parsed.query), account));
   });
   // a page of the home page: the pictures with the other tiles placed among them; with `account`, the page of that one account
   router.get("/home", async (req, res) => {
     const parsed = JigsawSearch.parse(req.query as Record<string, unknown>);
     if ("error" in parsed) return bad(res, parsed.error);
     const { account } = req.query;
-    if (account !== undefined && (typeof account !== "string" || JigsawUsers.idError(account))) return bad(res, "`account` is the id of an account.");
+    if (!isAccount(account)) return bad(res, NOT_AN_ACCOUNT);
     res.json(await engine.home(askerOf(req), withCountries(parsed.query), account));
   });
   return router;

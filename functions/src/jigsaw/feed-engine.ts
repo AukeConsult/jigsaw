@@ -30,6 +30,8 @@ export interface TileSources {
   had(userId: string): Promise<ReadonlySet<string>>;
   /** whether an account is a publisher or an admin: the page of no other account has packages */
   publishes(account: string): Promise<boolean>;
+  /** whether an account has a public page at all (`AccountLimits.hasFeed`): nothing is found on the page of one that has none */
+  hasFeed(account: string): Promise<boolean>;
   now(): number;
   /** chooses the pictures a package tile shows one of */
   random(): number;
@@ -64,6 +66,7 @@ export class FeedEngine {
     const { search, owners, packagesOf } = this.sources;
     // the page of one account: its front page and public pictures, those of its packages behind their tiles; the same for everybody, the owner too, but for what the person asks of their own with the heart, the check and the star
     if (account) {
+      if (this.tileSources && !(await this.tileSources.hasFeed(account))) return { listed: [], added: new Set(), followed: Follows.NOTHING };
       const [theirs, asked] = await Promise.all([search.ofOwner(account, SEARCH_MAX_READ), this.asked(me, only)]);
       return { listed: theirs.filter((j) => JigsawVisibilities.listedAlone(j) && asked(j)), added: new Set(), followed: Follows.NOTHING };
     }
@@ -107,10 +110,10 @@ export class FeedEngine {
     return { items: listed.filter((j) => JigsawSearch.matches(j, query, added)), followed };
   }
 
-  /** The counts of a filter, over what the home page shows: the pictures and the packages. */
-  async facets(me: string | undefined, query: JigsawQuery): Promise<JigsawFacets> {
-    const following = this.followed(me);
-    const [{ listed, added, followed }, packages] = await Promise.all([this.pictures(me, query, following), this.tiles(me, (tile) => tile.kind === "package", following)]);
+  /** The counts of a filter, over what the home page shows: the pictures and the packages. **With `account`, over the feed of that one account**. */
+  async facets(me: string | undefined, query: JigsawQuery, account?: string): Promise<JigsawFacets> {
+    const following = account ? Promise.resolve(Follows.NOTHING) : this.followed(me);
+    const [{ listed, added, followed }, packages] = await Promise.all([this.pictures(me, query, following, account), this.tiles(me, (tile) => tile.kind === "package", following, false, account)]);
     const found = packages.map((p) => p.tile as PackageItem);
     return HomeFeed.counted(JigsawSearch.facets(listed, query, added), found, query, this.followedTiles(found, followed));
   }
