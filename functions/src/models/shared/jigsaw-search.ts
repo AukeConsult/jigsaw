@@ -1,4 +1,5 @@
 import { JigsawCategories } from './category';
+import { Around, Located, Locations, SEARCH_MAX_LOCATIONS } from './location';
 import { JigsawTexts } from './jigsaw-texts';
 import { JigsawMotives, MotiveLevel } from './motive';
 import { pieceGrid } from './jigsaw';
@@ -52,13 +53,13 @@ export interface JigsawIndexFields {
 }
 
 /** The part of a jigsaw a list needs: everything but the pieces and the picture's details. It is all a search reads (`SUMMARY_FIELDS`). */
-export type JigsawSummary = Pick<JigsawSpec, 'id' | 'name' | 'author' | 'description' | 'language' | 'translations' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'packageId' | 'pictureAt' | 'categories' | 'grade' | 'motive' | 'width' | 'height' | 'gridSize' | 'snapPercent' | 'createdAt'> & {
+export type JigsawSummary = Pick<JigsawSpec, 'id' | 'name' | 'author' | 'description' | 'language' | 'translations' | 'ownerUid' | 'kind' | 'visibility' | 'timed' | 'packageId' | 'pictureAt' | 'categories' | 'location' | 'place' | 'point' | 'grade' | 'motive' | 'width' | 'height' | 'gridSize' | 'snapPercent' | 'createdAt'> & {
   /** how many rounds have been played of it (`HomeFeed.roundsMark`): given by the home page only, and only when there are enough for its star; never stored */
   rounds?: number;
 };
 
 /** The fields of a document a search reads (not `placed`, the biggest). */
-export const SUMMARY_FIELDS = ['name', 'author', 'description', 'language', 'translations', 'ownerUid', 'kind', 'visibility', 'timed', 'packageId', 'pictureAt', 'categories', 'grade', 'motive', 'width', 'height', 'gridSize', 'snapPercent', 'createdAt'] as const;
+export const SUMMARY_FIELDS = ['name', 'author', 'description', 'language', 'translations', 'ownerUid', 'kind', 'visibility', 'timed', 'packageId', 'pictureAt', 'categories', 'location', 'place', 'point', 'grade', 'motive', 'width', 'height', 'gridSize', 'snapPercent', 'createdAt'] as const;
 
 /** What is worked out from a jigsaw to match it by. */
 export class JigsawIndex {
@@ -134,6 +135,10 @@ export interface JigsawFacets {
   packages?: number;
   /** by key: the categories and the sub-categories (a category counts the jigsaws in its sub-categories too) */
   categories: Record<string, number>;
+  /** by key of a location (`Locations.key`): the countries (and the continents pictures say on their own), and the places in the countries. A country counts the pictures in its places too */
+  locations: Record<string, number>;
+  /** only when a circle is asked for: by country, how many have no point, so no circle can find them, with the rest of the filter kept */
+  unplaced?: Record<string, number>;
   sizes: Record<string, number>;
   difficulties: Record<string, number>;
   /** by kind: a ready jigsaw or a picture (only the kinds that there are entries of are there); the home page's counts add the packages (`HomeFeed.counted`) */
@@ -151,6 +156,10 @@ export interface JigsawFacets {
 export interface JigsawQuery {
   /** categories and sub-categories (`nature`, `nature/forest`): a category is every jigsaw in it, a sub-category only those in that sub-category (at most `SEARCH_MAX_CATEGORIES`) */
   categories?: string[];
+  /** where they are from: continents, countries and places (`Locations`; at most `SEARCH_MAX_LOCATIONS`; a continent finds its countries when the service has added them) */
+  locations?: string[];
+  /** a circle searched in (`Locations.within`): only what has a point inside it is found; a filter has this or `locations`, never both */
+  around?: Around;
   sizes?: SizeClass[];
   difficulties?: Difficulty[];
   /** the kinds: ready jigsaws, pictures, packages, or any of them (a picture is cut in each round, a ready jigsaw is cut already, a package holds pictures: only its tile matches `package`) */
@@ -188,7 +197,7 @@ export class JigsawSearch {
       if (v === undefined || v === '') return undefined;
       return typeof v === 'string' ? v : { error: `${name} must be text.` };
     };
-    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'followed', 'seed', 'language', 'sort', 'limit', 'page'] as const;
+    const names = ['kinds', 'categories', 'locations', 'around', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'followed', 'seed', 'language', 'sort', 'limit', 'page'] as const;
     const fields = Object.fromEntries(names.map((n) => [n, text(n)])) as Record<string, string | undefined | { error: string }>;
     for (const v of Object.values(fields)) if (v && typeof v === 'object') return v;
     const f = fields as Partial<Record<(typeof names)[number], string>>;
@@ -204,6 +213,10 @@ export class JigsawSearch {
     if (!Array.isArray(kinds)) return kinds;
     const categories = list(f.categories, 'categories', (x) => JigsawCategories.of(x) !== undefined, SEARCH_MAX_CATEGORIES);
     if (!Array.isArray(categories)) return categories;
+    const locations = list(f.locations, 'locations', (x) => Locations.isKey(x), SEARCH_MAX_LOCATIONS);
+    if (!Array.isArray(locations)) return locations;
+    const around = f.around === undefined ? undefined : Locations.parseAround(f.around);
+    if (f.around !== undefined && !around) return { error: 'The circle is a latitude, a longitude and one of the distances offered.' };
     const sizes = list(f.sizes, 'sizes', (x) => SIZE_CLASSES.some((c) => c.key === x), SIZE_CLASSES.length);
     if (!Array.isArray(sizes)) return sizes;
     const difficulties = list(f.difficulties, 'difficulties', (x) => DIFFICULTIES.some((d) => d.key === x), DIFFICULTIES.length);
@@ -235,6 +248,8 @@ export class JigsawSearch {
       query: {
         ...(kinds.length ? { kinds: kinds as FilterKind[] } : {}),
         ...(categories.length ? { categories } : {}),
+        ...(locations.length ? { locations } : {}),
+        ...(around ? { around } : {}),
         ...(sizes.length ? { sizes: sizes as SizeClass[] } : {}),
         ...(difficulties.length ? { difficulties: difficulties as Difficulty[] } : {}),
         ...(motives.length ? { motives: motives as MotiveLevel[] } : {}),
@@ -260,6 +275,11 @@ export class JigsawSearch {
     return [JigsawKinds.of(jigsaw), ...(jigsaw.packageId && added.has(jigsaw.packageId) ? (['addedPackage'] as const) : [])];
   }
 
+  /** A value of a question as an address writes it: a list with commas, a circle as "lat,lon,km". */
+  static param(value: unknown): string {
+    return Array.isArray(value) ? value.join(',') : Locations.isAround(value) ? Locations.aroundText(value) : String(value);
+  }
+
   /**
    * Whether a jigsaw is what the query asks for: any of each list, every list, and the text. `added` are the ids of the packages the person who asks has added: only they make a picture match From my packages (none: no picture does, so a
    * visitor never finds any).
@@ -269,6 +289,8 @@ export class JigsawSearch {
     return (
       (!query.kinds?.length || JigsawSearch.kindsOf(jigsaw, added).some((kind) => query.kinds!.includes(kind))) &&
       (!query.categories?.length || query.categories.some((key) => (index.tags ?? []).includes(key))) &&
+      (!query.locations?.length || Locations.matches(query.locations, jigsaw)) &&
+      (!query.around || Locations.within(query.around, jigsaw)) &&
       (!query.sizes?.length || JigsawIndex.sizeClassesOf(jigsaw).some((s) => query.sizes!.includes(s))) &&
       (!query.difficulties?.length || JigsawIndex.levelsOf(jigsaw).some((d) => query.difficulties!.includes(d))) &&
       (!query.motives?.length || (!!index.motive && query.motives.includes(index.motive))) &&
@@ -289,7 +311,9 @@ export class JigsawSearch {
    * (so ticking one more in the list is what the number says), and in all how many match everything. A choice that no jigsaw has is not there; the owners are by name.
    */
   static facets(items: readonly JigsawSummary[], query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES): JigsawFacets {
-    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }, added));
+    // where from is one choice, ticked places or a circle: the counts of the places are those with neither, since ticking one takes the circle away
+    const without = (list: 'kinds' | 'categories' | 'locations' | 'sizes' | 'difficulties' | 'motives' | 'owners') =>
+      items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined, ...(list === 'locations' ? { around: undefined } : {}) }, added));
     const count = (found: readonly JigsawSummary[], keysOf: (j: JigsawSummary) => string[]): Record<string, number> => {
       const counts: Record<string, number> = {};
       for (const j of found) for (const key of keysOf(j)) counts[key] = (counts[key] ?? 0) + 1;
@@ -306,11 +330,34 @@ export class JigsawSearch {
       total: items.filter((j) => JigsawSearch.matches(j, query, added)).length,
       kinds: count(without('kinds'), (j) => JigsawSearch.kindsOf(j, added)),
       categories: count(without('categories'), (j) => JigsawIndex.tagsOf(j.categories)),
+      locations: JigsawSearch.locationCounts(without('locations')),
+      ...(query.around ? { unplaced: JigsawSearch.unplacedCounts(without('locations')) } : {}),
       sizes: count(without('sizes'), (j) => JigsawIndex.sizeClassesOf(j)),
       difficulties: count(without('difficulties'), (j) => JigsawIndex.levelsOf(j)),
       motives: count(without('motives'), (j) => (j.motive ? [j.motive] : [])),
       owners: [...owners.values()].sort((a, b) => (a.id === NO_OWNER ? 1 : 0) - (b.id === NO_OWNER ? 1 : 0) || a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })), // no owner last
     };
+  }
+
+  /** By country (or continent), how many say where they are from but have no point. */
+  static unplacedCounts(items: readonly Located[], counts: Record<string, number> = {}): Record<string, number> {
+    for (const { location, point } of items) if (location && !point) counts[location] = (counts[location] ?? 0) + 1;
+    return counts;
+  }
+
+  /** How many there are of each location, and of each place in a country. Places that differ only in their capital letters are one, written as the first one is. */
+  static locationCounts(items: readonly { location?: string; place?: string }[], counts: Record<string, number> = {}): Record<string, number> {
+    const written = new Map(Object.keys(counts).map((key) => [key.toLowerCase(), key]));
+    for (const { location, place } of items) {
+      if (!location) continue;
+      counts[location] = (counts[location] ?? 0) + 1;
+      if (!place) continue;
+      const key = Locations.key(location, place);
+      const known = written.get(key.toLowerCase()) ?? key;
+      written.set(key.toLowerCase(), known);
+      counts[known] = (counts[known] ?? 0) + 1;
+    }
+    return counts;
   }
 
   /**

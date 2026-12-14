@@ -1,6 +1,8 @@
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 import { JigsawFilter, JigsawFilters } from '../app/models/shared/jigsaw-filter';
 import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
+import { LocationService } from '../app/jigsaw/location.service';
+import { Located } from '../app/models/shared/location';
 import { forgetPreference, readPreference, writePreference } from '../app/core/preferences';
 
 /** Where the app keeps what the picture list is filtered by, on the device (rule 12 of `CLAUDE.md`): a fast start, and it works when nobody plays. */
@@ -29,6 +31,7 @@ export const listQuestion = (filter: JigsawFilter, acting: boolean): JigsawFilte
 @Injectable({ providedIn: 'root' })
 export class PlayListFilter {
   private readonly users = inject(JigsawUserService);
+  private readonly locations = inject(LocationService);
 
   /** what the list is filtered by now (everything, when nothing was chosen) */
   readonly filter = signal<JigsawFilter>(readKept());
@@ -61,11 +64,11 @@ export class PlayListFilter {
   }
 
   /**
-   * A picture was made: its categories and who made it are added to the filter, so the picture is not left out of the list (see `JigsawFilters.withCategories` and `withOwner`: a choice that is not made shows everything
+   * A picture was made: its categories, where it is from and who made it are added to the filter, so the picture is not left out of the list (see `JigsawFilters.withCategories` and `withOwner`: a choice that is not made shows everything
    * already, so nothing is added to it).
    */
-  addPicture(categories: readonly string[]): void {
-    const withCategories = JigsawFilters.withCategories(this.filter(), categories);
+  addPicture(categories: readonly string[], located: Located = {}): void {
+    const withCategories = JigsawFilters.withLocation(JigsawFilters.withCategories(this.filter(), categories), located, this.locations.continentOf);
     const me = this.users.acting()?.id;
     this.set(me ? JigsawFilters.withOwner(withCategories, me) : withCategories);
   }

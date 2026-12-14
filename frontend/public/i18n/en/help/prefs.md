@@ -6,3 +6,5 @@ Choose which pictures and packages the home page shows.
 - Narrow it by **Category**, **Size**, **Difficulty** and **Publisher**.
 - See how many match, and press **Show home page**.
 - Your choices are remembered.
+- **Location**: tick countries, and places under a ticked country, or press **Map**. On the map, tap a town or a spot to search around it: choose **25**, **100** or **500 km** and press **Use it**. Under it you can choose the nearest city or the whole country instead.
+- The five countries with the most are listed; **More…** shows the rest.

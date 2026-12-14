@@ -6,7 +6,7 @@ const on = (over: Partial<JigsawFilter>): JigsawFilter => ({ ...JigsawFilters.em
 
 describe("a filter of jigsaws", () => {
   it("asks for everything when it is empty, and is on when any choice is made", () => {
-    expect(JigsawFilters.empty()).toEqual({ text: "", kinds: [], categories: [], sizes: [], difficulties: [], motives: [], owners: [] });
+    expect(JigsawFilters.empty()).toEqual({ text: "", kinds: [], categories: [], locations: [], sizes: [], difficulties: [], motives: [], owners: [] });
     expect(JigsawFilters.isOn(JigsawFilters.empty())).toBe(false);
     expect(JigsawFilters.isOn(on({ text: "  " }))).toBe(false); // no words
     expect(JigsawFilters.isOn(on({ text: "harbour" }))).toBe(true);

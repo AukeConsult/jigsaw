@@ -1,4 +1,5 @@
 import { JigsawCategories } from './category';
+import { Around, ContinentOf, Located, Locations, SEARCH_MAX_LOCATIONS } from './location';
 import { FILTER_KINDS, FilterKind, JigsawKinds } from './jigsaw-kind';
 import { JigsawMotives, MotiveLevel } from './motive';
 import { DIFFICULTIES, Difficulty, JigsawQuery, NO_OWNER, SEARCH_MAX_CATEGORIES, SEARCH_MAX_OWNERS, SEARCH_MAX_TEXT, SIZE_CLASSES, SizeClass } from './jigsaw-search';
@@ -11,6 +12,10 @@ export interface JigsawFilter {
   kinds: FilterKind[];
   /** categories and sub-categories (`nature`, `nature/forest`) */
   categories: string[];
+  /** where they are from: continents, countries and places in countries (`Locations`) */
+  locations: string[];
+  /** a circle searched in, instead of places: never both (`JigsawFilters.circled`) */
+  around?: Around;
   sizes: SizeClass[];
   difficulties: Difficulty[];
   /** the levels of the motive difficulty */
@@ -29,31 +34,34 @@ export interface JigsawFilter {
 
 /** The parts of a filter, in the order a page shows them. */
 export type JigsawFilterField = keyof JigsawFilter;
-export const JIGSAW_FILTER_FIELDS: readonly JigsawFilterField[] = ['text', 'kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'favorites', 'solved', 'starred', 'followed'];
+export const JIGSAW_FILTER_FIELDS: readonly JigsawFilterField[] = ['text', 'kinds', 'categories', 'locations', 'around', 'sizes', 'difficulties', 'motives', 'owners', 'favorites', 'solved', 'starred', 'followed'];
 
 /** The lists of a filter that are chosen by ticking, with what can be ticked in each and the most that can be. */
-type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved' | 'starred' | 'followed'>;
-const MOST: Record<TickedField, number> = { kinds: FILTER_KINDS.length, categories: SEARCH_MAX_CATEGORIES, sizes: SIZE_CLASSES.length, difficulties: DIFFICULTIES.length, motives: JigsawMotives.keys().length, owners: SEARCH_MAX_OWNERS };
+type TickedField = Exclude<JigsawFilterField, 'text' | 'around' | 'favorites' | 'solved' | 'starred' | 'followed'>;
+const MOST: Record<TickedField, number> = { kinds: FILTER_KINDS.length, categories: SEARCH_MAX_CATEGORIES, locations: SEARCH_MAX_LOCATIONS, sizes: SIZE_CLASSES.length, difficulties: DIFFICULTIES.length, motives: JigsawMotives.keys().length, owners: SEARCH_MAX_OWNERS };
 
 /** The rules of a filter of jigsaws: one place, so every page that has one (and its remembered choice) agrees. A filter is never changed: a choice gives a new one. */
 export class JigsawFilters {
   /** The filter that asks for everything. */
   static empty(): JigsawFilter {
-    return { text: '', kinds: [], categories: [], sizes: [], difficulties: [], motives: [], owners: [] };
+    return { text: '', kinds: [], categories: [], locations: [], sizes: [], difficulties: [], motives: [], owners: [] };
   }
 
   /** Whether any choice is made. */
   static isOn(filter: JigsawFilter): boolean {
-    return filter.text.trim() !== '' || filter.kinds.length > 0 || filter.categories.length > 0 || filter.sizes.length > 0 || filter.difficulties.length > 0 || filter.motives.length > 0 || filter.owners.length > 0 || filter.favorites === true || filter.solved === true || filter.starred === true || filter.followed === true;
+    return filter.text.trim() !== '' || filter.kinds.length > 0 || filter.categories.length > 0 || filter.locations.length > 0 || !!filter.around || filter.sizes.length > 0 || filter.difficulties.length > 0 || filter.motives.length > 0 || filter.owners.length > 0 || filter.favorites === true || filter.solved === true || filter.starred === true || filter.followed === true;
   }
 
   /** Whether this is chosen in the filter: a category counts as chosen when one of its sub-categories is. */
   static isChosen(filter: JigsawFilter, field: TickedField, value: string): boolean {
-    return field === 'categories' ? JigsawCategories.isChosen(filter.categories, value) : (filter[field] as string[]).includes(value);
+    if (field === 'categories') return JigsawCategories.isChosen(filter.categories, value);
+    return field === 'locations' ? Locations.isChosen(filter.locations, value) : (filter[field] as string[]).includes(value);
   }
 
   /** Whether this can be ticked now: it is ticked already (so it can be taken away), or there is room. */
   static canChoose(filter: JigsawFilter, field: TickedField, value: string): boolean {
+    // (a place takes the place of its country, so there is always room for it then)
+    if (field === 'locations') return Locations.isChosen(filter.locations, value) || filter.locations.length < MOST.locations || (value.includes('/') && filter.locations.includes(Locations.split(value).code));
     return field === 'categories' ? JigsawCategories.canChoose(filter.categories, value, MOST.categories) : JigsawFilters.isChosen(filter, field, value) || filter[field].length < MOST[field];
   }
 
@@ -61,13 +69,21 @@ export class JigsawFilters {
    * The filter after this is ticked, or taken away when it is ticked already. A category is ticked on its own (its sub-categories are left blank: every jigsaw in it is meant), and
    * a sub-category takes the place of its category (see `JigsawCategories.toggled`). Nothing changes when there is no room, or the value is not one that can be ticked.
    */
-  static toggled(filter: JigsawFilter, field: TickedField, value: string): JigsawFilter {
+  static toggled(filter: JigsawFilter, field: TickedField, value: string, continentOf?: ContinentOf): JigsawFilter {
+    // (ticking a place takes a circle away: where from is one choice or the other)
+    if (field === 'locations') return { ...filter, around: undefined, locations: Locations.toggled(filter.locations, value, MOST.locations, continentOf) };
     if (field === 'categories') return { ...filter, categories: JigsawCategories.toggled(filter.categories, value, MOST.categories) };
     const allowed = field === 'kinds' ? JigsawKinds.isFilter(value) : field === 'sizes' ? SIZE_CLASSES.some((s) => s.key === value) : field === 'difficulties' ? DIFFICULTIES.some((d) => d.key === value) : field === 'motives' ? JigsawMotives.is(value) : value.length > 0;
     if (!allowed) return filter;
     const now = filter[field] as string[];
     if (now.includes(value)) return { ...filter, [field]: now.filter((v) => v !== value) };
     return now.length >= MOST[field] ? filter : { ...filter, [field]: [...now, value] };
+  }
+
+  /** The filter with this circle searched in, or with none (null). A circle takes the place of the ticked places. */
+  static circled(filter: JigsawFilter, around: Around | null): JigsawFilter {
+    if (!around) return { ...filter, around: undefined };
+    return Locations.isAround(around) ? { ...filter, locations: [], around: Locations.keptAround(around) } : filter;
   }
 
   /** Whether this is a filter as the model has it (a value that was kept on a device and read again is checked with this). */
@@ -80,6 +96,8 @@ export class JigsawFilters {
       typeof f.text === 'string' && f.text.length <= SEARCH_MAX_TEXT &&
       list(f.kinds ?? [], MOST.kinds, (k) => JigsawKinds.isFilter(k)) && // a filter kept before the kinds has none
       list(f.categories, MOST.categories, (k) => JigsawCategories.of(k) !== undefined) &&
+      list(f.locations ?? [], MOST.locations, (k) => Locations.isKey(k)) && // a filter kept before the locations has none
+      (f.around === undefined || Locations.isAround(f.around)) &&
       list(f.sizes, MOST.sizes, (k) => SIZE_CLASSES.some((s) => s.key === k)) &&
       list(f.difficulties, MOST.difficulties, (k) => DIFFICULTIES.some((d) => d.key === k)) &&
       list(f.motives ?? [], MOST.motives, (k) => JigsawMotives.is(k)) && // a filter kept before the motive difficulty has none
@@ -93,7 +111,7 @@ export class JigsawFilters {
 
   /** The filter as it is kept: only the known fields (a filter that was kept before the kinds or the motives had none gets them), and the two switches only when they are on. */
   static stored(filter: JigsawFilter): JigsawFilter {
-    return { text: filter.text, kinds: filter.kinds ?? [], categories: filter.categories, sizes: filter.sizes, difficulties: filter.difficulties, motives: filter.motives ?? [], owners: filter.owners, ...(filter.favorites ? { favorites: true } : {}), ...(filter.solved ? { solved: true } : {}), ...(filter.starred ? { starred: true } : {}), ...(filter.followed ? { followed: true } : {}) };
+    return { text: filter.text, kinds: filter.kinds ?? [], categories: filter.categories, locations: filter.locations ?? [], ...(filter.around ? { around: Locations.keptAround(filter.around) } : {}), sizes: filter.sizes, difficulties: filter.difficulties, motives: filter.motives ?? [], owners: filter.owners, ...(filter.favorites ? { favorites: true } : {}), ...(filter.solved ? { solved: true } : {}), ...(filter.starred ? { starred: true } : {}), ...(filter.followed ? { followed: true } : {}) };
   }
 
   /**
@@ -103,6 +121,13 @@ export class JigsawFilters {
   static withCategories(filter: JigsawFilter, categories: readonly string[]): JigsawFilter {
     if (!filter.categories.length) return filter;
     return categories.reduce((now, key) => (JigsawFilters.isChosen(now, 'categories', key) || now.categories.some((k) => key.startsWith(`${k}/`)) || !JigsawFilters.canChoose(now, 'categories', key) ? now : JigsawFilters.toggled(now, 'categories', key)), filter);
+  }
+
+  /** The filter with where this is from added, so what was just made is not left out of it (see `Locations.including`). A circle it is outside of is taken away. */
+  static withLocation(filter: JigsawFilter, item: Located, continentOf?: ContinentOf): JigsawFilter {
+    if (filter.around) return item.location && !Locations.within(filter.around, item) ? { ...filter, around: undefined } : filter;
+    const locations = Locations.including(filter.locations, item, continentOf, MOST.locations);
+    return locations.length === filter.locations.length ? filter : { ...filter, locations }; // (the same filter when nothing is added, so it is not saved again)
   }
 
   /** The filter with this publisher added, so what they just made is not left out of it (nothing chosen shows everybody's already; one there is no room for is left out). */
@@ -116,6 +141,8 @@ export class JigsawFilters {
     return {
       ...(filter.kinds.length ? { kinds: filter.kinds } : {}),
       ...(filter.categories.length ? { categories: filter.categories } : {}),
+      ...(filter.locations.length ? { locations: filter.locations } : {}),
+      ...(filter.around ? { around: filter.around } : {}),
       ...(filter.sizes.length ? { sizes: filter.sizes } : {}),
       ...(filter.difficulties.length ? { difficulties: filter.difficulties } : {}),
       ...(filter.motives.length ? { motives: filter.motives } : {}),

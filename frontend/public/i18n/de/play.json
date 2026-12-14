@@ -125,7 +125,11 @@
     "pictureUpload": "Bild hochladen",
     "pictureChange": "Bild ändern"
   },
-  "advanced": "Erweitert",
+  "categories": "Kategorien",
+  "location": "Ort",
+  "photoTaken": "Dieses Foto wurde hier aufgenommen: {{country}}.",
+  "useIt": "Übernehmen",
+  "no": "Nein",
   "hiddenHelp": "Versteckt: Das Bild wird von der Startseite entfernt.",
   "picture": {
     "namePlaceholder": "Name des Bildes",

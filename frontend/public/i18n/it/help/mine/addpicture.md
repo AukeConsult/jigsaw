@@ -6,3 +6,4 @@ Trasforma un'immagine tua in un puzzle.
 - Scegli **Un'immagine** (i pezzi si scelgono a ogni partita) o **Un puzzle già tagliato**.
 - Dagli un nome e una descrizione, oppure lascia che l'IA suggerisca ciò che resta vuoto. Il nome, e una descrizione se ne scrivi una, vengono tradotti nelle altre lingue quando salvi. Scrivili nella lingua indicata dal modulo.
 - Una nuova immagine è privata finché non la cambi. Premi **Salva**. Poi resti sull'immagine, per controllare ciò che l'IA ha compilato e cambiarlo. **Inizia a giocare** è in alto. Senza un account, o senza un nome, ti viene prima chiesto se hai un account.
+- In **Luogo** puoi dire da dove viene l’immagine: scrivi un paese o un luogo, o premi **Mappa**. Quando una foto dice dove è stata scattata, ti viene chiesto, e non si usa nulla prima che tu prema **Usa**.

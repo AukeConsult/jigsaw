@@ -35,7 +35,7 @@
   "classify": {
     "title": "Administracja",
     "class": "Klasa",
-    "more": "Nazwa i kategorie",
+    "more": "Nazwa, kategorie i miejsce",
     "name": "Nazwa",
     "couldNotSave": "Nie udało się zapisać: spróbuj ponownie.",
     "notTranslated": "Zapisano, ale teraz nie udało się przetłumaczyć na pozostałe języki.",

@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
+import { LocationTags } from '../../../app/jigsaw/location-tags/location-tags';
 import { FollowButton } from '../../../app/jigsaw/follow-button/follow-button';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
 import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
@@ -22,7 +23,7 @@ import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
  */
 @Component({
   selector: 'play-view-picture',
-  imports: [TranslocoDirective, RouterLink, DatePipe, ArrivingPicture, CategoryTags, SharePicture, RoundsStar, FollowButton, AccountLink],
+  imports: [TranslocoDirective, RouterLink, DatePipe, ArrivingPicture, CategoryTags, LocationTags, SharePicture, RoundsStar, FollowButton, AccountLink],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   host: { class: 'd-block' },
   templateUrl: './view-picture.html',

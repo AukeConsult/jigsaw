@@ -125,7 +125,11 @@
     "pictureUpload": "Prześlij obrazek",
     "pictureChange": "Zmień obrazek"
   },
-  "advanced": "Zaawansowane",
+  "categories": "Kategorie",
+  "location": "Miejsce",
+  "photoTaken": "To zdjęcie zrobiono tutaj: {{country}}.",
+  "useIt": "Użyj",
+  "no": "Nie",
   "hiddenHelp": "Ukryte: obrazek jest usunięty ze strony głównej.",
   "picture": {
     "namePlaceholder": "Nazwa obrazka",

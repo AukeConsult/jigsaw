@@ -1,5 +1,6 @@
 import express from "express";
-import { AiUsage, JigsawInput, JigsawLanguages, JigsawSettings, JigsawSpec, TokenUsages } from "../models";
+import { AiUsage, Classifications, JigsawInput, JigsawLanguages, JigsawSettings, JigsawSpec, Located, TokenUsages } from "../models";
+import { LocaleData } from "./locale-data";
 import { AiFailed, AiUnavailable } from "../common/openai-chat";
 import { Classifier } from "./classifier";
 import { Picture } from "./jigsaw-image";
@@ -17,7 +18,13 @@ export interface ClassifyDeps {
   /** keeps what a call used for the user who pays for it (the token use, to be paid for later); a failure here never fails the classification */
   keepUsage?(userId: string, usage: ReturnType<typeof TokenUsages.record>): Promise<unknown>;
   now?: () => number;
+  /** the places that are used already (`NO/Lofoten`), told to the AI so a place is written one way */
+  places?(): Promise<string[]>;
 }
+
+/** Where the AI said, when it is a country that exists (or a continent); else nothing of it. */
+export const knownPlace = ({ location, place, point }: Located): Located =>
+  location && (LocaleData.hasCountry(location) || LocaleData.withCountries([location]).length > 1) ? { location, ...(place ? { place } : {}), ...(point ? { point } : {}) } : {};
 
 /**
  * The classification of one jigsaw by its picture, `POST /jigsaw/:id/classify` (mounted at `/jigsaw/:id/classify`): the AI says the categories, the motive difficulty and the name the picture
@@ -45,14 +52,16 @@ export function jigsawClassifyRouter(deps: ClassifyDeps): express.Router {
 
     let found;
     try {
-      found = await deps.classifier.classify({ data: picture.data, mime: picture.mime }, language);
+      const places = (await deps.places?.().catch(() => [])) ?? [];
+      found = await deps.classifier.classify({ data: picture.data, mime: picture.mime }, language, { name: jigsaw.name, description: jigsaw.description, point: jigsaw.point, places });
     } catch (err) {
       if (err instanceof AiUnavailable) return bad(res, err.message, 503);
       if (err instanceof AiFailed) await keep(err.usage, "failed", false);
       return bad(res, `The classification failed: ${err instanceof Error ? err.message : "unknown error"}`, 502);
     }
 
-    const { usage, ...answer } = found; // what it used is kept for the user, not given to the page
+    const { usage, location, place, point, ...said } = found; // what it used is kept for the user, not given to the page
+    const answer = { ...said, ...knownPlace({ location, place, point }) };
     const apply = req.query.apply === "true";
     if (!apply) {
       await keep(usage, "ok", false);
@@ -66,6 +75,7 @@ export function jigsawClassifyRouter(deps: ClassifyDeps): express.Router {
     }
     const settings = new JigsawSettings({
       ...current,
+      ...Classifications.fillLocation(current, answer), // (only what is empty: a location the person chose stays)
       ...(answer.categories.length ? { categories: answer.categories } : {}),
       ...(answer.motive ? { motive: answer.motive } : {}),
       ...(answer.name ? { name: answer.name } : {}),

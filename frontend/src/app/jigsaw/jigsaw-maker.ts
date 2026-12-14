@@ -3,6 +3,7 @@ import { JigsawCut, JigsawPieces } from '../models/shared/jigsaw';
 import { PlacedObject } from '../models/shared/placed';
 import { JIGSAW_MAX_PICTURE_NAME, JIGSAW_MAX_NAME, JIGSAW_MAX_SIDE, JIGSAW_MIN_SIDE, JigsawInput, JigsawSettings, JigsawSpec } from '../models/shared/jigsaw-settings';
 import { JigsawKind, JigsawKinds } from '../models/shared/jigsaw-kind';
+import { Located, Locations } from '../models/shared/location';
 import { JigsawUserSpec } from '../models/shared/jigsaw-user';
 import { MAX_PICTURE_BYTES, fitPicture, originalPicture } from './fit-picture';
 import { JigsawImageService } from './jigsaw-image.service';
@@ -24,6 +25,8 @@ export interface MakeOptions {
   timed: boolean;
   /** the language the name and the description are written in */
   language: string;
+  /** where the picture is from */
+  located?: Located;
 }
 
 /** Where a jigsaw is on its way. */
@@ -68,6 +71,7 @@ export class JigsawMaker {
       ...(options.timed ? {} : { timed: false }),
       pictureName: file.name.slice(0, JIGSAW_MAX_PICTURE_NAME),
       language: options.language,
+      ...Locations.kept(options.located ?? {}),
       width: layout.width,
       height: layout.height,
       gridSize: layout.grid,
@@ -127,6 +131,7 @@ export class JigsawMaker {
       ...(options.timed ? {} : { timed: false }),
       pictureName: file.name.slice(0, JIGSAW_MAX_PICTURE_NAME),
       language: options.language,
+      ...Locations.kept(options.located ?? {}),
       width: size.width,
       height: size.height,
       gridSize: 0,

@@ -35,7 +35,7 @@
   "classify": {
     "title": "Admin",
     "class": "Klasse",
-    "more": "Name und Kategorien",
+    "more": "Name, Kategorien und Ort",
     "name": "Name",
     "couldNotSave": "Speichern nicht möglich: versuche es noch einmal.",
     "notTranslated": "Gespeichert, aber die anderen Sprachen konnten jetzt nicht übersetzt werden.",

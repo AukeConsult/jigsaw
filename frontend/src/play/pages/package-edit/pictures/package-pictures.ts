@@ -1,5 +1,5 @@
 import { PICTURES_ICON } from '../../../../app/jigsaw/picture-icon';
-import { Component, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { FeedAdminService } from '../../../../app/jigsaw/feed-admin.service';
@@ -7,6 +7,7 @@ import { JigsawBatch } from '../../../../app/jigsaw/jigsaw-batch/jigsaw-batch';
 import { JigsawUserService } from '../../../../app/jigsaw/jigsaw-user.service';
 import { JigsawService } from '../../../../app/jigsaw/jigsaw.service';
 import { JigsawSummary } from '../../../../app/models/shared/jigsaw-search';
+import { Locations } from '../../../../app/models/shared/location';
 import { TileShapes } from '../../../../app/models/shared/tile-shape';
 import { TileSizeSwitch } from '../../../../app/jigsaw/tile-size-switch/tile-size-switch';
 import { TileDetailsSwitch } from '../../../../app/jigsaw/tile-details-switch/tile-details-switch';
@@ -34,6 +35,8 @@ export class PlayPackagePictures {
   protected readonly picturesIcon = PICTURES_ICON;
   protected readonly id = inject(ActivatedRoute).parent!.snapshot.paramMap.get('id') ?? '';
   private readonly page = inject(PackageInEdit);
+  /** where the package is from, offered for the pictures that are uploaded into it */
+  protected readonly packageLocation = computed(() => Locations.kept(this.page.item()?.data ?? {}));
   private readonly admin = inject(FeedAdminService);
   private readonly jigsaws = inject(JigsawService);
   private readonly users = inject(JigsawUserService);

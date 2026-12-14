@@ -3,6 +3,8 @@ import { Component, Injector, OnDestroy, OnInit, computed, effect, inject, input
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { CategoryPicker } from '../../../app/jigsaw/category-picker/category-picker';
+import { LocationPicker } from '../../../app/jigsaw/location-picker/location-picker';
+import { Located, Locations } from '../../../app/models/shared/location';
 import { VisibilityChoice } from '../../../app/jigsaw/visibility-choice/visibility-choice';
 import { LanguageField } from '../../../app/jigsaw/language-field/language-field';
 import { LanguageService } from '../../../app/core/language.service';
@@ -45,7 +47,7 @@ const isNewTile = (v: unknown): v is NewTileDefaults => {
  */
 @Component({
   selector: 'play-feed-form',
-  imports: [TranslocoDirective, RouterLink, VisibilityChoice, CategoryPicker, LanguageField, PlayPostText, PlayPostTranslations],
+  imports: [TranslocoDirective, RouterLink, VisibilityChoice, CategoryPicker, LocationPicker, LanguageField, PlayPostText, PlayPostTranslations],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './feed-form.html',
@@ -90,6 +92,8 @@ export class PlayFeedForm implements OnInit, OnDestroy {
   protected readonly currency = signal<string>(DEFAULT_CURRENCY);
   /** a package: the categories it is in, which the person's search finds it by */
   protected readonly categories = signal<string[]>([]);
+  /** a package: where it is from, its own */
+  protected readonly located = signal<Located>({});
   /** who sees it on the home page: a new tile is private to begin with, so its owner looks at it (it has a banner that says so) and makes it public when it is good */
   protected readonly visibility = signal<JigsawVisibility>('owner');
   /** a post: its text in Markdown, in the master language (empty: the information is none) */
@@ -197,6 +201,7 @@ export class PlayFeedForm implements OnInit, OnDestroy {
     this.price.set(data.price ? String(data.price / 100).replace('.', ',') : '');
     this.currency.set(data.currency ?? 'EUR');
     this.categories.set(data.categories ?? []);
+    this.located.set(Locations.kept(data));
     this.slot.set(data.slot === undefined ? '' : String(data.slot));
     this.grade.set(Grades.of({ grade: data.grade }));
     this.asSaved.set(JSON.stringify(this.body()));
@@ -242,7 +247,7 @@ export class PlayFeedForm implements OnInit, OnDestroy {
       title: this.title(),
       ...(this.kind === 'info' ? {} : { text: this.text() }), // the words of a blog post's tile are made from its text by the service
       ...(this.kind === 'offer' ? { label: this.label(), link: this.link() } : {}),
-      ...(this.kind === 'package' ? { price: this.cents(), currency: this.currency(), categories: this.categories() } : { ...(this.kind === 'offer' ? { route: this.route() } : {}), slot: num(this.slot()), grade: this.grade() }),
+      ...(this.kind === 'package' ? { price: this.cents(), currency: this.currency(), categories: this.categories(), ...Locations.kept(this.located()) } : { ...(this.kind === 'offer' ? { route: this.route() } : {}), slot: num(this.slot()), grade: this.grade() }),
       ...(this.kind === 'info' && (this.markdown().trim() || this.hadBody) ? { markdown: this.markdown(), icon: this.icon() } : {}),
       from: dayToMs(this.from(), false),
       to: dayToMs(this.to(), true),

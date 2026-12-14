@@ -6,3 +6,4 @@ Convierte una imagen tuya en un puzle.
 - Elige **Una imagen** (las piezas se eligen en cada partida) o **Un puzle precortado**.
 - Pon nombre y descripción, o deja que la IA proponga lo que falte. El nombre, y una descripción si la escribes, se traducen a los demás idiomas al guardar. Escribe en el idioma que indica el formulario.
 - Una imagen nueva es privada hasta que lo cambies. Pulsa **Guardar**. Después sigues en la imagen, para revisar y cambiar lo que la IA ha rellenado. **Empezar a jugar** está arriba. Sin cuenta, o sin nombre, primero se te pregunta si tienes una cuenta.
+- En **Lugar** puedes decir de dónde es la imagen: escribe un país o un lugar, o pulsa **Mapa**. Cuando una foto dice dónde se tomó, se te pregunta, y no se usa nada antes de que pulses **Usar**.

@@ -16,6 +16,7 @@ import { JIGSAW_MAX_DESCRIPTION, JIGSAW_MAX_NAME, JigsawSpec, JigsawVisibility }
 import { JigsawSummary, SearchSort } from '../../models/shared/jigsaw-search';
 import { TileShapes } from '../../models/shared/tile-shape';
 import { CategoryTags } from '../category-tags/category-tags';
+import { LocationTags } from '../location-tags/location-tags';
 import { EditInPlace } from '../edit-in-place/edit-in-place';
 import { ImageOf, JigsawImageService } from '../jigsaw-image.service';
 import { JigsawUserService } from '../jigsaw-user.service';
@@ -46,7 +47,7 @@ export type VisibilityFilter = (typeof VISIBILITY_FILTERS)[number];
  */
 @Component({
   selector: 'app-my-jigsaws',
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore, FavoritesSwitch, SolvedSwitch, TileSizeSwitch, WorkingBar],
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, TranslocoDirective, CategoryTags, LocationTags, EditInPlace, ViewSwitch, ArrivingPicture, PackageMark, LoadMore, FavoritesSwitch, SolvedSwitch, TileSizeSwitch, WorkingBar],
   providers: [provideTranslocoScope('jigsawUser'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   templateUrl: './my-jigsaws.html',
 })

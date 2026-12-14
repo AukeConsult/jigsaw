@@ -31,8 +31,9 @@ As ligações que adicionar à sua conta têm de levar a páginas suas, e a nada
 Nunca vendemos nós próprios as suas imagens e só as usamos para fazer funcionar a aplicação. Se for publicador e as oferecer num pacote, são vendidas a seu pedido e em seu nome. Para fazer funcionar a aplicação:
 
 - as imagens são guardadas no nosso fornecedor de alojamento (Google Firebase),
-- além da parte que recortou, guardamos a imagem inteira que adicionou, para a poder cortar de novo; só você e os nossos administradores podem ver a imagem inteira (numa conta sem início de sessão, qualquer pessoa que use a conta a pode ver), o que a câmara escreveu no ficheiro (como o local onde foi tirada) não é guardado, e é removida quando elimina a imagem,
-- uma imagem que adicione, também as privadas e as ocultas, é enviada a um serviço de IA (OpenAI) para sugerir um nome e categorias, e o seu nome e descrição para os traduzir para os outros idiomas da aplicação,
+- além da parte que recortou, guardamos a imagem inteira que adicionou, para a poder cortar de novo; só você e os nossos administradores podem ver a imagem inteira (numa conta sem início de sessão, qualquer pessoa que use a conta a pode ver), o que a câmara escreveu no ficheiro não é guardado (exceto onde uma foto foi tirada, quando escolhe usar isso: o país e um ponto arredondado a cerca de 10 km), e é removida quando elimina a imagem,
+- uma imagem que adicione, também as privadas e as ocultas, é enviada a um serviço de IA (OpenAI) para sugerir um nome, categorias e de onde é, e o seu nome e descrição para os traduzir para os outros idiomas da aplicação,
+- o mapa onde pode escolher um local é do OpenStreetMap e é fornecido pela OpenFreeMap: ao abri-lo, é obtido junto deles,
 - uma imagem que torne pública, partilhe ou ponha num pacote pode ser vista e jogada por outros,
 - quando joga ou adiciona imagens sem indicar um nome, criamos uma conta de convidado aberta para o seu navegador; nada nela pode ser partilhado e pode ser removida, com os seus jogos e imagens, depois de 30 dias sem ser usada,
 - uma ligação criada com Partilhar mostra a imagem onde a publicar, e esse site guarda a sua própria cópia,

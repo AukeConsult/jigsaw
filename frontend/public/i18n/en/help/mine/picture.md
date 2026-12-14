@@ -10,3 +10,4 @@ Change a picture of yours and see its games.
 - Show the games as a list or as cards.
 - An admin also sets the **Class** (A, B or C) of a public picture here.
 - On a game of your own, **Challenge** sends an invitation. Whoever gets the link sees the game and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing. Only a timed game has it.
+- **Categories** and **Location** say what the picture is found by.

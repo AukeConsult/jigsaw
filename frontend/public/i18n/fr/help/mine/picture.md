@@ -10,3 +10,4 @@ Modifie une de tes images et vois ses parties.
 - Affichez les parties en liste ou en cartes.
 - Un admin définit aussi ici la **Classe** (A, B ou C) d’une image publique.
 - Sur une de vos parties, **Défier** envoie une invitation. La personne qui reçoit le lien voit la partie et l’image et peut la reconstituer, même quand elles sont privées. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué. Un compte sans nom ne partage rien. Seule une partie chronométrée le propose.
+- **Catégories** et **Lieu** disent par quoi l’image se trouve.

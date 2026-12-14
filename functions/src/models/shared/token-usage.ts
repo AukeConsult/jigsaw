@@ -24,7 +24,7 @@ export interface AiUsage {
 }
 
 /** What the AI was used for. */
-export type TokenUsageKind = 'classify' | 'translate';
+export type TokenUsageKind = 'classify' | 'translate' | 'locate';
 
 /** One call that is kept for a user: what it used and what it was for. */
 export interface TokenUsageSpec extends AiUsage {

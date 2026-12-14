@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnDestroy, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, OnDestroy, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -15,6 +15,11 @@ import { JigsawService } from '../jigsaw.service';
 import { JigsawWords } from '../jigsaw-words.service';
 import { SNAP_LEVELS, SnapLevelKey } from '../snap-level';
 import { CategoryTags } from '../category-tags/category-tags';
+import { LocationPicker } from '../location-picker/location-picker';
+import { LocationTags } from '../location-tags/location-tags';
+import { LocationService } from '../location.service';
+import { Classifications } from '../../models/shared/classification';
+import { Located } from '../../models/shared/location';
 import { apiError } from '../../core/api-error';
 import { reasonText } from '../../core/reason';
 import { REASONS } from '../../models/shared/reasons';
@@ -35,11 +40,13 @@ interface BatchPreferences {
   kind?: JigsawKind;
   /** the language of the names and descriptions (none kept: the language the app is shown in) */
   language?: string;
+  /** the positions that photos carry are used (off to begin with) */
+  positions?: boolean;
 }
 const DEFAULTS: BatchPreferences = { pieces: 96, width: 800, difficulty: 'medium', timed: true, kind: 'picture' };
 const isBatchPreferences = (v: unknown): v is BatchPreferences => {
   const p = v as Partial<BatchPreferences> | null;
-  return !!p && typeof p === 'object' && BATCH_PIECES.some((n) => n === p.pieces) && BATCH_WIDTHS.some((n) => n === p.width) && SNAP_LEVELS.some((l) => l.key === p.difficulty) && typeof p.timed === 'boolean' && (p.kind === undefined || JigsawKinds.is(p.kind)) && (p.language === undefined || JigsawLanguages.is(p.language));
+  return !!p && typeof p === 'object' && BATCH_PIECES.some((n) => n === p.pieces) && BATCH_WIDTHS.some((n) => n === p.width) && SNAP_LEVELS.some((l) => l.key === p.difficulty) && typeof p.timed === 'boolean' && (p.kind === undefined || JigsawKinds.is(p.kind)) && (p.language === undefined || JigsawLanguages.is(p.language)) && (p.positions === undefined || typeof p.positions === 'boolean');
 };
 const BATCH_KEY = 'jigsaw.batch';
 
@@ -68,19 +75,22 @@ export interface BatchItem {
  */
 @Component({
   selector: 'app-jigsaw-batch',
-  imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags, LanguageField],
-  providers: [provideTranslocoScope('jigsawBatch', 'jigsawLevels')],
+  imports: [FormsModule, RouterLink, TranslocoDirective, CategoryTags, LanguageField, LocationPicker, LocationTags],
+  providers: [provideTranslocoScope('jigsawBatch', 'jigsawLevels', 'location')],
   templateUrl: './jigsaw-batch.html',
 })
 export class JigsawBatch implements OnDestroy {
   /** the pictures belong to this package: only pictures are made (no size, pieces or difficulty), each linked to the package, and the package page (which frames this) is told as each is made and named (`madeOne`) */
   readonly packageId = input<string | undefined>(undefined);
   readonly madeOne = output<JigsawSpec>();
+  /** where the package is from: offered as "Location for all" */
+  readonly packageLocation = input<Located | undefined>(undefined);
 
   private readonly maker = inject(JigsawMaker);
   private readonly jigsaws = inject(JigsawService);
   private readonly texts = inject(JigsawWords);
   private readonly users = inject(JigsawUserService);
+  private readonly places = inject(LocationService);
 
   private readonly saved = readPreference(BATCH_KEY, DEFAULTS, isBatchPreferences);
   readonly pieces = signal(this.saved.pieces);
@@ -92,6 +102,11 @@ export class JigsawBatch implements OnDestroy {
   readonly isPicture = computed(() => !!this.packageId() || this.kind() === 'picture');
   /** the language of the names: the one chosen last, the language the app is shown in to begin with (in a package it is the package's: the service stamps it on each picture) */
   readonly language = signal(this.saved.language ?? inject(LanguageService).lang());
+
+  /** where all the pictures are from (it belongs to these pictures, so it is not kept for the next time) */
+  readonly forAll = signal<Located>({});
+  /** each photo that says where it was taken gets its own country and point, instead of the one for all */
+  readonly positions = signal(this.saved.positions ?? false);
 
   protected readonly pieceChoices = BATCH_PIECES;
   protected readonly widthChoices = BATCH_WIDTHS;
@@ -117,7 +132,11 @@ export class JigsawBatch implements OnDestroy {
 
   constructor() {
     // what is chosen is kept on the device
-    effect(() => writePreference(BATCH_KEY, { pieces: this.pieces(), width: this.width(), difficulty: this.difficulty(), timed: this.timed(), kind: this.kind(), language: this.language() } satisfies BatchPreferences));
+    effect(() => writePreference(BATCH_KEY, { pieces: this.pieces(), width: this.width(), difficulty: this.difficulty(), timed: this.timed(), kind: this.kind(), language: this.language(), positions: this.positions() } satisfies BatchPreferences));
+    effect(() => {
+      const from = this.packageLocation();
+      untracked(() => this.forAll.set(from ?? {}));
+    });
   }
 
   /** The files that were chosen are put on the list (only pictures, and no more than `BATCH_MAX` in all). */
@@ -172,7 +191,8 @@ export class JigsawBatch implements OnDestroy {
         this.change(item, { state: 'cutting', problem: undefined });
         let jigsaw: JigsawSpec;
         try {
-          jigsaw = await this.maker.make(item.file, me, { kind, pieces: this.pieces(), width: this.width(), snapPercent, timed: this.timed(), language: this.language(), packageId: this.packageId() }, (step) => this.change(item, { state: step }));
+          const located = (this.positions() ? await this.places.fromPhoto(item.file) : null) ?? this.forAll();
+          jigsaw = await this.maker.make(item.file, me, { kind, pieces: this.pieces(), width: this.width(), snapPercent, timed: this.timed(), language: this.language(), packageId: this.packageId(), located }, (step) => this.change(item, { state: step }));
         } catch (err) {
           this.change(item, { state: 'failed', problem: reasonOf(err) });
           continue;
@@ -181,7 +201,7 @@ export class JigsawBatch implements OnDestroy {
         this.madeOne.emit(jigsaw);
         try {
           const found = await this.jigsaws.classify(jigsaw.id, true);
-          const named = { ...jigsaw, ...(found.name ? { name: found.name } : {}), ...(found.categories.length ? { categories: found.categories } : {}), ...(found.motive ? { motive: found.motive } : {}) };
+          const named = { ...jigsaw, ...(found.name ? { name: found.name } : {}), ...(found.categories.length ? { categories: found.categories } : {}), ...(found.motive ? { motive: found.motive } : {}), ...Classifications.fillLocation(jigsaw, found) };
           this.change(item, { state: 'done', classified: true, jigsaw: named });
           this.madeOne.emit(named); // told again with what the AI set, which is seen where the pictures are listed
         } catch (err) {

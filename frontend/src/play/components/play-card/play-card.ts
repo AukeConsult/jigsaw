@@ -5,6 +5,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
 import { AccountAliases } from '../../../app/jigsaw/account-aliases';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
+import { LocationTags } from '../../../app/jigsaw/location-tags/location-tags';
 import { FavoritesService } from '../../../app/jigsaw/favorites.service';
 import { FollowButton } from '../../../app/jigsaw/follow-button/follow-button';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
@@ -22,7 +23,7 @@ import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
 /** One jigsaw as a card: its picture, the name, for a ready jigsaw the pieces and the difficulty, and the details; how much of this is shown is the player's choice (`TileDetails`). Press it to open its puzzle, or, for a picture, the start of a round. On the home page (`wholeCard`) a press anywhere on the card does that, not only on the picture or the name; it is the same for everybody, also for who may change the picture (the page it opens leads on to that). */
 @Component({
   selector: 'play-card',
-  imports: [TranslocoDirective, RouterLink, DatePipe, CategoryTags, ArrivingPicture, RoundsStar, SharePicture, FollowButton, AccountLink],
+  imports: [TranslocoDirective, RouterLink, DatePipe, CategoryTags, LocationTags, ArrivingPicture, RoundsStar, SharePicture, FollowButton, AccountLink],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawCategories')],
   templateUrl: './play-card.html',
   host: { class: 'd-block h-100' },

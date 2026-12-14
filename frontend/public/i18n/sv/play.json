@@ -125,7 +125,11 @@
     "pictureUpload": "Ladda upp bild",
     "pictureChange": "Byt bild"
   },
-  "advanced": "Avancerat",
+  "categories": "Kategorier",
+  "location": "Plats",
+  "photoTaken": "Det här fotot är taget i {{country}}.",
+  "useIt": "Använd",
+  "no": "Nej",
   "hiddenHelp": "Dold: bilden tas bort från startsidan.",
   "picture": {
     "namePlaceholder": "Bildens namn",

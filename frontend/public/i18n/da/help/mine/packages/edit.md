@@ -6,3 +6,4 @@ Navn, pris og synlighed for en pakke.
 - Vælg gratis eller en pris.
 - En ny pakke er privat. Gør den offentlig, når billederne er på plads.
 - Fanen **Tilføj billeder** har billederne.
+- Angiv pakkens **Sted**, så den findes, når forsiden filtreres efter sted.

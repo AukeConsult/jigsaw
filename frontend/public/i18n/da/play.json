@@ -125,7 +125,11 @@
     "pictureUpload": "Upload billede",
     "pictureChange": "Skift billede"
   },
-  "advanced": "Avanceret",
+  "categories": "Kategorier",
+  "location": "Sted",
+  "photoTaken": "Dette billede er taget i {{country}}.",
+  "useIt": "Brug det",
+  "no": "Nej",
   "hiddenHelp": "Skjult: billedet fjernes fra forsiden.",
   "picture": {
     "namePlaceholder": "Billedets navn",

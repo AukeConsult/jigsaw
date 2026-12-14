@@ -17,6 +17,8 @@ import { PictureCropper } from '../../../app/jigsaw/picture-cropper/picture-crop
 import { VisibilityChoice } from '../../../app/jigsaw/visibility-choice/visibility-choice';
 import { JIGSAW_MAX_DESCRIPTION, JIGSAW_MAX_NAME, JigsawSettings } from '../../../app/models/shared/jigsaw-settings';
 import { MOTIVES } from '../../../app/models/shared/motive';
+import { LocationPicker } from '../../../app/jigsaw/location-picker/location-picker';
+import { LocationService } from '../../../app/jigsaw/location.service';
 import { NewPicture } from './new-picture';
 import { PhotoShot } from '../../photo-shot';
 import { reasonText } from '../../../app/core/reason';
@@ -30,7 +32,7 @@ import { reasonText } from '../../../app/core/reason';
  */
 @Component({
   selector: 'play-picture-form',
-  imports: [TranslocoDirective, RouterLink, UploadLimit, JigsawHeader, JigsawExample, PictureCropper, CameraCapture, CategoryPicker, VisibilityChoice, CutShapeChoice, HaveAccount],
+  imports: [TranslocoDirective, RouterLink, UploadLimit, JigsawHeader, JigsawExample, PictureCropper, CameraCapture, CategoryPicker, VisibilityChoice, CutShapeChoice, HaveAccount, LocationPicker],
   providers: [provideTranslocoScope('jigsawNew'), provideTranslocoScope('jigsawPlay'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawPage'), provideTranslocoScope('play'), NewPicture],
   host: { class: 'd-block' },
   templateUrl: './picture-form.html',
@@ -63,6 +65,7 @@ export class PictureForm implements OnInit, OnDestroy {
   readonly access = output<boolean>();
 
   protected readonly motives = MOTIVES;
+  private readonly places = inject(LocationService);
   /** how a photo is taken here (`cameraWay`), and whether the window with the camera of a computer is open */
   protected readonly camera = cameraWay();
   protected readonly filming = signal(false);
@@ -74,7 +77,7 @@ export class PictureForm implements OnInit, OnDestroy {
   /** the name or the description is being edited in place in the card (the others show the text with a pencil) */
   protected readonly editingName = signal(false);
   protected readonly editingDescription = signal(false);
-  /** "Advanced" (the categories and the motive difficulty) is open: kept on the device (rule 12 of `CLAUDE.md`), closed to begin with */
+  /** "Categories" (the categories and the motive difficulty) is open: kept on the device (rule 12 of `CLAUDE.md`), closed to begin with */
   protected readonly advancedOpen = preferenceSignal('play.addPictureAdvanced', false, isBoolean);
 
   constructor() {
@@ -119,16 +122,38 @@ export class PictureForm implements OnInit, OnDestroy {
     if (came) {
       this.n.markSaved(came.ai);
       this.showFound.set(came.ai);
+      this.showFoundPlace.set(came.ai && !!this.n.located().location);
     }
   }
 
-  /** what the AI filled in is under Advanced: it is opened for it, without changing how the person keeps it */
+  /** what the AI filled in is under Categories: it is opened for it, without changing how the person keeps it */
   protected readonly showFound = signal(false);
 
   protected toggleAdvanced(): void {
     const open = !(this.advancedOpen() || this.showFound());
     this.showFound.set(false);
     this.advancedOpen.set(open);
+  }
+
+  /** "Location" (where the picture is from) is open: kept on the device like "Categories", closed to begin with */
+  protected readonly locationOpen = preferenceSignal('play.addPictureLocation', false, isBoolean);
+  /** the AI said where the picture is from: the fold is opened for it, without changing how the person keeps it */
+  protected readonly showFoundPlace = signal(false);
+
+  protected toggleLocation(): void {
+    const open = !(this.locationOpen() || this.showFoundPlace());
+    this.showFoundPlace.set(false);
+    this.locationOpen.set(open);
+  }
+
+  /** where the picture is from, in words ('' when it does not say): shown on the closed fold */
+  protected placeName(): string {
+    return this.places.label(this.n.located());
+  }
+
+  /** the country of the photo's position, in words */
+  protected countryName(code: string): string {
+    return this.places.name(code);
   }
 
   /** opens the editor of the name or of the description in the card and puts the cursor in it */
@@ -144,13 +169,14 @@ export class PictureForm implements OnInit, OnDestroy {
     this.held.draft.set(null);
     this.n.name.set(draft.name);
     this.n.description.set(draft.description);
+    this.n.located.set(draft.located ?? {});
     await this.n.use(draft.file);
   }
 
   /** To the sign-in page, to log in or on creating a sign-in (`signup`, `LogonLanding.toLogin`): what was chosen waits, and the person comes back here as soon as an account with a name plays. */
   protected async toAccount(how: 'login' | 'signup'): Promise<void> {
     const file = this.n.chosenFile();
-    if (file) this.held.draft.set({ file, name: this.n.name(), description: this.n.description() });
+    if (file) this.held.draft.set({ file, name: this.n.name(), description: this.n.description(), located: this.n.located() });
     await this.landing.toLogin(how, { next: '/play/mine/addpicture' });
   }
 

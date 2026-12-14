@@ -10,3 +10,4 @@ Ret et af dine billeder og se spillene.
 - Vis spillene som liste eller som kort.
 - En admin sætter også **Klasse** (A, B eller C) på et offentligt billede her.
 - På et af dine egne spil sender **Udfordr** en invitation. Den, der får linket, ser spillet og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun et spil på tid har den.
+- **Kategorier** og **Sted** siger, hvad billedet kan findes på.

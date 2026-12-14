@@ -41,6 +41,7 @@
       @if (kind === 'package') {
         <!-- the categories of a picture: the person's search finds the package by them -->
         <div><app-category-picker class="choice-block" [(selected)]="categories" /></div>
+        <div><app-location-picker class="choice-block" [(value)]="located" /></div>
         <div>
           <div class="form-check form-switch">
             <input id="feed-free" class="form-check-input" type="checkbox" role="switch" [checked]="free()" (change)="free.set($any($event.target).checked)">

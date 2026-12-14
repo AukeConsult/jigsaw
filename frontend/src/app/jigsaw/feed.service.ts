@@ -4,7 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { FeedItem, FeedItemData, FeedItems, FeedStatus, FeedText, PictureItem } from '../models/shared/feed-item';
 import { PostBody } from '../models/shared/post-body';
-import { JigsawSummary } from '../models/shared/jigsaw-search';
+import { JigsawSearch, JigsawSummary } from '../models/shared/jigsaw-search';
 import { storedUserId } from '../core/stored-user';
 import { LanguageService } from '../core/language.service';
 import { homeCache, keepFor } from './home-cache';
@@ -108,7 +108,7 @@ export class FeedService {
     // the words are sent only in the language that is chosen (and the one they were written in): a change of language asks again
     for (const [name, value] of Object.entries({ ...request, language: this.language() })) {
       if (value === null || value === undefined) continue;
-      const text = Array.isArray(value) ? value.join(',') : String(value);
+      const text = JigsawSearch.param(value);
       params = params.set(name, text);
       if (name !== 'page') question = question.set(name, text);
     }

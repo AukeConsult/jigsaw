@@ -35,7 +35,7 @@
   "classify": {
     "title": "Admin",
     "class": "Klasse",
-    "more": "Naam en categorieën",
+    "more": "Naam, categorieën en locatie",
     "name": "Naam",
     "couldNotSave": "Opslaan lukte niet: probeer het opnieuw.",
     "notTranslated": "Opgeslagen, maar de andere talen konden nu niet vertaald worden.",

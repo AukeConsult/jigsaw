@@ -31,8 +31,9 @@ Lenker du legger til på kontoen, må gå til dine egne sider, og ikke til noe u
 Vi selger aldri bildene dine selv, og vi bruker dem bare til å drive appen. Hvis du er utgiver og tilbyr dem i en pakke, selges de på din forespørsel og på dine vegne. For å drive appen:
 
 - lagres bildene hos vår driftsleverandør (Google Firebase),
-- tar vi i tillegg til utsnittet vare på hele bildet du la inn, så du kan beskjære det på nytt; bare du og våre administratorer kan se hele bildet (i en konto uten innlogging kan alle som bruker kontoen, se det), det kameraet skrev inn i filen (som hvor det ble tatt) lagres ikke, og det fjernes når du sletter bildet,
-- sendes et bilde du legger inn, også private og skjulte, til en KI-tjeneste (OpenAI) som foreslår navn og kategorier, og navnet og beskrivelsen for å oversette dem til de andre språkene i appen,
+- tar vi i tillegg til utsnittet vare på hele bildet du la inn, så du kan beskjære det på nytt; bare du og våre administratorer kan se hele bildet (i en konto uten innlogging kan alle som bruker kontoen, se det), det kameraet skrev inn i filen, lagres ikke (unntatt hvor et bilde ble tatt, når du velger å bruke det: landet og et punkt avrundet til omtrent 10 km), og det fjernes når du sletter bildet,
+- sendes et bilde du legger inn, også private og skjulte, til en KI-tjeneste (OpenAI) som foreslår navn, kategorier og hvor det er fra, og navnet og beskrivelsen for å oversette dem til de andre språkene i appen,
+- kartet du kan velge et sted på, er fra OpenStreetMap og leveres av OpenFreeMap: når du åpner det, hentes det fra dem,
 - kan et bilde du gjør offentlig, deler eller legger i en pakke, ses og spilles av andre,
 - når du spiller eller legger til bilder uten å oppgi navn, lager vi en åpen gjestekonto for nettleseren din; ingenting i den kan deles, og den kan fjernes med sine spill og bilder når den ikke har vært brukt på 30 dager,
 - en lenke laget med Del viser bildet der du legger den ut, og det nettstedet beholder sin egen kopi,

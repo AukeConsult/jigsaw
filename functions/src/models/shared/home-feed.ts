@@ -5,7 +5,7 @@ import { Followed, Follows } from './follow';
 
 import type { FeedItem, PackageItem } from './feed-item';
 import { HomeShake } from './home-shake';
-import { JigsawFacets, JigsawIndex, JigsawQuery, NO_OWNER } from './jigsaw-search';
+import { JigsawFacets, JigsawIndex, JigsawSearch, JigsawQuery, NO_OWNER } from './jigsaw-search';
 
 /** What the one order of the home page looks at, of a picture and of a package. */
 export interface Placed {
@@ -82,6 +82,9 @@ export class HomeFeed {
     const through = (without: Partial<JigsawQuery>) => packages.filter((p) => p.matchesFilter({ ...query, ...without }, followed.has(p.id)));
     const categories = { ...facets.categories };
     for (const p of through({ categories: undefined })) for (const tag of JigsawIndex.tagsOf(p.categories)) categories[tag] = (categories[tag] ?? 0) + 1;
+    const anywhere = through({ locations: undefined, around: undefined }).map((p) => p.data);
+    const locations = JigsawSearch.locationCounts(anywhere, { ...facets.locations });
+    const unplaced = query.around ? JigsawSearch.unplacedCounts(anywhere, { ...facets.unplaced }) : undefined;
     const kinds = { ...facets.kinds };
     const seen = through({ kinds: undefined }).length;
     if (seen) kinds['package'] = (kinds['package'] ?? 0) + seen;
@@ -92,7 +95,7 @@ export class HomeFeed {
       if (known) known.count++;
       else owners.push({ id, name: '', count: 1 });
     }
-    return { ...facets, categories, kinds, owners, packages: through({}).length };
+    return { ...facets, categories, locations, ...(unplaced ? { unplaced } : {}), kinds, owners, packages: through({}).length };
   }
 
   /** **The one order of the home page**, for pictures and packages alike: by class (A first), and the newest first within a class. */

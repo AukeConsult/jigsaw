@@ -189,7 +189,7 @@ describe("the counts of a filter", () => {
     expect(f.total).toBe(2);
     expect(f.owners).toEqual([{ id: "u1", name: "Karin", count: 2 }]);
     expect("family" in f.categories).toBe(false);
-    expect(JigsawSearch.facets([], query())).toEqual({ total: 0, kinds: {}, categories: {}, sizes: {}, difficulties: {}, motives: {}, owners: [] });
+    expect(JigsawSearch.facets([], query())).toEqual({ total: 0, kinds: {}, categories: {}, locations: {}, sizes: {}, difficulties: {}, motives: {}, owners: [] });
   });
 });
 

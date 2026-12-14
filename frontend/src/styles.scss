@@ -4217,6 +4217,105 @@ body:has(.crop-backdrop) .play-frame {
   visibility: hidden;
 }
 
+// ---- the map of the countries (a dialog over the page, `app-location-map`) ------------------------------------------------------------------------
+.location-map-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--app-z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--app-backdrop);
+}
+
+// the whole screen on a small one; the map takes what the buttons leave
+.location-map {
+  width: min(96vw, 70rem);
+  height: min(94dvh, 46rem);
+
+  @include below($bp-sm) {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .location-map-body {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  // the map of streets and places (MapLibre draws it and its own buttons), and the wait for it
+  .location-map-street-host {
+    position: relative;
+    display: block;
+    height: 100%;
+  }
+
+  .location-map-streets {
+    width: 100%;
+    height: 100%;
+  }
+
+  .location-map-wait {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  // our own outlines of the countries, when that map cannot be shown
+  svg.location-map-outline {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--bs-body-bg); // the sea
+    cursor: pointer;
+    touch-action: none; // a finger moves the map, not the page
+    user-select: none;
+
+    path {
+      fill: var(--bs-secondary-bg);
+      stroke: var(--bs-secondary-color);
+      stroke-width: 0.5px;
+      vector-effect: non-scaling-stroke;
+
+      &:hover {
+        fill: var(--bs-tertiary-bg);
+      }
+
+      &.is-available {
+        fill: color-mix(in srgb, var(--bs-primary) 30%, var(--bs-secondary-bg));
+      }
+
+      &.is-chosen {
+        fill: var(--bs-primary);
+      }
+    }
+
+    // the circle searched in: seen through, and a tap goes to the country under it
+    path.location-map-circle {
+      fill: color-mix(in srgb, var(--bs-primary) 18%, transparent);
+      stroke: var(--bs-primary);
+      stroke-width: 2px;
+      pointer-events: none;
+    }
+  }
+
+  .location-map-point {
+    fill: var(--bs-danger);
+    stroke: var(--bs-white);
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+}
+
+body:has(.location-map-backdrop) .play-frame {
+  visibility: hidden; // nothing lies over the map (as with the window of a picture)
+}
+
 // what the camera sees, and the photo taken, in the window of the camera (`app-camera-capture`)
 .camera-view {
   display: block;

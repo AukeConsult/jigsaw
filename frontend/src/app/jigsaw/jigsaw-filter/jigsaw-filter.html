@@ -32,6 +32,40 @@
       </fieldset>
     }
   }
+  <!-- where from: countries, the most first, with how many; the places of a chosen country under it; the map -->
+  @if (shownCountries().length || shownContinents().length || filter().around) {
+    <fieldset class="mb-2">
+      <legend class="form-label">{{ t('location.label') || 'Location' }}</legend>
+      <div class="choice-group">
+        @if (filter().around; as a) {
+          <button type="button" class="btn btn-sm btn-primary" (click)="removeCircle()"><span class="visually-hidden">{{ t('location.remove') || 'Remove' }}: </span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ a.name ? (t('location.within', { km: a.km, name: a.name }) || 'Within ' + a.km + ' km of ' + a.name) : (t('location.withinSpot', { km: a.km }) || 'Within ' + a.km + ' km of a spot') }} <i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        }
+        @for (c of shownContinents(); track c.code) {
+          <button type="button" class="btn btn-sm" [class.btn-primary]="isPlace(c.code)" [class.btn-outline-secondary]="!isPlace(c.code)" [attr.aria-pressed]="isPlace(c.code)" [disabled]="!canPlace(c.code)" (click)="togglePlace(c.code)"><i class="bi bi-globe" aria-hidden="true"></i> {{ places.name(c.code) }}<span class="choice-count">({{ c.count }})</span></button>
+        }
+        @for (c of listedCountries(); track c.code) {
+          <button type="button" class="btn btn-sm" [class.btn-primary]="isPlace(c.code)" [class.btn-outline-secondary]="!isPlace(c.code)" [attr.aria-pressed]="isPlace(c.code)" [disabled]="!canPlace(c.code)" (click)="togglePlace(c.code)">{{ c.name }}<span class="choice-count">({{ c.count }})</span></button>
+        }
+        @if (manyCountries()) {
+          <button type="button" class="btn btn-sm btn-link" [attr.aria-expanded]="allCountries()" (click)="allCountries.set(!allCountries())">{{ allCountries() ? (t('location.fewerCountries') || 'Show fewer') : (t('location.moreCountries') || 'More…') }}</button>
+        }
+        <button type="button" class="btn btn-sm btn-outline-secondary" (click)="mapOpen.set(true)"><i class="bi bi-map" aria-hidden="true"></i> {{ t('location.map') || 'Map' }}</button>
+      </div>
+    </fieldset>
+    @for (c of withPlaces(); track c.code) {
+      <fieldset class="mb-2 ms-3">
+        <legend class="small text-body-secondary mb-1">{{ t('location.placesOf', { name: c.name }) || c.name + ': more exactly (optional)' }}</legend>
+        <div class="choice-group">
+          @for (p of c.places; track p.key) {
+            <button type="button" class="btn btn-sm" [class.btn-primary]="isPlace(p.key)" [class.btn-outline-secondary]="!isPlace(p.key)" [attr.aria-pressed]="isPlace(p.key)" [disabled]="!canPlace(p.key)" (click)="togglePlace(p.key)">{{ p.place }}<span class="choice-count">({{ p.count }})</span></button>
+          }
+        </div>
+      </fieldset>
+    }
+    @if (mapOpen()) {
+      <app-location-map [chosen]="mapChosen()" [available]="mapAvailable()" [count]="countCircle" [around]="filter().around" (circled)="circle($event)" (ticked)="togglePlace($event)" (closed)="mapOpen.set(false)" />
+    }
+  }
   @if (shownMotives().length) {
     <!-- the motive difficulty: how hard the picture itself is, a property of the jigsaw like its difficulty -->
     <fieldset class="mb-2">

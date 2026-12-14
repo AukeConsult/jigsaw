@@ -6,6 +6,7 @@ import { AccountAliases } from '../../../app/jigsaw/account-aliases';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { BoughtService } from '../../../app/jigsaw/bought.service';
 import { CategoryTags } from '../../../app/jigsaw/category-tags/category-tags';
+import { LocationTags } from '../../../app/jigsaw/location-tags/location-tags';
 import { FeedService } from '../../../app/jigsaw/feed.service';
 import { FeedWords } from '../../../app/jigsaw/feed-words.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
@@ -35,7 +36,7 @@ import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
  */
 @Component({
   selector: 'play-package',
-  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, AdminClassify, LoadMore, TileSizeSwitch, TileDetailsSwitch, AccountBanner, AccountLink],
+  imports: [TranslocoDirective, RouterLink, PlayCard, CategoryTags, LocationTags, AdminClassify, LoadMore, TileSizeSwitch, TileDetailsSwitch, AccountBanner, AccountLink],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   templateUrl: './package.html',

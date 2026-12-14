@@ -78,10 +78,21 @@
           }
         </select>
       </div>
-      <!-- Advanced: the categories and the motive difficulty, folded away (open and closed with the arrow; kept on the device) -->
+      <!-- where the photo was taken, as its file says: offered, never taken by itself -->
+      <!-- (one @if, not two inside each other: only then does the header put it in its place for the draft) -->
+      @if (!n.located().location && !n.readOnly() && n.photoPlace()?.location; as code) {
+        <div draft class="alert alert-info py-2 small d-flex flex-wrap align-items-center gap-2" role="status">
+          <span><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ t('play.photoTaken', { country: countryName(code) }) || 'This photo was taken in ' + countryName(code) + '.' }}</span>
+          <span class="ms-auto d-flex gap-1">
+            <button type="button" class="btn btn-sm btn-primary" (click)="n.usePhotoPlace()">{{ t('play.useIt') || 'Use it' }}</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="n.photoPlace.set(null)">{{ t('play.no') || 'No' }}</button>
+          </span>
+        </div>
+      }
+      <!-- Categories: the categories and the motive difficulty, folded away (open and closed with the arrow; kept on the device) -->
       <div draft class="mb-3">
         <details class="more-options" [open]="advancedOpen() || showFound()">
-          <summary class="link-action" (click)="$event.preventDefault(); toggleAdvanced()"><i class="bi bi-chevron-right more-options-icon" aria-hidden="true"></i>{{ t('play.advanced') || 'Advanced' }}</summary>
+          <summary class="link-action" (click)="$event.preventDefault(); toggleAdvanced()"><i class="bi bi-chevron-right more-options-icon" aria-hidden="true"></i>{{ t('play.categories') || 'Categories' }}</summary>
           <div class="pt-2" [attr.inert]="n.readOnly() ? '' : null">
             <!-- the categories are chosen in the card itself: the chosen ones are the lit ones -->
             <div class="mb-3"><app-category-picker class="choice-block" [(selected)]="n.categories" /></div>
@@ -97,6 +108,13 @@
               </div>
               <div class="form-text">{{ t('jigsawNew.motiveHelp') || 'How hard the picture itself is to put together: the fewer distinct details, the harder. The AI sets it too.' }}</div>
             </div>
+          </div>
+        </details>
+        <!-- Location: where the picture is from, a property of its own beside the categories; closed, it says what is chosen -->
+        <details class="more-options mt-1" [open]="locationOpen() || showFoundPlace()">
+          <summary class="link-action" (click)="$event.preventDefault(); toggleLocation()"><i class="bi bi-chevron-right more-options-icon" aria-hidden="true"></i><span>{{ t('play.location') || 'Location' }}{{ placeName() ? ': ' + placeName() : '' }}</span></summary>
+          <div class="pt-2" [attr.inert]="n.readOnly() ? '' : null">
+            <app-location-picker class="choice-block" [(value)]="n.located" />
           </div>
         </details>
       </div>

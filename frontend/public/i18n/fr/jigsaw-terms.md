@@ -31,8 +31,9 @@ Les liens que vous ajoutez à votre compte doivent mener à vos propres pages, e
 Nous ne vendons jamais vos images nous-mêmes et nous ne les utilisons que pour faire fonctionner l’application. Si vous êtes éditeur et les proposez dans un lot, elles sont vendues à votre demande et en votre nom. Pour faire fonctionner l’application :
 
 - les images sont stockées chez notre hébergeur (Google Firebase),
-- en plus du cadrage, nous conservons l’image entière que vous avez ajoutée, pour que vous puissiez la recadrer ; vous seul et nos administrateurs pouvez la voir en entier (dans un compte sans connexion, quiconque utilise le compte le peut), ce que l’appareil photo a inscrit dans le fichier (comme le lieu de prise de vue) n’est pas gardé, et elle est supprimée quand vous supprimez l’image,
-- une image ajoutée, même privée ou masquée, est envoyée à un service d’IA (OpenAI) qui propose un nom et des catégories, de même que son nom et sa description pour les traduire dans les autres langues de l’application,
+- en plus du cadrage, nous conservons l’image entière que vous avez ajoutée, pour que vous puissiez la recadrer ; vous seul et nos administrateurs pouvez la voir en entier (dans un compte sans connexion, quiconque utilise le compte le peut), ce que l’appareil photo a inscrit dans le fichier n’est pas gardé (sauf le lieu de prise de vue, quand vous choisissez de l’utiliser : le pays et un point arrondi à environ 10 km), et elle est supprimée quand vous supprimez l’image,
+- une image ajoutée, même privée ou masquée, est envoyée à un service d’IA (OpenAI) qui propose un nom, des catégories et le lieu d’origine, de même que son nom et sa description pour les traduire dans les autres langues de l’application,
+- la carte sur laquelle tu peux choisir un lieu vient d’OpenStreetMap et est fournie par OpenFreeMap : l’ouvrir la charge depuis leurs serveurs,
 - une image que vous rendez publique, partagez ou placez dans un lot peut être vue et jouée par d’autres,
 - lorsque vous jouez ou ajoutez des images sans donner de nom, nous créons un compte invité ouvert pour votre navigateur ; rien n’y peut être partagé, et il peut être supprimé avec ses parties et ses images après 30 jours sans utilisation,
 - un lien créé avec Partager affiche l’image là où vous le publiez, et ce site en garde sa propre copie,

@@ -14,7 +14,9 @@ import { PostImageStore, postImageRouter, removePostImages, storagePostImages } 
 import { BodyTranslator, configuredBodyTranslator } from "./body-translator";
 import { bodyTranslateRouter } from "./body-translate";
 import { Translator, configuredTranslator } from "./translator";
-import { Classifier, configuredClassifier } from "./classifier";
+import { Classifier, configuredClassifier, configuredLocator, Locator } from "./classifier";
+import { jigsawLocateRouter } from "./jigsaw-locate";
+import { worldMapRouter } from "./world-map";
 import { jigsawClassifyRouter } from "./jigsaw-classify";
 import { jigsawTranslateRouter } from "./jigsaw-translate";
 import { TokenUsageStore, firestoreTokenUsageStore, tokenUsageRouter } from "./token-usage";
@@ -24,7 +26,7 @@ import { GuestStore, firestoreGuestStore, sweepGuests, takeGuestRouter } from ".
 import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { Follows, JigsawIndex, AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions, Licenses } from "../models";
+import { JigsawSearch, Follows, JigsawIndex, AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions, Licenses } from "../models";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
 import { PaymentDeps, createPayments } from "../payments";
@@ -48,7 +50,7 @@ const PURGE_AT_ONCE = 10;
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; siteIcons?: SiteIconFetcher; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; follows?: FollowStore; feedInfo?: FeedStore; postBodies?: PostBodyStore; postImages?: PostImageStore; bodyTranslator?: BodyTranslator; bodyBudgetMs?: number; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; payments?: PaymentDeps; now?: () => number; random?: () => number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; siteIcons?: SiteIconFetcher; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; favorites?: FavoriteStore; follows?: FollowStore; feedInfo?: FeedStore; postBodies?: PostBodyStore; postImages?: PostImageStore; bodyTranslator?: BodyTranslator; bodyBudgetMs?: number; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; locator?: Locator; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; payments?: PaymentDeps; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   // **an answer is asked about every time, unless its route says otherwise** (the pictures, the pages of a posted link): said here, since Hosting passes on what the function says (its header rules leave the API alone)
@@ -191,6 +193,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     },
   };
   router.use("/jigsaw-locale", localeRouter());
+  router.use("/jigsaw-map", worldMapRouter());
   router.use("/jigsaw-rounds", allRoundsRouter(plays, roundLists));
   // everybody's challenges (the second tab of `/play/rounds`): one entry for each challenge document, with the rounds of it the asker may see
   router.use("/jigsaw-challenges", challengesRouter(plays, challengeStore, roundLists));
@@ -225,7 +228,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     if ((await isAdmin(me)) || (await accountOf(me))) return next();
     bad(res, REASONS.needAccount, 403);
   };
-  router.post(["/jigsaw", "/jigsaw/:id/classify"], accountOnly);
+  router.post(["/jigsaw", "/jigsaw/:id/classify", "/jigsaw-locate"], accountOnly);
   router.put(["/jigsaw/:id", "/jigsaw-image/:id", "/jigsaw-image/:id/original", "/jigsaw-pieces/:id"], accountOnly);
   router.delete(["/jigsaw/:id", "/jigsaw/:id/plays"], accountOnly);
   // the editors' look at what others see, where they put it on the front page: an admin's
@@ -263,6 +266,11 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // looking for jigsaws by category, size, difficulty, language, owner and words, and the counts of each choice: over the newest jigsaws and up to 500 of each owner's, read at the same time
   // and kept for a few seconds (before the routes of one jigsaw); the owners are the users
   const search = stores.jigsawSearch ?? firestoreJigsawSearch(JIGSAW);
+  // the places that pictures everybody sees have (`NO/Lofoten`): told to the AI, so that it writes a place as it is written already
+  const places = async (): Promise<string[]> => {
+    const found = await search.load(() => (users.ids ? users.ids() : users.list().then((all) => all.map((u) => u.id))), SEARCH_MAX_READ);
+    return Object.keys(JigsawSearch.locationCounts(found.filter((j) => JigsawVisibilities.onFrontPage(j.visibility)))).filter((key) => key.includes("/"));
+  };
   const keptTiles = new KeptTiles(stores.now ?? Date.now);
   router.use(
     "/jigsaw-favorites",
@@ -448,6 +456,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     "/jigsaw/:id/classify",
     jigsawClassifyRouter({
       classifier: stores.classifier ?? configuredClassifier(),
+      places,
       jigsawById,
       pictureOf: (id) => images.get(id),
       update: async (id, input) => saveChange(id, input, await jigsawById(id)),
@@ -455,6 +464,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
       now: stores.now,
     }),
   );
+  // where a typed place is, asked of the AI (`jigsaw-locate.ts`)
+  router.use("/jigsaw-locate", jigsawLocateRouter({ locator: stores.locator ?? configuredLocator(), places, keepUsage: (userId, usage) => tokenUsage.add(userId, usage), now: stores.now }));
   router.delete("/jigsaw/:id", ownerOnly("delete"));
   // the owner takes away all the rounds of a jigsaw (also other players'), so its picture, size, pieces and difficulty can be changed again
   router.delete("/jigsaw/:id/plays", ownerOnly("take away the rounds of"), async (req, res) => {

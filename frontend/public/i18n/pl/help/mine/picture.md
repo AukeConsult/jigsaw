@@ -10,3 +10,4 @@ Zmień swój obrazek i zobacz gry z nim.
 - Pokaż gry jako listę lub jako karty.
 - Administrator ustawia tu też **Klasę** (A, B lub C) publicznego obrazka.
 - Przy własnej grze **Wyzwanie** wysyła zaproszenie. Kto dostanie link, widzi grę i jej obrazek i może w nią grać, także gdy są prywatne. Nic ukrytego nie można udostępnić: ani ukrytego obrazka, ani ukrytego pakietu. Konto bez imienia niczego nie udostępnia. Ma go tylko gra z zegarem.
+- **Kategorie** i **Miejsce** decydują, po czym obraz można znaleźć.

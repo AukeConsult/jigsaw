@@ -7,8 +7,10 @@ import { JigsawChange } from '../models/shared/field-change';
 import { JigsawInput, JigsawSpec } from '../models/shared/jigsaw-settings';
 import { FilterKind } from '../models/shared/jigsaw-kind';
 import { MotiveLevel } from '../models/shared/motive';
-import { Difficulty, JigsawFacets, MineAnswer, MineShown, SearchSort, SizeClass } from '../models/shared/jigsaw-search';
+import { Difficulty, JigsawFacets, JigsawSearch, MineAnswer, MineShown, SearchSort, SizeClass } from '../models/shared/jigsaw-search';
+import { Around } from '../models/shared/location';
 import { ApiCollection } from '../core/api-collection';
+import { Classification } from '../models/shared/classification';
 
 /** What is looked for: a field that is null or left out does not narrow the search. */
 export interface JigsawSearchRequest {
@@ -16,6 +18,10 @@ export interface JigsawSearchRequest {
   account?: string | null;
   kinds?: FilterKind[] | null;
   categories?: string[] | null;
+  /** countries, continents and places (`Locations`) */
+  locations?: string[] | null;
+  /** a circle searched in, instead of places */
+  around?: Around | null;
   sizes?: SizeClass[] | null;
   difficulties?: Difficulty[] | null;
   motives?: MotiveLevel[] | null;
@@ -51,7 +57,7 @@ export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
   /** The question as the parameters of an address: a list is written with commas, and what is null or left out is not there. */
   private params(request: JigsawSearchRequest): HttpParams {
     let params = new HttpParams();
-    for (const [name, value] of Object.entries(request)) if (value !== null && value !== undefined) params = params.set(name, Array.isArray(value) ? value.join(',') : String(value));
+    for (const [name, value] of Object.entries(request)) if (value !== null && value !== undefined) params = params.set(name, JigsawSearch.param(value));
     return params;
   }
 
@@ -64,9 +70,9 @@ export class JigsawService extends ApiCollection<JigsawInput, JigsawSpec> {
    * The AI looks at the picture of the jigsaw and says its categories and a name (in the base language of the picture; never a description). With `apply` they are also put on the
    * jigsaw. Only the owner may. Throws when the AI cannot be asked or fails (the error says why).
    */
-  classify(id: string, apply = false): Promise<{ categories: string[]; motive?: MotiveLevel; name: string; applied: boolean }> {
+  classify(id: string, apply = false): Promise<Classification & { applied: boolean }> {
     const params = apply ? new HttpParams().set('apply', 'true') : new HttpParams();
-    return firstValueFrom(this.client.post<{ categories: string[]; motive?: MotiveLevel; name: string; applied: boolean }>(`${environment.jigsawApi}/jigsaw/${encodeURIComponent(id)}/classify`, null, { params }));
+    return firstValueFrom(this.client.post<Classification & { applied: boolean }>(`${environment.jigsawApi}/jigsaw/${encodeURIComponent(id)}/classify`, null, { params }));
   }
 
   /** The name and the description of a jigsaw in every language it lacks: the service makes them from what is saved and keeps them, and gives all of them. */

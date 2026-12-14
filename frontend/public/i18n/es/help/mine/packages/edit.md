@@ -6,3 +6,4 @@ Nombre, precio y visibilidad de un paquete.
 - Elige gratis o un precio.
 - Un paquete nuevo es privado. Hazlo público cuando estén las imágenes.
 - La pestaña **Añadir imágenes** tiene sus imágenes.
+- Indica el **Lugar** del paquete, para que se encuentre al filtrar la portada por lugar.

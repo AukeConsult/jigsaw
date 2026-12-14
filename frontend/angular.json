@@ -19,7 +19,8 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               { "glob": "**/*", "input": "public" },
-              { "glob": "bootstrap{,.rtl}.min.css", "input": "node_modules/bootstrap/dist/css", "output": "/vendor" }
+              { "glob": "bootstrap{,.rtl}.min.css", "input": "node_modules/bootstrap/dist/css", "output": "/vendor" },
+              { "glob": "maplibre-gl{.css,-worker.mjs}", "input": "node_modules/maplibre-gl/dist", "output": "/vendor" }
             ],
             "styles": ["node_modules/bootstrap-icons/font/bootstrap-icons.min.css", "src/styles.scss"]
           },
@@ -61,7 +62,8 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               { "glob": "**/*", "input": "public" },
-              { "glob": "bootstrap{,.rtl}.min.css", "input": "node_modules/bootstrap/dist/css", "output": "/vendor" }
+              { "glob": "bootstrap{,.rtl}.min.css", "input": "node_modules/bootstrap/dist/css", "output": "/vendor" },
+              { "glob": "maplibre-gl{.css,-worker.mjs}", "input": "node_modules/maplibre-gl/dist", "output": "/vendor" }
             ],
             "styles": ["src/styles.scss"]
           }

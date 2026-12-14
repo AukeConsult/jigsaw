@@ -10,3 +10,4 @@ Altere uma imagem sua e veja os seus jogos.
 - Mostre os jogos como lista ou como cartões.
 - Um administrador também define aqui a **Classe** (A, B ou C) de uma imagem pública.
 - Num jogo seu, **Desafio** envia um convite. Quem receber a ligação vê o jogo e a sua imagem e pode jogá-la, mesmo quando são privados. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só um jogo com relógio o tem.
+- **Categorias** e **Local** dizem pelo que a imagem é encontrada.

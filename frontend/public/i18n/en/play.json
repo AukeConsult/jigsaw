@@ -125,7 +125,11 @@
     "pictureUpload": "Upload picture",
     "pictureChange": "Change picture"
   },
-  "advanced": "Advanced",
+  "categories": "Categories",
+  "location": "Location",
+  "photoTaken": "This photo was taken in {{country}}.",
+  "useIt": "Use it",
+  "no": "No",
   "hiddenHelp": "Hidden: the picture is removed from the home page.",
   "picture": {
     "namePlaceholder": "Name of the picture",

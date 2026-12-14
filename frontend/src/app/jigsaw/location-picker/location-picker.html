@@ -1,0 +1,41 @@
+<ng-container *transloco="let t">
+  <label class="form-label" [for]="id">{{ label() || t('location.label') || 'Location' }} <span class="text-body-secondary">{{ t('location.optional') || '(optional)' }}</span></label>
+  <!-- only what is chosen: there is no list of countries to pick from here, there could be very many -->
+  @if (value().location) {
+    <div class="choice-group mb-1">
+      <button type="button" class="btn btn-sm btn-primary" [attr.aria-label]="(t('location.remove') || 'Remove') + ': ' + locations.label(value())" (click)="clear()"><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ locations.label(value()) }} <i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+  }
+  <div class="input-group input-group-sm">
+    <input [id]="id" type="text" class="form-control" autocomplete="off" [attr.maxlength]="placeMax" [value]="typed()" [placeholder]="t('location.search') || 'Type a country or a place…'" (focus)="readPlaces()" (input)="type($any($event.target).value)" (keydown.enter)="enter($event)">
+    <button type="button" class="btn btn-outline-secondary" (click)="openMap()"><i class="bi bi-map" aria-hidden="true"></i> {{ t('location.map') || 'Map' }}</button>
+  </div>
+  @if (typed().trim()) {
+    <div class="list-group list-group-flush border rounded mt-1">
+      @for (m of matches(); track m.location + '/' + (m.place ?? '')) {
+        <button type="button" class="list-group-item list-group-item-action py-1 small" (click)="choose(m)">{{ locations.label(m) }}</button>
+      }
+      <button type="button" class="list-group-item list-group-item-action py-1 small" [disabled]="finding()" (click)="find()">
+        <i class="bi bi-stars" aria-hidden="true"></i> {{ finding() ? (t('location.finding') || 'Looking…') : (t('location.find', { text: typed().trim() }) || 'Find “' + typed().trim() + '”') }}
+      </button>
+    </div>
+  }
+  @if (problem()) {
+    <div class="form-text text-danger" role="status">{{ t('location.' + problem()) || (problem() === 'notFound' ? 'No place was found.' : 'It could not be looked up.') }}</div>
+  }
+  @if (isCountry()) {
+    <div class="input-group input-group-sm mt-1">
+      <label class="input-group-text" [for]="id + '-place'">{{ t('location.place') || 'Place' }}</label>
+      <input [id]="id + '-place'" type="text" class="form-control" autocomplete="off" [attr.list]="id + '-known'" [attr.maxlength]="placeMax" [value]="value().place ?? ''" [placeholder]="t('location.placeHint') || 'Region, city or spot'" (focus)="readPlaces()" (change)="setPlace($any($event.target).value)">
+      <datalist [id]="id + '-known'">
+        @for (p of known(); track p) {
+          <option [value]="p"></option>
+        }
+      </datalist>
+    </div>
+  }
+  <div class="form-text">{{ t('location.help') || 'Where the picture is from. Who sees the picture sees it too.' }}</div>
+  @if (mapOpen()) {
+    <app-location-map [chosen]="value().location ? [value().location!] : []" [point]="value().point" [movable]="!!value().place" (picked)="picked($event)" (pointed)="pointed($event)" (closed)="mapOpen.set(false)" />
+  }
+</ng-container>

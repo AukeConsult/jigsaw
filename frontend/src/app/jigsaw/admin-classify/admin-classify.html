@@ -17,7 +17,7 @@
           }
           @if (!classOnly()) {
             <button type="button" class="link-action ms-auto" [attr.aria-expanded]="open()" (click)="open.set(!open())">
-              <i class="bi" [class.bi-chevron-down]="!open()" [class.bi-chevron-up]="open()" aria-hidden="true"></i>{{ t('userLevels.classify.more') || 'Name and categories' }}
+              <i class="bi" [class.bi-chevron-down]="!open()" [class.bi-chevron-up]="open()" aria-hidden="true"></i>{{ t('userLevels.classify.more') || 'Name, categories and location' }}
             </button>
           }
         </div>
@@ -26,6 +26,7 @@
             <label class="form-label small mb-1" for="admin-class-name">{{ t('userLevels.classify.name') || 'Name' }}</label>
             <input #field id="admin-class-name" type="text" class="form-control form-control-sm mb-2" [attr.maxlength]="nameMax()" [value]="name()" (change)="setName(field)">
             <app-category-picker class="choice-block" [selected]="categories()" (selectedChange)="setCategories($event)" />
+            <app-location-picker class="choice-block mt-2" [value]="located()" (valueChange)="setLocated($event)" />
           </div>
         }
         @if (error()) {

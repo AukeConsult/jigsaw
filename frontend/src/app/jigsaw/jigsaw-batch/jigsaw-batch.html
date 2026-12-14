@@ -64,6 +64,14 @@
       <label class="form-check-label" for="batch-timed"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ t('jigsawBatch.timed') || 'Timed' }}</label>
     </div>
     }
+    <!-- where the pictures are from: one for all of them, and, when ticked, each photo's own where it says -->
+    <div class="mb-3" [attr.inert]="running() ? '' : null">
+      <app-location-picker class="choice-block" [label]="t('location.forAll') || 'Location for all'" [(value)]="forAll" />
+      <div class="form-check form-switch mt-2">
+        <input id="batch-positions" name="positions" class="form-check-input" type="checkbox" role="switch" [ngModel]="positions()" (ngModelChange)="positions.set($event)">
+        <label class="form-check-label" for="batch-positions"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>{{ t('location.usePositions') || 'Use the positions in the photos' }}</label>
+      </div>
+    </div>
     @if (!packageId()) {
     <h2 class="form-section"><i class="bi bi-image" aria-hidden="true"></i>{{ t('jigsawBatch.sectionPictures') || 'Pictures' }}</h2>
     }
@@ -101,6 +109,9 @@
               }
               @if (item.jigsaw?.categories?.length) {
                 <app-category-tags [keys]="item.jigsaw?.categories" />
+              }
+              @if (item.jigsaw?.location) {
+                <app-location-tags [location]="item.jigsaw?.location" [place]="item.jigsaw?.place" />
               }
               @if (item.problem) {
                 <div class="small text-danger text-break">{{ item.state === 'failed' ? item.problem : (t('jigsawBatch.aiFailed', { reason: item.problem }) || 'Made, but the AI could not classify it: ' + item.problem) }}</div>

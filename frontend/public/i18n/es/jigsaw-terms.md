@@ -31,8 +31,9 @@ Los enlaces que añadas a tu cuenta deben llevar a tus propias páginas, y a nad
 Nunca vendemos tus imágenes por nuestra cuenta y solo las usamos para que la aplicación funcione. Si eres editor y las ofreces en un paquete, se venden a petición tuya y en tu nombre. Para que la aplicación funcione:
 
 - las imágenes se guardan en nuestro proveedor de alojamiento (Google Firebase),
-- además del recorte, conservamos la imagen entera que añadiste para que puedas recortarla de nuevo; solo tú y nuestros administradores podéis ver la imagen entera (en una cuenta sin inicio de sesión, cualquiera que use la cuenta puede verla), lo que la cámara escribió en el archivo (como el lugar donde se tomó) no se guarda, y se borra cuando eliminas la imagen,
-- una imagen que añadas, también privada u oculta, se envía a un servicio de IA (OpenAI) que propone nombre y categorías, así como su nombre y descripción para traducirlos a los demás idiomas de la aplicación,
+- además del recorte, conservamos la imagen entera que añadiste para que puedas recortarla de nuevo; solo tú y nuestros administradores podéis ver la imagen entera (en una cuenta sin inicio de sesión, cualquiera que use la cuenta puede verla), lo que la cámara escribió en el archivo no se guarda (salvo dónde se tomó una foto, cuando eliges usarlo: el país y un punto redondeado a unos 10 km), y se borra cuando eliminas la imagen,
+- una imagen que añadas, también privada u oculta, se envía a un servicio de IA (OpenAI) que propone nombre, categorías y de dónde es, así como su nombre y descripción para traducirlos a los demás idiomas de la aplicación,
+- el mapa en el que puedes elegir un lugar es de OpenStreetMap y lo sirve OpenFreeMap: al abrirlo se descarga de ellos,
 - una imagen que hagas pública, compartas o pongas en un paquete puede ser vista y jugada por otros,
 - cuando juegas o añades imágenes sin dar un nombre, creamos una cuenta de invitado abierta para tu navegador; nada de ella se puede compartir, y puede eliminarse con sus partidas e imágenes tras 30 días sin uso,
 - un enlace creado con Compartir muestra la imagen donde lo publiques, y ese sitio conserva su propia copia,

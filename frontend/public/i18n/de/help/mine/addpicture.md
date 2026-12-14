@@ -6,3 +6,4 @@ Mache aus einem eigenen Bild ein Puzzle.
 - Wähle **Ein Bild** (Teile werden in jedem Spiel gewählt) oder **Ein vorgeschnittenes Puzzle**.
 - Gib Name und Beschreibung an, oder lass die KI Leeres vorschlagen. Der Name und eine Beschreibung, wenn du eine schreibst, werden beim Speichern in die anderen Sprachen übersetzt. Schreibe in der Sprache, die das Formular nennt.
 - Ein neues Bild ist privat, bis du es änderst. Drücke **Speichern**. Dann bleibst du beim Bild, um zu prüfen und zu ändern, was die KI ausgefüllt hat. **Spielen** steht oben. Ohne Konto oder ohne Namen wirst du zuerst gefragt, ob du ein Konto hast.
+- Unter **Ort** kannst du angeben, woher das Bild ist: Land oder Ort eingeben oder auf **Karte** drücken. Sagt ein Foto, wo es aufgenommen wurde, wirst du gefragt, und nichts wird verwendet, bevor du auf **Übernehmen** drückst.

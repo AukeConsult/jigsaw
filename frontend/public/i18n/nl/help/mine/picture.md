@@ -10,3 +10,4 @@ Wijzig een eigen afbeelding en bekijk de spellen.
 - Toon de spellen als lijst of als kaarten.
 - Een admin stelt hier ook de **Klasse** (A, B of C) van een openbare afbeelding in.
 - Bij een eigen spel verstuurt **Uitdagen** een uitnodiging. Wie de link krijgt, ziet het spel en de afbeelding en kan de afbeelding leggen, ook als ze privé zijn. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets. Alleen een spel met klok heeft die.
+- **Categorieën** en **Locatie** bepalen waarop de afbeelding wordt gevonden.

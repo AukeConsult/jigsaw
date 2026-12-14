@@ -14,6 +14,8 @@ export interface CountryOffer {
   code: string;
   languages: string[];
   currency: string;
+  /** the continent it is in (a code of `CONTINENTS`) */
+  continent: string;
 }
 
 /** What `GET /jigsaw/api/jigsaw-locale` tells: the countries. (The languages are `JIGSAW_LANGUAGES`, in the model that both sides have: no second list.) */

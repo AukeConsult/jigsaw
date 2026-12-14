@@ -125,7 +125,11 @@
     "pictureUpload": "Afbeelding uploaden",
     "pictureChange": "Afbeelding wijzigen"
   },
-  "advanced": "Geavanceerd",
+  "categories": "Categorieën",
+  "location": "Locatie",
+  "photoTaken": "Deze foto is genomen in: {{country}}.",
+  "useIt": "Gebruiken",
+  "no": "Nee",
   "hiddenHelp": "Verborgen: de afbeelding wordt van de startpagina gehaald.",
   "picture": {
     "namePlaceholder": "Naam van de afbeelding",

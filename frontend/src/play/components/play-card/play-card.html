@@ -70,6 +70,7 @@
       <!-- the details, which the player of the app can leave out (`tile-details`, as the marks after the name are): the categories and when it was added; only what is filled in -->
       <div class="tile-details text-body-secondary tiny">
         <app-category-tags [keys]="item.categories" />
+        <app-location-tags [location]="item.location" [place]="item.place" />
         @if (item.createdAt) {
           <div><i class="bi bi-calendar3 me-1" aria-hidden="true"></i>{{ item.createdAt | date: 'mediumDate' }}</div>
         }

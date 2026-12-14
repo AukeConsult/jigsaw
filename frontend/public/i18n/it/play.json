@@ -125,7 +125,11 @@
     "pictureUpload": "Carica immagine",
     "pictureChange": "Cambia immagine"
   },
-  "advanced": "Avanzate",
+  "categories": "Categorie",
+  "location": "Luogo",
+  "photoTaken": "Questa foto è stata scattata qui: {{country}}.",
+  "useIt": "Usa",
+  "no": "No",
   "hiddenHelp": "Nascosta: l'immagine viene tolta dalla pagina iniziale.",
   "picture": {
     "namePlaceholder": "Nome dell'immagine",

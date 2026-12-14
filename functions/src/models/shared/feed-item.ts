@@ -1,6 +1,7 @@
 import { JigsawKinds } from './jigsaw-kind';
 import { Grades, KeptGrade } from './grade';
 import { JigsawCategories } from './category';
+import { GeoPoint, Locations } from './location';
 import { JIGSAW_VISIBILITIES, JigsawVisibilities } from './jigsaw-settings';
 import { fingerprint } from './fingerprint';
 import { DEFAULT_LANGUAGE, JIGSAW_LANGUAGES, JigsawLanguages } from './language';
@@ -84,6 +85,10 @@ export interface FeedItemData {
   currency?: string;
   /** a package: the categories it is in, the same as a picture's (`JigsawCategories`), by which the person's search finds it */
   categories?: string[];
+  /** a package: where it is from, its own (not worked out from its pictures), the same three as a picture's (`Locations`) */
+  location?: string;
+  place?: string;
+  point?: GeoPoint;
   /** its class (`Grades`; nothing is C): a package's is set by an admin, the class of information and of an offer is chosen in its form (where it comes among the others of its place) */
   grade?: KeptGrade;
   /** **sent, never kept**: a package says how many pictures it holds and the ids of a few of them (chosen at random each time it is asked), so a tile can show one */
@@ -380,6 +385,8 @@ export class PackageItem extends KeptItem {
     if (filter.followed && !followed) return false;
     if (filter.kinds?.length && !filter.kinds.includes('package')) return false;
     if (filter.owners?.length && !filter.owners.includes(this.data.ownerUid ?? NO_OWNER)) return false;
+    if (filter.locations?.length && !Locations.matches(filter.locations, this.data)) return false;
+    if (filter.around && !Locations.within(filter.around, this.data)) return false;
     const tags = JigsawIndex.tagsOf(this.data.categories);
     return (!filter.categories?.length || filter.categories.some((key) => tags.includes(key))) && FeedItems.matches(this.data, filter.text ?? '');
   }
@@ -397,6 +404,8 @@ export class PackageItem extends KeptItem {
     if (d.price !== undefined && (!Number.isInteger(d.price) || d.price < 0 || d.price > FEED_PRICE_MAX)) return REASONS.price;
     if (d.currency !== undefined && !/^[A-Z]{3}$/.test(d.currency)) return REASONS.currency;
     if (d.categories !== undefined && JigsawCategories.error(d.categories)) return JigsawCategories.error(d.categories);
+    const located = Locations.error(d);
+    if (located) return located;
     return '';
   }
 }
@@ -438,6 +447,7 @@ export class FeedItems {
       from: whole(raw['from']),
       to: whole(raw['to']),
       categories: kind === 'package' && JigsawCategories.stored(raw['categories']).length ? JigsawCategories.stored(raw['categories']) : undefined, // only the known ones
+      ...(kind === 'package' ? Locations.kept(raw) : {}),
       grade: Grades.kept(raw['grade']),
       visibility: JigsawVisibilities.kept(raw['visibility']), // public is what none says
       ownerUid: text(raw['ownerUid'], 128),
@@ -480,7 +490,7 @@ export class FeedItems {
     const kept = kind === 'info' && before?.hasBody && typeof markdown !== 'string' ? FeedTexts.entryOf(before.texts, masterLanguage)?.text : undefined; // a save that does not send the text leaves the tile's words as they were
     const master: FeedText = clean({ language: masterLanguage, title, text: fromText || text(body['text'], FEED_TEXT_MAX) || kept, label: kind === 'offer' ? text(body['label'], FEED_LABEL_MAX) : undefined, by: 'author' as const });
     const others = (before?.texts ?? []).filter((t) => t.language !== masterLanguage);
-    const own: Record<StoredFeedKind, readonly string[]> = { info: ['route'], offer: ['route', 'link'], package: ['price', 'currency', 'categories'] };
+    const own: Record<StoredFeedKind, readonly string[]> = { info: ['route'], offer: ['route', 'link'], package: ['price', 'currency', 'categories', 'location', 'place', 'point'] };
     const fields = [...own[kind], 'slot', 'from', 'to'];
     const sent = Object.fromEntries(fields.filter((f) => body[f] !== undefined).map((f) => [f, body[f]]));
     // a post: sending its text (`markdown`) makes it one, sending it empty takes the body away, and sending none leaves it as it is (a form that does not know the body cannot lose it)
@@ -568,7 +578,7 @@ export class FeedItems {
    * whoever may change it, who reads it by the routes of the editor. Only its owner and an admin are told who sees it, and only an admin the class. Only the fields named here go out: a new one does not until it is added.
    */
   static publicOf(data: FeedItemData, me?: string, admin = false): FeedItemData {
-    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'hasBody', 'icon', 'price', 'currency', 'categories', 'ownerUid', 'pictureCount', 'coverIds', 'had'] as const;
+    const shown = ['id', 'kind', 'masterLanguage', 'texts', 'route', 'link', 'hasBody', 'icon', 'price', 'currency', 'categories', 'location', 'place', 'point', 'ownerUid', 'pictureCount', 'coverIds', 'had'] as const;
     const out = Object.fromEntries(shown.filter((field) => data[field] !== undefined).map((field) => [field, data[field]])) as unknown as FeedItemData;
     if (admin && data.grade) out.grade = data.grade;
     // who sees it is told to who may change that: its owner (private and owner public) and an admin

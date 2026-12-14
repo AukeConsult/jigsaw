@@ -125,7 +125,11 @@
     "pictureUpload": "画像をアップロード",
     "pictureChange": "画像を変更"
   },
-  "advanced": "詳細設定",
+  "categories": "カテゴリー",
+  "location": "場所",
+  "photoTaken": "この写真の撮影地：{{country}}",
+  "useIt": "使う",
+  "no": "いいえ",
   "hiddenHelp": "非表示：画像はホームページから外されます。",
   "picture": {
     "namePlaceholder": "画像の名前",

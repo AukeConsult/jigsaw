@@ -7,6 +7,7 @@ import { FeedItemData } from '../models/shared/feed-item';
 import { PostBody } from '../models/shared/post-body';
 import { PackageChange } from '../models/shared/field-change';
 import { JigsawSummary } from '../models/shared/jigsaw-search';
+import { GeoPoint } from '../models/shared/location';
 
 /** The kinds a publisher or an admin writes: each has its own collection and routes. */
 export type FeedAdminKind = 'info' | 'offer' | 'package';
@@ -45,6 +46,10 @@ export interface FeedBody {
   currency?: string;
   /** a package: its categories */
   categories?: string[];
+  /** a package: where it is from (`Locations`; none sent: it says nothing) */
+  location?: string;
+  place?: string;
+  point?: GeoPoint;
   /** a post (an information): its text in Markdown, in the master language; none sent leaves the text as it is, an empty one takes it away */
   markdown?: string;
   /** a post: the id of the image that is its icon on the tile (an empty one takes it away; none sent leaves it) */

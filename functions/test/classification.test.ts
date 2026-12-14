@@ -39,11 +39,11 @@ describe("what the AI is asked and allowed to say about a picture", () => {
     expect(keys).toHaveLength(JigsawCategories.all().length + JigsawCategories.all().reduce((n, c) => n + c.subs.length, 0) - Classifications.BY_PERSON.length);
   });
 
-  it("is a strict schema: categories (only the keys), the three ratings of the motive (detail, colour, landmark), a name, and nothing more (a person writes the description)", () => {
+  it("is a strict schema: categories (only the keys), the three ratings of the motive (detail, colour, landmark), a name, where it is from, and nothing more (a person writes the description)", () => {
     const schema = Classifications.schema() as { type: string; required: string[]; additionalProperties: boolean; properties: Record<string, { type: string; enum?: (string | number)[]; items?: { enum: string[] } }> };
     expect(schema.type).toBe("object");
     expect(schema.additionalProperties).toBe(false);
-    expect(schema.required).toEqual(["categories", "detail", "colour", "landmark", "name"]);
+    expect(schema.required).toEqual(["categories", "detail", "colour", "landmark", "name", "country", "place", "latitude", "longitude"]);
     expect(schema.properties.detail.enum).toEqual([1, 2, 3, 4, 5]);
     expect(schema.properties.colour.enum).toEqual([1, 2, 3, 4, 5]);
     expect(schema.properties.landmark.type).toBe("boolean");

@@ -10,3 +10,4 @@ Cambia un'immagine tua e guarda le sue partite.
 - Mostra le partite come elenco o come schede.
 - Un amministratore imposta anche qui la **Classe** (A, B o C) di un'immagine pubblica.
 - Su una tua partita, **Sfida** invia un invito. Chi riceve il link vede la partita e la sua immagine e può giocarla, anche quando sono private. Nulla di nascosto può essere condiviso: né un'immagine nascosta né un pacchetto nascosto. Un account senza nome non condivide nulla. Lo ha solo una partita a tempo.
+- **Categorie** e **Luogo** dicono in base a cosa si trova l’immagine.

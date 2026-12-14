@@ -17,6 +17,19 @@ const COUNTRY_CODES: readonly string[] = (
   "TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW"
 ).split(" ");
 
+/** The countries of each continent (the codes of `CONTINENTS`), as UN M49 groups them: what a search for a continent finds, and under which continent a country is shown. */
+const CONTINENT_COUNTRIES: Readonly<Record<string, string>> = {
+  "002": "AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW IO KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RE RW SC SD SH SL SN SO SS ST SZ TD TF TG TN TZ UG YT ZA ZM ZW",
+  "142": "AE AF AM AZ BD BH BN BT CN CY GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE",
+  "150": "AD AL AT AX BA BE BG BY CH CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK",
+  "003": "AG AI AW BB BL BM BQ BS BZ CA CR CU CW DM DO GD GL GP GT HN HT JM KN KY LC MF MQ MS MX NI PA PM PR SV SX TC TT US VC VG VI",
+  "005": "AR BO BR BV CL CO EC FK GF GS GY PE PY SR UY VE",
+  "009": "AS AU CC CK CX FJ FM GU HM KI MH MP NC NF NR NU NZ PF PG PN PW SB TK TO TV UM VU WF WS",
+  AQ: "AQ",
+};
+
+const CONTINENT_OF = new Map(Object.entries(CONTINENT_COUNTRIES).flatMap(([continent, codes]) => codes.split(" ").map((code) => [code, continent] as const)));
+
 /** The languages of the app that a country speaks, the one it gets first. */
 const COUNTRY_LANGUAGES: Readonly<Record<string, readonly string[]>> = {
   AD: ["es", "fr"],
@@ -144,8 +157,18 @@ export class LocaleData {
     return own && (CURRENCIES as readonly string[]).includes(own) ? own : DEFAULT_CURRENCY;
   }
 
-  /** Every country, in the order of its code: the languages it speaks (none: English) and its currency. */
+  /** The continent a country is in. */
+  static continentOf(code: string): string | undefined {
+    return CONTINENT_OF.get(code);
+  }
+
+  /** The choices of a search with the countries of each chosen continent added, so a continent finds the pictures of its countries. */
+  static withCountries(keys: readonly string[]): string[] {
+    return [...keys, ...keys.flatMap((key) => CONTINENT_COUNTRIES[key]?.split(" ") ?? [])];
+  }
+
+  /** Every country, in the order of its code: the languages it speaks (none: English), its currency and its continent. */
   static countries(): CountryOffer[] {
-    return COUNTRY_CODES.map((code) => ({ code, languages: [...(COUNTRY_LANGUAGES[code] ?? [])], currency: LocaleData.currencyOf(code) }));
+    return COUNTRY_CODES.map((code) => ({ code, languages: [...(COUNTRY_LANGUAGES[code] ?? [])], currency: LocaleData.currencyOf(code), continent: LocaleData.continentOf(code)! }));
   }
 }

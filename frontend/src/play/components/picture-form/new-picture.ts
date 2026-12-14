@@ -10,6 +10,8 @@ import { JigsawService } from '../../../app/jigsaw/jigsaw.service';
 import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { PlaysService } from '../../../app/jigsaw/plays.service';
 import { Classifications } from '../../../app/models/shared/classification';
+import { Located, Locations } from '../../../app/models/shared/location';
+import { LocationService } from '../../../app/jigsaw/location.service';
 import { JigsawLanguages } from '../../../app/models/shared/language';
 import { CutShape, CutShapes } from '../../../app/models/shared/cut-shape';
 import { PictureCrop, SourceRect } from '../../../app/models/shared/geometry';
@@ -99,6 +101,11 @@ export class NewPicture {
   readonly languageName = computed(() => JigsawLanguages.nameOf(this.language()));
   readonly categories = signal<string[]>([]);
   readonly motive = signal('');
+  /** where it is from (`Locations`) */
+  readonly located = signal<Located>({});
+  /** the chosen photo says where it was taken and the person has not answered yet: offered, never taken by itself */
+  readonly photoPlace = signal<Located | null>(null);
+  private readonly places = inject(LocationService);
   /** who sees it: a new one is private to begin with (only its owner) until its owner makes it hidden, or public (a publisher) */
   readonly visibility = signal<JigsawVisibility>('owner');
   /** the picture that is open belongs to a package */
@@ -140,7 +147,7 @@ export class NewPicture {
   /** what the person had chosen when the picture was read or last saved (null: a new picture, or not read yet) */
   private readonly kept = signal<string | null>(null);
   /** what the person has chosen now: all that a save would change (the size, the pieces and the cut as they are asked for, not as they are worked out) */
-  private readonly values = computed(() => [this.name().trim(), this.description().trim(), [...this.categories()].sort(), this.motive(), this.visibility(), this.sizeKey(), this.choice.pieceChoice(), this.choice.snapPercent(), this.choice.timed(), this.choice.cutShape()]);
+  private readonly values = computed(() => [this.name().trim(), this.description().trim(), [...this.categories()].sort(), this.motive(), this.visibility(), this.sizeKey(), this.choice.pieceChoice(), this.choice.snapPercent(), this.choice.timed(), this.choice.cutShape(), Locations.kept(this.located())]);
   private readonly choices = computed(() => JSON.stringify([...this.values(), this.replaced(), this.adjusted()]));
   /** what is kept once these values are saved, with their picture file: nothing new is waiting then */
   private static savedAs(values: readonly unknown[]): string {
@@ -211,6 +218,7 @@ export class NewPicture {
       this.language.set(JigsawLanguages.of(jigsaw));
       this.categories.set(jigsaw.categories ?? []);
       this.motive.set(jigsaw.motive ?? '');
+      this.located.set(Locations.kept(jigsaw));
       this.visibility.set(jigsaw.visibility ?? 'everyone');
       this.inPackage.set(!!jigsaw.packageId);
       this.size.set({ width: jigsaw.width, height: jigsaw.height });
@@ -314,7 +322,24 @@ export class NewPicture {
     this.adjusted.set(false);
     this.source = file;
     this.file.set(file);
+    void this.readPhoto(file);
     await this.fit(file);
+  }
+
+  /** Where the photo was taken, when its file says so and the picture does not say where it is from. It is read on the device, before the picture is redrawn (which leaves such things out). */
+  private async readPhoto(file: File): Promise<void> {
+    this.photoPlace.set(null);
+    if (this.located().location) return;
+    const found = await this.places.fromPhoto(file);
+    if (this.source === file) this.photoPlace.set(found);
+  }
+
+  /** "Use it": the country of the photo and roughly where in it. */
+  usePhotoPlace(): void {
+    const offer = this.photoPlace();
+    if (!offer?.location) return;
+    this.located.set(Locations.kept(offer));
+    this.photoPlace.set(null);
   }
 
   /** What is made was chosen: the size and the cut stay (a ready jigsaw, a whole number of pieces, can have a slightly different shape: the cut follows it). */
@@ -411,7 +436,7 @@ export class NewPicture {
    */
   private async fillByAi(id: string, storeWidth?: number): Promise<readonly unknown[] | null> {
     const motive = this.motive();
-    const has = { name: this.name(), categories: this.categories(), motive: JigsawMotives.is(motive) ? (motive as MotiveLevel) : undefined };
+    const has = { name: this.name(), categories: this.categories(), motive: JigsawMotives.is(motive) ? (motive as MotiveLevel) : undefined, ...this.located() };
     if (!Classifications.lacks(has)) return null;
     this.analysing.set(true);
     try {
@@ -421,6 +446,7 @@ export class NewPicture {
       if (fill.name) this.name.set(fill.name);
       if (fill.categories) this.categories.set(fill.categories);
       if (fill.motive) this.motive.set(fill.motive);
+      if (fill.location || fill.place || fill.point) this.located.update((now) => Locations.kept({ ...now, ...fill }));
       const sent = this.values();
       await this.jigsaws.update(id, new JigsawSettings(this.settings(this.nameOrFile(), storeWidth)).stored());
       return sent;
@@ -551,6 +577,7 @@ export class NewPicture {
       language: this.language(),
       ...(this.categories().length ? { categories: this.categories() } : {}),
       ...(JigsawMotives.is(this.motive()) ? { motive: this.motive() as MotiveLevel } : {}),
+      ...Locations.kept(this.located()),
       ...(fixed ?? { width: this.width(), height: this.height(), ...cutting, placed: [] }),
       // the difficulty of a ready jigsaw nobody has played is changed without cutting it again
       ...(fixed && !this.isPicture() && !this.played() ? { snapPercent: this.choice.snapPercent() } : {}),
@@ -652,7 +679,7 @@ export class NewPicture {
       await this.fillByAi(made.id, cutting?.storeWidth);
       void this.texts.saved(made.id); // translated while the person goes on (after the AI, so a name it gave is translated too)
       this.savedId.set(made.id);
-      this.listFilter.addPicture(this.categories());
+      this.listFilter.addPicture(this.categories(), this.located());
     } catch (err) {
       this.error.set(refusalText(err, tr('play.picture.couldNotMake', 'Could not save the picture. Nothing was saved: check the picture and try again.')));
     } finally {

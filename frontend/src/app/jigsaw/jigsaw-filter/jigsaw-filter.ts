@@ -1,11 +1,19 @@
-import { Component, computed, effect, inject, input, model, untracked } from '@angular/core';
+import { Component, computed, effect, inject, input, model, signal, untracked } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { JigsawCategories, JigsawCategory } from '../../models/shared/category';
 import { AccountAliases } from '../account-aliases';
+import { preferenceSignal } from '../../core/preferences';
+import { Around, CONTINENTS, Locations } from '../../models/shared/location';
+import { JigsawSearchRequest, JigsawService } from '../jigsaw.service';
+import { LocationMap } from '../location-map/location-map';
+import { LocationService } from '../location.service';
 import { FILTER_KINDS } from '../../models/shared/jigsaw-kind';
 import { JigsawFilter, JigsawFilterField, JigsawFilters } from '../../models/shared/jigsaw-filter';
 import { MOTIVES } from '../../models/shared/motive';
 import { JigsawFacets, NO_OWNER, SEARCH_MAX_OWNERS } from '../../models/shared/jigsaw-search';
+
+/** with more countries than this the continents are offered too, to tick all of one at once */
+const CONTINENTS_FROM = 12;
 
 /** The lists a filter has to tick from: the type (picture, ready jigsaw or package), the category, which every entry has (AI generated is one of them), the motive difficulty, which the AI sets, and the publisher. */
 type TickedField = Extract<JigsawFilterField, 'kinds' | 'categories' | 'motives' | 'owners'>;
@@ -19,8 +27,8 @@ type TickedField = Extract<JigsawFilterField, 'kinds' | 'categories' | 'motives'
  */
 @Component({
   selector: 'app-jigsaw-filter',
-  imports: [TranslocoDirective],
-  providers: [provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawCategories')],
+  imports: [TranslocoDirective, LocationMap],
+  providers: [provideTranslocoScope('location'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels'), provideTranslocoScope('jigsawCategories')],
   templateUrl: './jigsaw-filter.html',
 })
 export class JigsawFilterBar {
@@ -86,6 +94,90 @@ export class JigsawFilterBar {
 
   /** the ticked categories that have sub-categories to tick from, in the order they are shown */
   protected readonly withSubs = computed(() => this.categories.filter((c) => c.subs.length && JigsawFilters.isChosen(this.filter(), 'categories', c.key)));
+
+  // ----- where from (`Locations`): the countries that have something, the most first; the places under a chosen country; the continents when the countries are many -----
+
+  protected readonly places = inject(LocationService);
+  protected readonly mapOpen = signal(false);
+  private readonly locationCounts = computed(() => this.facets()?.locations ?? {});
+
+  /** the countries to tick from, each with how many it gives: those that have something, and the chosen ones (so they can be taken away) */
+  protected readonly shownCountries = computed(() => {
+    const counts = this.locationCounts();
+    const chosen = (this.filter().locations ?? []).map((key) => Locations.split(key).code);
+    return [...new Set([...Object.keys(counts).filter((key) => !key.includes('/')), ...chosen])]
+      .filter((code) => Locations.isCountry(code))
+      .map((code) => ({ code, name: this.places.name(code), count: counts[code] ?? 0 }))
+      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  });
+
+  /** every country is listed: the person pressed "More" (remembered) */
+  protected readonly allCountries = preferenceSignal<boolean>('play.allCountries', false, (v): v is boolean => typeof v === 'boolean');
+  protected readonly listedCountries = computed(() => (this.allCountries() ? this.shownCountries() : Locations.listed(this.shownCountries(), this.filter().locations ?? [])));
+  /** there is something for "More" or "Show fewer" to do */
+  protected readonly manyCountries = computed(() => Locations.listed(this.shownCountries(), this.filter().locations ?? []).length < this.shownCountries().length);
+
+  /** the continents to tick from: all that have something when the countries are many; else only a chosen one, or one that something names without a country */
+  protected readonly shownContinents = computed(() => {
+    const counts = this.locationCounts();
+    const countries = this.shownCountries();
+    const many = countries.length > CONTINENTS_FROM;
+    return CONTINENTS.map((code) => ({
+      code,
+      own: counts[code] ?? 0,
+      count: (counts[code] ?? 0) + countries.filter((c) => this.places.continentOf(c.code) === code).reduce((sum, c) => sum + c.count, 0),
+    })).filter((c) => (many && c.count > 0) || c.own > 0 || (this.filter().locations ?? []).includes(c.code));
+  });
+
+  /** the chosen countries that have places to tick from */
+  protected readonly withPlaces = computed(() =>
+    this.shownCountries()
+      .filter((c) => this.isPlace(c.code))
+      .map((c) => ({ ...c, places: this.placesOf(c.code) }))
+      .filter((c) => c.places.length),
+  );
+
+  private placesOf(code: string): { key: string; place: string; count: number }[] {
+    const counts = this.locationCounts();
+    const keys = [...Object.keys(counts), ...(this.filter().locations ?? [])].filter((key) => key.startsWith(`${code}/`));
+    const seen = new Map(keys.map((key) => [key.toLowerCase(), key]));
+    return [...seen.values()].map((key) => ({ key, place: Locations.split(key).place, count: counts[key] ?? 0 })).sort((a, b) => b.count - a.count || a.place.localeCompare(b.place));
+  }
+
+  /** what the map lights and tints */
+  protected readonly mapChosen = computed(() => this.shownCountries().filter((c) => this.isPlace(c.code)).map((c) => c.code));
+  protected readonly mapAvailable = computed(() => this.shownCountries().map((c) => c.code));
+
+  /** whether this country, continent or place is chosen */
+  protected isPlace(key: string): boolean {
+    return Locations.isChosen(this.filter().locations ?? [], key);
+  }
+
+  protected canPlace(key: string): boolean {
+    return JigsawFilters.canChoose(this.filter(), 'locations', key);
+  }
+
+  protected togglePlace(key: string): void {
+    this.filter.set(JigsawFilters.toggled(this.filter(), 'locations', key, this.places.continentOf));
+  }
+
+  // ----- a circle, searched in instead of ticked places -----
+
+  private readonly jigsaws = inject(JigsawService);
+
+  /** what the map says a circle would find, with the rest of the filter kept */
+  protected readonly countCircle = (around: Around): Promise<JigsawFacets> =>
+    this.jigsaws.facets(JigsawFilters.query(JigsawFilters.circled(this.filter(), around)) as JigsawSearchRequest);
+
+  /** "Use it" on the map: the circle is searched in, and the map is closed */
+  protected circle(around: Around): void {
+    this.filter.set(JigsawFilters.circled(this.filter(), around));
+    this.mapOpen.set(false);
+  }
+
+  protected removeCircle(): void {
+    this.filter.set(JigsawFilters.circled(this.filter(), null));
+  }
 
   /** how many jigsaws a choice gives, as it is shown beside it (nothing until they are counted) */
   protected count(field: Exclude<TickedField, 'owners'>, value: string): string {

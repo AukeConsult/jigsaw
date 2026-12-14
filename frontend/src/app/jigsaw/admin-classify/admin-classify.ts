@@ -7,6 +7,8 @@ import { JigsawChange, PackageChange } from '../../models/shared/field-change';
 import { GRADES, Grade, Grades } from '../../models/shared/grade';
 import { JIGSAW_MAX_NAME, JigsawSpec, JigsawVisibilities } from '../../models/shared/jigsaw-settings';
 import { CategoryPicker } from '../category-picker/category-picker';
+import { LocationPicker } from '../location-picker/location-picker';
+import { Located, Locations } from '../../models/shared/location';
 import { FeedAdminService } from '../feed-admin.service';
 import { JigsawUserService } from '../jigsaw-user.service';
 import { JigsawService } from '../jigsaw.service';
@@ -14,13 +16,13 @@ import { JigsawWords } from '../jigsaw-words.service';
 import { refusalText } from '../../core/reason';
 
 /**
- * **What an admin does with a public picture or package where it is looked at**: sets its class (A, B or C), and changes its name and categories. Each is saved by itself as it is chosen (only that field is
+ * **What an admin does with a public picture or package where it is looked at**: sets its class (A, B or C), and changes its name, categories and location. Each is saved by itself as it is chosen (only that field is
  * written, `PATCH`); there is no Save button. Beside the class is **Front page**: on, it is public; off, owner public (not for a picture of a package,
  * which its package stands for, nor where the page's own form has the choice). Nobody else sees the panel, and nothing is there for what is private or hidden. A page frames it with the one of the two it has, and takes what was saved.
  */
 @Component({
   selector: 'app-admin-classify',
-  imports: [TranslocoDirective, CategoryPicker],
+  imports: [TranslocoDirective, CategoryPicker, LocationPicker],
   providers: [provideTranslocoScope('userLevels')],
   templateUrl: './admin-classify.html',
   host: { class: 'd-block' },
@@ -44,10 +46,10 @@ export class AdminClassify {
   /** what is shown and changed, of the one there is: the name as it was written (in the base language), not a translation */
   private readonly item = computed(() => {
     const picture = this.picture();
-    if (picture) return { id: picture.id, name: picture.name, categories: picture.categories ?? [], grade: picture.grade, visibility: picture.visibility };
+    if (picture) return { id: picture.id, name: picture.name, categories: picture.categories ?? [], located: Locations.kept(picture), grade: picture.grade, visibility: picture.visibility };
     const pack = this.pack();
     if (!pack) return null;
-    return { id: pack.id, name: pack.texts.find((t) => t.language === pack.masterLanguage)?.title ?? '', categories: pack.categories ?? [], grade: pack.grade, visibility: pack.visibility };
+    return { id: pack.id, name: pack.texts.find((t) => t.language === pack.masterLanguage)?.title ?? '', categories: pack.categories ?? [], located: Locations.kept(pack), grade: pack.grade, visibility: pack.visibility };
   });
   protected readonly shown = computed(() => this.users.isAdmin() && !!this.item() && Grades.isPublic(this.item()!));
   protected readonly onFront = linkedSignal(() => JigsawVisibilities.onFrontPage(this.item()?.visibility));
@@ -55,6 +57,7 @@ export class AdminClassify {
   protected readonly grade = linkedSignal<Grade>(() => (this.item() ? Grades.of(this.item()!) : 'C'));
   protected readonly name = linkedSignal(() => this.item()?.name ?? '');
   protected readonly categories = linkedSignal<string[]>(() => [...(this.item()?.categories ?? [])]);
+  protected readonly located = linkedSignal<Located>(() => this.item()?.located ?? {});
   /** whether the name and the categories are open (the class is always there) */
   protected readonly open = preferenceSignal('admin.classifyOpen', false, isBoolean);
   protected readonly error = signal('');
@@ -84,6 +87,12 @@ export class AdminClassify {
     this.save({ categories });
   }
 
+  /** all three are written together: an empty one takes its thing away */
+  protected setLocated(located: Located): void {
+    this.located.set(located);
+    this.save({ location: located.location ?? '', place: located.place ?? '', point: located.point ?? null });
+  }
+
   /** the changes are saved one after the other, so that the last one chosen is the one that stays */
   private saving: Promise<unknown> = Promise.resolve();
 
@@ -109,6 +118,7 @@ export class AdminClassify {
         this.grade.set(Grades.of(this.item()!));
         this.name.set(this.item()!.name);
         this.categories.set([...this.item()!.categories]);
+        this.located.set(this.item()!.located);
         this.onFront.set(JigsawVisibilities.onFrontPage(this.item()!.visibility));
       }
     });

@@ -6,3 +6,4 @@ Nom, prix et visibilité d’un pack.
 - Choisis gratuit ou un prix.
 - Un nouveau pack est privé. Rends-le public quand les images sont en place.
 - L’onglet **Ajouter des images** contient ses images.
+- Indiquez le **Lieu** du paquet, pour qu’on le trouve quand l’accueil est filtré par lieu.

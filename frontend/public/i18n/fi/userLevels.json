@@ -35,7 +35,7 @@
   "classify": {
     "title": "Ylläpito",
     "class": "Luokka",
-    "more": "Nimi ja kategoriat",
+    "more": "Nimi, kategoriat ja paikka",
     "name": "Nimi",
     "couldNotSave": "Tallennus epäonnistui: yritä uudelleen.",
     "notTranslated": "Tallennettu, mutta muita kieliä ei voitu kääntää nyt.",

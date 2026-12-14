@@ -125,7 +125,11 @@
     "pictureUpload": "Lataa kuva",
     "pictureChange": "Vaihda kuva"
   },
-  "advanced": "Lisäasetukset",
+  "categories": "Kategoriat",
+  "location": "Paikka",
+  "photoTaken": "Tämä kuva on otettu täällä: {{country}}.",
+  "useIt": "Käytä",
+  "no": "Ei",
   "hiddenHelp": "Piilotettu: kuva poistetaan etusivulta.",
   "picture": {
     "namePlaceholder": "Kuvan nimi",

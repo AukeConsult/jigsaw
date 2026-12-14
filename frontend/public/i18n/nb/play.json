@@ -125,7 +125,11 @@
     "pictureUpload": "Last opp bilde",
     "pictureChange": "Bytt bilde"
   },
-  "advanced": "Avansert",
+  "categories": "Kategorier",
+  "location": "Sted",
+  "photoTaken": "Dette bildet er tatt i {{country}}.",
+  "useIt": "Bruk det",
+  "no": "Nei",
   "hiddenHelp": "Skjult: bildet fjernes fra hjemmesiden.",
   "picture": {
     "namePlaceholder": "Navn på bildet",

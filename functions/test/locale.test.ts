@@ -26,7 +26,7 @@ describe("the countries the service knows", () => {
   });
 
   it("give a language and a currency: the first language it speaks, the euro unless it has one of its own among the currencies", () => {
-    expect(offer("CH")).toEqual({ code: "CH", languages: ["de", "fr", "it"], currency: "EUR" });
+    expect(offer("CH")).toEqual({ code: "CH", languages: ["de", "fr", "it"], currency: "EUR", continent: "150" });
     expect([offer("NO")?.languages, offer("NO")?.currency]).toEqual([["nb"], "NOK"]);
     expect([offer("SE")?.currency, offer("DK")?.currency, offer("GB")?.currency, offer("US")?.currency]).toEqual(["SEK", "DKK", "GBP", "USD"]);
     expect(offer("US")?.languages).toEqual([]); // speaks only English

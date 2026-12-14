@@ -6,3 +6,4 @@ Maak van een eigen afbeelding een puzzel.
 - Kies **Een afbeelding** (stukjes kies je per spel) of **Een voorgesneden puzzel**.
 - Geef een naam en beschrijving, of laat de AI voorstellen wat leeg is. De naam, en een beschrijving als je die schrijft, worden naar de andere talen vertaald als je opslaat. Schrijf in de taal die het formulier noemt.
 - Een nieuwe afbeelding is privé tot je dat verandert. Druk op **Opslaan**. Daarna blijf je bij de afbeelding, om na te kijken en te veranderen wat de AI heeft ingevuld. **Begin met spelen** staat bovenaan. Zonder account, of zonder naam, wordt je eerst gevraagd of je een account hebt.
+- Onder **Locatie** kun je zeggen waar de afbeelding vandaan komt: typ een land of plaats, of druk op **Kaart**. Als een foto zegt waar hij is gemaakt, wordt je dat gevraagd; er wordt niets gebruikt voordat je op **Gebruiken** drukt.

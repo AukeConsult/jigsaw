@@ -1,10 +1,12 @@
 import { Injectable, signal } from '@angular/core';
+import { Located } from '../app/models/shared/location';
 
 /** What a person had chosen on Add picture when they left it to log on or say who they are. */
 export interface HeldDraft {
   readonly file: File;
   readonly name: string;
   readonly description: string;
+  readonly located?: Located;
 }
 
 /**

@@ -35,7 +35,7 @@
   "classify": {
     "title": "Admin",
     "class": "Klass",
-    "more": "Namn och kategorier",
+    "more": "Namn, kategorier och plats",
     "name": "Namn",
     "couldNotSave": "Kunde inte spara: försök igen.",
     "notTranslated": "Sparat, men de andra språken kunde inte översättas nu.",
