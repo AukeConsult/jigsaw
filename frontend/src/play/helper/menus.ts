@@ -65,7 +65,7 @@ export interface MenuMay {
   /** the account is verified (locked): only such an account can have packages, so the user menu has My packages for it alone */
   readonly packages: boolean;
   /** what the account whose page is open has on it (`/play/<alias>/…`): an entry with nothing behind it is left out */
-  readonly owner?: { readonly pictures: boolean; readonly packages: boolean; readonly games: boolean };
+  readonly owner?: { readonly pictures: boolean; readonly games: boolean };
   /** the alias of the account whose link the person came in by (`UserLink`), if any: the main menu leads back there */
   readonly from?: string;
 }
@@ -173,11 +173,10 @@ export const pictureRoundsMenu: PlayMenu = browseMenu();
 /** The menu of the challenge page inside the app (`/play/challenge`): the whole main menu, as the page of a picture has. (A shared link leads to `/play/challengeview`, with none.) */
 export const challengeMenu: PlayMenu = browseMenu();
 
-/** The menu of the pages of one account (`/play/<alias>/…`), **the home page of that account**: the brand, its pictures, packages and games (without the page that is open, and those with nothing on them) and, as on the home page, Info; **no Back and no Help**. `:alias` stands for the alias of the page that is open (`PlayMain` writes it in). The logo goes to the home page of everybody. */
+/** The menu of the pages of one account (`/play/<alias>/…`), **the home page of that account**: the brand, its pictures and games (without the page that is open, and those with nothing on them; **its packages have no entry**: the box above the feed lists them) and, as on the home page, Info; **no Back and no Help**. `:alias` stands for the alias of the page that is open (`PlayMain` writes it in). The logo goes to the home page of everybody. */
 export const ownerMenu: PlayMenu = (user, may) => [
   BRAND,
   ...(may.owner?.pictures ? [{ icon: PICTURES_ICON, route: '/play/:alias/list', hideWhenOpen: true, key: 'play.pictures', english: 'Pictures' }] : []),
-  ...(may.owner?.packages ? [{ icon: 'bi-box-seam', route: '/play/:alias/packages', hideWhenOpen: true, key: 'play.allPackages', english: 'Packages' }] : []),
   ...(may.owner?.games ? [{ icon: ROUND_ICON, route: '/play/:alias/rounds', hideWhenOpen: true, key: 'play.allRounds', english: 'Games' }] : []),
   HOME_INFO,
   ...mainTail(user),

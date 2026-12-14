@@ -2,8 +2,8 @@ import { Component, model } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 
 /**
- * **The star that lists only the pictures that have been played in two rounds or more**, only an icon (on the top of the home page, beside the heart and the check): the same star the tiles of those pictures have
- * (`play-rounds-star`; `[(only)]`: the home page keeps it in `ListView.starred`, and the service finds them: `starred` of the search, `HomeFeed.ROUNDS_MARKED`). It is always shown: which pictures are played so
+ * **The star that lists only the pictures that have been played in two rounds or more**, only an icon (on the top of the home page and of the feed of an account, beside the heart and the check): the same star the tiles of those pictures have
+ * (`play-rounds-star`; `[(only)]`: the home page keeps it in `ListView.starred`, the feed of an account in its address, and the service finds them: `starred` of the search, `HomeFeed.ROUNDS_MARKED`). It is always shown: which pictures are played so
  * is not known here before the list is read.
  */
 @Component({

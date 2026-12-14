@@ -61,23 +61,29 @@ export class FeedEngine {
    * has ticked, with `solved`, those the person has solved (none for nobody). **What a follow of theirs reaches is listed also when it is owner public** (which also places it as class A), and with `followed` only what comes from what they follow. With them come **the packages the person has added** (`added`), which make a picture match From my packages (`JigsawSearch.matches`).
    */
   private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred" | "followed">, following: Promise<Followed>, account?: string): Promise<{ listed: JigsawSummary[]; added: ReadonlySet<string>; followed: Followed }> {
-    const { search, owners, favorites, roundsOf, packagesOf, playedCounts } = this.sources;
-    // the page of one account: its front page and public pictures, those of its packages behind their tiles; the same for everybody, the owner too
-    if (account) return { listed: (await search.ofOwner(account, SEARCH_MAX_READ)).filter((j) => JigsawVisibilities.listedAlone(j)), added: new Set(), followed: Follows.NOTHING };
-    const [all, mine, followed] = await Promise.all([search.load(owners, SEARCH_MAX_READ), only.favorites && me ? favorites(me) : Promise.resolve([] as string[]), following]);
+    const { search, owners, packagesOf } = this.sources;
+    // the page of one account: its front page and public pictures, those of its packages behind their tiles; the same for everybody, the owner too, but for what the person asks of their own with the heart, the check and the star
+    if (account) {
+      const [theirs, asked] = await Promise.all([search.ofOwner(account, SEARCH_MAX_READ), this.asked(me, only)]);
+      return { listed: theirs.filter((j) => JigsawVisibilities.listedAlone(j) && asked(j)), added: new Set(), followed: Follows.NOTHING };
+    }
+    const [all, asked, followed] = await Promise.all([search.load(owners, SEARCH_MAX_READ), this.asked(me, only), following]);
     const candidates = all.filter((j) => Grades.isPublic(j));
     // the person's packages are asked only when there is a picture of a package to ask about
     const { got, made } = candidates.some((j) => j.packageId) ? await packagesOf(me) : { got: new Set<string>(), made: new Set<string>() };
     const usable = new Set([...got, ...made]);
     const listed = candidates.filter((j) => BoughtPackages.mayUse(j, me, usable) && HomeFeed.lists(j, only, got, made, followed));
-    // the person's rounds are one question, whatever the number of pictures, and asked only for the solved ones
-    const rounds = me && only.solved ? await roundsOf(me) : [];
-    const solved = new Set(rounds.filter((r) => r.solved).map((r) => r.jigsawId));
-    const favored = new Set(mine);
-    // with `starred`, only the pictures that have enough rounds for the star (the counts are of all the rounds, and kept for a short while)
-    const counts = only.starred && playedCounts ? await playedCounts() : undefined;
-    const starred = (j: JigsawSummary) => !only.starred || HomeFeed.roundsMark(counts?.get(j.id) ?? 0) !== undefined;
-    return { listed: listed.filter((j) => (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)) && (!only.followed || Follows.isFrom(followed, j)) && starred(j)), added: got, followed };
+    return { listed: listed.filter((j) => asked(j) && (!only.followed || Follows.isFrom(followed, j))), added: got, followed };
+  }
+
+  /** **Whether a picture is among those the person asks for with the heart, the check and the star**, on the home page and on the page of an account alike: their favorites and what they have solved (nothing for nobody), and the pictures with the star. */
+  private async asked(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred">): Promise<(jigsaw: JigsawSummary) => boolean> {
+    const { favorites, roundsOf, playedCounts } = this.sources;
+    // the person's rounds are one question, whatever the number of pictures, and asked only for the solved ones; the counts for the star are of all the rounds, and kept for a short while
+    const [mine, rounds, counts] = await Promise.all([only.favorites && me ? favorites(me) : [], only.solved && me ? roundsOf(me) : [], only.starred && playedCounts ? playedCounts() : undefined]);
+    const favored = new Set<string>(mine);
+    const solved = new Set<string>(rounds.filter((r) => r.solved).map((r) => r.jigsawId));
+    return (j) => (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)) && (!only.starred || HomeFeed.roundsMark(counts?.get(j.id) ?? 0) !== undefined);
   }
 
   /** What the person follows: nothing for nobody. */

@@ -41,7 +41,7 @@ export class PlayCard {
   readonly wholeCard = input(false);
   /** the alias of the account the picture is from is stamped on it (not where the page says it once for all of them) */
   readonly stamp = input(true);
-  /** the card is in the feed of an account (`/play/<alias>/list`): a small Share over the lower left corner of the picture, no heart (Follow is there as elsewhere), and the picture is followed when it is played from here */
+  /** the card is in the feed of an account (`/play/<alias>/list`): a small Share over the lower left corner of the picture, and the picture is followed when it is played from here */
   readonly fromFeed = input(false);
   /** the card is in the detail of this package: a press opens the page of the picture ready to be changed, not the start of a round */
   readonly editIn = input<string | null>(null);
@@ -84,7 +84,7 @@ export class PlayCard {
   });
   /** the user has solved this jigsaw: a small mark in the corner of the picture says so */
   protected readonly isSolved = computed(() => this.solved.isSolved(this.jigsaw().id));
-  protected readonly hearted = computed(() => !this.fromFeed() && this.favorites.available());
+  protected readonly hearted = computed(() => this.favorites.available());
   /** Follow beside the heart (in its corner where there is none): only on a picture worth following (`Follows.worthFollowing`: owner public, in no package), also for somebody with no account, who is then asked for one */
   protected readonly followable = computed(() => Follows.worthFollowing(this.jigsaw()));
   protected readonly favorite = computed(() => this.favorites.isFavorite(this.jigsaw().id));

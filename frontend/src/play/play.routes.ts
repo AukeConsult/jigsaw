@@ -119,7 +119,6 @@ export const PLAY_ROUTES: Routes = [
       // the pages of one account, by its alias: last, so that every page of the app comes before them (no account may take one of their first words as its alias: `JigsawUsers.PAGE_NAMES`)
       { path: ':alias', pathMatch: 'full', redirectTo: ':alias/list' },
       { path: ':alias/list', component: PlayOwner, title: 'Pictures', data: { part: 'list', menu: ownerMenu, help: helpPage('account-page') } },
-      { path: ':alias/packages', component: PlayOwner, title: 'Packages', data: { part: 'packages', menu: ownerMenu, help: helpPage('account-page') } },
       { path: ':alias/picturesview/:id', component: PlayPictureView, title: 'Picture', data: { menu: nullMenu, tips: 'pictureview', feed: true } }, // where a picture shared from that account's feed leads
       { path: ':alias/packageview/:id', component: PlayPackage, title: 'Package', data: { menu: packageMenu, help: helpPage('package'), feed: true } }, // where a package shared from that account's feed leads
       { path: ':alias/rounds', component: PlayOwner, title: 'Games', data: { part: 'rounds', menu: ownerMenu, help: helpPage('account-page') } },

@@ -6,7 +6,7 @@ import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { AccountBanner } from '../../components/account-banner/account-banner';
 import { OWNER_HAS_NOTHING, OwnerHas, OwnerPages, hasBanner } from '../../owner-pages';
 
-/** The frame of the user's own pages (`/play/mine/…`): over each, for an account with a name **that has something others see** (`hasBanner`), its banner with the ways to that. */
+/** The frame of the user's own pages (`/play/mine/…`): over each, for an account with a name **that has something others see** (`hasBanner`), its banner with its short address. */
 @Component({
   selector: 'play-mine',
   imports: [RouterOutlet, AccountBanner],
@@ -14,7 +14,7 @@ import { OWNER_HAS_NOTHING, OwnerHas, OwnerPages, hasBanner } from '../../owner-
   template: `
     @if (named(); as account) {
       @if (shown()) {
-        <play-account-banner [account]="account" [mine]="true" [has]="has()" />
+        <play-account-banner [account]="account" [mine]="true" />
       }
     }
     <router-outlet />

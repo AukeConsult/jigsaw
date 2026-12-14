@@ -18,6 +18,7 @@ import { JigsawFilter, JigsawFilters } from '../../../app/models/shared/jigsaw-f
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { TileShapes } from '../../../app/models/shared/tile-shape';
 import { ListView } from '../../list-view';
+import { FeedOnly } from '../../feed-only';
 import { PlayListFilter, listQuestion } from '../../play-list-filter';
 import { PlayCard } from '../play-card/play-card';
 
@@ -55,8 +56,8 @@ export class PlayCards implements OnInit {
 
   /** the page of one account (`/play/<alias>/…`): what is its own alone, with none of the person's choices of the home page */
   readonly account = input<string>();
-  /** of that account, only its packages */
-  readonly packagesOnly = input(false);
+  /** what that feed is narrowed to (the icons over it) */
+  readonly only = input<ReadonlySet<FeedOnly>>(new Set());
 
   /** how many jigsaws a page of the answer has */
   private readonly pageSize = 20;
@@ -138,6 +139,7 @@ export class PlayCards implements OnInit {
       this.view.starred();
       this.view.followed();
       this.view.packages();
+      this.only();
       this.language(); // (the words come only in the language that is chosen: another language asks for the page again)
       untracked(() => {
         if (this.started) void this.load(1);
@@ -185,14 +187,15 @@ export class PlayCards implements OnInit {
     this.page1.set(page === 1);
     this.loading.set(true);
     try {
-      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}), ...(this.view.followed() ? { followed: true as const } : {}) }; // only the favorites, the solved or the followed ones of the user, when the heart, the check or the bookmark says so (nobody plays: none, so everything)
       const account = this.account();
-      const question = this.view.packages() ? JigsawFilters.packagesOnly(asked) : asked;
-      const found = await this.feed.home(
-        account
-          ? { account, page, limit: this.pageSize, ...(this.packagesOnly() ? { kinds: ['package'] } : {}) }
-          : { ...(JigsawFilters.query(listQuestion(question, !!this.users.acting()), page, this.pageSize) as JigsawSearchRequest), seed: this.seed },
-      );
+      // what the icons say: those over the feed of an account, else those of the home page, which has its filter too (nobody plays: the heart, the check and the bookmark ask for nothing)
+      const on = (word: FeedOnly) => (account ? this.only().has(word) : this.view[word]());
+      const asked: JigsawFilter = { ...(account ? JigsawFilters.empty() : this.filter()), ...(on('favorites') ? { favorites: true as const } : {}), ...(on('solved') ? { solved: true as const } : {}), ...(on('starred') ? { starred: true as const } : {}), ...(!account && this.view.followed() ? { followed: true as const } : {}) };
+      const question = on('packages') ? JigsawFilters.packagesOnly(asked) : asked;
+      const found = await this.feed.home({
+        ...(JigsawFilters.query(listQuestion(question, !!this.users.acting()), page, this.pageSize) as JigsawSearchRequest),
+        ...(account ? { account } : { seed: this.seed }),
+      });
       if (ticket !== this.ticket) return;
       this.page = page;
       this.tiles.update((now) => {

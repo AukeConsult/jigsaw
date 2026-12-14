@@ -7,7 +7,7 @@ import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import { FeedItemData, JigsawSpec, PlaySpec, SHARE_CARD, SharePage } from "../src/models";
 import { TEST_KEY_SECRET, memoryChallenges, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers } from "./memory-plays";
 
-// The pages of one account (`/play/<alias>/list`, `/packages`, `/rounds`): what of its own everybody sees there, and the preview of a shared one.
+// The pages of one account (`/play/<alias>/list`, `/rounds`): what of its own everybody sees there, and the preview of a shared one.
 
 const packageDoc = (id: string, ownerUid: string, visibility: string | undefined): FeedItemData => ({ id, kind: "package", ownerUid, visibility, masterLanguage: "en", title: id, createdAt: 1, status: "active", texts: [{ language: "en", title: id, by: "author" }] }) as unknown as FeedItemData;
 const feed = (items: FeedItemData[]) => ({ list: async () => items, get: async (id: string) => items.find((i) => i.id === id) ?? null }) as unknown as FeedStore;
@@ -31,6 +31,7 @@ function setup(level: "publisher" | "user" = "publisher") {
   const packages = [packageDoc("summer", "ann", "shared"), packageDoc("mine", "ann", "owner"), packageDoc("theirs", "bob", undefined)];
   const packagePictures: PackagePictures = { list: async (packageId) => pictures.filter((p) => p.packageId === packageId) };
   const accountPictures = memoryImages();
+  const favored = new Map<string, string[]>();
   const app = createJigsawApp({
     users,
     levels: { of: async (who) => (who === "ann" ? level : "user"), forget() {} },
@@ -49,7 +50,7 @@ function setup(level: "publisher" | "user" = "publisher") {
     feedPackages: feed(packages),
     packagePictures,
     bought: { list: async () => [], add: async () => {} },
-    favorites: { list: async () => [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
+    favorites: { list: async (who: string) => favored.get(who) ?? [], add: async () => {}, remove: async () => {}, removeAllOf: async () => {} },
   });
   const read = async (path: string, as?: string) => {
     const call = request(app).get(`/jigsaw/api${path}`);
@@ -62,7 +63,7 @@ function setup(level: "publisher" | "user" = "publisher") {
   };
   const round = (jigsawId: string, userId: string, extra: Partial<PlaySpec> = {}) =>
     plays.create(jigsawId, { userId, userName: userId, startedAt: 1, createdAt: 1, updatedAt: 2, status: "solved", elapsedMs: 10, timed: true, ...extra } as never, {} as never);
-  return { app, users, read, home, round, plays, challenges, accountPictures, pictures };
+  return { app, users, read, home, round, plays, challenges, accountPictures, pictures, favored };
 }
 
 describe("the pictures and packages of one account", () => {
@@ -71,6 +72,21 @@ describe("the pictures and packages of one account", () => {
     for (const who of [undefined, "bob", "ann"]) expect(await home("&account=ann", who)).toEqual({ pictures: ["front", "open"], tiles: ["summer"] });
     expect(await home("&account=ann&kinds=package")).toEqual({ pictures: [], tiles: ["summer"] });
     expect(await home("")).toMatchObject({ pictures: ["front", "other"] }); // the home page is as before
+  });
+
+  it("can be narrowed by the person who looks: the heart to their favorites, the check to what they have solved, the star to what has been played twice; a package has none of them", async () => {
+    const { home, round, favored } = setup();
+    favored.set("bob", ["open", "other", "secret", "inside"]);
+    await round("front", "bob");
+    await round("other", "bob");
+    await round("open", "ann");
+    await round("open", "ann");
+    expect(await home("&account=ann&favorites=true", "bob")).toEqual({ pictures: ["open"], tiles: [] });
+    expect(await home("&account=ann&solved=true", "bob")).toEqual({ pictures: ["front"], tiles: [] });
+    expect(await home("&account=ann&starred=true", "bob")).toEqual({ pictures: ["open"], tiles: [] });
+    expect(await home("&account=ann&favorites=true&solved=true", "bob")).toEqual({ pictures: [], tiles: [] });
+    // nobody has no favorites and has solved nothing
+    for (const query of ["favorites=true", "solved=true"]) expect(await home(`&account=ann&${query}`), query).toEqual({ pictures: [], tiles: [] });
   });
 
   it("has no packages for an account that is not a publisher, whose pictures are there as before", async () => {

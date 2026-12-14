@@ -3,7 +3,7 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { FavoritesService } from '../favorites.service';
 
 /**
- * **The heart that lists only the favorites, only an icon** (on the top of the home page and of My pictures, beside the tile size): the switch the menu of the helper had (`[(only)]`: each page keeps its own, the home page in `ListView.favorites`, My pictures in `jigsaw.userFavorites`). **It is shown only while the user has favorites, or while the list is
+ * **The heart that lists only the favorites, only an icon** (on the top of the home page, of the feed of an account and of My pictures, beside the tile size): the switch the menu of the helper had (`[(only)]`: each page keeps its own, the home page in `ListView.favorites`, the feed of an account in its address, My pictures in `jigsaw.userFavorites`). **It is shown only while the user has favorites, or while the list is
  * only the favorites** (or there would be no way back from an empty list).
  */
 @Component({

@@ -12,10 +12,13 @@ import { SolvedSwitch } from '../../../app/jigsaw/solved-switch/solved-switch';
 import { StarredSwitch } from '../../../app/jigsaw/starred-switch/starred-switch';
 import { FollowedSwitch } from '../../../app/jigsaw/followed-switch/followed-switch';
 import { PackagesSwitch } from '../../../app/jigsaw/packages-switch/packages-switch';
+import { FeedService } from '../../../app/jigsaw/feed.service';
+import { PackageItem } from '../../../app/models/shared/feed-item';
 import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
 import { TileDetailsSwitch } from '../../../app/jigsaw/tile-details-switch/tile-details-switch';
 import { PlayFilterChoices } from '../../components/filter-choices/filter-choices';
 import { PlayListFilter } from '../../play-list-filter';
+import { ShowingOnly } from '../../components/showing-only/showing-only';
 import { ListView } from '../../list-view';
 
 /**
@@ -25,7 +28,7 @@ import { ListView } from '../../list-view';
  */
 @Component({
   selector: 'play-list',
-  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch],
+  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch, ShowingOnly],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -47,7 +50,7 @@ import { ListView } from '../../list-view';
             <app-solved-switch [(only)]="view.solved" />
             <app-starred-switch [(only)]="view.starred" />
             <app-followed-switch [(only)]="view.followed" />
-            <app-packages-switch [(only)]="view.packages" />
+            <app-packages-switch [any]="hasPackages()" [(only)]="view.packages" />
           </div>
           <!-- how the tiles look (what they tell and how big they are) in a frame of the same kind -->
           <div class="quick-frame d-flex align-items-center gap-3 gap-sm-4 px-3 py-1">
@@ -55,14 +58,7 @@ import { ListView } from '../../list-view';
             <app-tile-size-switch />
           </div>
         </div>
-        <!-- what is switched on, in words, under the frame: the icons alone do not say it. Every one of them narrows the list further -->
-        @if (chosen().length) {
-          <p class="tiny text-body-secondary text-end mb-2" role="status">{{ t('play.showing.only') || 'Showing only:' }}
-            @for (c of chosen(); track c.key; let last = $last) {
-              <span class="text-nowrap">{{ t('play.showing.' + c.key) || c.english }}@if (!last) {<span class="mx-1" aria-hidden="true">·</span>}</span>
-            }
-          </p>
-        }
+        <play-showing-only [chosen]="chosen()" />
         @if (filterOpen()) {
           <play-filter-choices class="mb-3" [closable]="true" (closed)="filterOpen.set(false)" />
         }
@@ -77,6 +73,9 @@ import { ListView } from '../../list-view';
 })
 export class PlayList {
   protected readonly view = inject(ListView);
+  private readonly feed = inject(FeedService);
+  /** the home page has a package among its tiles, so there is something for the box to list */
+  protected readonly hasPackages = computed(() => this.feed.others().some((tile) => tile instanceof PackageItem));
   /** the filter is open under the quick choices (kept on the device, rule 12 of `CLAUDE.md`) */
   protected readonly filterOpen = preferenceSignal('play.filterOpen', false, isBoolean);
   /** a choice of the dropdown is made: the funnel says so even while the choices are closed */

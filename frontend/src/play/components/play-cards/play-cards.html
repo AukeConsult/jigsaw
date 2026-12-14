@@ -35,16 +35,16 @@
   @if (!hasContent() && !loading() && !failed()) {
     <!-- nothing to show: a soft panel in the middle with an icon, instead of a line of small text -->
     <div class="text-center py-5 px-3 my-3 rounded-3 border bg-body bg-opacity-75 shadow-sm" role="status">
-      @if (account()) {
+      @if (account() && !only().size) {
         <i class="bi bi-images icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
         <div class="subsection-title">{{ t('play.owner.empty') || 'Nothing to show here yet.' }}</div>
-      } @else if (view.favorites() && users.acting()) {
+      } @else if (!account() && view.favorites() && users.acting()) {
         <i class="bi bi-heart icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
         <div class="subsection-title">{{ t('play.noFavorites') || 'You have no favorites yet: press the heart on a picture.' }}</div>
-      } @else if (view.packages() && !filtered()) {
+      } @else if (!account() && view.packages() && !filtered()) {
         <i class="bi bi-box-seam icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
         <div class="subsection-title">{{ t('play.feed.noPackages') || 'There are no packages yet.' }}</div>
-      } @else if (filtered() || view.solved() || view.starred() || view.followed()) {
+      } @else if (account() || filtered() || view.solved() || view.starred() || view.followed()) {
         <i class="bi bi-search icon-xl d-block mb-2 text-primary" aria-hidden="true"></i>
         <div class="subsection-title">{{ t('jigsawList.noneMatchTitle') || 'No pictures match' }}</div>
         <div class="text-body-secondary">{{ t('jigsawList.noneMatchHelp') || 'Try other choices.' }}</div>
