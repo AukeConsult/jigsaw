@@ -131,6 +131,41 @@
       ]
     },
     {
+      "collectionGroup": "jigsaw",
+      "fieldPath": "placed",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "pieces",
+      "fieldPath": "edges",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "pieces",
+      "fieldPath": "centerX",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "pieces",
+      "fieldPath": "centerY",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "pieces",
+      "fieldPath": "layer",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "pieces",
+      "fieldPath": "matched",
+      "indexes": []
+    },
+    {
+      "collectionGroup": "state",
+      "fieldPath": "data",
+      "indexes": []
+    },
+    {
       "collectionGroup": "push-device",
       "fieldPath": "token",
       "indexes": [

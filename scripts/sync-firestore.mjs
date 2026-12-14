@@ -204,7 +204,7 @@ const notLive = [
 for (const name of notLive) console.log(`  in the file but not live, and not the jigsaw's (not added): ${name}`);
 // what would be added to the indexes, said before it is done (nothing is ever taken away)
 for (const i of indexesMerged.indexes.filter((i) => !(indexesLive.indexes ?? []).some((l) => same(l, i)))) console.log(`  adds index ${indexKey(i)}`);
-for (const o of indexesMerged.fieldOverrides.filter((o) => !(indexesLive.fieldOverrides ?? []).some((l) => same(l, o)))) console.log(`  adds to field ${o.collectionGroup}.${o.fieldPath}: ${o.indexes.map((e) => `${e.queryScope} ${e.order ?? e.arrayConfig}`).join(", ")}`);
+for (const o of indexesMerged.fieldOverrides.filter((o) => !(indexesLive.fieldOverrides ?? []).some((l) => same(l, o)))) console.log(`  adds to field ${o.collectionGroup}.${o.fieldPath}: ${o.indexes.map((e) => `${e.queryScope} ${e.order ?? e.arrayConfig}`).join(", ") || "no index (exempted)"}`);
 const stale = steps.filter((s) => s.changed);
 if (apply) {
   for (const s of stale) await s.deploy();
