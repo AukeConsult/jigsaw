@@ -3613,6 +3613,12 @@ play-main[data-table='plain'] {
   }
 }
 
+// under the banner of an account the page starts right away: the banner's own margin is the gap
+play-account-banner ~ .page-margin,
+play-account-banner ~ * .page-margin {
+  padding-top: 0;
+}
+
 // the banner of an account is a framed box, with the edge of the table where there is one (the shadow of a themed one is below)
 .account-banner {
   border: 2px solid var(--app-theme-edge, var(--bs-border-color));

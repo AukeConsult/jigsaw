@@ -11,3 +11,4 @@ Vem som spelar nu, och det som hör till det kontot.
 - **Logga ut**, under **Inloggning**: du kommer tillbaka till kontot du hade innan du loggade in, det utan namn, med det du gjorde där.
 - **Ta bort mitt konto**, längst ner: tar bort kontot med dess bilder och spel, för gott. Du får veta vad som försvinner och blir tillfrågad först.
 - Utan konto får du en fråga i taget. **Har du ett konto?** **Jag har ett konto**: **Logga in med e-post eller Google**, eller **Använd mitt gästkonto** och tryck på ditt namn. **Jag har inget konto**: **Skapa ett gästkonto** (du säger ditt namn, och om någon som är öppen redan har det får du frågan om det är du) eller **Skapa ett konto med inloggning**. Eller **Fortsätt anonymt**. Ett gästkonto är öppet: alla som känner till ditt namn kan använda det. **Tillbaka** går till frågan före.
+- Ändrar du aliaset när du har lagt till bilder eller paket får du en fråga först: det ändrar din offentliga länk.

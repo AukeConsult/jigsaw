@@ -64,6 +64,8 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly bioMax = USER_BIO_MAX;
   protected readonly linksMax = SOCIAL_LINKS_MAX;
   protected readonly linkMax = SOCIAL_LINK_MAX;
+  /** the address others are given for the account (`/play/<alias>`), as it is read */
+  protected readonly publicAddress = (alias: string) => `${window.location.host}/play/${alias}`;
   protected readonly facebookMe = SocialLinks.FACEBOOK_ME;
   /** the account has a link to Facebook already: the way to find the address is not offered then */
   protected readonly hasFacebook = (me: JigsawUserSpec) => (me.links ?? []).some((link) => SocialLinks.service(link).name === 'Facebook');

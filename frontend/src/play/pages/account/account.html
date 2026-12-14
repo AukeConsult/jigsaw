@@ -28,10 +28,10 @@
             </h1>
             <div class="small text-break"><app-account-link [alias]="me.username" [name]="me.username" /></div>
           </div>
-          <!-- the right side: the links in the upper corner, under them Switch account -->
-          <div class="d-flex flex-column align-items-end align-self-stretch ms-auto">
+          <!-- the right side: the links, and right under them Switch account -->
+          <div class="d-flex flex-column align-items-end ms-auto">
             <app-social-icons class="social-corner" [owner]="me.id" [links]="me.links" />
-            <button type="button" class="btn btn-framed my-auto" (click)="leave()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ t('play.account.chooseAnother') || 'Switch account' }}</button>
+            <button type="button" class="btn btn-framed" (click)="leave()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ t('play.account.chooseAnother') || 'Switch account' }}</button>
           </div>
         </div>
         @if (!me.protected) {
@@ -80,6 +80,15 @@
                   <div class="form-text text-danger"><i class="bi bi-x-circle me-1" aria-hidden="true"></i>{{ t('play.edit.usernameTaken') || 'Taken: somebody else has this alias.' }}</div>
                 }
                 <div class="form-text">{{ t('play.edit.usernameHelpEdit', { min: usernameMin, max: usernameMax }) || 'Stamped on your pictures. ' + usernameMin + ' to ' + usernameMax + ' characters, and only you can have it.' }}</div>
+                @if (edit.aliasWarning()) {
+                  <div class="alert alert-warning mt-2 mb-0" role="alert">
+                    <p class="mb-2"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>{{ t('play.edit.aliasWarning', { address: publicAddress(me.username) }) || 'This changes your public link: links with ' + publicAddress(me.username) + ' will no longer work. Links sent with the Share button keep working.' }}</p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button type="button" class="btn btn-framed" [disabled]="edit.busy()" (click)="edit.changeAlias()">{{ t('play.edit.aliasChange') || 'Change the alias' }}</button>
+                      <button type="button" class="btn btn-framed" (click)="edit.keepAlias()">{{ t('play.edit.aliasKeep', { alias: me.username }) || 'Keep ' + me.username }}</button>
+                    </div>
+                  </div>
+                }
               </div>
               <div class="col-12">
                 <label class="form-label" for="play-edit-bio">{{ t('play.edit.bio') || 'About me' }} <span class="text-body-secondary">{{ t('play.edit.optional') || '(optional)' }}</span></label>

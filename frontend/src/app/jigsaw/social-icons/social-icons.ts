@@ -14,9 +14,9 @@ import { LinkIcon } from './link-icon';
   host: { class: 'd-block' },
   template: `
     @if (icons().length) {
-      <nav class="d-flex flex-wrap justify-content-end gap-2 mb-1" *transloco="let t" [attr.aria-label]="t('play.owner.links') || 'Links'">
+      <nav class="d-flex flex-wrap justify-content-end gap-2 lh-1 mb-1" *transloco="let t" [attr.aria-label]="t('play.owner.links') || 'Links'">
         @for (icon of icons(); track icon.address) {
-          <a class="text-reset p-1 icon-md" [href]="icon.address" target="_blank" rel="noopener noreferrer nofollow ugc" [title]="icon.name" [attr.aria-label]="icon.name"><app-link-icon [owner]="owner()" [link]="icon.address" /></a>
+          <a class="text-reset px-1 icon-md" [href]="icon.address" target="_blank" rel="noopener noreferrer nofollow ugc" [title]="icon.name" [attr.aria-label]="icon.name"><app-link-icon [owner]="owner()" [link]="icon.address" /></a>
         }
       </nav>
     }

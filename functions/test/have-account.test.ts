@@ -92,10 +92,13 @@ describe("the dialogs of play-have-account", () => {
 
   it("has the main menu on the pages that browse, without the entry of the page that is open, and no Filter in it (the funnel is on the home page)", () => {
     const menus = front("helper/menus.ts");
-    expect(menus).toContain("(user ? [BRAND, MY_STUFF, PACKAGES, ALL_ROUNDS] : [BRAND, ADD_PICTURE, ALL_ROUNDS])");
-    expect(menus).toContain("export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, SHARE_APP, HOME_INFO, ...mainTail(user)];");
+    expect(menus).toContain("[BRAND, ...wayToLink(may), ...(user ? [MY_STUFF, PACKAGES, ALL_ROUNDS] : [ADD_PICTURE, ALL_ROUNDS])]");
+    // whoever came in by an account's link has the way back to it, under its alias (`UserLink`: the first page of the visit)
+    expect(menus).toContain("(may.from ? [{ icon: 'bi-person-badge', route: `/play/${may.from}/list`, text: may.from }] : [])");
+    expect(front("play-main/play-main.ts")).toContain("if (navigation === 1 && alias) this.link.cameBy(alias);");
+    expect(menus).toContain("export const listMenu: PlayMenu = (user, may) => [...mainEntries(user, may), HOME_PREFERENCES, SHARE_APP, HOME_INFO, ...mainTail(user)];");
     expect(menus).toContain("export const packagesMenu: PlayMenu = browseMenu(PACKAGES);"); // no Packages (it is that page)
-    expect(menus).toContain("[...TOP, ...mainEntries(user).filter((entry) => entry !== BRAND && entry !== leaving), HELP, ...mainTail(user)];"); // no Preferences on any of the pages that browse
+    expect(menus).toContain("[...TOP, ...mainEntries(user, may).filter((entry) => entry !== BRAND && entry !== leaving), HELP, ...mainTail(user)];"); // no Preferences on any of the pages that browse
     expect(menus).toContain("export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);");
     // the page of one package: with Packages (the way to the list), without Preferences
     expect(menus).toContain("export const pictureRoundsMenu: PlayMenu = browseMenu();"); // a picture and its rounds: all of it

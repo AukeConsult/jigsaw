@@ -17,6 +17,7 @@ import { PhotoShot } from '../photo-shot';
 import { PlayFrame } from '../play-frame/play-frame';
 import { aliasOfRoute, helpOfRoute, menuOfRoute, withAlias, withHelp } from '../play-route';
 import { OwnerPages } from '../owner-pages';
+import { UserLink } from '../user-link';
 import { FullScreen } from '../full-screen';
 
 /**
@@ -56,16 +57,25 @@ export class PlayMain implements OnInit {
   private readonly router = inject(Router);
   /** what the page of an account has, for its menu */
   private readonly owners = inject(OwnerPages);
+  /** whose link the person came in by, for the main menu */
+  private readonly link = inject(UserLink);
 
   /** the menu that goes with the page that is open and the help of that page (its route carries both) */
   private readonly page = toSignal(
     this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       tap(() => rememberPage(this.router.url)), // a section is opened again where the person was in it
+      tap((event) => this.arrived(event.id)),
       map(() => this.openPage()),
     ),
     { initialValue: this.openPage() },
   );
+
+  /** the first page of a visit (navigation 1) on an account's pages: the person came in by its link */
+  private arrived(navigation: number): void {
+    const alias = aliasOfRoute(this.router);
+    if (navigation === 1 && alias) this.link.cameBy(alias);
+  }
 
   private openPage() {
     return { menu: menuOfRoute(this.router), help: helpOfRoute(this.router), alias: aliasOfRoute(this.router) };
@@ -77,7 +87,7 @@ export class PlayMain implements OnInit {
   /** the menu of the helper now: none while main finds out, then the menu of the page that is open, for nobody or for the user who plays (it may be none: the helper is not shown) */
   protected readonly menu = computed<readonly PlayMenuItem[] | null>(() => {
     if (!this.known()) return null;
-    const items = this.page().menu(this.users.acting(), { levels: this.users.mayOpenLevels(), publish: this.users.mayPublish(), admin: this.users.isAdmin(), packages: AccountLimits.verified(this.users.acting()), owner: this.owners.has() });
+    const items = this.page().menu(this.users.acting(), { levels: this.users.mayOpenLevels(), publish: this.users.mayPublish(), admin: this.users.isAdmin(), packages: AccountLimits.verified(this.users.acting()), owner: this.owners.has(), from: this.link.alias() });
     return items && withHelp(withAlias(items, this.page().alias), this.page().help);
   });
 

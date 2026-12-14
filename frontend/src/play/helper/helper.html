@@ -9,7 +9,7 @@
   <!-- stuck to an edge: a bar along it. Across the top or the bottom the entries are side by side on one line, each icon with its word under it; down a side they are one under the other. It is moved by pressing anywhere on it: dragged away from its edge it is the small menu again. -->
   <div class="play-bar nav nav-pills menu-font gap-1" data-tip="menu" [class.align-items-center]="!upright()" [class.flex-column]="upright()" [class.flex-nowrap]="upright()" [class.h-100]="upright()" role="group" *transloco="let t">
     @for (item of entries(); track item.route ?? item.toggle ?? (item.back ? 'back' : item.photo ? 'photo' : item.showTips ? 'tips' : item.share ? 'share' : 'language')) {
-      @let label = (item.key ? (t(item.key) || item.english) : '');
+      @let label = item.text || (item.key ? (t(item.key) || item.english) : '');
       @if (item.brand) {
         <app-home class="nav-link scaled" data-tip="home" />
       } @else if (item.back) {
@@ -76,7 +76,7 @@
         <!-- the language of the app: the flag and name of the language in use, and the list one step down -->
         <app-language-select />
       } @else if (item.route) {
-        @let words = (item.key ? (t(item.key) || item.english) : '');
+        @let words = item.text || (item.key ? (t(item.key) || item.english) : '');
         <a class="list-group-item list-group-item-action" draggable="false" [attr.data-tip]="tipOf(item)" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [routerLink]="item.route" [queryParams]="item.comeBack ? { next: here() } : null" [replaceUrl]="item.replace ?? false" [attr.title]="item.iconOnly ? words : null" [attr.aria-label]="item.iconOnly ? words : null">
           <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i>@if (item.mark && filterOn()) {<span class="menu-mark" [title]="t('play.filterOn') || 'The filter is on'"><span class="visually-hidden">{{ t('play.filterOn') || 'The filter is on' }}</span></span>}</span>{{ item.iconOnly ? '' : words }}
         </a>

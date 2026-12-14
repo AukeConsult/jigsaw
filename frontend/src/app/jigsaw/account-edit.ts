@@ -1,8 +1,10 @@
-import { Injectable, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
+import { Injectable, computed, effect, inject, linkedSignal, signal, untracked } from '@angular/core';
 import { JigsawUsers, UserEdit } from '../models/shared/jigsaw-user';
 import { SocialLinks } from '../models/shared/social-links';
 import { reasonText } from '../core/reason';
 import { pictureFromFile } from './account-picture';
+import { FeedService } from './feed.service';
+import { JigsawService } from './jigsaw.service';
 import { JigsawUserService } from './jigsaw-user.service';
 
 /** how long the account form waits after the last change before it saves it */
@@ -10,12 +12,15 @@ const EDIT_PAUSE_MS = 800;
 
 /**
  * Editing the account that plays, on the page of the account (`/play/account`): the form has the alias, the name, a picture, a text about oneself, links and a country, and **saves by itself** a pause after the
- * last change (there is no Save and nothing to press: what is waiting is saved when the form is closed or the page is left, `close`). Nothing is saved while the name is empty, or the alias is not allowed or, when it is a new one, has not been looked up and found free.
+ * last change (there is no Save and nothing to press: what is waiting is saved when the form is closed or the page is left, `close`).
+ * **The one thing that is asked first is a new alias of an account that has added pictures or packages**: it stops addresses from working, so it waits for a yes (`aliasWarning`). Nothing is saved while the name is empty, or the alias is not allowed or, when it is a new one, has not been looked up and found free.
  * The page shows the fields and calls this; it provides its own, so it starts new each time the page is opened.
  */
 @Injectable()
 export class AccountEdit {
   private readonly users = inject(JigsawUserService);
+  private readonly jigsaws = inject(JigsawService);
+  private readonly feed = inject(FeedService);
 
   /** the account that plays is being edited, and what is in the form */
   readonly editing = signal(false);
@@ -35,6 +40,17 @@ export class AccountEdit {
   readonly usernameCheck = signal<'' | 'free' | 'taken'>('');
   readonly error = signal('');
   readonly busy = signal(false);
+  /** whether the account has added pictures or packages; null until that is answered */
+  private readonly active = signal<boolean | null>(null);
+  /** the new alias the person has said yes to, after the warning */
+  private readonly agreed = signal('');
+  /** the alias in the form is not saved: it stops addresses that may have been given out, and there is no yes yet */
+  private readonly held = computed(() => {
+    const current = this.users.user()?.username ?? '';
+    return JigsawUsers.changesAddress(current, this.username()) && JigsawUsers.normalised(this.username()) !== this.agreed() && this.active() !== false;
+  });
+  /** the person is told what the new alias stops from working, and asked: only for an alias that can be had */
+  readonly aliasWarning = computed(() => this.held() && this.active() === true && this.usernameCheck() === 'free');
 
   /** told after a save that went through (a page that lists the accounts reads them again) */
   onSaved: () => unknown = () => undefined;
@@ -56,6 +72,7 @@ export class AccountEdit {
       this.country();
       this.picture();
       this.usernameCheck();
+      this.held(); // a yes to the warning lets the alias be saved
       this.users.user(); // after a save the account is the form again: nothing is left to save
       untracked(() => {
         clearTimeout(this.editTimer);
@@ -78,7 +95,35 @@ export class AccountEdit {
     this.error.set('');
     this.linkText.set('');
     this.linkError.set('');
+    this.agreed.set('');
+    this.active.set(null);
+    void this.askActive(me.id);
     this.editing.set(true);
+  }
+
+  /** Yes to the warning: the new alias is saved. */
+  async changeAlias(): Promise<void> {
+    this.agreed.set(JigsawUsers.normalised(this.username()));
+    await this.flush();
+  }
+
+  /** No: the alias in the form is the one the account has again. */
+  keepAlias(): void {
+    clearTimeout(this.checkTimer);
+    this.username.set(this.users.user()?.username ?? '');
+    this.usernameCheck.set('');
+  }
+
+  /** Has the account added pictures (any, however they are shown) or packages that others see? What can not be read counts as yes, so the warning is given rather than left out. */
+  private async askActive(id: string): Promise<void> {
+    let active = true;
+    try {
+      const [pictures, packages] = await Promise.all([this.jigsaws.mineSearch(id, { sort: 'new', limit: 1, page: 1 }), this.feed.home({ account: id, kinds: ['package'], page: 1, limit: 1 })]);
+      active = pictures.counts.all > 0 || packages.tiles.length > 0;
+    } catch {
+      /* not read */
+    }
+    if (this.users.user()?.id === id) this.active.set(active);
   }
 
   /** What is waiting is saved at once (when it may be). */
@@ -152,7 +197,7 @@ export class AccountEdit {
     if (!me) return change;
     if (this.name().trim() !== me.name) change.name = this.name();
     if (this.bio().trim() !== (me.bio ?? '')) change.bio = this.bio();
-    if (this.username().trim().toLowerCase() !== me.username) change.username = this.username();
+    if (this.username().trim().toLowerCase() !== me.username && !this.held()) change.username = this.username();
     if (this.country() !== (me.country ?? '')) change.country = this.country();
     if (this.picture() !== undefined && (this.picture() !== null || me.pictureAt)) change.picture = this.picture();
     return change;

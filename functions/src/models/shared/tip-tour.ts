@@ -78,7 +78,7 @@ const TOURS: Readonly<Record<string, readonly TipId[]>> = {
   challenge: [...MENU, 'takeChallenge'],
   account: [...MENU, 'anonymous', 'signIn', 'lockAccount'],
   'account/preferences': [...MENU, 'theme', 'tipsSwitch'],
-  'account-page': [...MENU, 'accountShare'],
+  'account-page': ['home', 'accountShare'],
   license: [...MENU, 'license'],
   prefs: [...MENU, 'filter'],
   picture: [...MENU, 'startPlaying', 'pictureRounds'],

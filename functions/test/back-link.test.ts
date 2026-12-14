@@ -3,7 +3,7 @@ import { join } from "path";
 import { describe, expect, it } from "vitest";
 
 /**
- * **Back is in the menu**, right under the name of the app, on every page that has a menu but the home page (where one starts) and the puzzle; no such page has a Back of its own. The sign-in page has no menu and keeps a link.
+ * **Back is in the menu**, right under the name of the app, on every page that has a menu but the home page (where one starts), the pages of an account and the puzzle; no such page has a Back of its own. The sign-in page has no menu and keeps a link.
  * (The frontend has no tests of its own: the sources are read.)
  */
 const app = join(__dirname, "..", "..", "frontend", "src");
@@ -18,12 +18,12 @@ const statement = (name: string): string => {
 };
 
 /** the menus with Back (those made by `browseMenu` have it from there) */
-const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "aroundAccount", "pictureMenu", "roundMenu", "mineMenu", "publishMenu", "ownerMenu"];
+const WITH_BACK = ["pageEntries", "pageStart", "browseMenu", "infoMenu", "aroundAccount", "pictureMenu", "roundMenu", "mineMenu", "publishMenu"];
 /** the menus of the account page and of the pages under it, made by `aroundAccount`, which has Back */
 const ACCOUNT = ["accountMenu", "accountSubMenu"];
 const BROWSING = ["packagesMenu", "packageMenu", "postMenu", "roundsMenu", "pictureRoundsMenu", "challengeMenu"];
-/** the home page (and what its menu is made of), the puzzle, and the pages with no menu */
-const WITHOUT = ["mainEntries", "listMenu", "jigsawMenu", "nullMenu"];
+/** the home page (and what its menu is made of), the pages of an account (its home page), the puzzle, and the pages with no menu */
+const WITHOUT = ["mainEntries", "listMenu", "ownerMenu", "jigsawMenu", "nullMenu"];
 
 /** every template and component of the app */
 const files = (dir: string): string[] => readdirSync(join(app, dir), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? files(`${dir}/${entry.name}`) : /\.(html|ts)$/.test(entry.name) ? [`${dir}/${entry.name}`] : []));

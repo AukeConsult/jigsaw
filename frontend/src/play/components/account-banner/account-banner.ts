@@ -10,10 +10,12 @@ import { SharePage } from '../../../app/models/shared/share-page';
 import { SocialIcons } from '../../../app/jigsaw/social-icons/social-icons';
 import { UserLevels } from '../../../app/models/shared/user-level';
 import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
+import { PICTURES_ICON } from '../../../app/jigsaw/picture-icon';
+import { ROUND_ICON } from '../../../app/jigsaw/round-icon';
 
 /**
  * The banner of an account, on the top of a page, under the menu: its picture (a person icon when it has none), its name, and the Share button, which shares the link to its own page (`SharePage.accountLink`: by the id, so a changed alias does not
- * break it). **Its links are icons in its upper right corner, wherever the banner is** (`app-social-icons`). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself; on the user's own pages (`/play/mine/…`, `mine`) it has instead the ways to what others see of them, and under them the short address `/play/<alias>`** (it stops working when the alias is changed; Share does not). Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`). All it shows, anybody may see already.
+ * break it). **Its links are icons in its upper right corner, wherever the banner is** (`app-social-icons`). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself and short links to its other pages, those with something on them; on the user's own pages (`/play/mine/…`, `mine`) it has instead the ways to what others see of them, and under them the short address `/play/<alias>`** (it stops working when the alias is changed; Share does not). Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`). All it shows, anybody may see already.
  */
 @Component({
   selector: 'play-account-banner',
@@ -21,7 +23,7 @@ import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
-    <header class="account-banner d-flex align-items-center gap-2 gap-sm-3 rounded-4 m-2 m-sm-3 p-2 p-sm-3" data-tip="account-banner" *transloco="let t">
+    <header class="account-banner d-flex align-items-center gap-2 gap-sm-3 rounded-4 m-2 mx-sm-3 px-2 px-sm-3 py-2" data-tip="account-banner" *transloco="let t">
       <app-account-avatar [id]="account().id" [at]="account().pictureAt" size="lg" />
       <div class="col text-break">
         <h2 class="page-title mb-1"><app-account-link [alias]="account().username" [name]="account().name || account().username" linkClass="text-reset" /></h2>
@@ -48,12 +50,26 @@ import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
           @if (account().bio) {
             <p class="mb-0">{{ account().bio }}</p>
           }
+          <!-- short links to the account's other pages, those with something on them -->
+          @if (others(); as to) {
+            <nav class="d-flex flex-wrap column-gap-3">
+              @if (to.pictures) {
+                <a [routerLink]="['/play', account().username, 'list']"><i class="bi {{ picturesIcon }}" aria-hidden="true"></i> {{ t('play.pictures') || 'Pictures' }}</a>
+              }
+              @if (to.packages) {
+                <a [routerLink]="['/play', account().username, 'packages']"><i class="bi bi-box-seam" aria-hidden="true"></i> {{ t('play.allPackages') || 'Packages' }}</a>
+              }
+              @if (to.games) {
+                <a [routerLink]="['/play', account().username, 'rounds']"><i class="bi {{ roundIcon }}" aria-hidden="true"></i> {{ t('play.allRounds') || 'Games' }}</a>
+              }
+            </nav>
+          }
         }
       </div>
-      <!-- the right side: the links in the upper corner, under them Follow the account (not on one's own) and Share (not over what was shared from the feed) -->
-      <div class="d-flex flex-column align-items-end align-self-stretch">
+      <!-- the right side: the links, and right under them Follow the account (not on one's own) and Share (not over what was shared from the feed) -->
+      <div class="d-flex flex-column align-items-end">
         <app-social-icons class="social-corner" [owner]="account().id" [links]="account().links" />
-        <div class="d-flex align-items-center gap-2 my-auto">
+        <div class="d-flex flex-column flex-sm-row align-items-end align-items-sm-center gap-1 gap-sm-2">
           @if (!mine()) {
             <app-follow-button kind="account" [targetId]="account().id" />
           }
@@ -71,8 +87,18 @@ export class AccountBanner {
   readonly mine = input(false);
   /** it is over a picture or a package shared from the account's feed */
   readonly feed = input<'' | 'picture' | 'package'>('');
-  /** on the user's own pages: which of the public pages have something on them (the others have no link) */
+  /** which of the account's pages have something on them (the others have no link) */
   readonly has = input<OwnerHas>(OWNER_HAS_NOTHING);
+  /** which of the account's own pages it is over: it links to the others */
+  readonly page = input<'' | 'list' | 'packages' | 'rounds'>('');
+  protected readonly others = computed(() => {
+    const { pictures, packages, games } = this.has();
+    const open = this.page();
+    const to = { pictures: pictures && open !== 'list', packages: packages && open !== 'packages', games: games && open !== 'rounds' };
+    return open && (to.pictures || to.packages || to.games) ? to : null;
+  });
+  protected readonly picturesIcon = PICTURES_ICON;
+  protected readonly roundIcon = ROUND_ICON;
   /** only a publisher or an admin makes packages: nobody else has a way to a page of them */
   protected readonly publisher = computed(() => UserLevels.mayPublish(UserLevels.of(this.account())));
   protected readonly link = computed(() => SharePage.accountLink(window.location.origin, this.account().id));

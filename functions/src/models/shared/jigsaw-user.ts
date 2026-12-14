@@ -129,6 +129,11 @@ export class JigsawUsers {
   }
 
   /** A user name as it is kept: without spaces round it, in small letters (so "Karin" and "karin" are the same user). */
+  /** Whether taking the typed alias in place of the one the account has stops addresses from working: the `/play/<alias>` ones that have been given out. (Links sent with Share are by ids and go on working.) */
+  static changesAddress(current: string, typed: string): boolean {
+    return !!current && JigsawUsers.normalised(typed) !== current;
+  }
+
   static normalised(username: string): string {
     return username.trim().toLowerCase();
   }

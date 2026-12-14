@@ -11,6 +11,7 @@ import { PlayCards } from '../../components/play-cards/play-cards';
 import { RoundsLists } from '../../components/rounds/rounds';
 import { ROUNDS_SCOPE } from '../../components/rounds/rounds-scope';
 import { OWNER_HAS_NOTHING, OwnerPages, hasBanner } from '../../owner-pages';
+import { UserLink } from '../../user-link';
 
 /** Which page of an account: its pictures and packages, only its packages, or the games on its pictures (`data.part` of the route). */
 type Part = 'list' | 'packages' | 'rounds';
@@ -29,7 +30,7 @@ type Part = 'list' | 'packages' | 'rounds';
       @if (account(); as found) {
         @for (one of [found]; track one.id) {
           @if (bannered(pages.has())) {
-            <play-account-banner [account]="one" />
+            <play-account-banner [account]="one" [has]="pages.has()" [page]="part" />
           }
           <main class="container-fluid page-margin" [class.page-max]="part === 'rounds'">
             @if (part === 'rounds') {
@@ -60,6 +61,7 @@ type Part = 'list' | 'packages' | 'rounds';
 export class PlayOwner {
   private readonly users = inject(JigsawUserService);
   protected readonly pages = inject(OwnerPages);
+  private readonly link = inject(UserLink);
   protected readonly bannered = hasBanner;
   private readonly route = inject(ActivatedRoute);
 
@@ -81,6 +83,7 @@ export class PlayOwner {
     const found = await this.users.lookup(alias);
     if (this.asked !== alias) return;
     const account = found?.username ? found : null;
+    if (found === null) this.link.gone(alias);
     // what it has is asked before the page is drawn, so nothing moves: it says which entries the menu has, and whether there is a banner
     const has = account ? await this.pages.of(account.id) : OWNER_HAS_NOTHING;
     if (this.asked !== alias) return;

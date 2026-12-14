@@ -11,3 +11,4 @@ Kuka pelaa nyt, ja mitä siihen tiliin kuuluu.
 - **Kirjaudu ulos**, kohdassa **Kirjautuminen**: palaat tiliin, joka sinulla oli ennen kirjautumista, nimettömään tiliin, ja siihen, mitä siellä teit.
 - **Poista tilini**, alimpana: poistaa tilin kuvineen ja peleineen lopullisesti. Saat ensin tietää, mitä katoaa, ja sinulta kysytään.
 - Ilman tiliä sinulta kysytään yksi kysymys kerrallaan. **Onko sinulla tili?** **Minulla on tili**: **Kirjaudu sähköpostilla tai Googlella**, tai **Käytä vierastiliäni** ja paina nimeäsi. **Minulla ei ole tiliä**: **Luo vierastili** (kerrot nimesi, ja jos jollakin avoimella tilillä on jo se, sinulta kysytään, oletko se sinä) tai **Luo tili kirjautumisella**. Tai **Jatka nimettömänä**. Vierastili on avoin: kuka tahansa, joka tietää nimesi, voi käyttää sitä. **Takaisin** palaa edelliseen kysymykseen.
+- Jos vaihdat aliasta, kun olet lisännyt kuvia tai paketteja, sinulta kysytään ensin: se muuttaa julkisen linkkisi.

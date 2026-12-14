@@ -11,3 +11,4 @@ Hvem som spiller nå, og det som hører til den kontoen.
 - **Logg ut**, under **Innlogging**: du går tilbake til kontoen du hadde før du logget inn, den uten navn, med det du gjorde der.
 - **Slett kontoen min**, nederst: fjerner kontoen med bildene og spillene dens, for godt. Du får vite hva som forsvinner, og blir spurt først.
 - Uten konto blir du spurt om ett spørsmål om gangen. **Har du en konto?** **Jeg har en konto**: **Logg inn med e-post eller Google**, eller **Bruk gjestekontoen min** og trykk på navnet ditt. **Jeg har ingen konto**: **Lag en gjestekonto** (du sier navnet ditt, og hvis noen som er åpen allerede har det, blir du spurt om det er deg) eller **Lag en konto med innlogging**. Eller **Fortsett anonymt**. En gjestekonto er åpen: alle som kjenner navnet ditt, kan bruke den. **Tilbake** går til spørsmålet før.
+- Endrer du aliaset når du har lagt til bilder eller pakker, blir du spurt først: det endrer den offentlige lenken din.
