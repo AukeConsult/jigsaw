@@ -18,8 +18,8 @@ const writeKept = (filter: JigsawFilter): void => writePreference(PLAY_LIST_KEY,
 /** how long after the last choice it is kept with the user (one choice after another is one save) */
 const SAVE_PAUSE_MS = 800;
 
-/** The question for the list: the filter, but without the user's own choices (favorites, solved) when nobody acts, since they mean nothing then. */
-export const listQuestion = (filter: JigsawFilter, acting: boolean): JigsawFilter => (acting ? filter : { ...filter, favorites: undefined, solved: undefined });
+/** The question for the list: the filter, but without the user's own choices (favorites, solved, followed) when nobody acts, since they mean nothing then. */
+export const listQuestion = (filter: JigsawFilter, acting: boolean): JigsawFilter => (acting ? filter : { ...filter, favorites: undefined, solved: undefined, followed: undefined });
 
 /**
  * **What the picture list is filtered by**: the preferences page sets it, the list reads it, and a picture that was just made adds its categories to it. It is kept on the device at once and, when a user plays, with the user in the

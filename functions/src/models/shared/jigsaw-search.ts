@@ -1,4 +1,3 @@
-import { Followed, Follows } from './follow';
 import { JigsawCategories } from './category';
 import { JigsawTexts } from './jigsaw-texts';
 import { JigsawMotives, MotiveLevel } from './motive';
@@ -168,6 +167,8 @@ export interface JigsawQuery {
   solved?: true;
   /** only the jigsaws that have been played in two rounds or more (the star of a tile, `HomeFeed.ROUNDS_MARKED`; the engine finds them) */
   starred?: true;
+  /** the home page only: only what the person who asks follows (the bookmark on the top of the page; the engine knows it, `Follows.isFrom`) */
+  followed?: true;
   /** the home page only: the order is shaken a little, as this seed says (`HomeShake`); the same seed gives the same order, none gives the newest first */
   seed?: number;
   /** the home page only: the words are sent only in this language (and the one they were written in): a reader needs no more, and the page asks again when the language is changed */
@@ -187,7 +188,7 @@ export class JigsawSearch {
       if (v === undefined || v === '') return undefined;
       return typeof v === 'string' ? v : { error: `${name} must be text.` };
     };
-    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'seed', 'language', 'sort', 'limit', 'page'] as const;
+    const names = ['kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'text', 'favorites', 'solved', 'starred', 'followed', 'seed', 'language', 'sort', 'limit', 'page'] as const;
     const fields = Object.fromEntries(names.map((n) => [n, text(n)])) as Record<string, string | undefined | { error: string }>;
     for (const v of Object.values(fields)) if (v && typeof v === 'object') return v;
     const f = fields as Partial<Record<(typeof names)[number], string>>;
@@ -216,6 +217,7 @@ export class JigsawSearch {
     if (f.favorites !== undefined && f.favorites !== 'true' && f.favorites !== '1') return { error: 'The favorites must be true.' };
     if (f.solved !== undefined && f.solved !== 'true' && f.solved !== '1') return { error: 'The solved must be true.' };
     if (f.starred !== undefined && f.starred !== 'true' && f.starred !== '1') return { error: 'The starred must be true.' };
+    if (f.followed !== undefined && f.followed !== 'true' && f.followed !== '1') return { error: 'The followed must be true.' };
     if (f.language !== undefined && !JigsawLanguages.is(f.language)) return { error: 'The language is not one of the languages.' };
     if (f.sort !== undefined && !['new', 'old', 'name'].includes(f.sort)) return { error: 'The sort must be new, old or name.' };
     const whole = (v: string | undefined, name: string, min: number, max: number): number | { error: string } => {
@@ -241,6 +243,7 @@ export class JigsawSearch {
         ...(f.favorites !== undefined ? { favorites: true as const } : {}),
         ...(f.solved !== undefined ? { solved: true as const } : {}),
         ...(f.starred !== undefined ? { starred: true as const } : {}),
+        ...(f.followed !== undefined ? { followed: true as const } : {}),
         ...(seed !== -1 ? { seed } : {}),
         ...(f.language !== undefined ? { language: f.language } : {}),
         sort: (f.sort as SearchSort | undefined) ?? 'new',
@@ -251,21 +254,20 @@ export class JigsawSearch {
   }
 
   /**
-   * The choices of the row "What it is" a jigsaw is among: its kind, From my packages when it is a picture of a package the asker has added (`added`: the ids of those packages), and From those I follow when a
-   * follow of theirs reaches it (`followed`, `Follows.reaches`). The service knows both.
+   * The choices of the row "What it is" a jigsaw is among: its kind, and From my packages when it is a picture of a package the asker has added (`added`: the ids of those packages; the service knows them).
    */
-  static kindsOf(jigsaw: Pick<JigsawSummary, 'kind' | 'packageId' | 'id' | 'ownerUid' | 'visibility'>, added: ReadonlySet<string> = NO_PACKAGES, followed: Followed = Follows.NOTHING): FilterKind[] {
-    return [JigsawKinds.of(jigsaw), ...(jigsaw.packageId && added.has(jigsaw.packageId) ? (['addedPackage'] as const) : []), ...(Follows.reaches(followed, jigsaw) ? (['followed'] as const) : [])];
+  static kindsOf(jigsaw: Pick<JigsawSummary, 'kind' | 'packageId'>, added: ReadonlySet<string> = NO_PACKAGES): FilterKind[] {
+    return [JigsawKinds.of(jigsaw), ...(jigsaw.packageId && added.has(jigsaw.packageId) ? (['addedPackage'] as const) : [])];
   }
 
   /**
    * Whether a jigsaw is what the query asks for: any of each list, every list, and the text. `added` are the ids of the packages the person who asks has added: only they make a picture match From my packages (none: no picture does, so a
    * visitor never finds any).
    */
-  static matches(jigsaw: JigsawSummary, query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES, followed: Followed = Follows.NOTHING): boolean {
+  static matches(jigsaw: JigsawSummary, query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES): boolean {
     const index = JigsawIndex.of(jigsaw);
     return (
-      (!query.kinds?.length || JigsawSearch.kindsOf(jigsaw, added, followed).some((kind) => query.kinds!.includes(kind))) &&
+      (!query.kinds?.length || JigsawSearch.kindsOf(jigsaw, added).some((kind) => query.kinds!.includes(kind))) &&
       (!query.categories?.length || query.categories.some((key) => (index.tags ?? []).includes(key))) &&
       (!query.sizes?.length || JigsawIndex.sizeClassesOf(jigsaw).some((s) => query.sizes!.includes(s))) &&
       (!query.difficulties?.length || JigsawIndex.levelsOf(jigsaw).some((d) => query.difficulties!.includes(d))) &&
@@ -286,8 +288,8 @@ export class JigsawSearch {
    * The counts for a filter, over these jigsaws: for each list, how many jigsaws there are for each of its choices when everything else that is chosen is kept and that list is not
    * (so ticking one more in the list is what the number says), and in all how many match everything. A choice that no jigsaw has is not there; the owners are by name.
    */
-  static facets(items: readonly JigsawSummary[], query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES, followed: Followed = Follows.NOTHING): JigsawFacets {
-    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }, added, followed));
+  static facets(items: readonly JigsawSummary[], query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES): JigsawFacets {
+    const without = (list: 'kinds' | 'categories' | 'sizes' | 'difficulties' | 'motives' | 'owners') => items.filter((j) => JigsawSearch.matches(j, { ...query, [list]: undefined }, added));
     const count = (found: readonly JigsawSummary[], keysOf: (j: JigsawSummary) => string[]): Record<string, number> => {
       const counts: Record<string, number> = {};
       for (const j of found) for (const key of keysOf(j)) counts[key] = (counts[key] ?? 0) + 1;
@@ -301,8 +303,8 @@ export class JigsawSearch {
       owners.set(id, seen);
     }
     return {
-      total: items.filter((j) => JigsawSearch.matches(j, query, added, followed)).length,
-      kinds: count(without('kinds'), (j) => JigsawSearch.kindsOf(j, added, followed)),
+      total: items.filter((j) => JigsawSearch.matches(j, query, added)).length,
+      kinds: count(without('kinds'), (j) => JigsawSearch.kindsOf(j, added)),
       categories: count(without('categories'), (j) => JigsawIndex.tagsOf(j.categories)),
       sizes: count(without('sizes'), (j) => JigsawIndex.sizeClassesOf(j)),
       difficulties: count(without('difficulties'), (j) => JigsawIndex.levelsOf(j)),

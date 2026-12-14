@@ -58,9 +58,9 @@ export class FeedEngine {
    * Fetch and allow: the pictures the person finds, the newest first: **the public ones only, never a private or hidden one, whoever asks** (the basic rule of the home page: the owner finds theirs in My pictures, a player
    * in their rounds). Of the pictures of packages, those of a
    * package the person has added (whatever its time: what a person has got stays theirs), and none of a package they made: its tile stands for them (`HomeFeed.lists`; with `favorites` or `solved` those are among them too). With `favorites`, those the person
-   * has ticked, **what a follow of theirs reaches, also when it is owner public** (`followed`, which also places it as class A), with `solved`, those the person has solved (none for nobody). With them come **the packages the person has added** (`added`), which make a picture match From my packages (`JigsawSearch.matches`).
+   * has ticked, with `solved`, those the person has solved (none for nobody). **What a follow of theirs reaches is listed also when it is owner public** (which also places it as class A), and with `followed` only what comes from what they follow. With them come **the packages the person has added** (`added`), which make a picture match From my packages (`JigsawSearch.matches`).
    */
-  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred">, following: Promise<Followed>, account?: string): Promise<{ listed: JigsawSummary[]; added: ReadonlySet<string>; followed: Followed }> {
+  private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred" | "followed">, following: Promise<Followed>, account?: string): Promise<{ listed: JigsawSummary[]; added: ReadonlySet<string>; followed: Followed }> {
     const { search, owners, favorites, roundsOf, packagesOf, playedCounts } = this.sources;
     // the page of one account: its front page and public pictures, those of its packages behind their tiles; the same for everybody, the owner too
     if (account) return { listed: (await search.ofOwner(account, SEARCH_MAX_READ)).filter((j) => JigsawVisibilities.listedAlone(j)), added: new Set(), followed: Follows.NOTHING };
@@ -77,7 +77,7 @@ export class FeedEngine {
     // with `starred`, only the pictures that have enough rounds for the star (the counts are of all the rounds, and kept for a short while)
     const counts = only.starred && playedCounts ? await playedCounts() : undefined;
     const starred = (j: JigsawSummary) => !only.starred || HomeFeed.roundsMark(counts?.get(j.id) ?? 0) !== undefined;
-    return { listed: listed.filter((j) => (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)) && starred(j)), added: got, followed };
+    return { listed: listed.filter((j) => (!only.favorites || favored.has(j.id)) && (!only.solved || solved.has(j.id)) && (!only.followed || Follows.isFrom(followed, j)) && starred(j)), added: got, followed };
   }
 
   /** What the person follows: nothing for nobody. */
@@ -98,7 +98,7 @@ export class FeedEngine {
   /** Fetch, allow and filter the pictures: all that match, the newest first. */
   private async found(me: string | undefined, query: JigsawQuery, following: Promise<Followed>, account?: string): Promise<{ items: JigsawSummary[]; followed: Followed }> {
     const { listed, added, followed } = await this.pictures(me, query, following, account);
-    return { items: listed.filter((j) => JigsawSearch.matches(j, query, added, followed)), followed };
+    return { items: listed.filter((j) => JigsawSearch.matches(j, query, added)), followed };
   }
 
   /** The counts of a filter, over what the home page shows: the pictures and the packages. */
@@ -106,7 +106,7 @@ export class FeedEngine {
     const following = this.followed(me);
     const [{ listed, added, followed }, packages] = await Promise.all([this.pictures(me, query, following), this.tiles(me, (tile) => tile.kind === "package", following)]);
     const found = packages.map((p) => p.tile as PackageItem);
-    return HomeFeed.counted(JigsawSearch.facets(listed, query, added, followed), found, query, this.followedTiles(found, followed));
+    return HomeFeed.counted(JigsawSearch.facets(listed, query, added), found, query, this.followedTiles(found, followed));
   }
 
   /** The packages that are there because their account is followed. */

@@ -18,6 +18,7 @@ import { Drop, MenuDrag, SIDES, Side, insideWindow } from './menu-drag';
 import { PlayMenuItem } from './menus';
 import { Tips } from '../tips';
 import { Home } from '../../app/home/home';
+import { ShareButton } from '../../app/jigsaw/share-button/share-button';
 
 /** the person has moved the menu at least once: its grip does not call for attention any more */
 const MOVED_KEY = 'play.helperMoved';
@@ -33,7 +34,7 @@ const ACCOUNT_PAGE = /^\/play\/account([/?#]|$)/;
  */
 @Component({
   selector: 'play-helper',
-  imports: [RouterLink, RouterLinkActive, TranslocoDirective, LanguageSelect, Home],
+  imports: [RouterLink, RouterLinkActive, TranslocoDirective, LanguageSelect, Home, ShareButton],
   providers: [provideTranslocoScope('play')],
   host: {
     class: 'play-helper',
@@ -96,6 +97,9 @@ export class Helper implements OnInit, OnDestroy {
   private readonly photoInput = viewChild<ElementRef<HTMLInputElement>>('photoInput');
 
   private readonly tips = inject(Tips);
+
+  /** what Share of the menu sends: the app itself, at the root of the site */
+  protected readonly appUrl = `${window.location.origin}/`;
 
   /** Show tips: the tips are turned on again and begin at the first. */
   protected showTips(): void {

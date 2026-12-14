@@ -7,10 +7,10 @@ export const JIGSAW_KINDS: readonly JigsawKind[] = ['picture', 'jigsaw'];
 
 /**
  * What the row "What it is" of a filter offers: the kinds of an entry, a package (a tile of the home page that holds pictures: it matches only when `package` is chosen or nothing is), `addedPackage`, **From my packages**: only the
- * pictures of the packages the person who asks has added, and `followed`, **From those I follow**: the pictures and packages of what that person follows (the service knows both, `JigsawSearch.matches`).
+ * pictures of the packages the person who asks has added (the service knows them, `JigsawSearch.matches`).
  */
-export type FilterKind = JigsawKind | 'package' | 'addedPackage' | 'followed';
-export const FILTER_KINDS: readonly FilterKind[] = ['picture', 'jigsaw', 'package', 'addedPackage', 'followed'];
+export type FilterKind = JigsawKind | 'package' | 'addedPackage';
+export const FILTER_KINDS: readonly FilterKind[] = ['picture', 'jigsaw', 'package', 'addedPackage'];
 
 /** How wide the stored picture of a picture entry is to begin with, in pixels (its height follows the shape of the picture). */
 export const PICTURE_DEFAULT_WIDTH = 1200;

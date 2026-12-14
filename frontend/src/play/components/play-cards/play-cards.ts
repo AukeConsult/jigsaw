@@ -136,6 +136,7 @@ export class PlayCards implements OnInit {
       this.view.favorites();
       this.view.solved();
       this.view.starred();
+      this.view.followed();
       this.language(); // (the words come only in the language that is chosen: another language asks for the page again)
       untracked(() => {
         if (this.started) void this.load(1);
@@ -183,7 +184,7 @@ export class PlayCards implements OnInit {
     this.page1.set(page === 1);
     this.loading.set(true);
     try {
-      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}) }; // only the favorites or the solved ones of the user, when the heart or the check says so (nobody plays: none, so everything)
+      const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}), ...(this.view.followed() ? { followed: true as const } : {}) }; // only the favorites, the solved or the followed ones of the user, when the heart, the check or the bookmark says so (nobody plays: none, so everything)
       const account = this.account();
       const found = await this.feed.home(
         account

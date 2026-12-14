@@ -23,14 +23,16 @@ export interface JigsawFilter {
   solved?: true;
   /** only the jigsaws that have been played in two rounds or more, the ones with the star (left out when it is not) */
   starred?: true;
+  /** only what the user follows (left out when it is not) */
+  followed?: true;
 }
 
 /** The parts of a filter, in the order a page shows them. */
 export type JigsawFilterField = keyof JigsawFilter;
-export const JIGSAW_FILTER_FIELDS: readonly JigsawFilterField[] = ['text', 'kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'favorites', 'solved', 'starred'];
+export const JIGSAW_FILTER_FIELDS: readonly JigsawFilterField[] = ['text', 'kinds', 'categories', 'sizes', 'difficulties', 'motives', 'owners', 'favorites', 'solved', 'starred', 'followed'];
 
 /** The lists of a filter that are chosen by ticking, with what can be ticked in each and the most that can be. */
-type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved' | 'starred'>;
+type TickedField = Exclude<JigsawFilterField, 'text' | 'favorites' | 'solved' | 'starred' | 'followed'>;
 const MOST: Record<TickedField, number> = { kinds: FILTER_KINDS.length, categories: SEARCH_MAX_CATEGORIES, sizes: SIZE_CLASSES.length, difficulties: DIFFICULTIES.length, motives: JigsawMotives.keys().length, owners: SEARCH_MAX_OWNERS };
 
 /** The rules of a filter of jigsaws: one place, so every page that has one (and its remembered choice) agrees. A filter is never changed: a choice gives a new one. */
@@ -42,7 +44,7 @@ export class JigsawFilters {
 
   /** Whether any choice is made. */
   static isOn(filter: JigsawFilter): boolean {
-    return filter.text.trim() !== '' || filter.kinds.length > 0 || filter.categories.length > 0 || filter.sizes.length > 0 || filter.difficulties.length > 0 || filter.motives.length > 0 || filter.owners.length > 0 || filter.favorites === true || filter.solved === true || filter.starred === true;
+    return filter.text.trim() !== '' || filter.kinds.length > 0 || filter.categories.length > 0 || filter.sizes.length > 0 || filter.difficulties.length > 0 || filter.motives.length > 0 || filter.owners.length > 0 || filter.favorites === true || filter.solved === true || filter.starred === true || filter.followed === true;
   }
 
   /** Whether this is chosen in the filter: a category counts as chosen when one of its sub-categories is. */
@@ -84,13 +86,14 @@ export class JigsawFilters {
       list(f.owners, MOST.owners, id) &&
       (f.favorites === undefined || f.favorites === true) &&
       (f.solved === undefined || f.solved === true) &&
-      (f.starred === undefined || f.starred === true)
+      (f.starred === undefined || f.starred === true) &&
+      (f.followed === undefined || f.followed === true)
     );
   }
 
   /** The filter as it is kept: only the known fields (a filter that was kept before the kinds or the motives had none gets them), and the two switches only when they are on. */
   static stored(filter: JigsawFilter): JigsawFilter {
-    return { text: filter.text, kinds: filter.kinds ?? [], categories: filter.categories, sizes: filter.sizes, difficulties: filter.difficulties, motives: filter.motives ?? [], owners: filter.owners, ...(filter.favorites ? { favorites: true } : {}), ...(filter.solved ? { solved: true } : {}), ...(filter.starred ? { starred: true } : {}) };
+    return { text: filter.text, kinds: filter.kinds ?? [], categories: filter.categories, sizes: filter.sizes, difficulties: filter.difficulties, motives: filter.motives ?? [], owners: filter.owners, ...(filter.favorites ? { favorites: true } : {}), ...(filter.solved ? { solved: true } : {}), ...(filter.starred ? { starred: true } : {}), ...(filter.followed ? { followed: true } : {}) };
   }
 
   /**
@@ -121,6 +124,7 @@ export class JigsawFilters {
       ...(filter.favorites ? { favorites: true as const } : {}),
       ...(filter.solved ? { solved: true as const } : {}),
       ...(filter.starred ? { starred: true as const } : {}),
+      ...(filter.followed ? { followed: true as const } : {}),
       page,
       ...(limit !== undefined ? { limit } : {}),
     };

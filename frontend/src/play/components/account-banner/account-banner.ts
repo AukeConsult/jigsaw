@@ -11,7 +11,7 @@ import { UserLevels } from '../../../app/models/shared/user-level';
 
 /**
  * The banner of an account, on the top of a page, under the menu: its picture (a person icon when it has none), its name, and the Share button, which shares the link to its own page (`SharePage.accountLink`: by the id, so a changed alias does not
- * break it). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself; on the user's own pages (`/play/mine/…`, `mine`) it has instead the ways to what others see of them.** Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`). All it shows, anybody may see already.
+ * break it). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself; on the user's own pages (`/play/mine/…`, `mine`) it has instead the ways to what others see of them, and under them the short address `/play/<alias>`** (it stops working when the alias is changed; Share does not). Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`). All it shows, anybody may see already.
  */
 @Component({
   selector: 'play-account-banner',
@@ -40,6 +40,8 @@ import { UserLevels } from '../../../app/models/shared/user-level';
               <a [routerLink]="['/play', account().username, 'rounds']">{{ t('play.allRounds') || 'Games' }}</a>
             }
           </nav>
+          <!-- the short address of the account, to read out or write down: /play/ and the alias, which goes to its pictures -->
+          <p class="tiny mb-0"><span class="text-body-secondary me-2">{{ t('play.owner.address') || 'Give others this address to show them your pictures:' }}</span><a [routerLink]="['/play', account().username]">{{ address() }}</a></p>
         } @else if (!mine() && account().bio) {
           <p class="mb-0">{{ account().bio }}</p>
         }
@@ -65,4 +67,6 @@ export class AccountBanner {
   /** only a publisher or an admin makes packages: nobody else has a way to a page of them */
   protected readonly publisher = computed(() => UserLevels.mayPublish(UserLevels.of(this.account())));
   protected readonly link = computed(() => SharePage.accountLink(window.location.origin, this.account().id));
+  /** as it is read: the alias as it is written, but for what would cut an address off (a space, `#`, `?`, `%`) */
+  protected readonly address = computed(() => `${window.location.host}/play/${this.account().username.replace(/[\s#?%]/g, (c) => encodeURIComponent(c))}`);
 }

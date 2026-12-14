@@ -373,11 +373,12 @@ export class PackageItem extends KeptItem {
   /**
    * **Whether the filter lets the package through.** It is looked for as a picture is: in one of the chosen categories (a category chosen finds its sub-categories too), with every word of the search text in its
    * words, in any language, and by who made it. It is a package, so **only when the kind Package is chosen or no kind is** (Picture and Ready jigsaw alone leave it out), and not when something is asked that a package can not have
-   * (a size, a difficulty, a motive difficulty, being a favorite, solved or starred).
+   * (a size, a difficulty, a motive difficulty, being a favorite, solved or starred). With only what is followed, its account has to be (`followed`).
    */
   override matchesFilter(filter: Partial<JigsawQuery>, followed = false): boolean {
     if (filter.favorites || filter.solved || filter.starred || filter.sizes?.length || filter.difficulties?.length || filter.motives?.length) return false;
-    if (filter.kinds?.length && !filter.kinds.includes('package') && !(followed && filter.kinds.includes('followed'))) return false;
+    if (filter.followed && !followed) return false;
+    if (filter.kinds?.length && !filter.kinds.includes('package')) return false;
     if (filter.owners?.length && !filter.owners.includes(this.data.ownerUid ?? NO_OWNER)) return false;
     const tags = JigsawIndex.tagsOf(this.data.categories);
     return (!filter.categories?.length || filter.categories.some((key) => tags.includes(key))) && FeedItems.matches(this.data, filter.text ?? '');

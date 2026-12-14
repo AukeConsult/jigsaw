@@ -8,7 +8,7 @@
 @if (docked()) {
   <!-- stuck to an edge: a bar along it. Across the top or the bottom the entries are side by side on one line, each icon with its word under it; down a side they are one under the other. It is moved by pressing anywhere on it: dragged away from its edge it is the small menu again. -->
   <div class="play-bar nav nav-pills menu-font gap-1" data-tip="menu" [class.align-items-center]="!upright()" [class.flex-column]="upright()" [class.flex-nowrap]="upright()" [class.h-100]="upright()" role="group" *transloco="let t">
-    @for (item of entries(); track item.route ?? item.toggle ?? (item.back ? 'back' : item.photo ? 'photo' : item.showTips ? 'tips' : 'language')) {
+    @for (item of entries(); track item.route ?? item.toggle ?? (item.back ? 'back' : item.photo ? 'photo' : item.showTips ? 'tips' : item.share ? 'share' : 'language')) {
       @let label = item.text || (item.key ? (t(item.key) || item.english) : '');
       @if (item.brand) {
         <app-home class="nav-link scaled" data-tip="home" />
@@ -29,6 +29,8 @@
         <button type="button" class="nav-link d-flex align-items-center gap-1" [title]="label" (click)="showTips()">
           <span class="menu-icon"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span><span class="fit-label" [class.menu-label]="!upright()">{{ label }}</span>
         </button>
+      } @else if (item.share) {
+        <app-share-button [url]="appUrl" name="Karin's jigsaw" subject="app" [icon]="item.icon" iconBox="menu-icon" [wordClass]="upright() ? 'fit-label' : 'fit-label menu-label'" look="nav-link d-flex align-items-center gap-1 w-100" />
       } @else if (item.language) {
         <app-language-select [inBar]="docked()" [wordUnder]="!upright()" />
       } @else if (item.route) {
@@ -44,7 +46,7 @@
   <!-- the menu: white, the entries one under the other (the entry of the page that is open is marked). The first row is the name of the app, and a grip on top shows that it can be moved: it is moved by pressing anywhere on it.
        The links are not draggable by the browser: its own drag of a link would cancel the move of the helper. -->
   <div class="list-group menu-font rounded-4 overflow-hidden shadow" data-tip="menu" role="group" *transloco="let t">
-    @for (item of entries(); track item.route ?? item.toggle ?? (item.back ? 'back' : item.photo ? 'photo' : item.showTips ? 'tips' : 'language')) {
+    @for (item of entries(); track item.route ?? item.toggle ?? (item.back ? 'back' : item.photo ? 'photo' : item.showTips ? 'tips' : item.share ? 'share' : 'language')) {
       @if (item.brand) {
         <!-- the way home: the logo and the name of the app -->
         <div class="list-group-item brand-item d-flex align-items-center">
@@ -68,6 +70,8 @@
         <button type="button" class="list-group-item list-group-item-action" (click)="showTips()">
           <span class="menu-icon me-2"><i class="bi" [class]="item.icon" aria-hidden="true"></i></span>{{ item.key ? (t(item.key) || item.english) : '' }}
         </button>
+      } @else if (item.share) {
+        <app-share-button class="list-group-item p-0" [url]="appUrl" name="Karin's jigsaw" subject="app" [icon]="item.icon" iconBox="menu-icon me-2" look="list-group-item list-group-item-action border-0 rounded-0" />
       } @else if (item.language) {
         <!-- the language of the app: the flag and name of the language in use, and the list one step down -->
         <app-language-select />

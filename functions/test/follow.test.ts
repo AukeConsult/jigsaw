@@ -122,13 +122,20 @@ describe("what a person follows", () => {
     expect((await call("get", "/jigsaw-follows/shown", "ann").expect(200)).body.pictures).toEqual([]);
   });
 
-  it("can be all the home page shows, From those I follow, and is counted", async () => {
+  it("can be all the home page shows: the bookmark", async () => {
     const { follow, home, call } = await setup();
     await follow("account", "bob").expect(204);
-    expect((await home("ann", "&kinds=followed")).sort()).toEqual(["front", "open", "summer"]);
-    const facets = (await call("get", "/jigsaw-search/facets", "ann").expect(200)).body;
-    expect(facets.kinds.followed).toBe(3); // two pictures and the package
-    expect(await home("cat", "&kinds=followed")).toEqual([]);
+    expect((await home("ann", "&followed=true")).sort()).toEqual(["front", "open", "summer"]); // not "cats": it is not followed
+    expect((await call("get", "/jigsaw-search/facets?followed=true", "ann").expect(200)).body.total).toBe(2); // the counts agree: two pictures
+    expect(await home("cat", "&followed=true")).toEqual([]); // follows nothing
+    expect(await home(undefined, "&followed=true")).toEqual([]); // nobody follows anything
+  });
+
+  it("has, under the bookmark, also the pictures of a package of a followed account", () => {
+    const followed = Follows.of([{ kind: "account", targetId: "bob" }, { kind: "picture", targetId: "cats" }]);
+    expect(Follows.isFrom(followed, { id: "in", ownerUid: "bob", visibility: "shared", packageId: "summer" })).toBe(true);
+    expect(Follows.isFrom(followed, { id: "cats", ownerUid: "cat", visibility: "shared" })).toBe(true);
+    for (const picture of [{ id: "in", ownerUid: "bob", visibility: "owner", packageId: "summer" }, { id: "in", ownerUid: "cat", packageId: "p" }, { id: "other", ownerUid: "cat" }]) expect(Follows.isFrom(followed, picture), JSON.stringify(picture)).toBe(false);
   });
 });
 

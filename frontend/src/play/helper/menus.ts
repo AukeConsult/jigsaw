@@ -43,6 +43,8 @@ export interface PlayMenuItem {
   readonly photo?: boolean;
   /** the entry is a button that turns the tips on again and begins their tour (`Tips.review`) */
   readonly showTips?: boolean;
+  /** the entry is the Share button, for the app itself: the address of the site, not of the page that is open */
+  readonly share?: boolean;
   /** the name the tips know the entry by (`data-tip` on it), when a tip points at it: a switch, the name of the app and Help have one without it (`Helper.tipOf`) */
   readonly tip?: string;
 }
@@ -114,6 +116,9 @@ const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/roun
 /** The entry to the help and the other info pages (the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help opens the help of the page that is open** (`help-pages.ts`), or the whole guide where a page has none of its own. */
 const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help', key: 'play.infoHelp', english: 'Help', help: true };
 
+/** **Share the app**, on the home page: the address of the site, to send to somebody who does not have it (`app-share-button`, which has the words). */
+const SHARE_APP: PlayMenuItem = { icon: 'bi-share', share: true };
+
 /** On the home page the help entry is Info and always opens the whole guide. */
 const HOME_INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/help', key: 'play.infoEntry', english: 'Info' };
 
@@ -179,8 +184,8 @@ export const ownerMenu: PlayMenu = (user, may) => [
   ...mainTail(user),
 ];
 
-/** The menu of the home page (the list), **the main menu**: the brand, the packages, the user's own pages and everybody's rounds (but its Preferences is the panel of the page, and its Help is Info, to the whole guide); for nobody the brand, Add picture and Rounds. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
-export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, HOME_INFO, ...mainTail(user)];
+/** The menu of the home page (the list), **the main menu**: the brand, the packages, the user's own pages and everybody's rounds (but its Preferences is the panel of the page, and its Help is Info, to the whole guide); for nobody the brand, Add picture and Rounds. **It alone has Share, of the app itself**, before Info. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
+export const listMenu: PlayMenu = (user) => [...mainEntries(user), HOME_PREFERENCES, SHARE_APP, HOME_INFO, ...mainTail(user)];
 
 /**
  * The menu of the info pages (`/play/info/...`): the way home (the brand) and every page of the info,

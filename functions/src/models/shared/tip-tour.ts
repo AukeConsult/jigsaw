@@ -26,7 +26,7 @@ export const TIP_STEPS = {
   packagesMenu: { icon: 'bi-box-seam', target: 'packages', english: 'Packages are collections of pictures that publishers offer, free or for a price. Open one to add it to yours.' },
   edges: { icon: 'bi-bounding-box', target: 'toggle-edges', english: 'Edges only shows just the corner and edge pieces in the scroller, so you can build the frame first.' },
   card: { icon: 'bi-image', target: 'card', english: 'Press a picture to play it as a puzzle.' },
-  quick: { icon: 'bi-heart', target: 'quick', english: 'Show only your favorites, the solved or the starred pictures, choose how big the tiles are, and open the filter with the funnel.' },
+  quick: { icon: 'bi-heart', target: 'quick', english: 'Show only your favorites, the solved or the starred pictures or what you follow, choose how big the tiles are, and open the filter with the funnel.' },
   mine: { icon: 'bi-person-lines-fill', target: 'mine', english: 'My stuff has your pictures, your games and your packages.' },
   add: { icon: 'bi-plus-lg', target: 'add', english: 'Add a picture of your own and make it a puzzle.' },
   startPlaying: { icon: 'bi-play-fill', target: 'start', english: 'Press Start playing to begin a game of this picture.' },

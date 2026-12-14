@@ -78,4 +78,12 @@ export class Follows {
     if (!JigsawVisibilities.listedAlone(item)) return false;
     return followed.accounts.has(item.ownerUid ?? '') || followed.pictures.has(item.id ?? '');
   }
+
+  /**
+   * **What the bookmark on the top of the home page shows: only what comes from what is followed.** As `reaches`, and besides it the pictures of a package of a followed account, which are listed at all only
+   * to who has added the package (its tile is then gone, and they are what there is of it).
+   */
+  static isFrom(followed: Followed, item: { id?: string; ownerUid?: string; visibility?: string; packageId?: string }): boolean {
+    return Follows.reaches(followed, item) || (!!item.packageId && !JigsawVisibilities.restricted(item.visibility) && followed.accounts.has(item.ownerUid ?? ''));
+  }
 }

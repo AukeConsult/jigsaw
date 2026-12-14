@@ -85,8 +85,6 @@ export class HomeFeed {
     const kinds = { ...facets.kinds };
     const seen = through({ kinds: undefined }).length;
     if (seen) kinds['package'] = (kinds['package'] ?? 0) + seen;
-    const theirs = through({ kinds: undefined }).filter((p) => followed.has(p.id)).length;
-    if (theirs) kinds['followed'] = (kinds['followed'] ?? 0) + theirs;
     const owners = facets.owners.map((owner) => ({ ...owner }));
     for (const p of through({ owners: undefined })) {
       const id = p.data.ownerUid ?? NO_OWNER;

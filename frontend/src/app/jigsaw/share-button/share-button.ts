@@ -48,6 +48,10 @@ export class ShareButton {
   readonly asLink = input(false);
   /** the classes of the button where the place gives it its look (empty: as the other inputs say) */
   readonly look = input('');
+  /** the button is an entry of a menu: the classes of the frame round its icon, which gives the icons of a menu one width (empty: no entry of a menu). It then has no look of a button, and its list opens beside it */
+  readonly iconBox = input('');
+  /** the classes of its words, where it is an entry of a menu */
+  readonly wordClass = input('');
   /** only the icon is shown (the words are the tooltip) */
   readonly iconOnly = input(false);
   /** the account has no name, so it shares nothing yet: the press asks to make an account instead */
@@ -112,7 +116,7 @@ export class ShareButton {
   protected async press(event: MouseEvent): Promise<void> {
     const button = event.currentTarget as HTMLElement; // (the event has no button any more once something has been waited for)
     if (this.needsAccount()) {
-      this.at.place(button);
+      this.at.place(button, !!this.iconBox());
       this.open.update((now) => !now);
       return;
     }
@@ -130,7 +134,7 @@ export class ShareButton {
     const handheld = platform === 'android' || platform === 'ios';
     if (handheld && dialog && (await this.fromDevice(data))) return;
     this.more.set(!handheld && dialog ? data : null);
-    this.at.place(button);
+    this.at.place(button, !!this.iconBox());
     this.services = ShareLinks.services(url, this.words() || title, handheld);
     this.copied.set(false);
     this.open.update((now) => !now);
