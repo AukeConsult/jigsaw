@@ -57,7 +57,7 @@
   "visibilitySharedSignIn": "公開を選ぶにはサインインしてください",
   "visibilityOwner": "非公開",
   "timed": "タイマー付き",
-  "timedHelp": "ゲームごとにかかった時間を時計で計ります。",
+  "timedHelp": "時計がゲームの時間を計ります。タイムがあれば、ほかの人にそのタイムを超えるチャレンジを送れます。",
   "description": "説明",
   "writtenIn": "名前と説明は{{language}}で書いてください。保存するときに翻訳されます。",
   "savedNote": "保存しました。",

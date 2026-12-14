@@ -44,7 +44,7 @@
   "visibilitySharedSignIn": "Kirjaudu valitaksesi Julkinen",
   "visibilityOwner": "Yksityinen",
   "timed": "Ajastettu",
-  "timedHelp": "Kello mittaa, kuinka kauan kukin peli kestää.",
+  "timedHelp": "Kello mittaa, kauanko peli kestää. Ajan avulla voit haastaa muut alittamaan sen.",
   "description": "Kuvaus",
   "writtenIn": "Kirjoita nimi ja kuvaus tällä kielellä: {{language}}. Ne käännetään, kun ne tallennetaan.",
   "savedNote": "Tallennettu.",

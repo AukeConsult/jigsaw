@@ -13,7 +13,7 @@ import { snapLevelOfJigsaw } from '../../../app/jigsaw/snap-level';
 import { SolvedService } from '../../../app/jigsaw/solved.service';
 import { pieceGrid } from '../../../app/models/shared/jigsaw';
 import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
-import { JigsawVisibilities } from '../../../app/models/shared/jigsaw-settings';
+import { Follows } from '../../../app/models/shared/follow';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
 import { RoundsStar } from '../rounds-star/rounds-star';
 import { SharePicture } from '../share-picture/share-picture';
@@ -83,8 +83,8 @@ export class PlayCard {
   /** the user has solved this jigsaw: a small mark in the corner of the picture says so */
   protected readonly isSolved = computed(() => this.solved.isSolved(this.jigsaw().id));
   protected readonly hearted = computed(() => !this.fromFeed() && this.favorites.available());
-  /** Follow beside the heart (in its corner where there is none): a picture of its own (in no package) that others may see, also for somebody with no account, who is then asked for one */
-  protected readonly followable = computed(() => !this.jigsaw().packageId && !JigsawVisibilities.restricted(this.jigsaw().visibility));
+  /** Follow beside the heart (in its corner where there is none): only on a picture worth following (`Follows.worthFollowing`: owner public, in no package), also for somebody with no account, who is then asked for one */
+  protected readonly followable = computed(() => Follows.worthFollowing(this.jigsaw()));
   protected readonly favorite = computed(() => this.favorites.isFavorite(this.jigsaw().id));
   protected readonly level = computed(() => snapLevelOfJigsaw(this.jigsaw()));
   /** the alias of the account the picture is from, or '' */

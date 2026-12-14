@@ -44,7 +44,7 @@
   "visibilitySharedSignIn": "Inicia sesión para elegir Pública",
   "visibilityOwner": "Privada",
   "timed": "Cronometrado",
-  "timedHelp": "Un reloj mide cuánto dura cada partida.",
+  "timedHelp": "Un reloj mide cuánto dura la partida. Con un tiempo puedes retar a otros a superarlo.",
   "description": "Descripción",
   "writtenIn": "Escribe el nombre y la descripción en {{language}}. Se traducen al guardarse.",
   "savedNote": "Guardado.",

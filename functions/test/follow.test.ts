@@ -132,6 +132,13 @@ describe("what a person follows", () => {
   });
 });
 
+describe("what is worth following by itself", () => {
+  it("is an owner public picture in no package: not one on the front page, private, hidden or of a package", () => {
+    expect(Follows.worthFollowing({ visibility: "shared" })).toBe(true);
+    for (const picture of [{}, { visibility: "everyone" }, { visibility: "owner" }, { visibility: "hidden" }, { visibility: "shared", packageId: "p" }]) expect(Follows.worthFollowing(picture), JSON.stringify(picture)).toBe(false);
+  });
+});
+
 describe("cleaning up", () => {
   it("takes every follow of a picture that is deleted", async () => {
     const { follow, follows, call, ids } = await setup();

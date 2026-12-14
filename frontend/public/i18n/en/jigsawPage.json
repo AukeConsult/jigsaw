@@ -32,7 +32,7 @@
   "snapTitle": "Snap",
   "snapHelp": "How close a piece must be to its place before it snaps in. Easy: from far away. Hard: only right next to it.",
   "roundWho": "Who sees the game",
-  "roundWhoHelp": "Private: listed for you only; a challenge still shows it. Otherwise it is listed for everyone.",
+  "roundWhoHelp": "Private: the game is only in your own list. If you send it as a challenge, those who get the link can see it too. Otherwise everyone can see it, with your name, once you have finished.",
   "challengeAll": "For the whole challenge",
   "challengeByMaker": "The challenge maker chooses"
 }

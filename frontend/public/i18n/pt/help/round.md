@@ -4,7 +4,7 @@ Veja a imagem e prepare um jogo.
 
 - Para uma imagem: escolha o número de **Peças** (de 24 a 1000), a facilidade com que uma peça encaixa (**Encaixe**: **Fácil**, **Médio** ou **Difícil**) e, se quiser, **Cronometrado**. Também a **Forma das peças**.
 - **Iniciar o jogo** abre o puzzle. Um jogo em curso pode ser continuado. Sem conta, ou sem nome, é-lhe primeiro perguntado se tem uma conta.
-- **Seguir** mantém a imagem na sua página inicial. Prima o nome por baixo da imagem para ver as imagens da conta.
+- **Seguir** mantém a imagem na sua página inicial. Prima o nome por baixo da imagem para ver as imagens da conta. Uma imagem da primeira página não tem botão de seguir: já lá está.
 - **Partilhar** envia a imagem a outras pessoas. Uma conta sem nome não partilha nada.
 - Por baixo estão os jogos feitos com esta imagem.
 - **Continuar** prossegue com um jogo seu. O jogo de outra pessoa aparece quando está terminado; os únicos jogos por terminar que vê são os seus. Se foi contra o relógio, o botão é **Aceitar desafio**: abre-se o desafio, e aí prima **Aceitar o desafio** para começar um jogo seu com as mesmas peças e a mesma dificuldade. Sem relógio é **Jogar este**: escolhe peças e dificuldade como de costume.

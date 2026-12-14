@@ -44,7 +44,7 @@
   "visibilitySharedSignIn": "Connectez-vous pour choisir Publique",
   "visibilityOwner": "Privée",
   "timed": "Chronométré",
-  "timedHelp": "Un chrono mesure la durée de chaque partie.",
+  "timedHelp": "Un chronomètre mesure la durée de la partie. Avec un temps, vous pouvez défier les autres de le battre.",
   "description": "Description",
   "writtenIn": "Écris le nom et la description en {{language}}. Ils sont traduits à l’enregistrement.",
   "savedNote": "Enregistré.",

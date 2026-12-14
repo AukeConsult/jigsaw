@@ -44,7 +44,7 @@
   "visibilitySharedSignIn": "Melde dich an, um Öffentlich zu wählen",
   "visibilityOwner": "Privat",
   "timed": "Mit Zeitmessung",
-  "timedHelp": "Eine Uhr misst, wie lange jedes Spiel dauert.",
+  "timedHelp": "Eine Uhr misst, wie lange das Spiel dauert. Mit einer Zeit kannst du andere herausfordern, sie zu schlagen.",
   "description": "Beschreibung",
   "writtenIn": "Schreibe Name und Beschreibung auf {{language}}. Beim Speichern werden sie übersetzt.",
   "savedNote": "Gespeichert.",

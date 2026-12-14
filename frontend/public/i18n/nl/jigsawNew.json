@@ -44,7 +44,7 @@
   "visibilitySharedSignIn": "Meld je aan om Openbaar te kiezen",
   "visibilityOwner": "Privé",
   "timed": "Met tijdmeting",
-  "timedHelp": "Een klok meet hoe lang elk spel duurt.",
+  "timedHelp": "Een klok meet hoe lang het spel duurt. Met een tijd kun je anderen uitdagen die te verslaan.",
   "description": "Beschrijving",
   "writtenIn": "Schrijf de naam en beschrijving in het {{language}}. Ze worden vertaald bij het opslaan.",
   "savedNote": "Opgeslagen.",

@@ -32,7 +32,7 @@
   "snapTitle": "Napsahdusetäisyys",
   "snapHelp": "Kuinka lähellä paikkaansa palan täytyy olla, ennen kuin se napsahtaa paikalleen. Helppo: kaukaa. Vaikea: vasta aivan vieressä.",
   "roundWho": "Kuka näkee pelin",
-  "roundWhoHelp": "Yksityinen: vain sinun listoillasi; haaste voi silti näyttää sen. Muuten se on kaikkien listoilla.",
+  "roundWhoHelp": "Yksityinen: peli on vain omassa listassasi. Jos lähetät sen haasteena, linkin saajatkin näkevät sen. Muuten kaikki näkevät sen ja nimesi, kun olet saanut sen valmiiksi.",
   "challengeAll": "Koskee koko haastetta",
   "challengeByMaker": "Haasteen tekijä valitsee"
 }

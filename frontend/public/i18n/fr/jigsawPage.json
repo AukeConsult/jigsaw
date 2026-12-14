@@ -32,7 +32,7 @@
   "snapTitle": "Aimantation",
   "snapHelp": "À quelle distance de sa place une pièce s'enclenche. Facile : de loin. Difficile : seulement tout près.",
   "roundWho": "Qui voit la partie",
-  "roundWhoHelp": "Privée : seulement dans vos listes ; un défi peut quand même la montrer. Sinon, elle figure dans les listes pour tous.",
+  "roundWhoHelp": "Privée : la partie n’est que dans votre propre liste. Si vous l’envoyez comme défi, ceux qui reçoivent le lien peuvent aussi la voir. Sinon, une fois terminée, tout le monde peut la voir, avec votre nom.",
   "challengeAll": "Pour tout le défi",
   "challengeByMaker": "C’est l’auteur du défi qui choisit"
 }

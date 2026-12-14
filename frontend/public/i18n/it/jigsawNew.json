@@ -57,7 +57,7 @@
   "visibilitySharedSignIn": "Accedi per scegliere Pubblica",
   "visibilityOwner": "Privata",
   "timed": "A tempo",
-  "timedHelp": "Un cronometro conta quanto dura ogni partita.",
+  "timedHelp": "Un orologio misura quanto dura la partita. Con un tempo puoi sfidare gli altri a batterlo.",
   "description": "Descrizione",
   "writtenIn": "Scrivi il nome e la descrizione in {{language}}. Vengono tradotti al salvataggio.",
   "savedNote": "Salvato.",

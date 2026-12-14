@@ -63,6 +63,14 @@ export class Follows {
   }
 
   /**
+   * **Whether a picture is worth following by itself** (its Follow button, its mark of a followed account, and the follow that playing it from a feed gives): it is owner public and in no package.
+   * One on the front page is on everybody's home page already, and a private or hidden one is not reached by following.
+   */
+  static worthFollowing(picture: { visibility?: string; packageId?: string }): boolean {
+    return JigsawVisibilities.listedAlone(picture) && !JigsawVisibilities.onFrontPage(picture.visibility);
+  }
+
+  /**
    * **Whether a picture or a package is on the follower's home page because of a follow**: the account it is from is followed, or (a picture) the picture itself. **Never a private or hidden one**: following gives
    * what is public and owner public, no more. A picture of a package is not reached this way: it is the package that is had or not.
    */

@@ -22,6 +22,7 @@ import { PlayChoice, Plays } from '../../../app/models/shared/play';
 import { PictureRounds } from '../../components/picture-rounds/picture-rounds';
 import { HaveAccount } from '../../components/have-account/have-account';
 import { FollowsService } from '../../../app/jigsaw/follows.service';
+import { Follows } from '../../../app/models/shared/follow';
 import { goBack } from '../../go-back';
 import { tr } from '../../../app/core/i18n';
 import { ViewPicture } from '../../components/view-picture/view-picture';
@@ -194,7 +195,7 @@ export class PlayRound implements OnInit {
   private async followFromFeed(): Promise<void> {
     const jigsaw = this.jigsaw();
     const me = this.users.acting()?.id;
-    if (!this.fromFeed || !jigsaw || !me || jigsaw.packageId || jigsaw.ownerUid === me) return;
+    if (!this.fromFeed || !jigsaw || !me || !Follows.worthFollowing(jigsaw) || jigsaw.ownerUid === me) return;
     await this.follows.set('picture', jigsaw.id, true);
   }
 

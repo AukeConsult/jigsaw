@@ -44,7 +44,7 @@
   "visibilitySharedSignIn": "Log på for at vælge Offentlig",
   "visibilityOwner": "Privat",
   "timed": "Tidtagning",
-  "timedHelp": "Et ur måler, hvor lang tid hvert spil tager.",
+  "timedHelp": "Et ur tager tid på spillet. Med en tid kan du udfordre andre til at slå den.",
   "description": "Beskrivelse",
   "writtenIn": "Skriv navnet og beskrivelsen på {{language}}. De oversættes, når de gemmes.",
   "savedNote": "Gemt.",

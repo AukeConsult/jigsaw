@@ -4,7 +4,7 @@ Se på bildet og gjør et spill klart.
 
 - For et bilde: Velg antall **Brikker** (fra 24 til 1000), hvor lett en brikke klikker på plass (**Snap-avstand**: **Lett**, **Middels** eller **Vanskelig**) og, hvis du vil, **Tidtaking**. Også **Form på brikkene**.
 - **Start spillet** åpner puslespillet. Et spill som pågår kan du fortsette. Uten konto, eller uten navn, blir du først spurt om du har en konto.
-- **Følg** holder bildet på forsiden din. Trykk på navnet under bildet for å se bildene til kontoen.
+- **Følg** holder bildet på forsiden din. Trykk på navnet under bildet for å se bildene til kontoen. Et bilde på forsiden har ingen følg-knapp: det er der allerede.
 - **Del** sender bildet til andre. En konto uten navn deler ingenting.
 - Under ligger spillene med bildet.
 - **Fortsett** går videre med et av spillene dine. En annen spillers spill vises når det er ferdig; de eneste uferdige spillene du ser, er dine egne. Ble det spilt på tid, er knappen **Ta utfordringen**: utfordringen åpnes, og der trykker du **Ta utfordringen** for å starte ditt eget spill med de samme brikkene og samme vanskelighetsgrad. Uten klokke er den **Spill dette**: du velger brikker og vanskelighetsgrad som vanlig.

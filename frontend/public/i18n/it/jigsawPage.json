@@ -32,7 +32,7 @@
   "snapTitle": "Aggancio",
   "snapHelp": "Quanto vicino al suo posto deve essere un pezzo perché si agganci. Facile: anche da lontano. Difficile: solo proprio accanto.",
   "roundWho": "Chi vede la partita",
-  "roundWhoHelp": "Privata: solo nei tuoi elenchi; una sfida può comunque mostrarla. Altrimenti compare negli elenchi per tutti.",
+  "roundWhoHelp": "Privata: la partita è solo nel tuo elenco. Se la invii come sfida, può vederla anche chi riceve il link. Altrimenti, quando l’hai finita, tutti possono vederla, con il tuo nome.",
   "challengeAll": "Per tutta la sfida",
   "challengeByMaker": "Sceglie chi ha creato la sfida"
 }

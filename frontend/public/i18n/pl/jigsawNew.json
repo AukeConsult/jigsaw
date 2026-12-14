@@ -57,7 +57,7 @@
   "visibilitySharedSignIn": "Zaloguj się, aby wybrać Publiczne",
   "visibilityOwner": "Prywatne",
   "timed": "Z zegarem",
-  "timedHelp": "Zegar liczy, ile trwa każda gra.",
+  "timedHelp": "Zegar mierzy, jak długo trwa gra. Mając czas, możesz wyzwać innych, by go pobili.",
   "description": "Opis",
   "writtenIn": "Napisz nazwę i opis w języku: {{language}}. Zostaną przetłumaczone przy zapisie.",
   "savedNote": "Zapisano.",

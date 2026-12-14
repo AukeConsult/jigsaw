@@ -44,7 +44,7 @@
   "visibilitySharedSignIn": "Logg på for å velge Offentlig",
   "visibilityOwner": "Privat",
   "timed": "Tidtaking",
-  "timedHelp": "En klokke måler hvor lang tid hvert spill tar.",
+  "timedHelp": "En klokke tar tiden på spillet. Med en tid kan du utfordre andre til å slå den.",
   "description": "Beskrivelse",
   "writtenIn": "Skriv navnet og beskrivelsen på {{language}}. De oversettes når de lagres.",
   "savedNote": "Lagret.",

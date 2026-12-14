@@ -57,7 +57,7 @@
   "visibilitySharedSignIn": "Sign in to choose Public",
   "visibilityOwner": "Private",
   "timed": "Timed",
-  "timedHelp": "A clock counts how long each game takes.",
+  "timedHelp": "A clock counts how long the game takes. With a time, you can challenge others to beat it.",
   "description": "Description",
   "writtenIn": "Write the name and description in {{language}}. They are translated when saved.",
   "savedNote": "Saved.",

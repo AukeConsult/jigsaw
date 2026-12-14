@@ -32,7 +32,7 @@
   "snapTitle": "Einrast-Abstand",
   "snapHelp": "Wie nah ein Teil an seinem Platz sein muss, bevor es einrastet. Leicht: schon von weitem. Schwer: erst ganz nah dran.",
   "roundWho": "Wer sieht das Spiel",
-  "roundWhoHelp": "Privat: nur in deinen Listen; eine Herausforderung kann es trotzdem zeigen. Sonst steht es für alle in den Listen.",
+  "roundWhoHelp": "Privat: Das Spiel steht nur in deiner eigenen Liste. Schickst du es als Herausforderung, kann es auch sehen, wer den Link bekommt. Sonst können es alle mit deinem Namen sehen, sobald du fertig bist.",
   "challengeAll": "Gilt für die ganze Herausforderung",
   "challengeByMaker": "Wer die Herausforderung gestellt hat, wählt"
 }

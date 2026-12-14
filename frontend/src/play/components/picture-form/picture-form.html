@@ -123,7 +123,7 @@
             <div>
               <div class="form-check form-switch mb-1">
                 <input id="play-timed" name="timed" class="form-check-input" type="checkbox" role="switch" [disabled]="!n.canChangePicture()" [checked]="n.choice.timed()" (change)="n.choice.timed.set($any($event.target).checked)">
-                <label class="form-check-label text-nowrap" [title]="t('jigsawNew.timedHelp') || 'A clock counts how long each round takes.'" for="play-timed"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ t('jigsawNew.timed') || 'Timed' }}</label>
+                <label class="form-check-label text-nowrap" [title]="t('jigsawNew.timedHelp') || 'A clock counts how long the game takes. With a time, you can challenge others to beat it.'" for="play-timed"><i class="bi bi-stopwatch me-1" aria-hidden="true"></i>{{ t('jigsawNew.timed') || 'Timed' }}</label>
               </div>
             </div>
           </div>

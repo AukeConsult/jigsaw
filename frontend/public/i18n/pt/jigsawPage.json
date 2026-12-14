@@ -32,7 +32,7 @@
   "snapTitle": "Encaixe",
   "snapHelp": "A que distância do lugar uma peça tem de estar para encaixar. Fácil: de longe. Difícil: só mesmo ao lado.",
   "roundWho": "Quem vê o jogo",
-  "roundWhoHelp": "Privada: só nas suas listas; um desafio ainda o pode mostrar. Caso contrário, aparece nas listas para todos.",
+  "roundWhoHelp": "Privada: o jogo está apenas na sua própria lista. Se o enviar como desafio, quem receber a ligação também o pode ver. Caso contrário, depois de o terminar, todos o podem ver, com o seu nome.",
   "challengeAll": "Para todo o desafio",
   "challengeByMaker": "Quem criou o desafio escolhe"
 }

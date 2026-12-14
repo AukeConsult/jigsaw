@@ -10,7 +10,8 @@ import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
 import { JigsawWords } from '../../../app/jigsaw/jigsaw-words.service';
 import { snapLevelOfJigsaw } from '../../../app/jigsaw/snap-level';
 import { pieceGrid } from '../../../app/models/shared/jigsaw';
-import { JigsawSpec, JigsawVisibilities } from '../../../app/models/shared/jigsaw-settings';
+import { Follows } from '../../../app/models/shared/follow';
+import { JigsawSpec } from '../../../app/models/shared/jigsaw-settings';
 import { RoundsStar } from '../rounds-star/rounds-star';
 import { SharePicture } from '../share-picture/share-picture';
 
@@ -47,6 +48,6 @@ export class ViewPicture {
     return grid.columns * grid.rows;
   });
   protected readonly level = computed(() => snapLevelOfJigsaw(this.jigsaw()));
-  /** Follow is offered for a picture of its own (in no package) that others may see */
-  protected readonly followable = computed(() => !this.jigsaw().packageId && !JigsawVisibilities.restricted(this.jigsaw().visibility));
+  /** Follow is offered for a picture worth following (`Follows.worthFollowing`: owner public, in no package) */
+  protected readonly followable = computed(() => Follows.worthFollowing(this.jigsaw()));
 }
