@@ -475,4 +475,18 @@ describe("a package and the places of its pictures", () => {
     // the places of the pictures are only looked in, never sent
     expect(JSON.stringify((await t.home()).entries)).not.toContain("pictureLocations");
   });
+
+  it("is on the map at those places, with the pictures everybody sees, whatever place is chosen", async () => {
+    const t = await setup();
+    const point = { lat: 26.5, lon: 74.6 };
+    await t.make("pub", "In Pushkar", { packageId: t.ids.winter, visibility: undefined, location: "IN", place: "Pushkar", point });
+    await t.make("pub", "Out in Pushkar", { visibility: "everyone", location: "IN", place: "Pushkar", point });
+    await t.make("pub", "Mine in Pushkar", { visibility: "owner", location: "IN", place: "Pushkar", point });
+    const pins = async (query = "") => (await t.call("get", `/jigsaw-search/facets?${query}`, "pub")).body.pins as unknown;
+    const there = { countries: [{ key: "IN", pictures: 1, packages: 1, point }], places: [{ key: "IN/Pushkar", pictures: 1, packages: 1, point }] };
+    expect(await pins()).toEqual(there);
+    expect(await pins("locations=FR")).toEqual(there);
+    // the rest of what is chosen narrows it
+    expect(await pins("categories=nature")).toEqual({ countries: [], places: [] });
+  });
 });

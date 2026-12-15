@@ -7,6 +7,7 @@ import { tr, translationsLoaded } from '../core/i18n';
 import { LanguageService } from '../core/language.service';
 import { FoundPlace } from '../models/shared/geocode';
 import { ContinentOf, GeoPoint, Located, Locations } from '../models/shared/location';
+import { MapPin } from '../models/shared/map-pins';
 import { PhotoPosition } from '../models/shared/photo-position';
 import { WorldMap, WorldMapData } from '../models/shared/world-map';
 import { JigsawService } from './jigsaw.service';
@@ -62,6 +63,12 @@ export class LocationService {
   label({ location, place, spot }: Located): string {
     if (!location) return '';
     return [spot, place, this.name(location)].filter(Boolean).join(', ');
+  }
+
+  /** What a circle of the map is called: "Oslo, Norway", or the country alone. */
+  pinName({ key }: Pick<MapPin, 'key'>): string {
+    const { code, place, spot } = Locations.split(key);
+    return this.label({ location: code, place, spot });
   }
 
   /** The map of the countries, read once. */

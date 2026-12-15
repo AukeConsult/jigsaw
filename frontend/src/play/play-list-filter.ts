@@ -4,6 +4,7 @@ import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
 import { LocationService } from '../app/jigsaw/location.service';
 import { PlayFeedFilters } from './play-feed-filters';
 import { Located } from '../app/models/shared/location';
+import { ListView } from './list-view';
 import { forgetPreference, readPreference, writePreference } from '../app/core/preferences';
 
 /** Where the app keeps what the picture list is filtered by, on the device (rule 12 of `CLAUDE.md`): a fast start, and it works when nobody plays. */
@@ -23,6 +24,12 @@ const SAVE_PAUSE_MS = 800;
 
 /** The question for the list: the filter, but without the user's own choices (favorites, solved, followed) when nobody acts, since they mean nothing then. */
 export const listQuestion = (filter: JigsawFilter, acting: boolean): JigsawFilter => (acting ? filter : { ...filter, favorites: undefined, solved: undefined, followed: undefined });
+
+/** The question of the home page: the filter, narrowed by the icons over the list (the heart, the check, the star, the bookmark and the box). */
+export function homeQuestion(filter: JigsawFilter, view: ListView): JigsawFilter {
+  const asked: JigsawFilter = { ...filter, ...(view.favorites() ? { favorites: true as const } : {}), ...(view.solved() ? { solved: true as const } : {}), ...(view.starred() ? { starred: true as const } : {}), ...(view.followed() ? { followed: true as const } : {}) };
+  return view.packages() ? JigsawFilters.packagesOnly(asked) : asked;
+}
 
 /**
  * **What the picture list is filtered by**: the preferences page sets it, the list reads it, and a picture that was just made adds its categories to it. It is kept on the device at once and, when a user plays, with the user in the

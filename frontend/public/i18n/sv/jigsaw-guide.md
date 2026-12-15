@@ -50,3 +50,4 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 - **Karin's jigsaw är inget kassaskåp.** En privat bild finns inte i andras listor, men den som har en direktlänk till den, eller till ett spel med den, kan se den, och en länk kan skickas vidare.
 - Du kan spela och lägga till bilder utan att ange namn. De sparas för den här webbläsaren och tas bort efter 30 dagar utan användning. Ange ditt namn för att behålla dem. Ett konto utan namn delar ingenting. Ett konto med namn är privat först när du har verifierat det med en inloggning.
 - Tryck på en bild på startsidan för att spela den. Vill du ändra en egen bild trycker du på **Redigera eller ta bort** på sidan som öppnas, eller hittar den under **Mina bilder**.
+- Kartikonen på startsidan visar var bilderna är från. Tryck på en cirkel med en siffra och välj **Visa de här bilderna**.

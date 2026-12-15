@@ -43,6 +43,7 @@
   "pictures": "Pictures: {{count}}",
   "packages": "Packages: {{count}}",
   "allOf": "All of {{name}}",
+  "showThese": "Show these pictures",
   "noPoint": "In {{name}} without an exact place: {{count}}",
   "tapCircle": "Tap a town or a spot.",
   "within": "Within {{km}} km of {{name}}",

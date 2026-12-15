@@ -1,17 +1,21 @@
 // **Where a picture (or a package) is from**: a property of its own, not a category. All optional, in **three levels**: the **location** (the code of a country, ISO 3166-1, or of a continent when the country is not
-// known), a **place** within a country (a region or a town) and a **spot** (a known spot, a street or a part of town; in the place, or straight in the country when it has no town); and a **point** (rounded to
-// about 10 km, which the circle search measures from). The names of countries and
+// known), a **place** within a country (a region or a town) and a **spot** (a known spot, a street or a part of town; in the place, or straight in the country when it has no town); and a **point** (kept to about
+// 10 metres, which the map shows and the circle search measures from; only one read from a photo's file is rough, `PhotoPosition`). The names of countries and
 // continents are not kept: the browser gives them in every language (`Intl.DisplayNames`). Which continent a country is in is the service's to say (`locale-data.ts`): nothing here keeps a list of countries.
 
 /** The continents as they are kept: the numbers of UN M49, and Antarctica, which has its two letters. */
 export const CONTINENTS = ['150', '142', '002', '003', '005', '009', 'AQ'] as const;
+
+/** How fine a point is kept, in decimals of a degree (4 is about 10 metres), and how rough one is that is read from a photo's file (1 is about 10 km). */
+export const POINT_DECIMALS = 4;
+export const PHOTO_DECIMALS = 1;
 
 /** The longest place. */
 export const PLACE_MAX = 60;
 /** The most places (continents, countries and places in a country) one search can ask for. */
 export const SEARCH_MAX_LOCATIONS = 10;
 
-/** A point on the earth, in degrees, rounded (`Locations.rounded`): nothing more exact is ever kept. */
+/** A point on the earth, in degrees, rounded (`Locations.rounded`): nothing finer than about 10 metres is ever kept. */
 export interface GeoPoint {
   lat: number;
   lon: number;
@@ -20,7 +24,7 @@ export interface GeoPoint {
 /** How many countries a filter lists until more are asked for. */
 export const COUNTRIES_LISTED = 5;
 
-/** The distances a circle search offers, in kilometres, and the one it begins with. Nothing nearer is offered: points are kept to about 10 km. */
+/** The distances a circle search offers, in kilometres, and the one it begins with. Nothing nearer is offered: a photo's point is only good to about 10 km. */
 export const AROUND_KM = [25, 100, 500] as const;
 export const AROUND_DEFAULT_KM = 100;
 
@@ -61,11 +65,18 @@ export class Locations {
     return typeof value === 'string' ? value.replace(/[,/]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, PLACE_MAX).trim() : '';
   }
 
-  /** The point rounded to one decimal (about 10 km), or undefined when it is no point on the earth. */
-  static rounded(point: unknown): GeoPoint | undefined {
+  /** The point rounded to so many decimals, or undefined when it is no point on the earth. */
+  static rounded(point: unknown, decimals = POINT_DECIMALS): GeoPoint | undefined {
     const { lat, lon } = (point ?? {}) as { lat?: unknown; lon?: unknown };
     if (typeof lat !== 'number' || typeof lon !== 'number' || !(Math.abs(lat) <= 90) || !(Math.abs(lon) <= 180)) return undefined;
-    return { lat: Math.round(lat * 10) / 10, lon: Math.round(lon * 10) / 10 };
+    const fine = 10 ** decimals;
+    return { lat: Math.round(lat * fine) / fine, lon: Math.round(lon * fine) / fine };
+  }
+
+  /** Whether a point says no more than a photo's does (or there is none): it can be some kilometres off. */
+  static isRough(point: GeoPoint | undefined): boolean {
+    const rough = Locations.rounded(point, PHOTO_DECIMALS);
+    return !rough || (rough.lat === point!.lat && rough.lon === point!.lon);
   }
 
   /** The reason what was sent is not allowed, or ''. Nothing sent is fine, and so is an empty text or null (it takes the thing away). */

@@ -4240,6 +4240,58 @@ body:has(.crop-backdrop, .location-map-backdrop) {
     overflow: hidden;
   }
 
+  // a card in the page instead of a window over it (under the icons of the home page, and under a picture): what the map lays out of itself stays inside it
+  &.is-inline {
+    width: 100%;
+    height: min(70dvh, 36rem);
+    isolation: isolate;
+
+    &.is-view {
+      height: min(55dvh, 26rem);
+    }
+  }
+
+  // where there are pictures and packages: a circle with how many, the ticked ones in the other colour
+  .location-map-dot {
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.4rem;
+    border: 2px solid var(--bs-white);
+    border-radius: 1rem;
+    background: var(--bs-primary);
+    color: var(--bs-white);
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+
+    &.is-chosen {
+      background: var(--bs-danger);
+      z-index: 1;
+    }
+  }
+
+  .location-map-dot-svg {
+    cursor: pointer;
+
+    circle {
+      fill: var(--bs-primary);
+      stroke: var(--bs-white);
+      stroke-width: 2px;
+      vector-effect: non-scaling-stroke;
+    }
+
+    text {
+      fill: var(--bs-white);
+      font-weight: bold;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    &.is-chosen circle {
+      fill: var(--bs-danger);
+    }
+  }
+
   // the map of streets and places (MapLibre draws it and its own buttons), and the wait for it
   .location-map-street-host {
     position: relative;

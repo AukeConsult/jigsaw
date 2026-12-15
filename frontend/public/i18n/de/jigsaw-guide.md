@@ -50,3 +50,4 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - **Karin's jigsaw ist kein Tresor.** Ein privates Bild steht nicht in den Listen anderer, aber wer einen direkten Link zu ihm oder zu einem Spiel damit hat, kann es sehen, und ein Link kann weitergegeben werden.
 - Du kannst ohne Angabe eines Namens spielen und Bilder hinzufügen. Sie werden für diesen Browser gespeichert und nach 30 Tagen ohne Nutzung entfernt. Gib deinen Namen an, um sie zu behalten. Ein Konto ohne Namen teilt nichts. Ein Konto mit Namen ist erst privat, wenn du es mit einer Anmeldung bestätigt hast.
 - Tippe auf der Startseite auf ein Bild, um es zu spielen. Um ein eigenes Bild zu ändern, tippe auf der Seite, die sich öffnet, auf **Bearbeiten oder löschen** oder suche es unter **Meine Bilder**.
+- Das Kartensymbol auf der Startseite zeigt, woher die Bilder sind. Tippe auf einen Kreis mit einer Zahl und wähle **Diese Bilder zeigen**.

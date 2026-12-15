@@ -1,3 +1,4 @@
+import { MapCounts } from './map-pins';
 import { JigsawCategories } from './category';
 import { Around, Located, Locations, SEARCH_MAX_LOCATIONS } from './location';
 import { JigsawTexts } from './jigsaw-texts';
@@ -137,6 +138,8 @@ export interface JigsawFacets {
   categories: Record<string, number>;
   /** by key of a location (`Locations.key`): the countries (and the continents pictures say on their own), and the places in the countries. A country counts the pictures in its places too */
   locations: Record<string, number>;
+  /** where the pictures and packages are, for the circles of the map: whatever is chosen of where they are from (only the counts of the home page's filter have it) */
+  pins?: MapCounts;
   /** only when a circle is asked for: by country, how many have no point, so no circle can find them, with the rest of the filter kept */
   unplaced?: Record<string, number>;
   sizes: Record<string, number>;

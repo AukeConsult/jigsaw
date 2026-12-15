@@ -50,3 +50,4 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 - **Karin's jigsaw ei ole kassakaappi.** Yksityinen kuva ei näy muiden listoilla, mutta se, jolla on suora linkki kuvaan tai sen peliin, voi nähdä sen, ja linkin voi välittää eteenpäin.
 - Voit pelata ja lisätä kuvia antamatta nimeä. Ne säilytetään tälle selaimelle ja poistetaan 30 päivän käyttämättömyyden jälkeen. Anna nimesi säilyttääksesi ne. Nimetön tili ei jaa mitään. Nimellinen tili on yksityinen vasta, kun olet vahvistanut sen kirjautumisella.
 - Paina etusivulla kuvaa pelataksesi sitä. Jos haluat muuttaa omaa kuvaasi, paina avautuvalla sivulla **Muokkaa tai poista** tai etsi se kohdasta **Omat kuvani**.
+- Etusivun karttakuvake näyttää, mistä kuvat ovat. Paina numeroitua ympyrää ja valitse **Näytä nämä kuvat**.

@@ -17,6 +17,7 @@ export * from './motive';
 export * from './location';
 export * from './world-map';
 export * from './map-names';
+export * from './map-pins';
 export * from './photo-position';
 export * from './language';
 export * from './locale';

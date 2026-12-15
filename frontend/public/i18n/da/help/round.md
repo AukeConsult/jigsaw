@@ -11,3 +11,4 @@ Se på billedet og gør et spil klar.
 - Vis spillene som liste eller som kort.
 - En admin sætter også **Klasse** (A, B eller C) på det, der er offentligt her, og ændrer **Navn og kategorier**. En administrator sætter det også på forsiden eller tager det af med **Forsiden**.
 - På et af dine egne spil sender **Send udfordring** en invitation. Den, der får linket, ser spillet og billedet og kan lægge det, også når de er private. Intet skjult kan deles: ingen skjulte billeder og ingen skjulte pakker. En konto uden navn deler ingenting. Kun et spil på tid har den.
+- Tryk på stedet under billedet for at se det på et kort.

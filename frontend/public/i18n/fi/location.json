@@ -43,6 +43,7 @@
   "pictures": "Kuvia: {{count}}",
   "packages": "Paketteja: {{count}}",
   "allOf": "Koko maa: {{name}}",
+  "showThese": "Näytä nämä kuvat",
   "noPoint": "{{name}}, ilman tarkkaa seutua: {{count}}",
   "tapCircle": "Napauta kaupunkia tai kohtaa.",
   "within": "Enintään {{km}} km: {{name}}",

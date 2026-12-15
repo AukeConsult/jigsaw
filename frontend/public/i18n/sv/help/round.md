@@ -11,3 +11,4 @@ Titta på bilden och gör ett spel klart.
 - Visa spelen som lista eller som kort.
 - En admin anger också **Klass** (A, B eller C) för det som är offentligt här och ändrar **Namn och kategorier**. En administratör lägger den också på förstasidan eller tar bort den med **Förstasidan**.
 - På ett eget spel skickar **Skicka utmaning** en inbjudan. Den som får länken ser spelet och bilden och kan lägga den, även när de är privata. Inget dolt kan delas: inga dolda bilder och inga dolda paket. Ett konto utan namn delar ingenting. Bara ett spel på tid har den.
+- Tryck på platsen under bilden för att se den på en karta.

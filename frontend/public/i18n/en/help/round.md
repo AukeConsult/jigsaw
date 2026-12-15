@@ -11,3 +11,4 @@ Look at the picture and get a game ready.
 - Show the games as a list or as cards.
 - An admin also sets the **Class** (A, B or C) of what is public here, and changes its **Name and categories**. An admin also puts it on the front page or takes it off with **Front page**.
 - On a game of your own, **Send challenge** sends an invitation. Whoever gets the link sees the game and its picture and can play it, also when they are private. Nothing hidden can be shared: no hidden picture and no hidden package. An account without a name shares nothing. Only a timed game has it.
+- Press the location under the picture to see it on a map.

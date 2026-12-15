@@ -34,8 +34,8 @@
       }
       @if (j.categories?.length) {
         <app-category-tags [keys]="j.categories" />
-        <app-location-tags [location]="j.location" [place]="j.place" [spot]="j.spot" />
       }
+      <app-location-tags [location]="j.location" [place]="j.place" [spot]="j.spot" [pressable]="true" [(open)]="mapOpen" />
       @if (j.author) {
         <span class="text-break"><i class="bi bi-person me-1" aria-hidden="true"></i><app-account-link [id]="j.ownerUid" [name]="j.author" /></span>
       }
@@ -44,4 +44,8 @@
       <p class="text-break mt-1 mb-0">{{ description }}</p>
     }
   </div>
+  <!-- where the picture is from, on the map (the location above was pressed) -->
+  @if (mapOpen() && j.location) {
+    <app-location-map class="d-block mb-3" [inline]="true" [viewOnly]="true" [chosen]="[j.location]" [point]="j.point" (closed)="mapOpen.set(false)" />
+  }
 </ng-container>

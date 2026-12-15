@@ -21,7 +21,7 @@ import { TileShapes } from '../../../app/models/shared/tile-shape';
 import { ListView } from '../../list-view';
 import { PlayFeedFilters } from '../../play-feed-filters';
 import { FeedFilters } from '../../../app/models/shared/feed-filter';
-import { PlayListFilter, listQuestion } from '../../play-list-filter';
+import { PlayListFilter, homeQuestion, listQuestion } from '../../play-list-filter';
 import { PlayCard } from '../play-card/play-card';
 
 /** how many pages are read on at most to find the tile that was pressed last */
@@ -207,11 +207,7 @@ export class PlayCards implements OnInit {
     try {
       const account = this.account();
       // the feed of an account is narrowed by what is kept for it, the home page by its filter and its icons (nobody plays: the heart, the check and the bookmark ask for nothing)
-      const home = (): JigsawFilter => {
-        const asked: JigsawFilter = { ...this.filter(), ...(this.view.favorites() ? { favorites: true as const } : {}), ...(this.view.solved() ? { solved: true as const } : {}), ...(this.view.starred() ? { starred: true as const } : {}), ...(this.view.followed() ? { followed: true as const } : {}) };
-        return this.view.packages() ? JigsawFilters.packagesOnly(asked) : asked;
-      };
-      const question = account ? FeedFilters.question(this.keptFilter(), this.keptOnly()) : home();
+      const question = account ? FeedFilters.question(this.keptFilter(), this.keptOnly()) : homeQuestion(this.filter(), this.view);
       const found = await this.feed.home({
         ...(JigsawFilters.query(listQuestion(question, !!this.users.acting()), page, this.pageSize) as JigsawSearchRequest),
         ...(account ? { account } : { seed: this.seed }),

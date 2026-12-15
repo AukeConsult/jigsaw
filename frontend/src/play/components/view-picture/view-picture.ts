@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
+import { LocationMap } from '../../../app/jigsaw/location-map/location-map';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
@@ -23,7 +24,7 @@ import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
  */
 @Component({
   selector: 'play-view-picture',
-  imports: [TranslocoDirective, RouterLink, DatePipe, ArrivingPicture, CategoryTags, LocationTags, SharePicture, RoundsStar, FollowButton, AccountLink],
+  imports: [TranslocoDirective, RouterLink, DatePipe, ArrivingPicture, CategoryTags, LocationTags, SharePicture, RoundsStar, FollowButton, AccountLink, LocationMap],
   providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawList'), provideTranslocoScope('jigsawLevels')],
   host: { class: 'd-block' },
   templateUrl: './view-picture.html',
@@ -38,6 +39,8 @@ export class ViewPicture {
 
   /** the picture could not be read (a jigsaw can be made without one) */
   protected readonly noPicture = signal(false);
+  /** the map of where it is from is shown (the location was pressed) */
+  protected readonly mapOpen = signal(false);
   protected readonly pictureUrl = computed(() => this.images.url(this.jigsaw()));
   protected readonly words = computed(() => this.texts.of(this.jigsaw()));
   protected readonly pieces = computed(() => {

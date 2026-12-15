@@ -33,7 +33,7 @@ We never sell your pictures ourselves, and we use them only to run the app. If y
 - pictures are stored with our hosting provider (Google Firebase),
 - besides the part you cut out, we keep the whole picture you added, so you can cut it again; only you and our administrators can see the whole picture (in an account without a sign-in, anyone who uses the account can see it), what the camera wrote into the file is not kept (except where a photo was taken, when you choose to use it: the country and a point rounded to about 10 km), and it is removed when you delete the picture,
 - a picture you add, private and hidden ones too, is sent to an AI service (OpenAI) to suggest a name, categories and where it is from, and its name and description to translate them into the other languages of the app,
-- the map you can choose a location on is from OpenStreetMap, served by OpenFreeMap: opening it fetches it from them,
+- the map of locations is from OpenStreetMap, served by OpenFreeMap: opening it fetches it from them,
 - words you search a place with, and a spot you tap on a map, are sent by our service to OpenStreetMap's search to find the place,
 - a picture you make public, share or put in a package can be seen and played by others,
 - when you play or add pictures without giving a name, we make an open guest account for your browser; nothing in it can be shared, and it may be removed with its games and pictures once it has not been used for 30 days,
@@ -83,4 +83,4 @@ If you believe a picture violates your rights, write to [karinauke2@gmail.com](m
 
 We may update these terms. The newest version is always in the app.
 
-*Last updated: 14 December 2026*
+*Last updated: 15 December 2026*

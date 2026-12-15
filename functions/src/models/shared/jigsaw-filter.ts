@@ -1,5 +1,6 @@
 import { JigsawCategories } from './category';
-import { Around, ContinentOf, Located, Locations, SEARCH_MAX_LOCATIONS } from './location';
+import { AROUND_KM, Around, ContinentOf, Located, Locations, SEARCH_MAX_LOCATIONS } from './location';
+import { MapPin } from './map-pins';
 import { FILTER_KINDS, FilterKind, JigsawKinds } from './jigsaw-kind';
 import { JigsawMotives, MotiveLevel } from './motive';
 import { DIFFICULTIES, Difficulty, JigsawQuery, JigsawSearch, NO_OWNER, SEARCH_MAX_CATEGORIES, SEARCH_MAX_OWNERS, SEARCH_MAX_TEXT, SIZE_CLASSES, SizeClass } from './jigsaw-search';
@@ -81,6 +82,12 @@ export class JigsawFilters {
     const now = filter[field] as string[];
     if (now.includes(value)) return { ...filter, [field]: now.filter((v) => v !== value) };
     return now.length >= MOST[field] ? filter : { ...filter, [field]: [...now, value] };
+  }
+
+  /** The filter with what a circle of the map stands for as the only choice of where from: its name, or a small circle round it when it has none. */
+  static atPin(filter: JigsawFilter, pin: MapPin): JigsawFilter {
+    if (pin.near && pin.point) return JigsawFilters.circled(filter, { point: pin.point, km: AROUND_KM[0] });
+    return { ...filter, around: undefined, locations: [pin.key] };
   }
 
   /** The filter with this circle searched in, or with none (null). A circle takes the place of the ticked places. */

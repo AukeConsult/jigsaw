@@ -50,3 +50,4 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 - **Karin's jigsaw nie jest sejfem.** Prywatny obrazek nie jest wymieniany innym na listach, ale każdy, kto ma bezpośredni link do niego albo do gry z nim, może go zobaczyć, a link można przekazać dalej.
 - Możesz grać i dodawać obrazki bez podawania imienia. Są przechowywane dla tej przeglądarki i usuwane po 30 dniach bez używania. Podaj imię, aby je zachować. Konto bez imienia niczego nie udostępnia. Konto z imieniem jest prywatne dopiero wtedy, gdy zweryfikujesz je logowaniem.
 - Na stronie głównej naciśnij obrazek, aby go ułożyć. Aby zmienić własny obrazek, naciśnij **Edytuj lub usuń** na stronie, która się otworzy, albo znajdź go w **Moje obrazki**.
+- Ikona mapy na stronie głównej pokazuje, skąd są obrazy. Naciśnij kółko z liczbą i wybierz **Pokaż te obrazy**.

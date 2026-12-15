@@ -33,7 +33,7 @@ Wir selbst verkaufen deine Bilder niemals und verwenden sie nur zum Betrieb der 
 - die Bilder werden bei unserem Hosting-Anbieter (Google Firebase) gespeichert,
 - bewahren wir außer dem Ausschnitt auch das ganze hinzugefügte Bild auf, damit du es neu zuschneiden kannst; nur du und unsere Administratoren können das ganze Bild sehen (in einem Konto ohne Anmeldung alle, die das Konto nutzen), was die Kamera in die Datei geschrieben hat, wird nicht gespeichert (außer dem Aufnahmeort, wenn du ihn verwenden willst: das Land und ein auf etwa 10 km gerundeter Punkt), und es wird entfernt, wenn du das Bild löschst,
 - ein hinzugefügtes Bild, auch ein privates oder verstecktes, wird an einen KI-Dienst (OpenAI) gesendet, der Name, Kategorien und Herkunftsort vorschlägt, und Name und Beschreibung, um sie in die anderen Sprachen der App zu übersetzen,
-- die Karte, auf der du einen Ort wählen kannst, stammt von OpenStreetMap und wird von OpenFreeMap geliefert: Beim Öffnen wird sie von dort geladen,
+- die Karte der Orte stammt von OpenStreetMap und wird von OpenFreeMap geliefert: Beim Öffnen wird sie von dort geladen,
 - Wörter, mit denen du nach einem Ort suchst, und ein auf einer Karte angetippter Punkt werden von unserem Dienst an die Suche von OpenStreetMap gesendet, um den Ort zu finden,
 - ein Bild, das du öffentlich machst, teilst oder in ein Paket legst, kann von anderen gesehen und gespielt werden,
 - wenn du ohne Angabe eines Namens spielst oder Bilder hinzufügst, legen wir für deinen Browser ein offenes Gastkonto an; daraus kann nichts geteilt werden, und es kann mit seinen Spielen und Bildern entfernt werden, wenn es 30 Tage nicht genutzt wurde,
@@ -83,4 +83,4 @@ Wenn du meinst, dass ein Bild deine Rechte verletzt, schreibe an [karinauke2@gma
 
 Wir können diese Bedingungen aktualisieren. Die neueste Fassung steht immer in der App.
 
-*Zuletzt aktualisiert: 14. Dezember 2026*
+*Zuletzt aktualisiert: 15. Dezember 2026*

@@ -33,7 +33,7 @@ Nunca vendemos nós próprios as suas imagens e só as usamos para fazer funcion
 - as imagens são guardadas no nosso fornecedor de alojamento (Google Firebase),
 - além da parte que recortou, guardamos a imagem inteira que adicionou, para a poder cortar de novo; só você e os nossos administradores podem ver a imagem inteira (numa conta sem início de sessão, qualquer pessoa que use a conta a pode ver), o que a câmara escreveu no ficheiro não é guardado (exceto onde uma foto foi tirada, quando escolhe usar isso: o país e um ponto arredondado a cerca de 10 km), e é removida quando elimina a imagem,
 - uma imagem que adicione, também as privadas e as ocultas, é enviada a um serviço de IA (OpenAI) para sugerir um nome, categorias e de onde é, e o seu nome e descrição para os traduzir para os outros idiomas da aplicação,
-- o mapa onde pode escolher um local é do OpenStreetMap e é fornecido pela OpenFreeMap: ao abri-lo, é obtido junto deles,
+- o mapa de locais é do OpenStreetMap e é fornecido pela OpenFreeMap: ao abri-lo, é obtido junto deles,
 - as palavras com que procura um local, e um ponto em que toca num mapa, são enviados pelo nosso serviço à pesquisa do OpenStreetMap para encontrar o local,
 - uma imagem que torne pública, partilhe ou ponha num pacote pode ser vista e jogada por outros,
 - quando joga ou adiciona imagens sem indicar um nome, criamos uma conta de convidado aberta para o seu navegador; nada nela pode ser partilhado e pode ser removida, com os seus jogos e imagens, depois de 30 dias sem ser usada,
@@ -83,4 +83,4 @@ Se acredita que uma imagem viola os seus direitos, escreva para [karinauke2@gmai
 
 Podemos atualizar estes termos. A versão mais recente está sempre na aplicação.
 
-*Última atualização: 14 de dezembro de 2026*
+*Última atualização: 15 de dezembro de 2026*

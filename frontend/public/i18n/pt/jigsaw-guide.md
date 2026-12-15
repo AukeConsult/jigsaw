@@ -50,3 +50,4 @@ Escolha sobre o que quer ler. O botão **Ajuda** numa página abre a ajuda dessa
 - **Karin's jigsaw não é um cofre.** Uma imagem privada não aparece listada para os outros, mas quem tiver uma ligação direta para ela, ou para um jogo dela, pode vê-la, e uma ligação pode ser reencaminhada.
 - Pode jogar e adicionar imagens sem indicar um nome. Ficam guardadas para este navegador e são removidas após 30 dias sem utilização. Indique o seu nome para as manter. Uma conta sem nome não partilha nada. Uma conta com nome só é privada depois de a verificar com um início de sessão.
 - Na página inicial, prima uma imagem para a jogar. Para alterar uma imagem sua, prima **Editar ou eliminar** na página que se abre ou encontre-a em **As minhas imagens**.
+- O ícone do mapa na página inicial mostra de onde são as imagens. Prima um círculo com um número e escolha **Mostrar estas imagens**.

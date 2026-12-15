@@ -11,3 +11,4 @@ Veja a imagem e prepare um jogo.
 - Mostre os jogos como lista ou como cartões.
 - Um administrador também define a **Classe** (A, B ou C) do que aqui é público e altera o seu **Nome e categorias**. Um administrador também a põe na página inicial ou a retira com **Página inicial**.
 - Num jogo seu, **Enviar desafio** envia um convite. Quem receber a ligação vê o jogo e a sua imagem e pode jogá-la, mesmo quando são privados. Nada de oculto pode ser partilhado: nem imagens ocultas nem pacotes ocultos. Uma conta sem nome não partilha nada. Só um jogo com relógio o tem.
+- Prima o local por baixo da imagem para o ver num mapa.

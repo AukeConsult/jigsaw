@@ -11,3 +11,4 @@ Katso kuvaa ja valmistele peli.
 - Näytä pelit luettelona tai kortteina.
 - Ylläpitäjä asettaa täällä myös julkisen sisällön **Luokan** (A, B tai C) ja muuttaa kohtaa **Nimi ja kategoriat**. Ylläpitäjä myös laittaa sen etusivulle tai poistaa sieltä valinnalla **Etusivu**.
 - Omassa pelissäsi **Lähetä haaste** lähettää kutsun. Linkin saaja näkee pelin ja kuvan ja voi koota sen, vaikka ne olisivat yksityisiä. Mitään piilotettua ei voi jakaa: ei piilotettuja kuvia eikä piilotettuja paketteja. Nimetön tili ei jaa mitään. Se on vain pelissä, jossa on kello.
+- Paina kuvan alla olevaa sijaintia nähdäksesi sen kartalla.

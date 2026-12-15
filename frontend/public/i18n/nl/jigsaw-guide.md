@@ -50,3 +50,4 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 - **Karin's jigsaw is geen kluis.** Een privé-afbeelding staat niet in de lijsten van anderen, maar wie een directe link naar de afbeelding of naar een spel ermee heeft, kan haar zien, en een link kan worden doorgestuurd.
 - Je kunt spelen en afbeeldingen toevoegen zonder je naam op te geven. Ze worden voor deze browser bewaard en na 30 dagen zonder gebruik verwijderd. Geef je naam om ze te houden. Een account zonder naam deelt niets. Een account met een naam is pas privé nadat je het met een login hebt bevestigd.
 - Druk op de startpagina op een afbeelding om haar te spelen. Wil je een eigen afbeelding wijzigen, druk dan op **Bewerken of verwijderen** op de pagina die opengaat, of zoek haar onder **Mijn afbeeldingen**.
+- Het kaartpictogram op de startpagina laat zien waar de afbeeldingen vandaan komen. Druk op een cirkel met een getal en kies **Deze afbeeldingen tonen**.

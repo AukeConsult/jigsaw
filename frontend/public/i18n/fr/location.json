@@ -43,6 +43,7 @@
   "pictures": "Images : {{count}}",
   "packages": "Lots : {{count}}",
   "allOf": "Tout le pays : {{name}}",
+  "showThese": "Voir ces images",
   "noPoint": "{{name}}, sans endroit précis : {{count}}",
   "tapCircle": "Touchez une ville ou un point.",
   "within": "À moins de {{km}} km de {{name}}",

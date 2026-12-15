@@ -43,6 +43,7 @@
   "pictures": "画像：{{count}}",
   "packages": "パッケージ：{{count}}",
   "allOf": "{{name}}全体",
+  "showThese": "この画像を表示",
   "noPoint": "{{name}}で正確な場所がないもの：{{count}}",
   "tapCircle": "町か地点をタップしてください。",
   "within": "{{name}}から{{km}} km以内",

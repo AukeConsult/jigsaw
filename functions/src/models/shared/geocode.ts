@@ -5,6 +5,8 @@ import { Located, Locations } from './location';
 
 /** The longest text that is searched for: a street, a town and a country fit in it. */
 export const SEARCH_WORDS_MAX = 100;
+/** How far from a point that is there already (which can be a rough one) a place of the same name can be and still be it, in kilometres. */
+export const SAME_PLACE_KM = 50;
 /** The most matches that are listed. */
 export const PLACES_FOUND_MAX = 8;
 
@@ -59,6 +61,17 @@ export class Geocoded {
     const kept: FoundPlace = Locations.kept({ location, place, spot, point });
     const detail = [address['county'], address['state']].map((value) => Locations.tidyPlace(value)).find((value) => value && !same(value, kept.place) && !same(value, kept.spot));
     return detail ? { ...kept, detail } : kept;
+  }
+
+  /**
+   * The point of what is written, among what a search of it found: the first in its country, or, when it has a point already (a photo's, or the town's), the nearest to that one and none that is far from it
+   * (another place of the same name). Undefined when nothing found says one.
+   */
+  static pointOf(found: readonly FoundPlace[], written: Located): Located['point'] {
+    const there = found.filter((one) => one.location === written.location && one.point).map((one) => one.point!);
+    const from = written.point;
+    if (!from) return there[0];
+    return there.map((point) => ({ point, away: Locations.distanceKm(from, point) })).filter(({ away }) => away <= SAME_PLACE_KM).sort((a, b) => a.away - b.away)[0]?.point;
   }
 
   /** The matches of a search: each once, the best first as the search gave them, and the detail only where two would look the same without it. Those still in other letters are left out, unless all are, and so are stops and platforms. */

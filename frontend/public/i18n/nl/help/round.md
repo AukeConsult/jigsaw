@@ -11,3 +11,4 @@ Bekijk de afbeelding en maak een spel klaar.
 - Toon de spellen als lijst of als kaarten.
 - Een admin stelt hier ook de **Klasse** (A, B of C) van wat openbaar is in en wijzigt **Naam en categorieën**. Een admin zet het ook op de startpagina of haalt het eraf met **Startpagina**.
 - Bij een eigen spel verstuurt **Uitdaging sturen** een uitnodiging. Wie de link krijgt, ziet het spel en de afbeelding en kan de afbeelding leggen, ook als ze privé zijn. Niets verborgens kan worden gedeeld: geen verborgen afbeeldingen en geen verborgen pakketten. Een account zonder naam deelt niets. Alleen een spel met klok heeft die.
+- Druk op de locatie onder de afbeelding om die op een kaart te zien.

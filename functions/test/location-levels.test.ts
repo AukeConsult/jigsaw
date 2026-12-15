@@ -11,7 +11,7 @@ const karlJohan = { location: "NO", place: "Oslo", spot: "Karl Johans gate" };
 
 describe("a location in three levels", () => {
   it("keeps a spot in a town, or straight in the country, and never one that only says the town again", () => {
-    expect(Locations.kept({ ...karlJohan, point: { lat: 59.91, lon: 10.74 } })).toEqual({ ...karlJohan, point: { lat: 59.9, lon: 10.7 } });
+    expect(Locations.kept({ ...karlJohan, point: { lat: 59.912345, lon: 10.741234 } })).toEqual({ ...karlJohan, point: { lat: 59.9123, lon: 10.7412 } });
     expect(Locations.kept({ location: "NO", spot: "Preikestolen" })).toEqual({ location: "NO", spot: "Preikestolen" });
     expect(Locations.kept({ location: "NO", place: "Oslo", spot: "oslo" })).toEqual({ location: "NO", place: "Oslo" });
     expect(Locations.kept({ location: "150", spot: "Alps" })).toEqual({ location: "150" });
@@ -76,7 +76,7 @@ describe("a location in three levels", () => {
     expect(Classifications.fillLocation({ location: "NO", place: "Oslo" }, found)).toEqual({ spot: "Karl Johans gate", point: found.point });
     expect(Classifications.fillLocation({ location: "NO", place: "Bergen" }, found)).toEqual({});
     expect(Classifications.fillLocation({ location: "NO", spot: "Grünerløkka" }, found)).toEqual({});
-    expect(Classifications.readWhere({ country: "no", place: "Oslo", spot: "Karl Johans gate", latitude: 59.91, longitude: 10.74 })).toEqual(found);
+    expect(Classifications.readWhere({ country: "no", place: "Oslo", spot: "Karl Johans gate", latitude: 59.9, longitude: 10.7 })).toEqual(found);
   });
 });
 
@@ -85,7 +85,7 @@ const oslo = { road: "Karl Johans gate", suburb: "Sentrum", city: "Oslo", county
 
 describe("what the map search answers", () => {
   it("is a street in its town", () => {
-    expect(Geocoded.read(entry({ addresstype: "road", name: "Karl Johans gate", address: oslo }))).toEqual({ ...karlJohan, point: { lat: 59.9, lon: 10.7 } });
+    expect(Geocoded.read(entry({ addresstype: "road", name: "Karl Johans gate", address: oslo }))).toEqual({ ...karlJohan, point: { lat: 59.913, lon: 10.739 } });
   });
 
   it("is a town or a region by itself, with what tells it apart", () => {
@@ -208,9 +208,31 @@ describe("what a place kept before the levels most likely is", () => {
   const street: import("../src/models/shared/geocode").FoundPlace = { location: "NO", place: "Oslo", spot: "Karl Johans gate", point: at(59.9, 10.7) };
   const other = { ...street, place: "Moss", point: at(59.4, 10.7) };
 
-  it("gives a spot its town, keeping its spelling and point", () => {
+  it("gives a place with a rough point its own, keeping what it is called", () => {
+    const farm = { location: "NO", place: "Drammen", spot: "Gulskogen gård", point: at(59.7, 10.2) };
+    const found = { location: "NO", place: "Drammen", spot: "Gulskogen Gård", point: at(59.7458, 10.1631) };
+    expect(proposal(farm, [found])).toEqual({ to: { ...farm, point: found.point }, note: "a spot: gets its own point" });
+    expect(proposal({ location: "NO", place: "Drammen", point: at(59.7, 10.2) }, [{ location: "NO", place: "Drammen", point: at(59.7441, 10.2045) }]).to).toEqual({ location: "NO", place: "Drammen", point: at(59.7441, 10.2045) });
+    expect(proposal(farm, [{ ...found, point: at(69, 19) }]).note).toContain("CHECK");
+  });
+
+  it("knows a rough point from one that says where", () => {
+    expect([undefined, at(59.7, 10.2), at(59, 10)].map((point) => Locations.isRough(point))).toEqual([true, true, true]);
+    expect(Locations.isRough(at(59.7458, 10.2))).toBe(false);
+  });
+
+  it("finds the point of what is written: the nearest to a rough one, and none that is far from it", () => {
+    const near = { ...street, point: at(59.91, 10.74) };
+    const far = { ...street, place: "Moss", point: at(59.43, 10.66) };
+    expect(Geocoded.pointOf([far, near], { location: "NO", spot: "Karl Johans gate" })).toEqual(far.point); // nothing to measure from: the first
+    expect(Geocoded.pointOf([far, near], { location: "NO", point: at(59.9, 10.7) })).toEqual(near.point);
+    expect(Geocoded.pointOf([near], { location: "NO", point: at(69, 19) })).toBeUndefined();
+    expect(Geocoded.pointOf([near], { location: "IT" })).toBeUndefined();
+  });
+
+  it("gives a spot its town, keeping its spelling", () => {
     expect(proposal({ location: "NO", place: "karl johans gate" }, [street])).toEqual({ to: { location: "NO", place: "Oslo", spot: "karl johans gate", point: at(59.9, 10.7) }, note: "a spot in Oslo" });
-    expect(proposal({ location: "NO", place: "Karl Johans gate", point: at(59.4, 10.6) }, [street, other]).to).toMatchObject({ place: "Moss", point: at(59.4, 10.6) });
+    expect(proposal({ location: "NO", place: "Karl Johans gate", point: at(59.4, 10.6) }, [street, other]).to).toMatchObject({ place: "Moss", point: at(59.4, 10.7) }); // the spot's own point
   });
 
   it("leaves a town as it is", () => {

@@ -11,3 +11,4 @@ Regarde l’image et prépare une partie.
 - Affichez les parties en liste ou en cartes.
 - Un admin définit aussi ici la **Classe** (A, B ou C) de ce qui est public et modifie **Nom et catégories**. Un admin la met aussi sur la page d’accueil ou l’en retire avec **Page d’accueil**.
 - Sur une de vos parties, **Envoyer un défi** envoie une invitation. La personne qui reçoit le lien voit la partie et l’image et peut la reconstituer, même quand elles sont privées. Rien de masqué ne peut être partagé : ni image masquée ni paquet masqué. Un compte sans nom ne partage rien. Seule une partie chronométrée le propose.
+- Appuie sur le lieu sous l’image pour le voir sur une carte.

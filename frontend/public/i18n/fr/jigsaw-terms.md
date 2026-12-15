@@ -33,7 +33,7 @@ Nous ne vendons jamais vos images nous-mêmes et nous ne les utilisons que pour 
 - les images sont stockées chez notre hébergeur (Google Firebase),
 - en plus du cadrage, nous conservons l’image entière que vous avez ajoutée, pour que vous puissiez la recadrer ; vous seul et nos administrateurs pouvez la voir en entier (dans un compte sans connexion, quiconque utilise le compte le peut), ce que l’appareil photo a inscrit dans le fichier n’est pas gardé (sauf le lieu de prise de vue, quand vous choisissez de l’utiliser : le pays et un point arrondi à environ 10 km), et elle est supprimée quand vous supprimez l’image,
 - une image ajoutée, même privée ou masquée, est envoyée à un service d’IA (OpenAI) qui propose un nom, des catégories et le lieu d’origine, de même que son nom et sa description pour les traduire dans les autres langues de l’application,
-- la carte sur laquelle tu peux choisir un lieu vient d’OpenStreetMap et est fournie par OpenFreeMap : l’ouvrir la charge depuis leurs serveurs,
+- la carte des lieux vient d’OpenStreetMap et est fournie par OpenFreeMap : l’ouvrir la charge depuis leurs serveurs,
 - les mots avec lesquels tu cherches un lieu, et un point touché sur une carte, sont envoyés par notre service à la recherche d’OpenStreetMap pour trouver le lieu,
 - une image que vous rendez publique, partagez ou placez dans un lot peut être vue et jouée par d’autres,
 - lorsque vous jouez ou ajoutez des images sans donner de nom, nous créons un compte invité ouvert pour votre navigateur ; rien n’y peut être partagé, et il peut être supprimé avec ses parties et ses images après 30 jours sans utilisation,
@@ -83,4 +83,4 @@ Si vous estimez qu’une image viole vos droits, écrivez à [karinauke2@gmail.c
 
 Nous pouvons mettre à jour ces conditions. La version la plus récente se trouve toujours dans l’application.
 
-*Dernière mise à jour : 14 décembre 2026*
+*Dernière mise à jour : 15 décembre 2026*

@@ -63,7 +63,7 @@
       </fieldset>
     }
     @if (mapOpen()) {
-      <app-location-map [chosen]="mapChosen()" [available]="mapAvailable()" [count]="countCircle" [around]="filter().around" [keys]="filter().locations" (circled)="circle($event)" (ticked)="togglePlace($event)" (closed)="mapOpen.set(false)" />
+      <app-location-map [chosen]="mapChosen()" [available]="mapAvailable()" [count]="countCircle" [around]="filter().around" [keys]="filter().locations" [pins]="facets()?.pins ?? null" (showPlace)="showPlace($event)" (circled)="circle($event)" (ticked)="togglePlace($event)" (closed)="mapOpen.set(false)" />
     }
   }
   @if (shownMotives().length) {

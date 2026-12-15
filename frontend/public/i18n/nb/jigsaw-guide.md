@@ -50,3 +50,4 @@ Velg hva du vil lese om. **Hjelp**-knappen på en side åpner hjelpen for den si
 - **Karin's jigsaw er ikke en safe.** Et privat bilde står ikke i andres lister, men den som har en direkte lenke til det, eller til et spill med det, kan se det, og en lenke kan sendes videre.
 - Du kan spille og legge til bilder uten å oppgi navn. De lagres for denne nettleseren, og fjernes etter 30 dager uten bruk. Oppgi navnet ditt for å beholde dem. En konto uten navn deler ingenting. En konto med navn er privat først når du har bekreftet den med en innlogging.
 - Trykk på et bilde på forsiden for å spille det. Vil du endre et eget bilde, trykker du **Rediger eller slett** på siden som åpnes, eller finner det under **Mine bilder**.
+- Kartikonet på forsiden viser hvor bildene er fra. Trykk på en sirkel med et tall og velg **Vis disse bildene**.

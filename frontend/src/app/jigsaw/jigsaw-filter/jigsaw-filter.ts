@@ -9,6 +9,7 @@ import { LocationMap } from '../location-map/location-map';
 import { LocationService } from '../location.service';
 import { FILTER_KINDS } from '../../models/shared/jigsaw-kind';
 import { JigsawFilter, JigsawFilterField, JigsawFilters } from '../../models/shared/jigsaw-filter';
+import { MapPin } from '../../models/shared/map-pins';
 import { MOTIVES } from '../../models/shared/motive';
 import { JigsawFacets, NO_OWNER, SEARCH_MAX_OWNERS } from '../../models/shared/jigsaw-search';
 
@@ -177,6 +178,12 @@ export class JigsawFilterBar {
   /** "Use it" on the map: the circle is searched in, and the map is closed */
   protected circle(around: Around): void {
     this.filter.set(JigsawFilters.circled(this.filter(), around));
+    this.mapOpen.set(false);
+  }
+
+  /** "Show these pictures" of a circle of the map: its place is the choice of where from, and the map is closed */
+  protected showPlace(pin: MapPin): void {
+    this.filter.set(JigsawFilters.atPin(this.filter(), pin));
     this.mapOpen.set(false);
   }
 

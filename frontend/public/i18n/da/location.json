@@ -43,6 +43,7 @@
   "pictures": "Billeder: {{count}}",
   "packages": "Pakker: {{count}}",
   "allOf": "Hele {{name}}",
+  "showThese": "Vis disse billeder",
   "noPoint": "I {{name}} uden nøjagtigt sted: {{count}}",
   "tapCircle": "Tryk på en by eller et punkt.",
   "within": "Inden for {{km}} km fra {{name}}",

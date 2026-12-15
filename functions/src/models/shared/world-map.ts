@@ -2,6 +2,7 @@
 // that a location is chosen on, and to say which country the position in a photo is in (on the person's own device, so the position is sent nowhere until they say so).
 
 import { GeoPoint } from './location';
+import { MapBox } from './map-pins';
 
 export interface WorldMapData {
   /** each country with its code and its outlines, every outline as `[lon, lat, lon, lat, …]` in degrees */
@@ -25,6 +26,19 @@ export class WorldMap {
       }
     }
     return best?.c ?? null;
+  }
+
+  /** The box round the biggest part of a country (not round all of it: islands far away would make it as wide as an ocean); undefined for a country that has no outline. */
+  static box(map: WorldMapData, code: string): MapBox | undefined {
+    let best: { box: MapBox; size: number } | undefined;
+    for (const ring of map.countries.filter((country) => country.c === code).flatMap((country) => country.r)) {
+      const xs = ring.filter((_, i) => i % 2 === 0);
+      const ys = ring.filter((_, i) => i % 2 === 1);
+      const box = { west: Math.min(...xs), south: Math.min(...ys), east: Math.max(...xs), north: Math.max(...ys) };
+      const size = (box.east - box.west) * (box.north - box.south);
+      if (!best || size > best.size) best = { box, size };
+    }
+    return best?.box;
   }
 
   /** Whether the outline holds the point (a ray from the point crosses it an odd number of times). */

@@ -20,16 +20,18 @@ import { PlayFilterChoices } from '../../components/filter-choices/filter-choice
 import { PlayListFilter } from '../../play-list-filter';
 import { ShowingOnly } from '../../components/showing-only/showing-only';
 import { Funnel } from '../../components/funnel/funnel';
+import { MapSwitch } from '../../../app/jigsaw/map-switch/map-switch';
+import { PlayHomeMap } from '../../components/home-map/home-map';
 import { ListView } from '../../list-view';
 
 /**
- * The page of the route `/list`, the home page: the picture list, as the cards of the jigsaws, newest first (the component `play-cards`), with **quick choices above it, only icons: the heart that lists only the favorites (`app-favorites-switch`), the green check that lists only the solved ones (`app-solved-switch`), the star (`app-starred-switch`), the bookmark that lists only what is followed (`app-followed-switch`), the box that lists only the packages (`app-packages-switch`), how much the tiles tell (`app-tile-details-switch`), the tile size (`app-tile-size-switch`) and the funnel that opens the filter as a dropdown under them (`play-filter-choices`, the same choices as the Filter page; open or closed is kept on the device, `play.filterOpen`)**, and, on the top, **the band of the rounds that are going** (`app-my-rounds`: only the rounds that are
+ * The page of the route `/list`, the home page: the picture list, as the cards of the jigsaws, newest first (the component `play-cards`), with **quick choices above it, only icons: the heart that lists only the favorites (`app-favorites-switch`), the green check that lists only the solved ones (`app-solved-switch`), the star (`app-starred-switch`), the bookmark that lists only what is followed (`app-followed-switch`), the box that lists only the packages (`app-packages-switch`), how much the tiles tell (`app-tile-details-switch`), the tile size (`app-tile-size-switch`), the funnel that opens the filter as a dropdown under them (`play-filter-choices`, the same choices as the Filter page; open or closed is kept on the device, `play.filterOpen`) and the map of where the pictures and packages are, opened under them the same way (`play-home-map`, `play.mapOpen`)**, and, on the top, **the band of the rounds that are going** (`app-my-rounds`: only the rounds that are
  * going, each a picture that opens its puzzle). The band is always there while the user has rounds going (it shows nothing otherwise). A press on a card opens its puzzle
  * (`/play/jigsaw/:id`), or, for a picture, the start of a round.
  */
 @Component({
   selector: 'play-list',
-  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch, ShowingOnly, Funnel],
+  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch, ShowingOnly, Funnel, MapSwitch, PlayHomeMap],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
@@ -44,6 +46,7 @@ import { ListView } from '../../list-view';
           <!-- everything that filters the list is in one frame: the funnel (the dropdown with the choices), the heart, the check, the star, the bookmark and the box. The frame is lit (blue) while any of them is on, the funnel itself only while a choice of the dropdown is made -->
           <div class="quick-frame d-flex align-items-center gap-3 gap-sm-4 px-3 py-1" [class.is-lit]="filtering()">
             <play-funnel [(open)]="filterOpen" [on]="filterOn()" />
+            <app-map-switch [(open)]="mapOpen" />
             <app-favorites-switch [(only)]="view.favorites" />
             <app-solved-switch [(only)]="view.solved" />
             <app-starred-switch [(only)]="view.starred" />
@@ -59,6 +62,9 @@ import { ListView } from '../../list-view';
         <play-showing-only [chosen]="chosen()" />
         @if (filterOpen()) {
           <play-filter-choices class="mb-3" [closable]="true" (closed)="filterOpen.set(false)" />
+        }
+        @if (mapOpen()) {
+          <play-home-map class="mb-3" (closed)="mapOpen.set(false)" />
         }
         <play-cards />
         <!-- a notice at the foot of the list: what the public pictures must be (original work of the publisher; AI-made only when it is said) -->
@@ -76,6 +82,8 @@ export class PlayList {
   protected readonly hasPackages = computed(() => this.feed.others().some((tile) => tile instanceof PackageItem));
   /** the filter is open under the quick choices (kept on the device, rule 12 of `CLAUDE.md`) */
   protected readonly filterOpen = preferenceSignal('play.filterOpen', false, isBoolean);
+  /** the map is open under the quick choices (kept on the device too) */
+  protected readonly mapOpen = preferenceSignal('play.mapOpen', false, isBoolean);
   /** a choice of the dropdown is made: the funnel says so even while the choices are closed */
   private readonly filter = inject(PlayListFilter);
   protected readonly filterOn = computed(() => JigsawFilters.isOn(this.filter.filter()));

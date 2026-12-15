@@ -50,3 +50,4 @@ Vælg, hvad du vil læse om. Knappen **Hjælp** på en side åbner hjælpen til 
 - **Karin's jigsaw er ikke et pengeskab.** Et privat billede står ikke på andres lister, men den, der har et direkte link til det eller til et spil med det, kan se det, og et link kan sendes videre.
 - Du kan spille og tilføje billeder uden at angive navn. De gemmes til denne browser og fjernes efter 30 dage uden brug. Angiv dit navn for at beholde dem. En konto uden navn deler ingenting. En konto med navn er først privat, når du har bekræftet den med et login.
 - Tryk på et billede på forsiden for at spille det. Vil du ændre et eget billede, trykker du på **Rediger eller slet** på siden, der åbnes, eller finder det under **Mine billeder**.
+- Kortikonet på forsiden viser, hvor billederne er fra. Tryk på en cirkel med et tal og vælg **Vis disse billeder**.

@@ -11,3 +11,4 @@ Mira la imagen y prepara una partida.
 - Muestra las partidas en lista o en tarjetas.
 - Un admin también pone aquí la **Clase** (A, B o C) de lo que es público y cambia **Nombre y categorías**. Un administrador también la pone en la portada o la quita con **Portada**.
 - En una partida tuya, **Enviar reto** envía una invitación. Quien reciba el enlace ve la partida y la imagen y puede montarla, aunque sean privadas. Nada oculto se puede compartir: ni imágenes ocultas ni paquetes ocultos. Una cuenta sin nombre no comparte nada. Solo lo tiene una partida con reloj.
+- Pulsa el lugar debajo de la imagen para verlo en un mapa.

@@ -11,3 +11,4 @@ Sieh dir das Bild an und bereite ein Spiel vor.
 - Zeige die Spiele als Liste oder als Karten.
 - Ein Admin setzt hier außerdem die **Klasse** (A, B oder C) von Öffentlichem und ändert **Name und Kategorien**. Ein Admin stellt es außerdem mit **Startseite** auf die Startseite oder nimmt es herunter.
 - Bei einem eigenen Spiel verschickt **Herausforderung senden** eine Einladung. Wer den Link bekommt, sieht das Spiel und das Bild und kann das Bild puzzeln, auch wenn beide privat sind. Nichts Verstecktes kann geteilt werden: keine versteckten Bilder und keine versteckten Pakete. Ein Konto ohne Namen teilt nichts. Nur ein Spiel auf Zeit hat sie.
+- Tippe auf den Ort unter dem Bild, um ihn auf einer Karte zu sehen.

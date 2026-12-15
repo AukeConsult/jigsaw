@@ -11,3 +11,4 @@ Guarda l'immagine e prepara una partita.
 - Mostra le partite come elenco o come schede.
 - Un amministratore imposta anche la **Classe** (A, B o C) di ciò che qui è pubblico, e cambia il suo **Nome e categorie**. Un amministratore la mette anche in prima pagina o la toglie con **Prima pagina**.
 - Su una tua partita, **Invia sfida** invia un invito. Chi riceve il link vede la partita e la sua immagine e può giocarla, anche quando sono private. Nulla di nascosto può essere condiviso: né un'immagine nascosta né un pacchetto nascosto. Un account senza nome non condivide nulla. Lo ha solo una partita a tempo.
+- Premi il luogo sotto l’immagine per vederlo su una mappa.

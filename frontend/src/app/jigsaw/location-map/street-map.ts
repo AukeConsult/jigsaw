@@ -1,12 +1,13 @@
-import { Component, DestroyRef, ElementRef, afterNextRender, effect, inject, input, output, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, afterNextRender, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
 import type { ExpressionSpecification, FilterSpecification, GeoJSONSource, Map as MapLibreMap, MapMouseEvent, Marker } from 'maplibre-gl';
 import { LanguageService } from '../../core/language.service';
 import { cssVar } from '../../core/theme';
 import { Around, GeoPoint, Locations } from '../../models/shared/location';
 import { MapNames } from '../../models/shared/map-names';
-import { WorldMapData } from '../../models/shared/world-map';
+import { MapCounts, MapDot, MapPins, MapSight } from '../../models/shared/map-pins';
+import { WorldMap, WorldMapData } from '../../models/shared/world-map';
 import { LocationService } from '../location.service';
-import { MapTap, MapView, WORLD_VIEW, WorldView } from './map-view';
+import { MapTap, MapView, WORLD_VIEW, WorldView, dotCount } from './map-view';
 
 /** the look of the map and where its pieces come from: OpenStreetMap, served free and without a key by OpenFreeMap (the privacy statement says so: keep them in step) */
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
@@ -46,7 +47,14 @@ export class StreetMap implements MapView {
   /** a circle that is searched in: drawn, and looked at */
   readonly circle = input<Around | null>(null);
 
+  /** the circles of where there are pictures and packages (none: no circles) */
+  readonly pins = input<MapCounts | null>(null);
+  /** the places ticked in the filter: their circles are marked, and the map begins where they are */
+  readonly keys = input<readonly string[]>([]);
+
   readonly tapped = output<MapTap>();
+  /** a circle was pressed */
+  readonly pressed = output<MapDot>();
   readonly failed = output<void>();
 
   protected readonly loading = signal(true);
@@ -56,6 +64,11 @@ export class StreetMap implements MapView {
   private map: MapLibreMap | undefined;
   private marker: Marker | undefined;
   private makeMarker: ((at: GeoPoint) => Marker) | undefined;
+  private readonly countries = signal<WorldMapData | null>(null);
+  private makeDot: ((dot: MapDot) => Marker) | undefined;
+  private dots: Marker[] = [];
+  /** the map has been moved to what is ticked, or there was nothing to move to: only once */
+  private framed = false;
   private wait: ReturnType<typeof setTimeout> | undefined;
   private gone = false;
 
@@ -64,6 +77,7 @@ export class StreetMap implements MapView {
     effect(() => this.tint(this.chosen(), this.available()));
     effect(() => this.mark(this.point()));
     effect(() => this.draw(this.circle()));
+    effect(() => this.circles(this.pins(), this.keys(), this.countries()));
     inject(DestroyRef).onDestroy(() => {
       this.gone = true;
       clearTimeout(this.wait);
@@ -88,6 +102,17 @@ export class StreetMap implements MapView {
       else this.show(this.start());
       this.makeMarker = (point) => new library.Marker({ color: cssVar('--bs-danger') }).setLngLat([point.lon, point.lat]).addTo(map);
 
+      this.makeDot = (dot) => {
+        const element = Object.assign(document.createElement('button'), { type: 'button', className: dot.chosen ? 'location-map-dot is-chosen' : 'location-map-dot', textContent: String(dotCount(dot)) });
+        element.title = dot.pins.map((pin) => this.locations.pinName(pin)).join(', ');
+        element.setAttribute('aria-label', `${element.title}: ${dotCount(dot)}`);
+        element.addEventListener('click', (event) => {
+          event.stopPropagation(); // (not a tap on the map under it)
+          this.pressed.emit(dot);
+        });
+        return new library.Marker({ element }).setLngLat([dot.point.lon, dot.point.lat]).addTo(map);
+      };
+
       let styled = false;
       map.once('styledata', () => (styled = true));
       // (a piece of the map that fails later is no reason to give it up: only when its look never came)
@@ -101,6 +126,7 @@ export class StreetMap implements MapView {
         void this.loaded(map);
       });
       map.on('click', (event) => this.tap(map, event));
+      map.on('moveend', () => this.circles(this.pins(), this.keys(), this.countries()));
     } catch {
       this.giveUp();
     }
@@ -118,10 +144,30 @@ export class StreetMap implements MapView {
     this.addCircle(map);
     try {
       const outlines = await this.locations.outlines();
-      if (!this.gone) this.addCountries(map, outlines);
+      if (this.gone) return;
+      this.addCountries(map, outlines);
+      this.countries.set(outlines);
     } catch {
       /* without the tint the map is still a map */
     }
+  }
+
+  /** The circles for what is seen now; the first time there are counts, the map is moved to what is ticked. */
+  private circles(counts: MapCounts | null, keys: readonly string[], outlines: WorldMapData | null): void {
+    for (const dot of this.dots) dot.remove();
+    this.dots = [];
+    const map = this.map;
+    if (!map || !counts || !outlines || !this.makeDot) return;
+    const box: MapSight['box'] = (code) => WorldMap.box(outlines, code);
+    if (!this.framed) {
+      this.framed = true;
+      const view = untracked(() => this.circle()) ? undefined : MapPins.frame(counts, keys, box);
+      if (view) this.show(view); // (which ends a move, so the circles are drawn again for it)
+    }
+    const { clientWidth: width, clientHeight: height } = map.getContainer();
+    const sight: MapSight = { project: ({ lon, lat }) => map.project([lon, lat]), width, height, box };
+    for (const dot of this.dots) dot.remove();
+    this.dots = MapPins.dots(counts, sight, keys).map((dot) => this.makeDot!(dot));
   }
 
   /** The names on the map in the language of the app, where a place has one. */
@@ -234,6 +280,10 @@ export class StreetMap implements MapView {
   zoom(nearer: boolean): void {
     if (nearer) this.map?.zoomIn();
     else this.map?.zoomOut();
+  }
+
+  closer({ lon, lat }: GeoPoint): void {
+    this.map?.easeTo({ center: [lon, lat], zoom: this.map.getZoom() + 2 });
   }
 
   /** the look of the map's own buttons and credit, fetched with the map */

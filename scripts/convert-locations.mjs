@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Gives the places of pictures and packages that were kept before the three levels (country, region or town, spot) their level: "Karl Johans gate" becomes a spot in Oslo, "Drammen" stays a town.
+ * Makes the places of pictures and packages that were kept rough accurate: a point that was cut to about 10 km (or is missing) gets the place's own, and a name kept before the three levels (country, region or
+ * town, spot) its level: "Karl Johans gate" becomes a spot in Oslo.
  *
  * 1. `node scripts/convert-locations.mjs` looks every such place up on OpenStreetMap (one a second) and writes scripts/location-proposal.json. **Nothing is changed.** Read it, and correct any `to`
  *    (null leaves it as it is); what is marked CHECK is left as it is unless you write a `to`.
@@ -11,7 +12,7 @@
  *   --local        the emulator of `npm run dev` instead of the live project
  *   --file <file>  another proposal file
  *
- * Run `npm run deploy` first: the app that is live has to know the spot before there is one. Run `npm --prefix functions run build` first when the functions have not been built.
+ * Run `npm run deploy` first: the app that is live would cut the points again when a picture is saved. Run `npm --prefix functions run build` first when the functions have not been built.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -49,13 +50,13 @@ const located = (doc) => Object.fromEntries(FIELDS.filter((field) => doc[field] 
 const sameAs = (a, b) => FIELDS.every((field) => JSON.stringify(a[field] ?? null) === JSON.stringify(b[field] ?? null));
 const json = (value) => `${JSON.stringify(value, null, 2)}\n`;
 
-/** Every picture and package with a place and no spot, those with the same location, place and point together. */
+/** Every picture and package with a place or a spot and a rough point or none, those that say the same together. */
 async function kept() {
   const groups = new Map();
   for (const collection of [JIGSAW, JIGSAW_PACKAGES]) {
     for (const snapshot of (await db.collection(collection).get()).docs) {
       const doc = snapshot.data();
-      if (!doc.location || !doc.place || doc.spot) continue;
+      if (!doc.location || (!doc.place && !doc.spot) || !Locations.isRough(doc.point)) continue;
       const from = located(doc);
       const group = groups.get(JSON.stringify(from)) ?? { from, things: [] };
       group.things.push({ collection, id: snapshot.id, name: doc.name ?? doc.texts?.[0]?.title ?? "" });
@@ -79,10 +80,10 @@ async function propose() {
   const countries = new Intl.DisplayNames(["en"], { type: "region" });
   const changes = [];
   for (const { from, things } of await kept()) {
-    const found = await geocoder.search(`${from.place}, ${countries.of(from.location)}`);
+    const found = await geocoder.search([from.spot, from.place, countries.of(from.location)].filter(Boolean).join(", "));
     const { to, note, options } = proposal(from, found);
     changes.push({ from, to, note, ...(options ? { options } : {}), things });
-    console.log(`${from.place}, ${from.location} (${things.length}) -> ${to ? [to.spot, to.place].filter(Boolean).join(", ") : "unchanged"}: ${note}`);
+    console.log(`${[from.spot, from.place].filter(Boolean).join(", ")}, ${from.location} (${things.length}) -> ${to ? [to.spot, to.place].filter(Boolean).join(", ") : "unchanged"}: ${note}`);
   }
   fs.writeFileSync(file, json({ changes }));
   console.log(`\n${changes.length} places, ${changes.filter((c) => c.to).length} to change. Nothing is changed yet. Read ${file}, then run again with --apply.`);
@@ -94,7 +95,7 @@ async function write() {
   for (const { from, to, things } of changes) {
     if (!to || sameAs(from, to)) continue;
     const wrong = Locations.error(to);
-    if (wrong) throw new Error(`${from.place}: ${wrong} (nothing is written)`);
+    if (wrong) throw new Error(`${from.spot ?? from.place}: ${wrong} (nothing is written)`);
     for (const thing of things) {
       const ref = db.collection(thing.collection).doc(thing.id);
       const now = (await ref.get()).data();

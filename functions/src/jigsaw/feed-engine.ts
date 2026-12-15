@@ -1,4 +1,4 @@
-import { FeedItem, FeedItemData, FeedItems, Grades, HomeFeed, HomeShake, JigsawVisibilities, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawTexts, BoughtPackages, PackageItem, SEARCH_MAX_READ, Followed, Follows } from "../models";
+import { FeedItem, FeedItemData, FeedItems, Grades, HomeFeed, HomeShake, JigsawVisibilities, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawTexts, BoughtPackages, PackageItem, SEARCH_MAX_READ, Followed, Follows, MapPins } from "../models";
 import { PackagePictures, sentTile, withPictureLocations } from "./jigsaw-feed";
 import type { JigsawSearchStore } from "./jigsaw-search";
 
@@ -115,7 +115,14 @@ export class FeedEngine {
     const following = account ? Promise.resolve(Follows.NOTHING) : this.followed(me);
     const [{ listed, added, followed }, packages] = await Promise.all([this.pictures(me, query, following, account), this.tiles(me, (tile) => tile.kind === "package", following, false, account)]);
     const found = packages.map((p) => p.tile as PackageItem);
-    return HomeFeed.counted(JigsawSearch.facets(listed, query, added), found, query, this.followedTiles(found, followed));
+    const reached = this.followedTiles(found, followed);
+    // the circles of the map show where everything is: every choice but the ones of where from is kept
+    const anywhere = { ...query, locations: undefined, around: undefined };
+    const pins = MapPins.of(
+      listed.filter((j) => JigsawSearch.matches(j, anywhere, added)),
+      found.filter((p) => p.matchesFilter(anywhere, reached.has(p.id))).map((p) => p.places),
+    );
+    return { ...HomeFeed.counted(JigsawSearch.facets(listed, query, added), found, query, reached), pins };
   }
 
   /** The packages that are there because their account is followed. */

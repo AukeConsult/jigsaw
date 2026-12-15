@@ -43,6 +43,7 @@
   "pictures": "Afbeeldingen: {{count}}",
   "packages": "Pakketten: {{count}}",
   "allOf": "Heel {{name}}",
+  "showThese": "Deze afbeeldingen tonen",
   "noPoint": "In {{name}} zonder precieze plek: {{count}}",
   "tapCircle": "Tik op een stad of een punt.",
   "within": "Binnen {{km}} km van {{name}}",

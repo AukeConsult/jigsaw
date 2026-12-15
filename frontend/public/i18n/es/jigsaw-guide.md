@@ -50,3 +50,4 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 - **Karin's jigsaw no es una caja fuerte.** Una imagen privada no aparece en las listas de otros, pero quien tenga un enlace directo a ella, o a una partida de ella, puede verla, y un enlace puede reenviarse.
 - Puedes jugar y añadir imágenes sin dar tu nombre. Se guardan para este navegador y se eliminan tras 30 días sin uso. Da tu nombre para conservarlas. Una cuenta sin nombre no comparte nada. Una cuenta con nombre solo es privada cuando la verificas con un inicio de sesión.
 - En la página de inicio, pulsa una imagen para jugarla. Para cambiar una imagen tuya, pulsa **Editar o eliminar** en la página que se abre, o búscala en **Mis imágenes**.
+- El icono del mapa en la página de inicio muestra de dónde son las imágenes. Pulsa un círculo con un número y elige **Ver estas imágenes**.

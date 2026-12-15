@@ -1,6 +1,7 @@
 // What the two maps of a location share: the map of streets and places (`app-street-map`), and our own outlines of the countries (`app-outline-map`), which is shown when that one cannot be.
 
 import { GeoPoint } from '../../models/shared/location';
+import { MapDot } from '../../models/shared/map-pins';
 
 /** a part of the world to look at: its middle and how many degrees wide it is */
 export interface WorldView {
@@ -37,4 +38,9 @@ export interface MapTap {
 export interface MapView {
   show(view: WorldView): void;
   zoom(nearer: boolean): void;
+  /** two steps nearer, round this point */
+  closer(point: GeoPoint): void;
 }
+
+/** how many a circle of the map stands for */
+export const dotCount = (dot: MapDot): number => dot.pictures + dot.packages;

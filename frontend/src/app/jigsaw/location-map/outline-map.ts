@@ -2,8 +2,10 @@ import { Component, ElementRef, afterNextRender, computed, effect, inject, input
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { takenByAnother } from '../../core/one-pointer';
 import { Around, GeoPoint, Locations } from '../../models/shared/location';
+import { MapCounts, MapDot, MapPins, MapSight } from '../../models/shared/map-pins';
+import { WorldMap, WorldMapData } from '../../models/shared/world-map';
 import { LocationService } from '../location.service';
-import { MapTap, MapView, WORLD_VIEW, WorldView } from './map-view';
+import { MapTap, MapView, WORLD_VIEW, WorldView, dotCount } from './map-view';
 
 const NARROWEST = 8;
 /** how far (in pixels) a pointer moves before it drags the map and is no longer a tap */
@@ -34,6 +36,12 @@ const NEAR_WIDTH = 25;
           @if (point(); as p) {
             <circle class="location-map-point" [attr.cx]="p.lon" [attr.cy]="-p.lat" [attr.r]="dot()" />
           }
+          @for (d of dots(); track $index) {
+            <g class="location-map-dot-svg" [class.is-chosen]="d.chosen" [attr.data-dot]="$index">
+              <circle [attr.cx]="d.point.lon" [attr.cy]="-d.point.lat" [attr.r]="dot() * 2.4" />
+              <text [attr.x]="d.point.lon" [attr.y]="-d.point.lat" [attr.font-size]="dot() * 2.4">{{ count(d) }}</text>
+            </g>
+          }
         </svg>
       }
     </ng-container>
@@ -52,7 +60,17 @@ export class OutlineMap implements MapView {
   /** a circle that is searched in: drawn, and looked at */
   readonly circle = input<Around | null>(null);
 
+  /** the circles of where there are pictures and packages (none: no circles) */
+  readonly pins = input<MapCounts | null>(null);
+  /** the places ticked in the filter: their circles are marked, and the map begins where they are */
+  readonly keys = input<readonly string[]>([]);
+
   readonly tapped = output<MapTap>();
+  /** a circle was pressed */
+  readonly pressed = output<MapDot>();
+  protected readonly count = dotCount;
+  private readonly countries = signal<WorldMapData | null>(null);
+  private framed = false;
 
   protected readonly outlines = signal<{ code: string; d: string }[]>([]);
   protected readonly failed = signal(false);
@@ -70,6 +88,22 @@ export class OutlineMap implements MapView {
   protected readonly dot = computed(() => this.view().w / 130);
 
   private readonly svg = viewChild<ElementRef<SVGSVGElement>>('svg');
+
+  protected readonly dots = computed<MapDot[]>(() => {
+    const counts = this.pins();
+    const sight = this.sight();
+    return counts && sight ? MapPins.dots(counts, sight, this.keys()) : [];
+  });
+
+  /** what is seen now, in the pixels of the screen */
+  private sight(): MapSight | null {
+    const svg = this.svg()?.nativeElement;
+    const outlines = this.countries();
+    if (!svg || !outlines) return null;
+    const { x, y, w } = this.view();
+    const scale = svg.clientWidth / w;
+    return { project: ({ lon, lat }) => ({ x: (lon - x) * scale, y: (-lat - y) * scale }), width: svg.clientWidth, height: svg.clientHeight, box: (code) => WorldMap.box(outlines, code) };
+  }
   private drag: { id: number; type: string; x: number; y: number; from: { x: number; y: number; w: number }; moved: boolean } | null = null;
 
   constructor() {
@@ -79,6 +113,17 @@ export class OutlineMap implements MapView {
     effect(() => {
       const circle = this.circle();
       if (circle) untracked(() => this.lookAt(circle));
+    });
+    // the first time there are counts, the map is moved to what is ticked
+    effect(() => {
+      const counts = this.pins();
+      const outlines = this.countries();
+      if (!counts || !outlines || this.framed) return;
+      this.framed = true;
+      untracked(() => {
+        const view = this.circle() ? undefined : MapPins.frame(counts, this.keys(), (code) => WorldMap.box(outlines, code));
+        if (view) this.show({ ...view, width: Math.max(NARROWEST, view.width) });
+      });
     });
     void this.read();
   }
@@ -94,6 +139,7 @@ export class OutlineMap implements MapView {
   private async read(): Promise<void> {
     try {
       const map = await this.locations.outlines();
+      this.countries.set(map);
       this.outlines.set(map.countries.map((country) => ({ code: country.c, d: country.r.map((ring) => 'M' + ring.map((n, i) => (i % 2 ? -n : n)).join(' ') + 'Z').join('') })));
     } catch {
       this.failed.set(true);
@@ -106,6 +152,10 @@ export class OutlineMap implements MapView {
 
   zoom(nearer: boolean): void {
     this.view.update((v) => ({ ...v, w: Math.min(WORLD_VIEW.width, Math.max(NARROWEST, v.w * (nearer ? 0.6 : 1.7))) }));
+  }
+
+  closer({ lon, lat }: GeoPoint): void {
+    this.view.update((v) => ({ x: lon, y: -lat, w: Math.max(NARROWEST, v.w * 0.36) }));
   }
 
   protected wheel(event: WheelEvent): void {
@@ -145,6 +195,12 @@ export class OutlineMap implements MapView {
   }
 
   private tap(event: PointerEvent): void {
+    const circle = (document.elementFromPoint(event.clientX, event.clientY) as Element | null)?.closest('[data-dot]');
+    const pressed = circle ? this.dots()[Number(circle.getAttribute('data-dot'))] : undefined;
+    if (pressed) {
+      this.pressed.emit(pressed);
+      return;
+    }
     const matrix = this.svg()?.nativeElement.getScreenCTM();
     if (!matrix) return;
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());

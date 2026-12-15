@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, model, signal } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
-import { FoundPlace, SEARCH_WORDS_MAX } from '../../models/shared/geocode';
+import { FoundPlace, Geocoded, SEARCH_WORDS_MAX } from '../../models/shared/geocode';
 import { CONTINENTS, Located, Locations, PLACE_MAX } from '../../models/shared/location';
 import { LocationMap } from '../location-map/location-map';
 import { LocationService } from '../location.service';
@@ -13,7 +13,7 @@ let pickers = 0;
 /**
  * **Says where something is from**, in three levels (country, region or town, spot): the map, typing a few letters of a country (or of a place that is used already), or **Search**, which lists what OpenStreetMap
  * finds (asked only when Search or Enter is pressed). Only what is chosen is shown, never a list to pick from. With a country there is a field for the region or town and one for the spot in it, and a name written
- * there is looked up once for its point. Use it wherever a location is set (`[(value)]`); the rules are those of `Locations`.
+ * there is looked up for its own point. Use it wherever a location is set (`[(value)]`); the rules are those of `Locations`.
  */
 @Component({
   selector: 'app-location-picker',
@@ -138,17 +138,17 @@ export class LocationPicker {
     const now = this.value();
     if (spot === (now.spot ?? '')) return;
     this.value.set(Locations.kept({ ...now, spot }));
-    if (spot) void this.findPoint();
+    void this.findPoint();
   }
 
-  /** The point of what is written, looked up when there is none; nothing is said when it cannot be. */
+  /** The point of what is written, looked up (`Geocoded.pointOf`): it takes the place of a rougher one. Nothing is said when it cannot be, and what there is stays. */
   private async findPoint(): Promise<void> {
     const asked = this.value();
-    if (!asked.location || (!asked.place && !asked.spot) || asked.point) return;
+    if (!asked.location || (!asked.place && !asked.spot)) return;
     try {
-      const found = (await this.locations.search(this.locations.label(asked).slice(0, SEARCH_WORDS_MAX))).find((one) => one.location === asked.location);
+      const point = Geocoded.pointOf(await this.locations.search(this.locations.label(asked).slice(0, SEARCH_WORDS_MAX)), asked);
       const now = this.value();
-      if (found?.point && now.location === asked.location && now.place === asked.place && now.spot === asked.spot && !now.point) this.value.set({ ...now, point: found.point });
+      if (point && now.location === asked.location && now.place === asked.place && now.spot === asked.spot && now.point === asked.point) this.value.set(Locations.kept({ ...now, point }));
     } catch {
       /* no point: the place is kept all the same */
     }

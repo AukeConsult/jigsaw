@@ -11,3 +11,4 @@ Obejrzyj obrazek i przygotuj grę.
 - Pokaż gry jako listę lub jako karty.
 - Administrator ustawia też **Klasę** (A, B lub C) tego, co jest tu publiczne, i zmienia jego **Nazwę i kategorie**. Administrator umieszcza go też na stronie głównej lub zdejmuje przyciskiem **Strona główna**.
 - Przy własnej grze **Wyślij wyzwanie** wysyła zaproszenie. Kto dostanie link, widzi grę i jej obrazek i może w nią grać, także gdy są prywatne. Nic ukrytego nie można udostępnić: ani ukrytego obrazka, ani ukrytego pakietu. Konto bez imienia niczego nie udostępnia. Ma go tylko gra z zegarem.
+- Naciśnij miejsce pod obrazem, aby zobaczyć je na mapie.

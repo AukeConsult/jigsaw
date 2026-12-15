@@ -50,3 +50,4 @@ Scegli di cosa vuoi leggere. Il pulsante **Aiuto** di una pagina apre l'aiuto di
 - **Karin's jigsaw non è una cassaforte.** Un'immagine privata non è elencata per gli altri, ma chiunque abbia un link diretto a essa, o a una sua partita, può vederla, e un link può essere inoltrato.
 - Puoi giocare e aggiungere immagini senza dare un nome. Vengono conservate per questo browser e rimosse dopo 30 giorni senza uso. Dai il tuo nome per conservarle. Un account senza nome non condivide nulla. Un account con un nome è privato solo dopo che lo verifichi con un accesso.
 - Nella pagina iniziale, premi un'immagine per giocarla. Per cambiare un'immagine tua, premi **Modifica o elimina** nella pagina che si apre, oppure trovala sotto **Le mie immagini**.
+- L’icona della mappa nella pagina iniziale mostra da dove vengono le immagini. Premi un cerchio con un numero e scegli **Mostra queste immagini**.

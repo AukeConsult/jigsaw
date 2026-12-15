@@ -33,7 +33,7 @@ Nunca vendemos tus imágenes por nuestra cuenta y solo las usamos para que la ap
 - las imágenes se guardan en nuestro proveedor de alojamiento (Google Firebase),
 - además del recorte, conservamos la imagen entera que añadiste para que puedas recortarla de nuevo; solo tú y nuestros administradores podéis ver la imagen entera (en una cuenta sin inicio de sesión, cualquiera que use la cuenta puede verla), lo que la cámara escribió en el archivo no se guarda (salvo dónde se tomó una foto, cuando eliges usarlo: el país y un punto redondeado a unos 10 km), y se borra cuando eliminas la imagen,
 - una imagen que añadas, también privada u oculta, se envía a un servicio de IA (OpenAI) que propone nombre, categorías y de dónde es, así como su nombre y descripción para traducirlos a los demás idiomas de la aplicación,
-- el mapa en el que puedes elegir un lugar es de OpenStreetMap y lo sirve OpenFreeMap: al abrirlo se descarga de ellos,
+- el mapa de lugares es de OpenStreetMap y lo sirve OpenFreeMap: al abrirlo se descarga de ellos,
 - las palabras con las que buscas un lugar, y un punto que tocas en un mapa, los envía nuestro servicio al buscador de OpenStreetMap para encontrar el lugar,
 - una imagen que hagas pública, compartas o pongas en un paquete puede ser vista y jugada por otros,
 - cuando juegas o añades imágenes sin dar un nombre, creamos una cuenta de invitado abierta para tu navegador; nada de ella se puede compartir, y puede eliminarse con sus partidas e imágenes tras 30 días sin uso,
@@ -83,4 +83,4 @@ Si crees que una imagen vulnera tus derechos, escribe a [karinauke2@gmail.com](m
 
 Podemos actualizar estas condiciones. La versión más reciente está siempre en la aplicación.
 
-*Última actualización: 14 de diciembre de 2026*
+*Última actualización: 15 de diciembre de 2026*

@@ -1,12 +1,14 @@
-import { Component, OnInit, computed, effect, inject, input, output, signal, untracked, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, effect, inject, input, linkedSignal, output, signal, untracked, viewChild } from '@angular/core';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { tr } from '../../core/i18n';
 import { preferenceSignal } from '../../core/preferences';
 import { Geocoded } from '../../models/shared/geocode';
 import { JigsawFacets } from '../../models/shared/jigsaw-search';
 import { AROUND_DEFAULT_KM, AROUND_KM, Around, GeoPoint, Located, Locations } from '../../models/shared/location';
+import { MapCounts, MapDot, MapPin } from '../../models/shared/map-pins';
 import { WorldMap } from '../../models/shared/world-map';
 import { LocationService } from '../location.service';
-import { CONTINENT_VIEWS, MapTap, MapView, WORLD_VIEW, WorldView } from './map-view';
+import { CONTINENT_VIEWS, MapTap, MapView, WORLD_VIEW, WorldView, dotCount } from './map-view';
 import { OutlineMap } from './outline-map';
 import { StreetMap } from './street-map';
 
@@ -24,15 +26,17 @@ interface Spot {
  * through the service) and offers the levels of it: the street or spot, only the town, or only the country. To say where something is from, one of them is marked (the most exact to begin with) and **Use it**
  * takes it, so the map can be gone round in first; with a place, its point is shown and can be moved. **To search** (the filter, which gives `count`), a tap draws a circle round the spot: the bar says how many
  * it finds at the distance chosen, **Use it** takes the circle, and buttons tick the street, the town or the country instead. It is never the only way: typing and the chips find places too.
+ * With `pins` it shows **where the pictures and packages are**, a numbered circle for a country or a town; one that is pressed can be shown alone. With `inline` it is a card in the page, not a window over it, and
+ * with `viewOnly` it only shows: a tap says nothing.
  */
 @Component({
   selector: 'app-location-map',
   imports: [TranslocoDirective, StreetMap, OutlineMap],
   providers: [provideTranslocoScope('location')],
   templateUrl: './location-map.html',
-  host: { '(document:keydown.escape)': 'closed.emit()' },
+  host: { '(document:keydown.escape)': 'inline() || closed.emit()' },
 })
-export class LocationMap implements OnInit {
+export class LocationMap {
   protected readonly locations = inject(LocationService);
 
   /** the countries that are chosen (lit) */
@@ -51,6 +55,15 @@ export class LocationMap implements OnInit {
   /** to search: the places ticked now (their buttons are shown pressed) */
   readonly keys = input<readonly string[]>([]);
 
+  /** a card in the page, not a window over it */
+  readonly inline = input(false);
+  /** it only shows where something is */
+  readonly viewOnly = input(false);
+  /** where the pictures and packages are (only to search) */
+  readonly pins = input<MapCounts | null>(null);
+
+  /** the circle of a country or a town was pressed and "Show these pictures" was chosen */
+  readonly showPlace = output<MapPin>();
   /** a circle was taken with "Use it" */
   readonly circled = output<Around>();
   /** the button of a street, a town or a whole country was pressed: tick it, or take the tick away */
@@ -91,7 +104,8 @@ export class LocationMap implements OnInit {
   protected readonly distances = AROUND_KM;
   /** the distance chosen last */
   protected readonly km = preferenceSignal<number>('play.aroundKm', AROUND_DEFAULT_KM, isDistance);
-  private readonly centre = signal<Spot | null>(null);
+  /** round what a circle is drawn: the one searched in already, until another spot is tapped */
+  private readonly centre = linkedSignal<Around | null | undefined, Spot | null>({ source: () => this.around(), computation: (around) => (around ? { point: around.point, name: around.name } : null) });
   /** the circle round what was tapped, at the distance chosen */
   protected readonly circle = computed<Around | null>(() => {
     const centre = this.centre();
@@ -112,7 +126,17 @@ export class LocationMap implements OnInit {
   /** only the answer to the last count is used */
   private asked = 0;
 
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
+
   constructor() {
+    // one that opens in the page may open under what is seen
+    afterNextRender(() => {
+      if (this.inline()) this.element.nativeElement.firstElementChild?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+    effect(() => {
+      const now = this.around();
+      if (now) untracked(() => this.count() && this.begin(now));
+    });
     effect(() => {
       const circle = this.circle() ?? this.around();
       const count = this.count();
@@ -125,16 +149,54 @@ export class LocationMap implements OnInit {
     });
   }
 
-  ngOnInit(): void {
-    // the circle searched in already is where one begins: its distance can be changed
-    const now = this.count() ? this.around() : null;
-    if (!now) return;
+  /** the circle searched in already is where one begins: its distance can be changed, and its country is told */
+  private begin(now: Around): void {
     this.km.set(now.km);
-    this.centre.set({ point: now.point, name: now.name });
     void this.countryAt(now.point).then((country) => {
       this.centre.update((centre) => (centre && centre.point === now.point && country ? { ...centre, country } : centre));
       if (country && !this.tapped) this.levels.set([{ location: country }]);
     });
+  }
+
+  // ----- the circles of the pictures and packages -----
+
+  /** the circle that was pressed, when it stands for one country or town */
+  protected readonly place = signal<MapDot | null>(null);
+  protected readonly total = dotCount;
+
+  /** A circle that stands for several is looked at from nearer; one for a country or a town is told about. */
+  protected press(dot: MapDot): void {
+    if (dot.pins.length > 1) this.view()?.closer(dot.point);
+    else this.place.set(dot);
+  }
+
+  protected nameOf(dot: MapDot): string {
+    const pin = dot.pins[0]!;
+    return pin.near ? `${tr('location.aroundSpot', 'Around this spot')}, ${this.locations.pinName(pin)}` : this.locations.pinName(pin);
+  }
+
+  protected show(dot: MapDot): void {
+    this.place.set(null);
+    this.centre.set(null);
+    this.showPlace.emit(dot.pins[0]!);
+  }
+
+  /** a country with towns on the map: they can be gone to */
+  protected hasTowns(dot: MapDot): boolean {
+    return dot.country && !!this.pins()?.places.some((pin) => Locations.split(pin.key).code === dot.pins[0]!.key);
+  }
+
+  /** Near enough to a country for its towns to be seen. */
+  protected async into(dot: MapDot): Promise<void> {
+    this.place.set(null);
+    const box = WorldMap.box(await this.locations.outlines(), dot.pins[0]!.key);
+    if (box) this.view()?.show({ lon: dot.point.lon, lat: dot.point.lat, width: Math.max(8, (box.east - box.west) * 0.5) });
+  }
+
+  /** the circle drawn is the one searched in: there is nothing to take */
+  protected searched(circle: Around): boolean {
+    const now = this.around();
+    return !!now && Locations.aroundText(now) === Locations.aroundText(circle);
   }
 
   protected readonly lit = computed(() => {
@@ -165,6 +227,8 @@ export class LocationMap implements OnInit {
   }
 
   protected async tap(tap: MapTap): Promise<void> {
+    this.place.set(null);
+    if (this.viewOnly()) return;
     if (this.moving()) {
       this.moving.set(false);
       this.pointed.emit(Locations.rounded(tap.point) ?? null);

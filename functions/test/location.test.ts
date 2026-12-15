@@ -21,8 +21,8 @@ const map = JSON.parse(readFileSync(resolve(__dirname, "../assets/world-map.json
 const continentOf = (code: string) => LocaleData.continentOf(code);
 
 describe("a location", () => {
-  it("keeps only what is allowed: a place and a point belong to a country, the point is rounded", () => {
-    expect(Locations.kept({ location: "NO", place: " Lofoten ", point: { lat: 68.2345, lon: 13.6123 } })).toEqual({ location: "NO", place: "Lofoten", point: { lat: 68.2, lon: 13.6 } });
+  it("keeps only what is allowed: a place and a point belong to a country, the point to about 10 metres", () => {
+    expect(Locations.kept({ location: "NO", place: " Lofoten ", point: { lat: 68.234567, lon: 13.612345 } })).toEqual({ location: "NO", place: "Lofoten", point: { lat: 68.2346, lon: 13.6123 } });
     expect(Locations.kept({ location: "150", place: "Alps", point: { lat: 46, lon: 8 } })).toEqual({ location: "150" });
     expect(Locations.kept({ place: "Lofoten" })).toEqual({});
     expect(Locations.kept({ location: "Norway" })).toEqual({});
@@ -39,7 +39,7 @@ describe("a location", () => {
 
   it("is stored with a picture and read back, and another country takes the place and the point away", () => {
     const stored = new JigsawSettings({ ...jigsaw("a"), location: "NO", place: "Lofoten", point: { lat: 68.23, lon: 13.61 } }).stored();
-    expect([stored.location, stored.place, stored.point]).toEqual(["NO", "Lofoten", { lat: 68.2, lon: 13.6 }]);
+    expect([stored.location, stored.place, stored.point]).toEqual(["NO", "Lofoten", { lat: 68.23, lon: 13.61 }]);
     const before = JigsawSettings.fromStored("a", { ...stored, createdAt: 1 });
     const write = JigsawFieldChange.write(before, { location: "IT" });
     expect(write).toEqual({ set: { location: "IT" }, remove: ["place", "spot", "point"] });
@@ -152,7 +152,7 @@ describe("what the AI says of where", () => {
   });
 
   it("is checked", () => {
-    expect(Classifications.readWhere({ country: "no", place: "Lofoten", latitude: 68.23, longitude: 13.61 })).toEqual({ location: "NO", place: "Lofoten", point: { lat: 68.2, lon: 13.6 } });
+    expect(Classifications.readWhere({ country: "no", place: "Lofoten", latitude: 68.23, longitude: 13.61 })).toEqual({ location: "NO", place: "Lofoten", point: { lat: 68.23, lon: 13.61 } });
     expect(Classifications.readWhere({ country: "", place: "Somewhere", latitude: 1, longitude: 1 })).toEqual({});
   });
 });
@@ -274,7 +274,7 @@ describe('searching in a circle', () => {
   });
 
   it('is written in an address and read back, with only the distances offered', () => {
-    expect(JigsawSearch.param({ point: { lat: 60.39, lon: 5.32 }, km: 100, name: 'Bergen' })).toBe('60.4,5.3,100');
+    expect(JigsawSearch.param({ point: { lat: 60.391234, lon: 5.321234 }, km: 100, name: 'Bergen' })).toBe('60.3912,5.3212,100');
     expect(JigsawSearch.param(['NO', 'IT'])).toBe('NO,IT');
     const parsed = JigsawSearch.parse({ around: '60.4,5.3,100' });
     expect('query' in parsed && parsed.query.around).toEqual(bergen);
@@ -300,7 +300,7 @@ describe('searching in a circle', () => {
 
   it('is one choice with the ticked places: each takes the other away', () => {
     const ticked = JigsawFilters.toggled(JigsawFilters.empty(), 'locations', 'NO');
-    const circle = JigsawFilters.circled(ticked, { point: { lat: 60.39, lon: 5.32 }, km: 100, name: 'Bergen' });
+    const circle = JigsawFilters.circled(ticked, { point: { lat: 60.400012, lon: 5.300012 }, km: 100, name: 'Bergen' });
     expect(circle.locations).toEqual([]);
     expect(circle.around).toEqual({ ...bergen, name: 'Bergen' });
     expect([JigsawFilters.isOn(circle), JigsawFilters.is(circle), JigsawFilters.query(circle).around]).toEqual([true, true, circle.around]);
