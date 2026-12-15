@@ -115,6 +115,9 @@ const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/roun
 /** The entry to the help and the other info pages (the about page and how to install the app, in the menu there): the last of every menu (or the second last, before the account). **What is called Help opens the help of the page that is open** (`help-pages.ts`), or the whole guide where a page has none of its own. */
 const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help', key: 'play.infoHelp', english: 'Help', help: true };
 
+/** On the home pages (everybody's and an account's), beside Help: Info, straight to the about page, from where the other info pages are reached. */
+const INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/about', key: 'play.infoEntry', english: 'Info' };
+
 /** **Share the app**, on the home page: the address of the site, to send to somebody who does not have it (`app-share-button`, which has the words). */
 const SHARE_APP: PlayMenuItem = { icon: 'bi-share', share: true };
 
@@ -170,31 +173,32 @@ export const pictureRoundsMenu: PlayMenu = browseMenu();
 /** The menu of the challenge page inside the app (`/play/challenge`): the whole main menu, as the page of a picture has. (A shared link leads to `/play/challengeview`, with none.) */
 export const challengeMenu: PlayMenu = browseMenu();
 
-/** The menu of the pages of one account (`/play/<alias>/…`), **the home page of that account**: the brand, its pictures and games (without the page that is open, and those with nothing on them; **its packages have no entry**: the box above the feed lists them) and, as on the home page, Help; **no Back**. `:alias` stands for the alias of the page that is open (`PlayMain` writes it in). The logo goes to the home page of everybody. */
+/** The menu of the pages of one account (`/play/<alias>/…`), **the home page of that account**: the brand, its pictures and games (without the page that is open, and those with nothing on them; **its packages have no entry**: the box above the feed lists them) and, as on the home page, Info and Help; **no Back**. `:alias` stands for the alias of the page that is open (`PlayMain` writes it in). The logo goes to the home page of everybody. */
 export const ownerMenu: PlayMenu = (user, may) => [
   BRAND,
   ...(may.owner?.pictures ? [{ icon: PICTURES_ICON, route: '/play/:alias/list', hideWhenOpen: true, key: 'play.pictures', english: 'Pictures' }] : []),
   ...(may.owner?.games ? [{ icon: ROUND_ICON, route: '/play/:alias/rounds', hideWhenOpen: true, key: 'play.allRounds', english: 'Games' }] : []),
+  INFO,
   HELP,
   ...mainTail(user),
 ];
 
-/** The menu of the home page (the list), **the main menu**: the brand, the user's own pages and everybody's rounds (but its Preferences is the panel of the page); for nobody the brand, Add picture and Rounds. **It alone has Share, of the app itself**, before Help. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
-export const listMenu: PlayMenu = (user, may) => [...mainEntries(user, may), HOME_PREFERENCES, SHARE_APP, HELP, ...mainTail(user)];
+/** The menu of the home page (the list), **the main menu**: the brand, the user's own pages and everybody's rounds (but its Preferences is the panel of the page); for nobody the brand, Add picture and Rounds. **It alone has Share, of the app itself**, before Info (to the about page) and Help. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
+export const listMenu: PlayMenu = (user, may) => [...mainEntries(user, may), HOME_PREFERENCES, SHARE_APP, INFO, HELP, ...mainTail(user)];
 
 /**
  * The menu of the info pages (`/play/info/...`): the way home (the brand) and every page of the info,
- * one entry each (the help, the about page, the terms of use, the privacy statement and, when this is not the installed app already, how to install it). **They all take each other's place in the history** (`replace`), so the back button of the device also leaves the
+ * one entry each (the about page, the terms of use, the privacy statement, when this is not the installed app already how to install it, and, last, the help). **They all take each other's place in the history** (`replace`), so the back button of the device also leaves the
  * info in one press, to where the person came from, however many of its pages were opened. (A link from one info page to another does the same.)
  */
 export const infoMenu: PlayMenu = () => [
   ...TOP,
-  { icon: 'bi-book', route: '/play/info/help', replace: true, key: 'play.infoHelp', english: 'Help' },
   { icon: 'bi-info-circle', route: '/play/info/about', replace: true, key: 'play.infoAbout', english: 'About' },
   { icon: 'bi-file-earmark-text', route: '/play/info/terms', replace: true, key: 'play.infoTerms', english: 'Terms' },
   { icon: 'bi-shield-lock', route: '/play/info/privacy', replace: true, key: 'play.infoPrivacy', english: 'Privacy' },
   ...(isInApp() ? [] : [{ icon: 'bi-download', route: '/play/info/install', replace: true, key: 'play.infoInstall', english: 'Install' }]),
   { icon: 'bi-lightbulb', showTips: true, key: 'play.tips.switch', english: 'Show tips' }, // the tips are turned on again and begin at the first
+  { icon: 'bi-book', route: '/play/info/help', replace: true, key: 'play.infoHelp', english: 'Help' }, // last, as in every menu (to the right in a bar)
 ];
 
 /**

@@ -2,7 +2,8 @@
   @if (categories().length) {
     <span class="d-flex flex-wrap gap-1 my-1">
       @for (c of categories(); track c.key) {
-        <span class="badge text-bg-light border fw-normal text-nowrap"><i class="bi me-1" [class]="c.icon" aria-hidden="true"></i>{{ t('jigsawCategories.name.' + c.key) || c.name }}</span>
+        <!-- one wider than its line (a long name on a narrow tile) is cut with … and stays inside; the whole name is in its tooltip -->
+        <span class="badge text-bg-light border fw-normal text-truncate mw-100" [title]="t('jigsawCategories.name.' + c.key) || c.name"><i class="bi me-1" [class]="c.icon" aria-hidden="true"></i>{{ t('jigsawCategories.name.' + c.key) || c.name }}</span>
       }
     </span>
   }
