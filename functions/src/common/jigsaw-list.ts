@@ -39,6 +39,48 @@ export function firestoreJigsawStore(collection: string): JigsawStore {
   };
 }
 
+/**
+ * The store, **with what is kept beside each jigsaw put right after every write** (`refresh`: its summary, `jigsaw/summaries.ts`), before the write is answered. A refresh that fails does not
+ * fail the write: the jigsaw is saved, and the trigger puts the summary right.
+ */
+export function summarized(store: JigsawStore, refresh: (id: string) => Promise<void>): JigsawStore {
+  const after = async (id: string) => {
+    try {
+      await refresh(id);
+    } catch (err) {
+      console.error(`The summary of the jigsaw ${id} was not written; the trigger does it`, err);
+    }
+  };
+  const { patch } = store;
+  return {
+    ...store,
+    async add(input) {
+      const made = await store.add(input);
+      await after(made.id);
+      return made;
+    },
+    async update(id, input) {
+      const saved = await store.update(id, input);
+      if (saved) await after(id);
+      return saved;
+    },
+    ...(patch
+      ? {
+          async patch(id, write) {
+            const written = await patch(id, write);
+            if (written) await after(id);
+            return written;
+          },
+        }
+      : {}),
+    async remove(id) {
+      const removed = await store.remove(id);
+      if (removed) await after(id);
+      return removed;
+    },
+  };
+}
+
 /** The checked jigsaw of a request body, as it is stored (only the known fields), or the reason it is not allowed. */
 function readInput(body: Record<string, unknown>): { input: JigsawInput } | { error: string } {
   const settings = new JigsawSettings(body);

@@ -6,8 +6,6 @@ import type { JigsawSearchStore } from "./jigsaw-search";
 export interface FeedSources {
   /** where the jigsaws are read */
   search: JigsawSearchStore;
-  /** the accounts whose jigsaws are read */
-  owners(): Promise<string[]>;
   favorites(userId: string): Promise<string[]>;
   /** what the person follows (none: nothing is followed) */
   follows?(userId: string): Promise<Followed>;
@@ -63,14 +61,14 @@ export class FeedEngine {
    * has ticked, with `solved`, those the person has solved (none for nobody). **What a follow of theirs reaches is listed also when it is owner public** (which also places it as class A), and with `followed` only what comes from what they follow. With them come **the packages the person has added** (`added`), which make a picture match From my packages (`JigsawSearch.matches`).
    */
   private async pictures(me: string | undefined, only: Pick<JigsawQuery, "favorites" | "solved" | "starred" | "followed">, following: Promise<Followed>, account?: string): Promise<{ listed: JigsawSummary[]; added: ReadonlySet<string>; followed: Followed }> {
-    const { search, owners, packagesOf } = this.sources;
+    const { search, packagesOf } = this.sources;
     // the page of one account: its front page and public pictures, those of its packages behind their tiles; the same for everybody, the owner too, but for what the person asks of their own with the heart, the check and the star
     if (account) {
       if (this.tileSources && !(await this.tileSources.hasFeed(account))) return { listed: [], added: new Set(), followed: Follows.NOTHING };
       const [theirs, asked] = await Promise.all([search.ofOwner(account, SEARCH_MAX_READ), this.asked(me, only)]);
       return { listed: theirs.filter((j) => JigsawVisibilities.listedAlone(j) && asked(j)), added: new Set(), followed: Follows.NOTHING };
     }
-    const [all, asked, followed] = await Promise.all([search.load(owners, SEARCH_MAX_READ), this.asked(me, only), following]);
+    const [all, asked, followed] = await Promise.all([search.load(), this.asked(me, only), following]);
     const candidates = all.filter((j) => Grades.isPublic(j));
     // the person's packages are asked only when there is a picture of a package to ask about
     const { got, made } = candidates.some((j) => j.packageId) ? await packagesOf(me) : { got: new Set<string>(), made: new Set<string>() };

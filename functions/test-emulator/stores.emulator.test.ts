@@ -11,6 +11,7 @@ import { firestoreChallengeStore } from "../src/jigsaw/challenge-store";
 import { firestoreUserStore } from "../src/jigsaw/jigsaw-users";
 import { firestoreLinkCodes } from "../src/logons/link-codes";
 import { firestoreJigsawSearch } from "../src/jigsaw/jigsaw-search";
+import { JIGSAW_SUMMARIES, SummaryParts } from "../src/jigsaw/summaries";
 import { ChallengeSpec, DEFAULT_OBJECT, JIGSAW, JIGSAW_PIECES, JigsawCut, JigsawPieces, JigsawFilters, DEFAULT_PREFERENCES } from "../src/models";
 
 // The real stores on the real Firestore emulator (npm run test:emulator, which starts it). The other tests use a small fake collection.
@@ -51,7 +52,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     await store.remove(made.id);
   });
 
-  it("loads all the jigsaws in one question, or the newest and each owner's when there are more than the limit, as summaries without the jigsaw's objects, each once, the newest first, no more than the limit of each", async () => {
+  it("reads all the jigsaws in one question, or one owner's, as summaries without the jigsaw's objects, the newest first", async () => {
     const store = firestoreJigsawStore(JIGSAW);
     const search = firestoreJigsawSearch(JIGSAW);
     const owner = `owner-${Date.now()}`;
@@ -59,17 +60,8 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const second = await store.add({ ...jigsaw, name: "Search second", ownerUid: owner, visibility: "owner" });
     const third = await store.add({ ...jigsaw, name: "Search third" });
     const mine = [first.id, second.id, third.id];
-    const who = (...ids: string[]) => async () => ids;
     expect((await search.ofOwner(owner, 100)).map((j) => j.id).sort()).toEqual([first.id, second.id].sort()); // one owner's only
-    const newest = (await search.load(who(), 1)).map((j) => j.id);
-    expect(newest).toEqual([third.id]); // the newest one overall
-    search.forget();
-    const two = (await search.load(who(owner), 1)).map((j) => j.id);
-    expect(two).toContain(third.id);
-    expect(two.filter((id) => mine.includes(id)).length).toBeGreaterThanOrEqual(2); // the newest, and one of the owner's
-    search.forget();
-    const all = await search.load(who(owner), 100);
-    const found = all.filter((j) => mine.includes(j.id));
+    const found = (await search.load()).filter((j) => mine.includes(j.id));
     expect(found.map((j) => j.id)).toEqual([third.id, second.id, first.id]); // each once, the newest first
     expect("placed" in found[0]).toBe(false); // only a summary is read
     expect(found.find((j) => j.id === first.id)).toMatchObject({ categories: ["nature/forest"], language: "nb" });
@@ -215,13 +207,6 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     for (const u of [one, two]) await users.remove(u.id);
   });
 
-  it("lists the ids of the users with no field read", async () => {
-    const users = firestoreUserStore();
-    const made = await users.create({ username: "ids-test", name: "Ids", language: "en", createdAt: 1 });
-    expect(await users.ids!()).toContain(made!.id);
-    await users.remove(made!.id);
-  });
-
   it("keeps the pieces of a round that has a cut of its own under the round, and takes them away with it", async () => {
     const store = firestoreJigsawStore(JIGSAW);
     const plays = firestorePlayStore();
@@ -325,7 +310,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
   });
 
   it("works through the API with nothing faked: picture, cut, play, reopen, delete (the app sends bytes to the API, the API writes to Storage)", async () => {
-    const app = createJigsawApp({ levels: { of: async () => "publisher", forget() {} } }); // the real stores: Firestore and Storage on the emulators; the caller may make a public jigsaw (a rule of the levels, tested in `user-levels.test.ts`)
+    const app = createJigsawApp({ levels: { of: async () => "admin", forget() {} } }); // the real stores: Firestore and Storage on the emulators; the caller may make a public jigsaw (a rule of the levels, tested in `user-levels.test.ts`)
     const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(3000, 9)]);
 
     // making a jigsaw needs an account: one is made first, and every write says it
@@ -337,6 +322,9 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
     const made = await maker.post("/jigsaw/api/jigsaw").send({ name: "Through the API", width: 200, height: 150, gridSize: 50, gridVisible: true, placed: [] });
     expect(made.status).toBe(201);
     const id = made.body.id as string;
+    /** what the summaries say of it: right as soon as a write is answered */
+    const summary = async () => (await getFirestore().collection(JIGSAW_SUMMARIES).doc(SummaryParts.of(id)).get()).data()?.entries?.[id] as { name: string } | undefined;
+    expect((await summary())?.name).toBe("Through the API");
     expect((await maker.put(`/jigsaw/api/jigsaw-image/${id}`).set("Content-Type", "image/png").send(jpeg)).body).toMatchObject({ mime: "image/jpeg" }); // the type is found from the bytes
     expect((await maker.put("/jigsaw/api/jigsaw-image/NoSuchJigsaw1").set("Content-Type", "image/jpeg").send(jpeg)).status).toBe(404);
 
@@ -364,6 +352,7 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)("the stores on the Firesto
 
     // delete the jigsaw: its pieces, rounds and picture go with it
     expect((await maker.delete(`/jigsaw/api/jigsaw/${id}`)).status).toBe(204);
+    expect(await summary()).toBeUndefined();
     expect((await rounds.get()).size).toBe(0);
     expect((await getFirestore().collectionGroup("plays").where("userId", "==", account.body.id).get()).size).toBe(0);
     for (const kept of await rounds.doc(round.body.id).listCollections()) expect((await kept.get()).size, kept.id).toBe(0);

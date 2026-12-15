@@ -193,6 +193,18 @@ export interface JigsawQuery {
 
 /** The search for jigsaws: what the address says, what matches, the counts, and how the result is put in order. One class, so the page and the API cannot disagree. */
 export class JigsawSearch {
+  // **What a jigsaw is searched by is made once**, when it is first asked for, and kept as long as the summary is (a model object never changes): a filter and its counts look at every jigsaw
+  // several times, and building and lowering the words of all its languages each time was most of the work
+  private static readonly indexes = new WeakMap<object, JigsawIndexFields>();
+  private static readonly words = new WeakMap<object, string>();
+
+  /** `JigsawIndex.of` of this jigsaw, worked out the first time. */
+  private static indexOf(jigsaw: JigsawSummary): JigsawIndexFields {
+    let index = JigsawSearch.indexes.get(jigsaw);
+    if (!index) JigsawSearch.indexes.set(jigsaw, (index = JigsawIndex.of(jigsaw)));
+    return index;
+  }
+
   /** The checked query of the parameters of an address (all text; a list is written with commas), or why it is not allowed. */
   static parse(raw: Record<string, unknown>): { query: JigsawQuery } | { error: string } {
     const text = (name: string): string | undefined | { error: string } => {
@@ -288,7 +300,7 @@ export class JigsawSearch {
    * visitor never finds any).
    */
   static matches(jigsaw: JigsawSummary, query: JigsawQuery, added: ReadonlySet<string> = NO_PACKAGES): boolean {
-    const index = JigsawIndex.of(jigsaw);
+    const index = JigsawSearch.indexOf(jigsaw);
     return (
       (!query.kinds?.length || JigsawSearch.kindsOf(jigsaw, added).some((kind) => query.kinds!.includes(kind))) &&
       (!query.categories?.length || query.categories.some((key) => (index.tags ?? []).includes(key))) &&
@@ -304,9 +316,11 @@ export class JigsawSearch {
 
   /** Whether every word of the text is in the name, the author or the description of the jigsaw, in any language it has them in (a part of a word is enough, case does not matter); no text matches all. */
   static hasWords(jigsaw: Pick<JigsawSummary, 'name' | 'author' | 'description' | 'translations'>, text: string | undefined): boolean {
-    const words = (text ?? '').toLowerCase().split(/\s+/).filter(Boolean);
-    const hay = `${jigsaw.author ?? ''} ${JigsawTexts.all(jigsaw)}`.toLowerCase();
-    return words.every((w) => hay.includes(w));
+    const wanted = (text ?? '').toLowerCase().split(/\s+/).filter(Boolean);
+    if (!wanted.length) return true;
+    let hay = JigsawSearch.words.get(jigsaw);
+    if (hay === undefined) JigsawSearch.words.set(jigsaw, (hay = `${jigsaw.author ?? ''} ${JigsawTexts.all(jigsaw)}`.toLowerCase()));
+    return wanted.every((w) => hay.includes(w));
   }
 
   /**
@@ -332,7 +346,7 @@ export class JigsawSearch {
     return {
       total: items.filter((j) => JigsawSearch.matches(j, query, added)).length,
       kinds: count(without('kinds'), (j) => JigsawSearch.kindsOf(j, added)),
-      categories: count(without('categories'), (j) => JigsawIndex.tagsOf(j.categories)),
+      categories: count(without('categories'), (j) => JigsawSearch.indexOf(j).tags ?? []),
       locations: JigsawSearch.locationCounts(without('locations')),
       ...(query.around ? { unplaced: JigsawSearch.unplacedCounts(without('locations')) } : {}),
       sizes: count(without('sizes'), (j) => JigsawIndex.sizeClassesOf(j)),

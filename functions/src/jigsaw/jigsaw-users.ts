@@ -18,8 +18,6 @@ const LIST_LIMIT = 500;
 export interface UserStore {
   /** the users, by name (at most `LIST_LIMIT`) */
   list(): Promise<JigsawUserSpec[]>;
-  /** the ids of the users (at most `LIST_LIMIT`), for who only needs to know who they are: no field is read. A fake store may leave it out: the list is used then. */
-  ids?(): Promise<string[]>;
   /** these users, in one question, and only those are read (the ones that are not there are left out; a fake store may leave it out: each is asked for then) */
   byIds?(ids: readonly string[]): Promise<JigsawUserSpec[]>;
   /** the users that have the level admin kept, and only those are read (a fake store may leave it out: the list is used then) */
@@ -92,9 +90,6 @@ export function firestoreUserStore(): UserStore {
       // the accounts that have a name: one without is nobody to choose, and many of them must not push the others out of the list
       const snap = await users().where("name", "!=", "").limit(LIST_LIMIT).get(); // one field: no index needed
       return snap.docs.map((d) => read(d.id, d.data())).sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
-    },
-    async ids() {
-      return (await users().limit(LIST_LIMIT).select().get()).docs.map((d) => d.id);
     },
     async byIds(ids) {
       if (!ids.length) return [];

@@ -5,22 +5,19 @@ import { LocaleData } from "./locale-data";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
 import { FeedEngine, FeedSources, TileSources } from "./feed-engine";
+import type { SummaryStore } from "./summaries";
 
-// Looking for jigsaws. **One question answers it while there are fewer than `SEARCH_MAX_READ` jigsaws**: the newest ones are then all there is. Only when that answer is full is each
-// owner asked for too (one equality each, all at the same time), so that the old jigsaws of an owner are still found. Only the fields a list needs are asked for (`select`): the pieces and
-// the objects of a jigsaw (`placed`) are never read. What matches, the counts, the order and the pages are worked out here on those summaries, so the home page and the counts of the filter
-// are over the same jigsaws, and agree. A query with an equality and an order on another field would need a composite index (not ours to deploy in the shared project), so an owner's jigsaws
-// are asked for without an order: when an owner has more than `SEARCH_MAX_READ`, which ones are read is not said. A Firestore read is one document whatever fields it gives, so `select`
-// keeps what is sent over the network small and the limits keep the number of reads down; what was read is kept for a few seconds, since every page of the home page and every tick of the
-// filter asks again.
+// Looking for jigsaws. **All of them are read**: no limit, so no picture is ever left out of what is found however many there are, whoever made it. They are read from the summaries gathered
+// in a few documents (`summaries.ts`), and while those have not been made, from the jigsaws themselves in one question that asks only for the fields a list needs (`select`): the pieces and
+// the objects of a jigsaw (`placed`) are never read. What matches, the counts, the order and the pages are worked out here on those summaries, so the
+// home page and the counts of the filter are over the same jigsaws, and agree. A query with an equality and an order on another field would need a composite index (not ours to deploy in the
+// shared project), so an owner's jigsaws are asked for without an order: when an owner has more than `SEARCH_MAX_READ`, which ones are read is not said. What was read is kept for a few
+// seconds, since every page of the home page and every tick of the filter asks again. **All of them are held in the function's memory**, which sets how many there can be.
 
 /** Where the jigsaws are looked for (Firestore in the app, a small fake in the tests). */
 export interface JigsawSearchStore {
-  /**
-   * The summaries to look in, the newest first, each once: all of them while there are fewer than `limit`; else the newest `limit` overall (also the ones with no owner) and up to `limit`
-   * of each owner (`owners` is asked only then). Private ones are in it too: who may see them is for the caller.
-   */
-  load(owners: () => Promise<readonly string[]>, limit: number): Promise<JigsawSummary[]>;
+  /** The summaries of all the jigsaws, the newest first. Private ones are in it too: who may see them is for the caller. */
+  load(): Promise<JigsawSummary[]>;
   /** up to `limit` of one owner's, the newest first: for what is only about that owner */
   /** the pictures of one owner; `fresh`: read now, not what was kept a moment ago */
   ofOwner(ownerUid: string, limit: number, fresh?: boolean): Promise<JigsawSummary[]>;
@@ -33,7 +30,7 @@ type Selectable = { limit(count: number): { select(...fields: string[]): { get()
 
 /** The part of a Firestore collection that the search uses (the real one fits it, so a test can give a small fake). */
 export interface SearchCollectionLike {
-  orderBy(field: string, direction: "desc"): Selectable;
+  select(...fields: string[]): { get(): Promise<Docs> };
   where(field: string, op: "==", value: string): Selectable;
 }
 
@@ -46,27 +43,20 @@ export function firestoreJigsawSearch(
   collection: string,
   query: () => SearchCollectionLike = () => getFirestore().collection(collection) as unknown as SearchCollectionLike,
   now: () => number = Date.now,
+  /** the summaries gathered in a few documents (none: the jigsaws are read) */
+  parts?: Pick<SummaryStore, "read">,
 ): JigsawSearchStore {
   const kept = new TtlCache<JigsawSummary[]>(KEEP_MS, KEEP_MAX, now);
   const ask = (from: Selectable, limit: number) => from.limit(limit).select(...SUMMARY_FIELDS).get();
   const ofOwnerQuery = (owner: string) => query().where("ownerUid", "==", owner);
-  const summaries = (answers: readonly Docs[]): JigsawSummary[] => {
-    const found = new Map<string, JigsawSummary>();
-    for (const answer of answers) for (const d of answer.docs) found.set(d.id, JigsawIndex.summaryOf(d.id, (d.data() ?? {}) as Record<string, unknown>));
-    return [...found.values()].sort((a, b) => b.createdAt - a.createdAt);
-  };
-  const read = async (owners: () => Promise<readonly string[]>, limit: number): Promise<JigsawSummary[]> => {
-    const newest = await ask(query().orderBy("createdAt", "desc"), limit);
-    if (newest.docs.length < limit) return summaries([newest]); // that is all of them: nothing more can be found by asking for each owner
-    const each = await Promise.all((await owners()).map((owner) => ask(ofOwnerQuery(owner), limit))); // all at the same time
-    return summaries([newest, ...each]);
-  };
+  // (sorted here, not by the question: an order leaves out the documents that lack the field)
+  const summaries = (answer: Docs): JigsawSummary[] => answer.docs.map((d) => JigsawIndex.summaryOf(d.id, (d.data() ?? {}) as Record<string, unknown>)).sort((a, b) => b.createdAt - a.createdAt);
   return {
-    load: (owners, limit) => kept.get(`all:${limit}`, () => read(owners, limit)),
+    load: () => kept.get("all", async () => summaries((await parts?.read()) ?? (await query().select(...SUMMARY_FIELDS).get()))),
     ofOwner: (owner, limit, fresh) => {
       const key = `owner:${limit}:${owner}`;
       if (fresh) kept.forget(key);
-      return kept.get(key, async () => summaries([await ask(ofOwnerQuery(owner), limit)]));
+      return kept.get(key, async () => summaries(await ask(ofOwnerQuery(owner), limit)));
     },
     forget: () => kept.forget(),
   };
@@ -87,7 +77,6 @@ const NOT_AN_ACCOUNT = "`account` is the id of an account.";
  */
 export function jigsawSearchRouter(
   store: JigsawSearchStore,
-  owners: () => Promise<string[]>,
   favorites: (userId: string) => Promise<string[]>,
   /** the rounds of a player, over all the jigsaws */
   roundsOf: FeedSources["roundsOf"],
@@ -105,7 +94,7 @@ export function jigsawSearchRouter(
 ): express.Router {
   const router = apiRouter();
   // what a person finds, how it is filtered, ordered and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
-  const engine = new FeedEngine({ search: store, owners, favorites, follows, roundsOf, packagesOf, isAdmin, playedCounts }, tileSources);
+  const engine = new FeedEngine({ search: store, favorites, follows, roundsOf, packagesOf, isAdmin, playedCounts }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
   router.get("/mine", async (req, res) => {

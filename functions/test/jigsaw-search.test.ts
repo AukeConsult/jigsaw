@@ -193,80 +193,70 @@ describe("the counts of a filter", () => {
   });
 });
 
+describe("what a filter reads of a jigsaw", () => {
+  /** a summary that counts how often one of its fields is read */
+  function watched(field: "description" | "categories", value: string | string[]) {
+    let reads = 0;
+    const item = summary(jigsaw("a", { name: "Harbour" }));
+    Object.defineProperty(item, field, { enumerable: true, get: () => (reads++, value) });
+    return { item, reads: () => reads };
+  }
+
+  it("builds no text of a jigsaw when no words are asked for, and only once when they are", () => {
+    const { item, reads } = watched("description", "A cold morning");
+    expect(JigsawSearch.facets([item], query()).total).toBe(1);
+    expect(reads()).toBe(0);
+    expect(JigsawSearch.facets([item], query({ text: "COLD harb" })).total).toBe(1);
+    const once = reads();
+    expect(once).toBeGreaterThan(0);
+    expect(JigsawSearch.matches(item, query({ text: "morning" }))).toBe(true);
+    expect(JigsawSearch.matches(item, query({ text: "evening" }))).toBe(false); // the kept text answers other words too
+    expect(JigsawSearch.facets([item], query({ text: "cold" })).total).toBe(1);
+    expect(reads()).toBe(once);
+  });
+
+  it("works out the categories of a jigsaw once, for however many lists and questions", () => {
+    const { item, reads } = watched("categories", ["nature/forest"]);
+    expect(JigsawSearch.facets([item], query({ categories: ["nature"] })).categories).toEqual({ nature: 1, "nature/forest": 1 });
+    const once = reads();
+    expect(JigsawSearch.matches(item, query({ categories: ["family"] }))).toBe(false);
+    expect(JigsawSearch.facets([item], query()).categories).toEqual({ nature: 1, "nature/forest": 1 });
+    expect(reads()).toBe(once);
+  });
+});
+
 describe("the search in Firestore", () => {
-  type Ask = { kind: "newest" | "owner"; owner?: string; limit: number; select: string[] };
-  /** a fake collection that remembers what it was asked, and answers when the test lets it (so that the questions can be seen to be in flight at the same time) */
+  type Ask = { kind: "all" | "owner"; owner?: string; limit?: number; select: string[] };
+  /** a fake collection that remembers what it was asked */
   function fakeCollection(answers: Record<string, { id: string; data(): unknown }[]>) {
     const asked: Ask[] = [];
-    const waiting: (() => void)[] = [];
-    let held = false;
-    const answer = (key: string) => ({ docs: answers[key] ?? [] });
-    const ask = (kind: Ask["kind"], owner?: string) => ({
-      limit: (limit: number) => ({
-        select: (...select: string[]) => ({
-          get: () => {
-            asked.push({ kind, owner, limit, select });
-            const key = owner ?? "newest";
-            return held ? new Promise<ReturnType<typeof answer>>((resolve) => waiting.push(() => resolve(answer(key)))) : Promise.resolve(answer(key));
-          },
-        }),
-      }),
-    });
+    const answer = (key: string) => Promise.resolve({ docs: answers[key] ?? [] });
     const collection: SearchCollectionLike & { filters: string[] } = {
       filters: [],
-      orderBy: (field, direction) => {
-        collection.filters.push(`orderBy ${field} ${direction}`);
-        return ask("newest");
-      },
+      select: (...select) => ({ get: () => (asked.push({ kind: "all", select }), answer("all")) }),
       where: (field, op, value) => {
         collection.filters.push(`where ${field} ${op} ${value}`);
-        return ask("owner", value);
+        return { limit: (limit: number) => ({ select: (...select: string[]) => ({ get: () => (asked.push({ kind: "owner", owner: value, limit, select }), answer(value)) }) }) };
       },
     };
-    return { collection, asked, waiting, hold: () => (held = true), release: () => waiting.splice(0).forEach((r) => r()) };
+    return { collection, asked };
   }
   const doc = (id: string, createdAt: number, over: object = {}) => ({ id, data: () => ({ name: id, width: 800, height: 600, gridSize: 50, createdAt, ...over }) });
 
-  const who = (...ids: string[]) => async () => ids;
-
-  it("asks one question while there are fewer jigsaws than the limit, only the fields of a summary, and does not even ask who the owners are", async () => {
-    const { collection, asked } = fakeCollection({ newest: [doc("b", 3), doc("a", 2)] });
-    let named = 0;
-    const found = await firestoreJigsawSearch("jigsaw", () => collection).load(async () => (named++, ["u1", "u2"]), 500);
-    expect(found.map((j) => j.id)).toEqual(["b", "a"]);
-    expect(asked.map((a) => [a.kind, a.limit])).toEqual([["newest", 500]]);
-    expect(named).toBe(0);
-    expect(asked[0].select).toEqual([...SUMMARY_FIELDS]);
+  it("reads them all in one question, however many there are and whoever made them, only the fields of a summary, the newest first", async () => {
+    const many = Array.from({ length: 1200 }, (_, i) => doc(`j${i}`, 1 + i, { ownerUid: `u${i % 700}` }));
+    const { collection, asked } = fakeCollection({ all: [...many, { id: "undated", data: () => ({ name: "undated", width: 800, height: 600, gridSize: 50 }) }] });
+    const found = await firestoreJigsawSearch("jigsaw", () => collection).load();
+    expect(found).toHaveLength(1201); // none left out, the one that says nothing of when it was made too
+    expect(found.slice(0, 2).map((j) => j.id)).toEqual(["j1199", "j1198"]);
+    expect(found.at(-1)!.id).toBe("undated");
+    expect(asked).toEqual([{ kind: "all", select: [...SUMMARY_FIELDS] }]); // no limit, and no owner asked for
     expect(asked[0].select).not.toContain("placed");
-  });
-
-  it("asks for each owner's too when the newest are as many as the limit, and gives each summary once, the newest first", async () => {
-    const { collection, asked } = fakeCollection({ newest: [doc("b", 3), doc("a", 2)], u1: [doc("a", 2), doc("old", 1)], u2: [doc("c", 5, { ownerUid: "u2" })] });
-    const found = await firestoreJigsawSearch("jigsaw", () => collection).load(who("u1", "u2"), 2);
-    expect(found.map((j) => j.id)).toEqual(["c", "b", "a", "old"]); // a is in two answers and is there once
-    expect(asked.map((a) => [a.kind, a.owner ?? "", a.limit])).toEqual([["newest", "", 2], ["owner", "u1", 2], ["owner", "u2", 2]]);
-    for (const a of asked) expect(a.select).toEqual([...SUMMARY_FIELDS]);
-    // an order only on its own, and an equality only on its own: neither needs a composite index
-    expect(collection.filters).toEqual(["orderBy createdAt desc", "where ownerUid == u1", "where ownerUid == u2"]);
-    expect(found.find((j) => j.id === "c")).toMatchObject({ ownerUid: "u2", createdAt: 5 });
-  });
-
-  it("asks for the owners all at the same time, none before the one before is answered", async () => {
-    const { collection, waiting, hold, release } = fakeCollection({ newest: [doc("a", 1)] });
-    hold();
-    const loading = firestoreJigsawSearch("jigsaw", () => collection).load(who("u1", "u2", "u3"), 1);
-    const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
-    await settle();
-    expect(waiting).toHaveLength(1); // the newest first: it says whether more is needed
-    release();
-    await settle();
-    expect(waiting).toHaveLength(3); // the three owners: all asked, none answered yet
-    release();
-    expect((await loading).map((j) => j.id)).toEqual(["a"]);
+    expect(collection.filters).toEqual([]); // no order and no equality: it needs no index
   });
 
   it("asks only for one owner's when only that owner is looked at", async () => {
-    const { collection, asked } = fakeCollection({ newest: [doc("b", 3)], u1: [doc("a", 2)] });
+    const { collection, asked } = fakeCollection({ all: [doc("b", 3)], u1: [doc("a", 2)] });
     const search = firestoreJigsawSearch("jigsaw", () => collection);
     expect((await search.ofOwner("u1", 500)).map((j) => j.id)).toEqual(["a"]);
     await search.ofOwner("u1", 500); // kept
@@ -275,28 +265,28 @@ describe("the search in Firestore", () => {
 
   it("keeps what it read for a few seconds, reads again after that or when told to forget, and does not keep a read that failed", async () => {
     let time = 1000;
-    const { collection, asked } = fakeCollection({ newest: [doc("a", 1)] });
+    const { collection, asked } = fakeCollection({ all: [doc("a", 1)] });
     const search = firestoreJigsawSearch("jigsaw", () => collection, () => time);
-    await search.load(who("u1"), 500);
-    await search.load(who("u1"), 500);
+    await search.load();
+    await search.load();
     expect(asked).toHaveLength(1); // once
     time += 11_000;
-    await search.load(who("u1"), 500);
+    await search.load();
     expect(asked).toHaveLength(2); // a few seconds later: read again
-    await search.load(who("u1"), 500);
+    await search.load();
     expect(asked).toHaveLength(2);
     search.forget();
-    await search.load(who("u1"), 500);
+    await search.load();
     expect(asked).toHaveLength(3);
     let failing = true;
     const broken: SearchCollectionLike = {
-      orderBy: () => ({ limit: () => ({ select: () => ({ get: () => (failing ? Promise.reject(new Error("down")) : Promise.resolve({ docs: [] })) }) }) }),
+      select: () => ({ get: () => (failing ? Promise.reject(new Error("down")) : Promise.resolve({ docs: [] })) }),
       where: () => ({ limit: () => ({ select: () => ({ get: () => Promise.resolve({ docs: [] }) }) }) }),
     };
     const unlucky = firestoreJigsawSearch("jigsaw", () => broken, () => time);
-    await expect(unlucky.load(who(), 500)).rejects.toThrow("down");
+    await expect(unlucky.load()).rejects.toThrow("down");
     failing = false;
-    await expect(unlucky.load(who(), 500)).resolves.toEqual([]);
+    await expect(unlucky.load()).resolves.toEqual([]);
   });
 });
 
@@ -304,19 +294,16 @@ describe("the search in Firestore", () => {
 const u1 = (app: Parameters<typeof request>[0]) => request.agent(app).set("X-Jigsaw-User", "u1");
 
 describe("the route", () => {
-  /** the search store of a small fake: what Firestore gives (the newest, and the jigsaws of each owner, each once, the newest first, at most the limit of each) */
-  function fakeSearch(all: JigsawSpec[], calls: { owners: string[]; limit: number }[] = [], forgot: number[] = []): JigsawSearchStore {
-    const newest = (list: JigsawSpec[], limit: number) => [...list].sort((a, b) => b.createdAt - a.createdAt).slice(0, limit);
+  /** the search store of a small fake: what Firestore gives (all the jigsaws, the newest first; those of one owner, at most the limit) */
+  function fakeSearch(all: JigsawSpec[], calls: number[] = [], forgot: number[] = []): JigsawSearchStore {
+    const newest = (list: JigsawSpec[]) => [...list].sort((a, b) => b.createdAt - a.createdAt);
     return {
-      async load(who, limit) {
-        const owners = await who();
-        calls.push({ owners: [...owners], limit });
-        const found = new Map<string, JigsawSpec>();
-        for (const j of [...newest(all, limit), ...owners.flatMap((o) => newest(all.filter((x) => x.ownerUid === o), limit))]) found.set(j.id, j);
-        return newest([...found.values()], Infinity).map(summary);
+      async load() {
+        calls.push(1);
+        return newest(all).map(summary);
       },
       async ofOwner(owner, limit) {
-        return newest(all.filter((x) => x.ownerUid === owner), limit).map(summary);
+        return newest(all.filter((x) => x.ownerUid === owner)).slice(0, limit).map(summary);
       },
       forget() {
         forgot.push(1);
@@ -423,25 +410,26 @@ describe("the route", () => {
     expect(await seen("u4")).toEqual(["family", "forest"]); // somebody with no round on it
   });
 
-  it("reads once for each question, with the limit, the newest and each user's: what is found and what is counted are the same jigsaws", async () => {
-    const calls: { owners: string[]; limit: number }[] = [];
+  it("reads once for each question: what is found and what is counted are the same jigsaws", async () => {
+    const calls: number[] = [];
     const app = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(all, calls), plays: memoryPlays(), users: memoryUsers("u1", "u2") });
     await get(app, "?categories=nature");
     await get(app, "/facets?categories=nature", "u1");
-    expect(calls).toEqual([{ owners: ["u1", "u2"], limit: SEARCH_MAX_READ }, { owners: ["u1", "u2"], limit: SEARCH_MAX_READ }]); // the users are the owners
+    expect(calls).toHaveLength(2);
   });
 
-  it("reads up to the limit of each owner's jigsaws, and of the newest: an owner with few jigsaws is read whole even when they are old", async () => {
-    const many = [
+  it("finds and counts every public picture, however many there are, also the old ones of an account that is not among the listed ones", async () => {
+    const stored = [
       ...Array.from({ length: SEARCH_MAX_READ + 20 }, (_, i) => jigsaw(`a${i}`, { createdAt: 1000 + i, ownerUid: "ua" })),
-      ...Array.from({ length: 10 }, (_, i) => jigsaw(`b${i}`, { createdAt: 1 + i, ownerUid: "ub" })), // all older than every jigsaw of ua
+      ...Array.from({ length: 10 }, (_, i) => jigsaw(`b${i}`, { createdAt: 1 + i, ownerUid: "ub" })), // older than every one of ua
     ];
-    const big = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: fakeSearch(many), plays: memoryPlays(), users: memoryUsers("ua", "ub") });
-    const found = (await get(big, "?limit=100")).body;
-    expect(found.total).toBe(SEARCH_MAX_READ + 10); // 500 of ua (the newest) and the 10 of ub, which the newest 500 overall would not have
+    const docs = stored.map((j) => ({ id: j.id, data: () => j }));
+    const search = firestoreJigsawSearch("jigsaw", () => ({ select: () => ({ get: async () => ({ docs }) }), where: () => ({ limit: () => ({ select: () => ({ get: async () => ({ docs: [] }) }) }) }) }));
+    const big = createJigsawApp({ follows: memoryFollows(), ...noTiles(), shareSecret: TEST_KEY_SECRET, levels: PUBLISHER, jigsawSearch: search, plays: memoryPlays(), users: memoryUsers() });
+    expect((await get(big, "?limit=100")).body.total).toBe(SEARCH_MAX_READ + 30);
     const facets = (await get(big, "/facets")).body;
-    expect(facets.total).toBe(SEARCH_MAX_READ + 10);
-    expect(facets.owners.map((o: { count: number }) => o.count).sort((x: number, y: number) => x - y)).toEqual([10, SEARCH_MAX_READ]);
+    expect(facets.total).toBe(SEARCH_MAX_READ + 30);
+    expect(facets.owners.map((o: { count: number }) => o.count).sort((x: number, y: number) => x - y)).toEqual([10, SEARCH_MAX_READ + 20]);
     expect((await get(big, "?owners=ub")).body.total).toBe(10);
   });
 

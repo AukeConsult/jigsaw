@@ -73,6 +73,14 @@ The last row matters: Google says the "location for default resources" can never
 - The overrides that switch indexing off (`items.enc`, `items.circles`, `friend-group.*`) must be in place **before** an import, or large documents may fail to import.
 - Storage rules and the Storage bucket (already in the EU) are not touched by this move.
 
+## The jigsaw's trigger (added 15 December 2026, after this plan)
+
+The jigsaw now has a Firestore trigger, `jigsawSummary` (codebase `jigsaw`, in `europe-west1` like the API), which keeps the summary documents of the search (`jigsaw-summaries`, `docs/guide/finding-and-lists.md`). Not yet deployed when this was written; where the sections here say that there are no triggers, it is the exception. When the database is moved:
+
+- **Delete the trigger before the old database** (`firebase functions:delete jigsawSummary --region europe-west1`), since it is tied to where that database is, and deploy it again afterwards, unchanged.
+- The index exemption for `jigsaw-summaries.entries` (in `firestore.indexes.json`) must be in place **before the import**, like the other overrides.
+- An import does not run triggers, and the summaries come with the export. Afterwards `node scripts/rebuild-summaries.mjs` says whether they match the jigsaws.
+
 ## The two ways
 
 | | (a) New named database in `eur3` | (b) New `(default)` in `eur3` |

@@ -21,6 +21,16 @@ Decided 2026-12-02 and described in `docs/guide/users-and-logon.md`, "The questi
 - [ ] Look at it in the browser once (browser checks are paused).
 - [ ] Decide: the wording Logon / Log in / Who plays?; the account without a name made late.
 
+## Many pictures: short delays at 20,000
+
+The search reads every jigsaw from up to 128 summary documents, kept by a trigger, and keeps the list 10 seconds (`docs/guide/finding-and-lists.md`, "How the jigsaws are read"). Tried with 2000 fake pictures (`scripts/fake-pictures.mjs`); 20,000 has not been tried, and the function's 256 MB is expected to be too little for it.
+
+- [ ] **Before the summaries are read on the live site:** `node scripts/sync-firestore.mjs --indexes --apply`, deploy, `node scripts/rebuild-summaries.mjs --key <file> --apply`.
+- [ ] Never make a person wait for a new read: answer from the list held and read the new one beside it.
+- [ ] More memory for the function (`functions/src/index.ts`), and perhaps one instance always running.
+- [ ] The database is in the United States (`nam5`) and `jigsawApi` in Europe, so each of its round trips crosses the Atlantic: move the database to the EU (`docs/firestore-eu-migration.md`). Not the API to the US: the pictures are stored in the EU.
+- [ ] The home page also reads every played round for the stars (`PlayStore.playedCounts`, kept 30 seconds): the same question for rounds.
+
 ## Take a photo (switched off)
 
 Taking a photo to make a picture of is switched off for now: nothing in the app offers it. Choosing a picture file works as before.
@@ -87,7 +97,7 @@ Built: the home page is a list of **tiles** (`FeedItem`, `PictureItem`, `KeptIte
 
 To do:
 
-- [ ] **Home page: public only** (decided 2026-12-06; built, with tests). What is left of it: (1) the search still reads up to 500 jigsaws of each owner as well as the newest 500 (`store.load(owners, …)`), which was for finding private ones; for the home page it only reaches public ones beyond the newest 500: decide whether to keep it. (2) `GET /jigsaw-feed` (All packages, My packages) still gives an owner their private package: decide whether All packages is public only too. (3) A filter kept with Private before this (on a device or with the user) is not valid any more and is dropped whole, once. (4) Check in the browser that a private picture is found in My pictures and a played one in My rounds, and that the filter has the row Type (Picture, Ready cut, Package) and no choice of public or private (done 2026-12-06: see "Filter: Type and AI generated" below).
+- [ ] **Home page: public only** (decided 2026-12-06; built, with tests). What is left of it: (2) `GET /jigsaw-feed` (All packages, My packages) still gives an owner their private package: decide whether All packages is public only too. (3) A filter kept with Private before this (on a device or with the user) is not valid any more and is dropped whole, once. (4) Check in the browser that a private picture is found in My pictures and a played one in My rounds, and that the filter has the row Type (Picture, Ready cut, Package) and no choice of public or private (done 2026-12-06: see "Filter: Type and AI generated" below).
 - [ ] **Payment for a package**: a priced package can be bought, but nothing is charged (`paid: false` is kept with the price in `bought-packages`); decide how it is paid and build it.
 - [ ] The **picture files** of a package are readable by anybody who has their address (the tile and the package page show them as a preview): the search, opening and playing are kept for those who have the package, the image itself is not. Give them a key, or a smaller preview, if that matters.
 - [ ] What happens to a package someone has added when its owner deletes its pictures (taking a package out of one's own pictures again, Leave package, is built).

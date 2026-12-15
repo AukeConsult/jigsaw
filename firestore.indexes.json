@@ -136,6 +136,11 @@
       "indexes": []
     },
     {
+      "collectionGroup": "jigsaw-summaries",
+      "fieldPath": "entries",
+      "indexes": []
+    },
+    {
       "collectionGroup": "pieces",
       "fieldPath": "edges",
       "indexes": []
