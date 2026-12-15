@@ -4,6 +4,7 @@ Escolha sobre o que quer ler. O botão **Ajuda** numa página abre a ajuda dessa
 
 ## Jogar
 
+- [Página inicial](/play/info/help/list)
 - [Jogos](/play/info/help/rounds)
 - [Desafio](/play/info/help/challenge)
 - [Imagem e jogos](/play/info/help/picture)

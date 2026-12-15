@@ -4,6 +4,7 @@ Choisis ce que tu veux lire. Le bouton **Aide** d’une page ouvre l’aide de c
 
 ## Jouer
 
+- [Page d’accueil](/play/info/help/list)
 - [Parties](/play/info/help/rounds)
 - [Défi](/play/info/help/challenge)
 - [L’image et ses parties](/play/info/help/picture)

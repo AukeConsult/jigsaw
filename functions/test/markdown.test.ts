@@ -19,6 +19,11 @@ describe("a guide (no context)", () => {
     expect(html).toBe("<p>Enjoy my jigsaws.</p><ul><li>Press a picture on the home page.</li><li>Choose the number of pieces.</li><li>Drag the pieces to where they belong.</li></ul>");
   });
 
+  it("draws an icon of the app where it says one, and nothing else by that way", () => {
+    expect(renderMarkdown("- :bi-funnel: **Filter**")).toBe('<ul><li><i class="bi bi-funnel" aria-hidden="true"></i> <strong>Filter</strong></li></ul>');
+    expect(renderMarkdown(':bi-x" onload="y: :smile: `:bi-map:`')).toBe("<p>:bi-x&quot; onload=&quot;y: :smile: <code>:bi-map:</code></p>");
+  });
+
   const guide = "# Title\n\nA *plain* paragraph with **bold**, `code` and [a page](/play/info/help).\n\n- one\n- two\n\n![alt](image:abc) and [x](picture:abc)\n\n::picture[abc]\n";
 
   it("is drawn as it always was: the names of a post mean nothing, an image is its words, a link to one is its label", () => {

@@ -10,3 +10,4 @@ Obrazy jednego konta. Każdy może ją zobaczyć.
 - Lejek zawęża obrazy tymi samymi wyborami co filtr strony głównej. To, co wybierzesz, i włączone ikony są pamiętane dla każdego konta. Tylko konto z logowaniem ma stronę.
 - Logo prowadzi na stronę główną wszystkich.
 - Jeśli trafiłeś do aplikacji przez link do tego konta, menu strony głównej ma przycisk z jego nazwą, który prowadzi tu z powrotem.
+- Przyciski nad obrazkami są wyjaśnione na stronie [Strona główna](/play/info/help/list).

@@ -10,3 +10,4 @@ Le immagini di un account. Chiunque può vederla.
 - L’imbuto restringe le immagini con le stesse scelte del filtro della pagina iniziale. Ciò che scegli, e le icone attive, è ricordato per ogni account. Solo un account con accesso ha una pagina.
 - Il logo porta alla pagina iniziale di tutti.
 - Se sei arrivato nell’app da un link a questo account, il menu della pagina principale ha un pulsante con il suo nome che riporta qui.
+- I pulsanti sopra le immagini sono spiegati in [Pagina iniziale](/play/info/help/list).

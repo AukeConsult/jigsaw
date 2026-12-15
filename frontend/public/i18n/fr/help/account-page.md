@@ -10,3 +10,4 @@ Les images d’un compte. Tout le monde peut la voir.
 - L’entonnoir restreint les images avec les mêmes choix que le filtre de l’accueil. Ce que vous choisissez, et les icônes activées, est retenu pour chaque compte. Seul un compte avec connexion a une page.
 - Le logo mène à l’accueil de tout le monde.
 - Si tu es arrivé dans l’application par un lien vers ce compte, le menu de la page d’accueil a un bouton à son nom qui ramène ici.
+- Les boutons au-dessus des images sont expliqués dans [Page d’accueil](/play/info/help/list).

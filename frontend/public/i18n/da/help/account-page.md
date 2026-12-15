@@ -10,3 +10,4 @@ Billederne fra én konto. Alle kan se den.
 - Tragten afgrænser billederne med de samme valg som filteret på forsiden. Det, du vælger, og de ikoner, der er slået til, huskes for hver konto. Kun en konto med login har en side.
 - Logoet går til alles forside.
 - Kom du til appen via et link til denne konto, har menuen på forsiden en knap med navnet, der fører tilbage hertil.
+- Knapperne over billederne forklares i [Forsiden](/play/info/help/list).

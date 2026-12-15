@@ -3,7 +3,7 @@
 Valitse, mitä kuvia ja paketteja etusivu näyttää.
 
 - Rastita **Kuva**, **Valmiiksi leikattu palapeli** tai **Paketti**. **Tekoälyn luoma** on yksi luokista. **Omista paketeistani** näyttää vain lisäämiesi pakettien kuvat.
-- Rajaa: **Luokka**, **Koko**, **Vaikeustaso** ja **Julkaisija**.
+- Rajaa: **Luokka**, **Kuvan vaikeus** ja **Julkaisija**.
 - Katso osumien määrä ja paina **Näytä etusivu**.
 - Valintasi muistetaan.
 - **Paikka**: valitse maita, valitun maan alta alueita ja kaupunkeja ja valitun kaupungin alta kohteita, tai paina **Kartta**. Napauta kartalla kaupunkia tai kohtaa hakeaksesi sen ympäriltä: valitse **25**, **100** tai **500 km** ja paina **Käytä**. Sen alta voit valita sen sijaan kadun, kaupungin tai koko maan. Paketti löytyy omalla paikallaan ja kuviensa paikoilla.

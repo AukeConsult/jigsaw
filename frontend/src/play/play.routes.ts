@@ -48,7 +48,7 @@ export const PLAY_ROUTES: Routes = [
     title: 'Play',
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'list' }, // /play goes to the list
-      { path: 'list', component: PlayList, title: 'Pictures', data: { menu: listMenu, tips: 'list' }, canActivate: [sharedFilterGuard] },
+      { path: 'list', component: PlayList, title: 'Pictures', data: { menu: listMenu, tips: 'list', help: helpPage('list') }, canActivate: [sharedFilterGuard] },
       {
         path: 'account', // the account and its preferences: the preferences' menu has the way back to the account
         data: { menu: accountMenu },

@@ -10,3 +10,4 @@ De afbeeldingen van één account. Iedereen kan haar zien.
 - De trechter beperkt de afbeeldingen met dezelfde keuzes als het filter van de startpagina. Wat je kiest, en welke pictogrammen aan staan, wordt voor elk account onthouden. Alleen een account met login heeft een pagina.
 - Het logo gaat naar de startpagina van iedereen.
 - Ben je via een link naar dit account in de app gekomen, dan heeft het menu van de voorpagina een knop met de naam die hierheen terugleidt.
+- De knoppen boven de afbeeldingen worden uitgelegd in [Startpagina](/play/info/help/list).

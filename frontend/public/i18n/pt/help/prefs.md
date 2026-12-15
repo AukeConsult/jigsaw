@@ -3,7 +3,7 @@
 Escolha que imagens e pacotes a página inicial mostra.
 
 - Assinale **Imagem**, **Puzzle pré-cortado** ou **Pacote**. **Gerado por IA** é uma das categorias. **Dos meus pacotes** mostra apenas as imagens dos pacotes que adicionou.
-- Restrinja por **Categoria**, **Tamanho**, **Dificuldade** e **Publicador**.
+- Restrinja por **Categoria**, **Dificuldade do motivo** e **Publicador**.
 - Veja quantos correspondem e prima **Mostrar a página inicial**.
 - As suas escolhas são memorizadas.
 - **Local**: assinale países, regiões e cidades sob um país assinalado e sítios sob uma cidade assinalada, ou prima **Mapa**. No mapa, toque numa cidade ou num ponto para procurar à volta: escolha **25**, **100** ou **500 km** e prima **Usar**. Por baixo pode, em vez disso, escolher a rua, a cidade ou o país inteiro. Um pacote é encontrado pelo seu próprio local e pelos das suas imagens.

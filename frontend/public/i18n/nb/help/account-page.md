@@ -10,3 +10,4 @@ Bildene til én konto. Alle kan se den.
 - Trakten avgrenser bildene med de samme valgene som filteret på forsiden. Det du velger, og ikonene som er på, huskes for hver konto. Bare en konto med innlogging har en side.
 - Logoen går til alles forside.
 - Kom du til appen via en lenke til denne kontoen, har menyen på forsiden en knapp med navnet som fører tilbake hit.
+- Knappene over bildene er forklart i [Forsiden](/play/info/help/list).

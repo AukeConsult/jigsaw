@@ -3,7 +3,7 @@
 Wybierz, jakie obrazki i pakiety pokazuje strona główna.
 
 - Zaznacz **Obrazek**, **Wstępnie pocięta układanka** lub **Pakiet**. **Wygenerowane przez AI** to jedna z kategorii. **Z moich pakietów** pokazuje tylko obrazki z pakietów, które dodałeś.
-- Zawęź wybór według **Kategorii**, **Rozmiaru**, **Poziomu trudności** i **Wydawcy**.
+- Zawęź wybór według **Kategorii**, **Trudności motywu** i **Wydawcy**.
 - Zobacz, ile pasuje, i naciśnij **Pokaż stronę główną**.
 - Twoje wybory są zapamiętywane.
 - **Miejsce**: zaznacz kraje, regiony i miasta pod zaznaczonym krajem oraz konkretne miejsca pod zaznaczonym miastem albo naciśnij **Mapa**. Na mapie dotknij miasta lub punktu, aby szukać wokół: wybierz **25**, **100** albo **500 km** i naciśnij **Użyj**. Pod spodem możesz zamiast tego wybrać ulicę, miasto albo cały kraj. Pakiet można znaleźć po jego własnym miejscu i po miejscach jego obrazków.

@@ -10,3 +10,4 @@ Las imágenes de una cuenta. Cualquiera puede verla.
 - El embudo acota las imágenes con las mismas opciones que el filtro de la página de inicio. Lo que eliges, y los iconos activados, se recuerda para cada cuenta. Solo una cuenta con inicio de sesión tiene página.
 - El logotipo lleva a la página de inicio de todos.
 - Si llegaste a la aplicación por un enlace a esta cuenta, el menú de la portada tiene un botón con su nombre que te trae de vuelta.
+- Los botones sobre las imágenes se explican en [Página de inicio](/play/info/help/list).

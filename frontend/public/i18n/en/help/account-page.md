@@ -10,3 +10,4 @@ The pictures of one account. Anyone can see it.
 - The funnel narrows the pictures by the same choices as the filter of the home page. What you choose, and which icons are on, is remembered for each account. Only an account with a logon has a page.
 - The logo goes to the home page of everybody.
 - If you came to the app by a link to this account, the menu of the front page has a button with its name that leads back here.
+- The buttons above the pictures are explained in [Home page](/play/info/help/list).

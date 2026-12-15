@@ -4,6 +4,7 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 
 ## Jugar
 
+- [Página de inicio](/play/info/help/list)
 - [Partidas](/play/info/help/rounds)
 - [Reto](/play/info/help/challenge)
 - [La imagen y sus partidas](/play/info/help/picture)

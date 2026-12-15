@@ -3,7 +3,7 @@
 Scegli quali immagini e pacchetti mostra la pagina iniziale.
 
 - Seleziona **Immagine**, **Puzzle già tagliato** o **Pacchetto**. **Generato dall'IA** è una delle categorie. **Dai miei pacchetti** mostra solo le immagini dei pacchetti che hai aggiunto.
-- Restringi per **Categoria**, **Dimensione**, **Difficoltà** ed **Editore**.
+- Restringi per **Categoria**, **Difficoltà del soggetto** ed **Editore**.
 - Guarda quante corrispondono e premi **Mostra la pagina iniziale**.
 - Le tue scelte vengono ricordate.
 - **Luogo**: spunta i paesi, le regioni e le città sotto un paese spuntato e i posti sotto una città spuntata, oppure premi **Mappa**. Sulla mappa, tocca una città o un punto per cercare intorno: scegli **25**, **100** o **500 km** e premi **Usa**. Sotto puoi invece scegliere la via, la città o tutto il paese. Un pacchetto si trova con il proprio luogo e con quelli delle sue immagini.

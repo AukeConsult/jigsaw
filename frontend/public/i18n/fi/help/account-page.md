@@ -10,3 +10,4 @@ Yhden tilin kuvat. Kaikki näkevät sen.
 - Suppilo rajaa kuvat samoilla valinnoilla kuin etusivun suodatin. Valintasi ja päällä olevat kuvakkeet muistetaan jokaiselle tilille. Vain kirjautumisella suojatulla tilillä on sivu.
 - Logo vie kaikkien etusivulle.
 - Jos tulit sovellukseen tämän tilin linkin kautta, etusivun valikossa on tilin nimellä varustettu painike, joka vie takaisin tänne.
+- Kuvien yläpuolella olevat painikkeet selitetään sivulla [Etusivu](/play/info/help/list).

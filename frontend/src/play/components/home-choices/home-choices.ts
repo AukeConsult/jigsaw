@@ -6,7 +6,7 @@ import { PART_SIZES } from '../../../app/models/shared/part-size';
 import { TILE_DETAILS } from '../../../app/models/shared/tile-details';
 
 /**
- * The choices that are only about the home page: how big the picture tiles are (`PartSizeChoice`), how much they tell (`TileDetails`: none, short or details).
+ * The choices that are only about the home page: how big the picture tiles are (`PartSizeChoice`), how much they tell (`TileDetails`: none or details; another size turns the details on).
  * The preferences have them under Home page, and the panel of the home page (`play-home-panel`) too.
  */
 @Component({
@@ -19,7 +19,7 @@ import { TILE_DETAILS } from '../../../app/models/shared/tile-details';
       <legend class="form-label mb-1">{{ t('play.tileSize') || 'Tile size' }}</legend>
       <div class="choice-joined">
         @for (size of sizes; track size) {
-          <input [id]="'tile-size-' + size" class="btn-check" type="radio" name="tile-size" autocomplete="off" [checked]="chosen.tileSize.value() === size" (change)="chosen.tileSize.set(size)">
+          <input [id]="'tile-size-' + size" class="btn-check" type="radio" name="tile-size" autocomplete="off" [checked]="chosen.tileSize.value() === size" (change)="chosen.choose(size)">
           <label class="btn btn-sm btn-outline-primary text-nowrap" [for]="'tile-size-' + size">{{ t('play.sizes.' + size) || size }}</label>
         }
       </div>

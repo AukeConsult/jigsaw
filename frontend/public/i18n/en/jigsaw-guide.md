@@ -4,6 +4,7 @@ Choose what you want to read about. The **Help** button on a page opens the help
 
 ## Play
 
+- [Home page](/play/info/help/list)
 - [Games](/play/info/help/rounds)
 - [Challenge](/play/info/help/challenge)
 - [Picture and games](/play/info/help/picture)

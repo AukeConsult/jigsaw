@@ -10,3 +10,4 @@ Die Bilder eines Kontos. Alle können sie sehen.
 - Der Trichter schränkt die Bilder mit denselben Angaben ein wie der Filter der Startseite. Was du wählst und welche Symbole an sind, wird für jedes Konto gemerkt. Nur ein Konto mit Anmeldung hat eine Seite.
 - Das Logo führt zur Startseite für alle.
 - Bist du über einen Link zu diesem Konto in die App gekommen, hat das Menü der Startseite einen Knopf mit dessen Namen, der hierher zurückführt.
+- Die Tasten über den Bildern werden unter [Startseite](/play/info/help/list) erklärt.

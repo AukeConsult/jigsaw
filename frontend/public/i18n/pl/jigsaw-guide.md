@@ -4,6 +4,7 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 
 ## Graj
 
+- [Strona główna](/play/info/help/list)
 - [Gry](/play/info/help/rounds)
 - [Wyzwanie](/play/info/help/challenge)
 - [Obrazek i gry](/play/info/help/picture)

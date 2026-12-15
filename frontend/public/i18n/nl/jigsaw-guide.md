@@ -4,6 +4,7 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 
 ## Spelen
 
+- [Startpagina](/play/info/help/list)
 - [Spellen](/play/info/help/rounds)
 - [Uitdaging](/play/info/help/challenge)
 - [Afbeelding en spellen](/play/info/help/picture)

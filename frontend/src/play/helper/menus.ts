@@ -71,7 +71,7 @@ export interface MenuMay {
 }
 
 // **A menu is kept small**: it takes room from the page, so it has what is used where it is shown, six entries or so besides the name of the app. What is chosen once (the language, what the home page shows) is a preference. **The
-// last entry of every menu is Help** (on the home page and the pages of one account it is Info, to the help; **the language, where a menu has it, is at the very bottom**, and the home page has the person icon after it) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
+// last entry of every menu is Help** (**the language, where a menu has it, is at the very bottom**, and the home page has the person icon after it) (the info pages have their own menu, of their pages), **or the second last, where the account follows it** (the user's own menu); the account menu ends with My stuff and the language. Adding a picture and taking a photo are only in that menu (`mineMenu`), before Help.
 
 /** The first entry of every menu: the name of the app, "Karin's jigsaw" with the logo, and it goes home (`/`). So the name is on every page, inside the helper. */
 const BRAND: PlayMenuItem = { icon: 'bi-house', route: '/', brand: true };
@@ -118,9 +118,6 @@ const HELP: PlayMenuItem = { icon: 'bi-question-circle', route: '/play/info/help
 /** **Share the app**, on the home page: the address of the site, to send to somebody who does not have it (`app-share-button`, which has the words). */
 const SHARE_APP: PlayMenuItem = { icon: 'bi-share', share: true };
 
-/** On the home pages (everybody's and an account's) the help entry is Info and always opens the whole guide. */
-const HOME_INFO: PlayMenuItem = { icon: 'bi-info-circle', route: '/play/info/help', key: 'play.infoEntry', english: 'Info' };
-
 /** The entry to the admin (`/jigsaw`, a part of the site of its own), in the account menu. */
 const ADMIN: PlayMenuItem = { icon: 'bi-shield-lock', route: '/jigsaw', key: 'play.admin', english: 'Admin' };
 
@@ -154,7 +151,7 @@ const mainTail = (user: { readonly username: string; readonly anonymous?: boolea
 /**
  * **The main menu on the pages that browse: the page of a package, everybody's rounds, and the page of a picture and its rounds.** It is the menu of the home page, so the same entries are in the same places, **but for the one of the
  * page that is open** (`leaving`: on the rounds it is Rounds), **and without Preferences** (nothing on these pages is to adjust, and a menu is kept small: the panel of the home page is its only Adjust). Its last entry is the Help of
- * the page (the home page has Info).
+ * the page.
  */
 const browseMenu = (leaving?: PlayMenuItem): PlayMenu => (user, may) => [...TOP, ...mainEntries(user, may).filter((entry) => entry !== BRAND && entry !== leaving), HELP, ...mainTail(user)];
 
@@ -173,17 +170,17 @@ export const pictureRoundsMenu: PlayMenu = browseMenu();
 /** The menu of the challenge page inside the app (`/play/challenge`): the whole main menu, as the page of a picture has. (A shared link leads to `/play/challengeview`, with none.) */
 export const challengeMenu: PlayMenu = browseMenu();
 
-/** The menu of the pages of one account (`/play/<alias>/…`), **the home page of that account**: the brand, its pictures and games (without the page that is open, and those with nothing on them; **its packages have no entry**: the box above the feed lists them) and, as on the home page, Info; **no Back and no Help**. `:alias` stands for the alias of the page that is open (`PlayMain` writes it in). The logo goes to the home page of everybody. */
+/** The menu of the pages of one account (`/play/<alias>/…`), **the home page of that account**: the brand, its pictures and games (without the page that is open, and those with nothing on them; **its packages have no entry**: the box above the feed lists them) and, as on the home page, Help; **no Back**. `:alias` stands for the alias of the page that is open (`PlayMain` writes it in). The logo goes to the home page of everybody. */
 export const ownerMenu: PlayMenu = (user, may) => [
   BRAND,
   ...(may.owner?.pictures ? [{ icon: PICTURES_ICON, route: '/play/:alias/list', hideWhenOpen: true, key: 'play.pictures', english: 'Pictures' }] : []),
   ...(may.owner?.games ? [{ icon: ROUND_ICON, route: '/play/:alias/rounds', hideWhenOpen: true, key: 'play.allRounds', english: 'Games' }] : []),
-  HOME_INFO,
+  HELP,
   ...mainTail(user),
 ];
 
-/** The menu of the home page (the list), **the main menu**: the brand, the user's own pages and everybody's rounds (but its Preferences is the panel of the page, and its Help is Info, to the whole guide); for nobody the brand, Add picture and Rounds. **It alone has Share, of the app itself**, before Info. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
-export const listMenu: PlayMenu = (user, may) => [...mainEntries(user, may), HOME_PREFERENCES, SHARE_APP, HOME_INFO, ...mainTail(user)];
+/** The menu of the home page (the list), **the main menu**: the brand, the user's own pages and everybody's rounds (but its Preferences is the panel of the page); for nobody the brand, Add picture and Rounds. **It alone has Share, of the app itself**, before Help. (Favorites and the filter are not in the menu: they are icons on the top of the page, `app-favorites-switch` and the funnel.) **Last, for nobody and for an account without a name, the language and the person icon** to the account page (the way to log on, with the page that is open as `next`), which takes the place of the worded Logon here; **for somebody who is logged on (an account with a name) there is nothing last: no person icon (it led to the account page, which sent the person straight back to where they were: it did nothing) and no Sign out** (taken away on purpose, 2026-12-02; signing out is on the account page, the last entry of the user menu, My stuff). */
+export const listMenu: PlayMenu = (user, may) => [...mainEntries(user, may), HOME_PREFERENCES, SHARE_APP, HELP, ...mainTail(user)];
 
 /**
  * The menu of the info pages (`/play/info/...`): the way home (the brand) and every page of the info,

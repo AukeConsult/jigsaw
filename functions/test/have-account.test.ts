@@ -96,7 +96,7 @@ describe("the dialogs of play-have-account", () => {
     // whoever came in by an account's link has the way back to it, under its alias (`UserLink`: the first page of the visit)
     expect(menus).toContain("(may.from ? [{ icon: 'bi-person-badge', route: `/play/${may.from}/list`, text: may.from }] : [])");
     expect(front("play-main/play-main.ts")).toContain("if (navigation === 1 && alias) this.link.cameBy(alias);");
-    expect(menus).toContain("export const listMenu: PlayMenu = (user, may) => [...mainEntries(user, may), HOME_PREFERENCES, SHARE_APP, HOME_INFO, ...mainTail(user)];");
+    expect(menus).toContain("export const listMenu: PlayMenu = (user, may) => [...mainEntries(user, may), HOME_PREFERENCES, SHARE_APP, HELP, ...mainTail(user)];");
     expect(menus).toContain("[...TOP, ...mainEntries(user, may).filter((entry) => entry !== BRAND && entry !== leaving), HELP, ...mainTail(user)];"); // no Preferences on any of the pages that browse
     expect(menus).toContain("export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);");
     // the page of one package: without Preferences

@@ -4,6 +4,7 @@ Välj vad du vill läsa om. Knappen **Hjälp** på en sida öppnar hjälpen för
 
 ## Spela
 
+- [Startsidan](/play/info/help/list)
 - [Spel](/play/info/help/rounds)
 - [Utmaning](/play/info/help/challenge)
 - [Bilden och spelen](/play/info/help/picture)

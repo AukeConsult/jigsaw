@@ -4,6 +4,7 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 
 ## Pelaa
 
+- [Etusivu](/play/info/help/list)
 - [Pelit](/play/info/help/rounds)
 - [Haaste](/play/info/help/challenge)
 - [Kuva ja pelit](/play/info/help/picture)

@@ -4,6 +4,7 @@
 
 ## 遊ぶ
 
+- [ホームページ](/play/info/help/list)
 - [ゲーム](/play/info/help/rounds)
 - [チャレンジ](/play/info/help/challenge)
 - [画像とゲーム](/play/info/help/picture)

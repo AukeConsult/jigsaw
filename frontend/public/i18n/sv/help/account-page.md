@@ -10,3 +10,4 @@ Bilderna från ett konto. Alla kan se den.
 - Tratten begränsar bilderna med samma val som filtret på startsidan. Det du väljer, och vilka ikoner som är på, sparas för varje konto. Bara ett konto med inloggning har en sida.
 - Logotypen går till allas startsida.
 - Kom du till appen via en länk till det här kontot har menyn på startsidan en knapp med namnet som leder tillbaka hit.
+- Knapparna ovanför bilderna förklaras i [Startsidan](/play/info/help/list).

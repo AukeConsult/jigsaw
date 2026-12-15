@@ -1,6 +1,6 @@
 /**
  * A small Markdown to HTML converter for the user guide: headings, paragraphs, bullet and numbered lists (nested by indenting), code (inline and in fences),
- * bold, italics, links and rules. Everything the text says is escaped first, so the result only has the tags this file makes (and a link only goes to a web
+ * bold, italics, links, rules and the app's icons (`:bi-funnel:`, so a help page can show the button it tells of). Everything the text says is escaped first, so the result only has the tags this file makes (and a link only goes to a web
  * address, an e-mail address, a page of the app or a place on the same page).
  * **A post** gives a `MarkdownContext` and may also name by id its own images, a picture, a package or another post, and have a picture shown as a card; a guide gives none and is drawn as before (`functions/test/markdown.test.ts`).
  */
@@ -79,6 +79,7 @@ function inline(text: string, context?: MarkdownContext): string {
     return `\u0000${codes.length - 1}\u0000`;
   };
   let out = escapeHtml(text).replace(/`([^`]+)`/g, (_m, code: string) => keep(`<code>${code}</code>`));
+  out = out.replace(/:(bi-[a-z0-9-]+):/g, (_m, icon: string) => keep(`<i class="bi ${icon}" aria-hidden="true"></i>`)); // an icon of the app (Bootstrap Icons)
   if (context) {
     out = out.replace(new RegExp(`!\\[([^\\]]*)\\]\\(image:(${ID})\\)(?:\\{([a-z ]*)\\})?`, 'g'), (_m, alt: string, id: string, how: string | undefined) => keep(`<img class="${imageClasses(how)}" src="${escapeHtml(context.imageSrc(id))}" alt="${alt}" decoding="async">`));
   }

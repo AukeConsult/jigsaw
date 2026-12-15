@@ -10,3 +10,4 @@ As imagens de uma conta. Qualquer pessoa pode vê-la.
 - O funil restringe as imagens com as mesmas opções do filtro da página inicial. O que escolher, e os ícones ligados, fica guardado para cada conta. Só uma conta com início de sessão tem página.
 - O logótipo leva à página inicial de todos.
 - Se chegou à aplicação por uma ligação para esta conta, o menu da página inicial tem um botão com o nome dela que traz de volta aqui.
+- Os botões por cima das imagens são explicados em [Página inicial](/play/info/help/list).
