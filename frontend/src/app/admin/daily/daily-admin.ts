@@ -1,3 +1,4 @@
+import { BackLink } from '../../back-link/back-link';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
@@ -21,7 +22,7 @@ const DAY = 24 * 60 * 60 * 1000;
  */
 @Component({
   selector: 'app-daily-admin',
-  imports: [TranslocoDirective, FormsModule],
+  imports: [TranslocoDirective, FormsModule, BackLink],
   providers: [provideTranslocoScope('userLevels'), provideTranslocoScope('jigsawLevels')],
   templateUrl: './daily-admin.html',
 })

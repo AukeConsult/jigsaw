@@ -42,6 +42,7 @@
     "front": "Etusivu",
     "daily": "Päivän kuva",
     "dailySet": "Aseta päivän kuvaksi",
+    "dailyPage": "Kaikki päivän kuvat",
     "dailyOn": "Päivän kuva: {{dates}}",
     "dailyReplaces": "Sillä päivällä on {{name}}: se korvataan."
   },

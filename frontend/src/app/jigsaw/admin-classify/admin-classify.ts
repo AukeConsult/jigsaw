@@ -1,4 +1,5 @@
 import { Component, computed, effect, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
 import { isBoolean, preferenceSignal } from '../../core/preferences';
@@ -20,11 +21,11 @@ import { refusalText } from '../../core/reason';
 /**
  * **What an admin does with a public picture or package where it is looked at**: sets its class (A, B or C), and changes its name, categories and location. Each is saved by itself as it is chosen (only that field is
  * written, `PATCH`); there is no Save button. Beside the class is **Front page**: on, it is public; off, owner public (not for a picture of a package,
- * which its package stands for, nor where the page's own form has the choice). **A picture that may be the daily picture (`DailyPictures.mayBeChosen`) also has a row to set it as one**: a day, by default the first from today that has no daily picture yet (the admin may change it; a day that has one is told, and it is replaced), with the preset cut (`DailyPictures.choiceFor`); the days the picture is already chosen for are told. Nobody else sees the panel, and nothing is there for what is private or hidden. A page frames it with the one of the two it has, and takes what was saved.
+ * which its package stands for, nor where the page's own form has the choice). **A picture that may be the daily picture (`DailyPictures.mayBeChosen`) also has a row to set it as one**: a day, by default the first from today that has no daily picture yet (the admin may change it; a day that has one is told, and it is replaced), with the preset cut (`DailyPictures.choiceFor`); the days the picture is already chosen for are told, and a link leads to the admin page of the daily pictures (`/jigsaw/daily`, which has Back). Nobody else sees the panel, and nothing is there for what is private or hidden. A page frames it with the one of the two it has, and takes what was saved.
  */
 @Component({
   selector: 'app-admin-classify',
-  imports: [TranslocoDirective, CategoryPicker, LocationPicker],
+  imports: [TranslocoDirective, RouterLink, CategoryPicker, LocationPicker],
   providers: [provideTranslocoScope('userLevels')],
   templateUrl: './admin-classify.html',
   host: { class: 'd-block' },

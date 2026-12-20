@@ -29,6 +29,7 @@
             <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="!dailyDate() || dailyBusy()" (click)="setDaily()">
               <i class="bi bi-calendar-check me-1" aria-hidden="true"></i>{{ t('userLevels.classify.dailySet') || 'Set as daily picture' }}
             </button>
+            <a class="btn btn-sm btn-outline-secondary" routerLink="/jigsaw/daily"><i class="bi bi-calendar-week me-1" aria-hidden="true"></i>{{ t('userLevels.classify.dailyPage') || 'All daily pictures' }}</a>
             @if (pictureDays()) {
               <span class="small text-body-secondary">{{ t('userLevels.classify.dailyOn', { dates: pictureDays() }) || 'Daily picture on ' + pictureDays() }}</span>
             }

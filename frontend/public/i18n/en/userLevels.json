@@ -42,6 +42,7 @@
     "front": "Front page",
     "daily": "Daily picture",
     "dailySet": "Set as daily picture",
+    "dailyPage": "All daily pictures",
     "dailyOn": "Daily picture on {{dates}}",
     "dailyReplaces": "That day has {{name}}: it is replaced."
   },

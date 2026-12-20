@@ -42,6 +42,7 @@
     "front": "Startpagina",
     "daily": "Afbeelding van de dag",
     "dailySet": "Instellen als afbeelding van de dag",
+    "dailyPage": "Alle afbeeldingen van de dag",
     "dailyOn": "Afbeelding van de dag op {{dates}}",
     "dailyReplaces": "Die dag heeft {{name}}: die wordt vervangen."
   },

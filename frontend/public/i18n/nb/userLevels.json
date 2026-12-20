@@ -42,6 +42,7 @@
     "front": "Forsiden",
     "daily": "Dagens bilde",
     "dailySet": "Sett som dagens bilde",
+    "dailyPage": "Alle dagens bilder",
     "dailyOn": "Dagens bilde den {{dates}}",
     "dailyReplaces": "Den dagen har {{name}}: det byttes ut."
   },

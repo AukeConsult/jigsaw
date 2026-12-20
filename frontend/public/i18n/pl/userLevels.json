@@ -42,6 +42,7 @@
     "front": "Strona główna",
     "daily": "Obraz dnia",
     "dailySet": "Ustaw jako obraz dnia",
+    "dailyPage": "Wszystkie obrazy dnia",
     "dailyOn": "Obraz dnia: {{dates}}",
     "dailyReplaces": "Ten dzień ma {{name}}: zostanie zastąpiony."
   },

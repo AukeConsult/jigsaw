@@ -42,6 +42,7 @@
     "front": "Startseite",
     "daily": "Bild des Tages",
     "dailySet": "Als Bild des Tages festlegen",
+    "dailyPage": "Alle Bilder des Tages",
     "dailyOn": "Bild des Tages am {{dates}}",
     "dailyReplaces": "Dieser Tag hat {{name}}: es wird ersetzt."
   },

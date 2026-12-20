@@ -42,6 +42,7 @@
     "front": "Page d’accueil",
     "daily": "Image du jour",
     "dailySet": "Définir comme image du jour",
+    "dailyPage": "Toutes les images du jour",
     "dailyOn": "Image du jour le {{dates}}",
     "dailyReplaces": "Ce jour a déjà {{name}} : elle est remplacée."
   },
