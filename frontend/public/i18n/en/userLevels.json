@@ -39,7 +39,11 @@
     "name": "Name",
     "couldNotSave": "Could not save: try again.",
     "notTranslated": "Saved, but the other languages could not be translated now.",
-    "front": "Front page"
+    "front": "Front page",
+    "daily": "Daily picture",
+    "dailySet": "Set as daily picture",
+    "dailyOn": "Daily picture on {{dates}}",
+    "dailyReplaces": "That day has {{name}}: it is replaced."
   },
   "backToApp": "Back to the app",
   "daily": {

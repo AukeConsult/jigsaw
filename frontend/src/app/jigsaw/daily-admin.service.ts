@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { DailyEntry } from '../../models/shared/daily-picture';
-import { JigsawSummary } from '../../models/shared/jigsaw-search';
+import { environment } from '../../environments/environment';
+import { DailyEntry } from '../models/shared/daily-picture';
+import { JigsawSummary } from '../models/shared/jigsaw-search';
 
 /** A day an admin has chosen for, with the picture (null: it is not found any more). */
 export interface DailyListed {

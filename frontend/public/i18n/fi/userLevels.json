@@ -39,7 +39,11 @@
     "name": "Nimi",
     "couldNotSave": "Tallennus epäonnistui: yritä uudelleen.",
     "notTranslated": "Tallennettu, mutta muita kieliä ei voitu kääntää nyt.",
-    "front": "Etusivu"
+    "front": "Etusivu",
+    "daily": "Päivän kuva",
+    "dailySet": "Aseta päivän kuvaksi",
+    "dailyOn": "Päivän kuva: {{dates}}",
+    "dailyReplaces": "Sillä päivällä on {{name}}: se korvataan."
   },
   "backToApp": "Takaisin sovellukseen",
   "daily": {

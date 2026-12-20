@@ -39,7 +39,11 @@
     "name": "Name",
     "couldNotSave": "Speichern nicht möglich: versuche es noch einmal.",
     "notTranslated": "Gespeichert, aber die anderen Sprachen konnten jetzt nicht übersetzt werden.",
-    "front": "Startseite"
+    "front": "Startseite",
+    "daily": "Bild des Tages",
+    "dailySet": "Als Bild des Tages festlegen",
+    "dailyOn": "Bild des Tages am {{dates}}",
+    "dailyReplaces": "Dieser Tag hat {{name}}: es wird ersetzt."
   },
   "backToApp": "Zurück zur App",
   "daily": {

@@ -11,7 +11,7 @@ import { DailyPictures } from '../../models/shared/daily-picture';
 import { JigsawCut } from '../../models/shared/jigsaw';
 import { JigsawSummary } from '../../models/shared/jigsaw-search';
 import { Plays } from '../../models/shared/play';
-import { DailyAdminService, DailyListed } from './daily-admin.service';
+import { DailyAdminService, DailyListed } from '../../jigsaw/daily-admin.service';
 
 const DAY = 24 * 60 * 60 * 1000;
 

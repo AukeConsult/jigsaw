@@ -21,6 +21,22 @@
             </button>
           }
         </div>
+        @if (dailyOffered()) {
+          <!-- this picture as the daily picture of a day (the first that has none, to begin with) -->
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+            <span class="small fw-semibold"><i class="bi bi-calendar-event me-1" aria-hidden="true"></i>{{ t('userLevels.classify.daily') || 'Daily picture' }}</span>
+            <input #day type="date" class="form-control form-control-sm w-auto" [min]="today" [value]="dailyDate()" [attr.aria-label]="t('userLevels.daily.date') || 'Day'" (change)="dailyDate.set(day.value)">
+            <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="!dailyDate() || dailyBusy()" (click)="setDaily()">
+              <i class="bi bi-calendar-check me-1" aria-hidden="true"></i>{{ t('userLevels.classify.dailySet') || 'Set as daily picture' }}
+            </button>
+            @if (pictureDays()) {
+              <span class="small text-body-secondary">{{ t('userLevels.classify.dailyOn', { dates: pictureDays() }) || 'Daily picture on ' + pictureDays() }}</span>
+            }
+          </div>
+          @if (replaces()) {
+            <div class="small text-warning-emphasis mt-1" role="status">{{ t('userLevels.classify.dailyReplaces', { name: replaces() }) || 'That day has ' + replaces() + ': it is replaced.' }}</div>
+          }
+        }
         @if (open() && !classOnly()) {
           <div class="mt-2">
             <label class="form-label small mb-1" for="admin-class-name">{{ t('userLevels.classify.name') || 'Name' }}</label>

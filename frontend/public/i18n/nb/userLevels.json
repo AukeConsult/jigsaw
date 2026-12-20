@@ -39,7 +39,11 @@
     "name": "Navn",
     "couldNotSave": "Kunne ikke lagre: prøv igjen.",
     "notTranslated": "Lagret, men de andre språkene kunne ikke oversettes nå.",
-    "front": "Forsiden"
+    "front": "Forsiden",
+    "daily": "Dagens bilde",
+    "dailySet": "Sett som dagens bilde",
+    "dailyOn": "Dagens bilde den {{dates}}",
+    "dailyReplaces": "Den dagen har {{name}}: det byttes ut."
   },
   "backToApp": "Tilbake til appen",
   "daily": {

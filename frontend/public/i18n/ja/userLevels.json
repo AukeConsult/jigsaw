@@ -39,7 +39,11 @@
     "name": "名前",
     "couldNotSave": "保存できませんでした。もう一度お試しください。",
     "notTranslated": "保存しましたが、ほかの言語は今は翻訳できませんでした。",
-    "front": "ホームページ"
+    "front": "ホームページ",
+    "daily": "今日の画像",
+    "dailySet": "今日の画像に設定",
+    "dailyOn": "今日の画像の日: {{dates}}",
+    "dailyReplaces": "その日には {{name}} があります。置き換えられます。"
   },
   "backToApp": "アプリに戻る",
   "daily": {

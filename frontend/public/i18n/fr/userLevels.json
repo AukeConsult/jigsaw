@@ -39,7 +39,11 @@
     "name": "Nom",
     "couldNotSave": "Impossible d'enregistrer : réessayez.",
     "notTranslated": "Enregistré, mais les autres langues n'ont pas pu être traduites pour le moment.",
-    "front": "Page d’accueil"
+    "front": "Page d’accueil",
+    "daily": "Image du jour",
+    "dailySet": "Définir comme image du jour",
+    "dailyOn": "Image du jour le {{dates}}",
+    "dailyReplaces": "Ce jour a déjà {{name}} : elle est remplacée."
   },
   "backToApp": "Retour à l’application",
   "daily": {

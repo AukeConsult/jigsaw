@@ -39,7 +39,11 @@
     "name": "Nome",
     "couldNotSave": "Impossibile salvare: riprova.",
     "notTranslated": "Salvato, ma al momento non è stato possibile tradurre le altre lingue.",
-    "front": "Prima pagina"
+    "front": "Prima pagina",
+    "daily": "Immagine del giorno",
+    "dailySet": "Imposta come immagine del giorno",
+    "dailyOn": "Immagine del giorno il {{dates}}",
+    "dailyReplaces": "Quel giorno ha {{name}}: viene sostituita."
   },
   "backToApp": "Torna all'app",
   "daily": {

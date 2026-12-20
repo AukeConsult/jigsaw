@@ -39,7 +39,11 @@
     "name": "Nazwa",
     "couldNotSave": "Nie udało się zapisać: spróbuj ponownie.",
     "notTranslated": "Zapisano, ale teraz nie udało się przetłumaczyć na pozostałe języki.",
-    "front": "Strona główna"
+    "front": "Strona główna",
+    "daily": "Obraz dnia",
+    "dailySet": "Ustaw jako obraz dnia",
+    "dailyOn": "Obraz dnia: {{dates}}",
+    "dailyReplaces": "Ten dzień ma {{name}}: zostanie zastąpiony."
   },
   "backToApp": "Wróć do aplikacji",
   "daily": {

@@ -39,7 +39,11 @@
     "name": "Nombre",
     "couldNotSave": "No se pudo guardar: inténtalo de nuevo.",
     "notTranslated": "Guardado, pero ahora no se pudieron traducir los demás idiomas.",
-    "front": "Portada"
+    "front": "Portada",
+    "daily": "Imagen del día",
+    "dailySet": "Establecer como imagen del día",
+    "dailyOn": "Imagen del día el {{dates}}",
+    "dailyReplaces": "Ese día tiene {{name}}: se sustituye."
   },
   "backToApp": "Volver a la aplicación",
   "daily": {

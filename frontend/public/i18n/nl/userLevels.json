@@ -39,7 +39,11 @@
     "name": "Naam",
     "couldNotSave": "Opslaan lukte niet: probeer het opnieuw.",
     "notTranslated": "Opgeslagen, maar de andere talen konden nu niet vertaald worden.",
-    "front": "Startpagina"
+    "front": "Startpagina",
+    "daily": "Afbeelding van de dag",
+    "dailySet": "Instellen als afbeelding van de dag",
+    "dailyOn": "Afbeelding van de dag op {{dates}}",
+    "dailyReplaces": "Die dag heeft {{name}}: die wordt vervangen."
   },
   "backToApp": "Terug naar de app",
   "daily": {
