@@ -94,7 +94,7 @@ export class LogonLanding {
   }
 
   /**
-   * **The way of the dialogs that needs a sign-in** (`play-have-account`, D2.A and D3.B): to the sign-in page, to log in (`login`) or on creating the sign-in (`signup`, from which the account is made at once),
+   * **The way of the dialogs that needs a sign-in** (`play-have-account`, D1 Log on with password and D3.B): to the sign-in page, to log in (`login`) or on creating the sign-in (`signup`, from which the account is made at once),
    * and back to `query.next` when it is done. Every page that asks the question sends the person this way, so it is here once. Without `query` it is what the account page that is open was asked for.
    */
   async toLogin(how: 'login' | 'signup', query: { next?: string; lock?: string } = this.errandQuery()): Promise<void> {
@@ -112,7 +112,7 @@ export class LogonLanding {
 
   /**
    * "Use another sign-in" on an account that no login locks yet: the login that is signed in is signed out and the person goes to the login page; the next login is verified for that account, as when the
-   * person signs in from "Lock this account".
+   * person signs in from "Add a password".
    */
   async switchLogin(verifyForUserId: string): Promise<void> {
     const queryParams = this.errandQuery();

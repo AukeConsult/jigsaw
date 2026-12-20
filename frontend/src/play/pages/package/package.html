@@ -78,22 +78,26 @@
       <div class="d-flex justify-content-end gap-4 mb-2"><app-tile-details-switch /><app-tile-size-switch /></div>
       <div class="tile-grid tile-rows">
         @for (picture of revealed.shown(); track picture.id) {
-          <div [style.--app-tile-shape]="shapeOf(picture)"><play-card [jigsaw]="picture" [locked]="locked(picture)" [ownedIn]="owns() ? pack.id : null" [stamp]="false" [logonNeeded]="visitor()" (asked)="logonAsk.set(true)" /></div>
+          <div [style.--app-tile-shape]="shapeOf(picture)"><play-card [jigsaw]="picture" [locked]="locked(picture)" [ownedIn]="owns() ? pack.id : null" [stamp]="false" [logonNeeded]="pressAsks()" (asked)="logonAsk.set(true)" /></div>
         }
       </div>
       @if (revealed.hasMore()) {
         <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
       }
     }
-    @if (logonAsk() && visitor()) {
-      <!-- a picture of the package was pressed by somebody with no account: the way to play it is to log on or make one -->
+    @if (logonAsk() && pressAsks()) {
+      <!-- a picture of the package was pressed by somebody who cannot play it yet: the way is to log on or make an account, or to add a password to a guest account -->
       <div class="ask-backdrop" role="presentation" (click)="logonAsk.set(false)">
         <div class="card ask-dialog" role="dialog" aria-modal="true" [attr.aria-label]="t('play.feed.logOnToGet') || 'Log on to add it to my pictures'" (click)="$event.stopPropagation()">
           <div class="card-body vstack gap-3">
-            <p class="mb-0"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('play.feed.loginToPlay') || 'You must log on or create an account before playing package pictures.' }}</p>
+            <p class="mb-0"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ visitor() ? (t('play.feed.loginToPlay') || 'You must log on or create an account before playing package pictures.') : (t('play.feed.lockToAdd') || 'You must log on or add a password to your account before adding this package.') }}</p>
             <div class="d-flex flex-wrap justify-content-end gap-2">
               <button type="button" class="btn btn-outline-secondary" (click)="logonAsk.set(false)">{{ t('play.feed.leaveCancel') || 'Cancel' }}</button>
-              <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.feed.logOnToGet') || 'Log on to add it to my pictures' }}</a>
+              @if (visitor()) {
+                <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.feed.logOnToGet') || 'Log on to add it to my pictures' }}</a>
+              } @else {
+                <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id, lock: 1 }"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('play.account.lockIt') || 'Add a password' }}</a>
+              }
             </div>
           </div>
         </div>

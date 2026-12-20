@@ -3,38 +3,34 @@ import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawUserSpec } from '../../../app/models/shared/jigsaw-user';
 import { AccountGuests } from './account-guests';
-import { AccountHave } from './account-have';
 import { AccountMake } from './account-make';
 import { AccountName } from './account-name';
 import { AccountStart } from './account-start';
 
-/** the screens: D1 `start`, D2 `have`, D2.B `guests`, D3 `make`, D4 `name` */
-type Step = 'start' | 'have' | 'guests' | 'make' | 'name';
+/** the screens: D1 `start`, D2 `guests`, D3 `make`, D4 `name` */
+type Step = 'start' | 'guests' | 'make' | 'name';
 
 /** where Back goes from each screen (D1 has none) */
-const BACK: Record<Step, Step | null> = { start: null, have: 'start', guests: 'have', make: 'start', name: 'make' };
+const BACK: Record<Step, Step | null> = { start: null, guests: 'start', make: 'start', name: 'make' };
 
 /**
  * **The whole of logging on and making an account, as ONE component** (decided 2026-12-02; the steps D1 to D4 are in `docs/guide/users-and-logon.md`, "The question every page asks"): a dialog with one
  * question on each screen, for somebody who has no account here or one without a name, asked before a picture is saved or a puzzle is started, and the whole of the account page of somebody who is not
- * signed in. **This component only keeps the step and the way Back; each screen is a small component of its own**: `play-account-start` (D1), `play-account-have` (D2), `play-account-guests` (D2.B, with
+ * signed in. **This component only keeps the step and the way Back; each screen is a small component of its own**: `play-account-start` (D1), `play-account-guests` (D2, with
  * `play-open-accounts`), `play-account-make` (D3) and `play-account-name` (D4, which makes the guest account). **A page only says what happens when the person is through:** `continued` (an account that
  * needs no sign-in plays, or the person goes on anonymously) and `account` (to the sign-in page: `login` to log in, `signup` on creating the sign-in, from which the account is made at once). The page
  * that frames it shows it in place of what was pressed, and it is brought into view (not on the account page, which is it: `bringIntoView`). **Where an account is needed, D1 has no Continue anonymously** (`mayContinue` false: the Share button's list and the notice over My pictures and My rounds), the rest is the same.
  */
 @Component({
   selector: 'play-have-account',
-  imports: [TranslocoDirective, AccountStart, AccountHave, AccountGuests, AccountMake, AccountName],
+  imports: [TranslocoDirective, AccountStart, AccountGuests, AccountMake, AccountName],
   providers: [provideTranslocoScope('jigsawNew', 'play')],
   host: { class: 'd-block' },
   template: `
     <div class="bg-body border rounded-4 shadow-sm p-3 vstack gap-3" role="group" *transloco="let t">
       @switch (step()) {
         @case ('start') {
-          <play-account-start [busy]="busy()" (have)="step.set('have')" (none)="step.set('make')" [mayContinue]="mayContinue()" [mayCancel]="mayCancel()" (anonymous)="continued.emit()" (cancelled)="cancelled.emit()" />
-        }
-        @case ('have') {
-          <play-account-have (login)="account.emit('login')" (guest)="step.set('guests')" />
+          <play-account-start [busy]="busy()" (login)="account.emit('login')" (guest)="step.set('guests')" (none)="step.set('make')" [mayContinue]="mayContinue()" [mayCancel]="mayCancel()" (anonymous)="continued.emit()" (cancelled)="cancelled.emit()" />
         }
         @case ('guests') {
           <play-account-guests (picked)="picked($event)" />
@@ -81,7 +77,7 @@ export class HaveAccount implements AfterViewInit {
     return BACK[this.step()];
   }
 
-  /** A guest account was pressed in the list (D2.B): the person plays as it and the page goes on; a login is needed for one that turned out to be locked. */
+  /** A guest account was pressed in the list (D2): the person plays as it and the page goes on; a login is needed for one that turned out to be locked. */
   protected async picked(user: JigsawUserSpec): Promise<void> {
     const result = await this.users.playAs(user);
     if (result === 'playing') this.continued.emit();

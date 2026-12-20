@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-// The dialogs D1 to D4 of `play-have-account` (docs/guide/users-and-logon.md, "The question every page asks"): one question on each screen, at most three buttons, Back everywhere but on the first. The page has no
+// The dialogs D1 to D4 of `play-have-account` (docs/guide/users-and-logon.md, "The question every page asks"): one question on each screen (the first has four buttons, the rest at most three), Back everywhere but on the first. The page has no
 // tests of its own: these read it.
 
 const front = (file: string) => readFileSync(join(__dirname, "../../frontend/src/play", file), "utf8").replace(/\r\n/g, "\n");
@@ -11,39 +11,37 @@ const dialog = "components/have-account/";
 const buttons = (file: string) => (front(dialog + file).match(/<button[^>]*class="btn btn-/g) ?? []).length;
 
 describe("the dialogs of play-have-account", () => {
-  it("D1 is Log on, Create an account and a third that is Continue anonymously or else Cancel (never four at once)", () => {
+  it("D1 is Log on with password, Log on with guest account, Create an account and a fourth that is Continue anonymously or else Cancel (there is no screen between asking which account the person has)", () => {
     const start = front(dialog + "account-start.ts");
-    for (const text of ["haveTitle", "haveYes", "haveNo", "haveAnonymous", "cancel"]) expect(start, text).toContain(`jigsawNew.${text}`);
-    expect(buttons("account-start.ts")).toBe(4); // the fourth is the other way of the third: `@if (mayContinue()) { … } @else if (mayCancel()) { … }`
+    for (const text of ["haveTitle", "haveLogin", "haveGuest", "haveNo", "haveAnonymous", "cancel"]) expect(start, text).toContain(`jigsawNew.${text}`);
+    expect(buttons("account-start.ts")).toBe(5); // the fifth is the other way of the fourth: `@if (mayContinue()) { … } @else if (mayCancel()) { … }`
     expect(start).toContain("@else if (mayCancel())");
-    // it never offers a kind of account (those come after)
-    expect(start).not.toMatch(/guest|login|password/i);
+    expect(front(dialog + "have-account.ts")).not.toContain("play-account-have");
   });
 
-  it("every screen has at most three buttons that go on", () => {
-    for (const file of ["account-have.ts", "account-make.ts"]) expect(buttons(file), file).toBeLessThanOrEqual(3);
-    expect(buttons("account-have.ts")).toBe(2);
+  it("every screen but the first has at most three buttons that go on", () => {
+    expect(buttons("account-make.ts")).toBeLessThanOrEqual(3);
     expect(buttons("account-make.ts")).toBe(2);
   });
 
-  it("D2 leads to the sign-in page (login) or to the list of the guest accounts; D3 to the name (D4) or to the sign-in page on creating one", () => {
+  it("D1 leads to the sign-in page (Log on with password) or to the list of the guest accounts (D2); D3 to the name (D4) or to the sign-in page on creating one", () => {
     const main = front(dialog + "have-account.ts");
-    expect(main).toContain(`(login)="account.emit('login')" (guest)="step.set('guests')"`);
+    expect(main).toContain(`(login)="account.emit('login')" (guest)="step.set('guests')" (none)="step.set('make')"`);
     expect(main).toContain(`(guest)="step.set('name')" (login)="account.emit('signup')"`);
-    expect(main).toContain(`(have)="step.set('have')" (none)="step.set('make')" [mayContinue]="mayContinue()" [mayCancel]="mayCancel()" (anonymous)="continued.emit()" (cancelled)="cancelled.emit()"`);
+    expect(main).toContain(`[mayContinue]="mayContinue()" [mayCancel]="mayCancel()" (anonymous)="continued.emit()" (cancelled)="cancelled.emit()"`);
   });
 
   it("has Back on every screen but the first, to the screen before", () => {
     const main = front(dialog + "have-account.ts");
-    expect(main).toContain("{ start: null, have: 'start', guests: 'have', make: 'start', name: 'make' }");
+    expect(main).toContain("{ start: null, guests: 'start', make: 'start', name: 'make' }");
     expect(main).toContain("play.infoBack");
   });
 
-  it("says that a guest account is open only on the screens of the guest account (D2.B and D4)", () => {
+  it("says that a guest account is open only on the screens of the guest account (D2 and D4)", () => {
     const open = (file: string) => front(dialog + file).includes("jigsawNew.guestOpen");
     expect(open("account-guests.ts")).toBe(true);
     expect(open("account-name.ts")).toBe(true);
-    for (const file of ["account-start.ts", "account-have.ts", "account-make.ts"]) expect(open(file), file).toBe(false);
+    for (const file of ["account-start.ts", "account-make.ts"]) expect(open(file), file).toBe(false);
   });
 
   it("lists only the open accounts, the last used first, and says when there are none", () => {

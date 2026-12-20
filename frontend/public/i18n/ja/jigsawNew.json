@@ -1,11 +1,9 @@
 {
   "haveTitle": "ログインまたはアカウント作成",
-  "haveYes": "ログイン",
+  "haveLogin": "パスワードでログイン",
   "haveNo": "アカウントを作成",
   "haveAnonymous": "匿名で続ける",
-  "whichHave": "どのアカウントをお持ちですか？",
-  "logInWith": "メールまたは Google でログイン",
-  "useGuest": "ゲストアカウントを使う",
+  "haveGuest": "ゲストアカウントでログイン",
   "pressYourName": "自分の名前を押してください",
   "whichMake": "どのアカウントを作りますか？",
   "makeGuest": "ゲストアカウントを作る",

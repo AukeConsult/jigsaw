@@ -1,11 +1,9 @@
 {
   "haveTitle": "Log on or create an account",
-  "haveYes": "Log on",
+  "haveLogin": "Log on with password",
   "haveNo": "Create an account",
   "haveAnonymous": "Continue anonymously",
-  "whichHave": "Which account do you have?",
-  "logInWith": "Log in with email or Google",
-  "useGuest": "Use my guest account",
+  "haveGuest": "Log on with guest account",
   "pressYourName": "Press your name",
   "whichMake": "Which account do you want to make?",
   "makeGuest": "Make a guest account",

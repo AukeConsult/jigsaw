@@ -1,11 +1,9 @@
 {
   "haveTitle": "Zaloguj się lub utwórz konto",
-  "haveYes": "Zaloguj się",
+  "haveLogin": "Zaloguj się hasłem",
   "haveNo": "Utwórz konto",
   "haveAnonymous": "Kontynuuj anonimowo",
-  "whichHave": "Jakie masz konto?",
-  "logInWith": "Zaloguj się e-mailem lub przez Google",
-  "useGuest": "Użyj mojego konta gościa",
+  "haveGuest": "Zaloguj się kontem gościa",
   "pressYourName": "Naciśnij swoje imię",
   "whichMake": "Jakie konto chcesz utworzyć?",
   "makeGuest": "Utwórz konto gościa",

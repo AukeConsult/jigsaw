@@ -80,13 +80,15 @@ export class PlayPackage {
   protected readonly asking = signal(false);
   /** nobody plays, or the account that plays has no name: kind 1 of `logon-walkthrough.md`. It is asked to log on or make an account (the account page asks the dialogs), not to lock one it has not made. */
   protected readonly visitor = computed(() => !this.users.acting() || this.users.anonymous());
-  /** a picture was pressed by a visitor: the popup says to log on or make an account first */
+  /** a picture was pressed by somebody who cannot play it yet: the popup says to log on or make an account (a visitor), or to add a password to the account (a guest account) */
   protected readonly logonAsk = signal(false);
   /** the account that plays cannot add packages: it is not verified (an admin is not stopped) */
   protected readonly unverified = computed(() => {
     const me = this.users.acting();
     return !!me && !this.users.isAdmin() && !!AccountLimits.packageError(me);
   });
+  /** a press on a picture of the package asks for a login first: a visitor, or a guest account that has not added the package (it cannot until it has a password) */
+  protected readonly pressAsks = computed(() => this.visitor() || (this.unverified() && !this.had() && !this.owns()));
   /** the account that plays owns the package: a press on a picture opens it to be looked at and changed, not the start of a round */
   protected readonly owns = computed(() => !!this.users.acting() && this.item()?.data.ownerUid === this.users.acting()!.id);
   /** whether no round of this picture can be started by who plays (`BoughtPackages.mayUse`, the rule the server starts rounds by: it has not added the package, and owns neither the package nor the picture; an admin neither) */

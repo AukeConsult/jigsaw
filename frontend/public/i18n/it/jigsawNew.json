@@ -1,11 +1,9 @@
 {
   "haveTitle": "Accedi o crea un account",
-  "haveYes": "Accedi",
+  "haveLogin": "Accedi con password",
   "haveNo": "Crea un account",
   "haveAnonymous": "Continua in modo anonimo",
-  "whichHave": "Quale account hai?",
-  "logInWith": "Accedi con email o Google",
-  "useGuest": "Usa il mio account ospite",
+  "haveGuest": "Accedi con account ospite",
   "pressYourName": "Premi il tuo nome",
   "whichMake": "Quale account vuoi creare?",
   "makeGuest": "Crea un account ospite",

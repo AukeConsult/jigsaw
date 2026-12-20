@@ -6,7 +6,7 @@ import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { JigsawUsers, JigsawUserSpec } from '../../../app/models/shared/jigsaw-user';
 
 /**
- * **The open accounts, to press your name in** (the list of D2.B of the dialogs, `play-have-account`, and the list of the account page of somebody who is signed in). **Only the open ones are listed**: a
+ * **The open accounts, to press your name in** (the list of D2 of the dialogs, `play-have-account`, and the list of the account page of somebody who is signed in). **Only the open ones are listed**: a
  * locked account is logged in to, and `exclude` leaves out the ones the signed-in login is verified for (they are in their own box). The last used first; a search field when there are many (what is typed
  * is kept, `play.userFilter`). A press says which account (`picked`); what it means (play as it, log in first) is for the page that frames the list. **It says so when there are none.**
  */

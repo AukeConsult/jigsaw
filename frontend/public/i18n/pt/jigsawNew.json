@@ -1,11 +1,9 @@
 {
   "haveTitle": "Inicie sessão ou crie uma conta",
-  "haveYes": "Iniciar sessão",
+  "haveLogin": "Iniciar sessão com palavra-passe",
   "haveNo": "Criar uma conta",
   "haveAnonymous": "Continuar anonimamente",
-  "whichHave": "Que conta tem?",
-  "logInWith": "Iniciar sessão com e-mail ou Google",
-  "useGuest": "Usar a minha conta de convidado",
+  "haveGuest": "Iniciar sessão com conta de convidado",
   "pressYourName": "Prima o seu nome",
   "whichMake": "Que conta quer criar?",
   "makeGuest": "Criar uma conta de convidado",
