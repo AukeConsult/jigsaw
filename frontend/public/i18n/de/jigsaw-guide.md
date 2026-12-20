@@ -15,7 +15,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 - [Ein Beitrag](/play/info/help/post)
 - [Kontoseite](/play/info/help/account-page)
 
-## Meins
+## Meine Seite
 
 - [Bild hinzufügen](/play/info/help/mine/addpicture)
 - [Meine Bilder](/play/info/help/mine/pictures)
@@ -34,7 +34,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 
 - [Viele Bilder](/play/info/help/mine/many)
 - [Pakete veröffentlichen](/play/info/help/mine/packages)
-- [Über das Paket](/play/info/help/mine/packages/edit)
+- [Paketeinstellungen aktualisieren](/play/info/help/mine/packages/edit)
 - [Bilder des Pakets](/play/info/help/mine/packages/pictures)
 
 ## Für Admins

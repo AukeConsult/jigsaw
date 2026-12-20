@@ -1,18 +1,15 @@
 <ng-container *transloco="let t">
   @let me = users.user();
   @if (me) {
-    @if (!auth.user()) {
-      <p class="text-body-secondary">{{ t('logons.userLogins.openNoLogin') || 'This account is open to anyone: anybody can pick it, see everything in it and delete it. Verify it with a sign-in to make it private.' }}</p>
-      <a class="btn btn-framed" data-tip="lock" routerLink="/login" [queryParams]="landing.errandQuery()" (click)="landing.intend(me.id)"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('logons.userLogins.signIn') || 'Lock this account with a sign-in' }}</a>
-    } @else if (!me.protected) {
-      <p class="text-body-secondary">{{ t('logons.userLogins.openSignedIn') || 'This account is open to anyone: anybody can pick it, see everything in it and delete it. Lock it with your sign-in to make it private.' }}</p>
+    @if (!me.protected) {
+      <p class="text-body-secondary">{{ t('logons.userLogins.openSignedIn') || 'This account is open to anyone: anybody can pick it, see everything in it and delete it. Add a password to make it private.' }}</p>
       <!-- this user is not verified for any login: verify it with the login that is signed in, or sign in with another one -->
       <div class="d-flex flex-wrap gap-2">
-        <button type="button" class="btn btn-primary" data-tip="lock" [disabled]="busy()" (click)="protect()"><i class="bi bi-shield-check" aria-hidden="true"></i>{{ t('logons.userLogins.protect') || 'Lock this account with my sign-in' }}</button>
-        <button type="button" class="btn btn-framed" [disabled]="busy()" (click)="otherLogin()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{{ t('logons.userLogins.otherLogin') || 'Use another sign-in' }}</button>
+        <button type="button" class="btn btn-primary" data-tip="lock" [disabled]="busy()" (click)="protect()"><i class="bi bi-shield-check" aria-hidden="true"></i>{{ t('logons.userLogins.protect') || 'Add a password to this account' }}</button>
+        <button type="button" class="btn btn-link" [disabled]="busy()" (click)="otherLogin()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i>{{ t('logons.userLogins.otherLogin') || 'Use another sign-in' }}</button>
       </div>
     } @else {
-      <p class="text-body-secondary">{{ t('logons.userLogins.onlyThese') || 'This account is locked. Only these sign-ins can use it, one at a time.' }}</p>
+      <p class="text-body-secondary">{{ t('logons.userLogins.onlyThese') || 'This account has a password. Only these sign-ins can use it, one at a time.' }}</p>
       @if (items()?.length === 1) {
         <!-- one sign-in only: if it is lost, so is the account -->
         <p class="form-text">{{ t('logons.userLogins.lockoutHint') || 'Add a second sign-in, so you cannot lose this account.' }}</p>
@@ -55,7 +52,7 @@
         @if (items()!.length >= max()) {
           <p class="form-text">{{ t('logons.userLogins.atMost', { max: max() }) || 'At most ' + max() + ' logins.' }}</p>
         } @else {
-          <button type="button" class="btn btn-framed" [disabled]="busy()" (click)="makeCode()"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ t('logons.userLogins.addAnother') || 'Add another sign-in' }}</button>
+          <button type="button" class="btn btn-link" [disabled]="busy()" (click)="makeCode()"><i class="bi bi-plus-lg" aria-hidden="true"></i>{{ t('logons.userLogins.addAnother') || 'Add another sign-in' }}</button>
         }
       }
       @if (code(); as c) {
@@ -65,7 +62,7 @@
           <div class="small">{{ t('logons.userLogins.codeValid', { minutes: minutes }) || 'It works once, for ' + minutes + ' minutes.' }}</div>
           <div class="d-flex flex-wrap gap-2 mt-2">
             <button type="button" class="btn btn-primary" (click)="copy('link')"><i class="bi" [class.bi-link-45deg]="copied() !== 'link'" [class.bi-clipboard-check]="copied() === 'link'" aria-hidden="true"></i>{{ copied() === 'link' ? (t('logons.userLogins.copied') || 'Copied') : (t('logons.userLogins.copyLink') || 'Copy link') }}</button>
-            <button type="button" class="btn btn-framed" (click)="copy('code')"><i class="bi" [class.bi-clipboard]="copied() !== 'code'" [class.bi-clipboard-check]="copied() === 'code'" aria-hidden="true"></i>{{ copied() === 'code' ? (t('logons.userLogins.copied') || 'Copied') : (t('logons.userLogins.copyCode') || 'Copy code') }}</button>
+            <button type="button" class="btn btn-link" (click)="copy('code')"><i class="bi" [class.bi-clipboard]="copied() !== 'code'" [class.bi-clipboard-check]="copied() === 'code'" aria-hidden="true"></i>{{ copied() === 'code' ? (t('logons.userLogins.copied') || 'Copied') : (t('logons.userLogins.copyCode') || 'Copy code') }}</button>
           </div>
           <p class="form-text mb-0 mt-2">{{ t('logons.userLogins.codeIntro') || 'Open the link on the other device and sign in. Or type the code there.' }}</p>
         </div>

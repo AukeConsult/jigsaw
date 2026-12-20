@@ -11,7 +11,14 @@ const feed = (items: FeedItemData[]) => ({ list: async () => items, get: async (
 
 /** `ann` follows, `bob` and `cat` have pictures: of each what everybody sees on the front page, what is owner public, private or hidden, and one in a package */
 async function setup() {
-  const users = memoryUsers("ann", "bob", "cat");
+  const users = memoryUsers("ann", "bob", "cat", "dee");
+  // everybody but `dee` has a verified login; `dee` is a guest account: it has no page of its own (`AccountLimits.hasFeed`), so it is not to follow
+  const get = users.get.bind(users);
+  const guests = new Set(["dee"]);
+  users.get = async (id) => {
+    const found = await get(id);
+    return found && !guests.has(id) ? ({ ...found, protected: true } as typeof found) : found;
+  };
   const jigsaws = memoryJigsaws();
   const follows = memoryFollows();
   const add = async (ownerUid: string, name: string, visibility?: string, extra: Record<string, unknown> = {}) =>
@@ -62,7 +69,7 @@ async function setup() {
     return answer.entries.map((e) => e.picture?.name ?? e.tile!.id);
   };
   const follow = (kind: string, id: string, as = "ann") => call("put", `/jigsaw-follows/${kind}/${id}`, as);
-  return { users, jigsaws, follows, ids, call, home, follow };
+  return { users, jigsaws, follows, ids, call, home, follow, guests };
 }
 
 describe("following an account", () => {
@@ -88,6 +95,7 @@ describe("following an account", () => {
     const { follow, call } = await setup();
     await follow("account", "ann").expect(400);
     await follow("account", "nobody-here").expect(404);
+    await follow("account", "dee").expect(404); // a guest account has no page to follow (`AccountLimits.hasFeed`)
     await follow("package", "summer").expect(400);
     await call("put", "/jigsaw-follows/account/bob").expect(401);
     await call("get", "/jigsaw-follows").expect(401);
@@ -120,6 +128,13 @@ describe("what a person follows", () => {
     const cats = (await jigsaws.list()).find((j) => j.id === ids.cats)!;
     await jigsaws.update(ids.cats, { ...cats, visibility: "owner" });
     expect((await call("get", "/jigsaw-follows/shown", "ann").expect(200)).body.pictures).toEqual([]);
+  });
+
+  it("leaves out an account that has lost its login, since it has no page now", async () => {
+    const { follow, call, guests } = await setup();
+    await follow("account", "bob").expect(204);
+    guests.add("bob");
+    expect((await call("get", "/jigsaw-follows/shown", "ann").expect(200)).body.accounts).toEqual([]);
   });
 
   it("can be all the home page shows: the bookmark", async () => {

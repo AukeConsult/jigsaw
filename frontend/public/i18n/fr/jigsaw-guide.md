@@ -15,7 +15,7 @@ Choisis ce que tu veux lire. Le bouton **Aide** d’une page ouvre l’aide de c
 - [Une publication](/play/info/help/post)
 - [Page d’un compte](/play/info/help/account-page)
 
-## Mon espace
+## Ma page
 
 - [Ajouter une image](/play/info/help/mine/addpicture)
 - [Mes images](/play/info/help/mine/pictures)
@@ -34,7 +34,7 @@ Choisis ce que tu veux lire. Le bouton **Aide** d’une page ouvre l’aide de c
 
 - [Plusieurs images](/play/info/help/mine/many)
 - [Publier des packs](/play/info/help/mine/packages)
-- [À propos du pack](/play/info/help/mine/packages/edit)
+- [Mettre à jour les réglages du pack](/play/info/help/mine/packages/edit)
 - [Images du pack](/play/info/help/mine/packages/pictures)
 
 ## Pour les admins

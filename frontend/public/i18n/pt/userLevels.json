@@ -1,7 +1,7 @@
 {
   "menu": "Administração",
   "title": "Níveis das contas",
-  "intro": "Escolha o que cada conta pode fazer. Um nível só conta para uma conta bloqueada.",
+  "intro": "Escolha o que cada conta pode fazer. Um nível só conta para uma conta com palavra-passe.",
   "level": {
     "label": "Nível",
     "user": "Jogador",

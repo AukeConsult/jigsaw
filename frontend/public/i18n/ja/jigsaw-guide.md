@@ -34,7 +34,7 @@
 
 - [画像をまとめて](/play/info/help/mine/many)
 - [パッケージをパブリッシュ](/play/info/help/mine/packages)
-- [パッケージについて](/play/info/help/mine/packages/edit)
+- [パッケージの設定を更新](/play/info/help/mine/packages/edit)
 - [パッケージの画像](/play/info/help/mine/packages/pictures)
 
 ## 管理者向け

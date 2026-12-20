@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Account levels",
-  "intro": "Choose what each account may do. A level counts only for a locked account.",
+  "intro": "Choose what each account may do. A level counts only for an account with a password.",
   "level": {
     "label": "Level",
     "user": "User",

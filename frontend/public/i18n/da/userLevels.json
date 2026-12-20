@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Kontoniveauer",
-  "intro": "Vælg, hvad hver konto må. Et niveau gælder kun for en låst konto.",
+  "intro": "Vælg, hvad hver konto må. Et niveau gælder kun for en konto med adgangskode.",
   "level": {
     "label": "Niveau",
     "user": "Bruger",

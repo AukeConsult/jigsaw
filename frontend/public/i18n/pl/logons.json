@@ -24,7 +24,7 @@
     "signInFailed": "Logowanie się nie powiodło. Spróbuj ponownie.",
     "openInBrowser": "Otwórz w przeglądarce",
     "syncFailed": "Nie udało się zapisać twojego logowania ({{ status }}). Spróbuj ponownie.",
-    "needLogin": "To konto jest zablokowane. Najpierw się zaloguj."
+    "needLogin": "To konto ma hasło. Najpierw się zaloguj."
   },
   "loginEmail": {
     "title": "Wyślij mi link do logowania e-mailem",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "Nie możemy wysłać linku do logowania z tego adresu. Spróbuj innego sposobu logowania."
   },
   "userLogins": {
-    "openNoLogin": "To konto jest otwarte dla każdego: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć. Zweryfikuj je logowaniem, aby było prywatne.",
-    "signIn": "Zablokuj to konto logowaniem",
-    "openSignedIn": "To konto jest otwarte dla każdego: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć. Zablokuj je swoim logowaniem, aby było prywatne.",
-    "protect": "Zablokuj to konto moim logowaniem",
-    "onlyThese": "To konto jest zablokowane. Mogą z niego korzystać tylko te logowania, jedno naraz.",
+    "openNoLogin": "To konto jest otwarte dla wszystkich: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć. Dodaj hasło, aby było prywatne.",
+    "signIn": "Dodaj hasło do tego konta",
+    "openSignedIn": "To konto nie ma hasła: każdy może je wybrać, zobaczyć wszystko, co w nim jest, i je usunąć. Dodaj do niego hasło, aby było prywatne.",
+    "protect": "Dodaj hasło do tego konta",
+    "onlyThese": "To konto ma hasło. Mogą z niego korzystać tylko te logowania, po jednym naraz.",
     "loading": "Szukam logowań…",
     "you": "To logowanie",
     "remove": "Usuń",
@@ -92,7 +92,7 @@
     "copyCode": "Kopiuj kod"
   },
   "myUsers": {
-    "wrong": "To konto jest zablokowane dla innych logowań. Zaloguj się jednym z nich albo użyj kodu połączenia.",
+    "wrong": "To konto należy do innych logowań. Zaloguj się jednym z nich albo użyj kodu linku.",
     "signedInAs": "Zalogowano jako",
     "yourUsers": "Konta tego logowania",
     "playAs": "Graj",

@@ -1,5 +1,5 @@
 import { JigsawVisibility } from '../../../app/models/shared/jigsaw-settings';
-import { Component, Injector, OnDestroy, OnInit, computed, effect, inject, input, output, signal } from '@angular/core';
+import { Component, Injector, OnDestroy, OnInit, computed, effect, inject, input, model, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { CategoryPicker } from '../../../app/jigsaw/category-picker/category-picker';
@@ -79,7 +79,8 @@ export class PlayFeedForm implements OnInit, OnDestroy {
   protected readonly labelMax = FEED_LABEL_MAX;
 
   protected readonly masterLanguage = signal(this.language());
-  protected readonly title = signal('');
+  /** the title in the master language (a model: the top of the page of a package writes it, and the form keeps it) */
+  readonly title = model('');
   protected readonly text = signal('');
   protected readonly label = signal('');
   protected readonly route = signal('');
@@ -218,9 +219,17 @@ export class PlayFeedForm implements OnInit, OnDestroy {
   /** a change was saved by itself and nothing has been saved or has failed since */
   protected readonly autoSaved = signal(false);
 
-  /** **A blog post that is there saves itself** a pause after the last change (the text, the title, the dates, who sees it): the other languages are made only when the author presses Save and translate. */
-  private readonly autosaveDue = computed(() =>
-    this.kind === 'info' && !!this.postId() && !this.loading() && !this.bodyFailed() && !!this.title().trim() && !!this.markdown().trim() && this.changed() && this.current() !== this.failedKey());
+  /** the tile is one that saves itself: **a blog post or a package that is there** (a new one is saved on the way, or by Save) */
+  protected readonly autosaves = computed(() => (this.kind === 'info' || this.kind === 'package') && !!this.postId());
+  /**
+   * **A blog post or a package that is there saves itself** a pause after the last change (the text, the title, the price, the categories, the place, the dates, who sees it): the other languages are made only when the author
+   * presses Save and translate. A package with "not free" and no price is not saved until the price is there.
+   */
+  private readonly autosaveDue = computed(
+    () =>
+      this.autosaves() && !this.loading() && !!this.title().trim() && this.changed() && this.current() !== this.failedKey() &&
+      (this.kind === 'info' ? !this.bodyFailed() && !!this.markdown().trim() : !this.priceMissing()),
+  );
 
   constructor() {
     effect((onCleanup) => {
@@ -284,6 +293,7 @@ export class PlayFeedForm implements OnInit, OnDestroy {
    * title yet gets a stand-in, which the person changes when they like. Gives the id of the tile, or null when it could not be saved (the form says why, and one stays here).
    */
   async keep(): Promise<string | null> {
+    while (this.busy()) await new Promise((resolve) => setTimeout(resolve, 50)); // a saving by itself that is going on is let finish: going on to the pictures does not wait for a second press
     const id = this.id();
     const isNew = !id || id === 'new';
     // ("not free" with no price is not seen in what would be sent, but it is not done: one stays and gives the price)
@@ -321,6 +331,7 @@ export class PlayFeedForm implements OnInit, OnDestroy {
         this.hadBody = !!answer.item.hasBody;
         this.asSaved.set(sent);
         this.autoSaved.set(true);
+        if (this.kind === 'package') this.kept.emit(answer.item); // the top of the page of the package shows its name and price
       }
       this.stamp.update((n) => n + 1);
       this.aliases.again(answer.item.ownerUid); // the name it is shown with is the account's as it is now

@@ -24,7 +24,7 @@
     "signInFailed": "Sign-in failed. Please try again.",
     "openInBrowser": "Open in the browser",
     "syncFailed": "Could not save your sign-in ({{ status }}). Please try again.",
-    "needLogin": "This account is locked. Sign in first."
+    "needLogin": "This account has a password. Sign in first."
   },
   "loginEmail": {
     "title": "Email me a sign-in link",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "We cannot send a sign-in link from this address. Try another way to sign in."
   },
   "userLogins": {
-    "openNoLogin": "This account is open to anyone: anybody can pick it, see everything in it and delete it. Verify it with a sign-in to make it private.",
-    "signIn": "Lock this account with a sign-in",
-    "openSignedIn": "This account is open to anyone: anybody can pick it, see everything in it and delete it. Lock it with your sign-in to make it private.",
-    "protect": "Lock this account with my sign-in",
-    "onlyThese": "This account is locked. Only these sign-ins can use it, one at a time.",
+    "openNoLogin": "This account is open to anyone: anybody can pick it, see everything in it and delete it. Add a password to make it private.",
+    "signIn": "Add a password to this account",
+    "openSignedIn": "This account has no password: anybody can pick it, see everything in it and delete it. Add a password to it to make it private.",
+    "protect": "Add a password to this account",
+    "onlyThese": "This account has a password. Only these sign-ins can use it, one at a time.",
     "loading": "Looking for the sign-ins…",
     "you": "This sign-in",
     "remove": "Remove",
@@ -92,7 +92,7 @@
     "copyCode": "Copy code"
   },
   "myUsers": {
-    "wrong": "This account is locked to other sign-ins. Sign in with one of them, or use a link code.",
+    "wrong": "This account belongs to other sign-ins. Sign in with one of them, or use a link code.",
     "signedInAs": "Signed in as",
     "yourUsers": "Accounts of this sign-in",
     "playAs": "Play",

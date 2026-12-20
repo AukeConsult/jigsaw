@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Livelli degli account",
-  "intro": "Scegli cosa può fare ogni account. Un livello vale solo per un account bloccato.",
+  "intro": "Scegli cosa può fare ogni account. Un livello conta solo per un account con password.",
   "level": {
     "label": "Livello",
     "user": "Utente",

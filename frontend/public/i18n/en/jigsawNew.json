@@ -1,7 +1,7 @@
 {
-  "haveTitle": "Do you have an account?",
-  "haveYes": "I have an account",
-  "haveNo": "I have no account",
+  "haveTitle": "Log on or create an account",
+  "haveYes": "Log on",
+  "haveNo": "Create an account",
   "haveAnonymous": "Continue anonymously",
   "whichHave": "Which account do you have?",
   "logInWith": "Log in with email or Google",
@@ -13,7 +13,7 @@
   "yourName": "What is your name?",
   "play": "Play",
   "guestOpen": "Anybody who knows your name can use this account.",
-  "signInFirst": "Your account is locked: sign in before you save the picture to it.",
+  "signInFirst": "Your account has a password: sign in before you save the picture to it.",
   "signIn": "Sign in",
   "terms": "Terms of use",
   "visitorNote": "Your picture is stored with us so you can play it. Until you give your name it is only for this browser: it is removed after 30 days without use, and lost if you clear your browser data.",
@@ -77,7 +77,7 @@
   "kindJigsaw": "A ready-cut jigsaw",
   "kindJigsawHelp": "You choose the number of pieces and the difficulty now.",
   "limitCount": "{{ count }} of {{ max }} pictures used.",
-  "limitFull": "You have {{ max }} pictures, the most an account that is open to everyone can have. Lock it with a sign-in, or delete a picture.",
-  "limitVerify": "Lock this account with a sign-in",
+  "limitFull": "You have {{ max }} pictures, the most an account without a password can have. Add a password to it, or delete a picture.",
+  "limitVerify": "Add a password to this account",
   "privateFull": "You have {{ max }} pictures, the most you can have. Delete one to add another."
 }

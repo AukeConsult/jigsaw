@@ -34,7 +34,7 @@ Velg hva du vil lese om. **Hjelp**-knappen på en side åpner hjelpen for den si
 
 - [Mange bilder](/play/info/help/mine/many)
 - [Publiser pakker](/play/info/help/mine/packages)
-- [Om pakken](/play/info/help/mine/packages/edit)
+- [Oppdater pakkens innstillinger](/play/info/help/mine/packages/edit)
 - [Bildene i pakken](/play/info/help/mine/packages/pictures)
 
 ## For administratorer

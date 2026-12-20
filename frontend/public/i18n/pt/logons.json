@@ -24,7 +24,7 @@
     "signInFailed": "O início de sessão falhou. Tente de novo.",
     "openInBrowser": "Abrir no navegador",
     "syncFailed": "Não foi possível guardar o seu início de sessão ({{ status }}). Tente de novo.",
-    "needLogin": "Esta conta está bloqueada. Inicie sessão primeiro."
+    "needLogin": "Esta conta tem uma palavra-passe. Inicie sessão primeiro."
   },
   "loginEmail": {
     "title": "Enviar-me uma ligação de início de sessão por e-mail",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "Não podemos enviar uma ligação de início de sessão a partir deste endereço. Tente outra forma de iniciar sessão."
   },
   "userLogins": {
-    "openNoLogin": "Esta conta está aberta a qualquer pessoa: qualquer um a pode escolher, ver tudo o que contém e eliminá-la. Verifique-a com um início de sessão para a tornar privada.",
-    "signIn": "Bloquear esta conta com um início de sessão",
-    "openSignedIn": "Esta conta está aberta a qualquer pessoa: qualquer um a pode escolher, ver tudo o que contém e eliminá-la. Bloqueie-a com o seu início de sessão para a tornar privada.",
-    "protect": "Bloquear esta conta com o meu início de sessão",
-    "onlyThese": "Esta conta está bloqueada. Só estes inícios de sessão a podem usar, um de cada vez.",
+    "openNoLogin": "Esta conta está aberta a todos: qualquer pessoa a pode escolher, ver tudo o que tem e eliminá-la. Adicione uma palavra-passe para a tornar privada.",
+    "signIn": "Adicionar uma palavra-passe a esta conta",
+    "openSignedIn": "Esta conta não tem palavra-passe: qualquer pessoa a pode escolher, ver tudo o que tem e eliminá-la. Adicione-lhe uma palavra-passe para a tornar privada.",
+    "protect": "Adicionar uma palavra-passe a esta conta",
+    "onlyThese": "Esta conta tem uma palavra-passe. Só estes inícios de sessão a podem usar, um de cada vez.",
     "loading": "A procurar os inícios de sessão…",
     "you": "Este início de sessão",
     "remove": "Remover",
@@ -92,7 +92,7 @@
     "copyCode": "Copiar código"
   },
   "myUsers": {
-    "wrong": "Esta conta está bloqueada para outros inícios de sessão. Inicie sessão com um deles ou use um código de ligação.",
+    "wrong": "Esta conta pertence a outros inícios de sessão. Inicie sessão com um deles ou use um código de ligação.",
     "signedInAs": "Sessão iniciada como",
     "yourUsers": "Contas deste início de sessão",
     "playAs": "Jogar",

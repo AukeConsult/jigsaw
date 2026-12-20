@@ -121,8 +121,9 @@ Built (`docs/guide/blog-posts.md`). Left:
 
 ## Limits for an account that is not verified
 
-Built (the rule is in `docs/guide/users-and-logon.md`). What is left:
+Built (the rule is the table "What needs a verified login", L1 to L10, in `docs/guide/users-and-logon.md`). What is left:
 
+- [x] Done 2026-12-20: the texts changed on this day (Add a password in place of lock, My page, the package tabs and button, the first screen of the dialogs, the new notes and buttons) are translated into the other 12 languages. Not read by native speakers.
 - [ ] **The limits are a brake, not a lock**: anybody can make a new account (`POST /jigsaw-users`) and, for one with no verified login, act as it by its id.
 - [ ] A jigsaw can be given to another account (`ownerUid`) by whoever may write it, also a new one: it then counts against that account's limit, not the maker's.
 

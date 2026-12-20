@@ -15,7 +15,7 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 - [Yksi julkaisu](/play/info/help/post)
 - [Tilin sivu](/play/info/help/account-page)
 
-## Omat
+## Oma sivu
 
 - [Lisää kuva](/play/info/help/mine/addpicture)
 - [Omat kuvani](/play/info/help/mine/pictures)
@@ -34,7 +34,7 @@ Valitse, mistä haluat lukea. Sivun **Ohje**-painike avaa sen sivun ohjeen.
 
 - [Monta kuvaa](/play/info/help/mine/many)
 - [Julkaise paketteja](/play/info/help/mine/packages)
-- [Tietoa paketista](/play/info/help/mine/packages/edit)
+- [Päivitä paketin asetukset](/play/info/help/mine/packages/edit)
 - [Paketin kuvat](/play/info/help/mine/packages/pictures)
 
 ## Admineille

@@ -24,7 +24,7 @@
     "signInFailed": "Anmeldung fehlgeschlagen. Bitte versuch es noch einmal.",
     "openInBrowser": "Im Browser öffnen",
     "syncFailed": "Deine Anmeldung konnte nicht gespeichert werden ({{ status }}). Bitte versuche es erneut.",
-    "needLogin": "Dieses Konto ist gesperrt. Melde dich zuerst an."
+    "needLogin": "Dieses Konto hat ein Passwort. Melde dich zuerst an."
   },
   "loginEmail": {
     "title": "Anmeldelink per E-Mail schicken",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "Von dieser Adresse können wir keinen Anmeldelink senden. Versuche eine andere Art der Anmeldung."
   },
   "userLogins": {
-    "openNoLogin": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Bestätige es mit einer Anmeldung, um es privat zu machen.",
-    "signIn": "Dieses Konto mit einer Anmeldung sperren",
-    "openSignedIn": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Sperre es mit deiner Anmeldung, um es privat zu machen.",
-    "protect": "Dieses Konto mit meiner Anmeldung sperren",
-    "onlyThese": "Dieses Konto ist gesperrt. Nur diese Anmeldungen können es benutzen, eine nach der anderen.",
+    "openNoLogin": "Dieses Konto ist für alle offen: Jeder kann es wählen, alles darin sehen und es löschen. Füge ein Passwort hinzu, um es privat zu machen.",
+    "signIn": "Diesem Konto ein Passwort hinzufügen",
+    "openSignedIn": "Dieses Konto hat kein Passwort: Jeder kann es wählen, alles darin sehen und es löschen. Füge ihm ein Passwort hinzu, um es privat zu machen.",
+    "protect": "Diesem Konto ein Passwort hinzufügen",
+    "onlyThese": "Dieses Konto hat ein Passwort. Nur diese Anmeldungen können es benutzen, eine nach der anderen.",
     "loading": "Die Anmeldungen werden gesucht…",
     "you": "Diese Anmeldung",
     "remove": "Entfernen",
@@ -92,7 +92,7 @@
     "copyCode": "Code kopieren"
   },
   "myUsers": {
-    "wrong": "Dieses Konto ist für andere Anmeldungen gesperrt. Melde dich mit einer davon an oder benutze einen Verknüpfungscode.",
+    "wrong": "Dieses Konto gehört zu anderen Anmeldungen. Melde dich mit einer davon an oder verwende einen Link-Code.",
     "signedInAs": "Angemeldet als",
     "yourUsers": "Konten dieser Anmeldung",
     "playAs": "Spielen",

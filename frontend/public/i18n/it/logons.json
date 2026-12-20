@@ -24,7 +24,7 @@
     "signInFailed": "Accesso non riuscito. Riprova.",
     "openInBrowser": "Apri nel browser",
     "syncFailed": "Impossibile salvare il tuo accesso ({{ status }}). Riprova.",
-    "needLogin": "Questo account è bloccato. Accedi prima."
+    "needLogin": "Questo account ha una password. Accedi prima."
   },
   "loginEmail": {
     "title": "Inviami un link di accesso via email",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "Non possiamo inviare un link di accesso da questo indirizzo. Prova un altro modo per accedere."
   },
   "userLogins": {
-    "openNoLogin": "Questo account è aperto a tutti: chiunque può sceglierlo, vedere tutto quello che contiene ed eliminarlo. Verificalo con un accesso per renderlo privato.",
-    "signIn": "Blocca questo account con un accesso",
-    "openSignedIn": "Questo account è aperto a tutti: chiunque può sceglierlo, vedere tutto quello che contiene ed eliminarlo. Bloccalo con il tuo accesso per renderlo privato.",
-    "protect": "Blocca questo account con il mio accesso",
-    "onlyThese": "Questo account è bloccato. Solo questi accessi possono usarlo, uno alla volta.",
+    "openNoLogin": "Questo account è aperto a tutti: chiunque può sceglierlo, vedere tutto ciò che contiene ed eliminarlo. Aggiungi una password per renderlo privato.",
+    "signIn": "Aggiungi una password a questo account",
+    "openSignedIn": "Questo account non ha una password: chiunque può sceglierlo, vedere tutto ciò che contiene ed eliminarlo. Aggiungigli una password per renderlo privato.",
+    "protect": "Aggiungi una password a questo account",
+    "onlyThese": "Questo account ha una password. Solo questi accessi possono usarlo, uno alla volta.",
     "loading": "Cerco gli accessi…",
     "you": "Questo accesso",
     "remove": "Rimuovi",
@@ -92,7 +92,7 @@
     "copyCode": "Copia codice"
   },
   "myUsers": {
-    "wrong": "Questo account è bloccato per altri accessi. Accedi con uno di essi, oppure usa un codice di collegamento.",
+    "wrong": "Questo account appartiene ad altri accessi. Accedi con uno di essi oppure usa un codice link.",
     "signedInAs": "Hai effettuato l'accesso come",
     "yourUsers": "Account di questo accesso",
     "playAs": "Gioca",

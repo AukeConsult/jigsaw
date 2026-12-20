@@ -54,7 +54,7 @@
           <span class="stamp badge text-truncate"><i class="bi bi-person me-1" aria-hidden="true"></i><app-account-link [id]="item.ownerUid" [name]="from" linkClass="text-reset pe-auto" /></span>
         }
         @if (locked()) {
-          <span class="btn btn-overlay" role="img" [title]="t('play.feed.lockedHint') || 'Add the package to my pictures to play them.'" [attr.aria-label]="t('play.feed.lockedHint') || 'Add the package to my pictures to play them.'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+          <span class="btn btn-overlay" role="img" [title]="t('play.feed.lockedHint') || 'Press I play these pictures, add them to my feed, to play the pictures of this package.'" [attr.aria-label]="t('play.feed.lockedHint') || 'Press I play these pictures, add them to my feed, to play the pictures of this package.'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
         }
       </div>
     </div>

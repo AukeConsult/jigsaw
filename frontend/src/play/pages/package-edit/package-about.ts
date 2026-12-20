@@ -1,23 +1,31 @@
-import { Component, inject, viewChild } from '@angular/core';
+import { Component, OnDestroy, inject, viewChild } from '@angular/core';
 import { ActivatedRoute, CanDeactivateFn, RedirectCommand, Router } from '@angular/router';
 import { PlayFeedForm } from '../../components/feed-form/feed-form';
 import { PackageInEdit } from './package-in-edit';
 
 /**
- * The contents of the first tab of the page of a package: the form of the package. What it saves is told to the page, whose top shows it. **Going on to the pictures saves what is typed** (`savedOnTheWay`), so nobody
+ * The contents of the first tab of the page of a package: the form of the package (**its title is written in the top of the page, not here**: they share it, `PackageInEdit.title`). What it saves is told to the page, whose top shows it. **Going on to the pictures saves what is typed** (`savedOnTheWay`), so nobody
  * has to press Save before they can add pictures: a new package is made then.
  */
 @Component({
   selector: 'play-package-about',
   imports: [PlayFeedForm],
   host: { class: 'd-block' },
-  template: `<play-feed-form of="package" [itemId]="id" (kept)="page.keep($event)" />`,
+  template: `<play-feed-form of="package" [itemId]="id" [(title)]="page.title" (kept)="page.keep($event)" />`,
 })
-export class PlayPackageAbout {
+export class PlayPackageAbout implements OnDestroy {
   protected readonly id = inject(ActivatedRoute).parent!.snapshot.paramMap.get('id');
   protected readonly page = inject(PackageInEdit);
   private readonly router = inject(Router);
   private readonly form = viewChild.required(PlayFeedForm);
+
+  constructor() {
+    this.page.formOpen.set(true);
+  }
+
+  ngOnDestroy(): void {
+    this.page.formOpen.set(false);
+  }
 
   /** On the way to the pictures (`url`): the form is saved first. Stays when it cannot be; a new package goes to the pictures of what was just made. */
   async toPictures(url: string): Promise<boolean | RedirectCommand> {

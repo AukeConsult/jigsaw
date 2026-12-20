@@ -48,7 +48,7 @@
   <!-- many files at once: each is made into a picture of the package -->
   <!-- (the tab says Add pictures: a heading only sets the ways to add apart from the pictures that are there) -->
   @if (pictures()?.length) {
-    <h2 class="form-section"><i class="bi" [class]="picturesIcon" aria-hidden="true"></i>{{ t('play.feed.addPictures') || 'Add pictures' }}</h2>
+    <h2 class="form-section"><i class="bi" [class]="picturesIcon" aria-hidden="true"></i>{{ t('play.feed.addPictures') || 'Add pictures to this package' }}</h2>
   }
   <!-- the two ways to add, side by side: upload new ones, or choose among pictures that are uploaded already -->
   <app-jigsaw-batch [packageId]="id" [packageLocation]="packageLocation()" (madeOne)="reload()">

@@ -1,7 +1,7 @@
 {
-  "haveTitle": "Hai un account?",
-  "haveYes": "Ho un account",
-  "haveNo": "Non ho un account",
+  "haveTitle": "Accedi o crea un account",
+  "haveYes": "Accedi",
+  "haveNo": "Crea un account",
   "haveAnonymous": "Continua in modo anonimo",
   "whichHave": "Quale account hai?",
   "logInWith": "Accedi con email o Google",
@@ -13,7 +13,7 @@
   "yourName": "Come ti chiami?",
   "play": "Gioca",
   "guestOpen": "Chiunque conosca il tuo nome può usare questo account.",
-  "signInFirst": "Il tuo account è bloccato: accedi prima di salvarci l'immagine.",
+  "signInFirst": "Il tuo account ha una password: accedi prima di salvarvi l’immagine.",
   "signIn": "Accedi",
   "terms": "Condizioni d'uso",
   "visitorNote": "La tua immagine è conservata da noi così puoi giocarci. Finché non dici il tuo nome è solo per questo browser: viene rimossa dopo 30 giorni senza uso e si perde se cancelli i dati del browser.",
@@ -77,7 +77,7 @@
   "kindJigsaw": "Un puzzle già tagliato",
   "kindJigsawHelp": "Scegli ora il numero di pezzi e la difficoltà.",
   "limitCount": "{{ count }} immagini usate su {{ max }}.",
-  "limitFull": "Hai {{ max }} immagini, il massimo per un account aperto a tutti. Bloccalo con un accesso, oppure elimina un'immagine.",
-  "limitVerify": "Blocca questo account con un accesso",
+  "limitFull": "Hai {{ max }} immagini, il massimo per un account senza password. Aggiungi una password o elimina un’immagine.",
+  "limitVerify": "Aggiungi una password a questo account",
   "privateFull": "Hai {{ max }} immagini, il massimo possibile. Eliminane una per aggiungerne un’altra."
 }

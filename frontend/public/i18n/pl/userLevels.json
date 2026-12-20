@@ -1,7 +1,7 @@
 {
   "menu": "Administracja",
   "title": "Poziomy kont",
-  "intro": "Wybierz, co może robić każde konto. Poziom liczy się tylko dla konta zablokowanego.",
+  "intro": "Wybierz, co może robić każde konto. Poziom liczy się tylko dla konta z hasłem.",
   "level": {
     "label": "Poziom",
     "user": "Gracz",

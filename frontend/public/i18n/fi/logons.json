@@ -24,7 +24,7 @@
     "signInFailed": "Kirjautuminen epäonnistui. Yritä uudelleen.",
     "openInBrowser": "Avaa selaimessa",
     "syncFailed": "Kirjautumista ei voitu tallentaa ({{ status }}). Yritä uudelleen.",
-    "needLogin": "Tämä tili on lukittu. Kirjaudu ensin sisään."
+    "needLogin": "Tällä tilillä on salasana. Kirjaudu ensin sisään."
   },
   "loginEmail": {
     "title": "Lähetä minulle kirjautumislinkki sähköpostilla",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "Emme voi lähettää kirjautumislinkkiä tästä osoitteesta. Kokeile toista tapaa kirjautua."
   },
   "userLogins": {
-    "openNoLogin": "Tämä tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Tee siitä yksityinen vahvistamalla se kirjautumisella.",
-    "signIn": "Lukitse tämä tili kirjautumisella",
-    "openSignedIn": "Tämä tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken siinä ja poistaa sen. Tee siitä yksityinen lukitsemalla se kirjautumisellasi.",
-    "protect": "Lukitse tämä tili omalla kirjautumisellani",
-    "onlyThese": "Tämä tili on lukittu. Vain nämä kirjautumiset voivat käyttää sitä, yksi kerrallaan.",
+    "openNoLogin": "Tämä tili on avoin kaikille: kuka tahansa voi valita sen, nähdä kaiken sen sisällön ja poistaa sen. Lisää salasana, niin se on yksityinen.",
+    "signIn": "Lisää tälle tilille salasana",
+    "openSignedIn": "Tällä tilillä ei ole salasanaa: kuka tahansa voi valita sen, nähdä kaiken sen sisällön ja poistaa sen. Lisää sille salasana, niin se on yksityinen.",
+    "protect": "Lisää tälle tilille salasana",
+    "onlyThese": "Tällä tilillä on salasana. Vain nämä kirjautumiset voivat käyttää sitä, yksi kerrallaan.",
     "loading": "Etsitään kirjautumisia…",
     "you": "Tämä kirjautuminen",
     "remove": "Poista",
@@ -92,7 +92,7 @@
     "copyCode": "Kopioi koodi"
   },
   "myUsers": {
-    "wrong": "Tämä tili on lukittu muille kirjautumisille. Kirjaudu sisään jollakin niistä tai käytä linkkikoodia.",
+    "wrong": "Tämä tili kuuluu muille kirjautumisille. Kirjaudu jollakin niistä tai käytä linkkikoodia.",
     "signedInAs": "Kirjautuneena",
     "yourUsers": "Tämän kirjautumisen tilit",
     "playAs": "Pelaa",

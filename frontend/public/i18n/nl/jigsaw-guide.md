@@ -15,7 +15,7 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 - [Eén bericht](/play/info/help/post)
 - [Accountpagina](/play/info/help/account-page)
 
-## Mijn spullen
+## Mijn pagina
 
 - [Afbeelding toevoegen](/play/info/help/mine/addpicture)
 - [Mijn afbeeldingen](/play/info/help/mine/pictures)
@@ -34,7 +34,7 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 
 - [Veel afbeeldingen](/play/info/help/mine/many)
 - [Pakketten publiceren](/play/info/help/mine/packages)
-- [Over het pakket](/play/info/help/mine/packages/edit)
+- [Pakketinstellingen bijwerken](/play/info/help/mine/packages/edit)
 - [Afbeeldingen van het pakket](/play/info/help/mine/packages/pictures)
 
 ## Voor admins

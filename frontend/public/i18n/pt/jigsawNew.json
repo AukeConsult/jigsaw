@@ -1,7 +1,7 @@
 {
-  "haveTitle": "Tem uma conta?",
-  "haveYes": "Tenho uma conta",
-  "haveNo": "Não tenho conta",
+  "haveTitle": "Inicie sessão ou crie uma conta",
+  "haveYes": "Iniciar sessão",
+  "haveNo": "Criar uma conta",
   "haveAnonymous": "Continuar anonimamente",
   "whichHave": "Que conta tem?",
   "logInWith": "Iniciar sessão com e-mail ou Google",
@@ -13,7 +13,7 @@
   "yourName": "Como se chama?",
   "play": "Jogar",
   "guestOpen": "Qualquer pessoa que saiba o seu nome pode usar esta conta.",
-  "signInFirst": "A sua conta está bloqueada: inicie sessão antes de guardar a imagem nela.",
+  "signInFirst": "A sua conta tem uma palavra-passe: inicie sessão antes de guardar a imagem nela.",
   "signIn": "Iniciar sessão",
   "terms": "Termos de utilização",
   "visitorNote": "A sua imagem fica guardada connosco para que possa jogar com ela. Enquanto não indicar o seu nome, é apenas para este navegador: é removida após 30 dias sem utilização e perde-se se limpar os dados do navegador.",
@@ -77,7 +77,7 @@
   "kindJigsaw": "Um puzzle pré-cortado",
   "kindJigsawHelp": "Escolhe agora o número de peças e a dificuldade.",
   "limitCount": "{{ count }} de {{ max }} imagens utilizadas.",
-  "limitFull": "Tem {{ max }} imagens, o máximo que uma conta aberta a todos pode ter. Bloqueie-a com um início de sessão ou elimine uma imagem.",
-  "limitVerify": "Bloquear esta conta com um início de sessão",
+  "limitFull": "Tem {{ max }} imagens, o máximo que uma conta sem palavra-passe pode ter. Adicione-lhe uma palavra-passe ou elimine uma imagem.",
+  "limitVerify": "Adicionar uma palavra-passe a esta conta",
   "privateFull": "Tem {{ max }} imagens, o máximo permitido. Elimine uma para adicionar outra."
 }

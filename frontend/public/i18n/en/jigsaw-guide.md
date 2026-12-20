@@ -11,11 +11,11 @@ Choose what you want to read about. The **Help** button on a page opens the help
 - [Before the puzzle](/play/info/help/round)
 - [The puzzle](/play/info/help/jigsaw)
 - [Filter](/play/info/help/prefs)
-- [One package](/play/info/help/package)
+- [One package](/play/info/help/package)
 - [One post](/play/info/help/post)
 - [Account page](/play/info/help/account-page)
 
-## My stuff
+## My page
 
 - [Add picture](/play/info/help/mine/addpicture)
 - [My pictures](/play/info/help/mine/pictures)
@@ -34,7 +34,7 @@ Choose what you want to read about. The **Help** button on a page opens the help
 
 - [Many pictures](/play/info/help/mine/many)
 - [Publish packages](/play/info/help/mine/packages)
-- [About the package](/play/info/help/mine/packages/edit)
+- [Update package settings](/play/info/help/mine/packages/edit)
 - [Pictures of the package](/play/info/help/mine/packages/pictures)
 
 ## For admins

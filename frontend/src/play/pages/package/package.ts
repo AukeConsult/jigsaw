@@ -78,6 +78,10 @@ export class PlayPackage {
   protected readonly mayLeave = computed(() => BoughtPackages.asBuyer(this.had(), this.item()?.data.ownerUid, this.users.acting()?.id));
   /** Leave package was pressed: the question is shown, with Yes and Cancel */
   protected readonly asking = signal(false);
+  /** nobody plays, or the account that plays has no name: kind 1 of `logon-walkthrough.md`. It is asked to log on or make an account (the account page asks the dialogs), not to lock one it has not made. */
+  protected readonly visitor = computed(() => !this.users.acting() || this.users.anonymous());
+  /** a picture was pressed by a visitor: the popup says to log on or make an account first */
+  protected readonly logonAsk = signal(false);
   /** the account that plays cannot add packages: it is not verified (an admin is not stopped) */
   protected readonly unverified = computed(() => {
     const me = this.users.acting();

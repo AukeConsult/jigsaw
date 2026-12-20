@@ -15,7 +15,7 @@ Scegli di cosa vuoi leggere. Il pulsante **Aiuto** di una pagina apre l'aiuto di
 - [Un post](/play/info/help/post)
 - [Pagina di un account](/play/info/help/account-page)
 
-## Le mie cose
+## La mia pagina
 
 - [Aggiungi immagine](/play/info/help/mine/addpicture)
 - [Le mie immagini](/play/info/help/mine/pictures)
@@ -34,7 +34,7 @@ Scegli di cosa vuoi leggere. Il pulsante **Aiuto** di una pagina apre l'aiuto di
 
 - [Molte immagini](/play/info/help/mine/many)
 - [Pubblica pacchetti](/play/info/help/mine/packages)
-- [Sul pacchetto](/play/info/help/mine/packages/edit)
+- [Aggiorna le impostazioni del pacchetto](/play/info/help/mine/packages/edit)
 - [Immagini del pacchetto](/play/info/help/mine/packages/pictures)
 
 ## Per gli admin

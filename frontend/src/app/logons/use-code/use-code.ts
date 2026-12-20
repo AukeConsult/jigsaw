@@ -20,7 +20,7 @@ import { LogonLanding } from '../logon-landing';
           <label class="form-label fw-semibold" for="use-code" [class.visually-hidden]="!labelled()">{{ t('logons.code.have') || 'Have a code from another account?' }}</label>
           <div class="d-flex flex-wrap gap-2">
             <input id="use-code" name="code" class="form-control font-monospace flex-grow-1 w-auto" type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="ABCDE-FGHJK" [value]="code()" (input)="code.set($any($event.target).value)">
-            <button type="submit" class="btn btn-framed" [disabled]="busy() || !valid()"><i class="bi bi-check-lg" aria-hidden="true"></i>{{ t('logons.code.add') || 'Add that account' }}</button>
+            <button type="submit" class="btn btn-link" [disabled]="busy() || !valid()"><i class="bi bi-check-lg" aria-hidden="true"></i>{{ t('logons.code.add') || 'Add that account' }}</button>
           </div>
         </form>
       } @else if (landing.held()) {

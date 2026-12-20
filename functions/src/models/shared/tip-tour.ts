@@ -19,14 +19,14 @@ export const TIP_STEPS = {
   pictureVisibility: { icon: 'bi-eye', english: 'A new picture is private to begin with: only you find it in the lists. Share it with a link, or choose Public so others can find it.' },
   roundVisibility: { icon: 'bi-eye', english: 'Each game is public or private. Anyone who has the link of a challenge can still see it.' },
   anonymous: { icon: 'bi-person-badge', english: 'You can play without an account. What you make without one is removed after 30 days, so make an account to keep it and to share.' },
-  lockAccount: { icon: 'bi-lock', target: 'lock', english: 'A guest account is open to anyone. Press Lock this account to sign in with Google or e-mail, so that only you can use it.' },
+  lockAccount: { icon: 'bi-lock', target: 'lock', english: 'A guest account is open to anyone. Press Add a password to this account to sign in with Google or e-mail, so that only you can use it.' },
   takePhoto: { icon: 'bi-camera', target: 'photo', english: 'Take a photo opens the camera at once and makes a picture of what you shoot.' },
   logonIcon: { icon: 'bi-person-circle', target: 'logon', english: 'You can play without an account, but what you make without one is removed after 30 days. Press the person icon to log on or make an account to keep it and to share.' },
   help: { icon: 'bi-question-circle', target: 'help', english: 'Help explains this page: what it is for and what you can do on it.' },
   edges: { icon: 'bi-bounding-box', target: 'toggle-edges', english: 'Edges only shows just the corner and edge pieces in the scroller, so you can build the frame first.' },
   card: { icon: 'bi-image', target: 'card', english: 'Press a picture to play it as a puzzle.' },
   quick: { icon: 'bi-heart', target: 'quick', english: 'Show only your favorites, the solved or the starred pictures, what you follow or the packages, choose how big the tiles are, and open the filter with the funnel.' },
-  mine: { icon: 'bi-person-lines-fill', target: 'mine', english: 'My stuff has your pictures, your games and your packages.' },
+  mine: { icon: 'bi-person-lines-fill', target: 'mine', english: 'My page has your pictures, your games and your packages.' },
   add: { icon: 'bi-plus-lg', target: 'add', english: 'Add a picture of your own and make it a puzzle.' },
   startPlaying: { icon: 'bi-play-fill', target: 'start', english: 'Press Start playing to begin a game of this picture.' },
   pictureRounds: { icon: 'bi-clock-history', english: 'Under the picture are the games played of it. Press one to look at it or go on.' },
@@ -37,7 +37,7 @@ export const TIP_STEPS = {
   helperPicture: { icon: 'bi-image', target: 'toggle-help', english: 'Show the whole picture as a help while you work.' },
   look: { icon: 'bi-palette', target: 'toggle-look', english: 'Change the table, the pieces, the effects and the sound.' },
   details: { icon: 'bi-list-check', target: 'toggle-details', english: 'See the time and how many pieces are in place, and reset or delete the game.' },
-  otherList: { icon: 'bi-trophy', target: 'other-list', english: 'This button goes between the games and the challenges. Press a game to see its picture.' },
+  otherList: { icon: 'bi-trophy', target: 'other-list', english: 'These two words switch between the games and the challenges; the open one is marked. Press a game to see its picture.' },
   takeChallenge: { icon: 'bi-trophy', target: 'take-challenge', english: 'Press Take the challenge to play the same pieces and beat their time.' },
   accountShare: { icon: 'bi-share', target: 'account-banner', english: 'This is one account: its pictures, packages and games. Share sends others here.' },
   getPackage: { icon: 'bi-box-seam', english: 'Add the package to your pictures to open and play what is in it.' },
@@ -121,7 +121,7 @@ export class TipTours {
     return TipTours.has(page) ? TOURS[page as string][0] : undefined;
   }
 
-  /** the tips of the tour of this page that can be shown now, in order: one that points at something leaves out when that is not on the screen (a visitor has no My stuff), one that only has words is always there */
+  /** the tips of the tour of this page that can be shown now, in order: one that points at something leaves out when that is not on the screen (a visitor has no My page), one that only has words is always there */
   static steps(page: string | undefined, onScreen: OnScreen): readonly TipId[] {
     if (!TipTours.has(page)) return [];
     return TOURS[page as string].filter((id) => {

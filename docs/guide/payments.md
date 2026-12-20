@@ -21,7 +21,7 @@ The rest of the app only plugs it in: `createJigsawApp` mounts `createPayments(.
 The **full license** of an account: paid once, product id `jigsaw-license`. It gives room for more pictures (below, "What the license gives").
 
 - It is on the account (`jigsaw-users/<id>.license`: `{paymentId, boughtAt}`), written by the service only, and told to nobody else (`JigsawUsers.publicOf`).
-- It counts only while the account needs a login (`Licenses.has`).
+- It counts only while the account needs a login (`Licenses.has`); that is L7 in `users-and-logon.md`, "What needs a verified login".
 - Where an account stands (`LicenseState`): `buy`, `licensed`, `unlimited` (publisher, admin: no need), `login` (no account, or an open one).
 - It is not a level.
 

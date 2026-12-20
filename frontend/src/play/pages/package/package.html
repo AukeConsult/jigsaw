@@ -21,21 +21,22 @@
       <!-- on top: edit it (its owner), and add it to my pictures (free) or buy it: what the account has says so instead -->
       <span class="ms-auto d-flex flex-wrap align-items-center justify-content-end gap-2">
         @if (mayEdit()) {
-          <a class="btn btn-main btn-outline-primary" [routerLink]="[packagesPath, pack.id]"><i class="bi bi-pencil" aria-hidden="true"></i>{{ t('play.feed.editPackage') || 'Edit the package' }}</a>
+          <a class="btn btn-link" [routerLink]="[packagesPath, pack.id]"><i class="bi bi-pencil" aria-hidden="true"></i>{{ t('play.feed.editPackage') || 'Edit the package' }}</a>
         }
         @if (had()) {
           <span class="badge text-bg-success"><i class="bi bi-check-lg" aria-hidden="true"></i> {{ t('play.feed.yours') || 'In my pictures' }}</span>
           @if (mayLeave() && !asking()) {
-            <button type="button" class="btn btn-main btn-outline-danger" [disabled]="busy()" (click)="asking.set(true)"><i class="bi bi-box-arrow-left" aria-hidden="true"></i>{{ t('play.feed.leave') || 'Leave package' }}</button>
+            <button type="button" class="btn btn-link text-danger" [disabled]="busy()" (click)="asking.set(true)"><i class="bi bi-box-arrow-left" aria-hidden="true"></i>{{ t('play.feed.leave') || 'Leave package' }}</button>
           }
+        } @else if (visitor()) {
+          <!-- nobody, or an account without a name: only a link, the note under the title says why (the dialogs of the account page ask) -->
+          <a class="btn btn-link" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id }"><i class="bi bi-person-circle" aria-hidden="true"></i> {{ t('play.feed.logOnToGet') || 'Log on to add it to my pictures' }}</a>
         } @else if (unverified()) {
-          <a class="btn btn-main btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id, lock: 1 }"><i class="bi bi-lock" aria-hidden="true"></i>{{ t('play.feed.verifyToAdd') || 'Lock your account with a sign-in to add packages' }}</a>
-        } @else if (users.acting()) {
-          <button type="button" class="btn btn-main btn-primary" [disabled]="busy()" (click)="get()">
-            <i class="bi" [class]="pack.isFree ? 'bi-plus-lg' : 'bi-cart'" aria-hidden="true"></i>{{ pack.isFree ? (t('play.feed.get') || 'Add to my pictures') : (t('play.feed.buy') || 'Buy') }}
-          </button>
+          <a class="btn btn-link" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id, lock: 1 }"><i class="bi bi-lock" aria-hidden="true"></i> {{ t('play.feed.verifyToAdd') || 'Add a password to your account before playing package pictures' }}</a>
         } @else {
-          <a class="btn btn-main btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id }"><i class="bi bi-person-circle" aria-hidden="true"></i>{{ t('play.feed.logOnToGet') || 'Log on to add it to my pictures' }}</a>
+          <button type="button" class="btn btn-link" [disabled]="busy()" (click)="get()">
+            <i class="bi" [class]="pack.isFree ? 'bi-plus-lg' : 'bi-cart'" aria-hidden="true"></i>{{ pack.isFree ? (t('play.feed.get') || 'I play these pictures, add them to my feed') : (t('play.feed.buy') || 'Buy') }}
+          </button>
         }
       </span>
     </div>
@@ -71,18 +72,32 @@
       <p class="text-body-secondary">{{ t('play.feed.noPictures') || 'No pictures in this package yet.' }}</p>
     } @else {
       @if (!had() && !owns()) {
-        <p class="small text-body-secondary"><i class="bi bi-lock" aria-hidden="true"></i> {{ t('play.feed.lockedHint') || 'Add the package to my pictures to play them.' }}</p>
+        <p class="small text-body-secondary"><i class="bi bi-lock" aria-hidden="true"></i> {{ visitor() ? (t('play.feed.loginToPlay') || 'You must log on or create an account before playing package pictures.') : unverified() ? (t('play.feed.lockToAdd') || 'You must log on or add a password to your account before adding this package.') : (t('play.feed.lockedHint') || 'Add the package to my pictures to play them.') }}</p>
       }
       <!-- the pictures in their own shapes, in lines, as on the home page -->
       <div class="d-flex justify-content-end gap-4 mb-2"><app-tile-details-switch /><app-tile-size-switch /></div>
       <div class="tile-grid tile-rows">
         @for (picture of revealed.shown(); track picture.id) {
-          <div [style.--app-tile-shape]="shapeOf(picture)"><play-card [jigsaw]="picture" [locked]="locked(picture)" [ownedIn]="owns() ? pack.id : null" [stamp]="false" /></div>
+          <div [style.--app-tile-shape]="shapeOf(picture)"><play-card [jigsaw]="picture" [locked]="locked(picture)" [ownedIn]="owns() ? pack.id : null" [stamp]="false" [logonNeeded]="visitor()" (asked)="logonAsk.set(true)" /></div>
         }
       </div>
       @if (revealed.hasMore()) {
         <app-load-more [loading]="false" [read]="revealed.shown()" (more)="revealed.more()" />
       }
+    }
+    @if (logonAsk() && visitor()) {
+      <!-- a picture of the package was pressed by somebody with no account: the way to play it is to log on or make one -->
+      <div class="ask-backdrop" role="presentation" (click)="logonAsk.set(false)">
+        <div class="card ask-dialog" role="dialog" aria-modal="true" [attr.aria-label]="t('play.feed.logOnToGet') || 'Log on to add it to my pictures'" (click)="$event.stopPropagation()">
+          <div class="card-body vstack gap-3">
+            <p class="mb-0"><i class="bi bi-lock me-1" aria-hidden="true"></i>{{ t('play.feed.loginToPlay') || 'You must log on or create an account before playing package pictures.' }}</p>
+            <div class="d-flex flex-wrap justify-content-end gap-2">
+              <button type="button" class="btn btn-outline-secondary" (click)="logonAsk.set(false)">{{ t('play.feed.leaveCancel') || 'Cancel' }}</button>
+              <a class="btn btn-primary" routerLink="/play/account" [queryParams]="{ next: '/play/package/' + pack.id }"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>{{ t('play.feed.logOnToGet') || 'Log on to add it to my pictures' }}</a>
+            </div>
+          </div>
+        </div>
+      </div>
     }
   } @else {
     <div class="alert alert-warning" role="alert">{{ t('play.feed.packageNotFound') || 'There is no such package.' }}</div>

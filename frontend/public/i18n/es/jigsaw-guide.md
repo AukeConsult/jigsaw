@@ -15,7 +15,7 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 - [Una publicación](/play/info/help/post)
 - [Página de una cuenta](/play/info/help/account-page)
 
-## Lo mío
+## Mi página
 
 - [Añadir imagen](/play/info/help/mine/addpicture)
 - [Mis imágenes](/play/info/help/mine/pictures)
@@ -34,7 +34,7 @@ Elige sobre qué quieres leer. El botón **Ayuda** de una página abre la ayuda 
 
 - [Muchas imágenes](/play/info/help/mine/many)
 - [Publicar paquetes](/play/info/help/mine/packages)
-- [Sobre el paquete](/play/info/help/mine/packages/edit)
+- [Actualizar los ajustes del paquete](/play/info/help/mine/packages/edit)
 - [Imágenes del paquete](/play/info/help/mine/packages/pictures)
 
 ## Para admins

@@ -1,5 +1,5 @@
 <ng-container *transloco="let t">
-  <!-- one list at a time: the heading says which one is open, and the one button goes to the other (the one open is kept on the device) -->
+  <!-- one list at a time: the heading says which one is open, and a switch of the two words (the open one marked, as the quick choices of the home page) goes to the other (the one open is kept on the device) -->
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
     <h1 class="page-title mb-0">
       @if (shown() === 'rounds') {
@@ -8,13 +8,12 @@
         {{ scope === 'public' ? (t('play.allChallenges') || 'Challenges') : (t('play.myChallenges') || 'My challenges') }}
       }
     </h1>
-    <button type="button" class="btn btn-main btn-framed rounded-pill" data-tip="other-list" (click)="open(shown() === 'rounds' ? 'challenges' : 'rounds')">
-      @if (shown() === 'rounds') {
-        <i class="bi bi-trophy me-2" aria-hidden="true"></i>{{ t('play.showChallenges') || 'Show challenges' }}
-      } @else {
-        <i class="bi me-2" [class]="roundIcon" aria-hidden="true"></i>{{ t('play.showRounds') || 'Show games' }}
-      }
-    </button>
+    <div class="segmented" role="radiogroup" data-tip="other-list">
+      <input id="rounds-list-rounds" type="radio" class="btn-check" name="rounds-list" autocomplete="off" [checked]="shown() === 'rounds'" (change)="open('rounds')">
+      <label class="btn" for="rounds-list-rounds">{{ scope === 'public' ? (t('play.allRounds') || 'Games') : (t('play.myRounds') || 'My games') }}</label>
+      <input id="rounds-list-challenges" type="radio" class="btn-check" name="rounds-list" autocomplete="off" [checked]="shown() === 'challenges'" (change)="open('challenges')">
+      <label class="btn" for="rounds-list-challenges">{{ scope === 'public' ? (t('play.allChallenges') || 'Challenges') : (t('play.myChallenges') || 'My challenges') }}</label>
+    </div>
   </div>
   <!-- what the page says between the heading and the list -->
   <ng-content />

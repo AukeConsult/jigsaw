@@ -42,8 +42,8 @@ describe("signing out", () => {
     expect(method(service, "private async readStored()")).toContain("const id = storedUserId();");
     expect(method(service, "async resumeAnonymous()")).toContain("this.choose(await this.read(mine))");
     expect(method(service, "private async becomeAnonymous()")).toContain("storedAnonymousId()");
-    // the account page asks the question every page asks, and its Play anonymously takes the account up
-    expect(front("play/pages/account/account.html")).toContain('<play-have-account [bringIntoView]="false" (continued)="continued()" (account)="toLogin($event)" />');
+    // the account page asks the question every page asks (Log on, Create an account, Cancel: it has no Continue anonymously any more, the account is made when one is needed); a guest account chosen there takes the account up
+    expect(front("play/pages/account/account.html")).toContain('<play-have-account [bringIntoView]="false" [mayContinue]="false" [mayCancel]="true" (cancelled)="cancel()" (continued)="continued()" (account)="toLogin($event)" />');
     expect(method("play/pages/account/account.ts", "protected async continued()")).toContain("users.resumeAnonymous()");
   });
 

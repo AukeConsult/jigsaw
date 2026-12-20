@@ -24,7 +24,7 @@
     "signInFailed": "Login mislykkedes. Prøv igen.",
     "openInBrowser": "Åbn i browseren",
     "syncFailed": "Kunne ikke gemme dit login ({{ status }}). Prøv igen.",
-    "needLogin": "Denne konto er låst. Log ind først."
+    "needLogin": "Denne konto har en adgangskode. Log ind først."
   },
   "loginEmail": {
     "title": "Send mig et loginlink på e-mail",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "Vi kan ikke sende et login-link fra denne adresse. Prøv en anden måde at logge ind på."
   },
   "userLogins": {
-    "openNoLogin": "Denne konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Bekræft den med et login for at gøre den privat.",
-    "signIn": "Lås denne konto med et login",
-    "openSignedIn": "Denne konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Lås den med dit login for at gøre den privat.",
-    "protect": "Lås denne konto med mit login",
-    "onlyThese": "Denne konto er låst. Kun disse logins kan bruge den, ét ad gangen.",
+    "openNoLogin": "Denne konto er åben for alle: enhver kan vælge den, se alt i den og slette den. Tilføj en adgangskode for at gøre den privat.",
+    "signIn": "Tilføj en adgangskode til denne konto",
+    "openSignedIn": "Denne konto har ingen adgangskode: enhver kan vælge den, se alt i den og slette den. Tilføj en adgangskode til den for at gøre den privat.",
+    "protect": "Tilføj en adgangskode til denne konto",
+    "onlyThese": "Denne konto har en adgangskode. Kun disse logins kan bruge den, ét ad gangen.",
     "loading": "Leder efter logins…",
     "you": "Dette login",
     "remove": "Fjern",
@@ -92,7 +92,7 @@
     "copyCode": "Kopiér koden"
   },
   "myUsers": {
-    "wrong": "Denne konto er låst til andre logins. Log ind med et af dem, eller brug en linkkode.",
+    "wrong": "Denne konto hører til andre logins. Log ind med et af dem, eller brug en linkkode.",
     "signedInAs": "Logget ind som",
     "yourUsers": "Konti med dette login",
     "playAs": "Spil",

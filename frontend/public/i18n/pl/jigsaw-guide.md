@@ -15,7 +15,7 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 - [Jeden wpis](/play/info/help/post)
 - [Strona konta](/play/info/help/account-page)
 
-## Moje rzeczy
+## Moja strona
 
 - [Dodaj obrazek](/play/info/help/mine/addpicture)
 - [Moje obrazki](/play/info/help/mine/pictures)
@@ -34,7 +34,7 @@ Wybierz, o czym chcesz przeczytać. Przycisk **Pomoc** na stronie otwiera pomoc 
 
 - [Wiele obrazków](/play/info/help/mine/many)
 - [Publikuj pakiety](/play/info/help/mine/packages)
-- [O pakiecie](/play/info/help/mine/packages/edit)
+- [Zaktualizuj ustawienia pakietu](/play/info/help/mine/packages/edit)
 - [Obrazki pakietu](/play/info/help/mine/packages/pictures)
 
 ## Dla adminów

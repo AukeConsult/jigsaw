@@ -2,8 +2,8 @@
 
 De puslespil, andre er i gang med og har løst, den senest brugte først.
 
-- Siden viser én liste ad gangen, den, du brugte sidst: **Vis udfordringer** øverst går til udfordringerne, og **Vis spil** går tilbage.
-- **Udfordringer** viser ét kort for hver udfordring: billedet og de tre hurtigste med deres tider. Tryk på et kort for at åbne hele udfordringen på denne side: billedet og alles tider, den bedste først, og **Tag udfordringen**. Luk den med det lille kryds øverst til højre, eller tryk på **Vis spil**. En udfordring opstår, når nogen tager imod den: alle i den spiller de samme brikker, og en offentlig udfordring vises på listen fra to færdige spil og op. Hvert kort har **Send udfordring**, hvis du er med i udfordringen, ellers **Tag udfordringen**, som åbner den, så du kan tage den.
+- Siden viser én liste ad gangen, den, du brugte sidst: **Udfordringer** øverst går til udfordringerne, og **Alle spil** går tilbage.
+- **Udfordringer** viser ét kort for hver udfordring: billedet og de tre hurtigste med deres tider. Tryk på et kort for at åbne hele udfordringen på denne side: billedet og alles tider, den bedste først, og **Tag udfordringen**. Luk den med det lille kryds øverst til højre, eller tryk på **Alle spil**. En udfordring opstår, når nogen tager imod den: alle i den spiller de samme brikker, og en offentlig udfordring vises på listen fra to færdige spil og op. Hvert kort har **Send udfordring**, hvis du er med i udfordringen, ellers **Tag udfordringen**, som åbner den, så du kan tage den.
 - Tryk på et spil for at se billedet og spillene med det. En anden spillers spil vises, når det er færdigt; de eneste ufærdige spil, du ser, er dine egne. Blev det spillet på tid, er knappen **Tag udfordringen**: udfordringen åbnes, og dér trykker du på **Tag udfordringen** for at starte dit eget spil med de samme brikker og samme sværhedsgrad. Uden ur er den **Spil dette**: du vælger brikker og sværhedsgrad som sædvanligt.
 - Et spil mærket **Dit** er dit eget: **Fortsæt** det, eller **Slet** det.
 - Rul ned for ældre spil.

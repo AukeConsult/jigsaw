@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Niveaux des comptes",
-  "intro": "Choisis ce que chaque compte peut faire. Un niveau ne compte que pour un compte verrouillé.",
+  "intro": "Choisissez ce que chaque compte peut faire. Un niveau ne compte que pour un compte avec mot de passe.",
   "level": {
     "label": "Niveau",
     "user": "Utilisateur",

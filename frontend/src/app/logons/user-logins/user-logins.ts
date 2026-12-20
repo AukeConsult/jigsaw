@@ -1,5 +1,4 @@
 import { Component, effect, inject, signal, untracked, computed } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { tr } from '../../core/i18n';
 import { JigsawUserService } from '../../jigsaw/jigsaw-user.service';
@@ -16,7 +15,7 @@ import { refusalText } from '../../core/reason';
  */
 @Component({
   selector: 'app-user-logins',
-  imports: [RouterLink, TranslocoDirective],
+  imports: [TranslocoDirective],
   providers: [provideTranslocoScope('logons')],
   host: { class: 'd-block' }, // it sits in the card Sign-in of the account page
   templateUrl: './user-logins.html',

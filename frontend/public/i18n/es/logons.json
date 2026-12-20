@@ -24,7 +24,7 @@
     "signInFailed": "No se pudo iniciar sesión. Inténtalo de nuevo.",
     "openInBrowser": "Abrir en el navegador",
     "syncFailed": "No se pudo guardar tu inicio de sesión ({{ status }}). Inténtalo de nuevo.",
-    "needLogin": "Esta cuenta está bloqueada. Inicia sesión primero."
+    "needLogin": "Esta cuenta tiene contraseña. Inicia sesión primero."
   },
   "loginEmail": {
     "title": "Enviarme un enlace de acceso por correo",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "No podemos enviar un enlace de inicio de sesión desde esta dirección. Prueba otra forma de iniciar sesión."
   },
   "userLogins": {
-    "openNoLogin": "Esta cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Verifícala con un inicio de sesión para hacerla privada.",
-    "signIn": "Bloquear esta cuenta con un inicio de sesión",
-    "openSignedIn": "Esta cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y borrarla. Bloquéala con tu inicio de sesión para hacerla privada.",
-    "protect": "Bloquear esta cuenta con mi inicio de sesión",
-    "onlyThese": "Esta cuenta está bloqueada. Solo estos inicios de sesión pueden usarla, uno cada vez.",
+    "openNoLogin": "Esta cuenta está abierta a todos: cualquiera puede elegirla, ver todo lo que hay en ella y eliminarla. Añade una contraseña para hacerla privada.",
+    "signIn": "Añadir una contraseña a esta cuenta",
+    "openSignedIn": "Esta cuenta no tiene contraseña: cualquiera puede elegirla, ver todo lo que hay en ella y eliminarla. Añádele una contraseña para hacerla privada.",
+    "protect": "Añadir una contraseña a esta cuenta",
+    "onlyThese": "Esta cuenta tiene contraseña. Solo estos inicios de sesión pueden usarla, uno a la vez.",
     "loading": "Buscando los inicios de sesión…",
     "you": "Este inicio de sesión",
     "remove": "Quitar",
@@ -92,7 +92,7 @@
     "copyCode": "Copiar código"
   },
   "myUsers": {
-    "wrong": "Esta cuenta está bloqueada para otros inicios de sesión. Inicia sesión con uno de ellos, o usa un código de enlace.",
+    "wrong": "Esta cuenta pertenece a otros inicios de sesión. Inicia sesión con uno de ellos o usa un código de enlace.",
     "signedInAs": "Sesión iniciada como",
     "yourUsers": "Cuentas de este inicio de sesión",
     "playAs": "Jugar",

@@ -1,3 +1,5 @@
+import { Location } from '@angular/common';
+import { goBack } from '../../go-back';
 import { HaveAccount } from '../../components/have-account/have-account';
 import { OpenAccounts } from '../../components/open-accounts/open-accounts';
 import { Component, OnDestroy, OnInit, effect, inject, signal, untracked, computed } from '@angular/core';
@@ -45,6 +47,7 @@ export class PlayAccount implements OnInit, OnDestroy {
   /** whether the page is a white card: an account that plays, or a sign-in; the question of somebody who is not signed in has no frame */
   protected readonly framed = computed(() => !!this.named() || !!this.auth.user());
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   protected readonly edit = inject(AccountEdit);
   protected readonly language = inject(LanguageService);
   /** the countries by name, in the language the app is shown in (read from the service; none until it has answered) */
@@ -76,7 +79,7 @@ export class PlayAccount implements OnInit, OnDestroy {
   protected readonly deleting = signal<JigsawUserSpec | null>(null);
   protected readonly saveWaiting = () => this.edit.flush();
   /** what the person was sent here for, as the address says it now (the page stays when only the query changes) */
-  private readonly errand = toSignal(inject(ActivatedRoute).queryParams.pipe(map((query) => LogonReturn.read(query))), { initialValue: LogonReturn.read({}) });
+  protected readonly errand = toSignal(inject(ActivatedRoute).queryParams.pipe(map((query) => LogonReturn.read(query))), { initialValue: LogonReturn.read({}) });
 
   constructor() {
     // a link with a code (`LinkCodes.path`): the code is kept until it is used, also over a sign-in
@@ -157,9 +160,24 @@ export class PlayAccount implements OnInit, OnDestroy {
     if (this.users.anonymous() || !this.users.user()) await this.router.navigateByUrl('/');
   }
 
+  /** Cancel on the question (D1): back to the page the person came from, with no account made (the account page of somebody who is not signed in has no Continue anonymously: it was only a way home). */
+  protected cancel(): void {
+    goBack(this.location, this.router);
+  }
+
   /** The way that needs a sign-in (`play-have-account`): the sign-in page, on creating one or to log in, and back here with what the page was asked for. */
   protected toLogin(how: 'login' | 'signup'): Promise<void> {
     return this.landing.toLogin(how);
+  }
+
+  /**
+   * "Add a password" of the warning at the top of an account with none. Somebody signed in: down to the card Sign-in, which has the buttons for their login. Nobody signed in: the card is not there, so the sign-in page
+   * (and back here with what the page was asked for).
+   */
+  protected addPassword(me: JigsawUserSpec): void {
+    if (this.auth.user()) return void document.getElementById('sign-in')?.scrollIntoView({ behavior: 'smooth' });
+    this.landing.intend(me.id);
+    void this.router.navigate(['/login'], { queryParams: this.landing.errandQuery() });
   }
 
   /** Whether the account will have a picture: a new one chosen, or the one it has and that is not taken away. */

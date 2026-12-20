@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { AccountAvatar } from '../../../app/jigsaw/account-avatar/account-avatar';
@@ -8,10 +8,11 @@ import { JigsawUserSpec } from '../../../app/models/shared/jigsaw-user';
 import { SharePage } from '../../../app/models/shared/share-page';
 import { SocialIcons } from '../../../app/jigsaw/social-icons/social-icons';
 import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
+import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 
 /**
  * The banner of an account, on the top of a page, under the menu: its picture (a person icon when it has none), its name, and the Share button, which shares the link to its own page (`SharePage.accountLink`: by the id, so a changed alias does not
- * break it). **Its links are icons in its upper right corner, wherever the banner is** (`app-social-icons`). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself; on the user's own pages (`/play/mine/…`, `mine`) it has instead the short address `/play/<alias>`** (it stops working when the alias is changed; Share does not). **It has no links to the account's other pages**: the menu and the box above the feed are the ways to them. Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`). All it shows, anybody may see already.
+ * break it). **Its links are icons in its upper right corner, wherever the banner is** (`app-social-icons`). **On the account's own pages (`/play/<alias>/…`) it has what the account wrote about itself; on the user's own pages (`/play/mine/…`, `mine`) it has instead the short address `/play/<alias>`** (it stops working when the alias is changed; Share does not). **It has no links to the account's other pages**: the menu and the box above the feed are the ways to them. Over a picture or a package shared from its feed (`feed`) it says so and leads to the rest of the feed, with no Share of the account there. Anybody but the account itself can Follow it (`app-follow-button`); the account itself has, on its own home page (not over `/play/mine`, where it is already), **Edit my account** there instead (to `/play/mine`, the same as My page, decided 2026-12-20). All it shows, anybody may see already.
  */
 @Component({
   selector: 'play-account-banner',
@@ -38,7 +39,10 @@ import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
       <div class="d-flex flex-column align-items-end">
         <app-social-icons class="social-corner" [owner]="account().id" [links]="account().links" />
         <div class="d-flex flex-column flex-sm-row align-items-end align-items-sm-center gap-1 gap-sm-2">
-          @if (!mine()) {
+          @if (own() && !feed() && !mine()) {
+            <!-- the account that plays looks at its own home page (not over its own pages: it is there already): the way to its own pages (the same as My page) -->
+            <a class="btn btn-link" routerLink="/play/mine"><i class="bi bi-pencil" aria-hidden="true"></i> {{ t('play.owner.editAccount') || 'Edit my account' }}</a>
+          } @else if (!mine()) {
             <app-follow-button kind="account" [targetId]="account().id" />
           }
           @if (!feed()) {
@@ -55,6 +59,9 @@ export class AccountBanner {
   readonly mine = input(false);
   /** it is over a picture or a package shared from the account's feed */
   readonly feed = input<'' | 'picture' | 'package'>('');
+  private readonly users = inject(JigsawUserService);
+  /** the account that plays is the one this banner is of */
+  protected readonly own = computed(() => this.users.acting()?.id === this.account().id);
   protected readonly link = computed(() => SharePage.accountLink(window.location.origin, this.account().id));
   /** as it is read: the alias as it is written, but for what would cut an address off (a space, `#`, `?`, `%`) */
   protected readonly address = computed(() => `${window.location.host}/play/${this.account().username.replace(/[\s#?%]/g, (c) => encodeURIComponent(c))}`);

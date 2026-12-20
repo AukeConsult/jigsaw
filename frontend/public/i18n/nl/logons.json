@@ -24,7 +24,7 @@
     "signInFailed": "Inloggen mislukt. Probeer het opnieuw.",
     "openInBrowser": "Openen in de browser",
     "syncFailed": "Je login kon niet worden bewaard ({{ status }}). Probeer het opnieuw.",
-    "needLogin": "Dit account is vergrendeld. Log eerst in."
+    "needLogin": "Dit account heeft een wachtwoord. Log eerst in."
   },
   "loginEmail": {
     "title": "Stuur me een inloglink",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "We kunnen geen inloglink vanaf dit adres versturen. Probeer een andere manier om in te loggen."
   },
   "userLogins": {
-    "openNoLogin": "Dit account is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Bevestig het met een login om het privé te maken.",
-    "signIn": "Dit account vergrendelen met een inlog",
-    "openSignedIn": "Dit account is open voor iedereen: iedereen kan het kiezen, alles erin zien en het verwijderen. Vergrendel het met je login om het privé te maken.",
-    "protect": "Dit account vergrendelen met mijn inlog",
-    "onlyThese": "Dit account is vergrendeld. Alleen deze logins kunnen het gebruiken, één tegelijk.",
+    "openNoLogin": "Dit account is voor iedereen open: iedereen kan het kiezen, alles erin zien en het verwijderen. Voeg een wachtwoord toe om het privé te maken.",
+    "signIn": "Een wachtwoord aan dit account toevoegen",
+    "openSignedIn": "Dit account heeft geen wachtwoord: iedereen kan het kiezen, alles erin zien en het verwijderen. Voeg er een wachtwoord aan toe om het privé te maken.",
+    "protect": "Een wachtwoord aan dit account toevoegen",
+    "onlyThese": "Dit account heeft een wachtwoord. Alleen deze logins kunnen het gebruiken, één tegelijk.",
     "loading": "De logins worden opgezocht…",
     "you": "Deze login",
     "remove": "Verwijderen",
@@ -92,7 +92,7 @@
     "copyCode": "Code kopiëren"
   },
   "myUsers": {
-    "wrong": "Dit account is vergrendeld voor andere logins. Log in met een ervan, of gebruik een koppelcode.",
+    "wrong": "Dit account hoort bij andere logins. Log in met een ervan, of gebruik een linkcode.",
     "signedInAs": "Ingelogd als",
     "yourUsers": "Accounts van deze login",
     "playAs": "Spelen",

@@ -1,7 +1,7 @@
 {
   "menu": "Beheer",
   "title": "Accountniveaus",
-  "intro": "Kies wat elk account mag. Een niveau telt alleen voor een vergrendeld account.",
+  "intro": "Kies wat elk account mag doen. Een niveau telt alleen voor een account met wachtwoord.",
   "level": {
     "label": "Niveau",
     "user": "Gebruiker",

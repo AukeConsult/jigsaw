@@ -24,7 +24,7 @@
     "signInFailed": "Innloggingen mislyktes. Prøv igjen.",
     "openInBrowser": "Åpne i nettleseren",
     "syncFailed": "Kunne ikke lagre innloggingen din ({{ status }}). Prøv igjen.",
-    "needLogin": "Denne kontoen er låst. Logg inn først."
+    "needLogin": "Denne kontoen har et passord. Logg inn først."
   },
   "loginEmail": {
     "title": "Send meg en innloggingslenke",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "Vi kan ikke sende en innloggingslenke fra denne adressen. Prøv en annen måte å logge inn på."
   },
   "userLogins": {
-    "openNoLogin": "Denne kontoen er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Bekreft den med en innlogging for å gjøre den privat.",
-    "signIn": "Lås denne kontoen med en innlogging",
-    "openSignedIn": "Denne kontoen er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Lås den med innloggingen din for å gjøre den privat.",
-    "protect": "Lås denne kontoen med innloggingen min",
-    "onlyThese": "Denne kontoen er låst. Bare disse innloggingene kan bruke den, én om gangen.",
+    "openNoLogin": "Denne kontoen er åpen for alle: hvem som helst kan velge den, se alt i den og slette den. Legg til et passord for å gjøre den privat.",
+    "signIn": "Legg til et passord på denne kontoen",
+    "openSignedIn": "Denne kontoen har ikke noe passord: hvem som helst kan velge den, se alt i den og slette den. Legg til et passord på den for å gjøre den privat.",
+    "protect": "Legg til et passord på denne kontoen",
+    "onlyThese": "Denne kontoen har et passord. Bare disse innloggingene kan bruke den, én om gangen.",
     "loading": "Leter etter innloggingene…",
     "you": "Denne innloggingen",
     "remove": "Fjern",
@@ -92,7 +92,7 @@
     "copyCode": "Kopier koden"
   },
   "myUsers": {
-    "wrong": "Denne kontoen er låst til andre innlogginger. Logg inn med en av dem, eller bruk en koblingskode.",
+    "wrong": "Denne kontoen hører til andre innlogginger. Logg inn med en av dem, eller bruk en lenkekode.",
     "signedInAs": "Logget inn som",
     "yourUsers": "Kontoer med denne innloggingen",
     "playAs": "Spill",

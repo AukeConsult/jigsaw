@@ -1,7 +1,7 @@
 {
   "menu": "Ylläpito",
   "title": "Tilien tasot",
-  "intro": "Valitse, mitä kukin tili saa tehdä. Taso on voimassa vain lukitulla tilillä.",
+  "intro": "Valitse, mitä kukin tili saa tehdä. Taso koskee vain tiliä, jolla on salasana.",
   "level": {
     "label": "Taso",
     "user": "Käyttäjä",

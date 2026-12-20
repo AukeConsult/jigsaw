@@ -24,7 +24,7 @@
     "signInFailed": "Inloggningen misslyckades. Försök igen.",
     "openInBrowser": "Öppna i webbläsaren",
     "syncFailed": "Kunde inte spara din inloggning ({{ status }}). Försök igen.",
-    "needLogin": "Det här kontot är låst. Logga in först."
+    "needLogin": "Det här kontot har ett lösenord. Logga in först."
   },
   "loginEmail": {
     "title": "Mejla mig en inloggningslänk",
@@ -68,11 +68,11 @@
     "unauthorized-continue-uri": "Vi kan inte skicka en inloggningslänk från den här adressen. Prova ett annat sätt att logga in."
   },
   "userLogins": {
-    "openNoLogin": "Det här kontot är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Verifiera det med en inloggning för att göra det privat.",
-    "signIn": "Lås det här kontot med en inloggning",
-    "openSignedIn": "Det här kontot är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Lås det med din inloggning för att göra det privat.",
-    "protect": "Lås det här kontot med min inloggning",
-    "onlyThese": "Det här kontot är låst. Bara de här inloggningarna kan använda det, en i taget.",
+    "openNoLogin": "Det här kontot är öppet för alla: vem som helst kan välja det, se allt i det och radera det. Lägg till ett lösenord för att göra det privat.",
+    "signIn": "Lägg till ett lösenord på det här kontot",
+    "openSignedIn": "Det här kontot har inget lösenord: vem som helst kan välja det, se allt i det och radera det. Lägg till ett lösenord på det för att göra det privat.",
+    "protect": "Lägg till ett lösenord på det här kontot",
+    "onlyThese": "Det här kontot har ett lösenord. Bara dessa inloggningar kan använda det, en i taget.",
     "loading": "Letar efter inloggningarna…",
     "you": "Den här inloggningen",
     "remove": "Ta bort",
@@ -92,7 +92,7 @@
     "copyCode": "Kopiera koden"
   },
   "myUsers": {
-    "wrong": "Det här kontot är låst till andra inloggningar. Logga in med en av dem, eller använd en länkkod.",
+    "wrong": "Det här kontot tillhör andra inloggningar. Logga in med en av dem, eller använd en länkkod.",
     "signedInAs": "Inloggad som",
     "yourUsers": "Konton med den här inloggningen",
     "playAs": "Spela",

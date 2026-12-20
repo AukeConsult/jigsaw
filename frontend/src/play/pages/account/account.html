@@ -31,15 +31,23 @@
           <!-- the right side: the links, and right under them Switch account -->
           <div class="d-flex flex-column align-items-end ms-auto">
             <app-social-icons class="social-corner" [owner]="me.id" [links]="me.links" />
-            <button type="button" class="btn btn-framed" (click)="leave()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ t('play.account.chooseAnother') || 'Switch account' }}</button>
+            <button type="button" class="btn btn-link" (click)="leave()"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> {{ t('play.account.chooseAnother') || 'Switch account' }}</button>
+            @if (me.protected && me.username) {
+              <!-- only an account with a sign-in has a page of its own (`hasFeed`): its home page, the one others see -->
+              <a class="btn btn-link mt-2" [routerLink]="['/play', me.username, 'list']"><i class="bi bi-house" aria-hidden="true"></i> {{ t('play.account.myHome') || 'Show my home page' }}</a>
+            }
+            @if (auth.user()) {
+              <!-- under Switch account, not beside it: one changes who plays, the other ends the sign-in -->
+              <button type="button" class="btn btn-link mt-2" (click)="logout()"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {{ t('play.account.logout') || 'Sign out' }}</button>
+            }
           </div>
         </div>
         @if (!me.protected) {
-          <!-- no sign-in is verified for it: said on top, where it is seen at once, with the way down to the Sign-in, which says what it means and locks it -->
+          <!-- no sign-in is verified for it: said on top, where it is seen at once. Nobody signed in: the whole of it is here, with the button that goes to the sign-in page (there is no card Sign-in for it, there is nothing in one). Somebody signed in: the way down to the card, which has the buttons for their login -->
           <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 py-2 mt-3 mb-0" role="alert">
-            <span><i class="bi bi-unlock me-1" aria-hidden="true"></i>{{ t('play.account.openNote') || 'Anyone can open this account.' }}</span>
+            <span><i class="bi bi-unlock me-1" aria-hidden="true"></i>{{ errand().lock ? (t('play.account.noPassword') || 'This account has no password. Add a password to it.') : auth.user() ? (t('play.account.openNote') || 'Anyone can open this account.') : (t('logons.userLogins.openNoLogin') || 'This account is open to anyone: anybody can pick it, see everything in it and delete it. Add a password to make it private.') }}</span>
             @if (!users.steppedIn()) {
-              <button type="button" class="link-action" (click)="signIn.scrollIntoView({ behavior: 'smooth' })">{{ t('play.account.lockIt') || 'Lock it' }}</button>
+              <button type="button" class="link-action" [attr.data-tip]="auth.user() ? null : 'lock'" (click)="addPassword(me)">{{ t('play.account.lockIt') || 'Add a password' }}</button>
             }
           </div>
         }
@@ -56,7 +64,7 @@
                 <div class="d-flex flex-wrap align-items-center gap-3">
                   <!-- the file field itself is never shown: the button opens it -->
                   <input #pictureFile id="play-edit-picture" name="picture" class="d-none" type="file" accept="image/*" (change)="edit.onPicture($event)">
-                  <button type="button" class="btn btn-framed" (click)="pictureFile.click()"><i class="bi bi-upload" aria-hidden="true"></i> {{ hasPicture(me) ? (t('play.edit.pictureChange') || 'Change picture') : (t('play.edit.pictureUpload') || 'Upload picture') }}</button>
+                  <button type="button" class="btn btn-link" (click)="pictureFile.click()"><i class="bi bi-upload" aria-hidden="true"></i> {{ hasPicture(me) ? (t('play.edit.pictureChange') || 'Change picture') : (t('play.edit.pictureUpload') || 'Upload picture') }}</button>
                   @if (hasPicture(me)) {
                     <button type="button" class="link-action" (click)="edit.picture.set(null)"><i class="bi bi-x-lg" aria-hidden="true"></i>{{ t('play.edit.pictureRemove') || 'Remove picture' }}</button>
                   }
@@ -84,8 +92,8 @@
                   <div class="alert alert-warning mt-2 mb-0" role="alert">
                     <p class="mb-2"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>{{ t('play.edit.aliasWarning', { address: publicAddress(me.username) }) || 'This changes your public link: links with ' + publicAddress(me.username) + ' will no longer work. Links sent with the Share button keep working.' }}</p>
                     <div class="d-flex flex-wrap gap-2">
-                      <button type="button" class="btn btn-framed" [disabled]="edit.busy()" (click)="edit.changeAlias()">{{ t('play.edit.aliasChange') || 'Change the alias' }}</button>
-                      <button type="button" class="btn btn-framed" (click)="edit.keepAlias()">{{ t('play.edit.aliasKeep', { alias: me.username }) || 'Keep ' + me.username }}</button>
+                      <button type="button" class="btn btn-link" [disabled]="edit.busy()" (click)="edit.changeAlias()">{{ t('play.edit.aliasChange') || 'Change the alias' }}</button>
+                      <button type="button" class="btn btn-link" (click)="edit.keepAlias()">{{ t('play.edit.aliasKeep', { alias: me.username }) || 'Keep ' + me.username }}</button>
                     </div>
                   </div>
                 }
@@ -109,7 +117,7 @@
                     <div class="input-group">
                       <input #linkField id="play-edit-link" name="link" class="form-control" type="text" inputmode="url" autocapitalize="none" spellcheck="false" [attr.maxlength]="linkMax"
                              [value]="edit.linkText()" (change)="edit.addLink(linkField.value)" (keydown.enter)="$event.preventDefault(); edit.addLink(linkField.value)">
-                      <button type="button" class="btn btn-framed" [disabled]="edit.busy()" (click)="edit.addLink(linkField.value)"><i class="bi bi-plus-lg" aria-hidden="true"></i> {{ t('play.edit.linkAdd') || 'Add' }}</button>
+                      <button type="button" class="btn btn-link" [disabled]="edit.busy()" (click)="edit.addLink(linkField.value)"><i class="bi bi-plus-lg" aria-hidden="true"></i> {{ t('play.edit.linkAdd') || 'Add' }}</button>
                     </div>
                     @if (edit.linkError()) {
                       <div class="form-text text-danger" role="alert">{{ edit.linkError() }}</div>
@@ -127,7 +135,7 @@
                   <div class="d-flex flex-wrap align-items-center gap-2">
                     <span class="form-text m-0">{{ t('play.edit.linksLocked') || 'Only an account with a sign-in can have links.' }}</span>
                     @if (!users.steppedIn()) {
-                      <button type="button" class="link-action" (click)="signIn.scrollIntoView({ behavior: 'smooth' })">{{ t('play.account.lockIt') || 'Lock it' }}</button>
+                      <button type="button" class="link-action" (click)="addPassword(me)">{{ t('play.account.lockIt') || 'Add a password' }}</button>
                     }
                   </div>
                 }
@@ -158,20 +166,17 @@
           }
         </form>
       }
-      <!-- the sign-in: who is signed in and Sign out, and the logins that lock this account -->
-      <div class="card card-body" #signIn>
-        <h2 class="form-section first"><i class="bi bi-shield-lock" aria-hidden="true"></i>{{ t('play.account.signIn') || 'Sign-in' }}</h2>
-        @if (auth.user(); as login) {
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <span><i class="bi bi-person-check me-1" aria-hidden="true"></i>{{ t('logons.myUsers.signedInAs') || 'Signed in as' }} <strong class="text-break">{{ login.displayName || login.email }}</strong></span>
-            <button type="button" class="btn btn-framed" (click)="logout()"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> {{ t('play.account.logout') || 'Sign out' }}</button>
-          </div>
-        }
-        <!-- the Firebase logins that verify this account: the real component, with the list of them and what can be done with it. Not for an admin who has stepped into the account: they are the account's own -->
-        @if (!users.steppedIn()) {
-          <app-user-logins />
-        }
-      </div>
+      <!-- the sign-in: who is signed in and Sign out, and the logins that verify this account. Only for somebody signed in: an account that nobody is signed in with has nothing to show here, its warning on top has all of it -->
+      @if (auth.user(); as login) {
+        <div class="card card-body" id="sign-in">
+          <h2 class="form-section first"><i class="bi bi-shield-lock" aria-hidden="true"></i>{{ t('play.account.signIn') || 'Sign-in' }}</h2>
+          <div class="mb-3"><i class="bi bi-person-check me-1" aria-hidden="true"></i>{{ t('logons.myUsers.signedInAs') || 'Signed in as' }} <strong class="text-break">{{ login.displayName || login.email }}</strong></div>
+          <!-- the Firebase logins that verify this account: the real component, with the list of them and what can be done with it. Not for an admin who has stepped into the account: they are the account's own -->
+          @if (!users.steppedIn()) {
+            <app-user-logins />
+          }
+        </div>
+      }
       <!-- what more there is, one row each -->
       <app-license-card [account]="me.id" [locked]="!!me.protected" />
       @if (users.mayPublish()) {
@@ -216,7 +221,7 @@
 
       @if (!auth.user() && !landing.held()) {
         <!-- nobody is signed in and no account with a name plays: the whole of the page is the question every page asks (the dialogs, rule V2) -->
-        <play-have-account [bringIntoView]="false" (continued)="continued()" (account)="toLogin($event)" />
+        <play-have-account [bringIntoView]="false" [mayContinue]="false" [mayCancel]="true" (cancelled)="cancel()" (continued)="continued()" (account)="toLogin($event)" />
       } @else if (auth.user() && mode() === 'choose' && guestsShown()) {
         <!-- signed in: choosing is done from the list: press a name -->
         <p class="text-body-secondary mb-0">{{ t('play.account.pressName') || 'Press your name to play as you.' }}</p>

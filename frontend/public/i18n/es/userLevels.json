@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Niveles de las cuentas",
-  "intro": "Elige lo que puede hacer cada cuenta. Un nivel solo cuenta en una cuenta bloqueada.",
+  "intro": "Elige lo que puede hacer cada cuenta. Un nivel solo cuenta para una cuenta con contraseña.",
   "level": {
     "label": "Nivel",
     "user": "Usuario",

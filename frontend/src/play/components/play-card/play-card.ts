@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
@@ -49,6 +49,10 @@ export class PlayCard {
   readonly ownedIn = input<string | null>(null);
   /** the picture belongs to a package the person has not got: it has a lock; a press opens it to be looked at (no round is started there) */
   readonly locked = input(false);
+  /** whoever looks has no account (or one without a name) and the picture is of a package: a press does not open it but says so (`asked`), and the page asks them to log on */
+  readonly logonNeeded = input(false);
+  /** the card was pressed while `logonNeeded` */
+  readonly asked = output<void>();
   /** the picture is among others and comes from a package: the name of the package, for the tooltip of its mark, which leads to the package ('' when the name is not known; null: no mark) */
   readonly packageName = input<string | null>(null);
   /** a badge with the word Play lies on the top of the picture (2 to 4 pictures apart on the home page, `HomeFeed.playPlaces`); it takes no press, the card opens as it always does */
@@ -66,6 +70,7 @@ export class PlayCard {
 
   /** The card was pressed: it opens the page before the puzzle (`/play/round/:id`): a ready jigsaw is looked at there, and a picture, which is cut in each round, has its round chosen. */
   protected show(): void {
+    if (this.logonNeeded()) return void this.asked.emit();
     const pack = this.editIn();
     if (pack) return void this.router.navigate(['/play/mine/picture', this.jigsaw().id], { queryParams: { package: pack } });
     const owned = this.ownedIn();

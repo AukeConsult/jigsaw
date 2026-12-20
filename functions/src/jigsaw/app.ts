@@ -255,7 +255,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     jigsawFollowsRouter(follows, {
       userExists: async (userId) => !!(await users.get(userId)),
       mayFollow: async (kind, id, userId) => {
-        if (kind === "account") return !!(await users.get(id))?.username; // one with a name: it has a page
+        if (kind === "account") return await hasFeed(id); // one with a page of its own: a verified account (`AccountLimits.hasFeed`), see "What needs a verified login", L5
         const c = await jigsawById(id);
         return !!c && c.ownerUid !== userId && JigsawVisibilities.listedAlone(c);
       },
@@ -263,7 +263,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
       shown: async ({ accounts, pictures }) => {
         const [found, theirs] = await Promise.all([Promise.all([...accounts].map((id) => users.get(id))), jigsawsByIds([...pictures])]);
         return {
-          accounts: found.flatMap((u) => (u?.username ? [{ id: u.id, name: u.name, username: u.username, pictureAt: u.pictureAt }] : [])),
+          accounts: found.flatMap((u) => (u?.username && AccountLimits.hasFeed(u) ? [{ id: u.id, name: u.name, username: u.username, pictureAt: u.pictureAt }] : [])),
           pictures: theirs.filter((c) => JigsawVisibilities.listedAlone(c)).map((c) => Grades.without(JigsawIndex.summaryOf(c.id, c as unknown as Record<string, unknown>))), // (the class is for admins)
         };
       },

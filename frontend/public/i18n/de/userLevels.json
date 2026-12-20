@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Kontostufen",
-  "intro": "Wähle, was jedes Konto darf. Eine Stufe gilt nur für ein gesperrtes Konto.",
+  "intro": "Wähle, was jedes Konto darf. Eine Stufe gilt nur für ein Konto mit Passwort.",
   "level": {
     "label": "Stufe",
     "user": "Nutzer",

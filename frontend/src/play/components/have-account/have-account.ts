@@ -31,7 +31,7 @@ const BACK: Record<Step, Step | null> = { start: null, have: 'start', guests: 'h
     <div class="bg-body border rounded-4 shadow-sm p-3 vstack gap-3" role="group" *transloco="let t">
       @switch (step()) {
         @case ('start') {
-          <play-account-start [busy]="busy()" (have)="step.set('have')" (none)="step.set('make')" [mayContinue]="mayContinue()" (anonymous)="continued.emit()" />
+          <play-account-start [busy]="busy()" (have)="step.set('have')" (none)="step.set('make')" [mayContinue]="mayContinue()" [mayCancel]="mayCancel()" (anonymous)="continued.emit()" (cancelled)="cancelled.emit()" />
         }
         @case ('have') {
           <play-account-have (login)="account.emit('login')" (guest)="step.set('guests')" />
@@ -58,6 +58,10 @@ export class HaveAccount implements AfterViewInit {
   readonly bringIntoView = input(true);
   /** whether Continue anonymously is offered: not where an account is needed for something an account without a name cannot do (Share, Challenge) */
   readonly mayContinue = input(true);
+  /** whether Cancel is the third button where Continue anonymously is not offered: a page that has somewhere to go back to says so, and listens to `cancelled` */
+  readonly mayCancel = input(false);
+  /** Cancel was pressed on the first screen */
+  readonly cancelled = output<void>();
   /** go on: without an account, with the guest account that was just made, or with the account the person pressed or said they are */
   readonly continued = output<void>();
   /** to the sign-in page, on creating a sign-in (`signup`), or to log in to an account from before (`login`) */

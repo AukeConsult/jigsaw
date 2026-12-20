@@ -11,16 +11,17 @@ const dialog = "components/have-account/";
 const buttons = (file: string) => (front(dialog + file).match(/<button[^>]*class="btn btn-/g) ?? []).length;
 
 describe("the dialogs of play-have-account", () => {
-  it("D1 asks only whether the person has an account, with three buttons: have, have not, continue anonymously", () => {
+  it("D1 is Log on, Create an account and a third that is Continue anonymously or else Cancel (never four at once)", () => {
     const start = front(dialog + "account-start.ts");
-    for (const text of ["haveTitle", "haveYes", "haveNo", "haveAnonymous"]) expect(start, text).toContain(`jigsawNew.${text}`);
-    expect(buttons("account-start.ts")).toBe(3);
+    for (const text of ["haveTitle", "haveYes", "haveNo", "haveAnonymous", "cancel"]) expect(start, text).toContain(`jigsawNew.${text}`);
+    expect(buttons("account-start.ts")).toBe(4); // the fourth is the other way of the third: `@if (mayContinue()) { … } @else if (mayCancel()) { … }`
+    expect(start).toContain("@else if (mayCancel())");
     // it never offers a kind of account (those come after)
     expect(start).not.toMatch(/guest|login|password/i);
   });
 
   it("every screen has at most three buttons that go on", () => {
-    for (const file of ["account-start.ts", "account-have.ts", "account-make.ts"]) expect(buttons(file), file).toBeLessThanOrEqual(3);
+    for (const file of ["account-have.ts", "account-make.ts"]) expect(buttons(file), file).toBeLessThanOrEqual(3);
     expect(buttons("account-have.ts")).toBe(2);
     expect(buttons("account-make.ts")).toBe(2);
   });
@@ -29,7 +30,7 @@ describe("the dialogs of play-have-account", () => {
     const main = front(dialog + "have-account.ts");
     expect(main).toContain(`(login)="account.emit('login')" (guest)="step.set('guests')"`);
     expect(main).toContain(`(guest)="step.set('name')" (login)="account.emit('signup')"`);
-    expect(main).toContain(`(have)="step.set('have')" (none)="step.set('make')" [mayContinue]="mayContinue()" (anonymous)="continued.emit()"`);
+    expect(main).toContain(`(have)="step.set('have')" (none)="step.set('make')" [mayContinue]="mayContinue()" [mayCancel]="mayCancel()" (anonymous)="continued.emit()" (cancelled)="cancelled.emit()"`);
   });
 
   it("has Back on every screen but the first, to the screen before", () => {

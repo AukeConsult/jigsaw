@@ -1,7 +1,7 @@
 {
   "menu": "Admin",
   "title": "Kontonivåer",
-  "intro": "Välj vad varje konto får göra. En nivå gäller bara för ett låst konto.",
+  "intro": "Välj vad varje konto får göra. En nivå gäller bara för ett konto med lösenord.",
   "level": {
     "label": "Nivå",
     "user": "Användare",

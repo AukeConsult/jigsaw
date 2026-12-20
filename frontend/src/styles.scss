@@ -806,18 +806,7 @@ play-main[data-tiles='large'] {
   }
 }
 
-// the tabs of a page (the two parts of a package, numbered): each is framed in the colour of the app, and the one that is not open has a solid ground, so it is seen as a button on any theme (the open one is filled)
-.step-tabs .nav-link {
-  border: 2px solid var(--app-primary);
-
-  &:not(.active) {
-    background-color: var(--bs-body-bg);
-    box-shadow: var(--bs-box-shadow-sm);
-    font-weight: 600;
-  }
-}
-
-// a button that must be seen also when it is not pointed at, on any table or card (the one that goes to the other list of the rounds; the buttons of the account page): framed in the colour of the app on a solid ground, filled when pointed at or pressed
+// a button that must be seen also when it is not pointed at, on any table or card (now only the two switches on the board): framed in the colour of the app on a solid ground, filled when pointed at or pressed
 // (the quiet tint of the outline buttons lets the pattern of the table through)
 .btn-framed {
   --bs-btn-color: var(--app-primary);
@@ -2397,7 +2386,7 @@ app-jigsaw-filter {
 }
 
 // a switch of two or three choices as plain words in a row (part of a toolbar): the picked one is in the colour of the app, bold and underlined. It takes radio buttons
-// with `btn-check` and a `btn` label for each.
+// with `btn-check` and a `btn` label for each; or links (the two parts of a package) of which the open one has `active` (`routerLinkActive`).
 .segmented {
   display: inline-flex;
   gap: 1rem;
@@ -2414,7 +2403,8 @@ app-jigsaw-filter {
     border-radius: 0;
   }
 
-  > .btn-check:checked + .btn {
+  > .btn-check:checked + .btn,
+  > .btn.active {
     background: transparent;
     color: var(--app-primary);
     border-bottom-color: var(--app-primary);
@@ -4138,6 +4128,22 @@ play-main:has(.board-root:is([data-table='felt'], [data-table='wood'], [data-tab
     background: repeating-linear-gradient(315deg, transparent 0 0.1875rem, var(--bs-white) 0.1875rem 0.25rem); // from the corner outwards
     pointer-events: none;
   }
+}
+
+// ---- a short question over the page (a card in the middle, the page dimmed; a press outside it closes it) ---------------------------------------------
+.ask-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--app-z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--app-backdrop);
+}
+
+.ask-dialog {
+  width: min(28rem, 100%);
 }
 
 // ---- the picture cropper (a dialog over the page) -------------------------------------------------------------------------------------------------
