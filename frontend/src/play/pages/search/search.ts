@@ -20,7 +20,7 @@ const PAUSE_MS = 400;
  * The page of the route `/play/search`, **Search** of the main menu: one box of words that finds **accounts, categories, pictures and packages** at once, each kind under a heading and each a way to its own page: an account to
  * its pages, a category to the pictures in it (the home page with that category as the filter), a picture to the page before its puzzle, a package to its page. What may be found of accounts, pictures and packages is the
  * service's rule (`FeedEngine.search`: the same as the home page and the pages of the accounts, never a private or hidden picture); the categories are the app's own fixed list, found here by their names in the reader's language
- * (`GlobalSearch.categories`). The page asks the service after a pause in typing and for at least two letters, and draws the answer. The words are kept on the device (rule 12), so coming back from a result finds the list again.
+ * (`GlobalSearch.categories`). (Pressing an account makes it the one the main menu leads back to: `app-account-link` does that wherever a name is shown.) The page asks the service after a pause in typing and for at least two letters, and draws the answer. The words are kept on the device (rule 12), so coming back from a result finds the list again.
  */
 @Component({
   selector: 'play-search',

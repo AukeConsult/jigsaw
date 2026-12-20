@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
@@ -181,5 +183,11 @@ describe("the rules of the words and the answer", () => {
 
   it("keeps the new page name out of the aliases", () => {
     expect(JigsawUsers.clashes("search")).toBe(true);
+  });
+
+  it("makes an account that is pressed anywhere a name is shown the one the main menu leads back to, as a visit that begins on its page does", () => {
+    const link = readFileSync(join(__dirname, "../../frontend/src/app/jigsaw/account-link/account-link.ts"), "utf8");
+    expect(link).toContain("opened(found)");
+    expect(link).toContain("this.link.cameBy(alias)");
   });
 });
