@@ -24,6 +24,7 @@ export * from './locale';
 export * from './favorite';
 export * from './follow';
 export * from './jigsaw-search';
+export * from './global-search';
 export * from './snap-reach';
 export * from './jigsaw-filter';
 export * from './feed-filter';

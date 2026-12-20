@@ -1,6 +1,6 @@
 import { getFirestore } from "firebase-admin/firestore";
 import express from "express";
-import { Grades, JigsawIndex, JigsawUsers, JigsawSearch, JigsawSummary, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves, JigsawQuery } from "../models";
+import { GlobalSearch, Grades, JigsawIndex, JigsawUsers, JigsawSearch, JigsawSummary, SEARCH_MAX_READ, SUMMARY_FIELDS, PackageMoves, JigsawQuery } from "../models";
 import { LocaleData } from "./locale-data";
 import { apiRouter, askerOf, bad } from "../common/http";
 import { TtlCache } from "../common/ttl-cache";
@@ -93,10 +93,12 @@ export function jigsawSearchRouter(
   follows?: FeedSources["follows"],
   /** what an admin chose for the daily picture */
   daily?: FeedSources["daily"],
+  /** the accounts that have a name, for the search of everything */
+  accounts?: FeedSources["accounts"],
 ): express.Router {
   const router = apiRouter();
   // what a person finds, how it is filtered, ordered and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
-  const engine = new FeedEngine({ search: store, favorites, follows, roundsOf, packagesOf, isAdmin, playedCounts, daily }, tileSources);
+  const engine = new FeedEngine({ search: store, favorites, follows, roundsOf, packagesOf, isAdmin, playedCounts, daily, accounts }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
   router.get("/mine", async (req, res) => {
@@ -137,6 +139,12 @@ export function jigsawSearchRouter(
     const { account } = req.query;
     if (!isAccount(account)) return bad(res, NOT_AN_ACCOUNT);
     res.json(await engine.home(askerOf(req), withCountries(parsed.query), account));
+  });
+  // **the search of everything**: accounts, pictures and packages that fit the words, as they are found on the home page and on the pages of the accounts (`FeedEngine.search`); `text` of at least two letters, `language` trims the words
+  router.get("/global", async (req, res) => {
+    const parsed = GlobalSearch.parse(req.query as Record<string, unknown>);
+    if ("error" in parsed) return bad(res, parsed.error);
+    res.json(await engine.search(askerOf(req), parsed.text, parsed.language));
   });
   // the daily picture: one for everybody, the same all day (UTC); `language` trims its words to that language; no picture when none may be
   router.get("/daily", async (req, res) => {

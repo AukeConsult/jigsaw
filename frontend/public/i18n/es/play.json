@@ -60,7 +60,15 @@
   "solvedByYou": "Has resuelto esta",
   "roundsPlayed": "{{ count }} partidas terminadas",
   "onlyStarred": "Solo imágenes con dos partidas terminadas o más",
-  "showing": {"only": "Se muestra solo:", "filter": "tu filtro", "favorites": "favoritos", "solved": "resueltas", "starred": "dos partidas terminadas o más", "followed": "lo que sigues", "packages": "paquetes"},
+  "showing": {
+    "only": "Se muestra solo:",
+    "filter": "tu filtro",
+    "favorites": "favoritos",
+    "solved": "resueltas",
+    "starred": "dos partidas terminadas o más",
+    "followed": "lo que sigues",
+    "packages": "paquetes"
+  },
   "onlyFollowed": "Solo lo que sigues",
   "onlyPackages": "Solo paquetes",
   "addFavorite": "Añadir a favoritos",
@@ -494,7 +502,9 @@
     "label": "Consejos",
     "switch": "Mostrar consejos",
     "accountShare": "Esta es una cuenta: sus imágenes, paquetes y partidas. Compartir envía a otros aquí.",
-    "following": "Estas son las cuentas e imágenes que sigues. Están en tu página de inicio."
+    "following": "Estas son las cuentas e imágenes que sigues. Están en tu página de inicio.",
+    "search": "Buscar encuentra cuentas, categorías, imágenes y paquetes en un solo cuadro.",
+    "searchBox": "Escribe al menos dos letras. Obtienes cuentas, categorías, imágenes y paquetes en una lista: pulsa uno para abrirlo."
   },
   "owner": {
     "links": "Enlaces",
@@ -517,5 +527,18 @@
     "pictures": "Imágenes",
     "none": "Todavía no sigues nada. Pulsa Seguir en una imagen o en la página de una cuenta.",
     "theirs": "Sigues esta cuenta"
+  },
+  "search": "Buscar",
+  "searchPage": {
+    "placeholder": "Cuentas, categorías, imágenes y paquetes",
+    "clear": "Borrar",
+    "failed": "No se pudo hacer la búsqueda. Inténtalo de nuevo.",
+    "short": "Escribe al menos dos letras.",
+    "none": "No se encontró nada para «{{ text }}».",
+    "accounts": "Cuentas",
+    "categories": "Categorías",
+    "packages": "Paquetes",
+    "pictures": "Imágenes",
+    "narrow": "Se muestran {{ shown }} de {{ total }}. Escribe más palabras para acotar."
   }
 }

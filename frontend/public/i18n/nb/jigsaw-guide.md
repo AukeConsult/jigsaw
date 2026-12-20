@@ -6,6 +6,7 @@ Velg hva du vil lese om. **Hjelp**-knappen på en side åpner hjelpen for den si
 
 - [Forsiden](/play/info/help/list)
 - [Alle spill](/play/info/help/rounds)
+- [Søk](/play/info/help/search)
 - [Utfordring](/play/info/help/challenge)
 - [Bildet og spillene](/play/info/help/picture)
 - [Før puslespillet](/play/info/help/round)

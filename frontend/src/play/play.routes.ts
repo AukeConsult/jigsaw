@@ -4,7 +4,7 @@ import { JigsawUserService } from '../app/jigsaw/jigsaw-user.service';
 import { adminOnlyGuard } from '../app/admin/admin.guard';
 import { packageEditorGuard, publisherGuard } from '../app/jigsaw/publisher.guard';
 import { verifiedGuard } from '../app/jigsaw/verified.guard';
-import { accountMenu, accountSubMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, challengeMenu, pictureMenu, roundMenu, mineMenu, packageMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu, ownerMenu } from './helper/menus';
+import { accountMenu, accountSubMenu, infoMenu, pageMenu, jigsawMenu, listMenu, nullMenu, challengeMenu, pictureMenu, roundMenu, mineMenu, packageMenu, postMenu, pictureRoundsMenu, publishMenu, roundsMenu, searchMenu, ownerMenu } from './helper/menus';
 import { PlayMine } from './pages/mine/mine';
 import { PlayOwner } from './pages/owner/owner';
 import { PlayAccount } from './pages/account/account';
@@ -25,6 +25,7 @@ import { PlayList } from './pages/list/list';
 import { PlayMyPictures } from './pages/my-pictures/my-pictures';
 import { PlayMyRounds } from './pages/my-rounds/my-rounds';
 import { PlayRounds } from './pages/rounds/rounds';
+import { PlaySearch } from './pages/search/search';
 import { PlayChallenge } from './pages/challenge/challenge';
 import { PlayInfo } from './pages/info/info';
 import { PlayPrefs } from './pages/prefs/prefs';
@@ -77,6 +78,7 @@ export const PLAY_ROUTES: Routes = [
         ],
       },
       { path: 'rounds', component: PlayRounds, title: 'Games', data: { menu: roundsMenu, help: helpPage('rounds') } }, // everybody's public rounds
+      { path: 'search', component: PlaySearch, title: 'Search', data: { menu: searchMenu, help: helpPage('search') } }, // finds accounts, categories, pictures and packages in one box
       { path: 'challengeview/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: nullMenu, help: helpPage('challenge'), outside: true } }, // where a shared challenge link leads: the challenge, with no menu
       { path: 'challenge/:jigsawId/:playId', component: PlayChallenge, title: 'Challenge', data: { menu: challengeMenu, help: helpPage('challenge') } }, // the same page inside the app (Take challenge on a game), with a menu
       { path: 'package/:id', component: PlayPackage, title: 'Package', data: { menu: packageMenu, help: helpPage('package') } }, // where a package tile of the home page leads: the package and its pictures

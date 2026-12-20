@@ -6,6 +6,7 @@
 
 - [ホームページ](/play/info/help/list)
 - [ゲーム](/play/info/help/rounds)
+- [検索](/play/info/help/search)
 - [チャレンジ](/play/info/help/challenge)
 - [画像とゲーム](/play/info/help/picture)
 - [パズルの前に](/play/info/help/round)

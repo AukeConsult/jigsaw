@@ -60,7 +60,15 @@
   "solvedByYou": "Du har løst dette",
   "roundsPlayed": "{{ count }} færdige spil",
   "onlyStarred": "Kun billeder med to eller flere færdige spil",
-  "showing": {"only": "Viser kun:", "filter": "dit filter", "favorites": "favoritter", "solved": "løste", "starred": "to færdige spil eller flere", "followed": "det, du følger", "packages": "pakker"},
+  "showing": {
+    "only": "Viser kun:",
+    "filter": "dit filter",
+    "favorites": "favoritter",
+    "solved": "løste",
+    "starred": "to færdige spil eller flere",
+    "followed": "det, du følger",
+    "packages": "pakker"
+  },
   "onlyFollowed": "Kun det, du følger",
   "onlyPackages": "Kun pakker",
   "addFavorite": "Føj til favoritter",
@@ -494,7 +502,9 @@
     "label": "Tips",
     "switch": "Vis tips",
     "accountShare": "Dette er én konto: dens billeder, pakker og spil. Del sender andre hertil.",
-    "following": "Det her er de konti og billeder, du følger. De ligger på din forside."
+    "following": "Det her er de konti og billeder, du følger. De ligger på din forside.",
+    "search": "Søg finder konti, kategorier, billeder og pakker i ét felt.",
+    "searchBox": "Skriv mindst to bogstaver. Du får konti, kategorier, billeder og pakker i én liste: tryk på en for at åbne den."
   },
   "owner": {
     "links": "Links",
@@ -517,5 +527,18 @@
     "pictures": "Billeder",
     "none": "Du følger ikke noget endnu. Tryk på Følg på et billede eller på en kontos side.",
     "theirs": "Følger denne konto"
+  },
+  "search": "Søg",
+  "searchPage": {
+    "placeholder": "Konti, kategorier, billeder og pakker",
+    "clear": "Ryd",
+    "failed": "Søgningen kunne ikke udføres. Prøv igen.",
+    "short": "Skriv mindst to bogstaver.",
+    "none": "Der blev ikke fundet noget for “{{ text }}”.",
+    "accounts": "Konti",
+    "categories": "Kategorier",
+    "packages": "Pakker",
+    "pictures": "Billeder",
+    "narrow": "Viser {{ shown }} af {{ total }}. Skriv flere af ordene for at indsnævre."
   }
 }

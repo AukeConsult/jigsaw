@@ -60,7 +60,15 @@
   "solvedByYou": "Masz to już ułożone",
   "roundsPlayed": "Skończone gry: {{ count }}",
   "onlyStarred": "Tylko obrazki z co najmniej dwiema skończonymi grami",
-  "showing": {"only": "Pokazywane tylko:", "filter": "twój filtr", "favorites": "ulubione", "solved": "rozwiązane", "starred": "co najmniej dwie skończone gry", "followed": "obserwowane", "packages": "pakiety"},
+  "showing": {
+    "only": "Pokazywane tylko:",
+    "filter": "twój filtr",
+    "favorites": "ulubione",
+    "solved": "rozwiązane",
+    "starred": "co najmniej dwie skończone gry",
+    "followed": "obserwowane",
+    "packages": "pakiety"
+  },
   "onlyFollowed": "Tylko to, co obserwujesz",
   "onlyPackages": "Tylko pakiety",
   "addFavorite": "Dodaj do ulubionych",
@@ -494,7 +502,9 @@
     "label": "Wskazówki",
     "switch": "Pokaż wskazówki",
     "accountShare": "To jedno konto: jego obrazy, pakiety i gry. Udostępnij sprowadza tu innych.",
-    "following": "To konta i obrazy, które obserwujesz. Są na Twojej stronie głównej."
+    "following": "To konta i obrazy, które obserwujesz. Są na Twojej stronie głównej.",
+    "search": "Szukaj znajduje konta, kategorie, obrazki i pakiety w jednym polu.",
+    "searchBox": "Wpisz co najmniej dwie litery. Dostaniesz konta, kategorie, obrazki i pakiety na jednej liście: naciśnij pozycję, aby ją otworzyć."
   },
   "owner": {
     "links": "Linki",
@@ -517,5 +527,18 @@
     "pictures": "Obrazy",
     "none": "Jeszcze niczego nie obserwujesz. Naciśnij Obserwuj przy obrazie lub na stronie konta.",
     "theirs": "Obserwujesz to konto"
+  },
+  "search": "Szukaj",
+  "searchPage": {
+    "placeholder": "Konta, kategorie, obrazki i pakiety",
+    "clear": "Wyczyść",
+    "failed": "Nie udało się wyszukać. Spróbuj ponownie.",
+    "short": "Wpisz co najmniej dwie litery.",
+    "none": "Nic nie znaleziono dla „{{ text }}”.",
+    "accounts": "Konta",
+    "categories": "Kategorie",
+    "packages": "Pakiety",
+    "pictures": "Obrazki",
+    "narrow": "Pokazano {{ shown }} z {{ total }}. Wpisz więcej słów, aby zawęzić."
   }
 }

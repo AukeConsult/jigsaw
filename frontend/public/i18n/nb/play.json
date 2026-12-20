@@ -60,7 +60,15 @@
   "solvedByYou": "Du har løst dette",
   "roundsPlayed": "{{ count }} ferdige spill",
   "onlyStarred": "Bare bilder med to eller flere ferdige spill",
-  "showing": {"only": "Viser bare:", "filter": "filteret ditt", "favorites": "favoritter", "solved": "løste", "starred": "to ferdige spill eller flere", "followed": "det du følger", "packages": "pakker"},
+  "showing": {
+    "only": "Viser bare:",
+    "filter": "filteret ditt",
+    "favorites": "favoritter",
+    "solved": "løste",
+    "starred": "to ferdige spill eller flere",
+    "followed": "det du følger",
+    "packages": "pakker"
+  },
   "onlyFollowed": "Bare det du følger",
   "onlyPackages": "Bare pakker",
   "addFavorite": "Legg til i favoritter",
@@ -494,7 +502,9 @@
     "label": "Tips",
     "switch": "Vis tips",
     "accountShare": "Dette er én konto: bildene, pakkene og spillene. Del sender andre hit.",
-    "following": "Dette er kontoene og bildene du følger. De ligger på forsiden din."
+    "following": "Dette er kontoene og bildene du følger. De ligger på forsiden din.",
+    "search": "Søk finner kontoer, kategorier, bilder og pakker i én boks.",
+    "searchBox": "Skriv minst to bokstaver. Du får kontoer, kategorier, bilder og pakker i én liste: trykk på en for å åpne den."
   },
   "owner": {
     "links": "Lenker",
@@ -517,5 +527,18 @@
     "pictures": "Bilder",
     "none": "Du følger ingenting ennå. Trykk Følg på et bilde, eller på siden til en konto.",
     "theirs": "Følger denne kontoen"
+  },
+  "search": "Søk",
+  "searchPage": {
+    "placeholder": "Kontoer, kategorier, bilder og pakker",
+    "clear": "Tøm",
+    "failed": "Søket kunne ikke gjøres. Prøv igjen.",
+    "short": "Skriv minst to bokstaver.",
+    "none": "Fant ingenting for «{{ text }}».",
+    "accounts": "Kontoer",
+    "categories": "Kategorier",
+    "packages": "Pakker",
+    "pictures": "Bilder",
+    "narrow": "Viser {{ shown }} av {{ total }}. Skriv flere av ordene for å snevre inn."
   }
 }

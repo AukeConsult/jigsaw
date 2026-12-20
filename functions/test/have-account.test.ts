@@ -91,13 +91,14 @@ describe("the dialogs of play-have-account", () => {
 
   it("has the main menu on the pages that browse, without the entry of the page that is open, and no Filter in it (the funnel is on the home page)", () => {
     const menus = front("helper/menus.ts");
-    expect(menus).toContain("[BRAND, ...wayToLink(may), ...(user ? [MY_STUFF, ALL_ROUNDS] : [ADD_PICTURE, ALL_ROUNDS])]");
+    expect(menus).toContain("[BRAND, ...wayToLink(may), ...(user ? [MY_STUFF, ALL_ROUNDS, SEARCH] : [ADD_PICTURE, ALL_ROUNDS, SEARCH])]");
     // whoever came in by an account's link has the way back to it, under its alias (`UserLink`: the first page of the visit)
     expect(menus).toContain("(may.from ? [{ icon: 'bi-person-badge', route: `/play/${may.from}/list`, text: may.from }] : [])");
     expect(front("play-main/play-main.ts")).toContain("if (navigation === 1 && alias) this.link.cameBy(alias);");
     expect(menus).toContain("export const listMenu: PlayMenu = (user, may) => [...mainEntries(user, may), HOME_PREFERENCES, SHARE_APP, INFO, HELP, ...mainTail(user)];");
     expect(menus).toContain("[...TOP, ...mainEntries(user, may).filter((entry) => entry !== BRAND && entry !== leaving), HELP, ...mainTail(user)];"); // no Preferences on any of the pages that browse
     expect(menus).toContain("export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);");
+    expect(menus).toContain("export const searchMenu: PlayMenu = browseMenu(SEARCH);"); // the search: the main menu without Search
     // the page of one package: without Preferences
     expect(menus).toContain("export const pictureRoundsMenu: PlayMenu = browseMenu();"); // a picture and its rounds: all of it
     expect(menus).toContain("export const packageMenu: PlayMenu = browseMenu();");

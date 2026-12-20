@@ -22,6 +22,8 @@ export const TIP_STEPS = {
   lockAccount: { icon: 'bi-lock', target: 'lock', english: 'A guest account is open to anyone. Press Add a password to this account to sign in with Google or e-mail, so that only you can use it.' },
   takePhoto: { icon: 'bi-camera', target: 'photo', english: 'Take a photo opens the camera at once and makes a picture of what you shoot.' },
   logonIcon: { icon: 'bi-person-circle', target: 'logon', english: 'You can play without an account, but what you make without one is removed after 30 days. Press the person icon to log on or make an account to keep it and to share.' },
+  search: { icon: 'bi-search', target: 'search', english: 'Search finds accounts, categories, pictures and packages in one box.' },
+  searchBox: { icon: 'bi-search', target: 'search-box', english: 'Write at least two letters. You get accounts, categories, pictures and packages in one list: press one to open it.' },
   help: { icon: 'bi-question-circle', target: 'help', english: 'Help explains this page: what it is for and what you can do on it.' },
   edges: { icon: 'bi-bounding-box', target: 'toggle-edges', english: 'Edges only shows just the corner and edge pieces in the scroller, so you can build the frame first.' },
   card: { icon: 'bi-image', target: 'card', english: 'Press a picture to play it as a puzzle.' },
@@ -70,7 +72,7 @@ const MENU: readonly TipId[] = ['home', 'adjust', 'help'];
  * a posted link. **A page with a menu starts with the home button and the menu; a page with none (the welcome of a picture) has only what is on it; a challenge has two addresses, with and without a menu, and what is not on the screen is left out.** **Every page has a tour** (the welcome splash too, with words only).
  */
 const TOURS: Readonly<Record<string, readonly TipId[]>> = {
-  list: ['home', 'menu', 'adjust', 'help', 'card', 'quick', 'mine', 'add', 'rounds', 'logonIcon'],
+  list: ['home', 'menu', 'adjust', 'help', 'card', 'quick', 'mine', 'add', 'rounds', 'search', 'logonIcon'],
   info: [...MENU, 'infoMenu'],
   pictureview: ['startPlaying'],
   challenge: [...MENU, 'takeChallenge'],
@@ -82,6 +84,7 @@ const TOURS: Readonly<Record<string, readonly TipId[]>> = {
   picture: [...MENU, 'startPlaying', 'pictureRounds'],
   round: [...MENU, 'pieces', 'visibility', 'startRound'],
   rounds: [...MENU, 'otherList', 'challenge'],
+  search: [...MENU, 'searchBox'],
   jigsaw: [...MENU, 'board', 'helperPicture', 'edges', 'look', 'details'],
   package: [...MENU, 'getPackage'],
   post: [...MENU],

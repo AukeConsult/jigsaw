@@ -1,4 +1,4 @@
-import { DailyPictures, PlayChoice, FeedItem, FeedItemData, FeedItems, Grades, HomeFeed, HomeShake, JigsawVisibilities, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawTexts, BoughtPackages, PackageItem, SEARCH_MAX_READ, Followed, Follows, MapPins } from "../models";
+import { DailyPictures, FeedTexts, GlobalAnswer, GlobalSearch, JigsawUserSpec, PlayChoice, FeedItem, FeedItemData, FeedItems, Grades, HomeFeed, HomeShake, JigsawVisibilities, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawTexts, BoughtPackages, PackageItem, SEARCH_MAX_READ, Followed, Follows, MapPins } from "../models";
 import { PackagePictures, sentTile, withPictureLocations } from "./jigsaw-feed";
 import type { JigsawSearchStore } from "./jigsaw-search";
 import type { DailyStore } from "./daily-store";
@@ -20,6 +20,8 @@ export interface FeedSources {
   playedCounts?(): Promise<ReadonlyMap<string, number>>;
   /** what an admin chose for the daily picture (none: it is always by chance) */
   daily?: Pick<DailyStore, "get">;
+  /** the accounts that have a name, for the search of everything (none: no account is found) */
+  accounts?(): Promise<readonly JigsawUserSpec[]>;
 }
 
 /** What the engine reads about the other tiles of the home page. */
@@ -148,7 +150,7 @@ export class FeedEngine {
    * The other tiles this person may see, those `wanted`: the ones that are right and on show now (`FeedItems.shown`), without the packages they have added (their pictures are in the list) and without a
    * package that has no picture to show. A package they made is there, added or not: it stands for its pictures. Each with what is sent of it.
    */
-  private async tiles(me: string | undefined, wanted: (tile: FeedItem, followed: boolean) => boolean, following: Promise<Followed>, admin = false, account?: string): Promise<{ tile: FeedItem; sent: object }[]> {
+  private async tiles(me: string | undefined, wanted: (tile: FeedItem, followed: boolean) => boolean, following: Promise<Followed>, admin = false, account?: string, everywhere = false): Promise<{ tile: FeedItem; sent: object }[]> {
     const sources = this.tileSources;
     if (!sources) return [];
     // only a publisher or an admin makes packages: the page of any other account has none (those of one that was a publisher once stay where they were)
@@ -158,17 +160,55 @@ export class FeedEngine {
     const theirs = (tile: FeedItem) => tile.kind === "package" && Follows.reaches(followed, (tile as PackageItem).data);
     // only public tiles are on the home page: an owner public one is found elsewhere (on its publisher's pages), a private one is its owner's, in their own lists, and a hidden one nobody's
     // (the page of one account has its front page and public packages, those the person has added too, and no information or offers)
+    // (`everywhere`, the search of everything: the packages of the home page and of the pages of the accounts, public and owner public, whoever made them; the packages the person has added are among them)
     const shown: FeedItem[] = FeedItems.shown(documents, sources.now(), me).filter((tile) =>
-      account ? tile.kind === "package" && (tile as PackageItem).data.ownerUid === account && !JigsawVisibilities.restricted((tile as PackageItem).data.visibility) : tile.isOnFrontPage || theirs(tile),
+      account ? tile.kind === "package" && (tile as PackageItem).data.ownerUid === account && !JigsawVisibilities.restricted((tile as PackageItem).data.visibility) : everywhere ? tile.kind === "package" && !JigsawVisibilities.restricted((tile as PackageItem).data.visibility) : tile.isOnFrontPage || theirs(tile),
     );
-    const had = !account && me && shown.some((tile) => tile.kind === "package") ? await sources.had(me) : new Set<string>();
+    const had = !account && !everywhere && me && shown.some((tile) => tile.kind === "package") ? await sources.had(me) : new Set<string>();
     const made = (tile: FeedItem) => tile.kind === "package" && !!me && (tile as PackageItem).data.ownerUid === me;
     // a package is looked for by the places of its pictures too, so they are read before the filter is asked
     const open = shown.filter((tile) => tile.kind !== "package" || made(tile) || !had.has(tile.id));
     const placed = await Promise.all(open.map((tile) => withPictureLocations(tile, sources.packagePictures)));
-    const offered = placed.filter((tile) => wanted(tile, theirs(tile)));
+    const fits = placed.filter((tile) => wanted(tile, theirs(tile)));
+    // an owner public package is on its publisher's pages, so it is found only while the publisher has pages (a public one is on the front page whatever its publisher)
+    const paged = everywhere ? await Promise.all(fits.map(async (tile) => JigsawVisibilities.onFrontPage((tile as PackageItem).data.visibility) || (await sources.hasFeed((tile as PackageItem).data.ownerUid ?? "")))) : fits.map(() => true);
+    const offered = fits.filter((_tile, i) => paged[i]);
     const ready = await Promise.all(offered.map(async (tile) => ({ tile, sent: await sentTile(tile as Parameters<typeof sentTile>[0], sources.packagePictures, sources.random, me, admin) })));
     return ready.filter(({ tile, sent }) => tile.kind !== "package" || !!(sent as { pictureCount?: number }).pictureCount);
+  }
+
+  /**
+   * **The search of everything** (`GET /jigsaw-search/global`): accounts, pictures and packages that fit the words, each as it is found where it lives. **The same rules as the pages they are found on, no others**: the pictures and packages of the home
+   * page (public, those of a package the person has added, what they follow), and what the pages of the accounts list (the public and owner public pictures and packages, `JigsawVisibilities.listedAlone`; an owner public one only while its
+   * owner has a public page, `AccountLimits.hasFeed`), and the accounts that have such a page. **Never a private or hidden picture, a hidden package or what is private of an account.** Each kind is sent best fit first, at most `GLOBAL_SENT`, with how
+   * many there were; only the words of the language asked for, and the class only to an admin.
+   */
+  async search(me: string | undefined, text: string, language?: string): Promise<GlobalAnswer> {
+    const admin = await this.sources.isAdmin(me);
+    const following = this.followed(me);
+    const { query } = JigsawSearch.parse({ text }) as { query: JigsawQuery };
+    const wanted = (tile: FeedItem, followed: boolean) => tile.kind === "package" && tile.matchesFilter({ text }, followed);
+    const [{ items: onHome }, alone, tiles, users] = await Promise.all([this.found(me, query, following), this.ownerPublic(text), this.tiles(me, wanted, following, admin, undefined, true), this.sources.accounts?.() ?? []]);
+    const seen = new Set(onHome.map((j) => j.id));
+    // only the words a reader needs are sent, and the class only to an admin (as the home page does)
+    const picture = (j: JigsawSummary) => { const sent = admin ? j : Grades.without(j); return language ? JigsawTexts.inLanguage(sent, language) : sent; };
+    const tile = (sent: object) => (language ? FeedItems.inLanguage(sent as FeedItemData, language) : (sent as FeedItemData));
+    return {
+      accounts: GlobalSearch.accounts(users, text),
+      pictures: (({ items, total }) => ({ items: items.map(picture), total }))(GlobalSearch.group([...onHome, ...alone.filter((j) => !seen.has(j.id))], "pictures", (j) => j.name, text)),
+      packages: (({ items, total }) => ({ items: items.map((t) => tile(t.sent)), total }))(GlobalSearch.group(tiles, "packages", (t) => FeedTexts.entryOf((t.sent as FeedItemData).texts, (t.sent as FeedItemData).masterLanguage)?.title ?? "", text)),
+    };
+  }
+
+  /** The owner public pictures that fit the words, that stand alone (not in a package, which stands for them) and whose owner has a public page: they are on that page, so anybody may find them (the front page ones are found by `found`). */
+  private async ownerPublic(text: string): Promise<JigsawSummary[]> {
+    const hasFeed = this.tileSources?.hasFeed;
+    if (!hasFeed) return [];
+    const shared = (await this.sources.search.load()).filter((j) => j.visibility === "shared" && JigsawVisibilities.listedAlone(j) && JigsawSearch.hasWords(j, text));
+    const owners = new Map<string, Promise<boolean>>();
+    const paged = (owner: string) => owners.get(owner) ?? owners.set(owner, hasFeed(owner)).get(owner)!;
+    const allowed = await Promise.all(shared.map((j) => (j.ownerUid ? paged(j.ownerUid) : false)));
+    return shared.filter((_j, i) => allowed[i]);
   }
 
   /**

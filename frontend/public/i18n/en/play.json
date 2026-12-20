@@ -60,7 +60,15 @@
   "solvedByYou": "You have solved this",
   "roundsPlayed": "{{ count }} games finished",
   "onlyStarred": "Only pictures with two finished games or more",
-  "showing": {"only": "Showing only:", "filter": "your filter", "favorites": "favorites", "solved": "solved", "starred": "two finished games or more", "followed": "what you follow", "packages": "packages"},
+  "showing": {
+    "only": "Showing only:",
+    "filter": "your filter",
+    "favorites": "favorites",
+    "solved": "solved",
+    "starred": "two finished games or more",
+    "followed": "what you follow",
+    "packages": "packages"
+  },
   "onlyFollowed": "Only what you follow",
   "onlyPackages": "Only packages",
   "addFavorite": "Add to favorites",
@@ -494,7 +502,9 @@
     "label": "Tips",
     "switch": "Show tips",
     "accountShare": "This is one account: its pictures, packages and games. Share sends others here.",
-    "following": "These are the accounts and pictures you follow. They are on your home page."
+    "following": "These are the accounts and pictures you follow. They are on your home page.",
+    "search": "Search finds accounts, categories, pictures and packages in one box.",
+    "searchBox": "Write at least two letters. You get accounts, categories, pictures and packages in one list: press one to open it."
   },
   "owner": {
     "links": "Links",
@@ -517,5 +527,18 @@
     "pictures": "Pictures",
     "none": "You follow nothing yet. Press Follow on a picture, or on the page of an account.",
     "theirs": "Following this account"
+  },
+  "search": "Search",
+  "searchPage": {
+    "placeholder": "Accounts, categories, pictures and packages",
+    "clear": "Clear",
+    "failed": "The search could not be done. Try again.",
+    "short": "Write at least two letters.",
+    "none": "Nothing was found for “{{ text }}”.",
+    "accounts": "Accounts",
+    "categories": "Categories",
+    "packages": "Packages",
+    "pictures": "Pictures",
+    "narrow": "Showing {{ shown }} of {{ total }}. Write more of the words to narrow it."
   }
 }

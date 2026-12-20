@@ -326,6 +326,14 @@ textarea { // (a button and a field do not take the spacing of the page by thems
   }
 }
 
+// the search and the order above My pictures are written in the size of the words of the buttons under them (the small size), also on a touch screen: the person asked for it, so they are left out of the 16 px above
+.finder-row {
+  .form-control,
+  .form-select {
+    font-size: var(--app-fs-small) !important;
+  }
+}
+
 // how big the person of the app likes the picture tiles (`TileSizeChoice`, said by `play-main`): how many are in a row, on a phone and from each wider screen. Medium is what Bootstrap's classes on the grids say (and, for the
 // rows of real shapes, `.tile-rows`, how many tiles of the plain shape a line holds).
 @each $size, $phone, $small, $large, $huge in ("small", 4, 5, 7, 9), ("large", 2, 3, 4, 5) {
@@ -479,6 +487,11 @@ textarea { // (a button and a field do not take the spacing of the page by thems
   .form-check-label {
     font-family: var(--app-font-standard);
     font-size: var(--app-fs-tiny);
+  }
+
+  // the round choice is drawn in the size of the tiny words beside it: the touch rule makes every box 1rem, and then the padding and margin of the row (in `em` of the tiny words) no longer fit it, so the box lay over its icon
+  .form-check-input {
+    font-size: inherit;
   }
 }
 

@@ -109,6 +109,9 @@ const LANGUAGE: PlayMenuItem = { icon: 'bi-translate', language: true };
 /** The entry to everybody's public rounds, on the home page only. */
 const ALL_ROUNDS: PlayMenuItem = { icon: ROUND_ICON, route: '/play/rounds', key: 'play.allRounds', english: 'Games', tip: 'rounds' };
 
+/** The entry to the search of everything (accounts, categories, pictures and packages), in the main menu. */
+const SEARCH: PlayMenuItem = { icon: 'bi-search', route: '/play/search', key: 'play.search', english: 'Search', tip: 'search' };
+
 /** In the menu of a puzzle opened from everybody's rounds: the way back to them. */
 const BACK_TO_ROUNDS: PlayMenuItem = { icon: 'bi-arrow-left', route: '/play/rounds', fromRounds: true, key: 'play.backToRounds', english: 'Back to games' };
 
@@ -145,8 +148,8 @@ export const pageMenu: PlayMenu = (user) => [...pageStart(user), HELP];
 /** Back to the account whose link the person came in by, under its alias, right under the name of the app; nothing for somebody who came in another way. */
 const wayToLink = (may: MenuMay): readonly PlayMenuItem[] => (may.from ? [{ icon: 'bi-person-badge', route: `/play/${may.from}/list`, text: may.from }] : []);
 
-/** The start of the main menu, the one of the home page: the brand, the user's own pages and everybody's rounds (**packages have no entry**: the box on the top of the home page lists them, and one's own are under My page); for nobody the brand, Add picture and Rounds. **The filter is not in it: it is the funnel on the top of the home page** (the Filter page, `pageMenu`, is only reached by its address). */
-const mainEntries = (user: { readonly username: string; readonly anonymous?: boolean } | null, may: MenuMay): readonly PlayMenuItem[] => [BRAND, ...wayToLink(may), ...(user ? [MY_STUFF, ALL_ROUNDS] : [ADD_PICTURE, ALL_ROUNDS])];
+/** The start of the main menu, the one of the home page: the brand, the user's own pages, everybody's rounds and the search (**packages have no entry**: the box on the top of the home page lists them, and one's own are under My page); for nobody the brand, Add picture and Rounds. **The filter is not in it: it is the funnel on the top of the home page** (the Filter page, `pageMenu`, is only reached by its address). */
+const mainEntries = (user: { readonly username: string; readonly anonymous?: boolean } | null, may: MenuMay): readonly PlayMenuItem[] => [BRAND, ...wayToLink(may), ...(user ? [MY_STUFF, ALL_ROUNDS, SEARCH] : [ADD_PICTURE, ALL_ROUNDS, SEARCH])];
 
 /** What follows the entries in the main menu: for nobody and for an account without a name the language and the person icon, which leads to the account page (the way to log on); for somebody who is logged on nothing. */
 const mainTail = (user: { readonly username: string; readonly anonymous?: boolean } | null): readonly PlayMenuItem[] => (!user || user.anonymous ? [LANGUAGE, PERSON] : []);
@@ -166,6 +169,9 @@ export const postMenu: PlayMenu = browseMenu();
 
 /** The menu of everybody's rounds: the main menu without Rounds. */
 export const roundsMenu: PlayMenu = browseMenu(ALL_ROUNDS);
+
+/** The menu of the search: the main menu without Search. */
+export const searchMenu: PlayMenu = browseMenu(SEARCH);
 
 /** The menu of the page of a picture and its rounds: the whole main menu. */
 export const pictureRoundsMenu: PlayMenu = browseMenu();

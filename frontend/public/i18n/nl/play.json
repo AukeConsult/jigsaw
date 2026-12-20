@@ -60,7 +60,15 @@
   "solvedByYou": "Je hebt deze opgelost",
   "roundsPlayed": "{{ count }} spellen afgemaakt",
   "onlyStarred": "Alleen afbeeldingen met minstens twee afgemaakte spellen",
-  "showing": {"only": "Alleen:", "filter": "je filter", "favorites": "favorieten", "solved": "opgelost", "starred": "twee afgemaakte spellen of meer", "followed": "wat je volgt", "packages": "pakketten"},
+  "showing": {
+    "only": "Alleen:",
+    "filter": "je filter",
+    "favorites": "favorieten",
+    "solved": "opgelost",
+    "starred": "twee afgemaakte spellen of meer",
+    "followed": "wat je volgt",
+    "packages": "pakketten"
+  },
   "onlyFollowed": "Alleen wat je volgt",
   "onlyPackages": "Alleen pakketten",
   "addFavorite": "Aan favorieten toevoegen",
@@ -494,7 +502,9 @@
     "label": "Tips",
     "switch": "Tips tonen",
     "accountShare": "Dit is één account: de afbeeldingen, pakketten en spellen ervan. Delen stuurt anderen hierheen.",
-    "following": "Dit zijn de accounts en afbeeldingen die je volgt. Ze staan op je startpagina."
+    "following": "Dit zijn de accounts en afbeeldingen die je volgt. Ze staan op je startpagina.",
+    "search": "Zoeken vindt accounts, categorieën, afbeeldingen en pakketten in één vak.",
+    "searchBox": "Schrijf minstens twee letters. Je krijgt accounts, categorieën, afbeeldingen en pakketten in één lijst: tik op een item om het te openen."
   },
   "owner": {
     "links": "Links",
@@ -517,5 +527,18 @@
     "pictures": "Afbeeldingen",
     "none": "Je volgt nog niets. Druk op Volgen bij een afbeelding of op de pagina van een account.",
     "theirs": "Je volgt dit account"
+  },
+  "search": "Zoeken",
+  "searchPage": {
+    "placeholder": "Accounts, categorieën, afbeeldingen en pakketten",
+    "clear": "Wissen",
+    "failed": "De zoekopdracht kon niet worden uitgevoerd. Probeer het opnieuw.",
+    "short": "Schrijf minstens twee letters.",
+    "none": "Er is niets gevonden voor “{{ text }}”.",
+    "accounts": "Accounts",
+    "categories": "Categorieën",
+    "packages": "Pakketten",
+    "pictures": "Afbeeldingen",
+    "narrow": "{{ shown }} van {{ total }} getoond. Schrijf meer van de woorden om te verfijnen."
   }
 }

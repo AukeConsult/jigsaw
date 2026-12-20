@@ -60,7 +60,15 @@
   "solvedByYou": "Du har löst den här",
   "roundsPlayed": "{{ count }} färdiga spel",
   "onlyStarred": "Bara bilder med två eller fler färdiga spel",
-  "showing": {"only": "Visar bara:", "filter": "ditt filter", "favorites": "favoriter", "solved": "lösta", "starred": "två färdiga spel eller fler", "followed": "det du följer", "packages": "paket"},
+  "showing": {
+    "only": "Visar bara:",
+    "filter": "ditt filter",
+    "favorites": "favoriter",
+    "solved": "lösta",
+    "starred": "två färdiga spel eller fler",
+    "followed": "det du följer",
+    "packages": "paket"
+  },
   "onlyFollowed": "Bara det du följer",
   "onlyPackages": "Bara paket",
   "addFavorite": "Lägg till i favoriter",
@@ -494,7 +502,9 @@
     "label": "Tips",
     "switch": "Visa tips",
     "accountShare": "Det här är ett konto: dess bilder, paket och spel. Dela skickar andra hit.",
-    "following": "Det här är kontona och bilderna du följer. De finns på din startsida."
+    "following": "Det här är kontona och bilderna du följer. De finns på din startsida.",
+    "search": "Sök hittar konton, kategorier, bilder och paket i en ruta.",
+    "searchBox": "Skriv minst två bokstäver. Du får konton, kategorier, bilder och paket i en lista: tryck på ett för att öppna det."
   },
   "owner": {
     "links": "Länkar",
@@ -517,5 +527,18 @@
     "pictures": "Bilder",
     "none": "Du följer ingenting än. Tryck på Följ på en bild eller på ett kontos sida.",
     "theirs": "Följer det här kontot"
+  },
+  "search": "Sök",
+  "searchPage": {
+    "placeholder": "Konton, kategorier, bilder och paket",
+    "clear": "Rensa",
+    "failed": "Sökningen kunde inte genomföras. Försök igen.",
+    "short": "Skriv minst två bokstäver.",
+    "none": "Inget hittades för ”{{ text }}”.",
+    "accounts": "Konton",
+    "categories": "Kategorier",
+    "packages": "Paket",
+    "pictures": "Bilder",
+    "narrow": "Visar {{ shown }} av {{ total }}. Skriv fler av orden för att begränsa."
   }
 }

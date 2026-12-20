@@ -60,7 +60,15 @@
   "solvedByYou": "Já concluiu este",
   "roundsPlayed": "{{ count }} jogos terminados",
   "onlyStarred": "Só imagens com dois jogos terminados ou mais",
-  "showing": {"only": "A mostrar apenas:", "filter": "o seu filtro", "favorites": "favoritos", "solved": "resolvidas", "starred": "dois jogos terminados ou mais", "followed": "o que segue", "packages": "pacotes"},
+  "showing": {
+    "only": "A mostrar apenas:",
+    "filter": "o seu filtro",
+    "favorites": "favoritos",
+    "solved": "resolvidas",
+    "starred": "dois jogos terminados ou mais",
+    "followed": "o que segue",
+    "packages": "pacotes"
+  },
   "onlyFollowed": "Só o que segue",
   "onlyPackages": "Só pacotes",
   "addFavorite": "Adicionar aos favoritos",
@@ -494,7 +502,9 @@
     "label": "Dicas",
     "switch": "Mostrar dicas",
     "accountShare": "Esta é uma conta: as suas imagens, pacotes e jogos. Partilhar traz outros até aqui.",
-    "following": "Estas são as contas e imagens que segue. Estão na sua página inicial."
+    "following": "Estas são as contas e imagens que segue. Estão na sua página inicial.",
+    "search": "Pesquisar encontra contas, categorias, imagens e pacotes numa só caixa.",
+    "searchBox": "Escreva pelo menos duas letras. Obtém contas, categorias, imagens e pacotes numa lista: toque num item para o abrir."
   },
   "owner": {
     "links": "Ligações",
@@ -517,5 +527,18 @@
     "pictures": "Imagens",
     "none": "Ainda não segue nada. Prima Seguir numa imagem ou na página de uma conta.",
     "theirs": "Segue esta conta"
+  },
+  "search": "Pesquisar",
+  "searchPage": {
+    "placeholder": "Contas, categorias, imagens e pacotes",
+    "clear": "Limpar",
+    "failed": "Não foi possível fazer a pesquisa. Tente novamente.",
+    "short": "Escreva pelo menos duas letras.",
+    "none": "Nada foi encontrado para “{{ text }}”.",
+    "accounts": "Contas",
+    "categories": "Categorias",
+    "packages": "Pacotes",
+    "pictures": "Imagens",
+    "narrow": "A mostrar {{ shown }} de {{ total }}. Escreva mais palavras para restringir."
   }
 }

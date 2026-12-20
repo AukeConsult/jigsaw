@@ -60,7 +60,15 @@
   "solvedByYou": "Olet ratkaissut tämän",
   "roundsPlayed": "{{ count }} peliä valmiina",
   "onlyStarred": "Vain kuvat, joilla on vähintään kaksi valmista peliä",
-  "showing": {"only": "Näytetään vain:", "filter": "suodattimesi", "favorites": "suosikit", "solved": "ratkaistut", "starred": "vähintään kaksi valmista peliä", "followed": "seuraamasi", "packages": "paketit"},
+  "showing": {
+    "only": "Näytetään vain:",
+    "filter": "suodattimesi",
+    "favorites": "suosikit",
+    "solved": "ratkaistut",
+    "starred": "vähintään kaksi valmista peliä",
+    "followed": "seuraamasi",
+    "packages": "paketit"
+  },
   "onlyFollowed": "Vain seuraamasi",
   "onlyPackages": "Vain paketit",
   "addFavorite": "Lisää suosikkeihin",
@@ -494,7 +502,9 @@
     "label": "Vihjeet",
     "switch": "Näytä vihjeet",
     "accountShare": "Tämä on yksi tili: sen kuvat, paketit ja pelit. Jaa tuo muut tänne.",
-    "following": "Nämä ovat seuraamasi tilit ja kuvat. Ne näkyvät etusivullasi."
+    "following": "Nämä ovat seuraamasi tilit ja kuvat. Ne näkyvät etusivullasi.",
+    "search": "Haku löytää tilit, luokat, kuvat ja paketit yhdestä kentästä.",
+    "searchBox": "Kirjoita vähintään kaksi kirjainta. Saat tilit, luokat, kuvat ja paketit yhdessä luettelossa: avaa jokin painamalla sitä."
   },
   "owner": {
     "links": "Linkit",
@@ -517,5 +527,18 @@
     "pictures": "Kuvat",
     "none": "Et seuraa vielä mitään. Paina Seuraa kuvassa tai tilin sivulla.",
     "theirs": "Seurataan tätä tiliä"
+  },
+  "search": "Haku",
+  "searchPage": {
+    "placeholder": "Tilit, luokat, kuvat ja paketit",
+    "clear": "Tyhjennä",
+    "failed": "Hakua ei voitu tehdä. Yritä uudelleen.",
+    "short": "Kirjoita vähintään kaksi kirjainta.",
+    "none": "Haulla “{{ text }}” ei löytynyt mitään.",
+    "accounts": "Tilit",
+    "categories": "Luokat",
+    "packages": "Paketit",
+    "pictures": "Kuvat",
+    "narrow": "Näytetään {{ shown }} / {{ total }}. Kirjoita lisää sanoja rajataksesi hakua."
   }
 }

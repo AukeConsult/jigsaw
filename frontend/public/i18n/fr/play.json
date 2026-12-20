@@ -60,7 +60,15 @@
   "solvedByYou": "Tu as résolu celui-ci",
   "roundsPlayed": "{{ count }} parties terminées",
   "onlyStarred": "Seulement les images avec deux parties terminées ou plus",
-  "showing": {"only": "Affichage limité à :", "filter": "votre filtre", "favorites": "favoris", "solved": "résolues", "starred": "deux parties terminées ou plus", "followed": "ce que vous suivez", "packages": "packs"},
+  "showing": {
+    "only": "Affichage limité à :",
+    "filter": "votre filtre",
+    "favorites": "favoris",
+    "solved": "résolues",
+    "starred": "deux parties terminées ou plus",
+    "followed": "ce que vous suivez",
+    "packages": "packs"
+  },
   "onlyFollowed": "Seulement ce que vous suivez",
   "onlyPackages": "Seulement les packs",
   "addFavorite": "Ajouter aux favoris",
@@ -494,7 +502,9 @@
     "label": "Conseils",
     "switch": "Afficher les conseils",
     "accountShare": "Voici un compte : ses images, ses paquets et ses parties. Partager envoie les autres ici.",
-    "following": "Voici les comptes et les images que vous suivez. Ils sont sur votre page d’accueil."
+    "following": "Voici les comptes et les images que vous suivez. Ils sont sur votre page d’accueil.",
+    "search": "La recherche trouve des comptes, des catégories, des images et des paquets dans un seul champ.",
+    "searchBox": "Écrivez au moins deux lettres. Vous obtenez comptes, catégories, images et paquets dans une seule liste : appuyez sur un élément pour l’ouvrir."
   },
   "owner": {
     "links": "Liens",
@@ -517,5 +527,18 @@
     "pictures": "Images",
     "none": "Vous ne suivez encore rien. Appuyez sur Suivre sur une image ou sur la page d’un compte.",
     "theirs": "Compte suivi"
+  },
+  "search": "Recherche",
+  "searchPage": {
+    "placeholder": "Comptes, catégories, images et paquets",
+    "clear": "Effacer",
+    "failed": "La recherche n’a pas pu être faite. Réessayez.",
+    "short": "Écrivez au moins deux lettres.",
+    "none": "Rien n’a été trouvé pour « {{ text }} ».",
+    "accounts": "Comptes",
+    "categories": "Catégories",
+    "packages": "Paquets",
+    "pictures": "Images",
+    "narrow": "{{ shown }} sur {{ total }} affichés. Écrivez davantage de mots pour affiner."
   }
 }

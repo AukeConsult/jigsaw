@@ -29,7 +29,7 @@ import { GuestStore, firestoreGuestStore, sweepGuests, takeGuestRouter } from ".
 import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
 import { PieceStore, firestorePieceStore, jigsawPiecesRouter } from "./jigsaw-pieces";
-import { JigsawSearch, Follows, JigsawIndex, AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions, Licenses } from "../models";
+import { JigsawSearch, Follows, JigsawIndex, AccountLimits, Anonymous, BoughtPackages, PackageItem, JIGSAW_INFO, JIGSAW_OFFERS, JIGSAW_PACKAGES, FeedItems, JigsawKinds, JigsawSettings, JigsawSpec, JigsawTexts, JigsawVisibilities, JIGSAW, JigsawUsers, JigsawUserSpec, UserLevels, JigsawInput, SHARE_PATH, PackageMoves, SEARCH_MAX_READ, Grades, JigsawFieldChange, FieldWrite, PictureVersions, Licenses } from "../models";
 import { UserStore, firestoreUserStore, jigsawUsersRouter } from "./jigsaw-users";
 import { LogonDeps, createLogons } from "../logons";
 import { PaymentDeps, createPayments } from "../payments";
@@ -327,6 +327,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   };
   // how many rounds have been played of each picture, for the star on its tile of the home page and the choice of the starred ones: one question over all the rounds, kept for a short while, since every page asks it
   const roundCounts = new TtlCache<ReadonlyMap<string, number>>(30_000, 1);
+  // the accounts that have a name, for the search of everything: read for each search otherwise, so kept for some seconds (a new name is found within them)
+  const namedAccounts = new TtlCache<JigsawUserSpec[]>(15_000, 1);
   // the rounds of a player over all the jigsaws, in one question: what the home page asks about the private pictures of others and the solved ones
   const roundsOf = async (userId: string) => (await plays.listOfUser(userId)).map((r) => ({ jigsawId: r.jigsawId, solved: r.play.status === "solved" }));
   // the tiles of the home page that are not pictures: information and offers each have a collection and routes of their own (an admin writes them; the AI makes the words of the other
@@ -401,7 +403,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     hasFeed,
     now: stores.now ?? Date.now,
     random: stores.random ?? Math.random,
-  }, () => roundCounts.get("all", () => plays.playedCounts()), followedBy, daily));
+  }, () => roundCounts.get("all", () => plays.playedCounts()), followedBy, daily, () => namedAccounts.get("all", () => users.list())));
   router.use("/jigsaw-daily", dailyRouter({ store: daily, search, isAdmin, now: stores.now ?? Date.now }));
   // a picture that was made, changed or deleted: what was read of the pictures is not used again, once the write is made
   const written = <T>(write: Promise<T>): Promise<T> => write.finally(() => (search.forget(), keptTiles.forget()));

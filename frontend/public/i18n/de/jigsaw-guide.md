@@ -6,6 +6,7 @@ Wähle, worüber du lesen möchtest. Die Taste **Hilfe** auf einer Seite öffnet
 
 - [Startseite](/play/info/help/list)
 - [Spiele](/play/info/help/rounds)
+- [Suche](/play/info/help/search)
 - [Herausforderung](/play/info/help/challenge)
 - [Bild und Spiele](/play/info/help/picture)
 - [Vor dem Puzzle](/play/info/help/round)

@@ -13,6 +13,7 @@ export const HELP_PAGES = [
   'picture',
   'round',
   'rounds',
+  'search',
   'challenge',
   'jigsaw',
   'package',

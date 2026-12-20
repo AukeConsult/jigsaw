@@ -60,7 +60,15 @@
   "solvedByYou": "Das hast du gelöst",
   "roundsPlayed": "{{ count }} fertige Spiele",
   "onlyStarred": "Nur Bilder mit mindestens zwei fertigen Spielen",
-  "showing": {"only": "Angezeigt wird nur:", "filter": "dein Filter", "favorites": "Favoriten", "solved": "gelöste", "starred": "zwei fertige Spiele oder mehr", "followed": "wem du folgst", "packages": "Pakete"},
+  "showing": {
+    "only": "Angezeigt wird nur:",
+    "filter": "dein Filter",
+    "favorites": "Favoriten",
+    "solved": "gelöste",
+    "starred": "zwei fertige Spiele oder mehr",
+    "followed": "wem du folgst",
+    "packages": "Pakete"
+  },
   "onlyFollowed": "Nur, wem du folgst",
   "onlyPackages": "Nur Pakete",
   "addFavorite": "Zu den Favoriten hinzufügen",
@@ -494,7 +502,9 @@
     "label": "Tipps",
     "switch": "Tipps zeigen",
     "accountShare": "Das ist ein Konto: seine Bilder, Pakete und Spiele. Teilen schickt andere hierher.",
-    "following": "Das sind die Konten und Bilder, denen du folgst. Sie sind auf deiner Startseite."
+    "following": "Das sind die Konten und Bilder, denen du folgst. Sie sind auf deiner Startseite.",
+    "search": "Die Suche findet Konten, Kategorien, Bilder und Pakete in einem Feld.",
+    "searchBox": "Schreibe mindestens zwei Buchstaben. Du bekommst Konten, Kategorien, Bilder und Pakete in einer Liste: Tippe auf einen Eintrag, um ihn zu öffnen."
   },
   "owner": {
     "links": "Links",
@@ -517,5 +527,18 @@
     "pictures": "Bilder",
     "none": "Du folgst noch nichts. Drücke bei einem Bild oder auf der Seite eines Kontos auf Folgen.",
     "theirs": "Du folgst diesem Konto"
+  },
+  "search": "Suche",
+  "searchPage": {
+    "placeholder": "Konten, Kategorien, Bilder und Pakete",
+    "clear": "Leeren",
+    "failed": "Die Suche konnte nicht ausgeführt werden. Versuche es noch einmal.",
+    "short": "Schreibe mindestens zwei Buchstaben.",
+    "none": "Zu „{{ text }}“ wurde nichts gefunden.",
+    "accounts": "Konten",
+    "categories": "Kategorien",
+    "packages": "Pakete",
+    "pictures": "Bilder",
+    "narrow": "{{ shown }} von {{ total }} werden angezeigt. Schreibe mehr von den Wörtern, um einzugrenzen."
   }
 }

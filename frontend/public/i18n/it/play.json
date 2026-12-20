@@ -60,7 +60,15 @@
   "solvedByYou": "Lo hai risolto",
   "roundsPlayed": "{{ count }} partite finite",
   "onlyStarred": "Solo immagini con due partite finite o più",
-  "showing": {"only": "Solo:", "filter": "il tuo filtro", "favorites": "preferiti", "solved": "risolte", "starred": "due partite finite o più", "followed": "ciò che segui", "packages": "pacchetti"},
+  "showing": {
+    "only": "Solo:",
+    "filter": "il tuo filtro",
+    "favorites": "preferiti",
+    "solved": "risolte",
+    "starred": "due partite finite o più",
+    "followed": "ciò che segui",
+    "packages": "pacchetti"
+  },
   "onlyFollowed": "Solo ciò che segui",
   "onlyPackages": "Solo pacchetti",
   "addFavorite": "Aggiungi ai preferiti",
@@ -494,7 +502,9 @@
     "label": "Suggerimenti",
     "switch": "Mostra suggerimenti",
     "accountShare": "Questo è un account: le sue immagini, i pacchetti e le partite. Condividi porta gli altri qui.",
-    "following": "Questi sono gli account e le immagini che segui. Sono nella tua pagina iniziale."
+    "following": "Questi sono gli account e le immagini che segui. Sono nella tua pagina iniziale.",
+    "search": "Cerca trova account, categorie, immagini e pacchetti in un solo campo.",
+    "searchBox": "Scrivi almeno due lettere. Ottieni account, categorie, immagini e pacchetti in un unico elenco: tocca una voce per aprirla."
   },
   "owner": {
     "links": "Link",
@@ -517,5 +527,18 @@
     "pictures": "Immagini",
     "none": "Non segui ancora nulla. Premi Segui su un’immagine o sulla pagina di un account.",
     "theirs": "Segui questo account"
+  },
+  "search": "Cerca",
+  "searchPage": {
+    "placeholder": "Account, categorie, immagini e pacchetti",
+    "clear": "Cancella",
+    "failed": "Non è stato possibile fare la ricerca. Riprova.",
+    "short": "Scrivi almeno due lettere.",
+    "none": "Non è stato trovato nulla per «{{ text }}».",
+    "accounts": "Account",
+    "categories": "Categorie",
+    "packages": "Pacchetti",
+    "pictures": "Immagini",
+    "narrow": "Mostrati {{ shown }} di {{ total }}. Scrivi più parole per restringere."
   }
 }

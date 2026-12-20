@@ -6,6 +6,7 @@ Kies waarover je wilt lezen. De knop **Help** op een pagina opent de hulp van di
 
 - [Startpagina](/play/info/help/list)
 - [Spellen](/play/info/help/rounds)
+- [Zoeken](/play/info/help/search)
 - [Uitdaging](/play/info/help/challenge)
 - [Afbeelding en spellen](/play/info/help/picture)
 - [Vóór de puzzel](/play/info/help/round)
