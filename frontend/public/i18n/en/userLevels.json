@@ -42,6 +42,26 @@
     "front": "Front page"
   },
   "backToApp": "Back to the app",
+  "daily": {
+    "title": "Daily picture",
+    "intro": "Choose the picture, the number of pieces and the difficulty for a day, today or later. A day has one choice at most. A day with none gets a picture of class A by chance.",
+    "chosen": "Chosen days",
+    "today": "Today",
+    "gone": "This picture cannot be found.",
+    "change": "Change",
+    "remove": "Remove",
+    "none": "Nothing is chosen. A day with no choice gets a picture of class A by chance.",
+    "choose": "Choose for a day",
+    "date": "Day",
+    "search": "Find a picture",
+    "find": "Find",
+    "noMatch": "No picture found.",
+    "pieces": "Pieces",
+    "difficulty": "Difficulty",
+    "save": "Save the daily picture",
+    "couldNotRead": "Could not read the choices.",
+    "couldNotSave": "Could not save the choice."
+  },
   "review": {
     "title": "Review",
     "intro": "Put on the front page what should be shown there. The rest stays Public: others still find it.",

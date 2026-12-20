@@ -2,6 +2,10 @@
 
 Toque numa imagem para jogar com ela. Os pequenos botões por cima das imagens formam dois grupos: o primeiro escolhe **que** imagens vê, o segundo **como** se apresentam.
 
+## A imagem do dia
+
+No topo está a imagem do dia, a mesma para todos e nova a cada dia. Ela aparece com as peças que terá, e **Jogar a imagem do dia** começa logo um jogo com um número fixo de peças e dificuldade média. **Ocultar** a remove até você abrir a página de novo.
+
 ## Que imagens vê
 
 Prima um botão para o ligar, e outra vez para o desligar. Enquanto um estiver ligado, a moldura do grupo fica acesa e uma linha por baixo diz o que está a ver. Com vários ligados, vê apenas o que cumpre todos.

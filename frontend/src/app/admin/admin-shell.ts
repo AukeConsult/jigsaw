@@ -25,6 +25,7 @@ import { Home } from '../home/home';
             <a class="nav-link" routerLink="/jigsaw" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" [title]="t('userLevels.title') || 'Account levels'"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i><span class="fit-label">{{ t('userLevels.title') || 'Account levels' }}</span></a>
             @if (users.isAdmin()) {
               <a class="nav-link" routerLink="/jigsaw/review" routerLinkActive="active" [title]="t('userLevels.review.title') || 'Review'"><i class="bi bi-house-check me-1" aria-hidden="true"></i><span class="fit-label">{{ t('userLevels.review.title') || 'Review' }}</span></a>
+              <a class="nav-link" routerLink="/jigsaw/daily" routerLinkActive="active" [title]="t('userLevels.daily.title') || 'Daily picture'"><i class="bi bi-calendar-event me-1" aria-hidden="true"></i><span class="fit-label">{{ t('userLevels.daily.title') || 'Daily picture' }}</span></a>
               <a class="nav-link" routerLink="/jigsaw/ai-use" routerLinkActive="active" [title]="t('jigsawUser.aiUsage') || 'AI use'"><i class="bi bi-stars me-1" aria-hidden="true"></i><span class="fit-label">{{ t('jigsawUser.aiUsage') || 'AI use' }}</span></a>
             }
           </div>

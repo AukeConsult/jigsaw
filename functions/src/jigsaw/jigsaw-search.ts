@@ -91,10 +91,12 @@ export function jigsawSearchRouter(
   /** how many rounds have been played of each picture: the star on its tile, and the choice of only those */
   playedCounts?: FeedSources["playedCounts"],
   follows?: FeedSources["follows"],
+  /** what an admin chose for the daily picture */
+  daily?: FeedSources["daily"],
 ): express.Router {
   const router = apiRouter();
   // what a person finds, how it is filtered, ordered and paged is the engine's (`FeedEngine`): the routes only read the question and send its answer
-  const engine = new FeedEngine({ search: store, favorites, follows, roundsOf, packagesOf, isAdmin, playedCounts }, tileSources);
+  const engine = new FeedEngine({ search: store, favorites, follows, roundsOf, packagesOf, isAdmin, playedCounts, daily }, tileSources);
   // the jigsaws of the user who asks (`X-Jigsaw-User`), all of them also the private and the hidden ones, with words, a choice of who sees them, an order and a page: the page where a
   // user looks after their jigsaws (up to `SEARCH_MAX_READ` of them are read); 401 without the header
   router.get("/mine", async (req, res) => {
@@ -135,6 +137,11 @@ export function jigsawSearchRouter(
     const { account } = req.query;
     if (!isAccount(account)) return bad(res, NOT_AN_ACCOUNT);
     res.json(await engine.home(askerOf(req), withCountries(parsed.query), account));
+  });
+  // the daily picture: one for everybody, the same all day (UTC); `language` trims its words to that language; no picture when none may be
+  router.get("/daily", async (req, res) => {
+    const { language } = req.query;
+    res.json(await engine.daily(tileSources?.now() ?? Date.now(), typeof language === "string" && language ? language : undefined));
   });
   return router;
 }

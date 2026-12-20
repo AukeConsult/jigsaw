@@ -2,6 +2,10 @@
 
 Tryck på en bild för att spela den. De små knapparna ovanför bilderna finns i två grupper: den första väljer **vilka** bilder du ser, den andra **hur** de ser ut.
 
+## Dagens bild
+
+Överst står dagens bild, densamma för alla och ny varje dag. Den visas med de bitar den får, och **Spela dagens bild** startar ett spel direkt med ett fast antal bitar och medelsvår nivå. **Dölj** tar bort den tills du öppnar sidan igen.
+
 ## Vilka bilder du ser
 
 Tryck på en knapp för att slå på den, och en gång till för att slå av den. Medan en är på lyser ramen runt gruppen, och en rad under säger vad du ser. Är flera på ser du bara det som passar alla.

@@ -22,6 +22,13 @@
   "jigsaws": "Billeder",
   "originalNotice": "Alle offentlige billeder i Karin's jigsaw skal være udgiverens egne originaler. AI-genererede billeder er kun tilladt, når det er tydeligt angivet.",
   "loading": "Læser billeder…",
+  "daily": {
+    "title": "Dagens billede",
+    "play": "Spil dagens billede",
+    "pieces": "{{count}} brikker",
+    "skip": "Skjul",
+    "done": "Du har løst dette billede."
+  },
   "loadFailed": "Kunne ikke indlæse billederne.",
   "more": "Vis flere",
   "allRounds": "Alle spil",

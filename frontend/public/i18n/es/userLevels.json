@@ -42,6 +42,26 @@
     "front": "Portada"
   },
   "backToApp": "Volver a la aplicación",
+  "daily": {
+    "title": "Imagen del día",
+    "intro": "Elige la imagen, el número de piezas y la dificultad para un día, hoy o más adelante. Un día tiene como máximo una elección. Un día sin elección recibe al azar una imagen de clase A.",
+    "chosen": "Días elegidos",
+    "today": "Hoy",
+    "gone": "No se encuentra esta imagen.",
+    "change": "Cambiar",
+    "remove": "Quitar",
+    "none": "No hay nada elegido. Un día sin elección recibe al azar una imagen de clase A.",
+    "choose": "Elegir para un día",
+    "date": "Día",
+    "search": "Buscar una imagen",
+    "find": "Buscar",
+    "noMatch": "No se encontró ninguna imagen.",
+    "pieces": "Piezas",
+    "difficulty": "Dificultad",
+    "save": "Guardar la imagen del día",
+    "couldNotRead": "No se pudieron leer las elecciones.",
+    "couldNotSave": "No se pudo guardar la elección."
+  },
   "review": {
     "title": "Revisión",
     "intro": "Pon en la portada lo que deba mostrarse allí. El resto sigue como pública: otros la encuentran igualmente.",

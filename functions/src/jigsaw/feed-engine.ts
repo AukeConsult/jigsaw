@@ -1,6 +1,7 @@
-import { FeedItem, FeedItemData, FeedItems, Grades, HomeFeed, HomeShake, JigsawVisibilities, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawTexts, BoughtPackages, PackageItem, SEARCH_MAX_READ, Followed, Follows, MapPins } from "../models";
+import { DailyPictures, PlayChoice, FeedItem, FeedItemData, FeedItems, Grades, HomeFeed, HomeShake, JigsawVisibilities, JigsawFacets, JigsawQuery, JigsawSearch, JigsawSummary, JigsawTexts, BoughtPackages, PackageItem, SEARCH_MAX_READ, Followed, Follows, MapPins } from "../models";
 import { PackagePictures, sentTile, withPictureLocations } from "./jigsaw-feed";
 import type { JigsawSearchStore } from "./jigsaw-search";
+import type { DailyStore } from "./daily-store";
 
 /** What the engine reads about the pictures and the person who asks. */
 export interface FeedSources {
@@ -17,6 +18,8 @@ export interface FeedSources {
   packagesOf(userId: string | undefined): Promise<{ got: ReadonlySet<string>; made: ReadonlySet<string> }>;
   /** how many rounds have been played of each picture, those with none left out (none: the tiles carry no number, and nothing is starred) */
   playedCounts?(): Promise<ReadonlyMap<string, number>>;
+  /** what an admin chose for the daily picture (none: it is always by chance) */
+  daily?: Pick<DailyStore, "get">;
 }
 
 /** What the engine reads about the other tiles of the home page. */
@@ -121,6 +124,19 @@ export class FeedEngine {
       found.filter((p) => p.matchesFilter(anywhere, reached.has(p.id))).map((p) => p.places),
     );
     return { ...HomeFeed.counted(JigsawSearch.facets(listed, query, added), found, query, reached), pins };
+  }
+
+  /**
+   * **The daily picture** (`DailyPictures`): the same for everybody, so it does not depend on who asks. What an admin chose for the day, else one by chance. Sent as any public picture is, without its class, and with the
+   * words only in the language asked for, and with the cut it is played with. Nothing is stored here: the pictures are the ones the search keeps for some seconds, and the day is the service's own (`now`).
+   */
+  async daily(now: number, language?: string): Promise<{ picture?: JigsawSummary; choice?: PlayChoice }> {
+    const day = DailyPictures.dayOf(now);
+    const [pictures, entry] = await Promise.all([this.sources.search.load(), this.sources.daily?.get(day)]);
+    const chosen = DailyPictures.of(pictures, day, entry);
+    if (!chosen) return {};
+    const picture = Grades.without(chosen.picture);
+    return { picture: language ? JigsawTexts.inLanguage(picture, language) : picture, choice: chosen.choice };
   }
 
   /** The packages that are there because their account is followed. */

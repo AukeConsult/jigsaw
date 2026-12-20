@@ -42,6 +42,26 @@
     "front": "Page d’accueil"
   },
   "backToApp": "Retour à l’application",
+  "daily": {
+    "title": "Image du jour",
+    "intro": "Choisissez l'image, le nombre de pièces et la difficulté pour un jour, aujourd'hui ou plus tard. Un jour a au plus un choix. Un jour sans choix reçoit au hasard une image de classe A.",
+    "chosen": "Jours choisis",
+    "today": "Aujourd'hui",
+    "gone": "Cette image est introuvable.",
+    "change": "Modifier",
+    "remove": "Retirer",
+    "none": "Rien n'est choisi. Un jour sans choix reçoit au hasard une image de classe A.",
+    "choose": "Choisir pour un jour",
+    "date": "Jour",
+    "search": "Trouver une image",
+    "find": "Chercher",
+    "noMatch": "Aucune image trouvée.",
+    "pieces": "Pièces",
+    "difficulty": "Difficulté",
+    "save": "Enregistrer l'image du jour",
+    "couldNotRead": "Impossible de lire les choix.",
+    "couldNotSave": "Impossible d'enregistrer le choix."
+  },
   "review": {
     "title": "Contrôle",
     "intro": "Mettez sur la page d’accueil ce qui doit y être montré. Le reste demeure publique : d’autres le trouvent quand même.",

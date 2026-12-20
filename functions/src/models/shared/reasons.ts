@@ -16,6 +16,8 @@ export const REASONS = {
   needAccount: 'Only an account can do this: choose or make an account first.',
   publisherOnly: 'Only a publisher or an admin can do this.',
   adminOnly: 'Only an admin can do this.',
+  dailyPast: 'A day that is past cannot be chosen.',
+  dailyPicture: 'The daily picture is a picture on the front page that is in no package.',
   ownerChange: 'Only the owner of a jigsaw can change it.',
   itsOwnerChange: 'Only its owner can change it.',
   itsOwnerDelete: 'Only its owner can delete it.',

@@ -2,6 +2,10 @@
 
 Press a picture to play it. The small buttons above the pictures come in two groups: the first chooses **which** pictures you see, the second **how** they look.
 
+## The daily picture
+
+At the top is the picture of the day, the same for everybody and new every day. It is shown with the pieces it will have, and **Play the daily picture** starts a game at once with a set number of pieces and medium difficulty. **Hide** takes it away until you open the page again.
+
 ## Which pictures you see
 
 Press a button to turn it on, and again to turn it off. While one is on, the frame of the group is lit and a line under it says what you are seeing. With several on, you see only what fits all of them.

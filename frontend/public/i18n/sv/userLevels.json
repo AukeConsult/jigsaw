@@ -42,6 +42,26 @@
     "front": "Förstasidan"
   },
   "backToApp": "Tillbaka till appen",
+  "daily": {
+    "title": "Dagens bild",
+    "intro": "Välj bild, antal bitar och svårighetsgrad för en dag, i dag eller senare. En dag har högst ett val. En dag utan val får en bild i klass A genom lottning.",
+    "chosen": "Valda dagar",
+    "today": "I dag",
+    "gone": "Den här bilden hittas inte.",
+    "change": "Ändra",
+    "remove": "Ta bort",
+    "none": "Inget är valt. En dag utan val får en bild i klass A genom lottning.",
+    "choose": "Välj för en dag",
+    "date": "Dag",
+    "search": "Hitta en bild",
+    "find": "Hitta",
+    "noMatch": "Ingen bild hittades.",
+    "pieces": "Bitar",
+    "difficulty": "Svårighetsgrad",
+    "save": "Spara dagens bild",
+    "couldNotRead": "Kunde inte läsa valen.",
+    "couldNotSave": "Kunde inte spara valet."
+  },
   "review": {
     "title": "Granskning",
     "intro": "Lägg på förstasidan det som ska visas där. Resten förblir offentligt: andra hittar det ändå.",

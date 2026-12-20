@@ -42,6 +42,26 @@
     "front": "Startpagina"
   },
   "backToApp": "Terug naar de app",
+  "daily": {
+    "title": "Afbeelding van de dag",
+    "intro": "Kies de afbeelding, het aantal stukjes en de moeilijkheid voor een dag, vandaag of later. Een dag heeft hooguit één keuze. Een dag zonder keuze krijgt willekeurig een afbeelding van klasse A.",
+    "chosen": "Gekozen dagen",
+    "today": "Vandaag",
+    "gone": "Deze afbeelding is niet te vinden.",
+    "change": "Wijzigen",
+    "remove": "Verwijderen",
+    "none": "Er is niets gekozen. Een dag zonder keuze krijgt willekeurig een afbeelding van klasse A.",
+    "choose": "Kies voor een dag",
+    "date": "Dag",
+    "search": "Zoek een afbeelding",
+    "find": "Zoeken",
+    "noMatch": "Geen afbeelding gevonden.",
+    "pieces": "Stukjes",
+    "difficulty": "Moeilijkheid",
+    "save": "Afbeelding van de dag opslaan",
+    "couldNotRead": "De keuzes konden niet worden gelezen.",
+    "couldNotSave": "De keuze kon niet worden opgeslagen."
+  },
   "review": {
     "title": "Controle",
     "intro": "Zet op de startpagina wat daar te zien moet zijn. De rest blijft openbaar: anderen vinden het toch.",

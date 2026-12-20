@@ -42,6 +42,26 @@
     "front": "Forsiden"
   },
   "backToApp": "Tilbake til appen",
+  "daily": {
+    "title": "Dagens bilde",
+    "intro": "Velg bilde, antall brikker og vanskelighetsgrad for en dag, i dag eller senere. En dag har høyst ett valg. En dag uten valg får et bilde i klasse A ved loddtrekning.",
+    "chosen": "Valgte dager",
+    "today": "I dag",
+    "gone": "Dette bildet finnes ikke.",
+    "change": "Endre",
+    "remove": "Fjern",
+    "none": "Ingenting er valgt. En dag uten valg får et bilde i klasse A ved loddtrekning.",
+    "choose": "Velg for en dag",
+    "date": "Dag",
+    "search": "Finn et bilde",
+    "find": "Finn",
+    "noMatch": "Fant ingen bilder.",
+    "pieces": "Brikker",
+    "difficulty": "Vanskelighetsgrad",
+    "save": "Lagre dagens bilde",
+    "couldNotRead": "Kunne ikke lese valgene.",
+    "couldNotSave": "Kunne ikke lagre valget."
+  },
   "review": {
     "title": "Gjennomgang",
     "intro": "Legg på forsiden det som skal vises der. Resten forblir offentlig: andre finner det likevel.",

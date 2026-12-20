@@ -9,6 +9,8 @@
   "needAccount": "Może to zrobić tylko konto: najpierw wybierz lub załóż konto.",
   "publisherOnly": "Może to zrobić tylko wydawca lub admin.",
   "adminOnly": "Może to zrobić tylko admin.",
+  "dailyPast": "Nie można wybrać dnia, który już minął.",
+  "dailyPicture": "Obraz dnia musi być obrazem ze strony głównej, który nie jest w żadnym pakiecie.",
   "ownerChange": "Układankę może zmienić tylko jej właściciel.",
   "itsOwnerChange": "Może to zmienić tylko właściciel.",
   "itsOwnerDelete": "Może to usunąć tylko właściciel.",

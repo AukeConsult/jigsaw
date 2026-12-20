@@ -2,6 +2,10 @@
 
 Tippe auf ein Bild, um es zu spielen. Die kleinen Tasten über den Bildern bilden zwei Gruppen: Die erste wählt, **welche** Bilder du siehst, die zweite, **wie** sie aussehen.
 
+## Das Bild des Tages
+
+Ganz oben steht das Bild des Tages, für alle dasselbe und jeden Tag neu. Es wird mit den Teilen gezeigt, die es bekommt, und **Das Bild des Tages spielen** startet sofort ein Spiel mit fester Teilezahl und mittlerer Schwierigkeit. **Ausblenden** blendet es aus, bis du die Seite neu öffnest.
+
 ## Welche Bilder du siehst
 
 Drücke eine Taste, um sie einzuschalten, und noch einmal, um sie auszuschalten. Solange eine an ist, leuchtet der Rahmen um die Gruppe, und eine Zeile darunter sagt, was du siehst. Sind mehrere an, siehst du nur, was zu allen passt.

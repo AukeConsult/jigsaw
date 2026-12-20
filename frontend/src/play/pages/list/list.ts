@@ -23,6 +23,7 @@ import { Funnel } from '../../components/funnel/funnel';
 import { MapSwitch } from '../../../app/jigsaw/map-switch/map-switch';
 import { PlayHomeMap } from '../../components/home-map/home-map';
 import { ListView } from '../../list-view';
+import { DailyPicture } from '../../components/daily-picture/daily-picture';
 
 /**
  * The page of the route `/list`, the home page: the picture list, as the cards of the jigsaws, newest first (the component `play-cards`), with **quick choices above it, only icons: the heart that lists only the favorites (`app-favorites-switch`), the green check that lists only the solved ones (`app-solved-switch`), the star (`app-starred-switch`), the bookmark that lists only what is followed (`app-followed-switch`), the box that lists only the packages (`app-packages-switch`), how much the tiles tell (`app-tile-details-switch`), the tile size (`app-tile-size-switch`), the funnel that opens the filter as a dropdown under them (`play-filter-choices`, the same choices as the Filter page; open or closed is kept on the device, `play.filterOpen`) and the map of where the pictures and packages are, opened under them the same way (`play-home-map`, `play.mapOpen`)**, and, on the top, **the band of the rounds that are going** (`app-my-rounds`: only the rounds that are
@@ -31,12 +32,16 @@ import { ListView } from '../../list-view';
  */
 @Component({
   selector: 'play-list',
-  imports: [TranslocoDirective, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch, ShowingOnly, Funnel, MapSwitch, PlayHomeMap],
+  imports: [TranslocoDirective, DailyPicture, PlayCards, MyRounds, PlayHomePanel, OriginalNotice, TileSizeSwitch, TileDetailsSwitch, PlayFilterChoices, FavoritesSwitch, SolvedSwitch, StarredSwitch, FollowedSwitch, PackagesSwitch, ShowingOnly, Funnel, MapSwitch, PlayHomeMap],
   providers: [provideTranslocoScope('play')],
   host: { class: 'd-block' },
   template: `
     <app-my-rounds />
     <main class="container-fluid page-margin" *transloco="let t">
+      <!-- the daily picture, on top of the feed (not while a choice above the list narrows it: it is a welcome, not a part of the list) -->
+      @if (!filtering()) {
+        <play-daily-picture />
+      }
       <section class="mb-4" [attr.aria-label]="t('play.jigsaws') || 'Jigsaws'">
         <!-- everybody knows these are jigsaws: the heading is only for a screen reader -->
         <h2 class="visually-hidden">{{ t('play.jigsaws') || 'Jigsaws' }}</h2>

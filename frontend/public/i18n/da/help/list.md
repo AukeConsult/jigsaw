@@ -2,6 +2,10 @@
 
 Tryk på et billede for at spille det. De små knapper over billederne er i to grupper: den første vælger, **hvilke** billeder du ser, den anden **hvordan** de ser ud.
 
+## Dagens billede
+
+Øverst står dagens billede, det samme for alle og nyt hver dag. Det vises med de brikker, det får, og **Spil dagens billede** starter et spil med det samme med et fast antal brikker og middel sværhedsgrad. **Skjul** fjerner det, indtil du åbner siden igen.
+
 ## Hvilke billeder du ser
 
 Tryk på en knap for at slå den til, og igen for at slå den fra. Mens en er slået til, lyser rammen om gruppen, og en linje under den siger, hvad du ser. Er flere slået til, ser du kun det, der passer til dem alle.

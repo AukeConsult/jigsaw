@@ -54,6 +54,7 @@ export * from './anonymous';
 export * from './default-preferences';
 export * from './package-move';
 export * from './grade';
+export * from './daily-picture';
 export * from './field-change';
 export * from './payment';
 export * from './reasons';

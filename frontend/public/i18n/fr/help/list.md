@@ -2,6 +2,10 @@
 
 Touche une image pour jouer avec elle. Les petits boutons au-dessus des images forment deux groupes : le premier choisit **quelles** images tu vois, le second **comment** elles se présentent.
 
+## L'image du jour
+
+En haut se trouve l'image du jour, la même pour tout le monde et nouvelle chaque jour. Elle est montrée avec les pièces qu'elle aura, et **Jouer l'image du jour** lance tout de suite une partie avec un nombre de pièces fixe et une difficulté moyenne. **Masquer** la masque jusqu'à ce que vous rouvriez la page.
+
 ## Quelles images tu vois
 
 Appuie sur un bouton pour l’activer, et encore pour le désactiver. Tant que l’un est actif, le cadre du groupe est allumé et une ligne en dessous dit ce que tu vois. Avec plusieurs actifs, tu ne vois que ce qui répond à tous.

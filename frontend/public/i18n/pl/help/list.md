@@ -2,6 +2,10 @@
 
 Dotknij obrazka, aby w niego zagrać. Małe przyciski nad obrazkami tworzą dwie grupy: pierwsza wybiera, **które** obrazki widzisz, druga, **jak** wyglądają.
 
+## Obraz dnia
+
+Na górze jest obraz dnia, taki sam dla wszystkich i nowy każdego dnia. Pokazany jest z elementami, które dostanie, a **Zagraj w obraz dnia** od razu zaczyna grę ze stałą liczbą elementów i średnim poziomem trudności. **Ukryj** ukrywa go do czasu, aż otworzysz stronę ponownie.
+
 ## Które obrazki widzisz
 
 Naciśnij przycisk, aby go włączyć, i ponownie, aby wyłączyć. Dopóki któryś jest włączony, ramka wokół grupy się świeci, a wiersz pod nią mówi, co widzisz. Gdy włączonych jest kilka, widzisz tylko to, co pasuje do wszystkich.

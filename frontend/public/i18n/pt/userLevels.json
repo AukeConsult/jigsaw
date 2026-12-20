@@ -42,6 +42,26 @@
     "front": "Página inicial"
   },
   "backToApp": "Voltar à aplicação",
+  "daily": {
+    "title": "Imagem do dia",
+    "intro": "Escolha a imagem, o número de peças e a dificuldade para um dia, hoje ou mais tarde. Um dia tem no máximo uma escolha. Um dia sem escolha recebe ao acaso uma imagem de classe A.",
+    "chosen": "Dias escolhidos",
+    "today": "Hoje",
+    "gone": "Não foi possível encontrar esta imagem.",
+    "change": "Alterar",
+    "remove": "Remover",
+    "none": "Nada foi escolhido. Um dia sem escolha recebe ao acaso uma imagem de classe A.",
+    "choose": "Escolher para um dia",
+    "date": "Dia",
+    "search": "Encontrar uma imagem",
+    "find": "Procurar",
+    "noMatch": "Nenhuma imagem encontrada.",
+    "pieces": "Peças",
+    "difficulty": "Dificuldade",
+    "save": "Guardar a imagem do dia",
+    "couldNotRead": "Não foi possível ler as escolhas.",
+    "couldNotSave": "Não foi possível guardar a escolha."
+  },
   "review": {
     "title": "Revisão",
     "intro": "Ponha na página inicial o que deve ser mostrado lá. O resto continua pública: outros encontram-na na mesma.",

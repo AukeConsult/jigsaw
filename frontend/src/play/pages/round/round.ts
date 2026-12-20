@@ -37,7 +37,7 @@ import { refusalText } from '../../../app/core/reason';
  * - A **ready jigsaw** (cut already) is looked at first: its picture, what is told about it, and a button that opens the puzzle: Start the round, Continue (a round is going) or Look (it is solved: a jigsaw is not played twice).
  * **The owner of the picture, and an admin, have Edit or delete on top**: the page of the picture (`/play/mine/picture/:id?from=round`), which comes back here.
  * **The name, the picture and the facts about it** (shown or hidden) are the component `play-view-picture`, on top in every version of the page.
- * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). **Started from the feed of an account (`?feed=1`), the picture is followed too** (`followFromFeed`). **Somebody sent away to log in or make an account comes back with `?take=1` and the choice in the address, and the round starts at once** (`startIfSent`, `Plays.choiceQuery`/`choiceFromQuery`). A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
+ * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). **Started from the feed of an account (`?feed=1`), the picture is followed too** (`followFromFeed`). **Somebody sent away to log in or make an account comes back with `?take=1` and the choice in the address, and the round starts at once** (`startIfSent`, `Plays.choiceQuery`/`choiceFromQuery`); **the daily picture of the home page leads here the same way, also for somebody with no account yet, who is asked first whether they have one**. A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
  */
 @Component({
   selector: 'play-round',
@@ -109,14 +109,16 @@ export class PlayRound implements OnInit {
    */
   private async startIfSent(): Promise<void> {
     const jigsaw = this.jigsaw();
-    if (!this.address.queryParamMap.get('take') || !jigsaw || !this.users.acting()) return;
-    await this.goOn(this.state() === 'choose' ? Plays.choiceFromQuery(jigsaw, Object.fromEntries(this.address.queryParamMap.keys.map((key) => [key, this.address.queryParamMap.get(key)]))) ?? undefined : undefined);
+    const acting = !!this.users.acting();
+    // nobody plays yet (the daily picture of the home page leads here with its choice in the address): a picture starts all the same, and the start asks first whether they have an account, as every start does
+    if (!this.address.queryParamMap.get('take') || !jigsaw || (!acting && this.state() !== 'choose')) return;
+    await this.goOn(this.state() === 'choose' ? Plays.choiceFromQuery(jigsaw, Object.fromEntries(this.address.queryParamMap.keys.map((key) => [key, this.address.queryParamMap.get(key)]))) ?? undefined : undefined, acting);
   }
 
-  /** A ready jigsaw that is not solved is opened; a picture starts with the choice that waits, when there is one. */
-  private async goOn(choice?: PlayChoice): Promise<void> {
+  /** A ready jigsaw that is not solved is opened; a picture starts with the choice that waits, when there is one (`answered`: the question whether they have an account is not asked again). */
+  private async goOn(choice?: PlayChoice, answered = true): Promise<void> {
     if (this.state() === 'choose') {
-      if (choice) await this.start(choice, true);
+      if (choice) await this.start(choice, answered);
     } else if (this.state() === 'view' && this.played() !== 'solved') {
       await this.openPuzzle(true);
     }

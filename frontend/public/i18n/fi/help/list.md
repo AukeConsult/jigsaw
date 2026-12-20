@@ -2,6 +2,10 @@
 
 Napauta kuvaa pelataksesi sitä. Kuvien yläpuolella olevat pienet painikkeet ovat kahdessa ryhmässä: ensimmäinen valitsee, **mitkä** kuvat näet, toinen, **miltä** ne näyttävät.
 
+## Päivän kuva
+
+Ylhäällä on päivän kuva, sama kaikille ja uusi joka päivä. Se näytetään palasineen, ja **Pelaa päivän kuva** aloittaa heti pelin kiinteällä palamäärällä ja keskivaikealla tasolla. **Piilota** piilottaa sen, kunnes avaat sivun uudelleen.
+
 ## Mitkä kuvat näet
 
 Paina painiketta ottaaksesi sen käyttöön ja uudelleen poistaaksesi sen käytöstä. Kun jokin on päällä, ryhmän kehys korostuu ja sen alla oleva rivi kertoo, mitä näet. Jos useita on päällä, näet vain sen, mikä sopii niihin kaikkiin.

@@ -350,3 +350,23 @@ export function memoryCodes(): LinkCodeStore {
     removeOf,
   };
 }
+
+/** what an admin chose for the daily picture, in memory (one for each date, as the real store keeps it) */
+export function memoryDaily(): import("../src/jigsaw/daily-store").DailyStore & { all: Map<string, import("../src/models").DailyEntry> } {
+  const all = new Map<string, import("../src/models").DailyEntry>();
+  return {
+    all,
+    async get(date) {
+      return all.get(date) ?? null;
+    },
+    async from(date) {
+      return [...all.values()].filter((e) => e.date >= date).sort((a, b) => (a.date < b.date ? -1 : 1));
+    },
+    async put(entry) {
+      all.set(entry.date, entry);
+    },
+    async remove(date) {
+      return all.delete(date);
+    },
+  };
+}

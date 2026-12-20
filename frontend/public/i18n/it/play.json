@@ -22,6 +22,13 @@
   "jigsaws": "Immagini",
   "originalNotice": "Tutte le immagini pubbliche di Karin's jigsaw devono essere originali di chi le pubblica. Le immagini generate con l’IA sono ammesse solo se indicato chiaramente.",
   "loading": "Lettura delle immagini…",
+  "daily": {
+    "title": "Immagine del giorno",
+    "play": "Gioca l'immagine del giorno",
+    "pieces": "{{count}} pezzi",
+    "skip": "Nascondi",
+    "done": "Hai risolto questa immagine."
+  },
   "loadFailed": "Impossibile caricare le immagini.",
   "more": "Mostra altro",
   "allRounds": "Partite",

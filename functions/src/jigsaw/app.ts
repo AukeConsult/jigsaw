@@ -4,6 +4,7 @@ import express from "express";
 import { JigsawStore, jigsawListRouter, firestoreJigsawStore, summarized } from "../common/jigsaw-list";
 import { SummaryStore, firestoreSummaries } from "./summaries";
 import { JigsawSearchStore, firestoreJigsawSearch, jigsawSearchRouter } from "./jigsaw-search";
+import { DailyStore, dailyRouter, firestoreDaily } from "./daily-store";
 import { FavoriteStore, firestoreFavoriteStore, jigsawFavoritesRouter } from "./jigsaw-favorites";
 import { FollowStore, firestoreFollowStore, jigsawFollowsRouter } from "./jigsaw-follows";
 import { BoughtStore, boughtPackages, boughtRouter, firestoreBoughtStore } from "./jigsaw-bought";
@@ -52,7 +53,7 @@ const PURGE_AT_ONCE = 10;
 export const JIGSAW_API = "/jigsaw/api";
 
 /** The Express app behind the `jigsawApi` Cloud Function (also used directly by the tests): the jigsaws, their pieces and pictures, the users and their plays. */
-export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; siteIcons?: SiteIconFetcher; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; summaries?: SummaryStore; favorites?: FavoriteStore; follows?: FollowStore; feedInfo?: FeedStore; postBodies?: PostBodyStore; postImages?: PostImageStore; bodyTranslator?: BodyTranslator; bodyBudgetMs?: number; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; geocoder?: Geocoder; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; payments?: PaymentDeps; now?: () => number; random?: () => number } = {}): express.Express {
+export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: ImageStore; jigsawOriginals?: ImageStore; jigsawThumbs?: ThumbStore; accountPictures?: ImageStore; siteIcons?: SiteIconFetcher; jigsawPieces?: PieceStore; jigsawSearch?: JigsawSearchStore; daily?: DailyStore; summaries?: SummaryStore; favorites?: FavoriteStore; follows?: FollowStore; feedInfo?: FeedStore; postBodies?: PostBodyStore; postImages?: PostImageStore; bodyTranslator?: BodyTranslator; bodyBudgetMs?: number; feedOffers?: FeedStore; feedPackages?: FeedStore; packagePictures?: PackagePictures; bought?: BoughtStore; translator?: Translator; classifier?: Classifier; geocoder?: Geocoder; tokenUsage?: TokenUsageStore; jigsawExists?: (id: string) => Promise<boolean>; plays?: PlayStore; challenges?: ChallengeStore; users?: UserStore; logons?: LogonDeps; shareSecret?: SecretSource; site?: string; shareCard?: (picture: Buffer) => Promise<Buffer>; guests?: GuestStore; levels?: Levels; payments?: PaymentDeps; now?: () => number; random?: () => number } = {}): express.Express {
   const app = express();
   app.use(cors({ origin: ALLOWED_ORIGINS }));
   // **an answer is asked about every time, unless its route says otherwise** (the pictures, the pages of a posted link): said here, since Hosting passes on what the function says (its header rules leave the API alone)
@@ -273,6 +274,7 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // looking for jigsaws by category, size, difficulty, language, owner and words, and the counts of each choice: over all the jigsaws, read in one question and kept for a few seconds
   // (before the routes of one jigsaw)
   const search = stores.jigsawSearch ?? firestoreJigsawSearch(JIGSAW, undefined, undefined, summaries);
+  const daily = stores.daily ?? firestoreDaily();
   // the places that pictures everybody sees have (`NO/Lofoten`): told to the AI, so that it writes a place as it is written already
   const places = async (): Promise<string[]> => {
     const found = await search.load();
@@ -399,7 +401,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
     hasFeed,
     now: stores.now ?? Date.now,
     random: stores.random ?? Math.random,
-  }, () => roundCounts.get("all", () => plays.playedCounts()), followedBy));
+  }, () => roundCounts.get("all", () => plays.playedCounts()), followedBy, daily));
+  router.use("/jigsaw-daily", dailyRouter({ store: daily, search, isAdmin, now: stores.now ?? Date.now }));
   // a picture that was made, changed or deleted: what was read of the pictures is not used again, once the write is made
   const written = <T>(write: Promise<T>): Promise<T> => write.finally(() => (search.forget(), keptTiles.forget()));
   // a change of a picture, saved with the base language it got when it was made, and with its translations while its words are the same (`JigsawTexts.keptOver`): what the page sends of either is not used

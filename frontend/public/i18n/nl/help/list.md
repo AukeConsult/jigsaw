@@ -2,6 +2,10 @@
 
 Tik op een afbeelding om hem te spelen. De kleine knoppen boven de afbeeldingen vormen twee groepen: de eerste kiest **welke** afbeeldingen je ziet, de tweede **hoe** ze eruitzien.
 
+## De afbeelding van de dag
+
+Bovenaan staat de afbeelding van de dag, voor iedereen dezelfde en elke dag nieuw. Ze wordt getoond met de stukjes die ze krijgt, en **Speel de afbeelding van de dag** start meteen een spel met een vast aantal stukjes en gemiddelde moeilijkheid. **Verberg** haalt ze weg tot je de pagina opnieuw opent.
+
 ## Welke afbeeldingen je ziet
 
 Druk op een knop om hem aan te zetten, en nog eens om hem uit te zetten. Zolang er een aan staat, licht het kader om de groep op en zegt een regel eronder wat je ziet. Staan er meer aan, dan zie je alleen wat bij allemaal past.

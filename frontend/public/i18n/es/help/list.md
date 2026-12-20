@@ -2,6 +2,10 @@
 
 Toca una imagen para jugar con ella. Los botones pequeños sobre las imágenes forman dos grupos: el primero elige **qué** imágenes ves, el segundo **cómo** se ven.
 
+## La imagen del día
+
+Arriba está la imagen del día, la misma para todos y nueva cada día. Se muestra con las piezas que tendrá, y **Jugar la imagen del día** empieza una partida enseguida con un número fijo de piezas y dificultad media. **Ocultar** la quita hasta que abras la página de nuevo.
+
 ## Qué imágenes ves
 
 Pulsa un botón para activarlo, y otra vez para desactivarlo. Mientras haya uno activo, el marco del grupo se ilumina y una línea debajo dice lo que estás viendo. Con varios activos, solo ves lo que cumple todos.

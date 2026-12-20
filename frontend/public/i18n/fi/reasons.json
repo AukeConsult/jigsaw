@@ -9,6 +9,8 @@
   "needAccount": "Vain tili voi tehdä tämän: valitse tai luo ensin tili.",
   "publisherOnly": "Vain julkaisija tai admin voi tehdä tämän.",
   "adminOnly": "Vain admin voi tehdä tämän.",
+  "dailyPast": "Menneitä päiviä ei voi valita.",
+  "dailyPicture": "Päivän kuvan täytyy olla etusivun kuva, joka ei ole missään paketissa.",
   "ownerChange": "Vain palapelin omistaja voi muuttaa sitä.",
   "itsOwnerChange": "Vain omistaja voi muuttaa sitä.",
   "itsOwnerDelete": "Vain omistaja voi poistaa sen.",

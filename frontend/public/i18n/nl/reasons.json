@@ -9,6 +9,8 @@
   "needAccount": "Alleen een account kan dit: kies of maak eerst een account.",
   "publisherOnly": "Alleen een uitgever of een admin kan dit.",
   "adminOnly": "Alleen een admin kan dit.",
+  "dailyPast": "Een dag die voorbij is kan niet worden gekozen.",
+  "dailyPicture": "De afbeelding van de dag moet een afbeelding op de voorpagina zijn die in geen pakket zit.",
   "ownerChange": "Alleen de eigenaar van de puzzel kan hem wijzigen.",
   "itsOwnerChange": "Alleen de eigenaar kan dit wijzigen.",
   "itsOwnerDelete": "Alleen de eigenaar kan dit verwijderen.",

@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { createJigsawApp } from "../src/jigsaw/app";
 import type { FeedStore, PackagePictures } from "../src/jigsaw/jigsaw-feed";
 import type { Translator } from "../src/jigsaw/translator";
-import { BoughtPackage, FeedItemData, FeedItemInput, JigsawSpec, UserLevel } from "../src/models";
-import { memoryFollows, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
+import { BoughtPackage, DailyPictures, FeedItemData, FeedItemInput, JigsawSpec, UserLevel } from "../src/models";
+import { memoryDaily, memoryFollows, TEST_KEY_SECRET, memoryImages, memoryJigsaws, memoryPieces, memoryPlays, memoryUsers, anyoneMayPublish } from "./memory-plays";
 
 anyoneMayPublish(); // (these tests are about something else than who may make things public)
 
@@ -55,7 +55,8 @@ async function setup() {
   const favorites = new Map<string, string[]>();
   const packagePictures: PackagePictures = { list: async (packageId) => ((await jigsaws.list()) as JigsawSpec[]).filter((j) => j.packageId === packageId) };
   const plays = memoryPlays();
-  const app = createJigsawApp({ follows: memoryFollows(),
+  const daily = memoryDaily();
+  const app = createJigsawApp({ daily, follows: memoryFollows(),
     users: memoryUsers("boss", "pub", "pub2", "plain"),
     levels: { of: async (who) => levels[who ?? ""] ?? "user", forget() {} },
     jigsaw: jigsaws,
@@ -81,7 +82,7 @@ async function setup() {
     random: () => 0,
     now: () => NOW,
   });
-  const call = (method: "get" | "post" | "put", path: string, as?: string) => {
+  const call = (method: "get" | "post" | "put" | "patch" | "delete", path: string, as?: string) => {
     const r = request(app)[method](`/jigsaw/api${path}`);
     if (as) r.set("X-Jigsaw-User", as);
     return r;
@@ -125,7 +126,7 @@ async function setup() {
   };
   const names = (answer: { entries: Entry[] }) => answer.entries.flatMap((e) => (e.picture ? [e.picture.name] : [])).sort();
   const tiles = (answer: { entries: Entry[] }, kind = "package") => [...new Set(answer.entries.flatMap((e) => (e.tile?.kind === kind ? [e.tile.id] : [])))].sort();
-  return { make, call, home, names, tiles, bought, favorites, jigsaws, plays, ids: { summer, winter, empty, mineOnly, off, past, future, note, sale }, pictures: { open, secret, hidden, ready, inSummer, inWinter } };
+  return { make, call, home, names, tiles, bought, favorites, jigsaws, plays, daily, ids: { summer, winter, empty, mineOnly, off, past, future, note, sale }, pictures: { open, secret, hidden, ready, inSummer, inWinter } };
 }
 
 const OPEN = (extra: string[] = []) => [...Array.from({ length: 12 }, (_, i) => `Open ${i}`), "Ready", ...extra].sort();
@@ -488,5 +489,122 @@ describe("a package and the places of its pictures", () => {
     expect(await pins("locations=FR")).toEqual(there);
     // the rest of what is chosen narrows it
     expect(await pins("categories=nature")).toEqual({ countries: [], places: [] });
+  });
+});
+
+describe("the daily picture", () => {
+  const daily = async (t: Awaited<ReturnType<typeof setup>>, query = "", as?: string) => {
+    const res = await t.call("get", `/jigsaw-search/daily${query}`, as);
+    expect(res.status, res.body.error).toBe(200);
+    return res.body as { picture?: JigsawSpec & { grade?: string } };
+  };
+  const classA = async (t: Awaited<ReturnType<typeof setup>>, picture: JigsawSpec) => expect((await t.call("patch", `/jigsaw/${picture.id}`, "boss").send({ grade: "A" })).status).toBe(200);
+
+  it("is none while no picture is of class A", async () => {
+    const t = await setup();
+    expect(await daily(t)).toEqual({});
+  });
+
+  it("is one picture of class A on the front page, the same for everybody and all day, and never a private, hidden, ready or package one", async () => {
+    const t = await setup();
+    const [one, two, three] = t.pictures.open;
+    for (const picture of [one, two, three]) await classA(t, picture);
+    const picked = (await daily(t)).picture!;
+    expect([one.id, two.id, three.id]).toContain(picked.id);
+    expect(picked.grade).toBeUndefined(); // (the class is only told to an admin)
+    // the same for anybody who asks, and when asked again
+    expect((await daily(t, "", "plain")).picture!.id).toBe(picked.id);
+    expect((await daily(t, "", "boss")).picture!.id).toBe(picked.id);
+    expect((await daily(t)).picture!.id).toBe(picked.id);
+    // of these, only the one that may be is ever taken
+    for (const other of [one, two]) expect((await t.call("patch", `/jigsaw/${other.id}`, "boss").send({ grade: "B" })).status).toBe(200);
+    expect((await daily(t)).picture!.id).toBe(three.id);
+    for (const unfit of [t.pictures.secret, t.pictures.hidden, t.pictures.ready, t.pictures.inSummer]) await t.call("patch", `/jigsaw/${unfit.id}`, "boss").send({ grade: "A" });
+    expect((await daily(t)).picture!.id).toBe(three.id);
+  });
+
+  it("sends the words only in the language that is asked for, and the one they were written in", async () => {
+    const t = await setup();
+    const [one] = t.pictures.open;
+    await classA(t, one);
+    // (the translations are written by the service when a picture is translated: here they are put in the store)
+    const [kept] = ((await t.jigsaws.list()) as JigsawSpec[]).filter((j) => j.id === one.id);
+    await t.jigsaws.update(one.id, { ...kept, language: "en", translations: { de: { name: "Wald" }, fr: { name: "Forêt" } } });
+    const names = async (query: string) => Object.keys((await daily(t, query)).picture!.translations ?? {}).sort();
+    expect(await names("")).toEqual(["de", "fr"]);
+    expect(await names("?language=de")).toEqual(["de"]);
+  });
+});
+
+describe("the daily picture an admin chooses", () => {
+  const TODAY = "1970-04-11"; // (NOW is the 100th day)
+  const choiceOf = (picture: JigsawSpec) => ({ jigsawId: picture.id, ...(DailyPictures.choiceFor(picture) as object), snapPercent: 40 });
+  const asked = async (t: Awaited<ReturnType<typeof setup>>) => (await t.call("get", "/jigsaw-search/daily")).body as { picture?: JigsawSpec; choice?: { columns: number; rows: number; snapPercent: number } };
+
+  it("is the one chosen for today, with the pieces and the difficulty chosen, and one by chance with the preset when none is chosen", async () => {
+    const t = await setup();
+    const [a, b] = t.pictures.open;
+    expect((await t.call("patch", `/jigsaw/${a.id}`, "boss").send({ grade: "A" })).status).toBe(200);
+    const random = await asked(t);
+    expect(random.picture!.id).toBe(a.id);
+    expect(random.choice).toMatchObject({ snapPercent: 25 }); // the preset: medium
+    const put = await t.call("put", `/jigsaw-daily/${TODAY}`, "boss").send(choiceOf(b));
+    expect(put.status, put.body.error).toBe(200);
+    const chosen = await asked(t);
+    expect(chosen.picture!.id).toBe(b.id); // (not of class A: an admin may choose any picture on the front page)
+    expect(chosen.choice).toMatchObject({ snapPercent: 40, columns: (choiceOf(b) as { columns: number }).columns });
+    // taken away, the day has one by chance again
+    expect((await t.call("delete", `/jigsaw-daily/${TODAY}`, "boss")).status).toBe(204);
+    expect((await asked(t)).picture!.id).toBe(a.id);
+  });
+
+  it("is never more than one for a day: a second choice for the same day replaces the first", async () => {
+    const t = await setup();
+    const [a, b] = t.pictures.open;
+    await t.call("put", `/jigsaw-daily/${TODAY}`, "boss").send(choiceOf(a));
+    await t.call("put", `/jigsaw-daily/${TODAY}`, "boss").send(choiceOf(b));
+    expect([...t.daily.all.values()].map((e) => e.jigsawId)).toEqual([b.id]);
+    expect((await asked(t)).picture!.id).toBe(b.id);
+  });
+
+  it("may be chosen for days to come, which do not show before their day, and is listed with its picture, the earliest first", async () => {
+    const t = await setup();
+    const [a, b] = t.pictures.open;
+    expect((await t.call("put", "/jigsaw-daily/1970-06-01", "boss").send(choiceOf(b))).status).toBe(200);
+    expect((await t.call("put", "/jigsaw-daily/1970-05-01", "boss").send(choiceOf(a))).status).toBe(200);
+    expect((await asked(t)).picture).toBeUndefined(); // (nothing is of class A and nothing is chosen for today)
+    const listed = (await t.call("get", "/jigsaw-daily", "boss")).body.entries as { entry: { date: string }; picture: { id: string; name: string } }[];
+    expect(listed.map((e) => [e.entry.date, e.picture.id])).toEqual([["1970-05-01", a.id], ["1970-06-01", b.id]]);
+  });
+
+  it("refuses what is not allowed: not an admin, a past or false day, a picture that cannot be, a cut the picture does not have", async () => {
+    const t = await setup();
+    const [a] = t.pictures.open;
+    const put = (date: string, body: object, as = "boss") => t.call("put", `/jigsaw-daily/${date}`, as).send(body);
+    expect((await put("1970-05-01", choiceOf(a), "pub")).status).toBe(403);
+    expect((await t.call("put", "/jigsaw-daily/1970-05-01").send(choiceOf(a))).status).toBe(403);
+    expect((await t.call("get", "/jigsaw-daily", "pub")).status).toBe(403);
+    expect((await t.call("delete", "/jigsaw-daily/1970-05-01", "pub")).status).toBe(403);
+    expect((await put("1970-04-10", choiceOf(a))).status).toBe(400); // yesterday
+    expect((await put("1970-02-30", choiceOf(a))).status).toBe(400); // not a day
+    expect((await put("tomorrow", choiceOf(a))).status).toBe(400);
+    for (const unfit of [t.pictures.secret, t.pictures.hidden, t.pictures.ready, t.pictures.inSummer]) expect((await put("1970-05-01", choiceOf(unfit))).status, unfit.name).toBe(400);
+    expect((await put("1970-05-01", { ...choiceOf(a), columns: 1, rows: 1 })).status).toBe(400);
+    expect((await put("1970-05-01", { ...choiceOf(a), snapPercent: 7 })).status).toBe(400);
+    expect((await put("1970-05-01", { jigsawId: "nothing", columns: 8, rows: 6, snapPercent: 25 })).status).toBe(400);
+    expect((await t.call("delete", "/jigsaw-daily/1970-05-01", "boss")).status).toBe(404);
+    expect(t.daily.all.size).toBe(0);
+  });
+
+  it("falls back on one by chance when the picture chosen for today cannot be played any more", async () => {
+    const t = await setup();
+    const [a, b] = t.pictures.open;
+    await t.call("patch", `/jigsaw/${a.id}`, "boss").send({ grade: "A" });
+    await t.call("put", `/jigsaw-daily/${TODAY}`, "boss").send(choiceOf(b));
+    expect((await asked(t)).picture!.id).toBe(b.id);
+    // (made private by its owner: put in the store here, since an admin cannot change who sees a picture)
+    const [kept] = ((await t.jigsaws.list()) as JigsawSpec[]).filter((j) => j.id === b.id);
+    await t.jigsaws.update(b.id, { ...kept, visibility: "owner" });
+    expect((await asked(t)).picture!.id).toBe(a.id);
   });
 });

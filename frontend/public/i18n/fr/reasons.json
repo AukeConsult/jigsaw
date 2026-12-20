@@ -9,6 +9,8 @@
   "needAccount": "Seul un compte peut faire cela : choisis ou crée d’abord un compte.",
   "publisherOnly": "Seul un éditeur ou un admin peut faire cela.",
   "adminOnly": "Seul un admin peut faire cela.",
+  "dailyPast": "Un jour passé ne peut pas être choisi.",
+  "dailyPicture": "L'image du jour doit être une image de la page d'accueil qui ne se trouve dans aucun paquet.",
   "ownerChange": "Seul le propriétaire du puzzle peut le modifier.",
   "itsOwnerChange": "Seul son propriétaire peut le modifier.",
   "itsOwnerDelete": "Seul son propriétaire peut le supprimer.",

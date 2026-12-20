@@ -42,6 +42,26 @@
     "front": "Strona główna"
   },
   "backToApp": "Wróć do aplikacji",
+  "daily": {
+    "title": "Obraz dnia",
+    "intro": "Wybierz obraz, liczbę elementów i poziom trudności na dany dzień, dzisiaj lub później. Dzień ma najwyżej jeden wybór. Dzień bez wyboru dostaje losowo obraz klasy A.",
+    "chosen": "Wybrane dni",
+    "today": "Dzisiaj",
+    "gone": "Nie można znaleźć tego obrazu.",
+    "change": "Zmień",
+    "remove": "Usuń",
+    "none": "Nic nie wybrano. Dzień bez wyboru dostaje losowo obraz klasy A.",
+    "choose": "Wybierz na dzień",
+    "date": "Dzień",
+    "search": "Znajdź obraz",
+    "find": "Szukaj",
+    "noMatch": "Nie znaleziono obrazu.",
+    "pieces": "Elementy",
+    "difficulty": "Poziom trudności",
+    "save": "Zapisz obraz dnia",
+    "couldNotRead": "Nie udało się odczytać wyborów.",
+    "couldNotSave": "Nie udało się zapisać wyboru."
+  },
   "review": {
     "title": "Przegląd",
     "intro": "Umieść na stronie głównej to, co ma być tam pokazywane. Reszta pozostaje publiczna: inni i tak ją znajdą.",

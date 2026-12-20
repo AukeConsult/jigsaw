@@ -42,6 +42,26 @@
     "front": "Etusivu"
   },
   "backToApp": "Takaisin sovellukseen",
+  "daily": {
+    "title": "Päivän kuva",
+    "intro": "Valitse kuva, palojen määrä ja vaikeustaso päivälle, tälle päivälle tai myöhemmälle. Päivällä on enintään yksi valinta. Päivälle ilman valintaa arvotaan A-luokan kuva.",
+    "chosen": "Valitut päivät",
+    "today": "Tänään",
+    "gone": "Tätä kuvaa ei löydy.",
+    "change": "Muuta",
+    "remove": "Poista",
+    "none": "Mitään ei ole valittu. Päivälle ilman valintaa arvotaan A-luokan kuva.",
+    "choose": "Valitse päivälle",
+    "date": "Päivä",
+    "search": "Etsi kuva",
+    "find": "Etsi",
+    "noMatch": "Kuvaa ei löytynyt.",
+    "pieces": "Palat",
+    "difficulty": "Vaikeustaso",
+    "save": "Tallenna päivän kuva",
+    "couldNotRead": "Valintoja ei voitu lukea.",
+    "couldNotSave": "Valintaa ei voitu tallentaa."
+  },
   "review": {
     "title": "Tarkistus",
     "intro": "Laita etusivulle se, mitä siellä pitää näyttää. Muu pysyy julkisena: muut löytävät sen silti.",

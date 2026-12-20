@@ -42,6 +42,26 @@
     "front": "Prima pagina"
   },
   "backToApp": "Torna all'app",
+  "daily": {
+    "title": "Immagine del giorno",
+    "intro": "Scegli l'immagine, il numero di pezzi e la difficoltà per un giorno, oggi o più avanti. Un giorno ha al massimo una scelta. Un giorno senza scelta riceve a caso un'immagine di classe A.",
+    "chosen": "Giorni scelti",
+    "today": "Oggi",
+    "gone": "Questa immagine non si trova.",
+    "change": "Cambia",
+    "remove": "Rimuovi",
+    "none": "Non è scelto nulla. Un giorno senza scelta riceve a caso un'immagine di classe A.",
+    "choose": "Scegli per un giorno",
+    "date": "Giorno",
+    "search": "Trova un'immagine",
+    "find": "Trova",
+    "noMatch": "Nessuna immagine trovata.",
+    "pieces": "Pezzi",
+    "difficulty": "Difficoltà",
+    "save": "Salva l'immagine del giorno",
+    "couldNotRead": "Impossibile leggere le scelte.",
+    "couldNotSave": "Impossibile salvare la scelta."
+  },
   "review": {
     "title": "Revisione",
     "intro": "Metti in prima pagina ciò che deve esservi mostrato. Il resto resta pubblica: gli altri lo trovano comunque.",

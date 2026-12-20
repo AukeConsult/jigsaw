@@ -1,0 +1,29 @@
+<ng-container *transloco="let t">
+  @if (jigsaw(); as j) {
+    @if (layout(); as area) {
+      <!-- the picture to the left, as large as the page allows and never higher than what is seen of the window, with its heading above it; the buttons to the right of it when there is room for them, else under it (`.daily-picture`, with the ratio of the picture area) -->
+      <section class="daily-picture d-flex flex-wrap align-items-end column-gap-3 row-gap-2 mb-3" [style.--daily-ratio]="area.width / area.height" data-tip="daily" [attr.aria-label]="t('play.daily.title') || 'Daily picture'">
+        <div class="daily-picture-art">
+          <div class="d-flex flex-wrap align-items-baseline justify-content-between column-gap-3 mb-1">
+            <h2 class="subsection-title mb-0">{{ t('play.daily.title') || 'Daily picture' }}</h2>
+            <span class="small text-body-secondary text-truncate">{{ name() }}</span>
+          </div>
+          <app-jigsaw-example [picture]="pictureUrl()" [width]="area.width" [height]="area.height" [gridSize]="area.grid" [lineWidth]="lineWidth" [lineColor]="lineColor" />
+        </div>
+        <div class="daily-picture-buttons d-flex flex-wrap align-items-center justify-content-center gap-2">
+          <!-- what it is played with: the pieces and the difficulty -->
+          <div class="w-100 d-flex flex-wrap justify-content-center gap-2">
+            <span class="badge text-bg-secondary"><i class="bi bi-puzzle me-1" aria-hidden="true"></i>{{ t('play.daily.pieces', { count: pieces() }) || pieces() + ' pieces' }}</span>
+            <span class="badge text-bg-secondary"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i>{{ t('jigsawLevels.snap.' + level().key) || level().label }}</span>
+          </div>
+          @if (isSolved()) {
+            <span class="text-success"><i class="bi bi-check-circle-fill me-1" aria-hidden="true"></i>{{ t('play.daily.done') || 'You have solved this picture.' }}</span>
+          } @else {
+            <a class="btn btn-primary" [routerLink]="['/play/round', j.id]" [queryParams]="query()"><i class="bi bi-play-fill me-1" aria-hidden="true"></i>{{ t('play.daily.play') || 'Play the daily picture' }}</a>
+          }
+          <button type="button" class="btn btn-outline-primary" (click)="hide()"><i class="bi bi-eye-slash me-1" aria-hidden="true"></i>{{ t('play.daily.skip') || "Hide" }}</button>
+        </div>
+      </section>
+    }
+  }
+</ng-container>

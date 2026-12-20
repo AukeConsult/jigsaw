@@ -1,0 +1,80 @@
+<main class="container py-3" *transloco="let t">
+  <h1 class="h4"><i class="bi bi-calendar-event me-2" aria-hidden="true"></i>{{ t('userLevels.daily.title') || 'Daily picture' }}</h1>
+  <p class="small text-body-secondary">{{ t('userLevels.daily.intro') || 'Choose the picture, the number of pieces and the difficulty for a day, today or later. A day has one choice at most. A day with none gets a picture of class A by chance.' }}</p>
+
+  @if (error()) {
+    <div class="alert alert-danger py-2" role="alert">{{ error() }}</div>
+  }
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <h2 class="h6">{{ t('userLevels.daily.chosen') || 'Chosen days' }}</h2>
+      @for (listed of entries(); track listed.entry.date) {
+        <div class="d-flex align-items-center gap-2 border rounded p-2 mb-2 bg-body">
+          <div class="ratio ratio-4x3 flex-shrink-0 bg-body-secondary rounded overflow-hidden daily-admin-thumb">
+            @if (listed.picture) {
+              <img class="object-fit-cover" [src]="thumb(listed.picture)" loading="lazy" decoding="async" alt="">
+            }
+          </div>
+          <div class="flex-grow-1 text-truncate">
+            <div class="fw-semibold">{{ listed.entry.date }} @if (listed.entry.date === today) { <span class="badge text-bg-primary ms-1">{{ t('userLevels.daily.today') || 'Today' }}</span> }</div>
+            <div class="small text-truncate">{{ listed.picture ? name(listed.picture) : (t('userLevels.daily.gone') || 'This picture cannot be found.') }}</div>
+            <div class="small text-body-secondary">{{ listed.entry.columns * listed.entry.rows }} ({{ listed.entry.columns }} × {{ listed.entry.rows }}) · {{ t('jigsawLevels.snap.' + level(listed.entry.snapPercent)) }}</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-primary" [disabled]="!listed.picture" (click)="edit(listed)"><i class="bi bi-pencil me-1" aria-hidden="true"></i>{{ t('userLevels.daily.change') || 'Change' }}</button>
+          <button type="button" class="btn btn-sm btn-outline-danger" (click)="remove(listed.entry.date)"><i class="bi bi-trash me-1" aria-hidden="true"></i>{{ t('userLevels.daily.remove') || 'Remove' }}</button>
+        </div>
+      } @empty {
+        <p class="text-body-secondary small">{{ t('userLevels.daily.none') || 'Nothing is chosen. A day with no choice gets a picture of class A by chance.' }}</p>
+      }
+    </div>
+
+    <div class="col-lg-6">
+      <h2 class="h6">{{ t('userLevels.daily.choose') || 'Choose for a day' }}</h2>
+      <div class="mb-2">
+        <label class="form-label small mb-1" for="daily-date">{{ t('userLevels.daily.date') || 'Day' }}</label>
+        <input id="daily-date" class="form-control form-control-sm w-auto" type="date" name="dailyDate" [min]="today" [ngModel]="date()" (ngModelChange)="date.set($event)">
+      </div>
+      <form class="input-group input-group-sm mb-2" (ngSubmit)="search()">
+        <input class="form-control" type="search" name="dailyText" [attr.aria-label]="t('userLevels.daily.search') || 'Find a picture'" [placeholder]="t('userLevels.daily.search') || 'Find a picture'" [ngModel]="text()" (ngModelChange)="text.set($event)">
+        <button class="btn btn-outline-primary" type="submit"><i class="bi bi-search me-1" aria-hidden="true"></i>{{ t('userLevels.daily.find') || 'Find' }}</button>
+      </form>
+      <div class="row row-cols-3 row-cols-sm-4 g-2 mb-2">
+        @for (j of found(); track j.id) {
+          <div class="col">
+            <button type="button" class="btn p-0 w-100 border rounded overflow-hidden" [class.border-primary]="picked()?.id === j.id" [class.border-3]="picked()?.id === j.id" [title]="name(j)" (click)="pick(j)">
+              <span class="ratio ratio-4x3 d-block bg-body-secondary"><img class="object-fit-cover" [src]="thumb(j)" loading="lazy" decoding="async" [alt]="name(j)"></span>
+            </button>
+          </div>
+        }
+      </div>
+      @if (searched() && !found().length) {
+        <p class="text-body-secondary small">{{ t('userLevels.daily.noMatch') || 'No picture found.' }}</p>
+      }
+
+      @if (picked(); as j) {
+        <div class="border rounded p-2 bg-body">
+          <div class="fw-semibold mb-2">{{ name(j) }}</div>
+          <div class="mb-2">
+            <label class="form-label small mb-1" for="daily-pieces">{{ t('userLevels.daily.pieces') || 'Pieces' }}</label>
+            <select id="daily-pieces" class="form-select form-select-sm w-auto" name="dailyPieces" [ngModel]="key()" (ngModelChange)="key.set($event)">
+              @for (o of options(); track o.key) {
+                <option [value]="o.key">{{ o.count }} ({{ o.columns }} × {{ o.rows }})</option>
+              }
+            </select>
+          </div>
+          <div class="mb-2">
+            <div class="form-label small mb-1" id="daily-difficulty">{{ t('userLevels.daily.difficulty') || 'Difficulty' }}</div>
+            <div class="d-flex flex-wrap gap-2" role="radiogroup" aria-labelledby="daily-difficulty">
+              @for (l of levels; track l.key) {
+                <input type="radio" class="btn-check" name="dailyLevel" [id]="'daily-level-' + l.key" autocomplete="off" [checked]="snapPercent() === l.percent" (change)="snapPercent.set(l.percent)">
+                <label class="btn btn-sm btn-outline-primary rounded-pill" [for]="'daily-level-' + l.key">{{ t('jigsawLevels.snap.' + l.key) || l.label }}</label>
+              }
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" [disabled]="busy() || !key()" (click)="save()"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>{{ t('userLevels.daily.save') || 'Save the daily picture' }}</button>
+        </div>
+      }
+    </div>
+  </div>
+</main>

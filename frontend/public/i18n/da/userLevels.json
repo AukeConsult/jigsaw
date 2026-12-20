@@ -42,6 +42,26 @@
     "front": "Forsiden"
   },
   "backToApp": "Tilbage til appen",
+  "daily": {
+    "title": "Dagens billede",
+    "intro": "Vælg billede, antal brikker og sværhedsgrad for en dag, i dag eller senere. En dag har højst ét valg. En dag uden valg får et billede i klasse A ved lodtrækning.",
+    "chosen": "Valgte dage",
+    "today": "I dag",
+    "gone": "Dette billede kan ikke findes.",
+    "change": "Ret",
+    "remove": "Fjern",
+    "none": "Intet er valgt. En dag uden valg får et billede i klasse A ved lodtrækning.",
+    "choose": "Vælg for en dag",
+    "date": "Dag",
+    "search": "Find et billede",
+    "find": "Find",
+    "noMatch": "Ingen billeder fundet.",
+    "pieces": "Brikker",
+    "difficulty": "Sværhedsgrad",
+    "save": "Gem dagens billede",
+    "couldNotRead": "Kunne ikke læse valgene.",
+    "couldNotSave": "Kunne ikke gemme valget."
+  },
   "review": {
     "title": "Gennemgang",
     "intro": "Sæt på forsiden det, der skal vises der. Resten forbliver offentligt: andre finder det stadig.",

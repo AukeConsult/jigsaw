@@ -2,6 +2,10 @@
 
 Tocca un’immagine per giocarci. I piccoli pulsanti sopra le immagini formano due gruppi: il primo sceglie **quali** immagini vedi, il secondo **come** appaiono.
 
+## L'immagine del giorno
+
+In alto c'è l'immagine del giorno, la stessa per tutti e nuova ogni giorno. È mostrata con i pezzi che avrà, e **Gioca l'immagine del giorno** avvia subito una partita con un numero fisso di pezzi e difficoltà media. **Nascondi** la toglie finché non riapri la pagina.
+
 ## Quali immagini vedi
 
 Premi un pulsante per attivarlo, e di nuovo per disattivarlo. Finché uno è attivo, la cornice del gruppo si illumina e una riga sotto dice che cosa stai vedendo. Con più pulsanti attivi vedi solo ciò che soddisfa tutti.

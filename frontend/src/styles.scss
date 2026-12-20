@@ -2373,6 +2373,34 @@ app-jigsaw-filter {
   }
 }
 
+// the small picture of a day an admin has chosen for the daily picture (`/jigsaw/daily`)
+.daily-admin-thumb {
+  width: 5rem;
+}
+
+// **The daily picture on top of the home page** (`play-daily-picture`): the picture on the left, in its own shape (`--daily-ratio`, set from the data), as large as the page allows but **never higher than what is seen of the
+// window** (`--daily-fit`: it leaves room for the heading above it, a menu stuck to the top or the bottom and the tips bar: `--app-daily-chrome`, `--app-room-top`, `--app-play-bar-bottom`; never less than a small picture).
+// **The buttons are to the right of it** (`.daily-picture-buttons`): from a medium screen the picture also leaves them room, so they are always there; on a narrower screen the picture takes the whole width and the buttons
+// wrap under it (the box is `flex-wrap`).
+.daily-picture {
+  --app-daily-chrome: 8rem;
+  --daily-fit: max(12rem, calc((100vh - var(--app-room-top) - var(--app-play-bar-bottom, 0px) - var(--app-daily-chrome)) * var(--daily-ratio)));
+  @supports (height: 100dvh) {
+    --daily-fit: max(12rem, calc((100dvh - var(--app-room-top) - var(--app-play-bar-bottom, 0px) - var(--app-daily-chrome)) * var(--daily-ratio)));
+  }
+}
+.daily-picture-art {
+  flex: 0 0 auto;
+  width: min(100%, var(--daily-fit));
+  @include from($bp-md) {
+    width: min(calc(100% - 15.5rem), var(--daily-fit));
+  }
+}
+.daily-picture-buttons {
+  flex: 1 1 14rem;
+  align-self: center;
+}
+
 // on a narrow screen the icons of the frames are closer, so both frames fit on one line (and wrap only when they must)
 .quick-frame {
   @include below($bp-sm) {

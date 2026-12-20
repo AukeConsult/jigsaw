@@ -22,6 +22,13 @@
   "jigsaws": "Pictures",
   "originalNotice": "All public pictures in Karin's jigsaw must be the publisher's own original work. AI-generated pictures are allowed only when this is clearly stated.",
   "loading": "Reading pictures…",
+  "daily": {
+    "title": "Daily picture",
+    "play": "Play the daily picture",
+    "pieces": "{{count}} pieces",
+    "skip": "Hide",
+    "done": "You have solved this picture."
+  },
   "loadFailed": "Could not load the pictures.",
   "more": "Show more",
   "allRounds": "Games",

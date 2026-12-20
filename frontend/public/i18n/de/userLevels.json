@@ -42,6 +42,26 @@
     "front": "Startseite"
   },
   "backToApp": "Zurück zur App",
+  "daily": {
+    "title": "Bild des Tages",
+    "intro": "Wähle Bild, Teilezahl und Schwierigkeit für einen Tag, heute oder später. Ein Tag hat höchstens eine Wahl. Ein Tag ohne Wahl bekommt zufällig ein Bild der Klasse A.",
+    "chosen": "Gewählte Tage",
+    "today": "Heute",
+    "gone": "Dieses Bild wird nicht gefunden.",
+    "change": "Ändern",
+    "remove": "Entfernen",
+    "none": "Nichts ist gewählt. Ein Tag ohne Wahl bekommt zufällig ein Bild der Klasse A.",
+    "choose": "Für einen Tag wählen",
+    "date": "Tag",
+    "search": "Bild suchen",
+    "find": "Suchen",
+    "noMatch": "Kein Bild gefunden.",
+    "pieces": "Teile",
+    "difficulty": "Schwierigkeit",
+    "save": "Bild des Tages speichern",
+    "couldNotRead": "Die Wahlen konnten nicht gelesen werden.",
+    "couldNotSave": "Die Wahl konnte nicht gespeichert werden."
+  },
   "review": {
     "title": "Prüfung",
     "intro": "Stelle auf die Startseite, was dort gezeigt werden soll. Der Rest bleibt Öffentlich: andere finden ihn trotzdem.",

@@ -9,6 +9,8 @@
   "needAccount": "Bare en konto kan gjøre dette: velg eller lag en konto først.",
   "publisherOnly": "Bare en utgiver eller en admin kan gjøre dette.",
   "adminOnly": "Bare en admin kan gjøre dette.",
+  "dailyPast": "En dag som er forbi kan ikke velges.",
+  "dailyPicture": "Dagens bilde må være et bilde på forsiden som ikke ligger i en pakke.",
   "ownerChange": "Bare eieren av puslespillet kan endre det.",
   "itsOwnerChange": "Bare eieren kan endre det.",
   "itsOwnerDelete": "Bare eieren kan slette det.",
