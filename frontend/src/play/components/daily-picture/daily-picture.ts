@@ -14,7 +14,7 @@ import { Plays } from '../../../app/models/shared/play';
 /**
  * **The daily picture, on top of the home page**: one public picture of class A, the same for everybody for a day (`DailyPictures`, chosen by the service: by an admin, else by chance), shown **as large as the page allows but never higher than what is
  * seen of the window** (`.daily-picture`), cut into the pieces it will be played with (`app-jigsaw-example`, the shapes of the tabs drawn by chance: an example). **Play** starts a round at once with the number of
- * pieces and the difficulty the service says (an admin's choice, else 48 and medium; the round page does it, `?take=1`); **Hide** takes the card away until the page is loaded again (`DailyPictureService.hidden`, not kept).
+ * pieces and the difficulty the service says (an admin's choice, else 48 and medium; the round page does it, `?take=1`); **Hide** takes the card away until the page is loaded again, or the next UTC day, when it is shown again and read again, also in a tab that stayed open (`DailyPictureService.hidden`, not kept).
  */
 @Component({
   selector: 'play-daily-picture',

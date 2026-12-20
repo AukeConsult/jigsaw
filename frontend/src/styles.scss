@@ -198,6 +198,9 @@ $fs-stamp: 0.5;
   // who sees a jigsaw, as a soft see-through background of its row: hidden grey, public green (private has no fill: its yellow border says it)
   --app-vis-hidden-bg: rgba(108, 117, 125, 0.14);
   --app-vis-public-bg: rgba(25, 135, 84, 0.1);
+  // what is on the front page, where an account's own pages tell it from the rest: a double green border (private has the yellow one)
+  --app-front-border: var(--bs-success);
+  --app-front-border-width: 0.3125rem;
   --app-grip-size: 1.75rem; // the corner that sizes the helper picture
 
   // layers (z-index): the whole app uses these bands and nothing else (rule 13 in CLAUDE.md)
@@ -2002,6 +2005,21 @@ play-have-account {
   border-width: var(--app-private-border-width);
 }
 
+// what is on the front page, on the page of an account and on My page: a double border in green, the one border of everything on the front page (a picture card, a package, a row or a card of one's own)
+.card-front,
+.feed-front,
+.own-card.vis-front {
+  --bs-card-border-color: var(--app-front-border);
+  --bs-card-border-width: var(--app-front-border-width);
+  border-style: double;
+  border-width: var(--app-front-border-width);
+}
+
+.list-group-item.vis-front {
+  outline: var(--app-front-border-width) double var(--app-front-border);
+  outline-offset: calc(-1 * var(--app-front-border-width));
+}
+
 // the tile that is found again when the home page is opened by going back (`PlayCards.showTile`): it is focused (no ring of its own) and its card is lit for a moment
 .tile-rows > [data-tile] {
   outline: none;
@@ -2095,6 +2113,14 @@ play-have-account {
   color: var(--bs-body-bg);
 }
 
+
+// the mark of a picture on the front page (lower left, in the green of its border): bigger than the lock, which is only a reminder
+.picture-corner-start > .picture-mark.front-mark {
+  background-color: var(--app-front-border);
+  color: var(--bs-white);
+  font-size: var(--app-fs-tiny);
+  padding: 0.25em 0.4em;
+}
 
 // the form of a picture is the page: the card round its header (the picture, the name) has no outer border, as the other forms of the app have none (`.form-card`)
 play-picture-form app-jigsaw-header > .card {

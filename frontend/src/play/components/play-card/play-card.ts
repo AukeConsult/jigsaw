@@ -16,6 +16,7 @@ import { pieceGrid } from '../../../app/models/shared/jigsaw';
 import { JigsawKinds } from '../../../app/models/shared/jigsaw-kind';
 import { Follows } from '../../../app/models/shared/follow';
 import { JigsawSummary } from '../../../app/models/shared/jigsaw-search';
+import { JigsawVisibilities } from '../../../app/models/shared/jigsaw-settings';
 import { RoundsStar } from '../rounds-star/rounds-star';
 import { SharePicture } from '../share-picture/share-picture';
 import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
@@ -24,7 +25,7 @@ import { AccountLink } from '../../../app/jigsaw/account-link/account-link';
 @Component({
   selector: 'play-card',
   imports: [TranslocoDirective, RouterLink, DatePipe, CategoryTags, LocationTags, ArrivingPicture, RoundsStar, SharePicture, FollowButton, AccountLink],
-  providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawCategories')],
+  providers: [provideTranslocoScope('play'), provideTranslocoScope('jigsawCategories'), provideTranslocoScope('jigsawUser')],
   templateUrl: './play-card.html',
   host: { class: 'd-block h-100' },
 })
@@ -53,6 +54,9 @@ export class PlayCard {
   readonly logonNeeded = input(false);
   /** the card was pressed while `logonNeeded` */
   readonly asked = output<void>();
+  /** the card is on the page of an account (`/play/<alias>/list`, My page): what is on the front page has its own border, so it is told from what only those who follow or find the account see */
+  readonly frontMark = input(false);
+  protected readonly onFront = computed(() => this.frontMark() && JigsawVisibilities.onFrontPage(this.jigsaw().visibility));
   /** the picture is among others and comes from a package: the name of the package, for the tooltip of its mark, which leads to the package ('' when the name is not known; null: no mark) */
   readonly packageName = input<string | null>(null);
   /** a badge with the word Play lies on the top of the picture (2 to 4 pictures apart on the home page, `HomeFeed.playPlaces`); it takes no press, the card opens as it always does */

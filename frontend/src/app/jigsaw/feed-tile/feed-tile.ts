@@ -43,6 +43,12 @@ export class FeedTile {
   readonly item = input.required<FeedItem>();
   /** a package: a small Share over the lower left corner of its picture (the pages of an account) */
   readonly share = input(false);
+  /** the tile is on the page of an account: a package that is on the front page has its own border (as a picture card, `PlayCard.frontMark`) */
+  readonly frontMark = input(false);
+  protected readonly front = computed(() => {
+    const item = this.item();
+    return this.frontMark() && item instanceof PackageItem && item.isOnFrontPage;
+  });
   /** what Share sends: the preview of the package, which leads to it under its account */
   protected readonly shareLink = computed(() => SharePage.packageLink(window.location.origin, this.item().id));
 

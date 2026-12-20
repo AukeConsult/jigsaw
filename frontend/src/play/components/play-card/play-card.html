@@ -2,7 +2,7 @@
   @let item = jigsaw();
   @let name = words().name;
   <!-- a private picture (only its owner sees it) has a border, so it is not forgotten and left private -->
-  <div class="card" [class.card-private]="item.visibility === 'owner'" [title]="item.visibility === 'owner' ? (t('play.onlyYou') || 'Only you see it') : ''" (click)="pressedBeside($event)">
+  <div class="card" [class.card-private]="item.visibility === 'owner'" [class.card-front]="onFront()" [title]="item.visibility === 'owner' ? (t('play.onlyYou') || 'Only you see it') : ''" (click)="pressedBeside($event)">
     <!-- the picture: pressed, it opens (as the name does) -->
     <div class="position-relative tile-marks">
       <button type="button" class="d-block w-100 p-0 border-0 bg-transparent" (click)="show()" [title]="name" [attr.aria-label]="t('play.playName', { name: name }) || 'Show ' + name">
@@ -41,6 +41,9 @@
         }
         @if (item.visibility === 'owner') {
           <span class="picture-mark badge" role="img" [attr.aria-label]="t('play.onlyYou') || 'Only you see it'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+        }
+        @if (onFront()) {
+          <span class="picture-mark front-mark badge" role="img" [title]="t('jigsawUser.visibilityEveryone') || 'Front page'" [attr.aria-label]="t('jigsawUser.visibilityEveryone') || 'Front page'"><i class="bi bi-house-check-fill" aria-hidden="true"></i></span>
         }
         @if (packageName() !== null && item.packageId) {
         <a class="badge text-bg-warning text-decoration-none pe-auto" [routerLink]="['/play/package', item.packageId]" [title]="packageName() || t('play.feed.packageOne') || 'Package'" [attr.aria-label]="packageName() || t('play.feed.packageOne') || 'Package'">

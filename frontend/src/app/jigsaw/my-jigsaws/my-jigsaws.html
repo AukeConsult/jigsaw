@@ -116,7 +116,7 @@
         @if (view() === 'list') {
           <ul class="list-group">
             @for (item of shownJigsaws(); track item.id + ':' + visRev()) {
-              <li class="list-group-item round-row admin-row" [class.row-selected]="selected().has(item.id)" [class.vis-hidden]="item.visibility === 'hidden'" [class.vis-private]="item.visibility === 'owner'" [class.vis-public]="!item.visibility || item.visibility === 'everyone' || item.visibility === 'shared'">
+              <li class="list-group-item round-row admin-row" [class.row-selected]="selected().has(item.id)" [class.vis-hidden]="item.visibility === 'hidden'" [class.vis-private]="item.visibility === 'owner'" [class.vis-public]="!item.visibility || item.visibility === 'everyone' || item.visibility === 'shared'" [class.vis-front]="!item.visibility || item.visibility === 'everyone'">
                 <div class="round-body">
                   <!-- over the link that covers the row, so it can be ticked -->
                   <!-- the whole padded area round the box ticks it, a big target for a finger -->
@@ -164,7 +164,7 @@
           <div class="tile-grid tile-rows own-cards">
             @for (item of shownJigsaws(); track item.id + ':' + visRev()) {
               <div [style.--app-tile-shape]="shapeOf(item)">
-                <div class="card own-card" [class.h-100]="cardInfo() === 'info'" [class.row-selected]="selected().has(item.id)" [class.vis-hidden]="item.visibility === 'hidden'" [class.vis-private]="item.visibility === 'owner'" [class.vis-public]="!item.visibility || item.visibility === 'everyone' || item.visibility === 'shared'">
+                <div class="card own-card" [class.h-100]="cardInfo() === 'info'" [class.row-selected]="selected().has(item.id)" [class.vis-hidden]="item.visibility === 'hidden'" [class.vis-private]="item.visibility === 'owner'" [class.vis-public]="!item.visibility || item.visibility === 'everyone' || item.visibility === 'shared'" [class.vis-front]="!item.visibility || item.visibility === 'everyone'">
                   <!-- a press on the picture opens its page (on a card with only the picture, anywhere on it); the name and the description are changed where they are read -->
                   <div [class.flex-grow-1]="cardInfo() === 'info'">
                     <div class="position-relative">
@@ -176,6 +176,9 @@
                       <div class="picture-corner-start position-absolute bottom-0 start-0 m-1 z-2 d-flex align-items-end gap-1 pe-none">
                         @if (item.visibility === 'owner') {
                           <span class="picture-mark badge" role="img" [attr.aria-label]="t('jigsawUser.visibilityOwner') || 'Private'"><i class="bi bi-lock-fill" aria-hidden="true"></i></span>
+                        }
+                        @if (!item.visibility || item.visibility === 'everyone') {
+                          <span class="picture-mark front-mark badge" role="img" [title]="t('jigsawUser.visibilityEveryone') || 'Front page'" [attr.aria-label]="t('jigsawUser.visibilityEveryone') || 'Front page'"><i class="bi bi-house-check-fill" aria-hidden="true"></i></span>
                         }
                         @if (item.packageId) {
                           <app-package-mark class="package-mark pe-auto" [packageId]="item.packageId" />
