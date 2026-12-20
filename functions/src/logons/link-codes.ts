@@ -5,7 +5,7 @@ import { LinkCodes } from "../models";
 const LINK_CODES = "jigsaw-link-codes";
 
 // The link code: how a second login is verified for a user that a first login is verified for. The person signed in with the first login makes a code (shown to them, and as a link), signs in with the second
-// and gives it. **The code is all that is given: it says which user it is for.** A code works once and runs out after `LinkCodes.MINUTES` minutes; only its hash is kept, and a user has one code at a time
+// and gives it. **The code is all that is given: it says which user it is for.** A code works once and runs out after `LinkCodes.DAYS` days; only its hash is kept, and a user has one code at a time
 // (a new one takes the old one away).
 
 /** Where the codes are kept (Firestore in the app, memory in the tests). */

@@ -82,7 +82,7 @@
     "addAnother": "Dodaj kolejne logowanie",
     "atMost": "Najwyżej logowań: {{ max }}.",
     "codeIntro": "Otwórz link na drugim urządzeniu i zaloguj się. Albo wpisz tam kod.",
-    "codeValid": "Działa jeden raz, przez {{ minutes }} min.",
+    "codeValid": "Działa jeden raz, przez {{ days }} dni.",
     "copied": "Skopiowano",
     "failed": "To nie zadziałało: spróbuj ponownie.",
     "unknown": "Nieznane logowanie",

@@ -82,7 +82,7 @@
     "addAnother": "Nog een login toevoegen",
     "atMost": "Hoogstens {{ max }} logins.",
     "codeIntro": "Open de link op het andere apparaat en log in. Of typ daar de code.",
-    "codeValid": "Hij werkt één keer, {{ minutes }} minuten lang.",
+    "codeValid": "Hij werkt één keer, {{ days }} dagen lang.",
     "copied": "Gekopieerd",
     "failed": "Dat is niet gelukt: probeer het opnieuw.",
     "unknown": "Onbekende login",

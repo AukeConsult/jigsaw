@@ -82,7 +82,7 @@
     "addAnother": "Aggiungi un altro accesso",
     "atMost": "Al massimo {{ max }} accessi.",
     "codeIntro": "Apri il link sull’altro dispositivo e accedi. Oppure scrivi lì il codice.",
-    "codeValid": "Funziona una sola volta, per {{ minutes }} minuti.",
+    "codeValid": "Funziona una sola volta, per {{ days }} giorni.",
     "copied": "Copiato",
     "failed": "Non ha funzionato: riprova.",
     "unknown": "Accesso sconosciuto",

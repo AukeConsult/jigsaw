@@ -95,8 +95,9 @@ export class LinkCodes {
   /** Letters and digits that are not mistaken for each other. */
   static readonly ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   static readonly LENGTH = 10;
-  /** How long a code works, in minutes. */
-  static readonly MINUTES = 10;
+  /** How long a code works, in days (decided 2026-12-20: 7, so it can be sent and used when it suits). */
+  static readonly DAYS = 7;
+  static readonly MS = LinkCodes.DAYS * 24 * 60 * 60_000;
 
   /** The code as it is compared: capitals, without spaces and hyphens (it is shown as `ABCDE-FGHJK`). */
   static normalise(text: unknown): string {

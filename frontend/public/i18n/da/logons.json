@@ -82,7 +82,7 @@
     "addAnother": "Tilføj et andet login",
     "atMost": "Højst {{ max }} logins.",
     "codeIntro": "Åbn linket på den anden enhed og log ind. Eller skriv koden der.",
-    "codeValid": "Den virker én gang, i {{ minutes }} minutter.",
+    "codeValid": "Den virker én gang, i {{ days }} dage.",
     "copied": "Kopieret",
     "failed": "Det lykkedes ikke: prøv igen.",
     "unknown": "Ukendt login",

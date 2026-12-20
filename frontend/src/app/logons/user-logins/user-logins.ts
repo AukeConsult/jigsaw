@@ -38,7 +38,7 @@ export class UserLogins {
   protected readonly copied = signal<'link' | 'code' | null>(null);
   /** the ref of the login whose removal waits for "Yes" */
   protected readonly confirming = signal<string | null>(null);
-  protected readonly minutes = LinkCodes.MINUTES;
+  protected readonly days = LinkCodes.DAYS;
   /** the logins whose picture could not be read: they show the icon of their kind instead */
   protected readonly broken = signal<ReadonlySet<string>>(new Set());
 

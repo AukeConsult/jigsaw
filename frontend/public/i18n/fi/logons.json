@@ -82,7 +82,7 @@
     "addAnother": "Lisää toinen kirjautuminen",
     "atMost": "Enintään {{ max }} kirjautumista.",
     "codeIntro": "Avaa linkki toisella laitteella ja kirjaudu sisään. Tai kirjoita koodi siellä.",
-    "codeValid": "Se toimii kerran, {{ minutes }} minuuttia.",
+    "codeValid": "Se toimii kerran, {{ days }} päivää.",
     "copied": "Kopioitu",
     "failed": "Se ei onnistunut: yritä uudelleen.",
     "unknown": "Tuntematon kirjautuminen",

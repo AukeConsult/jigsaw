@@ -82,7 +82,7 @@
     "addAnother": "Weitere Anmeldung hinzufügen",
     "atMost": "Höchstens {{ max }} Anmeldungen.",
     "codeIntro": "Öffne den Link auf dem anderen Gerät und melde dich an. Oder gib den Code dort ein.",
-    "codeValid": "Er gilt einmal, {{ minutes }} Minuten lang.",
+    "codeValid": "Er gilt einmal, {{ days }} Tage lang.",
     "copied": "Kopiert",
     "failed": "Das hat nicht geklappt: versuche es erneut.",
     "unknown": "Unbekannte Anmeldung",

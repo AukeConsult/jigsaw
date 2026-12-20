@@ -82,7 +82,7 @@
     "addAnother": "Add another sign-in",
     "atMost": "At most {{ max }} sign-ins.",
     "codeIntro": "Open the link on the other device and sign in. Or type the code there.",
-    "codeValid": "It works once, for {{ minutes }} minutes.",
+    "codeValid": "It works once, for {{ days }} days.",
     "copied": "Copied",
     "failed": "That did not work: try again.",
     "unknown": "Unknown sign-in",

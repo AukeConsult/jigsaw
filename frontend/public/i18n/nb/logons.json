@@ -82,7 +82,7 @@
     "addAnother": "Legg til en annen innlogging",
     "atMost": "Høyst {{ max }} innlogginger.",
     "codeIntro": "Åpne lenken på den andre enheten og logg inn. Eller skriv koden der.",
-    "codeValid": "Den virker én gang, i {{ minutes }} minutter.",
+    "codeValid": "Den virker én gang, i {{ days }} dager.",
     "copied": "Kopiert",
     "failed": "Det gikk ikke: prøv igjen.",
     "unknown": "Ukjent innlogging",

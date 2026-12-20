@@ -82,7 +82,7 @@
     "addAnother": "Adicionar outro início de sessão",
     "atMost": "No máximo {{ max }} inícios de sessão.",
     "codeIntro": "Abra a ligação no outro dispositivo e inicie sessão. Ou escreva lá o código.",
-    "codeValid": "Funciona uma vez, durante {{ minutes }} minutos.",
+    "codeValid": "Funciona uma vez, durante {{ days }} dias.",
     "copied": "Copiado",
     "failed": "Isso não funcionou: tente de novo.",
     "unknown": "Início de sessão desconhecido",

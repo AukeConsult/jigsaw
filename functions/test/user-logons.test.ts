@@ -372,7 +372,7 @@ describe("verifying an account for a user (/jigsaw-users/:id/logons)", () => {
     const { code } = (await call("post", "/jigsaw-users/u1/logons/codes", "a")).body;
     expect((await call("post", "/logon-codes/redeem", "b").send({ code: "AAAAA-AAAAA" })).status).toBe(400);
     expect((await call("post", "/logon-codes/redeem", "b").send({ code: "short" })).status).toBe(400);
-    clock.now += (LinkCodes.MINUTES + 1) * 60_000;
+    clock.now += LinkCodes.MS + 60_000;
     expect((await call("post", "/logon-codes/redeem", "b").send({ code })).status).toBe(400);
     expect(await logonsOf("u1")).toEqual(["fb-a"]);
   });

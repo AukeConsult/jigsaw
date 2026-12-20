@@ -105,7 +105,7 @@ export function linkRouter(deps: LinkDeps): express.Router {
     if (!user) return bad(res, REASONS.noAccount, 404);
     if (!JigsawUsers.requiresLogon(user)) return bad(res, REASONS.noLoginYet, 409);
     const code = newCode();
-    const expiresAt = deps.now() + LinkCodes.MINUTES * 60_000;
+    const expiresAt = deps.now() + LinkCodes.MS;
     await deps.codes.create(user.id, hashOf(code), expiresAt);
     res.status(201).json({ code: LinkCodes.shown(code), expiresAt });
   });

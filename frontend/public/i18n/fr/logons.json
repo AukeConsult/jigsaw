@@ -82,7 +82,7 @@
     "addAnother": "Ajouter une autre connexion",
     "atMost": "{{ max }} connexions au plus.",
     "codeIntro": "Ouvre le lien sur l’autre appareil et connecte-toi. Ou saisis le code là-bas.",
-    "codeValid": "Il fonctionne une fois, pendant {{ minutes }} minutes.",
+    "codeValid": "Il fonctionne une fois, pendant {{ days }} jours.",
     "copied": "Copié",
     "failed": "Cela n'a pas marché : réessaie.",
     "unknown": "Connexion inconnue",

@@ -19,7 +19,7 @@ const CODE_KEY = 'jigsaw.linkCode';
 function readHeld(): string | null {
   try {
     const kept = JSON.parse(localStorage.getItem(CODE_KEY) ?? 'null') as { code?: unknown; at?: unknown } | null;
-    return kept && typeof kept.code === 'string' && typeof kept.at === 'number' && Date.now() - kept.at < LinkCodes.MINUTES * 60_000 ? kept.code : null;
+    return kept && typeof kept.code === 'string' && typeof kept.at === 'number' && Date.now() - kept.at < LinkCodes.MS ? kept.code : null;
   } catch {
     return null;
   }
