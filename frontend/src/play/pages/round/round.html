@@ -1,4 +1,8 @@
 <main class="container-fluid page-margin page-max" *transloco="let t">
+  @if (sending()) {
+    <!-- sent here to start a round at once: nothing of the page is drawn first, so the choice does not flash up -->
+    <div class="text-center py-5" aria-busy="true"><div class="spinner-border" aria-hidden="true"></div></div>
+  } @else {
   <!-- on top, where it is seen at once: for the owner and an admin the way to the page where it is changed or deleted -->
   <div class="d-flex justify-content-end align-items-center gap-2 mb-2">
     @if (mayChange() && state() !== 'opening' && state() !== 'missing') {
@@ -102,4 +106,5 @@
       </p>
     }
   </ng-template>
+  }
 </main>

@@ -37,7 +37,7 @@ import { refusalText } from '../../../app/core/reason';
  * - A **ready jigsaw** (cut already) is looked at first: its picture, what is told about it, and a button that opens the puzzle: Start the round, Continue (a round is going) or Look (it is solved: a jigsaw is not played twice).
  * **The owner of the picture, and an admin, have Edit or delete on top**: the page of the picture (`/play/mine/picture/:id?from=round`), which comes back here.
  * **The name, the picture and the facts about it** (shown or hidden) are the component `play-view-picture`, on top in every version of the page.
- * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). **Started from the feed of an account (`?feed=1`), the picture is followed too** (`followFromFeed`). **Somebody sent away to log in or make an account comes back with `?take=1` and the choice in the address, and the round starts at once** (`startIfSent`, `Plays.choiceQuery`/`choiceFromQuery`); **the daily picture of the home page leads here the same way, also for somebody with no account yet, who is asked first whether they have one**. A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
+ * **Anybody may look, and anybody may play.** While no account is chosen the choice and the start are there all the same, and nothing is said about logging on or a missing name; **a start by somebody with no account here, or with one without a name, first asks whether they have an account** (`play-have-account`, `JigsawUserService.mayHaveAccountElsewhere`, as on the challenge page), and No goes on, with the account without a name of this browser (`JigsawUserService.ensure`). **Started from the feed of an account (`?feed=1`), the picture is followed too** (`followFromFeed`). **Somebody sent away to log in or make an account comes back with `?take=1` and the choice in the address, and the round starts at once** (`startIfSent`, `Plays.choiceQuery`/`choiceFromQuery`); **the daily picture of the home page leads here the same way, also for somebody with no account yet, who is asked first whether they have one**; **until the start is under way a page with `?take=1` shows only a spinner (`sending`), so the choice of pieces and difficulty never flashes up**. A picture of a package the account has not got (and neither owns nor made, and any package picture when nobody plays) has **no choice and no button to start**: only the picture, a line that says so and the way to the package (the server refuses such a round too). For a chosen account that needs a login nobody is signed in with, the picture and what is told about it are shown, and in place of the start the way to log on.
  */
 @Component({
   selector: 'play-round',
@@ -94,13 +94,19 @@ export class PlayRound implements OnInit {
   /** the numbers of pieces the player has solved this picture at (not offered again) */
   protected readonly solved = signal<readonly number[]>([]);
   protected readonly busy = signal(false);
+  /** the page was sent here to start a round at once (`?take=1`: the daily picture, or back from logging in): only a spinner is shown until the start is under way, so the choice does not flash up */
+  protected readonly sending = signal(!!this.address.queryParamMap.get('take'));
   protected readonly error = signal('');
 
   async ngOnInit(): Promise<void> {
     // a link to a private picture: its key is kept for the picture, and taken out of the address (so it is not left to be seen or copied by chance)
     if (keepShareKey(this.id, this.address.fragment)) await this.router.navigate(['/play/round', this.id], { replaceUrl: true });
     await this.read();
-    await this.startIfSent();
+    try {
+      await this.startIfSent();
+    } finally {
+      this.sending.set(false); // (the question whether they have an account, a failed start or a page that does not start at once is shown as always)
+    }
   }
 
   /**
