@@ -95,6 +95,13 @@
           }
         },
         {
+          "source": "/sitemap.xml",
+          "function": {
+            "functionId": "jigsawApi",
+            "region": "europe-west1"
+          }
+        },
+        {
           "source": "/s/**",
           "function": {
             "functionId": "jigsawApi",

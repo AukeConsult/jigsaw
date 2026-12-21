@@ -1,7 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
+import { PageInfo } from '../../../app/core/page-info';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
 import { TileDetailsSwitch } from '../../../app/jigsaw/tile-details-switch/tile-details-switch';
 import { TileSizeSwitch } from '../../../app/jigsaw/tile-size-switch/tile-size-switch';
@@ -88,6 +89,12 @@ export class PlayOwner {
   protected readonly pages = inject(OwnerPages);
   private readonly link = inject(UserLink);
   protected readonly bannered = hasBanner;
+  private readonly info = inject(PageInfo);
+  /** the page is told to a search engine by the name of the account and what it wrote about itself */
+  private readonly titled = effect(() => {
+    const account = this.account();
+    if (account) this.info.about(account.name || account.username, account.bio);
+  });
   private readonly route = inject(ActivatedRoute);
   protected readonly feeds = inject(PlayFeedFilters);
 

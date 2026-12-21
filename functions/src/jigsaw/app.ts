@@ -25,6 +25,7 @@ import { jigsawTranslateRouter } from "./jigsaw-translate";
 import { TokenUsageStore, firestoreTokenUsageStore, tokenUsageRouter } from "./token-usage";
 import { ALLOWED_ORIGINS, SITE_ORIGIN } from "../common/cors";
 import { sharePageRouter } from "./share-page";
+import { siteMapRouter } from "./site-map";
 import { GuestStore, firestoreGuestStore, sweepGuests, takeGuestRouter } from "./guests";
 import { AnonymousDeps, anonymousRouter, expireAnonymous } from "./anonymous";
 import { ImageStore, JIGSAW_ROOT, ThumbStore, firestoreJigsawExists, jigsawImageRouter, storageImageStore, storageThumbStore } from "./jigsaw-image";
@@ -642,6 +643,8 @@ export function createJigsawApp(stores: { jigsaw?: JigsawStore; jigsawImages?: I
   // the page behind a link that is posted on social media (`share-page.ts`): not part of the API, nobody acts as anybody there
   const site = stores.site ?? (process.env.FUNCTIONS_EMULATOR === "true" ? "http://localhost:4210" : SITE_ORIGIN);
   app.use(SHARE_PATH, sharePageRouter({ site, jigsawById, keys: shareKeys, noShare: (c) => noShare(c), pictures: images, accountById: (id) => users.get(id), accountPictures, packageById: async (id) => (await packageById(id)) ?? null, picturesOfPackage: async (id) => (await packagePictures.list(id)).filter((j) => !JigsawVisibilities.restricted(j.visibility)).map((j) => ({ id: j.id, pictureAt: j.pictureAt })), picturesOf: async (id) => (await search.ofOwner(id, SEARCH_MAX_READ)).filter((j) => !JigsawVisibilities.restricted(j.visibility) && !j.packageId).sort((a, b) => b.createdAt - a.createdAt).map((j) => ({ id: j.id, pictureAt: j.pictureAt })), card: stores.shareCard, now: stores.now }));
+  // what a search engine is told of (`site-map.ts`): the front page's pictures, packages and accounts, and the guide
+  app.use(siteMapRouter({ site, pictures: () => search.load(), packages: () => keptTiles.list("package", feedPackages), accounts: () => namedAccounts.get("all", () => users.list()), now: stores.now ?? Date.now }));
   app.use(answerFailure); // what nothing caught: the page is told at once, not left waiting
   return app;
 }

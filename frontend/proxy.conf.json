@@ -6,6 +6,13 @@
       "^/jigsaw/api": "/demo-canvas/europe-west1/jigsawApi/jigsaw/api"
     }
   },
+  "/sitemap.xml": {
+    "target": "http://localhost:5011",
+    "secure": false,
+    "pathRewrite": {
+      "^/sitemap.xml": "/demo-canvas/europe-west1/jigsawApi/sitemap.xml"
+    }
+  },
   "^/s/": {
     "target": "http://localhost:5011",
     "secure": false,

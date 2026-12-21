@@ -50,6 +50,7 @@ export * from './menu-place';
 export * from './geocode';
 export * from './tip-tour';
 export * from './share-page';
+export * from './site-map';
 export * from './guest';
 export * from './anonymous';
 export * from './default-preferences';

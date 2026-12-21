@@ -1,10 +1,11 @@
 import { AccountLimits } from '../../../app/models/shared/account-limits';
 import { Location } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { BrowserNotice } from '../../../app/jigsaw/browser-notice/browser-notice';
 import { ArrivingPicture } from '../../../app/core/arriving-picture';
+import { PageInfo } from '../../../app/core/page-info';
 import { LanguageService } from '../../../app/core/language.service';
 import { JigsawImageService } from '../../../app/jigsaw/jigsaw-image.service';
 import { JigsawUserService } from '../../../app/jigsaw/jigsaw-user.service';
@@ -62,6 +63,12 @@ export class PlayPictureView implements OnInit {
   protected readonly invite = computed(() => SharePage.words(this.language()).invite);
 
   private readonly location = inject(Location);
+  private readonly info = inject(PageInfo);
+  /** the page is told to a search engine by the name and the description of its picture (in the reader's language) */
+  private readonly titled = effect(() => {
+    const words = this.words();
+    if (words) this.info.about(words.name, words.description);
+  });
 
   protected back(): void {
     goBack(this.location, this.router);

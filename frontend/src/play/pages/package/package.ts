@@ -1,7 +1,8 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { TranslocoDirective, provideTranslocoScope } from '@jsverse/transloco';
 import { LanguageService } from '../../../app/core/language.service';
+import { PageInfo } from '../../../app/core/page-info';
 import { AccountAliases } from '../../../app/jigsaw/account-aliases';
 import { AdminClassify } from '../../../app/jigsaw/admin-classify/admin-classify';
 import { BoughtService } from '../../../app/jigsaw/bought.service';
@@ -54,6 +55,12 @@ export class PlayPackage {
   protected readonly users = inject(JigsawUserService);
   protected readonly language = inject(LanguageService).lang;
   protected readonly item = signal<PackageItem | null>(null);
+  private readonly info = inject(PageInfo);
+  /** the page is told to a search engine by the name and the words of its package, in the reader's language */
+  private readonly titled = effect(() => {
+    const pack = this.item();
+    if (pack) this.info.about(this.words.of(pack).titleFor(this.language()), this.words.of(pack).textFor(this.language()));
+  });
   protected readonly packagesPath = FEED_PATHS.package;
   /** the owner has a button to its form, and an admin who has not added it (`BoughtPackages.asBuyer`): who has added it only looks; only a publisher may open that page */
   protected readonly mayEdit = computed(() => {

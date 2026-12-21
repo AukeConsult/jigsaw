@@ -1,0 +1,11 @@
+# Everything a person can look at is open to search engines. Not listed: pages that only show something to somebody signed in.
+# (/jigsaw/api is open on purpose: the app reads its pictures and texts there, and a search engine that cannot read them sees an empty page.
+#  /s/ is open too: the previews of posted links are read by the social sites, which keep to this file; those pages say noindex themselves.)
+User-agent: *
+Disallow: /login
+Disallow: /play/mine/
+Disallow: /play/account
+Disallow: /play/prefs
+Disallow: /play/license
+
+Sitemap: https://karins-jigsaw.web.app/sitemap.xml
